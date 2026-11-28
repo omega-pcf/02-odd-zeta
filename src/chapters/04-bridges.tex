@@ -374,7 +374,7 @@ integral, and $P(g)=\sum_{p\ne5}\sum_{k\ge1}\frac{\log p}{p^{k/2}}\mathrm{tr}(\F
 side.  Here $\gamma$ is real exactly when $\rho$ is on the line; for
 complex $\gamma$, $h(\gamma)$ is the value of the entire extension of $h$.
 The formula is classical (, \cite{weil52}; \cite[Thm.~5.12]{iwaniec04});
-that its prime coefficients are Frobenius traces is \witness[prime\_side\_is\_frobenius\_trace]{P}.  $\Lambda(s,\chiv)$ is entire, so
+that its prime coefficients are Frobenius traces is proved in Lean (\witness[prime\_side\_is\_frobenius\_trace]{P}).  $\Lambda(s,\chiv)$ is entire, so
 there are no pole terms.  The normalisation is checked numerically: with the
 $40$ zeros of height $\le80$ (first $\gamma=6.6484533447$) and Gaussian $g$,
 both sides agree to $10^{-18}$ (\code{verify\_weil\_chi5.py}).
@@ -1291,7 +1291,7 @@ $\mathcal E(X)=\sum_{p\leq X}a_p^2\log^2p$.
     the scale of \textup{(iii)}, read from the primes, and the modulus of the terms of the zeros
     agree exactly on the line.
 \end{enumerate}
-{\raggedright \leavevmode\witness[W4Isometria.geom\_sum\_root\_of\_unity, W4Isometria.split\_layer\_indicator, W4Isometria.symEnergy\_le, W4Isometria.sqrt\_law\_of\_pythagoras, W4Isometria.specLam\_on\_circle\_iff]{P} for (i), (ii, the bound), (iii) and (iv); the hypothesis of (iii),
+{\raggedright the items (i), (ii, the bound), (iii) and (iv) are proved in Lean (\witness[W4Isometria.geom\_sum\_root\_of\_unity, W4Isometria.split\_layer\_indicator, W4Isometria.symEnergy\_le, W4Isometria.sqrt\_law\_of\_pythagoras, W4Isometria.specLam\_on\_circle\_iff]{P}); the hypothesis of (iii),
 \code{W4Isometria.PythagorasLaw}, open; the limit in (ii) by Schur orthogonality in the
 Galois group and Chebotarev, measured $0.993$, $0.998$ and $1.000$ up to $10^6$, and
 $\Sigma(X)^2<\mathcal E(X)$ at every scale measured (\code{v12\_pitagoras\_raiz\_X.py} \witness[\testref{test\_pythagoras\_inequality\_holds\_at\_every\_measured\_scale}]{N}).  From the primes up to $10^6$, the
@@ -1344,7 +1344,7 @@ Let $Z(u)=\sum_jc_je^{i\gamma_ju}$, $u=\log X$, with finitely many distinct real
     $\beta-\tfrac12=\delta>0$ puts on its own term has mean above $1$ on every window
     $[u_0,u_1]\subset[0,\infty)$.
 \end{enumerate}
-{\raggedright \leavevmode\witness[W4Isometria.LandauPlancherel.cramer\_uniform, W4Isometria.LandauPlancherel.mean\_tendsto\_on\_line, W4Isometria.CramerConteo.cramer\_K\_bounded, W4Isometria.FormulaExplicita.energy\_bounded\_of\_explicit\_formula, W4Isometria.LandauPlancherel.offline\_energy\_unbounded, W4Isometria.off\_line\_excess\_pos]{P} for (i), (ii), (iii) and (iv).  With $c_j=1/\rho_j$ and
+{\raggedright the items (i), (ii), (iii) and (iv) are proved in Lean (\witness[W4Isometria.LandauPlancherel.cramer\_uniform, W4Isometria.LandauPlancherel.mean\_tendsto\_on\_line, W4Isometria.CramerConteo.cramer\_K\_bounded, W4Isometria.FormulaExplicita.energy\_bounded\_of\_explicit\_formula, W4Isometria.LandauPlancherel.offline\_energy\_unbounded, W4Isometria.off\_line\_excess\_pos]{P}).  With $c_j=1/\rho_j$ and
 $V=2\Re\,(\Lambda'/\Lambda)(1,\chiv)$, the logarithmic derivative of the completed $L$-function at $1$, (iii) bounds the energy of the normalised error of the explicit
 formula given the line, the counting law of Riemann--von Mangoldt and the truncated explicit
 formula; the last two are classical\ and not formalised here, and the line is the
@@ -1415,7 +1415,7 @@ open, uniform over a finite set of layers, which
 bounds the energy of every real combination of the
 layers
 (\witness[F1PaperClosureClock.family\_energy\_of\_clock\_layers]{P}; that the families and their twists are such
-combinations is \witness{N}\ beyond level $80$); each form implies the one before,
+combinations is verified numerically beyond level $80$ (\witness{N}); each form implies the one before,
 \witness[F1PaperClosureClock.assembledLim\_of\_throughClock, F1PaperClosure.exactClosure\_of\_assembledLim]{P}; the earlier form with an unconditional sum,
 \code{F1PaperClosure.ExactClosureAssembled}, is
 vacuous in (iii)\par}
@@ -1705,7 +1705,7 @@ $\bigl(\tfrac a5\bigr)^k5^k$ and the trace is $1$.  If $n=2m$, $m=5^vm'$, then $
 divisible by $5^v$, the sum is $5^{2v}$ times the sum of $q/5^v$ at level $5^{k-v}$, and completing the square there gives
 $G(A_1)\,G(5w')$ with $\bigl(\tfrac{A_1w'}5\bigr)=1$; hence $\operatorname{tr}=5^v\sqrt5\,\bigl(\tfrac{A_1}5\bigr)$, and
 $\bigl(\tfrac{A_1}5\bigr)=\bigl(\tfrac{2F_{4m}/5^v}5\bigr)=\chiv(m')$ because $F_{5n}/5F_n\equiv1$ and $F_{4m'}\equiv3m'\pmod5$.
-The Fibonacci steps, $t-2=L_n^2$ or $5F_n^2$, $F_{5n}/5F_n\equiv1$ and $F_{4m'}\equiv3m'$, are \witness[PasosDelTexto.trace\_sub\_two\_odd, PasosDelTexto.trace\_sub\_two\_even, PasosDelTexto.fib\_five\_mul, PasosDelTexto.fib\_four\_mul\_mod\_five]{P}; the completion of the square\ given the decomposition, which is checked on $115$ elements, units and congruent to $1$ modulo $5$ and $25$; every
+The Fibonacci steps, $t-2=L_n^2$ or $5F_n^2$, $F_{5n}/5F_n\equiv1$ and $F_{4m'}\equiv3m'$, are proved in Lean (\witness[PasosDelTexto.trace\_sub\_two\_odd, PasosDelTexto.trace\_sub\_two\_even, PasosDelTexto.fib\_five\_mul, PasosDelTexto.fib\_four\_mul\_mod\_five]{P}); the completion of the square\ given the decomposition, which is checked on $115$ elements, units and congruent to $1$ modulo $5$ and $25$; every
 step of the chain for $k\le7$, and the traces themselves exactly for $k\le9$.  Their modulus is
 $|\ker(M^{2n}-1)|^{1/2}$, as \cite{thomas08} predicts.  The restriction count for the $300$ primes $7\le p<2000$;
 the Fourier step for $k\le7$; the whole statement against the diagonalisation
@@ -1891,7 +1891,7 @@ $t_k(a)=t(k\log p)$ for $g=g_a$.
 
 \witness[W4DeW3.plane\_values, W4DeW3.W4\_of\_W3\_on\_plane, W4DeW3.W3\_on\_plane\_of\_W4, ParidadesJuntas.other\_parity\_value, MedioPeriodo.line\_factor, MedioPeriodo.orbit\_factor, MedioPeriodo.half\_period\_closes]{P}
 
-(iii) with the witness marks of the window theorems, \witness{P}\ with declared inputs;
+(iii) is proved in Lean (\witness[F1v2.first\_window\_integral, F1v2.dirichlet\_localisation, F1v2.midpoint\_bound, F1v2.potential\_integral\_bound, F1v2.absorption]{P}), the witness marks of the window theorems with their declared inputs;
 (iv) with the explicit formula on the orbit, as in \cref{thm:weil-closure}
 \end{proposition}
 \begin{proof}
@@ -1923,8 +1923,7 @@ the strip has real part $\tfrac12$.  \witness{P}%
 {\raggedright \leavevmode\witness[F1PaperTorus.the\_line\_from\_W4\_explicit, F1PaperTorus.chi5WeilOrbit]{P};
 (W4), \code{F1PaperTorus.W4Chi5}, open; the explicit formula on the orbit,
 \code{F1PaperTorus.OrbitDetectsOffLine}, whose combinatorial core --- a dominant term growing like
-$R^k$ in infinitely many $k$ plus a tail that does not reach it makes the orbit unbounded --- is
-\witness[F1PaperTorus.dominant\_plus\_tail\_unbounded]{P}\par}
+$R^k$ in infinitely many $k$ plus a tail that does not reach it makes the orbit unbounded --- is proved in Lean (\witness[F1PaperTorus.dominant\_plus\_tail\_unbounded]{P})\par}
 
 \begin{proof}
 Let $\rho$ be a zero in the strip with $\Re\rho\neq\tfrac12$, and choose the width $a$ so that $\hat g_a$ does not vanish

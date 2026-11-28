@@ -430,7 +430,7 @@ $DY=\zeta_6\,YD$, and not $\mathbb H$ or $\mathbb O$; the colour operator $\hat\
 class at one level; the zeros computed show none (\cref{ssec:envelope-fluctuation}) \witness{N}, and that no zero shows it is form~(iv) of \cref{thm:topological-proof}.  In the tower the binary is the orientation, and it
 enters with the colour in an operator that does not commute with the deck step, which is why no sector and no doublet
 appear.  In the tower the circularity of the diagonal argument and the binary of a spectrum meet at one point, the passage of $\alpha$ from $\{0,1\}$ to
-a ring in which $2$ is invertible, where the missing fixed point appears and, through the mate, becomes the line.  This last reading joins facts that are \witness{P}\ and \witness{N}.
+a ring in which $2$ is invertible, where the missing fixed point appears and, through the mate, becomes the line.  This last reading joins facts, one proved in Lean (\witness{P}) and one verified numerically (\witness{N}).
 
 \subsubsection{The operator and the envelope}\label{ssec:disc-hp-operator}
 
@@ -794,8 +794,8 @@ does the individual determine, and where does the ensemble still enter?
     \cref{thm:topological-proof}: the individual, one-bit form of the level repulsion
     the ensemble describes, and strictly weaker than any metric bound on the spacings.
 \end{enumerate}
-\leavevmode\witness[extreme\_case\_is\_binary, E\_iff\_no\_shared\_ordinate, repulsion\_excludes\_zero\_spacing, F1CW.sineKernel\_at\_nonzero\_integer]{P}; (i) \witness{N}\ in its measurement,
-\witness{P}\ in the injectivity of the scale; (ii) the kernel
+the four items are proved in Lean (\witness[extreme\_case\_is\_binary, E\_iff\_no\_shared\_ordinate, repulsion\_excludes\_zero\_spacing, F1CW.sineKernel\_at\_nonzero\_integer]{P}); (i) is verified numerically in its measurement (\witness{N}),
+and proved in the injectivity of the scale (\witness{P}); (ii) the kernel
 \end{proposition}
 
 \begin{proof}
@@ -832,7 +832,7 @@ same apex --- among them the half-factorial $\Gamma(3/2)/\sqrt\pi$, the product 
 the three component norms of the eigenvalue triangle, $\cos(\pi/3)$, the inverse
 binary turn $\golden^{-\lng}$, the midpoint of the Galois pair
 $(\golden+\bar\golden)/2$, and the fixed set of $x\mapsto1-x$
-(\witness[modulus\_cocone\_six\_routes]{P}\ for the six routes of \cref{prop:cocone}; the eight routes are \LeanCW{PaperS2.mu\_diagram\_commutes}).  And it is the value the
+(proved in Lean \witness[modulus\_cocone\_six\_routes]{P} for the six routes of \cref{prop:cocone}; the eight routes are \LeanCW{PaperS2.mu\_diagram\_commutes}).  And it is the value the
 functional equation fixes, since $s$ and $1-s$ have the same real part exactly on
 $\Re s=\tfrac12$ (\witness[functional\_equation\_fixed\_line]{P}; in \cite{gonzalez26cw} \LeanCW{faceLine\_apex}) --- which is the point of contact
 between the physical construction and \cref{prop:stau}.
@@ -890,7 +890,7 @@ which the construction meets them, not implications between them:
   \underbrace{E^3,\ c=3.}_{\text{geometry}}
 \]
 \leavevmode\witness[F1v2.S3\_E3\_c3\_from\_the\_euler\_product]{P}, which states the whole display; the three of this
-statement are \witness[F1CW.s\_duality\_fixes\_i, selfdual\_fixed\_point, F1CW.hinge\_central\_charge]{P}%
+statement are proved in Lean (\witness[F1CW.s\_duality\_fixes\_i, selfdual\_fixed\_point, F1CW.hinge\_central\_charge]{P})%
 \end{proposition}
 
 \begin{proof}
