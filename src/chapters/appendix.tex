@@ -44,7 +44,7 @@ $G$ is the quotient of $\Zst$ by its squares: $\ker G=\{1,9\}$ & Lean & \texttt{
 The $n$-th power residue symbol of $\golden$ at a split $p$ is the image of its angular part in $\mu_n$ & Lean & \texttt{F1PaperNew.units\_pow\_iff}, \texttt{phi\_residue\_symbol} & \cref{prop:phi-residue}\\
 The fifth-power residue symbol of $\golden$ is not a function of the class mod $20$ ($p=11$, $211$) & Lean & \texttt{F1PaperNew.phi\_residue\_not\_class\_function} & \cref{ssec:disc-binary}\\
 Point counts of the Fermat quintic equal $p+1+\sum J$, all $|J|=\sqrt p$, $p\le71$ & Num & \code{fermat\_quintic\_points.py} & \cref{rmk:fermat-model}\\
-The normalised triad of $\OmH$ is an isometry, $\mathcal V\colon\mathbb{C}\to\mathbb{C}^3$, $\mathcal V^\dagger\mathcal V=1$ & Lean & \texttt{F1PaperNew.triad\_isometry}; in \cite{gonzalez26cw} \texttt{bulkBoundary\_isometry}$^\dagger$ & \cref{ssec:why-phi}, \cref{thm:operator-forms}(iv).\\
+The normalised triad of $\OmH$ is an isometry, $\mathcal V\colon\mathbb{C}\to\mathbb{C}^3$, $\mathcal V^\dagger\mathcal V=1$ & Lean & \texttt{F1PaperNew.triad\_isometry}; in \cite{gonzalez26cw} \texttt{bulkBoundary\_isometry} & \cref{ssec:why-phi}, \cref{thm:operator-forms}(iv).\\
 The characters of $\Zst$ that factor through $G$ are the quadratic ones; the four of order $4$ take $-1$ at $9$ & Lean & \texttt{four\_fibres\_four\_characters}, \texttt{carriers\_have\_order\_four}, \texttt{PasosDelTexto.character\_at\_nine} & \cref{ssec:disc-binary}.\\
 Lawvere's fixed-point theorem and the diagonal argument, for types & Lean & \texttt{F1Lawvere.lawvere\_fixed\_point}, \texttt{no\_surjection\_of\_fixedPointFree} & Cited in \cref{ssec:intro-binary}.\\
 No Frobenius lift is fixed-point-free & Lean & \texttt{F1Lawvere.ringHom\_fixes\_intCast}, \texttt{family\_common\_fixed\_point}, \texttt{\ensuremath{\psi}\_fixes\_int} & \cref{ssec:why-phi}.\\
@@ -57,14 +57,14 @@ Disc bound for $|\gamma|\ge2$ & Lean & \texttt{discBound\_discharged\_high} & \\
 First zero at $\gamma\approx6.6485$ & Stmt & \texttt{NoLowZeros} (definition) & Classical; not proved in Lean.  Not equivalent to \Ecore.\\
 \texttt{hmate}, \texttt{hcoord} & Lean & \texttt{mate\_hypothesis\_discharged}, \texttt{hcoord\_discharged} & \\
 Strip bound on $r$ (link 6) & Lean & \texttt{rSq\_le\_in\_strip} & Previously a numerical observation.\\
-The eight links of the operator chain & Lean & \texttt{the\_chain\_is\_now\_all\_P}$^\circ$, \texttt{eight\_links\_none\_from\_E}$^\circ$ & They describe the operator; that one speaks of a zero is the core.\\
+The eight links of the operator chain & Lean & \witness[the\_chain\_is\_now\_all\_P, eight\_links\_none\_from\_E]{P} & They describe the operator; that one speaks of a zero is the core.\\
 Tower Hamiltonian Hermitian & Lean & \texttt{F1CW.tower\_ham\_is\_hermitian} & Real diagonal $m_0\varphi^i$; says nothing about zeros.\\
-Traces of the Fibonacci powers & Lean & \texttt{the\_three\_pieces}; \texttt{the\_count\_is\_the\_golden\_lattice}$^\circ$ & \\
+Traces of the Fibonacci powers & Lean & \texttt{the\_three\_pieces}; \witness[the\_count\_is\_the\_golden\_lattice]{P} & \\
 Orbit centre & Lean & \texttt{the\_orbit\_embedding\_is\_unconditional} & \\
 Integrality of $t(\rho)$ $\Leftrightarrow$ \Ecore & Lean & \texttt{the\_two\_labels\_are\_one\_gap} & For $|\gamma|\ge2$.\\
-Membership, given the bridge & Lean; Stmt & \texttt{the\_membership\_derived}; \texttt{five\_proved\_three\_classical}$^\circ$; \texttt{BridgeAxiom} & Supersedes \texttt{MembershipStillOpen}.\\
+Membership, given the bridge & Lean; Stmt & \texttt{the\_membership\_derived}; \witness[five\_proved\_three\_classical]{P}; \texttt{BridgeAxiom} & Supersedes \texttt{MembershipStillOpen}.\\
 Identification of the two branches of the span & Stmt & \texttt{TheSpanIdentifiesThem} (marker) & The branches meet at $\log2$ (\witness[branches\_meet\_at\_log\_two]{P}).\\
-Pieces of the bridge & Lean & \texttt{branches\_meet\_at\_log\_two}, \texttt{G\_hom}, \texttt{G\_pi2\_is\_chi5}; \texttt{the\_bridge\_pieces\_formalized}$^\circ$ & None speaks of a zero; \texttt{BridgeIsCToP} is a marker.\\
+Pieces of the bridge & Lean & \texttt{branches\_meet\_at\_log\_two}, \texttt{G\_hom}, \texttt{G\_pi2\_is\_chi5}; \witness[the\_bridge\_pieces\_formalized]{P} & None speaks of a zero; \texttt{BridgeIsCToP} is a marker.\\
 Premise A $\Leftrightarrow$ \Ecore & Lean & \texttt{premise\_A\_iff\_GRH\_chi5} & \\
 \texttt{GDS}/\texttt{bridge\_axiom} $\Leftrightarrow$ \Ecore & Lean & \texttt{GDS\_iff\_E} & The only substantive input.\\
 Power action on zero coordinates $\Leftrightarrow$ \Ecore & Lean & \texttt{B\_iff\_E\_one\_hypothesis} & Given \texttt{NoLowZeros}.\\
@@ -462,7 +462,7 @@ in \texttt{PCF\_sesion\_completa}; the remaining one, the auxiliary definition
 is not part of the file: what \cref{sec:background,sec:methods,sec:results} use of it is in the corpus under another name
 or in \texttt{F1\_cw\_equivalents} (the correspondence is \texttt{CW\_EQUIVALENCIAS.md})
 ,
-and the declarations marked $^{\dagger}$, cited only in \cref{sec:disc-cw}, are that
+and the declarations printed in code, cited only in \cref{sec:disc-cw}, are that
 paper's.
 
 \subsection{Ontology of the corpus: connections and reconnections}\label{ssec:ontology}

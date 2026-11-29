@@ -423,8 +423,8 @@ which is also the common modulus $|\lambda_k|=|2|_2$ of the triad.
 \end{proposition}
 \witness[norm\_Omega\_is\_half, F1PCFUnified.Omega\_eigenvalues]{P}
 The remaining three names are those of the companion work:
-\LeanCW{normP\_eq\_tan}, \LeanCW{normF\_eq\_cos},
-\LeanCW{Omega\_eigenvalues}~\cite{gonzalez26cw}.
+\code{normP\_eq\_tan}, \code{normF\_eq\_cos},
+\code{Omega\_eigenvalues}~\cite{gonzalez26cw}.
 
 \begin{proof}
 $\norm{C}=|\lambda_0|/R=1$.  $\norm{F}=\tfrac12|\zeta_3-1|=\sin(\pi/3)=\tfrac{\sqrt3}2$.  The apothem is
@@ -3299,7 +3299,7 @@ and $\tfrac12$ is the only positive value.
 Its spectrum is exact, not asymptotic, and it is fixed before any zero is
 mentioned: this is the non-circularity requirement of
 \cref{ssec:four-requirements}, met by construction
-(tallied in \LeanTally{omega\_meets\_three}).
+(tallied in \witness[omega\_meets\_three]{P}).
 
 \begin{proposition}[The spectrum of $\OmH$ read at the place $2$]\label{prop:omega-two-adic}
 The eigenvalues of $\OmH$ are $\tfrac12\zeta_3^{\,k}$.  The modulus $\tfrac12$ is $|2|_2$, the $2$-adic norm of the
@@ -4068,15 +4068,14 @@ They should not be confused.  The Dirichlet coefficients of $L(s,\chiv)$ are
 integers unconditionally, since $\chiv$ takes values in $\{0,\pm1\}$
 (\witness[chi5\_is\_integral]{P}); the integrality of $t(\rho)$ is
 conditional, and is exactly the core (\cref{prop:integrality-is-E}; the distinction is recorded as
-\LeanTally{two\_integralities}).
+\witness[two\_integralities]{P}).
 \end{remark}
 
 \subsubsection{The operator chain}\label{ssec:chain}
 
 The pentagon supplies integrality on the operator side.  The chain of
 the corpus has eight links, each a theorem about the operator; that none of them takes
-a zero or \Ecore\ as input is recorded as a tally (\LeanTally{the\_chain\_is\_now\_all\_P},
-\LeanTally{eight\_links\_none\_from\_E}), and link~6 is the inequality
+a zero or \Ecore\ as input is recorded as a tally (\witness[the\_chain\_is\_now\_all\_P, eight\_links\_none\_from\_E]{P}), and link~6 is the inequality
 $r(\rho)^2\le1+1/\gamma^2$ of \cref{prop:rbound}.
 
 \begin{longtable}{clp{6.0cm}}
@@ -4101,7 +4100,7 @@ $k=0$, again proved rather than measured
 the golden lattice: the trace of the operator is an algebraic integer of $\Zphi$
 and the traces are those of the Fibonacci matrix powers: $\mathrm{tr}\,F=1$,
 $\mathrm{tr}\,F^2=3$, $\mathrm{tr}\,F^4=7$ with the determinants $-1,1,1$
-(\witness[the\_three\_pieces]{P}; the assembly is \LeanTally{the\_count\_is\_the\_golden\_lattice}).
+(\witness[the\_three\_pieces]{P}; the assembly is \witness[the\_count\_is\_the\_golden\_lattice]{P}).
 
 The chain therefore produces an integer on the operator side, and
 \cref{prop:integrality-is-E} says that the same number on the zero side would
@@ -4252,7 +4251,7 @@ $r=1=\golden^0$ lies in the golden tower.
 
 The corpus tallies eight ingredients of the derivation, five proved in Lean and three
 not: the bridge, Hecke's companion and the strip
-(\LeanTally{five\_proved\_three\_classical}).  The last two have since been proved
+(\witness[five\_proved\_three\_classical]{P}).  The last two have since been proved
 (\witness[hecke\_chi5\_derived, Chi5Zero]{P}), so the bridge is the only one
 left.  The earlier statement \code{MembershipStillOpen} is therefore superseded:
 membership is neither open nor unconditional; it is derivable from the bridge.
@@ -4268,7 +4267,7 @@ $\chiv=(-1)^{\pi_2\circ G}$, the Euler factors and $L(1,\chiv)$; the spectral
 branch through $|\ker G|=2$ and the modulus $\mu_3=\tfrac12$.  They meet at
 $\log2=\log|\ker G|$, which is the entropy bridge of \cref{eq:log-two}.
 \witness[branches\_meet\_at\_log\_two, G\_kernel, G\_pi2\_is\_chi5]{P};
-the span as a whole is recorded as \LeanTally{the\_span\_is\_the\_identification}.
+the span as a whole is recorded as \witness[the\_span\_is\_the\_identification]{P}.
 \end{proposition}
 
 \begin{proposition}[The pieces of the bridge]\label{prop:bridge-pieces}
@@ -4278,7 +4277,7 @@ $\lng\cdot\tfrac{\sqrt5}2\cdot L(1,\chiv)=\log2$ given the value of $L(1,\chiv)$
 (\witness[branches\_meet\_at\_log\_two]{P}); that $G$ is a homomorphism whose second
 component is $\chiv$, so $\chiv=(-1)^{\pi_2\circ G}$ (\witness[G\_hom, G\_pi2\_is\_chi5]{P}); that $\ker G=\{1,9\}$ and $\mu_3=1/|\ker G|$; and
 that a third constant of the construction is positive.  The corpus collects these in
-\LeanTally{the\_bridge\_pieces\_formalized}, which also checks the homomorphism on two
+\witness[the\_bridge\_pieces\_formalized]{P}, which also checks the homomorphism on two
 products and the character on two classes.
 \end{proposition}
 
@@ -4431,7 +4430,7 @@ being the one at which $\Re\rho=\tfrac12=1/|\ker G|$ (\cref{thm:one-operator} fo
 once, by the shifts $e_n\mapsto e_{pn}$ with the Frobenius of Stage~2 as twist
 (\cref{prop:primon-space}).  The operator meets the requirements of
 non-circularity, self-adjointness and exact spectrum
-(\cref{prop:omega-spectrum}; tallied in \LeanTally{omega\_meets\_three}): its spectrum is
+(\cref{prop:omega-spectrum}; tallied in \witness[omega\_meets\_three]{P}): its spectrum is
 fixed by $\golden$, not calibrated on data.
 
 \subsubsection{Stage 6. The zeros meet the operator}\label{ssec:stage6}
@@ -4488,8 +4487,7 @@ operator with exact spectrum, the critical line as a fixed set, and the orbit
 partition of the zeros.  None of these steps takes the zeros or the Euler products as a
 starting point, nor uses of the primes anything but their classes in $\Zst$; the
 corpus records the eight links of Stage~7 as a tally and checks that none is tagged as
-taking a zero or \Ecore\ as input (\LeanTally{the\_chain\_is\_now\_all\_P},
-\LeanTally{eight\_links\_none\_from\_E}).  For a zero $\rho$ of $L(s,\chiv)$, each of
+taking a zero or \Ecore\ as input (\witness[the\_chain\_is\_now\_all\_P, eight\_links\_none\_from\_E]{P}).  For a zero $\rho$ of $L(s,\chiv)$, each of
 the following conditions implies $\Re\rho=\tfrac12$, and each is implied by it; each
 implication is a theorem, and none of the four conditions is proved (they are four of the
 forms of \cref{ssec:core-forms}):

@@ -134,7 +134,7 @@ symmetry of the fibre (\cref{prop:level-operators,rmk:one-operator}).
 
 An operator for the zeros has to meet a number of requirements, set out since P\'olya and added to by later authors;
 the corpus makes four of them explicit: the operator must be non-circular, be self-adjoint, have a spectrum given
-exactly, and not asymptotically or by calibration on data, and be unconditional (\LeanTally{four\_requirements}).  A name marked $^{\circ}$ is a tally: a
+exactly, and not asymptotically or by calibration on data, and be unconditional (\witness[four\_requirements]{P}).  A name so marked is a tally: a
 classification of the text recorded in Lean as an enumerated type whose count is checked by decision,
 which certifies the count and not the classification.
 The Primitive Structure~\cite{gonzalez25hp} distinguishes three distinct problems behind them.  The first is
@@ -150,9 +150,9 @@ between dimensions; \cref{ssec:why-phi} then states by what means this paper mee
 
 Of the framework's two candidates, the operator $\tilde H_{\mathrm{PCF}}$
 meets non-circularity and self-adjointness, the latter proved in the text of \cite{gonzalez25hp}
-(\LeanTally{hpps\_meets\_two}), and the operator $\OmH$ meets three: non-circularity, self-adjointness, in its
+(\witness[hpps\_meets\_two]{P}), and the operator $\OmH$ meets three: non-circularity, self-adjointness, in its
 tower form (\cref{thm:operator-forms}), and exact spectrum, fixed by $\golden$ and not calibrated on data
-(\cref{prop:omega-spectrum}; \LeanTally{omega\_meets\_three}).  The requirement that remains, unconditionality, is
+(\cref{prop:omega-spectrum}; \witness[omega\_meets\_three]{P}).  The requirement that remains, unconditionality, is
 the one \cref{ssec:core} identifies as the core, which the closure conjecture would supply (\cref{conj:closure});
 \cref{ssec:disc-hp-ledger} returns to the three problems with the results of the paper.
 
@@ -850,9 +850,9 @@ and the third direction enters through the geometry of $E^3$ (\cref{thm:one-two-
 
 The descent takes neither the distribution of the primes, nor the Euler product, nor the zeros as input, and the information is kept by an isometry: each eigenvalue $\tfrac12\zeta_3^{\,k}$ has modulus $\tfrac12$, so the triad has squared norm $\tfrac34$, and normalised it is a column $\mathcal V\colon\mathbb{C}\to\mathbb{C}^3$ whose three squared moduli are $\tfrac13$, so $\mathcal V^\dagger\mathcal V=1$ (\witness[F1PaperNew.triad\_isometry]{P}); it reaches dimension $3$ without a product in dimension $3$
 \cite[the lemma \emph{Isometric embedding of the triad} and the proposition \emph{Two towers, one microstate}]{gonzalez26cw}
-\witness{P} (\LeanCW{bulkBoundary\_isometry}).  A name marked $^{\dagger}$ belongs to the Lean
+\witness{P} (\code{bulkBoundary\_isometry}).  A name printed in code belongs to the Lean
 development of that paper.  The modulus $\tfrac12$ is the same at every level of the tower, whose levels are related by the composition law of the descent, $\Frob_p(\golden^n)=(\golden^n)^p$
-\witness{P} (\LeanCW{tower\_frobenius\_common}).
+\witness{P} in~\cite{gonzalez26cw} (\code{tower\_frobenius\_common}).
 
 Read as a code, $\mathcal V$ is an encoding whose code subspace, the image
 of $\mathcal V\mathcal V^\dagger$, has dimension one: a state and not a space of logical states~\cite{almheiri15,pastawski15}.  What is
@@ -892,8 +892,8 @@ This paper extends the framework of both.  Relative to~\cite{gonzalez25hp} it
     $\overline{L(\bar s)}=L(s)$ (\witness[hconj\_discharged]{P});
   \item \emph{constructs the arithmetic--spectral span} with common source $G$ ---
     its two branches meeting at $\log2$ (\code{branches\_meet\_at\_log\_two},
-    \LeanTally{the\_span\_is\_the\_identification}) --- and proves the pieces of the
-    bridge that concern $G$ and $L(1,\chiv)$ (\LeanTally{the\_bridge\_pieces\_formalized});
+    \witness[the\_span\_is\_the\_identification]{P}) --- and proves the pieces of the
+    bridge that concern $G$ and $L(1,\chiv)$ (\witness[the\_bridge\_pieces\_formalized]{P});
   \item \emph{derives membership from the bridge}
     (\witness[the\_membership\_derived]{P}), leaving the bridge as the only
     substantive input (\cref{ssec:core});

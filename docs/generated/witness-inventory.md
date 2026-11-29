@@ -10,13 +10,13 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 
 | form | count |
 |---|--:|
-| own-line `\witness[ids]{P}` | 118 |
+| own-line `\witness[ids]{P}` | 119 |
 | own-line `\witness[ids]{N}` | 0 |
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
-| inline `\witness[ids]{P}` | 260 |
+| inline `\witness[ids]{P}` | 278 |
 | inline `\witness[ids]{N}` | 45 |
-| inline `\witness{P}` (bare) | 32 |
+| inline `\witness{P}` (bare) | 30 |
 | inline `\witness{N}` (bare) | 21 |
 | `\witness[\testref{…}]{N}` marks | 45 |
 
@@ -28,12 +28,12 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 |---|--:|
 | `\LeanInline` | 3 |
 | `\LeanStar` | 0 |
-| `\LeanTally` | 17 |
-| `\LeanCW` | 44 |
+| `\LeanTally` | 0 |
+| `\LeanCW` | 0 |
 | `\leanline` | 0 |
-| `\code` | 290 |
+| `\code` | 334 |
 | `\testref` | 45 |
-| `\witness` | 479 |
+| `\witness` | 496 |
 
 ## Gates measured here
 
@@ -43,19 +43,21 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 | stars (`\LeanStar` body uses) | **0** |
 | `Tier` column in a table | **0** |
 | `pending(D7)` markers | **1** |
-| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **156** |
+| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **162** |
 | open sites (`(open;`) | **2** |
 
-`\witness[…]` ids that are neither a `\testref`, a snake_case id nor a namespace-qualified declaration (156 occurrences, 123 distinct):
+`\witness[…]` ids that are neither a `\testref`, a snake_case id nor a namespace-qualified declaration (162 occurrences, 125 distinct):
 
 - `G\_hom` ×5
 - `G\_kernel` ×5
 - `G\_pi2\_is\_chi5` ×4
 - `Tstar\_rewritten\_in\_phi` ×4
 - `G\_surj` ×3
+- `eight\_links\_none\_from\_E` ×3
 - `functionalEquation\_chi5\_discharged` ×3
 - `hurwitz\_representation\_L\_chi5` ×3
 - `norm\_Omega\_is\_half` ×3
+- `the\_chain\_is\_now\_all\_P` ×3
 - `E\_iff\_no\_shared\_ordinate` ×2
 - `E\_iff\_no\_shared\_ordinate\_chi5` ×2
 - `F1\_monoidal\_descent\_data` ×2
@@ -106,9 +108,7 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 - `disc\_K\_is\_conductor\_squared` ×1
 - `endo\_on\_ω` ×1
 - `eps\_ne\_zero'` ×1
-- `exactClosure\_of\_assembledLim` ×1
-- `fiftynine\_is\_M2\_times\_conductor\_minus\_one` ×1
-- … 63 further distinct ids
+- … 65 further distinct ids
 
 `pending(D7)` markers:
 
@@ -124,10 +124,10 @@ Open sites:
 | file | `\witness` marks |
 |---|--:|
 | `src/chapters/01-introduction.tex` | 6 |
-| `src/chapters/02-foundations.tex` | 20 |
-| `src/chapters/03-mechanisms.tex` | 262 |
-| `src/chapters/04-bridges.tex` | 121 |
+| `src/chapters/02-foundations.tex` | 25 |
+| `src/chapters/03-mechanisms.tex` | 271 |
+| `src/chapters/04-bridges.tex` | 120 |
 | `src/chapters/05-categorical.tex` | 58 |
-| `src/chapters/appendix.tex` | 9 |
+| `src/chapters/appendix.tex` | 13 |
 
 Re-generate with `pnpm run witness:inventory`; a hand-edited figure is a defect.
