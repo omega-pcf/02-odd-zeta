@@ -14,13 +14,13 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 | own-line `\witness[ids]{N}` | 0 |
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
-| inline `\witness[ids]{P}` | 278 |
-| inline `\witness[ids]{N}` | 45 |
-| inline `\witness{P}` (bare) | 30 |
-| inline `\witness{N}` (bare) | 21 |
+| inline `\witness[ids]{P}` | 303 |
+| inline `\witness[ids]{N}` | 47 |
+| inline `\witness{P}` (bare) | 6 |
+| inline `\witness{N}` (bare) | 19 |
 | `\witness[\testref{…}]{N}` marks | 45 |
 
-Ids carried by `N` marks: **45 ids over 33 distinct**.
+Ids carried by `N` marks: **48 ids over 36 distinct**.
 
 ## Decoration and accounting macros
 
@@ -31,9 +31,9 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 | `\LeanTally` | 0 |
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
-| `\code` | 334 |
+| `\code` | 283 |
 | `\testref` | 45 |
-| `\witness` | 496 |
+| `\witness` | 497 |
 
 ## Gates measured here
 
@@ -43,10 +43,10 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 | stars (`\LeanStar` body uses) | **0** |
 | `Tier` column in a table | **0** |
 | `pending(D7)` markers | **1** |
-| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **162** |
+| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **146** |
 | open sites (`(open;`) | **2** |
 
-`\witness[…]` ids that are neither a `\testref`, a snake_case id nor a namespace-qualified declaration (162 occurrences, 125 distinct):
+`\witness[…]` ids that are neither a `\testref`, a snake_case id nor a namespace-qualified declaration (146 occurrences, 109 distinct):
 
 - `G\_hom` ×5
 - `G\_kernel` ×5
@@ -71,17 +71,17 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 - `ψ\_of\_split` ×2
 - `B\_iff\_E\_one\_hypothesis` ×1
 - `Chi5Zero` ×1
+- `DoubleCount` ×1
 - `E\_iff\_no\_free\_orbit` ×1
 - `E\_is\_one\_sided` ×1
-- `F1Lawvere.reflection\_fixedPointFree\_Zω` ×1
 - `F1Lawvere.ψ\_fixes\_int` ×1
 - `F1\_descends\_to\_Galois` ×1
 - `F1\_spectra\_anchor\_G\_bridge` ×1
 - `FrobeniusUnico.Q.σ` ×1
 - `FrobeniusUnico.Q.σ\_ω` ×1
 - `G` ×1
-- `GDS\_gives\_premiseA` ×1
 - `GDS\_gives\_routeB` ×1
+- `G\_AB\_pcf` ×1
 - `G\_diagonal\_characterisation` ×1
 - `G\_diagonal\_unique` ×1
 - `G\_genus\_zero` ×1
@@ -90,6 +90,8 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 - `M\_cube\_sub\_one` ×1
 - `M\_is\_mul\_by\_phi` ×1
 - `MonomialHalfP` ×1
+- `R\_scalar\_pcf` ×1
+- `S\_tower\_recurrence` ×1
 - `TheSpanIdentifiesThem` ×1
 - `Tstar\_in\_connector\_clauses` ×1
 - `U\_commute` ×1
@@ -97,6 +99,7 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 - `X\_PCF` ×1
 - `Z20star\_pi2\_fiber\_is\_mod5` ×1
 - `Zφ` ×1
+- `bulkBoundary\_isometry` ×1
 - `chi5\_Z\_mul` ×1
 - `closedUnderMate\_chi5` ×1
 - `convergents\_are\_the\_entries\_of\_M\_pow` ×1
@@ -104,11 +107,8 @@ Ids carried by `N` marks: **45 ids over 33 distinct**.
 - `det\_M\_eq\_norm\_phi` ×1
 - `det\_M\_sq` ×1
 - `discBound\_discharged\_high` ×1
-- `discBound\_of\_high\_gamma` ×1
 - `disc\_K\_is\_conductor\_squared` ×1
-- `endo\_on\_ω` ×1
-- `eps\_ne\_zero'` ×1
-- … 65 further distinct ids
+- … 49 further distinct ids
 
 `pending(D7)` markers:
 
@@ -127,7 +127,7 @@ Open sites:
 | `src/chapters/02-foundations.tex` | 25 |
 | `src/chapters/03-mechanisms.tex` | 271 |
 | `src/chapters/04-bridges.tex` | 120 |
-| `src/chapters/05-categorical.tex` | 58 |
+| `src/chapters/05-categorical.tex` | 59 |
 | `src/chapters/appendix.tex` | 13 |
 
 Re-generate with `pnpm run witness:inventory`; a hand-edited figure is a defect.

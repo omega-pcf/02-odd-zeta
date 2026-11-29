@@ -32,7 +32,7 @@ regimes by height, and each carries its own status.
   \item \textbf{Below $\gamma=70$: decided.}  There are exactly $33$ zeros, all on
     the line, established numerically by counting the zeros on the line and in the strip
     and finding the two counts equal
-    (\code{DoubleCount}, \code{invariant\_two\_on\_measured\_range} \witness{N}).  The independent computation of
+    (\witness[DoubleCount, invariant\_two\_on\_measured\_range]{N}).  The independent computation of
     \cref{prop:envelope-exact} finds the same $33$ below $70$.
   \item \textbf{All heights: a global sandwich.}  With $r_\rho=|\rho-1|/|\rho|$,
     \[
@@ -62,10 +62,10 @@ of $\Lambda(\tfrac12+it,\chiv)$, which gives the smooth part of the counting fun
 
 \begin{remark}[An earlier Weil window, and how it compares]\label{rmk:earlier-window}
 The corpus also records a Weil margin $Q(g_L)\ge0.0443$ for $2L<\log64$
-(\code{extended\_window} \witness{N}), computed on a one-parameter family $g_L$ of
+(\witness[extended\_window]{N}), computed on a one-parameter family $g_L$ of
 test functions, together with a count of the prime terms by sign: up to $64$,
 twelve enter against positivity and thirteen in its favour (a count made outside
-Lean \witness{N}; \code{adverse\_are\_outnumbered} checks only $12<13$), with $\chiv(4)=+1$ adverse and
+Lean \witness{N}; adverse\_are\_outnumbered checks only $12<13$), with $\chiv(4)=+1$ adverse and
 $\chiv(8)=-1$ favourable (\witness[four\_is\_adverse, eight\_is\_favourable]{P}).  The window theorems of
 \cref{ssec:weil-route} are of a different strength: they bound the Weil form over
 \emph{all} test functions supported in the window, which is what Weil's criterion
@@ -680,7 +680,7 @@ the corpus (\cref{app:lean}).
   \item The spectral parameters are the only pair: $x^2-2x+\tfrac34=0$ exactly for
     $x=\tfrac12$ and $x=\tfrac32$.
 \end{enumerate}
-\witness[degenerate\_iff\_valuation\_zero, monomial\_iff\_one\_under\_confinement, step\_six\_membership\_would\_give\_the\_power, isMonomial\_inv, integrality\_iff\_E, trace\_integral\_iff\_E, GDS\_gives\_premiseA, apex\_pair\_is\_unique]{P}%
+\witness[degenerate\_iff\_valuation\_zero, monomial\_iff\_one\_under\_confinement, step\_six\_membership\_would\_give\_the\_power, is\_monomial\_inv, integrality\_iff\_E, trace\_integral\_iff\_E, gds\_gives\_premise\_a, apex\_pair\_is\_unique]{P}%
 \end{proposition}
 
 \begin{proposition}[The $\golden$ side of the step: from an integral trace to the line]\label{prop:phi-side}
@@ -703,7 +703,7 @@ Let $r>0$ and $t=r+1/r=2\cosh(\log r)$.
     $\golden$ itself has trace $\sqrt5$, so integrality of the trace holds on the even
     levels only --- which contain the one level, $k=0$, that the zeros can occupy.
 \end{enumerate}
-\leavevmode\witness[trace\_of\_integer\_matrix, integer\_trace\_gives\_SL2\_eigenvalue, the\_quadratic\_form\_condition\_gives\_the\_trace, cosh\_is\_the\_mechanism, phi\_is\_the\_fundamental\_unit, the\_trace\_closes\_the\_quadrants, lattice\_meets\_small\_ball\_only\_at\_zero, sum\_zero\_forces\_each, zeroModulusUnit, phiUnit, trace\_integral\_and\_bound\_give\_E, trace\_integral\_gives\_integrality, both\_sides\_on\_norm\_one\_locus, family\_membership, trace\_not\_integral\_at\_phi]{P}, the lemmas with a parameter $\golden$ instantiated
+\leavevmode\witness[trace\_of\_integer\_matrix, integer\_trace\_gives\_SL2\_eigenvalue, the\_quadratic\_form\_condition\_gives\_the\_trace, cosh\_is\_the\_mechanism, phi\_is\_the\_fundamental\_unit, the\_trace\_closes\_the\_quadrants, lattice\_meets\_small\_ball\_only\_at\_zero, sum\_zero\_forces\_each, zero_modulus_unit, phi_unit, trace\_integral\_and\_bound\_give\_E, trace\_integral\_gives\_integrality, both\_sides\_on\_norm\_one\_locus, family\_membership, trace\_not\_integral\_at\_phi]{P}, the lemmas with a parameter $\golden$ instantiated
 at the golden ratio through $\golden^2=\golden+1$ (\witness[phi\_sq]{P})
 \end{proposition}
 
@@ -732,7 +732,7 @@ $\rho'$ with $r(\rho')=r(\rho)^p$, as the lift $\Frob_p$ sends $\golden^n$ to $\
 (\code{ZeroCoordsCarryPowerAction}); all the analytic
 inputs of \cref{sec:analytic-inputs} are discharged and no other hypothesis is
 used.
-\witness[B\_iff\_E\_one\_hypothesis, route\_C\_needs\_only\_noLowZeros\_and\_the\_action]{P}%
+\witness[B\_iff\_E\_one\_hypothesis, route\_c\_needs\_only\_no\_low\_zeros\_and\_the\_action]{P}%
 \end{theorem}
 
 \begin{remark}[Reading the equivalence]
@@ -843,7 +843,7 @@ line $T\mapsto(T\log p)_p$.
   \item If $L(s,\chiv)\ne0$ for $\tfrac12<\Re s<1$ (the open statement written as a zero-free region), every zero of the strip lies on the line;
     the left half is given by the functional equation.
 \end{enumerate}
-{\raggedright \leavevmode\witness[F1PaperTorus.torusFactor\_on\_line, F1PaperTorus.term\_modulus\_is\_height\_free, F1PaperTorus.log\_primes\_independent, F1PaperTorus.flucTorus\_on\_line, F1PaperTorus.typical\_line\_gives\_the\_line, F1PaperTorus.kronecker\_two\_primes]{P} (Kronecker's density for two primes, from the irrationality of $\log p/\log q$); Weyl, Bohr--Jessen and Bagchi as named inputs\par}
+{\raggedright \leavevmode\witness[F1PaperTorus.torusFactor\_on\_line, F1PaperTorus.term\_modulus\_is\_height\_free, F1PaperTorus.log\_primes\_independent, F1PaperTorus.fluc\_torus\_on\_line, F1PaperTorus.typical\_line\_gives\_the\_line, F1PaperTorus.kronecker\_two\_primes]{P} (Kronecker's density for two primes, from the irrationality of $\log p/\log q$); Weyl, Bohr--Jessen and Bagchi as named inputs\par}
 \end{proposition}
 
 The law of the fluctuation is geometric.  Along the true line, at random points of the
@@ -865,7 +865,7 @@ by $1$.  Hence, by Abel summation, $|\sum_{n<N}f(n)\chiv(n)|\le f(0)$ for every 
 $f\ge0$ and every $N$, and the Dirichlet series of $L(s,\chiv)$ converges in the whole region
 $\Re s>0$.
 
-\witness[F1PaperTorus.partialChi\_eq, F1PaperTorus.partialChi\_bounded, F1PaperTorus.abel\_bound, F1PaperTorus.integer\_block\_bounded]{P}
+\witness[F1PaperTorus.partial\_chi\_eq, F1PaperTorus.partial\_chi\_bounded, F1PaperTorus.abel\_bound, F1PaperTorus.integer\_block\_bounded]{P}
 
 the convergence is Dirichlet's test
 \end{proposition}
@@ -1291,7 +1291,7 @@ $\mathcal E(X)=\sum_{p\leq X}a_p^2\log^2p$.
     the scale of \textup{(iii)}, read from the primes, and the modulus of the terms of the zeros
     agree exactly on the line.
 \end{enumerate}
-{\raggedright the items (i), (ii, the bound), (iii) and (iv) are proved in Lean (\witness[W4Isometria.geom\_sum\_root\_of\_unity, W4Isometria.split\_layer\_indicator, W4Isometria.symEnergy\_le, W4Isometria.sqrt\_law\_of\_pythagoras, W4Isometria.specLam\_on\_circle\_iff]{P}); the hypothesis of (iii),
+{\raggedright the items (i), (ii, the bound), (iii) and (iv) are proved in Lean (\witness[W4Isometria.geom\_sum\_root\_of\_unity, W4Isometria.split\_layer\_indicator, W4Isometria.symEnergy\_le, W4Isometria.sqrt\_law\_of\_pythagoras, W4Isometria.spec\_lam\_on\_circle\_iff]{P}); the hypothesis of (iii),
 \code{W4Isometria.PythagorasLaw}, open; the limit in (ii) by Schur orthogonality in the
 Galois group and Chebotarev, measured $0.993$, $0.998$ and $1.000$ up to $10^6$, and
 $\Sigma(X)^2<\mathcal E(X)$ at every scale measured (\code{v12\_pitagoras\_raiz\_X.py} \witness[\testref{test\_pythagoras\_inequality\_holds\_at\_every\_measured\_scale}]{N}).  From the primes up to $10^6$, the
@@ -1416,7 +1416,7 @@ bounds the energy of every real combination of the
 layers
 (\witness[F1PaperClosureClock.family\_energy\_of\_clock\_layers]{P}; that the families and their twists are such
 combinations is verified numerically beyond level $80$ (\witness{N}); each form implies the one before,
-\witness[F1PaperClosureClock.assembledLim\_of\_throughClock, F1PaperClosure.exactClosure\_of\_assembledLim]{P}; the earlier form with an unconditional sum,
+\witness[F1PaperClosureClock.assembled\_lim\_of\_through\_clock, F1PaperClosure.exact\_closure\_of\_assembled\_lim]{P}; the earlier form with an unconditional sum,
 \code{F1PaperClosure.ExactClosureAssembled}, is
 vacuous in (iii)\par}
 
@@ -1441,7 +1441,7 @@ summable for $T\ne0$, and its terms vanish for
 $T=0$, so the sum is $0$ for every $T$ and its
 clause~(iii) reduces to $\Im\rho_n=E^{-1}(n)$.  The form with the
 limit implies the first statement of the closure
-(\witness[F1PaperClosure.exactClosure\_of\_assembledLim]{P}).  Neither formalises the derivation from
+(\witness[F1PaperClosure.exact\_closure\_of\_assembled\_lim]{P}).  Neither formalises the derivation from
 the structure, nor the windows of
 clause~(iii), so both are weaker than the conjecture
 as stated.
