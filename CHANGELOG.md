@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.2](https://github.com/omega-pcf/02-odd-zeta/compare/v2.0.1...v2.0.2) (2026-11-29)
+
+### Bug Fixes
+
+* **witness:** adjudicate the bare marks ([41875ef](https://github.com/omega-pcf/02-odd-zeta/commit/41875ef23845f438818af1d72e8d44280bcf2137))
+* **witness:** remove the duplication and script filenames ([246f076](https://github.com/omega-pcf/02-odd-zeta/commit/246f076fdc238c6c54d477bb60ab04356c812ab3))
+* **witness:** stop using marks as verbs ([4c26698](https://github.com/omega-pcf/02-odd-zeta/commit/4c2669854a19e323782ee7d88733540b80e220e5))
+
 ## [2.0.1](https://github.com/omega-pcf/02-odd-zeta/compare/v2.0.0...v2.0.1) (2026-11-28)
 
 ### Bug Fixes
