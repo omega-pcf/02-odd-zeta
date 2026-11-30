@@ -301,7 +301,7 @@
       \witness@text{{\normalfont\footnotesize\bfseries\markcol{#2}[#2]}}%
     \else
       \in@{\cite}{#1}\ifin@
-        \PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}
+        \PackageError{witness}{the optional argument of \string\witness\space admits internal ids and external names, never a citation key}
         {An external source is a \string\cite\space set next to the tag, never its key;}%
       \else
         \witness@ids{#1}{#2}%
