@@ -79703,7 +79703,7 @@ end PhiCelda
 
 end PhiCeldaBlock
 
-/- F1Paper/W4Isometria.lean — W4 como isometría del círculo; la ley de los índices y las capas p-ádicas de φ (sesión del 13–16 de octubre) [P*] -/
+/- F1Paper/w4_isometry.lean — W4 como isometría del círculo; la ley de los índices y las capas p-ádicas de φ (sesión del 13–16 de octubre) [P*] -/
 section W4IsometriaBlock
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
@@ -79798,7 +79798,7 @@ section W4IsometriaBlock
 -/
 
 /-!
-  INTEGRACIÓN (F1Paper/W4Isometria.lean, 16 de octubre de 2026).  Módulo del paquete;
+  INTEGRACIÓN (F1Paper/w4_isometry.lean, 16 de octubre de 2026).  Módulo del paquete;
   solo importa Mathlib.  Es la Parte III de M12_F1_SESION_COMPLETA.lean, idéntica a
   W4IsometriaCirculo.lean.  La cabecera de la Parte I de ese archivo declara que el
   archivo entero compiló con Lean 4.35.0 y Mathlib 8678dc2; la cabecera de arriba dice
@@ -79819,16 +79819,16 @@ section W4IsometriaBlock
       c y con la proporción verdadera son falsas fuera de ese dominio;
     · §76 nueva (antes §61): el reloj partido en polinomios ciclotómicos sobre ℝ y las
       normas del conductor.  Su `clock_iff_cyclotomic_root` (en ℤ/p) es el caso particular
-      de `RelojCiclotomico.clock_iff_cyclotomic_root` de §68 (en todo cuerpo).
+      de `cyclotomic_clock.clock_iff_cyclotomic_root` de §68 (en todo cuerpo).
   Ronda del 16 de octubre (noche): §60–§74 del archivo del autor, copiadas sin cambios
   (M12_F1_lean_y_verificaciones_1.zip, W4IsometriaCirculo.lean, líneas 4066–5850);
   verificaciones v18–v33 en w4isometria/verificaciones/.  Ontología: pasada 21.
   Reloj: en §18 el reloj es el orden de φ en ℤ[φ]/(p) (`gpow_p`); el texto lo define por
   ideal.  En 101 los órdenes por ideal son 25 y 50, y en ℤ[φ]/(101) es 50.
-  Los nombres de §52–§59 están en secciones, no en namespaces: `W4Isometria.sum_by_parts`.
+  Los nombres de §52–§59 están en secciones, no en namespaces: `w4_isometry.sum_by_parts`.
 -/
 
-namespace W4Isometria
+namespace w4_isometry
 
 set_option maxRecDepth 100000
 
@@ -80228,7 +80228,7 @@ def orbits_match (t : ℕ → ℂ) : Prop :=
 
 /-- **Empate ⇒ W4:** |t_k| ≤ t₀ para todo k.  Con la detección clásica
     (`the_line_from_W4` del corpus) da la recta. -/
-theorem W4_of_orbits_match (t : ℕ → ℂ) (h : orbits_match t) :
+theorem w4_of_orbits_match (t : ℕ → ℂ) (h : orbits_match t) :
     ∀ k, ‖t k‖ ≤ ‖t 0‖ := by
   obtain ⟨d, μ, hd, hs, hμ, ht⟩ := h
   have hterm : ∀ k i, ‖(d i : ℂ) * μ i ^ k‖ = d i := by
@@ -80327,7 +80327,7 @@ theorem orbits_match_of_class_law (W : weil_orbit_by_class) (S : Fin 8 → ℕ �
 theorem W4_of_class_law (W : weil_orbit_by_class) (S : Fin 8 → ℕ → ℂ)
     (hlaw : class_law W S) (hform : structural_form W.main S) :
     ∀ k, ‖W.t k‖ ≤ ‖W.t 0‖ :=
-  W4_of_orbits_match W.t (orbits_match_of_class_law W S hlaw hform)
+  w4_of_orbits_match W.t (orbits_match_of_class_law W S hlaw hform)
 
 /-! ### Where the law is already exact: the 2 and the Mersennes
 
@@ -81124,13 +81124,13 @@ theorem lucas_is_trace (k : ℕ) :
 /-- **Sin normalizar, las trazas de M no cumplen la cota:** |L₂| = 3 > L₀ = 2.
     Es el módulo φ de su autovalor (la parte radial), que Weil quita al
     normalizar. -/
-theorem golden_torus_fails_W4 : |lucas_z 2| > lucas_z 0 := by decide
+theorem golden_torus_fails_w4 : |lucas_z 2| > lucas_z 0 := by decide
 
 /-- **Normalizada, M cumple la positividad de Weil:** quitando el módulo,
     sus autovalores φ y −1/φ quedan en 1 y −1 (el signo es la orientación,
     det M = −1); las trazas 1 + (−1)ᵏ cumplen |t_k| ≤ 2 = t₀, y su forma de
     Toeplitz es una suma de cuadrados (§11, con valores 1 y −1). -/
-theorem normalized_M_satisfies_W4 (k : ℕ) :
+theorem normalized_m_satisfies_w4 (k : ℕ) :
     |(1 : ℝ) + (-1) ^ k| ≤ 2
     ∧ phi / |phi| = 1 ∧ (1 - phi) / |1 - phi| = -1 := by
   have hp := phi_pos
@@ -81170,7 +81170,7 @@ def hodge_source (t : ℕ → ℂ) : Prop := orbits_match t
     |t_k| ≤ |t₀|. -/
 theorem W3_W4_of_hodge_source (t : ℕ → ℂ) (h : hodge_source t) (k : ℕ) :
     ‖t k‖ ≤ ‖t 0‖ ∧ 0 ≤ ‖t 0‖ - (t k).re ∧ 0 ≤ ‖t 0‖ + (t k).re := by
-  have hW := W4_of_orbits_match t h k
+  have hW := w4_of_orbits_match t h k
   have hre' : |(t k).re| ≤ ‖t k‖ := by
     first
       | exact Complex.abs_re_le_norm (t k)
@@ -83385,7 +83385,7 @@ theorem split_layer_indicator {p : ℕ} [Fact p.Prime] (r : ZMod p) (hr : r^2 = 
     S(X) = Σ_{p ≤ X} a_p log p      la suma prima;
     E(X) = Σ_{p ≤ X} a_p² log² p    su energía.
   Demostrado aquí:
-  * symEnergy_le (Chebyshev de Mathlib): E(X) ≤ A²·log 4·X·log X.  La
+  * sym_energy_le (Chebyshev de Mathlib): E(X) ≤ A²·log 4·X·log X.  La
     energía es del tamaño de X: es un teorema, sin ceros.
   * sqrt_law_of_pythagoras: si se cumple la ley de Pitágoras,
     |S|² ≤ C·X^{2ε}·E (PythagorasLaw), entonces
@@ -83430,7 +83430,7 @@ noncomputable def symEnergy (a : ℕ → ℝ) (X : ℕ) : ℝ :=
 
 /-- La energía es un teorema (Chebyshev, desde Mathlib): si |a_p| ≤ A,
     E(X) ≤ A²·log 4·X·log X. -/
-theorem symEnergy_le (a : ℕ → ℝ) (A : ℝ) (hA : ∀ p, |a p| ≤ A) (X : ℕ) :
+theorem sym_energy_le (a : ℕ → ℝ) (A : ℝ) (hA : ∀ p, |a p| ≤ A) (X : ℕ) :
     symEnergy a X ≤ A^2 * (Real.log 4 * X) * Real.log X := by
   have hθ : ∑ p ∈ Nat.primesLE X, Real.log p ≤ Real.log 4 * X := by
     rw [← Chebyshev.theta_eq_sum_primesLE_log]; exact Chebyshev.theta_le_log4_mul_x (by positivity)
@@ -83472,7 +83472,7 @@ theorem sqrt_law_of_pythagoras (a : ℕ → ℝ) (A : ℝ) (hA : ∀ p, |a p| �
   have hX0 : (0:ℝ) < X := by exact_mod_cast (by omega : 0 < X)
   have hl4 : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
   have hlX : 0 ≤ Real.log X := Real.log_natCast_nonneg X
-  have hE := symEnergy_le a A hA X
+  have hE := sym_energy_le a A hA X
   have key : (sym_sum a X)^2 ≤ (C * A^2 * Real.log 4) * ((X:ℝ)^((1:ℝ)/2 + ε))^2 * Real.log X := by
     have hpow : ((X:ℝ)^((1:ℝ)/2 + ε))^2 = (X:ℝ)^(2*ε) * X := by
       rw [← Real.rpow_natCast, ← Real.rpow_mul hX0.le, show ((1:ℝ)/2 + ε) * ((2:ℕ):ℝ) = 2*ε + 1 by push_cast; ring,
@@ -83996,7 +83996,7 @@ end PotenciasDePrimos
   [0, U] pasa de 0,99 (U = 100) a 72 (U = 400) y a 1,1·10⁵ (U = 800).
 -/
 
-namespace LandauPlancherel
+namespace landau_plancherel
 open Complex MeasureTheory
 
 /-- La oscilación pura e^{iγu}: un cero sobre la recta visto en la variable u = log X. -/
@@ -84331,7 +84331,7 @@ theorem mean_tendsto_on_line (c : ι → ℂ) (γ : ι → ℝ) (hγ : Function.
 
 end Cramer
 
-end LandauPlancherel
+end landau_plancherel
 
 /-! ## §66  K es finita a partir de la ley de conteo
 
@@ -84346,7 +84346,7 @@ end LandauPlancherel
   - summable_kern: el núcleo K_s(n, m) es sumable en ℤ × ℤ para s > ½.  Tras
     el cambio (n, m) ↦ (n, n − m) cada cota es un producto de dos series p.
   - bin_gap: redondear las ordenadas a enteros cuesta un factor 3.
-  - cramer_K_bounded: con |c_j| ≤ C₀/(1 + |b_j|) y a lo sumo B(1 + |n|)^{1−s}
+  - cramer_k_bounded: con |c_j| ≤ C₀/(1 + |b_j|) y a lo sumo B(1 + |n|)^{1−s}
     ceros por casilla, se tiene K ≤ 3·C₀²·B²·Σ K_s para TODA familia finita.
   - energy_uniform_from_counting: junto con cramer_uniform, en toda ventana
     de longitud ≥ 1 la energía media está a menos de 9·C₀²·B²·Σ K_s de
@@ -84364,7 +84364,7 @@ end LandauPlancherel
   es clásica y no está formalizada aquí.
 -/
 
-namespace CramerConteo
+namespace cramer_counting
 
 /-- Peso polinómico en ℤ: (1 + |n|)^{−q}. -/
 noncomputable def wt (q : ℝ) (n : ℤ) : ℝ := (1 + |(n : ℝ)|) ^ (-q)
@@ -84495,7 +84495,7 @@ theorem bin_gap (x y : ℝ) (n m : ℤ) (hx : |x - n| ≤ 1) (hy : |y - m| ≤ 1
     O(log n), que está por debajo de cualquier potencia positiva), entonces la constante de
     Cramér está acotada por 3·C₀²·B²·Σ_{ℤ×ℤ} K_s, la MISMA cota para toda familia finita:
     no depende de cuántos ceros se tomen ni de lo cerca que estén. -/
-theorem cramer_K_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem cramer_k_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
     (γ : ι → ℝ) (c : ι → ℂ) (b : ι → ℤ) {s C₀ B : ℝ} (hs : 1/2 < s) (hC₀ : 0 ≤ C₀) (hB : 0 ≤ B)
     (hbin : ∀ j, |γ j - b j| ≤ 1) (hc : ∀ j, ‖c j‖ ≤ C₀ * wt 1 (b j))
     (hcount : ∀ n : ℤ, ((Finset.univ.filter (fun j => b j = n)).card : ℝ)
@@ -84578,7 +84578,7 @@ theorem cramer_K_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
     _ = 3 * C₀ ^ 2 * B ^ 2 * ∑' p, kern s p := by ring
 
 /-- **Recta ⇒ energía acotada, uniforme en la truncación.**  Si las frecuencias son distintas
-    y cumplen las hipótesis de conteo de `cramer_K_bounded`, en toda ventana de longitud ≥ 1
+    y cumplen las hipótesis de conteo de `cramer_k_bounded`, en toda ventana de longitud ≥ 1
     la energía media de Σ c_j e^{iγ_j u} está a menos de 9·C₀²·B²·Σ K_s de Σ|c_j|².  La cota
     no depende del número de ceros ni de sus huecos. -/
 theorem energy_uniform_from_counting {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -84588,13 +84588,13 @@ theorem energy_uniform_from_counting {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hcount : ∀ n : ℤ, ((Finset.univ.filter (fun j => κ j = n)).card : ℝ)
       ≤ B * (1 + |(n : ℝ)|) ^ (1 - s))
     (a b : ℝ) (hab : 1 ≤ b - a) :
-    |(1 / (b - a)) * (∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2) - ∑ j, ‖c j‖ ^ 2|
+    |(1 / (b - a)) * (∫ u in a..b, ‖landau_plancherel.trig c γ u‖ ^ 2) - ∑ j, ‖c j‖ ^ 2|
       ≤ 9 * C₀ ^ 2 * B ^ 2 * ∑' p, kern s p := by
-  have h1 := LandauPlancherel.cramer_uniform c γ hγ a b hab
-  have h2 := cramer_K_bounded γ c κ hs hC₀ hB hbin hc hcount
+  have h1 := landau_plancherel.cramer_uniform c γ hγ a b hab
+  have h2 := cramer_k_bounded γ c κ hs hC₀ hB hbin hc hcount
   linarith
 
-end CramerConteo
+end cramer_counting
 
 /-! ## §67  The truncated explicit formula: the complete chain
 
@@ -84631,7 +84631,7 @@ end CramerConteo
     (Cifras con v19 corregido, §73; antes la década 10⁷–10⁸ daba 0,095 por un
     valor mal puesto en X = 10⁷.)
 -/
-namespace FormulaExplicita
+namespace explicit_formula
 open MeasureTheory
 
 /-- (p + q)² ≤ (1 + η)p² + (1 + 1/η)q² para η > 0. -/
@@ -84675,7 +84675,7 @@ theorem energy_le_of_close (E T : ℝ → ℂ) (a b η : ℝ) (hab : a < b) (hη
     Sea E(u) el error normalizado (ψ(X) − X)/√X con u = log X, y sea la ventana [a, b] con
     b − a ≥ 1.  Supongamos:
       (H1) ceros sobre la recta: la parte de los ceros es Σ c_j e^{iγ_j u} con γ_j reales;
-      (H2) la ley de conteo de cramer_K_bounded (C₀, B, s > ½);
+      (H2) la ley de conteo de cramer_k_bounded (C₀, B, s > ½);
       (H3) la amplitud: Σ|c_j|² ≤ V;
       (H4) la fórmula explícita truncada: media de |E − Σ c_j e^{iγ_j u}|² en la ventana ≤ ϱ².
     Entonces la energía media de E en la ventana es ≤ (1 + η)(V + 9C₀²B²ΣK_s) + (1 + 1/η)ϱ².
@@ -84684,33 +84684,33 @@ theorem energy_bounded_of_explicit_formula {ι : Type*} [Fintype ι] [DecidableE
     (γ : ι → ℝ) (c : ι → ℂ) (κ : ι → ℤ) {s C₀ B V ϱ η : ℝ}
     (hs : 1/2 < s) (hC₀ : 0 ≤ C₀) (hB : 0 ≤ B) (hη : 0 < η)
     (hγ : Function.Injective γ)
-    (hbin : ∀ j, |γ j - κ j| ≤ 1) (hc : ∀ j, ‖c j‖ ≤ C₀ * CramerConteo.wt 1 (κ j))
+    (hbin : ∀ j, |γ j - κ j| ≤ 1) (hc : ∀ j, ‖c j‖ ≤ C₀ * cramer_counting.wt 1 (κ j))
     (hcount : ∀ n : ℤ, ((Finset.univ.filter (fun j => κ j = n)).card : ℝ)
       ≤ B * (1 + |(n : ℝ)|) ^ (1 - s))
     (hV : ∑ j, ‖c j‖ ^ 2 ≤ V)
     (E : ℝ → ℂ) (a b : ℝ) (hab : 1 ≤ b - a)
     (hE : IntervalIntegrable (fun u => ‖E u‖ ^ 2) volume a b)
-    (hR : IntervalIntegrable (fun u => ‖E u - LandauPlancherel.trig c γ u‖ ^ 2) volume a b)
-    (hϱ : (1 / (b - a)) * ∫ u in a..b, ‖E u - LandauPlancherel.trig c γ u‖ ^ 2 ≤ ϱ ^ 2) :
+    (hR : IntervalIntegrable (fun u => ‖E u - landau_plancherel.trig c γ u‖ ^ 2) volume a b)
+    (hϱ : (1 / (b - a)) * ∫ u in a..b, ‖E u - landau_plancherel.trig c γ u‖ ^ 2 ≤ ϱ ^ 2) :
     (1 / (b - a)) * ∫ u in a..b, ‖E u‖ ^ 2
-      ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, CramerConteo.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
+      ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
   have hab' : a < b := by linarith
-  have hT : IntervalIntegrable (fun u => ‖LandauPlancherel.trig c γ u‖ ^ 2) volume a b :=
-    ((continuous_norm.comp (LandauPlancherel.continuous_trig c γ)).pow 2).intervalIntegrable a b
-  have h1 := energy_le_of_close E (LandauPlancherel.trig c γ) a b η hab' hη hE hT hR
-  have h2 := (abs_le.mp (CramerConteo.energy_uniform_from_counting γ c κ hs hC₀ hB hγ hbin hc
+  have hT : IntervalIntegrable (fun u => ‖landau_plancherel.trig c γ u‖ ^ 2) volume a b :=
+    ((continuous_norm.comp (landau_plancherel.continuous_trig c γ)).pow 2).intervalIntegrable a b
+  have h1 := energy_le_of_close E (landau_plancherel.trig c γ) a b η hab' hη hE hT hR
+  have h2 := (abs_le.mp (cramer_counting.energy_uniform_from_counting γ c κ hs hC₀ hB hγ hbin hc
     hcount a b hab)).2
   have hη1 : 0 ≤ 1 + η := by linarith
   have hη2 : 0 ≤ 1 + 1 / η := by positivity
-  have hm : (1 / (b - a)) * ∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2
-      ≤ V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, CramerConteo.kern s p := by linarith
+  have hm : (1 / (b - a)) * ∫ u in a..b, ‖landau_plancherel.trig c γ u‖ ^ 2
+      ≤ V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p := by linarith
   calc (1 / (b - a)) * ∫ u in a..b, ‖E u‖ ^ 2
-      ≤ (1 + η) * ((1 / (b - a)) * ∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2)
-        + (1 + 1 / η) * ((1 / (b - a)) * ∫ u in a..b, ‖E u - LandauPlancherel.trig c γ u‖ ^ 2) := h1
-    _ ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, CramerConteo.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
+      ≤ (1 + η) * ((1 / (b - a)) * ∫ u in a..b, ‖landau_plancherel.trig c γ u‖ ^ 2)
+        + (1 + 1 / η) * ((1 / (b - a)) * ∫ u in a..b, ‖E u - landau_plancherel.trig c γ u‖ ^ 2) := h1
+    _ ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
         gcongr
 
-end FormulaExplicita
+end explicit_formula
 
 /-! ## §68  The cyclotomic clock: N(Φ_n(φ)) and its two faces
 
@@ -84723,11 +84723,11 @@ end FormulaExplicita
   - mate_pow: el otro primo sobre p ve 1 − r = −r⁻¹, y (1 − r)^k = 1 ⇔
     r^k = (−1)^k.  Por eso un primo partido puede tener dos relojes, n impar
     y 2n.  El piso de §42 es el mcm de los dos.
-  - prod_Ncyc: ∏_{d∣n} N(Φ_d(φ)) = N(φⁿ − 1), que vale (−1)ⁿ + 1 − Lₙ
+  - prod_ncyc: ∏_{d∣n} N(Φ_d(φ)) = N(φⁿ − 1), que vale (−1)ⁿ + 1 − Lₙ
     (Npow_eq, lucas_eq, y Npow_eq_int, que es el enlace con norm_phi_pow de §41).
-  - log_Npow_bound: |log|N(φⁿ − 1)| − n·log φ| ≤ 4φ^{−n}.
+  - log_npow_bound: |log|N(φⁿ − 1)| − n·log φ| ≤ 4φ^{−n}.
   - sum_log_Ncyc: la torre por divisores, en logaritmos, es exacta.
-  - log_Ncyc_bound: cara arquimediana,
+  - log_ncyc_bound: cara arquimediana,
       |log|N(Φ_n(φ))| − φ(n)·log φ| ≤ 4φ²
     para todo n, por inversión de Möbius.
   - clock_sum_mertens: el reloj acumulado es Mertens,
@@ -84759,7 +84759,7 @@ end FormulaExplicita
     3,6·10⁻¹²; la correlación con −log φ·(M(N) + 2M(N/2)) es 0,964;
     máx |Σ err|/√N = 0,536 y máx |M(N)|/√N = 0,470.
 -/
-namespace RelojCiclotomico
+namespace cyclotomic_clock
 open Polynomial Real
 
 /-- La cara p-ádica, en cualquier cuerpo: una raíz r de x² − x − 1 es raíz de Φ_n si y solo
@@ -84776,7 +84776,7 @@ noncomputable def Ncyc (n : ℕ) : ℝ :=
   (cyclotomic n ℝ).eval goldenRatio * (cyclotomic n ℝ).eval goldenConj
 
 /-- **El reloj por divisores es exacto:** ∏_{d ∣ n} N(Φ_d(φ)) = N(φⁿ − 1). -/
-theorem prod_Ncyc {n : ℕ} (hn : 0 < n) : ∏ d ∈ n.divisors, Ncyc d = Npow n := by
+theorem prod_ncyc {n : ℕ} (hn : 0 < n) : ∏ d ∈ n.divisors, Ncyc d = Npow n := by
   have h := prod_cyclotomic_eq_X_pow_sub_one hn ℝ
   have e1 := congrArg (eval goldenRatio) h
   have e2 := congrArg (eval goldenConj) h
@@ -84813,7 +84813,7 @@ theorem Npow_eq_int (m : ℕ) :
   rw [Npow_eq, lucas_eq]
 
 /-- **La cara arquimediana del nivel n:** |log|N(φⁿ − 1)| − n·log φ| ≤ 4·φ^{−n}. -/
-theorem log_Npow_bound {n : ℕ} (hn : 1 ≤ n) :
+theorem log_npow_bound {n : ℕ} (hn : 1 ≤ n) :
     |Real.log |Npow n| - n * Real.log goldenRatio| ≤ 4 * (goldenRatio ^ n)⁻¹ := by
   have hφ := one_lt_goldenRatio
   have hφ0 := goldenRatio_pos
@@ -84883,7 +84883,7 @@ theorem Npow_ne_zero {n : ℕ} (hn : n ≠ 0) : Npow n ≠ 0 := by
   exact mul_ne_zero (by linarith) h4
 
 theorem Ncyc_ne_zero {d : ℕ} (hd : d ≠ 0) : Ncyc d ≠ 0 := by
-  have h := prod_Ncyc (Nat.pos_of_ne_zero hd)
+  have h := prod_ncyc (Nat.pos_of_ne_zero hd)
   have h0 := Npow_ne_zero hd
   rw [← h] at h0
   exact Finset.prod_ne_zero_iff.mp h0 d (Nat.mem_divisors_self d hd)
@@ -84891,7 +84891,7 @@ theorem Ncyc_ne_zero {d : ℕ} (hd : d ≠ 0) : Ncyc d ≠ 0 := by
 /-- La torre por reloj, en logaritmos: Σ_{d ∣ n} log|N(Φ_d(φ))| = log|N(φⁿ − 1)|. -/
 theorem sum_log_Ncyc {n : ℕ} (hn : 0 < n) :
     ∑ d ∈ n.divisors, Real.log |Ncyc d| = Real.log |Npow n| := by
-  rw [← prod_Ncyc hn, Finset.abs_prod, Real.log_prod]
+  rw [← prod_ncyc hn, Finset.abs_prod, Real.log_prod]
   intro d hd
   exact abs_ne_zero.mpr (Ncyc_ne_zero (Nat.pos_of_mem_divisors hd).ne')
 
@@ -84907,7 +84907,7 @@ theorem geom_gold : (1 - goldenRatio⁻¹)⁻¹ = goldenRatio ^ 2 := by
 
 /-- **Cada nivel del reloj pesa φ(n)·log φ, con error uniforme:**
     |log|N(Φ_n(φ))| − φ(n)·log φ| ≤ 4φ² para todo n ≥ 1 (inversión de Möbius sobre la torre). -/
-theorem log_Ncyc_bound {n : ℕ} (hn : 0 < n) :
+theorem log_ncyc_bound {n : ℕ} (hn : 0 < n) :
     |Real.log |Ncyc n| - (n.totient : ℝ) * Real.log goldenRatio| ≤ 4 * goldenRatio ^ 2 := by
   set f : ℕ → ℝ := fun d => Real.log |Ncyc d| - (d.totient : ℝ) * Real.log goldenRatio with hf
   set g : ℕ → ℝ := fun m => Real.log |Npow m| - (m : ℝ) * Real.log goldenRatio with hg
@@ -84936,7 +84936,7 @@ theorem log_Ncyc_bound {n : ℕ} (hn : 0 < n) :
         rw [zsmul_eq_mul, abs_mul]
         have hμ : |((ArithmeticFunction.moebius x.1 : ℤ) : ℝ)| ≤ 1 := by
           rw [← Int.cast_abs]; exact_mod_cast ArithmeticFunction.abs_moebius_le_one
-        have hb := log_Npow_bound h2
+        have hb := log_npow_bound h2
         calc |((ArithmeticFunction.moebius x.1 : ℤ) : ℝ)| * |g x.2| ≤ 1 * |g x.2| :=
               mul_le_mul_of_nonneg_right hμ (abs_nonneg _)
           _ ≤ 4 * (goldenRatio ^ x.2)⁻¹ := by rw [one_mul]; exact hb
@@ -85027,7 +85027,7 @@ theorem clock_sum_le_of_mertens {C θ : ℝ} (hC : 0 ≤ C) (hθ : 0 ≤ θ)
         have hd1 : 1 ≤ d := (Finset.mem_Ioc.mp hd).1
         rw [abs_mul]
         have h1 : |eps_t d| ≤ 4 * goldenRatio⁻¹ ^ d := by
-          rw [inv_pow]; exact log_Npow_bound hd1
+          rw [inv_pow]; exact log_npow_bound hd1
         have h2 : |mertens (N / d)| ≤ C * (N : ℝ) ^ θ := by
           refine (hM _).trans ?_
           gcongr
@@ -85054,7 +85054,7 @@ theorem mate_pow {K : Type*} [Field K] (r : K) (hr : r ^ 2 = r + 1) (k : ℕ) :
     have := mul_right_cancel₀ hne (hk.trans (one_mul _).symm)
     exact this
 
-end RelojCiclotomico
+end cyclotomic_clock
 
 /-! ## §69  From the clock to the size: the hyperbola c·i = N_p
 
@@ -85097,8 +85097,8 @@ end RelojCiclotomico
     escala √X: por eso hace falta la recta allí.
 -/
 
-namespace HiperbolaRelojTamano
-open RelojCiclotomico
+namespace hyperbola_clock_size
+open cyclotomic_clock
 
 /-- norm_phi_pow m (el entero de §41) es N(φ^{m+1} − 1) también como número real. -/
 theorem norm_phi_pow_real (m : ℕ) : ((norm_phi_pow m : ℤ) : ℝ) = Npow (m + 1) := by
@@ -85122,7 +85122,7 @@ theorem sum_log_le_log_phi (m X : ℕ) (hm : 1 ≤ m) :
     exact_mod_cast (Finset.mem_filter.mp hp).2.1.pos
   have hcast : (((norm_phi_pow m).natAbs : ℕ) : ℝ) = |Npow (m + 1)| := by
     rw [Nat.cast_natAbs, Int.cast_abs, norm_phi_pow_real]
-  have hb := (abs_le.mp (log_Npow_bound (n := m + 1) (by omega))).2
+  have hb := (abs_le.mp (log_npow_bound (n := m + 1) (by omega))).2
   calc Real.log (∏ p ∈ primes_phi_one m X, (p:ℝ))
       ≤ Real.log |Npow (m + 1)| := by
         apply Real.log_le_log hprod_pos
@@ -85185,7 +85185,7 @@ theorem tail_bound_phi_explicit (y X : ℕ) :
       _ = Real.goldenRatio ^ 2 := geom_gold
   rw [s1]; linarith
 
-end HiperbolaRelojTamano
+end hyperbola_clock_size
 
 /-! ## §70  Inside each column: the Mertens law of the clock and the tail law
 
@@ -85311,7 +85311,7 @@ end tail_law
   es menor del 4 % hasta j = 250 y del 8 % hasta j = 1000.
 -/
 
-namespace GeometriaDelPoligono
+namespace polygon_geometry
 open Finset
 
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
@@ -85360,7 +85360,7 @@ theorem card_large_index_le [IsCyclic G] (j : ℕ) :
     _ ≤ (Fintype.card G).divisors.card * Fintype.card G :=
         Nat.mul_le_mul_right _ (card_filter_le _ _)
 
-end GeometriaDelPoligono
+end polygon_geometry
 
 /-! ## §72  The deviation of the random vertex, layer by layer
 
@@ -85453,7 +85453,7 @@ end polygon_layers
     su forma base: 0,0386, 0,1059 y 0,0923.
 -/
 
-namespace ReduccionAlReloj
+namespace reduction_to_the_clock
 open MeasureTheory
 
 /-! Coeficientes de las familias como desviaciones de capa. -/
@@ -85569,7 +85569,7 @@ theorem layer_energy_iff_family (D : ℝ → ℝ) {q : ℝ} (hq : 0 < q) (B a b 
   · intro h; exact le_of_mul_le_mul_left h hq2
   · intro h; exact mul_le_mul_of_nonneg_left h hq2.le
 
-end ReduccionAlReloj
+end reduction_to_the_clock
 
 noncomputable section
 
@@ -85630,7 +85630,7 @@ theorem delta_idx_four_is_not_the_frequency :
    v₅ = 1, 2, 2, 2 en n = 4, 20, 100, 500.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-section RelojCiclotomico
+section cyclotomic_clock
 open Polynomial
 
 /-- **El reloj se parte en polinomios ciclotómicos:** φⁿ − 1 = Π_{d | n} Φ_d(φ). -/
@@ -85666,11 +85666,11 @@ theorem conductor_cyclotomic_norms {R : Type*} [CommRing R] (x : R) (hx : x ^ 2 
   · linear_combination (3 - x + x ^ 3 + 2 * x ^ 4 - 3 * x ^ 5 + x ^ 6) * hx
   · linear_combination (6 - x + 2 * x ^ 2 - 3 * x ^ 3 + 4 * x ^ 4 - 3 * x ^ 5 + x ^ 6) * hx
 
-end RelojCiclotomico
+end cyclotomic_clock
 
 end
 
-end W4Isometria
+end w4_isometry
 
 end W4IsometriaBlock
 
@@ -85685,27 +85685,27 @@ section ClosureClockBlock
 
   La forma de la ley que pide `conj:closure`, en dos pasos:
   1. Por niveles del reloj, un teorema.  φⁿ − 1 = Π_{d|n} Φ_d(φ)
-     (`W4Isometria.clock_cyclotomic_split`).  Un primo tiene reloj n si y solo
-     si la imagen de φ en él es raíz de Φ_n (`W4Isometria.clock_iff_cyclotomic_root`).
+     (`w4_isometry.clock_cyclotomic_split`).  Un primo tiene reloj n si y solo
+     si la imagen de φ en él es raíz de Φ_n (`w4_isometry.clock_iff_cyclotomic_root`).
      La fórmula del producto sobre N(Φ_n(φ)) pega el peso arquimediano
      φ(n)·log φ con los pesos p-ádicos de los primos de reloj n [C].
   2. Del reloj al tamaño, lo abierto.  Las capas del índice se leen con los
      símbolos de potencia de φ, de valores en raíces de la unidad
-     (`W4Isometria.split_layer_indicator`).  La energía de sus fases es del
-     tamaño de X (`W4Isometria.symEnergy_le`).  Lo abierto es que no se
-     acumulen a escala ½: `W4Isometria.UnifiedLaw60` para la familia.
+     (`w4_isometry.split_layer_indicator`).  La energía de sus fases es del
+     tamaño de X (`w4_isometry.sym_energy_le`).  Lo abierto es que no se
+     acumulen a escala ½: `w4_isometry.UnifiedLaw60` para la familia.
   `ExactClosureThroughClock` junta la forma con límite de la conjetura
   (`F1PaperClosure.ExactClosureAssembledLim`) con el paso 2.  Implica a
   `ExactClosureAssembledLim`, y es más fuerte cuando la familia no es vacía
   (con la familia vacía coincide con ella).  El paso 1 no está dentro del
   Prop: son los teoremas citados arriba.
-  Paso 2, precisado (§69–§74 de W4Isometria): en cada columna del reloj el tamaño de un
+  Paso 2, precisado (§69–§74 de w4_isometry): en cada columna del reloj el tamaño de un
   primo es su índice; los de índice > X^{3/4} pesan O(√X) sin hipótesis; el resto es el
   reparto de φ entre los vértices del n-gono de cada primo, y lo abierto es
   `ClockLayerEnergyBounded` (H1 en forma de reloj).
   La familia de símbolos es un parámetro: los símbolos de potencia de φ no
   están definidos en Lean como caracteres con valores en ℂ; su identidad
-  puntual en la capa 2 sí (`W4Isometria.even_index_indicator`).
+  puntual en la capa 2 sí (`w4_isometry.even_index_indicator`).
 ═══════════════════════════════════════════════════════════════════════════════
 -/
 
@@ -85718,7 +85718,7 @@ open F1PaperClosure F1PaperHyp
     paso del reloj al tamaño. -/
 def ExactClosureThroughClock (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E : envelope_inv)
     {ι : Type} (s : Finset ι) (ψ : ι → ℕ → ℂ) : Prop :=
-  ExactClosureAssembledLim Lf Z E ∧ W4Isometria.UnifiedLaw60 s ψ
+  ExactClosureAssembledLim Lf Z E ∧ w4_isometry.UnifiedLaw60 s ψ
 
 /-- **[P*] La forma por el reloj implica la forma con límite.** -/
 theorem assembled_lim_of_through_clock {Lf : ℂ → ℂ} {Z : l_zero_enumeration Lf}
@@ -85735,33 +85735,33 @@ theorem exact_closure_of_through_clock {Lf : ℂ → ℂ} {Z : l_zero_enumeratio
 
 /-- **[P*] El paso 1 es teorema:** el reloj se parte en polinomios ciclotómicos. -/
 theorem clock_step (n : ℕ) (hn : 0 < n) :
-    W4Isometria.phi ^ n - 1 =
-      ∏ d ∈ n.divisors, (Polynomial.cyclotomic d ℝ).eval W4Isometria.phi :=
-  W4Isometria.clock_cyclotomic_split n hn
+    w4_isometry.phi ^ n - 1 =
+      ∏ d ∈ n.divisors, (Polynomial.cyclotomic d ℝ).eval w4_isometry.phi :=
+  w4_isometry.clock_cyclotomic_split n hn
 
 /-- **[P*] W3 en la parte angular, por el reloj.**  Los ángulos de φ en los primos
     son raíces de la unidad (su orden es el reloj).  Con direcciones μ_i raíces de la
     unidad y pesos d_i ≥ 0, la forma de Toeplitz es real y ≥ 0 (la firma de W3 en la
     órbita) y la órbita está acotada por t₀ (W4).  No usa ceros.  La parte radial la
-    normaliza la torre (`normalized_M_satisfies_W4`), exacta en 2 y en 5 y en suma por
+    normaliza la torre (`normalized_m_satisfies_w4`), exacta en 2 y en 5 y en suma por
     niveles; del lado de los ceros, basta una cota de un lado (`line_from_bounded_pair`).
     Lo abierto es el último margen: el tamaño de cada primo uno por uno. -/
 theorem clock_angles_W3_W4 {n m : ℕ} (d : Fin n → ℝ) (μ : Fin n → ℂ) (N : Fin n → ℕ)
     (hN : ∀ i, 0 < N i) (hμ : ∀ i, μ i ^ N i = 1) (hd : ∀ i, 0 ≤ d i)
     (x : Fin m → ℂ) (k : ℕ) :
-    ((W4Isometria.toeplitz_form d μ x).im = 0 ∧ 0 ≤ (W4Isometria.toeplitz_form d μ x).re) ∧
-      ‖W4Isometria.orbit d μ k‖ ≤ ∑ i, d i :=
-  ⟨W4Isometria.structural_W3 d μ x hd,
-   W4Isometria.structural_W4 d μ hd
-     (fun i => W4Isometria.root_of_unity_on_circle (μ i) (N i) (hN i) (hμ i)) k⟩
+    ((w4_isometry.toeplitz_form d μ x).im = 0 ∧ 0 ≤ (w4_isometry.toeplitz_form d μ x).re) ∧
+      ‖w4_isometry.orbit d μ k‖ ≤ ∑ i, d i :=
+  ⟨w4_isometry.structural_W3 d μ x hd,
+   w4_isometry.structural_W4 d μ hd
+     (fun i => w4_isometry.root_of_unity_on_circle (μ i) (N i) (hN i) (hμ i)) k⟩
 
-/-- **[O] H1 en forma de reloj** (`W4Isometria` §74).  Para cada capa i de una familia
+/-- **[O] H1 en forma de reloj** (`w4_isometry` §74).  Para cada capa i de una familia
     finita, la desviación D_i del modelo del vértice al azar —φ repartido como un vértice
     uniforme del n-gono de cada primo—, escrita en la variable u = log X, tiene energía media
     acotada, con la misma cota, en toda ventana de longitud ≥ 1.  Las desviaciones se dan
     como funciones: su construcción desde los primos no está en Lean.  Las familias de
     nivel 80, 135 y F₂₀ son las capas 2, 3 y 5 multiplicadas por 4, 3 y 5
-    (`ReduccionAlReloj.level80_coeff_in`, `level80_coeff_out`; [N] para 135 y F₂₀). -/
+    (`reduction_to_the_clock.level80_coeff_in`, `level80_coeff_out`; [N] para 135 y F₂₀). -/
 def ClockLayerEnergyBounded {ι : Type*} (s : Finset ι) (D : ι → ℝ → ℝ) : Prop :=
   ∃ B : ℝ, ∀ i ∈ s, ∀ a b : ℝ, 1 ≤ b - a →
     (1 / (b - a)) * ∫ u in a..b, D i u ^ 2 ≤ B ^ 2
@@ -85778,7 +85778,7 @@ theorem family_energy_of_clock_layers {ι : Type*} (s : Finset ι) (D : ι → �
       (1 / (b - a)) * ∫ u in a..b, (∑ k ∈ s, c k * D k u) ^ 2 ≤ C := by
   obtain ⟨B, hB⟩ := h
   refine ⟨s.card * ∑ k ∈ s, c k ^ 2 * B ^ 2, fun a b hab => ?_⟩
-  exact W4Isometria.ReduccionAlReloj.energy_of_combination s D c (fun _ => B) a b
+  exact w4_isometry.reduction_to_the_clock.energy_of_combination s D c (fun _ => B) a b
     (by linarith) (fun k hk => hint a b k hk) (hE a b) (fun k hk => hB k hk a b hab)
 
 end F1PaperClosureClock
@@ -85795,17 +85795,17 @@ end ClosureClockBlock
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S1. MateSinG.lean  (session modules of 2026-11, compiled)
+-- BLOCK S1. mate_without_g.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section MateSinGBlock
 
 /-
-MateSinG.lean — Sprint 101. El gemelo (mate) no usa la realidad del carácter.
+mate_without_g.lean — Sprint 101. El gemelo (mate) no usa la realidad del carácter.
 Sin compilar [P*]. Entrada clásica [C]: la ecuación funcional de L(s, χ), que relaciona χ con χ̄.
 -/
 
-namespace MateSinG
+namespace mate_without_g
 open Complex
 
 /-- Si la ecuación funcional lleva los ceros de `f` a los de `g` por `s ↦ 1 - s`, y `f (conj s) = conj (g s)`
@@ -85836,7 +85836,7 @@ theorem mate_fixed_iff (ρ : ℂ) : 1 - (starRingEnd ℂ) ρ = ρ ↔ ρ.re = 1 
   · intro h
     apply Complex.ext <;> simp [h]
     norm_num
-end MateSinG
+end mate_without_g
 
 end MateSinGBlock
 
@@ -85893,7 +85893,7 @@ Un cero en la recta (γ real) da f̂(−γ) = conj f̂(γ) y aporta |f̂(γ)|² 
 Estado: [P*] escrito, sin compilar.
 -/
 
-namespace OrbitaLibre
+namespace free_orbit
 
 /-- **[P*] Re(AB) es diferencia de cuadrados: dos planos hiperbólicos.** -/
 theorem re_mul_two_planes (a₁ a₂ b₁ b₂ : ℝ) :
@@ -85916,12 +85916,12 @@ theorem odd_part (A : ℂ) : 4 * (A * (-A)).re = -(4 * A.re ^ 2 - 4 * A.im ^ 2) 
 theorem on_line_nonneg (A : ℂ) : 0 ≤ (A * (starRingEnd ℂ) A).re := by
   simp [Complex.mul_re]; nlinarith [sq_nonneg A.re, sq_nonneg A.im]
 
-end OrbitaLibre
+end free_orbit
 
 end OrbitaLibreEIndiceBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S4. ParidadesJuntas.lean  (session modules of 2026-11, compiled)
+-- BLOCK S4. parities_together.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ParidadesJuntasBlock
@@ -85940,7 +85940,7 @@ C·e^{δu}·cos(gu + θ) con C = |f̂(γ)f̂(−γ)| > 0, y los ceros de la rect
 Estado: [P*] escrito, sin compilar.
 -/
 
-namespace ParidadesJuntas
+namespace parities_together
 
 /-- **[P*] La parte de la otra paridad vale (t(0) − t(2a))/2.**  Con
     t0 = W(g, g) = W(f, f), c = W(g, J g) = t(2a)·ε, la parte (g − εJg)/2 tiene valor (t0 − ε c)/2.
@@ -85962,12 +85962,12 @@ theorem exceeds_of_unbounded (B E : ℝ → ℝ) (M t0 : ℝ) (hB : ∀ u, |B u|
   have := (abs_le.mp (hB u)).1
   linarith
 
-end ParidadesJuntas
+end parities_together
 
 end ParidadesJuntasBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S5. MedioPeriodo.lean  (session modules of 2026-11, compiled)
+-- BLOCK S5. half_period.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section MedioPeriodoBlock
@@ -85984,7 +85984,7 @@ Si W(f) = P + Q < 0, entonces V(π/g) < 0.  Aquí, el paso final, sobre números
 Estado: [P*] escrito, sin compilar.
 -/
 
-namespace MedioPeriodo
+namespace half_period
 
 /-- **[P*] El cierre.**  P ≥ 0 (parte de la recta), Q la parte de la órbita, P + Q < 0,
     Vr ≤ 4P (la recta en u = π/g) y Vq = (2 + 2cosh c)·Q (la órbita en u = π/g). -/
@@ -86006,25 +86006,25 @@ theorem orbit_factor (c : ℝ) : Complex.cos (Real.pi + c * Complex.I) = -Real.c
   rw [Complex.cos_add, Complex.cos_pi, Complex.sin_pi, Complex.cos_mul_I]
   simp [Complex.ofReal_cosh]
 
-end MedioPeriodo
+end half_period
 
 end MedioPeriodoBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S6. FibrasPorNivel.lean  (session modules of 2026-11, compiled)
+-- BLOCK S6. fibres_by_level.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section FibrasPorNivelBlock
 
 /-
-FibrasPorNivel.lean — sprint 94, la aritmetica de prop:fibres-levels (i).
-Estado P* (sin compilar: en el entorno de Claude no hay Lean). Compilar con: lake env lean FibrasPorNivel.lean
+fibres_by_level.lean — sprint 94, la aritmetica de prop:fibres-levels (i).
+Estado P* (sin compilar: en el entorno de Claude no hay Lean). Compilar con: lake env lean fibres_by_level.lean
 
 Un primo escindido de reloj n cumple n ∣ p - 1; uno inerte cumple n ∣ 2 (p + 1) y ¬ n ∣ p + 1
 (porque φ^(p+1) = N(φ) = -1). De ahi sale que fibra de G puede aparecer en cada tipo de nivel.
 -/
 
-namespace FibrasPorNivel
+namespace fibres_by_level
 
 /-- Escindido en un nivel multiplo de 4: `p ≡ 1 (mod 4)`, el nucleo de `G`. -/
 theorem split_level_four (p n : ℕ) (hp : 1 ≤ p) (h4 : 4 ∣ n) (hn : n ∣ p - 1) : p % 4 = 1 := by
@@ -86069,22 +86069,22 @@ theorem inert_not_at_five (p n : ℕ) (h5 : 5 ∣ n) (h : n ∣ 2 * (p + 1)) : p
   obtain ⟨k, hk⟩ := Dvd.dvd.trans h5 h
   omega
 
-end FibrasPorNivel
+end fibres_by_level
 
 end FibrasPorNivelBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S7. ObservablesDelNivel.lean  (session modules of 2026-11, compiled)
+-- BLOCK S7. observables_of_the_level.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ObservablesDelNivelBlock
 
 /-
-ObservablesDelNivel.lean — Sprint 104. Lo que un operador del nivel no separa, y el par que sí separa.
+observables_of_the_level.lean — Sprint 104. Lo que un operador del nivel no separa, y el par que sí separa.
 Sin compilar [P*]. Álgebra en un anillo cualquiera y en ℂ.
 -/
 
-namespace ObservablesDelNivel
+namespace observables_of_the_level
 
 /-- Si `U` conmuta con `H`, conmuta con toda combinación entera de potencias de `H`
 (el álgebra generada por `H`). -/
@@ -86112,22 +86112,22 @@ theorem zeta3_not_real : (Complex.exp (2 * Real.pi * Complex.I / 3)).im ≠ 0 :=
   apply ne_of_gt
   apply Real.sin_pos_of_pos_of_lt_pi <;> nlinarith [Real.pi_pos]
 
-end ObservablesDelNivel
+end observables_of_the_level
 
 end ObservablesDelNivelBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S8. EstructuraEnGUE.lean  (session modules of 2026-11, compiled)
+-- BLOCK S8. structure_in_gue.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section EstructuraEnGUEBlock
 
 /-
-EstructuraEnGUE.lean — Sprint 105. Autorreferencia y binario: dos problemas distintos; y lo que una simetría haría ver
+structure_in_gue.lean — Sprint 105. Autorreferencia y binario: dos problemas distintos; y lo que una simetría haría ver
 en el espectro. Sin compilar [P*].
 -/
 
-namespace EstructuraEnGUE
+namespace structure_in_gue
 open Matrix
 
 /-! ### 1. Lawvere's binary and the binary of symmetry -/
@@ -86190,26 +86190,26 @@ theorem antiunitary_sq_neg_one_no_fixed_ray {n : Type*} [Fintype n] [DecidableEq
     intro h; have := congrArg Complex.re h; simp at this; nlinarith [Complex.normSq_nonneg c]
   exact (smul_eq_zero.mp h3).resolve_left hne
 
-end EstructuraEnGUE
+end structure_in_gue
 
 end EstructuraEnGUEBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S9. IndiceComoDegeneracion.lean  (session modules of 2026-11, compiled)
+-- BLOCK S9. index_as_degeneration.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section IndiceComoDegeneracionBlock
 
 /-
-IndiceComoDegeneracion.lean — sprint 84, el paso combinatorio de prop:index-degeneracy (ii)-(iii).
-Estado P* (sin compilar). Compilar con: lake env lean IndiceComoDegeneracion.lean
+index_as_degeneration.lean — sprint 84, el paso combinatorio de prop:index-degeneracy (ii)-(iii).
+Estado P* (sin compilar). Compilar con: lake env lean index_as_degeneration.lean
 
 Se restringe una representacion del grupo ciclico Z/q (el toro) al subgrupo de orden e, con q = e*m:
 el caracter a de Z/q da la fase a mod e. Si todos los caracteres salen una vez, cada fase sale m veces;
 si el de orden 2 (a = q/2) sale dos veces o ninguna, su fase (q/2) mod e sale m+1 o m-1 veces.
 -/
 
-namespace IndiceComoDegeneracion
+namespace index_as_degeneration
 
 /-- Cuantos `a < q` tienen `a % e = j`: exactamente `m` si `q = e*m` y `j < e`. -/
 theorem count_residue (e m j : ℕ) (_he : 0 < e) (hj : j < e) :
@@ -86255,7 +86255,7 @@ theorem sigma_phase (e m : ℕ) (he : 0 < e) (hq : 2 ∣ e * m) :
         Nat.mod_eq_of_lt (by omega)]
     simp
 
-end IndiceComoDegeneracion
+end index_as_degeneration
 
 end IndiceComoDegeneracionBlock
 
@@ -86661,14 +86661,14 @@ end NivelesYOrientacion
 end NivelesYOrientacionBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S13. PeriodicasSol.lean  (session modules of 2026-11, compiled)
+-- BLOCK S13. periodic_solutions.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section PeriodicasSolBlock
 
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
-  PeriodicasSol.lean — las órbitas periódicas de la 3-variedad X = T²_M como nudos,
+  periodic_solutions.lean — las órbitas periódicas de la 3-variedad X = T²_M como nudos,
   y cómo se ven módulo p: la 3-variedad en lo p-ádico.
 ═══════════════════════════════════════════════════════════════════════════════
 
@@ -86712,7 +86712,7 @@ section PeriodicasSolBlock
 
 set_option maxRecDepth 100000
 
-namespace PeriodicasSol
+namespace periodic_solutions
 
 /-! ## §1  Lefschetz -/
 
@@ -86834,29 +86834,29 @@ def wall_law : Prop :=
     (En todo piso: `pisano_five_pow` del corpus.) -/
 theorem five_tower : pisano_is 5 20 ∧ pisano_is 25 100 := by decide
 
-end PeriodicasSol
+end periodic_solutions
 
 end PeriodicasSolBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S15. DosCarasFibonacci.lean  (session modules of 2026-11, compiled)
+-- BLOCK S15. fibonacci_two_faces.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section DosCarasFibonacciBlock
 
 /-
-DosCarasFibonacci.lean — Sprint 109/111. Las dos caras de la dinámica de Fibonacci:
+fibonacci_two_faces.lean — Sprint 109/111. Las dos caras de la dinámica de Fibonacci:
 periódica en la torsión del toro, sin periodo en los caracteres.
 -/
 
-namespace DosCarasFibonacci
+namespace fibonacci_two_faces
 open Matrix
 
 /-- La matriz de Fibonacci sobre un anillo conmutativo. -/
 def M (R : Type*) [CommRing R] : Matrix (Fin 2) (Fin 2) R := !![0, 1; 1, 1]
 
 /-- Las potencias de `M` llevan los números de Fibonacci. -/
-theorem M_pow (R : Type*) [CommRing R] (n : ℕ) :
+theorem m_pow (R : Type*) [CommRing R] (n : ℕ) :
     M R ^ (n + 1) = !![(Nat.fib n : R), (Nat.fib (n + 1) : R); (Nat.fib (n + 1) : R), (Nat.fib (n + 2) : R)] := by
   induction n with
   | zero => simp [M]
@@ -86873,7 +86873,7 @@ theorem M_pow (R : Type*) [CommRing R] (n : ℕ) :
 es decir, cuando `φ^(n+1) = F_n + F_{n+1} φ = 1`: el periodo de `M` es el orden de `φ`. -/
 theorem period_iff (R : Type*) [CommRing R] (n : ℕ) :
     M R ^ (n + 1) = 1 ↔ (Nat.fib (n + 1) : R) = 0 ∧ (Nat.fib n : R) = 1 := by
-  rw [M_pow]
+  rw [m_pow]
   constructor
   · intro h
     have h01 := congrFun (congrFun h 0) 1
@@ -86912,7 +86912,7 @@ theorem cassini (n : ℕ) :
 
 /-- `det (M^(n+1) - 1) ≠ 0` sobre `ℤ`: `M` no tiene vector periódico. -/
 theorem det_pow_sub_one_ne_zero (n : ℕ) : (M ℤ ^ (n + 1) - 1).det ≠ 0 := by
-  rw [M_pow]
+  rw [m_pow]
   have hdet : (!![(Nat.fib n : ℤ), (Nat.fib (n + 1) : ℤ); (Nat.fib (n + 1) : ℤ), (Nat.fib (n + 2) : ℤ)] - 1).det
       = ((Nat.fib n : ℤ) * Nat.fib (n + 2) - (Nat.fib (n + 1) : ℤ) ^ 2) - Nat.fib n - Nat.fib (n + 2) + 1 := by
     simp [Matrix.det_fin_two]; ring
@@ -86962,23 +86962,23 @@ theorem periodic_is_torsion (a b c d k l : ℤ) (x y : ℝ)
   · linear_combination (d : ℝ) * h1 - (b : ℝ) * h2
   · linear_combination (a : ℝ) * h2 - (c : ℝ) * h1
 
-end DosCarasFibonacci
+end fibonacci_two_faces
 
 end DosCarasFibonacciBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S16. FibraYReloj.lean  (session modules of 2026-11, compiled)
+-- BLOCK S16. fibre_and_clock.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section FibraYRelojBlock
 
 /-
-FibraYReloj.lean — Sprint 111. La fibra μ₆ = ℤ/3 × ℤ/2: el paso de la cubierta D, el operador Y = 2 Ω̂ W
+fibre_and_clock.lean — Sprint 111. La fibra μ₆ = ℤ/3 × ℤ/2: el paso de la cubierta D, el operador Y = 2 Ω̂ W
 y su relación de Weyl; Y separa la fibra; det(M - 1) = -1.
 La fibra se indexa por `Fin 3 × Fin 2` (= ℤ/3 × ℤ/2, con la suma módulo 3 y módulo 2).
 -/
 
-namespace FibraYReloj
+namespace fibre_and_clock
 open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
@@ -87032,7 +87032,7 @@ theorem deck_weyl (ζ : ℂ) (hζ : ζ ^ 3 = 1) :
   weyl_relation deck (y_diag ζ) (-ζ) (y_diag_deck ζ hζ)
 
 /-- `det (M - 1) = -1`: el primer factor de la abelianización del toro de aplicación se anula. -/
-theorem det_M_sub_one : ((!![0, 1; 1, 1] : Matrix (Fin 2) (Fin 2) ℤ) - 1).det = -1 := by
+theorem det_m_sub_one : ((!![0, 1; 1, 1] : Matrix (Fin 2) (Fin 2) ℤ) - 1).det = -1 := by
   simp [Matrix.det_fin_two]
 
 /-- El cubo de la diagonal de `Y` lee la orientación. -/
@@ -87077,21 +87077,21 @@ theorem y_diag_injective (ζ : ℂ) (hζ : ζ ^ 3 = 1) (h1 : ζ ≠ 1) : Functio
     fin_cases e <;> fin_cases e' <;> simp [sign] <;> norm_num
   rw [hk, he]
 
-end FibraYReloj
+end fibre_and_clock
 
 end FibraYRelojBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S17. PasosDelTexto.lean  (session modules of 2026-11, compiled)
+-- BLOCK S17. steps_of_the_text.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section PasosDelTextoBlock
 
 /-
-PasosDelTexto.lean — Sprint 112. Pasos que el artículo daba como probados en el texto (nivel T).
+steps_of_the_text.lean — Sprint 112. Pasos que el artículo daba como probados en el texto (nivel T).
 -/
 
-namespace PasosDelTexto
+namespace steps_of_the_text
 
 /-! ## What the class fixes of the angular part -/
 
@@ -87384,18 +87384,18 @@ theorem fib_four_mul_mod_five (m : ℕ) :
       have : (9 : ZMod 5) = -1 := by decide
       rw [this]; ring
 
-end PasosDelTexto
+end steps_of_the_text
 
 end PasosDelTextoBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S18. FrobeniusUnico.lean  (session modules of 2026-11, compiled)
+-- BLOCK S18. frobenius_unique.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section FrobeniusUnicoBlock
 
 /-
-FrobeniusUnico.lean — Sprint 114, bloque 1.
+frobenius_unique.lean — Sprint 114, bloque 1.
 El levantamiento de Frobenius de ℤ[φ] en cada primo p ≠ 5, definido por su
 congruencia y no por el carácter: existe, es único, y es la identidad o la
 conjugación según que X² − X − 1 tenga o no raíz módulo p.  El signo de ese
@@ -87409,7 +87409,7 @@ open Polynomial
 
 set_option linter.style.longLine false
 
-namespace FrobeniusUnico
+namespace frobenius_unique
 
 /-! ## 1. The quadratic ring R[ω], ω² = ω + 1, in coordinates a + bω -/
 
@@ -88018,20 +88018,20 @@ theorem lambda_structure_away_from_five :
   ⟨fun _ hp hp5 a => frob_congruence hp hp5 a, frob_commute,
    fun _ψ hψ p hp hp5 => frob_unique hp _ (hψ p hp hp5) _ (frob_congruence hp hp5)⟩
 
-end FrobeniusUnico
+end frobenius_unique
 
 end FrobeniusUnicoBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S19. UnOperador  (sprint 118): the one operator 𝒪 = H·Y on ℓ²(𝒥)
+-- BLOCK S19. one_operator  (sprint 118): the one operator 𝒪 = H·Y on ℓ²(𝒥)
 -- its spectrum m₀φ^σ·ζ₃^k·(−1)^ε is simple; its modulus is the tower form H,
--- its phase is Y; Y³ = W and Y⁴ = 2Ω̂ (FibraYReloj.y_diag_pow_three, y_diag_pow_four).
+-- its phase is Y; Y³ = W and Y⁴ = 2Ω̂ (fibre_and_clock.y_diag_pow_three, y_diag_pow_four).
 -- ════════════════════════════════════════════════════════════════════════════
 
 section UnOperadorBlock
 
-namespace UnOperador
-open FibraYReloj
+namespace one_operator
+open fibre_and_clock
 
 theorem norm_one_C : ‖(1 : ℂ)‖ = 1 := by
   have h := Complex.norm_real 1
@@ -88100,18 +88100,18 @@ theorem forms_from_spec (m₀ φ : ℝ) (hm : 0 < m₀) (hφ : 0 < φ) (ζ : ℂ
     y_diag ζ p.2 ^ 4 = colour ζ p.2.1 :=
   ⟨norm_spec m₀ φ hm hφ ζ hζ p, y_diag_pow_three ζ hζ p.2, y_diag_pow_four ζ hζ p.2⟩
 
-end UnOperador
+end one_operator
 
 end UnOperadorBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S20. RelojTres  (sprint 119): when the clock has a factor 3,
+-- BLOCK S20. clock_three  (sprint 119): when the clock has a factor 3,
 -- and the class 9 of ker G on μ₅.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section RelojTresBlock
 
-namespace RelojTres
+namespace clock_three
 
 /-- **The 3-part of an order.**  If `x ^ (3^k * m) = 1` with `3 ∤ m`, then the order
     of `x` is prime to `3` exactly when `x ^ m = 1`. -/
@@ -88146,19 +88146,19 @@ theorem classes_that_conjugate :
     (13 : ZMod 5) = 3 ∧ (17 : ZMod 5) = 2 ∧ (3 : ZMod 5) = 3 ∧ (7 : ZMod 5) = 2 := by
   decide
 
-end RelojTres
+end clock_three
 
 end RelojTresBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S21. LadoAnalitico  (sprint 120): the Euler product as a colimit of
+-- BLOCK S21. analytic_side  (sprint 120): the Euler product as a colimit of
 -- coefficient systems; the norm obstruction to a contractive evaluation; the two
 -- spectral data.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section LadoAnaliticoBlock
 
-namespace LadoAnalitico
+namespace analytic_side
 
 /-- The positive integers whose prime factors lie in `S`. -/
 def Nset (S : Finset ℕ) : Set ℕ := {n | n ≠ 0 ∧ n.primeFactors ⊆ S}
@@ -88222,17 +88222,17 @@ theorem spectral_datum_below_one (σ μ : ℝ) (h : σ + μ = 2 ∧ σ * μ = 3 
   · exact h'
   · exfalso; linarith [h'.2]
 
-end LadoAnalitico
+end analytic_side
 
 end LadoAnaliticoBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S22. ZetaPentagonal  (sprint 120): ζ(s) at the five points a/5.
+-- BLOCK S22. zeta_pentagonal  (sprint 120): ζ(s) at the five points a/5.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ZetaPentagonalBlock
 
-namespace ZetaPentagonal
+namespace zeta_pentagonal
 open Complex HurwitzZeta
 open scoped LSeries.notation
 
@@ -88273,18 +88273,18 @@ theorem riemann_zeta_pentagonal_points {s : ℂ} (hs : 1 < s.re) :
   push_cast
   ring_nf
 
-end ZetaPentagonal
+end zeta_pentagonal
 
 end ZetaPentagonalBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S23. AlcanceZeta  (sprint 121): RH and GRH(χ₅) give RH for the zeros of
+-- BLOCK S23. zeta_scope  (sprint 121): RH and GRH(χ₅) give RH for the zeros of
 -- ζ · L(·, χ₅), the Dedekind zeta function of ℚ(√5), in the critical strip.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section AlcanceZetaBlock
 
-namespace AlcanceZeta
+namespace zeta_scope
 open F1PCFUnified
 
 /-- RH for `ζ`, as a statement. -/
@@ -88312,19 +88312,19 @@ theorem dedekind_strip_zeros_on_line (hζ : riemann_zeta_zeros_on_line)
       exact lt_irrefl _ h1
   · exact hL 5 chi5_D s h0 h1 h
 
-end AlcanceZeta
+end zeta_scope
 
 end AlcanceZetaBlock
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S24. TodoEnLean (sprint 122): the steps of sprints 118–121 that were
+-- BLOCK S24. all_in_lean (sprint 122): the steps of sprints 118–121 that were
 -- stated in the text only, now in Lean.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section TodoEnLeanBlock
 
-namespace TodoEnLean
-open Matrix FibraYReloj UnOperador
+namespace all_in_lean
+open Matrix fibre_and_clock one_operator
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -88432,13 +88432,13 @@ theorem modulus_deck_invariant (m₀ φ : ℝ) (hm : 0 < m₀) (hφ : 0 < φ) (�
     ‖spec m₀ φ ζ (σ, deck x)‖ = ‖spec m₀ φ ζ (σ, x)‖ := by
   rw [norm_spec m₀ φ hm hφ ζ hζ, norm_spec m₀ φ hm hφ ζ hζ]
 
-end TodoEnLean
+end all_in_lean
 
 end TodoEnLeanBlock
 
 section TodoEnLeanBlockB
 
-namespace TodoEnLean
+namespace all_in_lean
 open scoped LSeries.notation
 open Filter Topology
 
@@ -88458,13 +88458,13 @@ def gam (p : (Fin 2 → ℤ) × ℤ) : (Fin 2 → ℤ) × ℤ := (Mz.mulVec p.1,
 def gam6 (p : (Fin 2 → ℤ) × ℤ) : (Fin 2 → ℤ) × ℤ := ((Mz ^ 6).mulVec p.1, p.2 - 6)
 
 /-- **`D` covers the identity of `X`:** `γ ∘ D = id`. -/
-theorem gam_Dstep (p : (Fin 2 → ℤ) × ℤ) : gam (Dstep p) = p := by
+theorem gam_dstep (p : (Fin 2 → ℤ) × ℤ) : gam (Dstep p) = p := by
   obtain ⟨x, t⟩ := p
   simp only [gam, Dstep, Matrix.mulVec_mulVec, Mz_inv.2, Matrix.one_mulVec]
   ext <;> simp
 
 /-- **`D⁶` is an identification of `X₆`:** `γ₆ ∘ D⁶ = id`. -/
-theorem gam6_Dstep6 (p : (Fin 2 → ℤ) × ℤ) : gam6 (Dstep^[6] p) = p := by
+theorem gam6_dstep6 (p : (Fin 2 → ℤ) × ℤ) : gam6 (Dstep^[6] p) = p := by
   obtain ⟨x, t⟩ := p
   have hcomm : Commute Mz Mzinv := by
     change Mz * Mzinv = Mzinv * Mz; rw [Mz_inv.1, Mz_inv.2]
@@ -88480,7 +88480,7 @@ theorem gam6_Dstep6 (p : (Fin 2 → ℤ) × ℤ) : gam6 (Dstep^[6] p) = p := by
   · simp; ring
 
 /-- **`D` commutes with `γ₆`,** so it descends to `X₆`. -/
-theorem Dstep_gam6 (p : (Fin 2 → ℤ) × ℤ) : Dstep (gam6 p) = gam6 (Dstep p) := by
+theorem dstep_gam6 (p : (Fin 2 → ℤ) × ℤ) : Dstep (gam6 p) = gam6 (Dstep p) := by
   obtain ⟨x, t⟩ := p
   have hc : Mzinv * Mz ^ 6 = Mz ^ 6 * Mzinv := by
     have h1 : Commute Mzinv Mz := by
@@ -88492,7 +88492,7 @@ theorem Dstep_gam6 (p : (Fin 2 → ℤ) × ℤ) : Dstep (gam6 p) = gam6 (Dstep p
 
 /-- **`Dᵏ` shifts the base by `k`;** the identifications of `X₆` shift it by multiples of
     six, so `Dᵏ` is not an identification for `0 < k < 6`. -/
-theorem Dstep_iter_shift (k : ℕ) (p : (Fin 2 → ℤ) × ℤ) : (Dstep^[k] p).2 = p.2 + k := by
+theorem dstep_iter_shift (k : ℕ) (p : (Fin 2 → ℤ) × ℤ) : (Dstep^[k] p).2 = p.2 + k := by
   induction k generalizing p with
   | zero => simp
   | succ k ih =>
@@ -88578,12 +88578,12 @@ theorem witness_47 : 47 % 5 = 2 ∧ 47 % 3 = 2 ∧ Nat.fib 32 % 47 = 0 ∧ Nat.f
 theorem witness_139 : 139 % 5 = 4 ∧ 139 % 3 = 1 ∧ Nat.fib 46 % 139 = 0 ∧ Nat.fib 45 % 139 = 1 := by
   decide
 
-end TodoEnLean
+end all_in_lean
 
 end TodoEnLeanBlockB
 
 section TodoEnLeanBlockC
-namespace TodoEnLean
+namespace all_in_lean
 open scoped LSeries.notation
 open Filter Topology
 
@@ -88602,23 +88602,23 @@ theorem zeta_k_tendsto_one {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) 
     exact LSeries_one_eq_riemannZeta (by simpa using hx)
   simpa using hz'.mul hL
 
-end TodoEnLean
+end all_in_lean
 end TodoEnLeanBlockC
 
 -- =====================================================================
--- BLOCK S25. ComponentesInvoluciones (sprint 123): the three components P, C, F of Ω̂
+-- BLOCK S25. components_involutions (sprint 123): the three components P, C, F of Ω̂
 -- are the three non-identity elements σ, τ, στ of the Klein group, each an involution.
 -- Proves the identification that the corpus took as the hypothesis
 -- `components_are_involutions` of `operator_is_made_of_the_group`.
 -- =====================================================================
 
 section ComponentesInvolucionesBlock
-/-! S25 · ComponentesInvoluciones
+/-! S25 · components_involutions
 The Klein group generated by `σ s = 1 - s` and `τ s = conj s` on `ℂ` has exactly three
 non-identity elements, each an involution; indexing the three components `P, C, F` of `Ω̂`
 by `Fin 3`, the assignment `![σ, τ, σ ∘ τ]` is injective and lands on those three elements.
 -/
-namespace ComponentesInvoluciones
+namespace components_involutions
 
 open Complex
 
@@ -88685,7 +88685,7 @@ theorem components_are_the_involutions :
     (∀ g : ℂ → ℂ, (g = id ∨ g = sig ∨ g = tau ∨ g = sig ∘ tau) → g ≠ id → ∃ i, comp i = g) :=
   ⟨comp_injective, comp_involution, comp_ne_id, nonidentity_is_component⟩
 
-end ComponentesInvoluciones
+end components_involutions
 end ComponentesInvolucionesBlock
 
 
@@ -88870,7 +88870,7 @@ end OZTraidosBlock
 -- BLOCK S27. OZCierres  (sprints 127 and 128): closures of open problems of OZ.
 -- Compiled standalone with Lean 4.36.0-rc2 and Mathlib a8754b18; no sorry, no axiom,
 -- no native_decide; axioms [propext, Classical.choice, Quot.sound].
--- Uses PasosDelTexto.algebraic_scale (block S17 of this file); pi transcendental is a hypothesis.
+-- Uses steps_of_the_text.algebraic_scale (block S17 of this file); pi transcendental is a hypothesis.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section OZCierresBlock
@@ -88888,7 +88888,7 @@ theorem sqrt5_is_algebraic : IsAlgebraic ℚ (√5 : ℝ) := by
 /-- **The even values.**  If `L = √5 π^{2k} r` with `r ∈ ℚ` and `L ≠ 0` (the form of
 `L(2k, χ₅)`), and `π` is transcendental, then `L` is transcendental, and so is the
 polylogarithmic sum `S = √5 L = Σ χ₅(a) Li_{2k}(ζ₅^a)`.  The algebraic factor is removed by
-the corpus lemma `PasosDelTexto.algebraic_scale`. -/
+the corpus lemma `steps_of_the_text.algebraic_scale`. -/
 theorem even_value_transcendental (L S : ℝ) (k : ℕ) (hk : 0 < k) (r : ℚ)
     (hL : L = √5 * π ^ (2 * k) * r) (hL0 : L ≠ 0) (hS : S = √5 * L)
     (hπ : Transcendental ℚ π) : Transcendental ℚ L ∧ Transcendental ℚ S := by
@@ -88907,13 +88907,13 @@ theorem even_value_transcendental (L S : ℝ) (k : ℕ) (hk : 0 < k) (r : ℚ)
   · have hform : L = ((√5 : ℝ) * r) * π ^ (2 * k) := by rw [hL]; ring
     rw [hform]
     intro hA
-    exact hpow ((PasosDelTexto.algebraic_scale _ _ hc1 (mul_ne_zero hs hr)).mpr hA)
+    exact hpow ((steps_of_the_text.algebraic_scale _ _ hc1 (mul_ne_zero hs hr)).mpr hA)
   · have hform : S = ((5 : ℝ) * r) * π ^ (2 * k) := by
       rw [hS, hL]
       linear_combination (π ^ (2 * k) * (r : ℝ)) * h5
     rw [hform]
     intro hA
-    exact hpow ((PasosDelTexto.algebraic_scale _ _ hc2 (mul_ne_zero (by norm_num) hr)).mpr hA)
+    exact hpow ((steps_of_the_text.algebraic_scale _ _ hc2 (mul_ne_zero (by norm_num) hr)).mpr hA)
 
 /-- **The period from the `χ₅`-fibre of `G`.**  With `L₁ √5 = 2 log φ` (the anchor, `L(1, χ₅)`)
 and `L₋₂₀ √5 = π` (`L(1, χ₄χ₅) = π/√5`, the class-number formula of `ℚ(√-5)`),
