@@ -77,8 +77,6 @@ Ids carried by `N` marks: **48 ids over 36 distinct**.
 - `F1Lawvere.ψ\_fixes\_int` ×1
 - `F1\_descends\_to\_Galois` ×1
 - `F1\_spectra\_anchor\_G\_bridge` ×1
-- `FrobeniusUnico.Q.σ` ×1
-- `FrobeniusUnico.Q.σ\_ω` ×1
 - `G` ×1
 - `GDS\_gives\_routeB` ×1
 - `G\_AB\_pcf` ×1
@@ -108,6 +106,8 @@ Ids carried by `N` marks: **48 ids over 36 distinct**.
 - `det\_M\_sq` ×1
 - `discBound\_discharged\_high` ×1
 - `disc\_K\_is\_conductor\_squared` ×1
+- `endo\_on\_ω` ×1
+- `eps\_ne\_zero'` ×1
 - … 49 further distinct ids
 
 `pending(D7)` markers:

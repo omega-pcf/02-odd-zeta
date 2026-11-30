@@ -1066,7 +1066,7 @@ $\gamma_\rho=(\rho-\tfrac12)/i$, since $h(\gamma)=\hat f(\gamma)\hat f(-\gamma)$
     $Q\ge0$ on every window, and the dichotomy $2/4$ of \cref{prop:orbits} is the dichotomy $0/2$ of the index.
 \end{enumerate}
 
-\witness[OrbitaLibre.quadruple\_form, OrbitaLibre.even\_part, OrbitaLibre.odd\_part, OrbitaLibre.on\_line\_nonneg]{P}
+\witness[free\_orbit.quadruple\_form, free\_orbit.even\_part, free\_orbit.odd\_part, free\_orbit.on\_line\_nonneg]{P}
 \end{proposition}
 \begin{proof}
 The algebra of $4\Re(AB)$ with $A=\hat f(\gamma)$, $B=\hat f(-\gamma)$: $B=A$ on even functions and $B=-A$ on
@@ -1097,7 +1097,7 @@ $M$ has eigenvalues $\golden$ and $-1/\golden$, its
 traces $L_k$ fail the bound ($L_2=3>L_0=2$), and with the
 modulus removed the eigenvalues are $\pm1$ and the bound
 holds
-(\witness[W4Isometria.golden\_torus\_fails\_W4, W4Isometria.normalized\_M\_satisfies\_W4]{P}); at $2$ the modulus is exactly
+(\witness[w4\_isometry.golden\_torus\_fails\_w4, w4\_isometry.normalized\_m\_satisfies\_w4]{P}); at $2$ the modulus is exactly
 $|2|_2=\tfrac12=\golden^{-\lng}$
 (\cref{prop:omega-two-adic}); at $5$ the principal unit
 has exactly the half valuation
@@ -1110,7 +1110,7 @@ $r(\rho)\,r(1-\rho)=1$ is proved
 (\cref{prop:two-halves}), so that a bound on one side
 suffices, since a pair in which neither member expands
 lies on the line
-(\witness[W4Isometria.line\_from\_bounded\_pair]{P}).  What stays open in the radial part is the
+(\witness[w4\_isometry.line\_from\_bounded\_pair]{P}).  What stays open in the radial part is the
 last margin: the size of each prime one by one, and on
 the zero side $t=2$ exactly.
 What the line requires, in this language, is that the boost does not reach the zero side:
@@ -1291,8 +1291,8 @@ $\mathcal E(X)=\sum_{p\leq X}a_p^2\log^2p$.
     the scale of \textup{(iii)}, read from the primes, and the modulus of the terms of the zeros
     agree exactly on the line.
 \end{enumerate}
-{\raggedright the items (i), (ii, the bound), (iii) and (iv) are proved in Lean (\witness[W4Isometria.geom\_sum\_root\_of\_unity, W4Isometria.split\_layer\_indicator, W4Isometria.symEnergy\_le, W4Isometria.sqrt\_law\_of\_pythagoras, W4Isometria.spec\_lam\_on\_circle\_iff]{P}); the hypothesis of (iii),
-\code{W4Isometria.PythagorasLaw}, open; the limit in (ii) by Schur orthogonality in the
+{\raggedright the items (i), (ii, the bound), (iii) and (iv) are proved in Lean (\witness[w4\_isometry.geom\_sum\_root\_of\_unity, w4\_isometry.split\_layer\_indicator, w4\_isometry.sym\_energy\_le, w4\_isometry.sqrt\_law\_of\_pythagoras, w4\_isometry.spec\_lam\_on\_circle\_iff]{P}); the hypothesis of (iii),
+\code{w4\_isometry.PythagorasLaw}, open; the limit in (ii) by Schur orthogonality in the
 Galois group and Chebotarev, measured $0.993$, $0.998$ and $1.000$ up to $10^6$, and
 $\Sigma(X)^2<\mathcal E(X)$ at every scale measured (\code{v12\_pitagoras\_raiz\_X.py} \witness[\testref{test\_pythagoras\_inequality\_holds\_at\_every\_measured\_scale}]{N}).  From the primes up to $10^6$, the
 exponent $\nu$ that best fits $\Sigma(X)\approx X^\nu R(X)$, with $R$ written with the computed
@@ -1344,7 +1344,7 @@ Let $Z(u)=\sum_jc_je^{i\gamma_ju}$, $u=\log X$, with finitely many distinct real
     $\beta-\tfrac12=\delta>0$ puts on its own term has mean above $1$ on every window
     $[u_0,u_1]\subset[0,\infty)$.
 \end{enumerate}
-{\raggedright the items (i), (ii), (iii) and (iv) are proved in Lean (\witness[W4Isometria.LandauPlancherel.cramer\_uniform, W4Isometria.LandauPlancherel.mean\_tendsto\_on\_line, W4Isometria.CramerConteo.cramer\_K\_bounded, W4Isometria.FormulaExplicita.energy\_bounded\_of\_explicit\_formula, W4Isometria.LandauPlancherel.offline\_energy\_unbounded, W4Isometria.off\_line\_excess\_pos]{P}).  With $c_j=1/\rho_j$ and
+{\raggedright the items (i), (ii), (iii) and (iv) are proved in Lean (\witness[w4\_isometry.landau\_plancherel.cramer\_uniform, w4\_isometry.landau\_plancherel.mean\_tendsto\_on\_line, w4\_isometry.cramer\_counting.cramer\_k\_bounded, w4\_isometry.explicit\_formula.energy\_bounded\_of\_explicit\_formula, w4\_isometry.landau\_plancherel.offline\_energy\_unbounded, w4\_isometry.off\_line\_excess\_pos]{P}).  With $c_j=1/\rho_j$ and
 $V=2\Re\,(\Lambda'/\Lambda)(1,\chiv)$, the logarithmic derivative of the completed $L$-function at $1$, (iii) bounds the energy of the normalised error of the explicit
 formula given the line, the counting law of Riemann--von Mangoldt and the truncated explicit
 formula; the last two are classical\ and not formalised here, and the line is the
@@ -1455,12 +1455,12 @@ statement.  The first is proved
 (\cref{prop:clock-cyclotomic}).  In the second the
 energy is proved (\cref{prop:sqrt-x}) and the scale is
 open: if each power-residue symbol of a finite family is
-at scale $\tfrac12$ (\code{W4Isometria.UnifiedLaw60})
+at scale $\tfrac12$ (\code{w4\_isometry.UnifiedLaw60})
 and the error of a class of indices is a combination of
 their sums plus a remainder at scale $\tfrac12$, the
 error of the class is at scale $\tfrac12$, in count and
 in proportion
-(\witness[W4Isometria.class\_error\_of\_unified, W4Isometria.proportion\_error\_bound]{P}).  The decomposition and the remainder are
+(\witness[w4\_isometry.class\_error\_of\_unified, w4\_isometry.proportion\_error\_bound]{P}).  The decomposition and the remainder are
 hypotheses, not constructed.  In the form of the clock
 the open statement is one: uniformly over a finite set of
 layers $i$, the deviation of the index from the model of the uniform
@@ -1496,7 +1496,7 @@ archimedean and polar part alone is indefinite, its negative direction being tha
 and in the window $e^L=10^3$ removing any one of $108$ of the $127$ levels breaks it; along the
 direction of the pole a single prime ideal contributes with the sign of its size, negative below
 $\log N\approx0.38\,L$ and positive above, whatever its level (\code{retro67.py}).
-The norms and the bound on the index, \witness[PasosDelTexto.window\_split, PasosDelTexto.window\_inert]{P}.
+The norms and the bound on the index, \witness[steps\_of\_the\_text.window\_split, steps\_of\_the\_text.window\_inert]{P}.
 \end{remark}
 
 
@@ -1532,10 +1532,10 @@ Euler's constant.
     roots of $a$ modulo $20$.
 \end{enumerate}
 {\raggedright (i); (ii) termwise
-\code{W4Isometria.pair\_defect}, and for finite families
-\witness[W4Isometria.amplitude\_defect, W4Isometria.amplitude\_eq\_iff\_line]{P}, the sum by Hadamard's product; (iii) \cite{rubinsteinsarnak94}.  On a
+\code{w4\_isometry.pair\_defect}, and for finite families
+\witness[w4\_isometry.amplitude\_defect, w4\_isometry.amplitude\_eq\_iff\_line]{P}, the sum by Hadamard's product; (iii) \cite{rubinsteinsarnak94}.  On a
 finite range the cross terms between characters make single classes deviate; in the mean over the
-eight classes they cancel exactly (\witness[W4Isometria.class\_parseval]{P}, on the
+eight classes they cancel exactly (\witness[w4\_isometry.class\_parseval]{P}, on the
 centred values).  Over the primes up to $10^8$, with $\theta$, the logarithmic means are $-0.497$
 and $-0.500$ in the classes $1$ and $9$ and below $0.04$ in absolute value in the others, and the
 mean of the eight variances is $0.0379$ on $[10^4,10^8]$, within $3.5\%$ of $0.0376$ on five other
@@ -1687,7 +1687,7 @@ character of $T$ once, except the quadratic character $\eta$ of $T$, which occur
 if it is non-split \cite{gurevichhadani}.  Restricting further to $\langle M^2\rangle$, of index $m=q/e$, each
 of the $e$ characters of $\langle M^2\rangle$ receives $m$ characters of $T$, and $\eta$ restricts to the
 character $M^2\mapsto\eta(\golden^2)=\golden^{q}$, which is $\golden^{p-1}=1$ if $p$ splits and
-$\golden^{p+1}=N(\golden)=-1$ if $p$ is inert.  \witness[IndiceComoDegeneracion.count\_residue, IndiceComoDegeneracion.sigma\_phase]{P}
+$\golden^{p+1}=N(\golden)=-1$ if $p$ is inert.  \witness[index\_as\_degeneration.count\_residue, index\_as\_degeneration.sigma\_phase]{P}
 \par
 (iv).  The multiplicity of $\zeta_e^j$ is $\frac1e\sum_{n<e}\operatorname{tr}U^n\zeta_e^{-jn}$.  With
 $\operatorname{tr}U^n=1$ for odd $n$ and $\operatorname{tr}U^{2m}=5^v\sqrt5\,\chiv(m')$ for $m=5^vm'$,
@@ -1705,7 +1705,7 @@ $\bigl(\tfrac a5\bigr)^k5^k$ and the trace is $1$.  If $n=2m$, $m=5^vm'$, then $
 divisible by $5^v$, the sum is $5^{2v}$ times the sum of $q/5^v$ at level $5^{k-v}$, and completing the square there gives
 $G(A_1)\,G(5w')$ with $\bigl(\tfrac{A_1w'}5\bigr)=1$; hence $\operatorname{tr}=5^v\sqrt5\,\bigl(\tfrac{A_1}5\bigr)$, and
 $\bigl(\tfrac{A_1}5\bigr)=\bigl(\tfrac{2F_{4m}/5^v}5\bigr)=\chiv(m')$ because $F_{5n}/5F_n\equiv1$ and $F_{4m'}\equiv3m'\pmod5$.
-The Fibonacci steps, $t-2=L_n^2$ or $5F_n^2$, $F_{5n}/5F_n\equiv1$ and $F_{4m'}\equiv3m'$, are proved in Lean (\witness[PasosDelTexto.trace\_sub\_two\_odd, PasosDelTexto.trace\_sub\_two\_even, PasosDelTexto.fib\_five\_mul, PasosDelTexto.fib\_four\_mul\_mod\_five]{P}); the completion of the square\ given the decomposition, which is checked on $115$ elements, units and congruent to $1$ modulo $5$ and $25$; every
+The Fibonacci steps, $t-2=L_n^2$ or $5F_n^2$, $F_{5n}/5F_n\equiv1$ and $F_{4m'}\equiv3m'$, are proved in Lean (\witness[steps\_of\_the\_text.trace\_sub\_two\_odd, steps\_of\_the\_text.trace\_sub\_two\_even, steps\_of\_the\_text.fib\_five\_mul, steps\_of\_the\_text.fib\_four\_mul\_mod\_five]{P}); the completion of the square\ given the decomposition, which is checked on $115$ elements, units and congruent to $1$ modulo $5$ and $25$; every
 step of the chain for $k\le7$, and the traces themselves exactly for $k\le9$.  Their modulus is
 $|\ker(M^{2n}-1)|^{1/2}$, as \cite{thomas08} predicts.  The restriction count for the $300$ primes $7\le p<2000$;
 the Fourier step for $k\le7$; the whole statement against the diagonalisation
@@ -1807,7 +1807,7 @@ an exact spectrum, $e^{i\log p\cdot H}$ is unitary and the Frobenius orbit is bo
 Castelnuovo--Severi bound (W4).  So (W4) follows from
 the line, given the classical expansion of the orbit
 with non-negative weights
-(\witness[W4Isometria.orbits\_match\_of\_line, W4Isometria.W4\_of\_orbits\_match]{P}, the expansion), and through
+(\witness[w4\_isometry.orbits\_match\_of\_line, w4\_isometry.w4\_of\_orbits\_match]{P}, the expansion), and through
 \cref{cor:closure} from the conjecture; it is not a
 separate statement.
   The lattice of W1 is that of the eight classes, and the orbit is formalised to the
@@ -1889,7 +1889,7 @@ $t_k(a)=t(k\log p)$ for $g=g_a$.
     one on which the orbit is detected.
 \end{enumerate}
 
-\witness[W4DeW3.plane\_values, W4DeW3.W4\_of\_W3\_on\_plane, W4DeW3.W3\_on\_plane\_of\_W4, ParidadesJuntas.other\_parity\_value, MedioPeriodo.line\_factor, MedioPeriodo.orbit\_factor, MedioPeriodo.half\_period\_closes]{P}
+\witness[W4DeW3.plane\_values, W4DeW3.W4\_of\_W3\_on\_plane, W4DeW3.W3\_on\_plane\_of\_W4, parities\_together.other\_parity\_value, half\_period.line\_factor, half\_period.orbit\_factor, half\_period.half\_period\_closes]{P}
 
 (iii) is proved in Lean (\witness[F1v2.first\_window\_integral, F1v2.dirichlet\_localisation, F1v2.midpoint\_bound, F1v2.potential\_integral\_bound, F1v2.absorption]{P}), the witness marks of the window theorems with their declared inputs;
 (iv) with the explicit formula on the orbit, as in \cref{thm:weil-closure}
@@ -1962,7 +1962,7 @@ by $\chiv$, the orbit centre, the trace spectrum of the operator and the closing
 $5$ (\cref{prop:envelope-exact}), not $1$.  The equivalent forms do not place the zeros of
 $\zeta$ on the line: GRH$(\chiv)$ does not imply RH.  RH for $\zeta_K$ implies both, and conversely RH and
 GRH$(\chiv)$ give RH for $\zeta_K$ through the factorisation, since in the strip the zeros of
-$\zeta\cdot L(\cdot,\chiv)$ are those of its two factors (\witness[AlcanceZeta.dedekind\_strip\_zeros\_on\_line]{P}, with the two statements as hypotheses).  The two statements share the construction and the anchor, not
+$\zeta\cdot L(\cdot,\chiv)$ are those of its two factors (\witness[zeta\_scope.dedekind\_strip\_zeros\_on\_line]{P}, with the two statements as hypotheses).  The two statements share the construction and the anchor, not
 the closing step.  The closure conjecture is stated for $\zeta$ as well (\cref{cor:closure}): if it
 holds, the line holds for $\zeta$ too; the equivalent forms do not carry it.
 

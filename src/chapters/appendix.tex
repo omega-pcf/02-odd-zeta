@@ -24,18 +24,18 @@ statement in the text), not its status; the four tables below carry no status co
 {\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
 \toprule Claim & Kind & Declaration & Note\\\midrule\endhead
-$\chi_5(p)\equiv F_p\pmod p$, all $p\ne5$ & Lean & \texttt{S1Closure.chi5\_fib\_all\_primes}; \texttt{lambda\_structure\_gives\_chi5}; \texttt{FrobeniusUnico.fib\_eq\_sign} & Supersedes the tabulation over six primes (\texttt{fib\_split\_criterion}).\\
+$\chi_5(p)\equiv F_p\pmod p$, all $p\ne5$ & Lean & \texttt{S1Closure.chi5\_fib\_all\_primes}; \texttt{lambda\_structure\_gives\_chi5}; \texttt{frobenius\_unique.fib\_eq\_sign} & Supersedes the tabulation over six primes (\texttt{fib\_split\_criterion}).\\
 $F_{p-1}\bmod p$ & Lean & \texttt{F1Pendientes.fib\_pred\_from\_mod5} & New.\\
 Pisano period $\pi(5)=20$ & Lean & \texttt{pisano\_five\_is\_twenty} & Closes a gap of the compiled file (modular step).\\
 $\zeta(2k+1)=\zeta_K(2k+1)/L(2k+1,\chi_5)$, every $k\ge1$ & Lean & \texttt{F1PaperNew.zeta\_odd\_pentagonal\_determination\_unconditional} & Discharges the hypothesis $L(2k+1,\chi_5)\ne0$, proved in Lean (\witness[zeta\_odd\_pentagonal\_determination]{P}) from Mathlib's non-vanishing on $\Re s\ge1$.\\
 $L_{2m}<3\iff m=0$, every $m$ & Lean & \texttt{F1PaperNew.even\_lucas\_below\_three\_iff} & Extends \texttt{bound\_selects\_one}, which checks the first five values.\\
-The clock as cyclotomic polynomials & Lean & \texttt{W4Isometria.RelojCiclotomico.clock\_iff\_cyclotomic\_root}, \texttt{prod\_Ncyc}, \texttt{log\_Ncyc\_bound}, \texttt{clock\_sum\_mertens} & New (\cref{prop:clock-cyclotomic}); product formula.\\
-The index by layers & Lean & \texttt{W4Isometria.split\_layer\_law}, \texttt{even\_index\_indicator} & New (\cref{prop:phi-layers}); \texttt{KernelLaw} (open).\\
-The index on the $n$-gon & Lean & \texttt{PasosDelTexto.hyperbola}, \texttt{hyperbola\_sqrt}, \texttt{W4Isometria.HiperbolaRelojTamano.large\_index\_clock}, \texttt{GeometriaDelPoligono.card\_large\_index}, \texttt{ReduccionAlReloj.level80\_coeff\_in} & New (\cref{prop:index-ngon}).\\
+The clock as cyclotomic polynomials & Lean & \texttt{w4\_isometry.cyclotomic\_clock.clock\_iff\_cyclotomic\_root}, \texttt{prod\_ncyc}, \texttt{log\_ncyc\_bound}, \texttt{clock\_sum\_mertens} & New (\cref{prop:clock-cyclotomic}); product formula.\\
+The index by layers & Lean & \texttt{w4\_isometry.split\_layer\_law}, \texttt{even\_index\_indicator} & New (\cref{prop:phi-layers}); \texttt{KernelLaw} (open).\\
+The index on the $n$-gon & Lean & \texttt{steps\_of\_the\_text.hyperbola}, \texttt{hyperbola\_sqrt}, \texttt{w4\_isometry.hyperbola\_clock\_size.large\_index\_clock}, \texttt{polygon\_geometry.card\_large\_index}, \texttt{reduction\_to\_the\_clock.level80\_coeff\_in} & New (\cref{prop:index-ngon}).\\
 The prism at $5$ & Lean & \texttt{F1PaperSixty.bk\_delta\_E}, \texttt{bk\_special\_fiber\_is\_delta5}, \texttt{leopoldt\_unit} & New (\cref{rmk:prism-five}); arithmetic only.\\
-$\sqrt X$ as the root of the energy & Lean; Stmt & \texttt{W4Isometria.symEnergy\_le}, \texttt{sqrt\_law\_of\_pythagoras}; \texttt{PythagorasLaw} (open) & New (\cref{prop:sqrt-x}).\\
-Energy at every scale & Lean & \texttt{W4Isometria.LandauPlancherel.cramer\_uniform}, \texttt{CramerConteo.cramer\_K\_bounded}, \texttt{FormulaExplicita.energy\_bounded\_of\_explicit\_formula} & New (\cref{prop:energy-scale}); counting law and truncated explicit formula.\\
-Amplitude of clause (ii) & Lean & \texttt{W4Isometria.pair\_defect}, \texttt{amplitude\_eq\_iff\_line} & New (\cref{prop:closure-amplitude}).\\
+$\sqrt X$ as the root of the energy & Lean; Stmt & \texttt{w4\_isometry.sym\_energy\_le}, \texttt{sqrt\_law\_of\_pythagoras}; \texttt{PythagorasLaw} (open) & New (\cref{prop:sqrt-x}).\\
+Energy at every scale & Lean & \texttt{w4\_isometry.landau\_plancherel.cramer\_uniform}, \texttt{cramer\_counting.cramer\_k\_bounded}, \texttt{explicit\_formula.energy\_bounded\_of\_explicit\_formula} & New (\cref{prop:energy-scale}); counting law and truncated explicit formula.\\
+Amplitude of clause (ii) & Lean & \texttt{w4\_isometry.pair\_defect}, \texttt{amplitude\_eq\_iff\_line} & New (\cref{prop:closure-amplitude}).\\
 Second step of the closure, in the form of the clock & Lean; Stmt & \texttt{F1PaperClosureClock.ClockLayerEnergyBounded}; \witness[family\_energy\_of\_clock\_layers]{P}& New (\cref{conj:closure,rmk:closure-status}).\\
 W3 on the angles of $\golden$ & Lean & \texttt{F1PaperClosureClock.clock\_angles\_W3\_W4} & New (\cref{ssec:bridge-boosts}).\\
 Window $L\le1$, $Q\ge0.0445\|f\|^2$ & Num & \code{weil\_certificates/verify\_iv.py} & Interval arithmetic; supersedes the double-precision $0.0431$.\\
@@ -45,7 +45,7 @@ The $n$-th power residue symbol of $\golden$ at a split $p$ is the image of its 
 The fifth-power residue symbol of $\golden$ is not a function of the class mod $20$ ($p=11$, $211$) & Lean & \texttt{F1PaperNew.phi\_residue\_not\_class\_function} & \cref{ssec:disc-binary}\\
 Point counts of the Fermat quintic equal $p+1+\sum J$, all $|J|=\sqrt p$, $p\le71$ & Num & \code{fermat\_quintic\_points.py} & \cref{rmk:fermat-model}\\
 The normalised triad of $\OmH$ is an isometry, $\mathcal V\colon\mathbb{C}\to\mathbb{C}^3$, $\mathcal V^\dagger\mathcal V=1$ & Lean & \texttt{F1PaperNew.triad\_isometry}; in \cite{gonzalez26cw} \texttt{bulkBoundary\_isometry} & \cref{ssec:why-phi}, \cref{thm:operator-forms}(iv).\\
-The characters of $\Zst$ that factor through $G$ are the quadratic ones; the four of order $4$ take $-1$ at $9$ & Lean & \texttt{four\_fibres\_four\_characters}, \texttt{carriers\_have\_order\_four}, \texttt{PasosDelTexto.character\_at\_nine} & \cref{ssec:disc-binary}.\\
+The characters of $\Zst$ that factor through $G$ are the quadratic ones; the four of order $4$ take $-1$ at $9$ & Lean & \texttt{four\_fibres\_four\_characters}, \texttt{carriers\_have\_order\_four}, \texttt{steps\_of\_the\_text.character\_at\_nine} & \cref{ssec:disc-binary}.\\
 Lawvere's fixed-point theorem and the diagonal argument, for types & Lean & \texttt{F1Lawvere.lawvere\_fixed\_point}, \texttt{no\_surjection\_of\_fixedPointFree} & Cited in \cref{ssec:intro-binary}.\\
 No Frobenius lift is fixed-point-free & Lean & \texttt{F1Lawvere.ringHom\_fixes\_intCast}, \texttt{family\_common\_fixed\_point}, \texttt{\ensuremath{\psi}\_fixes\_int} & \cref{ssec:why-phi}.\\
 The reflection $x\mapsto1-x$: fixed point $\tfrac12$ where $2$ is invertible, none on $\Z$ or $\Zphi$ & Lean & \texttt{F1Lawvere.reflection\_fixed\_iff}, \texttt{reflection\_fixedPointFree\_int}, \texttt{reflection\_fixedPointFree\_Z\ensuremath{\omega}} & \cref{ssec:apex}.\\
@@ -74,11 +74,11 @@ Spectral embedding on zeros $\Rightarrow$ \Ecore & Lean & \texttt{the\_zero\_res
 Minimum spacing as input & Stmt & \texttt{MinSpacing} (definition) & Its global form is refuted (\texttt{no\_uniform\_m\_of\_vanishing\_spacing}).\\
 Radius in the tower & Lean & \texttt{position\_is\_interval\_meets\_discreteness}, \texttt{radius\_one\_is\_E} & $r=\varphi^k$ with the strip bound forces $k=0$.\\
 $\Lambda$-monoid on $\langle\varphi\rangle$ & Lean & \texttt{F1\_monoidal\_descent\_data} & \\
-Artin $\Lambda$-structure on $\mathbb Z[\varphi]$ away from $5$: the lift at each $p\ne5$ exists, is unique, and is fixed by the roots of $x^2-x-1$ modulo $p$ & Lean & \texttt{FrobeniusUnico.frobenius\_exists\_unique}, \texttt{F1Pendientes.frobenius\_congruence} & The monoid is not additive (\texttt{add\_destroyed}, \texttt{F1CW.psi\_not\_additive}).\\
+Artin $\Lambda$-structure on $\mathbb Z[\varphi]$ away from $5$: the lift at each $p\ne5$ exists, is unique, and is fixed by the roots of $x^2-x-1$ modulo $p$ & Lean & \texttt{frobenius\_unique.frobenius\_exists\_unique}, \texttt{F1Pendientes.frobenius\_congruence} & The monoid is not additive (\texttt{add\_destroyed}, \texttt{F1CW.psi\_not\_additive}).\\
 Obstruction at $5$ & Lean & \texttt{no\_frobenius\_lift\_at\_five} & \\
 Golden Prime classification & Lean & \texttt{G\_hom}, \texttt{F1CW.norm\_cosine\_phi} & The closed sine formula of \cite{grisales25} is a marker (\texttt{GLandsInTheTower}, open).\\
 $\Zphi$ a $\delta$-ring at each $p\ne5$; polar form of $\golden$ at $2$ and $3$; colour group & Lean & \texttt{F1PaperPadic.delta\_structure\_exists}, \texttt{polar\_at\_two}, \texttt{PCFGranularity.colour\_order\_even} & \cref{prop:delta-ring,prop:polar}.\\
-The classes fix the $2$-adic part of the angular part of $\golden$, except on $\ker G$ & Lean & \texttt{PasosDelTexto.inert\_two\_part}, \texttt{split\_three\_mod\_four}, \texttt{F1PaperPadic.inert\_norm\_is\_minus\_one}, \texttt{kernel\_classes\_do\_not\_fix\_it} & \cref{prop:class-angular}.\\
+The classes fix the $2$-adic part of the angular part of $\golden$, except on $\ker G$ & Lean & \texttt{steps\_of\_the\_text.inert\_two\_part}, \texttt{split\_three\_mod\_four}, \texttt{F1PaperPadic.inert\_norm\_is\_minus\_one}, \texttt{kernel\_classes\_do\_not\_fix\_it} & \cref{prop:class-angular}.\\
 What the exponent of a Mersenne number fixes; rank of apparition & Lean & \texttt{F1PaperPadic.fib\_succ\_zero\_iff\_inert}, \texttt{mersenne\_mod\_sixty} & \cref{prop:mersenne-exponent}.\\
 The spectrum of $\OmH$ read at the place $2$ & Lean & \texttt{F1PaperPadic.half\_is\_two\_adic\_norm\_of\_two} & \cref{prop:omega-two-adic}.\\
 What the fluctuation takes from each prime & Lean & \texttt{F1PaperPadic.local\_phase\_contribution}, \texttt{angular\_order\_not\_a\_function\_of\_the\_class} & \cref{prop:what-fluctuation-takes}.\\
@@ -116,14 +116,14 @@ Four fibres of $G$; squares in the kernel; field squeeze & Lean & \texttt{four\_
 Finite-dimensional intersection form; Hodge index, primitive direction & Lean & \texttt{gram\_form\_nonneg}, \texttt{primitive\_positivity} & \cref{prop:intersection-form}; one negative direction (the pole) for $\zeta$.\\
 Frobenius translation: rotation on the line, boost off it; the golden boost & Lean & \texttt{translation\_is\_boost\_off\_the\_line}, \texttt{golden\_boost} & \cref{prop:bridge-boosts}; an off-line quadruple is a hyperbolic plane.\\
 Golden field: place weights, rank-one pole, total $=K-R$; first windows up to length $2.3$ & Lean & \texttt{place\_weights}, \texttt{pole\_form\_rank\_one}, \texttt{total\_is\_structural\_minus\_remainder} & \cref{ssec:golden-field}; $\rho\le\lambda_{N+1}$ proved, matrices in double precision.\\
-The fibres of $G$ on the levels of the clock & Lean & \texttt{FibrasPorNivel}, \texttt{PasosDelTexto.palindromic\_norm} & New (\cref{prop:fibres-levels}).\\
-Free Klein orbits and the inertia index & Lean & \texttt{OrbitaLibre.quadruple\_form}, \texttt{even\_part}, \texttt{odd\_part} & New (\cref{prop:free-orbit-index}); completes \cref{prop:bridge-boosts}(ii).\\
-(W4) is (W3) on the planes of the orbit; half period & Lean & \texttt{W4DeW3}, \texttt{ParidadesJuntas}, \texttt{MedioPeriodo} & New (\cref{prop:W4-from-W3}); (W4) for every $k$ remains open.\\
-The mate without the reality of the character & Lean & \texttt{MateSinG.closed\_under\_mate\_of\_fe\_dual} & New (\cref{rmk:mate-without-G}).\\
+The fibres of $G$ on the levels of the clock & Lean & \texttt{fibres\_by\_level}, \texttt{steps\_of\_the\_text.palindromic\_norm} & New (\cref{prop:fibres-levels}).\\
+Free Klein orbits and the inertia index & Lean & \texttt{free\_orbit.quadruple\_form}, \texttt{even\_part}, \texttt{odd\_part} & New (\cref{prop:free-orbit-index}); completes \cref{prop:bridge-boosts}(ii).\\
+(W4) is (W3) on the planes of the orbit; half period & Lean & \texttt{W4DeW3}, \texttt{parities\_together}, \texttt{half\_period} & New (\cref{prop:W4-from-W3}); (W4) for every $k$ remains open.\\
+The mate without the reality of the character & Lean & \texttt{mate\_without\_g.closed\_under\_mate\_of\_fe\_dual} & New (\cref{rmk:mate-without-G}).\\
 Davenport--Heilbronn as a test of routes & Num & \code{retro99.py}, \code{dh\_logderiv.py} & New (\cref{ssec:two-sides}).\\
-What an operator of the level does not separate & Lean & \texttt{PCFGranularity}, \texttt{ObservablesDelNivel}, \texttt{FibraYReloj} & New (\cref{prop:level-operators}); brings in the content of the granularity module.\\
-The two faces of the Fibonacci dynamics: periodic on the torsion, mixing on the characters & Lean & \texttt{DosCarasFibonacci}, \texttt{PeriodicasSol} & New (\cref{prop:two-faces}).\\
-What a symmetry shows in a spectrum; the spacings of the zeros & Lean; Num & \texttt{EstructuraEnGUE}, \code{retro105.py} & New (\cref{prop:symmetry-spectrum}, \cref{ssec:envelope-fluctuation}).\\
+What an operator of the level does not separate & Lean & \texttt{PCFGranularity}, \texttt{observables\_of\_the\_level}, \texttt{fibre\_and\_clock} & New (\cref{prop:level-operators}); brings in the content of the granularity module.\\
+The two faces of the Fibonacci dynamics: periodic on the torsion, mixing on the characters & Lean & \texttt{fibonacci\_two\_faces}, \texttt{periodic\_solutions} & New (\cref{prop:two-faces}).\\
+What a symmetry shows in a spectrum; the spacings of the zeros & Lean; Num & \texttt{structure\_in\_gue}, \code{retro105.py} & New (\cref{prop:symmetry-spectrum}, \cref{ssec:envelope-fluctuation}).\\
 \midrule\multicolumn{4}{l}{\emph{Statements of the body not listed above, with the declarations the body gives}}\\
 \midrule
 The constraint of the Primitive Structure, $\tfrac12$ the only positive real part of $\OmH$; $G$ a surjective homomorphism & Lean & \texttt{positive\_spectral\_half}, \texttt{G\_surj} & \cref{sec:objective}.\\
@@ -158,9 +158,9 @@ Frobenius composition as exponent multiplication (remark) & Lean & \texttt{psi\_
 The tower as the image of the exponents & Lean & \texttt{realise\_injective}, \texttt{realise\_strictMono}, \texttt{psi\_multiplicative\_on\_the\_monoid}, \dots & \cref{prop:tower-image}.\\
 The additive law of the tower characterises its base & Lean & \texttt{adjacent\_closure\_real}, \texttt{golden\_unique\_closure} & After \cref{prop:tower-image}.\\
 $\log\golden=6\sqrt3\,\pi/M_{\PCF}$, the base scale of the metric tower & Lean & \texttt{eps0\_relates\_log\_and\_geometry}, \texttt{component\_one\_denominator} & After \cref{prop:tower-image}.\\
-The conjugation $\sigma(\omega)=1-\omega$, an involution & Lean & \texttt{FrobeniusUnico.Q.σ}, \texttt{FrobeniusUnico.Q.σ\_ω}, \texttt{\ensuremath{\sigma}\_comp\_\ensuremath{\sigma}} & \cref{def:sigma}.\\
+The conjugation $\sigma(\omega)=1-\omega$, an involution & Lean & \texttt{frobenius\_unique.Q.σ}, \texttt{frobenius\_unique.Q.σ\_ω}, \texttt{\ensuremath{\sigma}\_comp\_\ensuremath{\sigma}} & \cref{def:sigma}.\\
 $\Frob_m\circ\Frob_n=\Frob_{mn}$; the lifts commute & Lean & \texttt{\ensuremath{\psi}\_comp}, \texttt{\ensuremath{\psi}\_commute} & \cref{prop:frob-compose}.\\
-The pentagonal descent datum: exactly one $\Lambda_{\Z,E}$-structure on $\Zphi$, $E$ the primes $\ne5$; none at $5$ & Lean & \texttt{FrobeniusUnico.lambda\_structure\_away\_from\_five}, \texttt{frob\_commute} & \cref{thm:descent-datum}.\\
+The pentagonal descent datum: exactly one $\Lambda_{\Z,E}$-structure on $\Zphi$, $E$ the primes $\ne5$; none at $5$ & Lean & \texttt{frobenius\_unique.lambda\_structure\_away\_from\_five}, \texttt{frob\_commute} & \cref{thm:descent-datum}.\\
 The bridge between the two directions & Lean & \texttt{monoid\_ring\_bridge}, \texttt{monoid\_side\_is\_realise} & \cref{thm:monoid-ring-bridge}.\\
 The machinery of the obstruction, and the norm sign & Lean & \texttt{hom\_ext}, \texttt{five\_eq\_zero\_dual}, \texttt{eps\_ne\_zero'}, \dots & \cref{prop:artin-machinery}.\\
 The Frobenius sign is $\chiv$ & Lean & \texttt{five\_sq\_iff\_mod5}, \texttt{root\_x2mx1\_iff\_five\_sq}, \texttt{chi5\_is\_the\_mod5\_component} & \cref{thm:sign-is-chi5}; the first point at which $\chiv$ enters the chain.\\
@@ -170,14 +170,14 @@ The two registers on the classes & Lean & \texttt{the\_two\_spectra\_are\_separa
 $|\ker G|=2$: the bit as the kernel & Lean & \texttt{kernel\_is\_one\_nine}, \texttt{log\_two\_is\_log\_kernel} & After \cref{prop:two-registers-G}.\\
 $\Frob_p$ is the identity at split primes and $\sigma$ at inert ones & Lean & \texttt{\ensuremath{\psi}\_of\_split}, \texttt{\ensuremath{\psi}\_of\_inert} & After \cref{prop:two-registers-G}.\\
 The classification needs base $20$ & Lean & \texttt{base20\_bijection}, \texttt{decoration\_matches\_G}, \texttt{off\_diagonal\_inaccessible}, \dots & \cref{prop:base-twenty}.\\
-The angles as cyclotomic norms & Lean & \texttt{W4Isometria.conductor\_cyclotomic\_norms}, \texttt{F1PaperSixty.phi\_clock\_identity}, \texttt{F1PaperSixty.phi\_clock\_exact}, \dots & \cref{rmk:angles-cyclotomic}.\\
+The angles as cyclotomic norms & Lean & \texttt{w4\_isometry.conductor\_cyclotomic\_norms}, \texttt{F1PaperSixty.phi\_clock\_identity}, \texttt{F1PaperSixty.phi\_clock\_exact}, \dots & \cref{rmk:angles-cyclotomic}.\\
 The kernel of $G$ leaves the $2$-adic angular part free; its order is the contraction factor & Lean & \texttt{F1PCFUnified.contraction\_is\_kernel} & After \cref{prop:class-angular}.\\
-The golden ratio names the fifth roots of unity & Lean; Num & \texttt{PasosDelTexto.fifth\_root\_trace}, \texttt{PasosDelTexto.second\_trace}, \texttt{PasosDelTexto.pair\_from\_trace}, \dots, \code{retro78.py} & \cref{prop:phi-names-mu5}.\\
-The two involutions at the primes: the class $9$ and the conjugation by the classes with $\chiv=-1$ & Lean & \texttt{RelojTres.class\_nine}, \texttt{RelojTres.classes\_that\_conjugate}, \texttt{TodoEnLean.class\_nine\_fixes\_phi} & After \cref{prop:phi-names-mu5}.\\
+The golden ratio names the fifth roots of unity & Lean; Num & \texttt{steps\_of\_the\_text.fifth\_root\_trace}, \texttt{steps\_of\_the\_text.second\_trace}, \texttt{steps\_of\_the\_text.pair\_from\_trace}, \dots, \code{retro78.py} & \cref{prop:phi-names-mu5}.\\
+The two involutions at the primes: the class $9$ and the conjugation by the classes with $\chiv=-1$ & Lean & \texttt{clock\_three.class\_nine}, \texttt{clock\_three.classes\_that\_conjugate}, \texttt{all\_in\_lean.class\_nine\_fixes\_phi} & After \cref{prop:phi-names-mu5}.\\
 Ideals of norm $n$; split primes of density $\tfrac12$ & Lean & \texttt{G\_pi2\_is\_chi5} & \cref{sec:dedekind}.\\
 The degree formula and the norms of the prime ideals of $\OK$ & Lean & \texttt{F1CW.degree\_formula\_K}, \texttt{F1CW.ideal\_norm\_values\_K}, \texttt{F1CW.euler\_from\_ideals\_K} & \cref{sec:dedekind}.\\
 The two shapes of the local factor; $\chiv(p)=\mathrm{tr}\,M_p-1$ & Lean & \texttt{euler\_factor\_split}, \texttt{euler\_factor\_inert}, \texttt{trace\_minus\_one\_is\_chi5} & After \cref{thm:frob-eigen}.\\
-Two spectral data, one below $1$ & Lean & \texttt{LadoAnalitico.spectral\_data}, \texttt{LadoAnalitico.spectral\_datum\_below\_one}, \texttt{spectral\_uniqueness} & \cref{prop:spectral-data}.\\
+Two spectral data, one below $1$ & Lean & \texttt{analytic\_side.spectral\_data}, \texttt{analytic\_side.spectral\_datum\_below\_one}, \texttt{spectral\_uniqueness} & \cref{prop:spectral-data}.\\
 Functoriality of $\Psi$ & Lean & \texttt{psi\_comp} & \cref{prop:Psi-functorial}.\\
 From Frobenius to Euler factors & Lean & \texttt{local\_factor\_identity} & \cref{lem:psi-to-euler}.\\
 Euler product as colimit & Lean & \texttt{F1CW.coeff\_stabilises\_K}, \texttt{F1CW.colimit\_exists\_K} & \cref{prop:euler-colimit}.\\
@@ -189,7 +189,7 @@ $L(1,\chiv)$ by Gauss--Lerch & Lean & \texttt{F1OZ.lerch\_arith} & After \cref{t
 The local Dedekind factorisation at the three kinds of prime & Lean & \texttt{F1CW.local\_dedekind\_ramified\_K}, \texttt{F1CW.local\_dedekind\_split\_K}, \texttt{F1CW.local\_dedekind\_inert\_K} & \cref{sec:factorisation}.\\
 Generalised Bernoulli values $B_{2k,\chiv}$, $k\le4$ & Num & \code{oz\_carried.py} & \cref{ssec:odd-zeta}.\\
 The right-hand side of the determination built from the pentagon; the even values in $\Q\,\pi^{2k}$ & Lean & \texttt{F1CW.even\_zeta\_bernoulli}, \texttt{F1CW.bernoulli\_eval\_rational} & After \cref{thm:odd-zeta}.\\
-Polylogarithmic form; distances on the circle; the conditional on algebraicity & Lean; Num & \texttt{F1OZ.fourier\_projection}, \texttt{F1OZ.normSq\_one\_sub\_zeta5}, \texttt{F1OZ.normSq\_one\_sub\_zeta5\_sq}, \texttt{F1OZ.baker\_ratio}, \texttt{PasosDelTexto.algebraic\_scale}, \code{oz\_carried.py} & \cref{rmk:nature-L}.\\
+Polylogarithmic form; distances on the circle; the conditional on algebraicity & Lean; Num & \texttt{F1OZ.fourier\_projection}, \texttt{F1OZ.normSq\_one\_sub\_zeta5}, \texttt{F1OZ.normSq\_one\_sub\_zeta5\_sq}, \texttt{F1OZ.baker\_ratio}, \texttt{steps\_of\_the\_text.algebraic\_scale}, \code{oz\_carried.py} & \cref{rmk:nature-L}.\\
 $L(2k,\chiv)$ and $\sum\chiv(a)\mathrm{Li}_{2k}(\zeta_5^a)$ transcendental & Lean & \texttt{F1OZ.even\_value\_transcendental} & \cref{rmk:nature-L}; Lindemann for $\pi$ as input.\\
 $T_K=5L(1,\chiv)L(1,\chi_4\chiv)$; $T_K$ and $\zeta_K(2k+1)$ & Lean; Num & \texttt{F1OZ.period\_from\_the\_chi5\_fibre}, \texttt{degenerate\_orbits\_are\_transversals}, \code{oz\_carried.py} & \cref{rmk:TK-odd}.\\
 Hurwitz representation of $L(s,\chi_5)$ & Lean & \texttt{hurwitz\_representation\_L\_chi5} & \cref{thm:hurwitz}.\\
@@ -200,7 +200,7 @@ $\log2=\log|\ker G|$, the kernel exactly $\{1,9\}$ & Lean & \texttt{kernel\_is\_
 The anchor is not special to $\golden$; counting in base $\golden$ is counting in base $2$ rescaled & Lean & \texttt{modulus\_transports}, \texttt{half\_three\_roles}, \texttt{density\_exact} & After \cref{prop:mersenne-bridge}.\\
 The denominators of $L(2,\chiv)$ and $L(4,\chiv)$ against $\pi^{2k}/\sqrt5$ & Lean & \texttt{denominators\_are\_conductor\_and\_ternary} & \cref{rmk:base-phi}.\\
 The fibre over the tower is $\mu_6$ & Lean & \texttt{PCFGranularity.phiSig\_period\_six}, \texttt{PCFGranularity.phiSig\_six\_are\_distinct}, \texttt{PCFGranularity.cover\_degree\_six}, \dots & \cref{thm:fibre-mu6}.\\
-One operator: simple spectrum, modulus and phase, the forms as functions & Lean & \texttt{UnOperador.spec\_injective}, \texttt{UnOperador.norm\_spec}, \texttt{UnOperador.spec\_polar}, \texttt{UnOperador.forms\_from\_spec} & \cref{thm:one-operator}.\\
+One operator: simple spectrum, modulus and phase, the forms as functions & Lean & \texttt{one\_operator.spec\_injective}, \texttt{one\_operator.norm\_spec}, \texttt{one\_operator.spec\_polar}, \texttt{one\_operator.forms\_from\_spec} & \cref{thm:one-operator}.\\
 The dimensional chain & Lean & \texttt{F1v2.dimensional\_chain}, \texttt{F1v2.line\_is\_the\_tower}, \texttt{F1v2.frobenius\_on\_the\_line}, \dots & \cref{thm:one-two-three}.\\
 The binary forms of $\Zphi$ as a domain of $d=3$ & Lean & \texttt{F1v2.symF\_preserves\_disc}, \texttt{F1v2.discQ\_signature}, \texttt{F1v2.norm\_form\_disc\_and\_reversed}, \dots & \cref{prop:binary-forms}.\\
 Exact spectrum of $\OmH$ & Lean & \texttt{spectral\_positions\_values}, \texttt{eigenvalue\_half}, \texttt{F1CW.triad\_real\_parts}, \dots & \cref{prop:omega-spectrum}.\\
@@ -260,13 +260,13 @@ The places of $\Q(\sqrt5)$: none of norm $2$ or $3$ & Lean & \texttt{F1PaperToru
 The archimedean form of $\zeta_K$, explicitly; $D\ge0$ & Lean & \texttt{F1PaperTorus.autocorrelation\_le\_energy} & \cref{ssec:golden-field}.\\
 The positions, from the structure & Lean & \texttt{F1PaperClosure.heights\_from\_structure}, \texttt{F1PaperClosure.the\_height\_is\_the\_structure\_up\_to\_the\_correction}, \texttt{envelope\_splits}, \dots & \cref{prop:positions}.\\
 Membership of the primes, entry of the zeros, proved & Lean & \texttt{F1PaperClosure.the\_primes\_belong}, \texttt{F1PaperClosure.the\_zeros\_belong}, \texttt{F1PaperClosure.what\_is\_discharged}, \dots & \cref{prop:membership-proved}.\\
-The prime side in a window, given by the clock & Lean; Num & \texttt{CierrePorAltura.closure\_support}, \texttt{PasosDelTexto.window\_split}, \texttt{PasosDelTexto.window\_inert}, \code{retro66.py}, \code{retro67.py} & \cref{rmk:closure-window}.\\
+The prime side in a window, given by the clock & Lean; Num & \texttt{CierrePorAltura.closure\_support}, \texttt{steps\_of\_the\_text.window\_split}, \texttt{steps\_of\_the\_text.window\_inert}, \code{retro66.py}, \code{retro67.py} & \cref{rmk:closure-window}.\\
 The height fixes the phase, the isometry the modulus & Lean & \texttt{F1PaperClosure.no\_shared\_ordinate\_of\_injective\_heights}, \texttt{F1PaperClosure.the\_line\_from\_injective\_heights}, \texttt{F1PaperClosure.eigenvalue\_of\_isometry\_norm\_one}, \dots & \cref{prop:phase-modulus}.\\
-The index as a degeneracy & Lean & \texttt{IndiceComoDegeneracion.count\_residue}, \texttt{IndiceComoDegeneracion.sigma\_phase}, \texttt{PasosDelTexto.fib\_five\_mul} & \cref{prop:index-degeneracy}.\\
-(W4) follows from the line, given the expansion of the orbit & Lean & \texttt{W4Isometria.orbits\_match\_of\_line}, \texttt{W4Isometria.W4\_of\_orbits\_match} & After \cref{prop:euler-tower}.\\
+The index as a degeneracy & Lean & \texttt{index\_as\_degeneration.count\_residue}, \texttt{index\_as\_degeneration.sigma\_phase}, \texttt{steps\_of\_the\_text.fib\_five\_mul} & \cref{prop:index-degeneracy}.\\
+(W4) follows from the line, given the expansion of the orbit & Lean & \texttt{w4\_isometry.orbits\_match\_of\_line}, \texttt{w4\_isometry.w4\_of\_orbits\_match} & After \cref{prop:euler-tower}.\\
 The orbit in eight character blocks, each a Toeplitz sequence & Lean & \texttt{F1PaperTorus.crossCorrPair\_eq}, \texttt{F1PaperTorus.orbit\_is\_toeplitz} & After \cref{prop:eight-classes}.\\
-RH for $\zeta$ and GRH$(\chiv)$ give the line for the zeros of $\zeta_K$ in the strip & Lean & \texttt{AlcanceZeta.dedekind\_strip\_zeros\_on\_line} & \cref{ssec:scope-zeta}.\\
-The diagonal argument of Lawvere and Yanofsky on the phase & Lean & \texttt{EstructuraEnGUE.lawvere\_alpha\_no\_fixed\_point} & \cref{ssec:disc-hp-ledger}.\\
+RH for $\zeta$ and GRH$(\chiv)$ give the line for the zeros of $\zeta_K$ in the strip & Lean & \texttt{zeta\_scope.dedekind\_strip\_zeros\_on\_line} & \cref{ssec:scope-zeta}.\\
+The diagonal argument of Lawvere and Yanofsky on the phase & Lean & \texttt{structure\_in\_gue.lawvere\_alpha\_no\_fixed\_point} & \cref{ssec:disc-hp-ledger}.\\
 The classes that $G$ identifies, and the characters that factor through it & Lean & \texttt{the\_four\_fibres}, \texttt{Z20star\_pi2\_fiber\_is\_mod5} & \cref{ssec:disc-binary}.\\
 The self-dual point: $\tau=i$ and $t=1$ & Lean & \texttt{selfdual\_fixed\_point} & \cref{sec:worldsheet}.\\
 The fibre: the orientation flip has order two & Lean & \texttt{orient\_flip\_order} & \cref{sec:worldsheet}.\\
@@ -306,7 +306,7 @@ Positivity for the field of the four fibres & Stmt & \texttt{FieldFejerPositivit
 The closure: positions from the structure, belonging of the primes and entry of the zeros, the conjecture of the two precisions & Lean; Stmt & \texttt{F1PaperClosure.ExactClosure}, \texttt{the\_line\_from\_W4}, \texttt{eight\_classes\_orthogonality} & \cref{thm:weil-closure}; (W4) measured in all eight classes.\\
 Neither side of the structure is enough alone & Lean; Stmt & \texttt{F1PaperTorus.mertens\_positivity\_mathlib}, \texttt{F1PaperTorus.nonvanishing\_from\_one}, \texttt{F1PaperTorus.InverseStructureBound} & After \cref{prop:multiplicative-side}.\\
 The intersection form computed from the primes; the Hodge index for $\chiv$ & Stmt & \texttt{F1PaperTorus.ArithmeticHodgeIndex} & After \cref{prop:intersection-form}.\\
-Frobenius translations as rotations on the line and boosts off it & Lean; Stmt & \texttt{W4Isometria.golden\_torus\_fails\_W4}, \texttt{W4Isometria.normalized\_M\_satisfies\_W4}, \texttt{W4Isometria.line\_from\_bounded\_pair}, \texttt{F1PaperTorus.FrobeniusActsByRotations} & After \cref{prop:free-orbit-index}.\\
+Frobenius translations as rotations on the line and boosts off it & Lean; Stmt & \texttt{w4\_isometry.golden\_torus\_fails\_w4}, \texttt{w4\_isometry.normalized\_m\_satisfies\_w4}, \texttt{w4\_isometry.line\_from\_bounded\_pair}, \texttt{F1PaperTorus.FrobeniusActsByRotations} & After \cref{prop:free-orbit-index}.\\
 The pole as the ample direction; the Hodge index of the golden field & Stmt & \texttt{F1PaperTorus.GoldenFieldHodgeIndex}, \texttt{F1PaperTorus.RemainderDominated} & \cref{ssec:golden-field}.\\
 Given encodings \code{lev n}, \code{fib n} of each zero, the fluctuation \code{S n} depends on (level, fibre), not level alone. & Stmt & \texttt{FluctuationIsFibreData} (Hyp \textbullet{} 69862) & \\
 $Re ρ$ of each zero is a function of structural data σ. & Stmt & \texttt{RealPartIsStructural} (Hyp \textbullet{} 69871) & \\
@@ -441,18 +441,18 @@ three kinds.
     its \S4 is taken verbatim from that paper's compiled development, and its declarations are
     cited \witness{P}),
     \texttt{F1\_v2\_formalizations}, and the modules of the paper \texttt{F1PaperNew},
-    \texttt{F1PaperHyp}, \texttt{F1PaperTorus}, \texttt{F1PaperPending}, \texttt{F1PaperClosure} and \texttt{F1PaperPadic}; and, for the clock, the index, the energy and the prism at $5$, \texttt{F1PaperSixty}, \texttt{F1PaperSixtyWeil}, \texttt{M12F1Circle}, \texttt{PhiCelda}, \texttt{W4Isometria} and \texttt{F1PaperClosureClock}.  Their declarations are compiled in the development; cited inside a
+    \texttt{F1PaperHyp}, \texttt{F1PaperTorus}, \texttt{F1PaperPending}, \texttt{F1PaperClosure} and \texttt{F1PaperPadic}; and, for the clock, the index, the energy and the prism at $5$, \texttt{F1PaperSixty}, \texttt{F1PaperSixtyWeil}, \texttt{M12F1Circle}, \texttt{PhiCelda}, \texttt{w4\_isometry} and \texttt{F1PaperClosureClock}.  Their declarations are compiled in the development; cited inside a
     group of \witness{P}\ names they carry the mark $^{*}$.
   \item[Compiled] with the
     imports it needs and with no \texttt{sorry}, \texttt{axiom} or \texttt{native\_decide}: for the window of the closure and
-    the index as a degeneracy, \texttt{CierrePorAltura}, \texttt{IndiceComoDegeneracion}, \texttt{MasaDelReloj} and
-    \texttt{NivelesYOrientacion}; for the inertia index and the mate, \texttt{FibrasPorNivel},
-    \texttt{OrbitaLibreEIndice}, \texttt{ParidadesJuntas}, \texttt{MedioPeriodo}, \texttt{W4DeW3} and \texttt{MateSinG}; for
-    the operators of the level and the symmetries of a spectrum, \texttt{ObservablesDelNivel}, \texttt{FibraYReloj}
-    and \texttt{EstructuraEnGUE}; for the two faces of the Fibonacci dynamics, \texttt{DosCarasFibonacci} and
-    \texttt{PeriodicasSol}; the steps that earlier versions proved only in the text, \texttt{PasosDelTexto}; for the diagonal argument and the reflection $x\mapsto1-x$, \texttt{F1Lawvere}; for the Frobenius lift defined by its congruence, \texttt{FrobeniusUnico}; for the one operator $\Oone=HY$, \texttt{UnOperador}; for the clock with a factor $3$, \texttt{RelojTres}; for the Euler product as a colimit, \texttt{LadoAnalitico}; for $\zeta$ at the points $a/5$, \texttt{ZetaPentagonal}; for the scope to $\zeta$, \texttt{AlcanceZeta}; for the steps of the text on the operator, \texttt{TodoEnLean}; for the results carried from the predecessor version, \texttt{OZTraidos}, and for the even values, \texttt{OZCierres} (both in the namespace \texttt{F1OZ}); and, for the components of the colour operator as the involutions of the Klein group, \texttt{ComponentesInvoluciones}.  These twenty-six modules follow the paper's block in the file, as its blocks S1--S27.  Their declarations are cited \witness{P}.  Six of them did not compile as first written and
+    the index as a degeneracy, \texttt{CierrePorAltura}, \texttt{index\_as\_degeneration}, \texttt{MasaDelReloj} and
+    \texttt{NivelesYOrientacion}; for the inertia index and the mate, \texttt{fibres\_by\_level},
+    \texttt{OrbitaLibreEIndice}, \texttt{parities\_together}, \texttt{half\_period}, \texttt{W4DeW3} and \texttt{mate\_without\_g}; for
+    the operators of the level and the symmetries of a spectrum, \texttt{observables\_of\_the\_level}, \texttt{fibre\_and\_clock}
+    and \texttt{structure\_in\_gue}; for the two faces of the Fibonacci dynamics, \texttt{fibonacci\_two\_faces} and
+    \texttt{periodic\_solutions}; the steps that earlier versions proved only in the text, \texttt{steps\_of\_the\_text}; for the diagonal argument and the reflection $x\mapsto1-x$, \texttt{F1Lawvere}; for the Frobenius lift defined by its congruence, \texttt{frobenius\_unique}; for the one operator $\Oone=HY$, \texttt{one\_operator}; for the clock with a factor $3$, \texttt{clock\_three}; for the Euler product as a colimit, \texttt{analytic\_side}; for $\zeta$ at the points $a/5$, \texttt{zeta\_pentagonal}; for the scope to $\zeta$, \texttt{zeta\_scope}; for the steps of the text on the operator, \texttt{all\_in\_lean}; for the results carried from the predecessor version, \texttt{OZTraidos}, and for the even values, \texttt{OZCierres} (both in the namespace \texttt{F1OZ}); and, for the components of the colour operator as the involutions of the Klein group, \texttt{components\_involutions}.  These twenty-six modules follow the paper's block in the file, as its blocks S1--S27.  Their declarations are cited \witness{P}.  Six of them did not compile as first written and
     were corrected; the corrections changed proofs and no statement, except that
-    \texttt{DosCarasFibonacci.periodic\_is\_torsion} is stated on the entries of the matrix.
+    \texttt{fibonacci\_two\_faces.periodic\_is\_torsion} is stated on the entries of the matrix.
 \end{description}
 Two files of the project are not included because their declarations are already in
 other blocks: \texttt{the\_chain\_is\_now\_all\_P} (all $15$ in
@@ -689,7 +689,7 @@ names.  The line-by-line correspondence of every cited name is the paper block o
 \S\ref{sec:lambda-monoid} The $\Lambda$-monoid & OZ v1 (Frobenius lifts); CW \S2.8 & \texttt{F1\_compilado}, \texttt{F1\_spectra\_anchor\_G}\\
 \S\ref{sec:lambda-ring} The Artin $\Lambda$-structure & new in this version; \S\ref{ssec:delta-polar} from the module \texttt{PCFGranularity} and \cite{bhattscholze22} & \texttt{F1\_pendientes}, \texttt{F1\_pendientes\_2}, \texttt{F1\_frobenius\_eigenvalue}\\
 \S\ref{sec:chi5} The Fibonacci character & OZ (Fibonacci splitting); CR \S3 & \texttt{S1\_chi5\_fib}\\
-\S\ref{sec:grisales} Golden Prime classification & Primitive Structure (Golden Prime classes); \cite{grisales25}; \S\ref{ssec:classes-angular} new, with the module \texttt{PCFGranularity}; the clock, the index by layers and on the $n$-gon from the session \texttt{W4Isometria} (\S\S34--54, 68--73) & \texttt{F1\_compilado}, \texttt{F1\_cw\_equivalents}\\
+\S\ref{sec:grisales} Golden Prime classification & Primitive Structure (Golden Prime classes); \cite{grisales25}; \S\ref{ssec:classes-angular} new, with the module \texttt{PCFGranularity}; the clock, the index by layers and on the $n$-gon from the session \texttt{w4\_isometry} (\S\S34--54, 68--73) & \texttt{F1\_compilado}, \texttt{F1\_cw\_equivalents}\\
 \S\S\ref{sec:dedekind}--\ref{sec:factorisation} Euler factors, colimit, odd values & OZ \S\S2--4; CW \S2.9 (Def.~2.48, Prop.~2.50); the prism at $5$ (\cref{rmk:prism-five}) from the block of $60$ (\texttt{Sixty}, Kisin and Breuil--Kisin) & \texttt{F1\_compilado}, \texttt{F1\_cw\_equivalents}\\
 \S\ref{sec:counting} The counting function & OZ v1 (counting); CW \S2.9, App.~A.8 & \texttt{F1\_v2\_formalizations}\\
 \S\ref{sec:mersenne} The Mersenne bridge & Primitive Structure (Mersenne bridge); CR & \texttt{F1\_compilado}, M12\\
@@ -698,7 +698,7 @@ names.  The line-by-line correspondence of every cited name is the paper block o
 \S\ref{sec:machinery} The structure that places the zeros & Primitive Structure; new; \cref{rmk:pappus} from Primitive Structure \S2.1 and CR \cite{gonzalez26mersenne} & \texttt{PCF\_sesion\_completa}, \texttt{PCF\_unificado}, M12\\
 \S\ref{sec:topological-proof} The thread & Primitive Structure \S squeeze (restructured); new & \texttt{PCF\_unificado}, \texttt{PCF\_sesion\_completa}\\
 \S\ref{sec:results-zeros} The zero set & new & \texttt{PCF\_sesion\_completa}, M12, scripts\\
-\S\S\ref{sec:results-weil}--\ref{sec:results-verdict} Weil analogy, windows, verdict & OZ (Weil analogy); Primitive Structure (the operator); CR \cite{gonzalez26mersenne} and \cite{bhattscholze22} (\cref{prop:what-fluctuation-takes,prop:euler-tower}); new ; $\sqrt X$, the energy at every scale, the amplitude and the certified orbit from the session \texttt{W4Isometria} (\S\S55--67) and \code{orbita\_cert.py} & \texttt{F1\_weil\_functional}, \texttt{F1\_v2}, certificates, \texttt{F1PaperHyp}, \texttt{F1PaperTorus}, \texttt{F1PaperPending}, \texttt{F1PaperClosure}, \texttt{F1PaperPadic}, \texttt{tests}\\
+\S\S\ref{sec:results-weil}--\ref{sec:results-verdict} Weil analogy, windows, verdict & OZ (Weil analogy); Primitive Structure (the operator); CR \cite{gonzalez26mersenne} and \cite{bhattscholze22} (\cref{prop:what-fluctuation-takes,prop:euler-tower}); new ; $\sqrt X$, the energy at every scale, the amplitude and the certified orbit from the session \texttt{w4\_isometry} (\S\S55--67) and \code{orbita\_cert.py} & \texttt{F1\_weil\_functional}, \texttt{F1\_v2}, certificates, \texttt{F1PaperHyp}, \texttt{F1PaperTorus}, \texttt{F1PaperPending}, \texttt{F1PaperClosure}, \texttt{F1PaperPadic}, \texttt{tests}\\
 \S\ref{sec:discussion} What has been demonstrated & new & ---\\
 \S\ref{sec:disc-cr} Connection with CR & CR \cite{gonzalez26mersenne}; the genealogy of the module, Primitive Structure \S2.1, CW; OZ \S6 (the genealogy of the plane) & ---\\
 \S\ref{sec:disc-hp} Connection with Primitive Structure & Primitive Structure; the way to the closure with \cite{bhattscholze22,scholze12,connesconsani26}; \S\ref{ssec:disc-binary} new & corpus (the fibres and characters of $G$)\\

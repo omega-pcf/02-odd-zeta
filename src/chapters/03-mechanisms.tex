@@ -170,7 +170,7 @@ and the quotient is a domain.
 Every ring endomorphism $f$ of $\Zphi$ satisfies $f(\omega)=\omega$ or
 $f(\omega)=1-\omega$.
 \end{proposition}
-\witness[FrobeniusUnico.endo\_dichotomy, FrobeniusUnico.hom\_ext, endo\_on\_ω]{P}
+\witness[frobenius\_unique.endo\_dichotomy, frobenius\_unique.hom\_ext, endo\_on\_ω]{P}
 \begin{proof}
 $f(\omega)^2=f(\omega^2)=f(\omega)+1$, so
 $(f(\omega)-\omega)\bigl(f(\omega)-(1-\omega)\bigr)=f(\omega)^2-f(\omega)-1=0$,
@@ -516,7 +516,7 @@ and each factor governs one of them and is blind to the other.
     and, equivalently, $\omega^p\equiv\omega\pmod{p\Zphi}$ if $\varepsilon_p=+1$ and
     $\omega^p\equiv1-\omega\pmod{p\Zphi}$ if $\varepsilon_p=-1$.
 
-\witness[fib\_split\_case, fib\_inert\_case, FrobeniusUnico.omega\_pow\_mod, FrobeniusUnico.fib\_eq\_sign, FrobeniusUnico.fib\_pred\_eq\_sign]{P}
+\witness[fib\_split\_case, fib\_inert\_case, frobenius\_unique.omega\_pow\_mod, frobenius\_unique.fib\_eq\_sign, frobenius\_unique.fib\_pred\_eq\_sign]{P}
 \end{enumerate}
 \end{theorem}
 No statement in (2) uses a character.
@@ -806,7 +806,7 @@ the ring Frobenius inside a level (\cref{thm:frobenius-congruence,thm:chi5-from-
 In Lean the monoid is formalised with $\langle\golden\rangle$
 identified with $(\Z,+)$ and $\Frob_p$ with multiplication by $p$
 (\witness[psi\_comp, psi\_unique]{P}), and the ring lift by its congruence
-(\witness[FrobeniusUnico.frobenius\_exists\_unique]{P}).
+(\witness[frobenius\_unique.frobenius\_exists\_unique]{P}).
 \end{remark}
 
 \subsubsection{Cyclotomic descent and pentagonal descent}
@@ -856,7 +856,7 @@ Let $\sigma\colon\Zphi\to\Zphi$ be the ring homomorphism with
 $\sigma(\omega)=1-\omega$; it exists because $1-\omega$ is a root of
 $f_\golden$, and $\sigma\circ\sigma=\mathrm{id}$ since $\sigma^2(\omega)=1-(1-\omega)=\omega$.
 \end{definition}
-\witness[FrobeniusUnico.Q.σ, FrobeniusUnico.Q.σ\_ω, σ\_comp\_σ]{P}
+\witness[frobenius\_unique.Q.σ, frobenius\_unique.Q.σ\_ω, σ\_comp\_σ]{P}
 
 By \cref{prop:endo}, $\mathrm{id}$ and $\sigma$ are the only ring endomorphisms of $\Zphi$.  The
 lift at $p$ is not chosen between them: the congruence chooses.
@@ -868,7 +868,7 @@ Let $p\ne5$ be prime.  There is exactly one ring endomorphism $\Frob_p$ of $\Zph
 \]
 It is the identity if $x^2-x-1$ has a root modulo $p$, and $\sigma$ if it has none.
 \end{theorem}
-\witness[FrobeniusUnico.frobenius\_exists\_unique, FrobeniusUnico.frob\_congruence, FrobeniusUnico.frob\_unique, FrobeniusUnico.endo\_dichotomy, FrobeniusUnico.red\_eq\_zero\_iff, frobenius\_congruence]{P}
+\witness[frobenius\_unique.frobenius\_exists\_unique, frobenius\_unique.frob\_congruence, frobenius\_unique.frob\_unique, frobenius\_unique.endo\_dichotomy, frobenius\_unique.red\_eq\_zero\_iff, frobenius\_congruence]{P}
 \begin{proof}
 \emph{At most one.}  By \cref{prop:endo} a ring endomorphism sends $\omega$ to $\omega$ or to
 $1-\omega$, and is determined by that image.  If both satisfied the congruence, then
@@ -955,7 +955,7 @@ makes the condition at $5$ vacuous, and \cref{thm:frobenius-congruence} gives th
 structure on $\Rloc$.
 \end{corollary}
 
-The congruence at each $p\ne5$ is proved in Lean~4 (\witness[FrobeniusUnico.frob\_congruence]{P}, \cref{thm:frobenius-congruence}); the
+The congruence at each $p\ne5$ is proved in Lean~4 (\witness[frobenius\_unique.frob\_congruence]{P}, \cref{thm:frobenius-congruence}); the
 localisation itself is not formalised and remains open.
 \begin{proof}
 The nilpotent argument of \cref{thm:obstruction-five} applies to $\Z[\golden,\golden^{-1},\tfrac12]$,
@@ -971,7 +971,7 @@ according to the roots of $x^2-x-1$ modulo $p$.  It carries no $\Lambda$-structu
 \cref{def:lambda-ring}, the obstruction being the prime $5$ alone, and the $\Lambda_{\Z,E}$-structure
 extends to $\Rloc$, on which the condition at $5$ is empty.
 \end{theorem}
-\witness[FrobeniusUnico.lambda\_structure\_away\_from\_five, FrobeniusUnico.frob\_commute, FrobeniusUnico.frobenius\_exists\_unique, no\_frobenius\_lift\_at\_five]{P}
+\witness[frobenius\_unique.lambda\_structure\_away\_from\_five, frobenius\_unique.frob\_commute, frobenius\_unique.frobenius\_exists\_unique, no\_frobenius\_lift\_at\_five]{P}
 the localisation remains open.
 \begin{proof}
 $\Zphi$ is torsion-free, and for a torsion-free ring a $\Lambda_{\Z,E}$-structure is a family of commuting
@@ -1094,7 +1094,7 @@ first point of the section at which $\chiv$ enters.
 For every prime $p\ne5$, $\varepsilon(p)=\chiv(p)$; hence $\varepsilon(n)=\chiv(n)$ for every $n$ prime to
 $5$, and $\Frob_n=\mathrm{id}$ or $\sigma$ according as $\chiv(n)=+1$ or $-1$.
 \end{theorem}
-\witness[FrobeniusUnico.has\_root\_iff\_sq, FrobeniusUnico.has\_root\_iff\_mod5, FrobeniusUnico.sign\_eq\_chi5]{P}
+\witness[frobenius\_unique.has\_root\_iff\_sq, frobenius\_unique.has\_root\_iff\_mod5, frobenius\_unique.sign\_eq\_chi5]{P}
 the reciprocity step by Mathlib's
 \texttt{ZMod.exists\_sq\_eq\_prime\_iff\_of\_mod\_four\_eq\_one};
 
@@ -1112,7 +1112,7 @@ $p\equiv\pm1\pmod5$, that is, when $\chiv(p)=+1$.  Both $\varepsilon$ and $\chiv
 \begin{theorem}\label{thm:s1}
 For every prime $p\ne5$, $\chiv(p)\equiv F_p\pmod p$.
 \end{theorem}
-\witness[S1Closure.chi5\_fib\_all\_primes, FrobeniusUnico.fib\_eq\_sign, FrobeniusUnico.sign\_eq\_chi5]{P}
+\witness[S1Closure.chi5\_fib\_all\_primes, frobenius\_unique.fib\_eq\_sign, frobenius\_unique.sign\_eq\_chi5]{P}
 \begin{proof}
 $F_p\equiv\varepsilon(p)$ is \cref{thm:two-spectra}(2), and $\varepsilon(p)=\chiv(p)$ is
 \cref{thm:sign-is-chi5}.
@@ -1128,7 +1128,7 @@ read off the Frobenius lift, as the next statement makes precise, and $\chiv$ en
 For every prime $p\ne5$, the congruence $\Frob_p(\omega)\equiv\omega^p\pmod p$, read in the basis
 $1,\omega$, gives $F_p\equiv\varepsilon(p)=\chiv(p)$ and $F_{p-1}\equiv\tfrac12(1-\chiv(p))\pmod p$.
 \end{corollary}
-\witness[coeffs\_mod\_p, chi5\_from\_frobenius, lambda\_structure\_gives\_chi5, FrobeniusUnico.fib\_eq\_sign, FrobeniusUnico.fib\_pred\_eq\_sign]{P}
+\witness[coeffs\_mod\_p, chi5\_from\_frobenius, lambda\_structure\_gives\_chi5, frobenius\_unique.fib\_eq\_sign, frobenius\_unique.fib\_pred\_eq\_sign]{P}
 \begin{proof}
 Coordinates can be read modulo $p$: if
 $u\omega+v\in p\Zphi$ with $u,v\in\Z$ then $p\mid u$ and $p\mid v$, because $\Zphi$ is free of rank two
@@ -1402,7 +1402,7 @@ $1.0038$, $1.0018$, $1.0008$ and $1.0006$ at $N=100$, $500$, $1000$ and $2000$
 (\code{retro69.py}).
 \par}
 
-\witness[W4Isometria.clock\_cyclotomic\_split, W4Isometria.RelojCiclotomico.clock\_iff\_cyclotomic\_root, W4Isometria.RelojCiclotomico.mate\_pow, W4Isometria.totient\_is\_primitive\_roots, W4Isometria.tower\_weight\_splits\_by\_clock, W4Isometria.RelojCiclotomico.prod\_Ncyc, W4Isometria.RelojCiclotomico.err\_moebius, W4Isometria.RelojCiclotomico.log\_Npow\_bound, W4Isometria.RelojCiclotomico.log\_Ncyc\_bound, W4Isometria.RelojCiclotomico.clock\_sum\_mertens, W4Isometria.RelojCiclotomico.clock\_sum\_le\_of\_mertens]{P}
+\witness[w4\_isometry.clock\_cyclotomic\_split, w4\_isometry.cyclotomic\_clock.clock\_iff\_cyclotomic\_root, w4\_isometry.cyclotomic\_clock.mate\_pow, w4\_isometry.totient\_is\_primitive\_roots, w4\_isometry.tower\_weight\_splits\_by\_clock, w4\_isometry.cyclotomic\_clock.prod\_ncyc, w4\_isometry.cyclotomic\_clock.err\_moebius, w4\_isometry.cyclotomic\_clock.log\_npow\_bound, w4\_isometry.cyclotomic\_clock.log\_ncyc\_bound, w4\_isometry.cyclotomic\_clock.clock\_sum\_mertens, w4\_isometry.cyclotomic\_clock.clock\_sum\_le\_of\_mertens]{P}
 
 \begin{proof}
 (i) Evaluate $X^n-1=\prod_{d\mid n}\Phi_d(X)$ at $\golden$.
@@ -1441,7 +1441,7 @@ the clock to the order by size.
 The angular parts of \cref{prop:polar} are read by \cref{prop:clock-cyclotomic} on integers,
 without the completion.  For $x$ with $x^2=x+1$ and its conjugate $1-x$, the norms of
 $\Phi_3$, $\Phi_4$, $\Phi_8$, $\Phi_{12}$ and $\Phi_5$ at $x$ are $4$, $5$, $9$, $4$ and $11$
-(\witness[W4Isometria.conductor\_cyclotomic\_norms]{P}).  So $2$, inert, has clock $3$,
+(\witness[w4\_isometry.conductor\_cyclotomic\_norms]{P}).  So $2$, inert, has clock $3$,
 the angular part $\zeta_3$ of \cref{prop:polar}(i); $3$, inert, has clock $8$, the order of
 \cref{prop:polar}(ii); the ramified prime $\sqrt5$ has clock $4$, since $\golden\equiv3$ modulo
 $\sqrt5$; $N(\Phi_{12}(\golden))=4$ is the prime $2$ again, at the level $12=3\cdot2^2$ of
@@ -1480,15 +1480,15 @@ splits, $\Zphi/p\cong\F_p\times\F_p$; if $p$ is inert, $\golden_p^{\,p+1}=N(\gol
 \witness[F1PaperPadic.inert\_norm\_is\_minus\_one, F1PaperPadic.split\_three\_mod\_four\_two\_part, F1PaperPadic.kernel\_classes\_do\_not\_fix\_it]{P}
 on the primes listed; (i)--(ii) for every prime,
 
-\witness[PasosDelTexto.inert\_pow\_succ, PasosDelTexto.inert\_two\_part, PasosDelTexto.two\_part\_inert\_one\_mod\_four, PasosDelTexto.split\_three\_mod\_four]{P}
+\witness[steps\_of\_the\_text.inert\_pow\_succ, steps\_of\_the\_text.inert\_two\_part, steps\_of\_the\_text.two\_part\_inert\_one\_mod\_four, steps\_of\_the\_text.split\_three\_mod\_four]{P}
 (iv)
 
-\witness[RelojTres.three\_not\_dvd\_order\_iff, RelojTres.three\_dvd\_of\_three\_dvd\_order]{P}
+\witness[clock\_three.three\_not\_dvd\_order\_iff, clock\_three.three\_dvd\_of\_three\_dvd\_order]{P}
 over the
 primes $7\le p<6000$, (i)--(ii) hold in every case, (iv) holds at every prime, and of the primes that meet the
 condition of (iv) $185$ split and $197$ inert, $42$ and $52$ of them have $e_p$ prime to $3$
 (\code{retro119.py}); the first two, $47$ inert and $139$ split, are proved in Lean
-(\witness[TodoEnLean.witness\_47, TodoEnLean.witness\_139]{P})
+(\witness[all\_in\_lean.witness\_47, all\_in\_lean.witness\_139]{P})
 \begin{proof}[Proof of \textup{(iv)}]
 $e_p\mid N_p$.  If $3\mid e_p$ then $3\mid N_p$, which is $3\mid p-1$ for $p$ split and $3\mid p+1$ for $p$ inert.
 In the cyclic group generated by $\golden$ modulo $p$, of order $e_p$ dividing $3^km$, the order is prime to $3$
@@ -1520,8 +1520,8 @@ Let $n\geq3$ and let $\mathfrak p$ be a prime of $\Zphi$ of clock $n$ over $p\ne
 \end{proposition}
 (i)
 
-\witness[FibrasPorNivel.split\_level\_four, FibrasPorNivel.split\_level\_twenty, FibrasPorNivel.inert\_level\_four, FibrasPorNivel.inert\_one\_mod\_four, FibrasPorNivel.inert\_not\_at\_five]{P}
-(ii), the first statement, \witness[PasosDelTexto.palindromic\_norm, PasosDelTexto.norm\_odd\_level\_doubled]{P}\ given that $\Phi_m$ is palindromic and $\Phi_{2m}(x)=\Phi_m(-x)$ for odd $m\ge3$, the second, proved in the text; (iii) from $\sum_{m\leq x,\ m\ \mathrm{odd}}\phi(m)=2x^2/\pi^2+O(x\log x)$;
+\witness[fibres\_by\_level.split\_level\_four, fibres\_by\_level.split\_level\_twenty, fibres\_by\_level.inert\_level\_four, fibres\_by\_level.inert\_one\_mod\_four, fibres\_by\_level.inert\_not\_at\_five]{P}
+(ii), the first statement, \witness[steps\_of\_the\_text.palindromic\_norm, steps\_of\_the\_text.norm\_odd\_level\_doubled]{P}\ given that $\Phi_m$ is palindromic and $\Phi_{2m}(x)=\Phi_m(-x)$ for odd $m\ge3$, the second, proved in the text; (iii) from $\sum_{m\leq x,\ m\ \mathrm{odd}}\phi(m)=2x^2/\pi^2+O(x\log x)$;
 (i)--(iii) on every prime of every level $n\leq420$; there the inert primes carry between $0.066$ and
 $0.084$ of the mass and the kernel between $0.47$ and $0.56$, with no stable value
 (\code{retro94.py}).
@@ -1593,8 +1593,8 @@ So each layer of the index is read by a
 power-residue symbol of $\golden$: the quadratic for
 $d=2$, the cubic for $d=3$, the quintic for $d=5$.
 \end{proposition}
-\witness[W4Isometria.split\_layer\_law, W4Isometria.inert\_layer\_law, W4Isometria.even\_index\_iff\_squares, W4Isometria.even\_index\_indicator]{P}
-(iii), stated as \code{W4Isometria.KernelLaw}, open, follows from (ii) since $p\equiv1\pmod4$ there: $x^4-x^2-1$ generates the ring class field of
+\witness[w4\_isometry.split\_layer\_law, w4\_isometry.inert\_layer\_law, w4\_isometry.even\_index\_iff\_squares, w4\_isometry.even\_index\_indicator]{P}
+(iii), stated as \code{w4\_isometry.KernelLaw}, open, follows from (ii) since $p\equiv1\pmod4$ there: $x^4-x^2-1$ generates the ring class field of
 $\Z[\sqrt{-20}]$, and $p=a^2+20b^2$ exactly when
 $p$ splits completely in it
 \cite[Thm.~9.2, Thm.~9.4]{cox13}; checked on
@@ -1619,7 +1619,7 @@ Let $p\equiv1\pmod5$ and let $\mathfrak p=(p,\golden-r)$ be a prime of $\Zphi$ a
 \end{proposition}
 (i), (iii)
 
-\witness[PasosDelTexto.fifth\_root\_trace, PasosDelTexto.second\_trace, PasosDelTexto.pair\_from\_trace, PasosDelTexto.conjugation\_swaps]{P}
+\witness[steps\_of\_the\_text.fifth\_root\_trace, steps\_of\_the\_text.second\_trace, steps\_of\_the\_text.pair\_from\_trace, steps\_of\_the\_text.conjugation\_swaps]{P}
 (ii) Chebotarev in the layer of group $F_{20}$
 (\cref{prop:phi-layers}); over the $39\,234$ prime ideals of norm $p\equiv1\pmod5$ below $10^6$
 the classes have frequencies $0.2003$, $0.3999$, $0.3999$, the identification is unambiguous at every one,
@@ -1633,7 +1633,7 @@ the inversion $z\mapsto z^{-1}$ of (i), and it fixes $\golden=1+\zeta_5+\zeta_5^
 identification of (i) is made up to it, and why the three classes of (ii) are unions of its orbits.  The Galois
 conjugation $\golden\mapsto\bar\golden$ of (iii) is the action of the classes with $\chiv=-1$, which send $\zeta_5$
 to $\zeta_5^{\pm2}$; it is the exact isometry of every such sum, the prime side of the explicit formula among
-them (\witness[RelojTres.class\_nine, RelojTres.classes\_that\_conjugate, TodoEnLean.class\_nine\_fixes\_phi]{P}).  The rotation of order $5$, $z\mapsto\zeta_5z$, does not: the class
+them (\witness[clock\_three.class\_nine, clock\_three.classes\_that\_conjugate, all\_in\_lean.class\_nine\_fixes\_phi]{P}).  The rotation of order $5$, $z\mapsto\zeta_5z$, does not: the class
 $\{1\}$ and the class $\{\zeta_5^{\pm1}\}$ are different primes, and their parts differ as much as a
 random partition of the same primes does.
 
@@ -1647,27 +1647,27 @@ Let $p\neq2,3,5$.
     satisfy $\sum\log p\leq(m+1)\log\golden+4\golden^{-(m+1)}$; so the primes $p\leq X$ with
     $e_p\leq y+1$ weigh at most $\tfrac{y(y+3)}2\log\golden+4\golden^2$.
 
-\witness[W4Isometria.HiperbolaRelojTamano.sum\_log\_le\_log\_phi, W4Isometria.HiperbolaRelojTamano.tail\_bound\_phi\_explicit]{P}
+\witness[w4\_isometry.hyperbola\_clock\_size.sum\_log\_le\_log\_phi, w4\_isometry.hyperbola\_clock\_size.tail\_bound\_phi\_explicit]{P}
   \item \emph{The hyperbola.}  If $p\leq X$ and $i_p>j$, then $e_p\,j<2(X+1)$: a large index
     forces a small clock (with $N_p\leq2(p+1)$).  With $j=X^{3/4}$ and \textup{(i)}, the primes $p\leq X$ of index
     above $X^{3/4}$ weigh $O(\sqrt X)$, with no hypothesis.
 
-\witness[W4Isometria.HiperbolaRelojTamano.large\_index\_clock]{P}
+\witness[w4\_isometry.hyperbola\_clock\_size.large\_index\_clock]{P}
   \item \emph{The $n$-gon.}  In a cyclic group of order $N$ the elements of index above $j$
     number $\sum_{c\mid N,\ jc<N}\phi(c)$, a fraction at most $\tau(N)/j$, with $\tau(N)$ the
     number of divisors of $N$; and for $i\mid N$ the elements whose index is a multiple of $i$
     are those with $x^{N/i}=1$, exactly $N/i$ of them, the fraction $1/i$.
 
-\witness[W4Isometria.GeometriaDelPoligono.card\_large\_index, W4Isometria.GeometriaDelPoligono.card\_large\_index\_le, W4Isometria.polygon_layers.card\_layer, W4Isometria.polygon_layers.layer\_iff]{P}
+\witness[w4\_isometry.polygon\_geometry.card\_large\_index, w4\_isometry.polygon\_geometry.card\_large\_index\_le, w4\_isometry.polygon_layers.card\_layer, w4\_isometry.polygon_layers.layer\_iff]{P}
   \item \emph{The quadratic layer as a sum.}  At a split prime $p\equiv1\pmod4$, the sum
     $a_p=(\tfrac rp)+(\tfrac{1-r}p)$ is $2$ if $2\mid i_p$ and $-2$ otherwise: $a_p=4\bigl([2\mid i_p]-\tfrac12\bigr)$.
 
-\witness[W4Isometria.ReduccionAlReloj.phi\_pow\_one\_split, W4Isometria.ReduccionAlReloj.level80\_coeff\_in, W4Isometria.ReduccionAlReloj.level80\_coeff\_out]{P}
+\witness[w4\_isometry.reduction\_to\_the\_clock.phi\_pow\_one\_split, w4\_isometry.reduction\_to\_the\_clock.level80\_coeff\_in, w4\_isometry.reduction\_to\_the\_clock.level80\_coeff\_out]{P}
 \end{enumerate}
 \end{proposition}
 
 the consequence
-in (ii) from the two statements, \witness[PasosDelTexto.hyperbola, PasosDelTexto.hyperbola\_sqrt]{P}.  Over the $78\,495$ primes $7\leq p\leq10^6$, $N_p\leq2(p+1)$
+in (ii) from the two statements, \witness[steps\_of\_the\_text.hyperbola, steps\_of\_the\_text.hyperbola\_sqrt]{P}.  Over the $78\,495$ primes $7\leq p\leq10^6$, $N_p\leq2(p+1)$
 in all, and the primes of index above $X^{3/4}$ have mass $0$ at $X=10^6$, against the
 bound $1.00\sqrt X$ that the tower gives
 (\code{v28\_hiperbola\_reloj\_tamano.py}).
@@ -1795,7 +1795,7 @@ $\mu<1$.  So $\mathrm{Spec}(\OmH)$ has one object and one morphism, it is the te
 $F_{\mathrm{spec}}$ is the unique functor to it.  Its triad $\tfrac12\zeta_3^{\,k}=|2|_2\,\zeta_3^{\,k}$ is the triad
 of the inert prime $2$ (\cref{def:tripartite-omega}).
 \end{proposition}
-\witness[LadoAnalitico.spectral\_data, LadoAnalitico.spectral\_datum\_below\_one, spectral\_uniqueness]{P}
+\witness[analytic\_side.spectral\_data, analytic\_side.spectral\_datum\_below\_one, spectral\_uniqueness]{P}
 \begin{proof}
 With $\sigma=2-\mu$, $\sigma\mu=\tfrac34$ is $(\mu-\tfrac12)(\mu-\tfrac32)=0$.  A category with one object and one
 morphism is terminal.
@@ -1824,7 +1824,7 @@ $\mathrm{eval}\colon\Omega\otimes\Omega\to\Omega$ is contractive, and in particu
 $\Delta\colon\Omega\to\Omega\otimes\Omega$ is split, $\mathrm{eval}\circ\Delta=\mathrm{id}_\Omega$, by a contractive
 evaluation.  This is the No-Diagonal theorem of the Primitive Structure~\cite{gonzalez25hp}.
 \end{theorem}
-\witness[LadoAnalitico.contractive\_iff, LadoAnalitico.no\_contractive\_eval, diagonal\_blocked, F1v2.sq\_lt\_self\_on\_unit\_interval, contraction\_is\_kernel]{P}
+\witness[analytic\_side.contractive\_iff, analytic\_side.no\_contractive\_eval, diagonal\_blocked, F1v2.sq\_lt\_self\_on\_unit\_interval, contraction\_is\_kernel]{P}
 of the category the proof uses the multiplicativity of the norm.
 \begin{proof}
 $\mathrm{eval}$ is contractive when $\norm{\Omega}\le\norm{\Omega\otimes\Omega}=\norm{\Omega}^2$, that is, $t\le t^2$.
@@ -1839,7 +1839,7 @@ evaluation: at $\mu=\tfrac12$ none exists, and at $\mu=\tfrac32$ the inequality 
 gives no obstruction there.  The datum of $\mathrm{Spec}(\OmH)$ has $\norm{\OmH}=\tfrac12<1$, and its triad lies on the
 circle $|z|=\tfrac12$.
 \end{corollary}
-\witness[LadoAnalitico.contractive\_iff, LadoAnalitico.spectral\_data, spectral\_uniqueness, diagonal\_blocked]{P}
+\witness[analytic\_side.contractive\_iff, analytic\_side.spectral\_data, spectral\_uniqueness, diagonal\_blocked]{P}
 \begin{proof}
 By \cref{prop:spectral-data} the moduli are $\tfrac12$ and $\tfrac32$, and by \cref{thm:no-diagonal} the inequality
 $\mu\le\mu^2$ holds exactly when $\mu\ge1$.
@@ -1915,7 +1915,7 @@ $(F_p,F_{p-1})\equiv(-1,1)\pmod p$ exactly when $p$ is inert, and $f_p$ is the i
 $\Psi(p)$ together with the reduction of its value modulo $p$ in the ring $\Zphi$, which is where the ring Frobenius
 lives; the monoid alone does not determine it (\cref{rmk:why-monoidal}).
 \end{lemma}
-\witness[FrobeniusUnico.fib\_eq\_sign, FrobeniusUnico.fib\_pred\_eq\_sign, FrobeniusUnico.sign\_eq\_chi5, local\_factor\_identity]{P}
+\witness[frobenius\_unique.fib\_eq\_sign, frobenius\_unique.fib\_pred\_eq\_sign, frobenius\_unique.sign\_eq\_chi5, local\_factor\_identity]{P}
 \begin{proof}
 By \cref{thm:frobenius-congruence}, $\golden^p\equiv\Frob_p(\golden)\pmod{p\Zphi}$, and $\Frob_p(\golden)$ is $\golden$
 or $\sigma(\golden)=1-\golden$; since $(\golden,1)$ is a basis of $\Zphi/p$ over $\F_p$, the coordinates are
@@ -1939,7 +1939,7 @@ Let $a_n$ be the coefficients of $\zeta_{\Q(\sqrt5)}(s)$.
     \end{equation}
 \end{enumerate}
 \end{proposition}
-\witness[F1CW.coeff\_stabilises\_K, F1CW.colimit\_exists\_K, LadoAnalitico.mono, LadoAnalitico.cover, LadoAnalitico.upper, LadoAnalitico.least]{P}
+\witness[F1CW.coeff\_stabilises\_K, F1CW.colimit\_exists\_K, analytic\_side.mono, analytic\_side.cover, analytic\_side.upper, analytic\_side.least]{P}
 \begin{proof}
 (i) Each $f_p$ is a series in $p^{-s}$ with constant term $1$.  The coefficient of $n=\prod p^{k_p}$ in a product
 over $S'$ collects the terms $p^{-k_ps}$ of the factors at the primes of $n$ and the constant term $1$ of the others,
@@ -2011,11 +2011,11 @@ for $\Q(\sqrt5)$;
 for every quadratic character, the Euler product with the local factors of its field equals $\zeta\cdot L(\cdot,\chi_K)$,
 with the split, inert and ramified shapes:
 
-\witness[TodoEnLean.dedekind\_factorisation\_any, TodoEnLean.f\_ded\_shapes]{P}
+\witness[all\_in\_lean.dedekind\_factorisation\_any, all\_in\_lean.f\_ded\_shapes]{P}
 that these local factors are those of $\Q(i)$ and $\Q(\sqrt{-5})$ is the
 splitting law of those fields, and the classes on which each character is $+1$ are proved in Lean
 (\witness[three\_quadratic\_subfields]{P}); the morphisms of $\mathbf{DirSer}$ are unique
-(\witness[TodoEnLean.dirser\_morphism\_unique]{P}).
+(\witness[all\_in\_lean.dirser\_morphism\_unique]{P}).
 
 \begin{proof}
 (i) Classical \textup{(\cite{neukirch99}, Ch.~VII)}; for $\Q(\sqrt5)$ it is the local identity behind \eqref{eq:local-K}, assembled over all primes and formalised as \code{dedekind\_factorisation}.
@@ -2225,7 +2225,7 @@ and $\sum_{a=1}^{4}\chiv(a)\,\zeta(s,a/5)\in5^{s}\,\overline{\Q}$.  Indeed, for 
 because $\sum_{a=1}^{4}\chiv(a)\zeta_5^{\,an}=2\bigl(\cos\tfrac{2\pi n}5-\cos\tfrac{4\pi n}5\bigr)=\sqrt5\,\chiv(n)$
 (\witness[F1OZ.fourier\_projection]{P}; the two forms agree with the Hurwitz sums at $s=1,3,5$ to
 $40$ digits, \code{oz\_carried.py}); and $L(s,\chiv)$ is the Hurwitz sum divided by $5^{s}$.  Both
-factors, $\sqrt5$ and $5^{s}$, are algebraic and nonzero (\witness[PasosDelTexto.algebraic\_scale]{P}),
+factors, $\sqrt5$ and $5^{s}$, are algebraic and nonzero (\witness[steps\_of\_the\_text.algebraic\_scale]{P}),
 which gives the equivalence; so the determination of \cref{thm:odd-zeta} does not decide whether
 $\zeta(2k+1)$ is irrational.  $\mathrm{Li}_s(\zeta_5^{\,a})=\sum_n\zeta_5^{\,an}n^{-s}$ is the discrete Fourier
 transform of $n^{-s}$ over $\Z/5$, and $L(s,\chiv)$ is its $\chiv$-projection.  At $s=1$ the form gives a second
@@ -2234,7 +2234,7 @@ $|1-\zeta_5|^2=(5-\sqrt5)/2$, $|1-\zeta_5^2|^2=(5+\sqrt5)/2$ and ratio $\golden^
 (\witness[F1OZ.normSq\_one\_sub\_zeta5, F1OZ.normSq\_one\_sub\_zeta5\_sq, F1OZ.baker\_ratio]{P}), so $\sqrt5\,L(1,\chiv)=\log\bigl(|1-\zeta_5^2|^2/|1-\zeta_5|^2\bigr)
 =2\log\golden$, a nonzero linear form in logarithms of algebraic numbers, transcendental by Baker's theorem
 \ \cite{baker66}.  If $L(2k+1,\chiv)$ is transcendental, then $\zeta(2k+1)$ and $\zeta_K(2k+1)$ are not
-both algebraic, by \eqref{eq:dedekind} and \witness[PasosDelTexto.algebraic\_scale]{P}.  The linear form is the same for every $s$ --- the points $\zeta_5^{\,a}$ and the weights
+both algebraic, by \eqref{eq:dedekind} and \witness[steps\_of\_the\_text.algebraic\_scale]{P}.  The linear form is the same for every $s$ --- the points $\zeta_5^{\,a}$ and the weights
 $\chiv(a)/\sqrt5$ --- and only the kernel $\mathrm{Li}_s$ changes; at $s=1$ it reduces to logarithms and at
 even $s$ to Bernoulli polynomials, and at odd $s\ge3$ to neither.  The predecessor version
 \cite{gonzalez26oddzeta} read this as the reason no cancellation is expected there; it is not an argument,
@@ -2377,7 +2377,7 @@ the term $a=5$ being $\zeta(s,1)=\zeta(s)$.  So both factors of \eqref{eq:dedeki
 function at the points $a/5$: $\zeta$ with weight $1$ over $a=1,\dots,5$, and $L(s,\chiv)$ with weight $\chiv(a)$ over
 $a=1,\dots,4$.
 \end{proposition}
-\witness[ZetaPentagonal.riemann\_zeta\_pentagonal\_points, hurwitz\_representation\_L\_chi5, dedekind\_factorisation]{P}
+\witness[zeta\_pentagonal.riemann\_zeta\_pentagonal\_points, hurwitz\_representation\_L\_chi5, dedekind\_factorisation]{P}
 \begin{proof}
 For $\Re s>1$ the series $\sum n^{-s}$ converges absolutely, so it can be summed by residues modulo $5$: writing
 $n=5m+a$ with $1\le a\le5$ and $m\ge0$, $n^{-s}=5^{-s}(m+a/5)^{-s}$, and the sum over $m$ is $\zeta(s,a/5)$.  The
@@ -2775,7 +2775,7 @@ determines the residue of $\zeta_K$ at $s=1$, whose value is given by the class-
 \end{equation}
 with $r_1=2$, $r_2=0$, $h_K=1$, $R_K=\log\golden$, $w_K=2$ and $|\Delta_K|=5$, the value of \cref{thm:L1}.
 \end{corollary}
-\witness[TodoEnLean.same\_log\_deriv\_proportional, TodoEnLean.constant\_is\_one, TodoEnLean.zeta\_k\_tendsto\_one, anchor\_is\_a\_crossed\_identity, dedekind\_factorisation, F1CW.class\_number\_one\_K]{P}
+\witness[all\_in\_lean.same\_log\_deriv\_proportional, all\_in\_lean.constant\_is\_one, all\_in\_lean.zeta\_k\_tendsto\_one, anchor\_is\_a\_crossed\_identity, dedekind\_factorisation, F1CW.class\_number\_one\_K]{P}
 given the class-number formula.
 \begin{proof}
 Two functions holomorphic and without zeros on the half-plane $\Re s>1$ with the same logarithmic derivative have
@@ -3067,7 +3067,7 @@ $(\Zphi/2)^\times=\F_4^\times$ and the second is the norm $N(\golden^n)=(-1)^n$.
 
 for (iii), the deck step and the two
 identifications on $\Z^2\times\Z$ --- $\gamma\circ D=\mathrm{id}$,
-$\gamma_6\circ D^6=\mathrm{id}$, $D\gamma_6=\gamma_6D$, the base shift of $D^k$ being $k$ --- \witness[TodoEnLean.gam\_Dstep, TodoEnLean.gam6\_Dstep6, TodoEnLean.Dstep\_gam6, TodoEnLean.Dstep\_iter\_shift]{P}; that the
+$\gamma_6\circ D^6=\mathrm{id}$, $D\gamma_6=\gamma_6D$, the base shift of $D^k$ being $k$ --- \witness[all\_in\_lean.gam\_dstep, all\_in\_lean.gam6\_dstep6, all\_in\_lean.dstep\_gam6, all\_in\_lean.dstep\_iter\_shift]{P}; that the
 quotients by these properly discontinuous free actions are covering spaces
 \end{theorem}
 
@@ -3138,10 +3138,10 @@ with the domain of $H$, is \emph{the operator}.
     it is a function of $H$.
 \end{enumerate}
 
-\witness[UnOperador.spec\_injective, UnOperador.norm\_spec, UnOperador.spec\_polar, UnOperador.norm\_y\_diag, UnOperador.forms\_from\_spec, FibraYReloj.y\_diag\_pow\_three, FibraYReloj.y\_diag\_pow\_four, FibraYReloj.y\_diag\_injective, FibraYReloj.deck\_weyl]{P}
+\witness[one\_operator.spec\_injective, one\_operator.norm\_spec, one\_operator.spec\_polar, one\_operator.norm\_y\_diag, one\_operator.forms\_from\_spec, fibre\_and\_clock.y\_diag\_pow\_three, fibre\_and\_clock.y\_diag\_pow\_four, fibre\_and\_clock.y\_diag\_injective, fibre\_and\_clock.deck\_weyl]{P}
 
 on the eigenvalues; the
-operator statements: \witness[TodoEnLean.diagonal\_normal, TodoEnLean.commute\_diag\_offdiag, TodoEnLean.commute\_diag\_is\_function, TodoEnLean.polar\_unique, TodoEnLean.y\_diag\_order\_six, TodoEnLean.spec\_deck, TodoEnLean.function\_commutes\_with\_deck\_iff, TodoEnLean.modulus\_deck\_invariant]{P},
+operator statements: \witness[all\_in\_lean.diagonal\_normal, all\_in\_lean.commute\_diag\_offdiag, all\_in\_lean.commute\_diag\_is\_function, all\_in\_lean.polar\_unique, all\_in\_lean.y\_diag\_order\_six, all\_in\_lean.spec\_deck, all\_in\_lean.function\_commutes\_with\_deck\_iff, all\_in\_lean.modulus\_deck\_invariant]{P},
 the commutant on every finite set of levels, and entrywise on $\ell^2(\mathcal J)$ by the proof below
 \end{theorem}
 
@@ -3331,7 +3331,7 @@ Let $\Oone=HY$ be the operator of \cref{def:operators-J}.
   \item \emph{From the group.}  The three components $(P,C,F)$ of $\OmH$ are the three
     involutions $\sigma(s)=1-s$, $\tau(s)=\bar s$ and $\sigma\tau(s)=1-\bar s$ of the Klein group $V=\operatorname{im}G$:
     the assignment $(P,C,F)\mapsto(\sigma,\tau,\sigma\tau)$ is a bijection onto the three elements of $V$ other than the identity,
-    each of which is an involution (\witness[ComponentesInvoluciones.components\_are\_the\_involutions]{P}).  The involutions
+    each of which is an involution (\witness[components\_involutions.components\_are\_the\_involutions]{P}).  The involutions
     come down from the parity and the reality of $\chiv$: negation $a\mapsto-a$ and inversion $a\mapsto a^{-1}$ on $\Zst$
     preserve $\chiv$ because it is even and real (\witness[both\_actions\_from\_one\_character]{P}; the action on the zeros is \cref{prop:descent}).
   \item \emph{Isometric.}  Normalised, the spectrum is a column $\mathcal V\colon\mathbb{C}\to\mathbb{C}^3$ with $\mathcal V^\dagger\mathcal V=1$ (\cref{ssec:why-phi}); the diagonal unitary $\operatorname{diag}(i,\zeta_3)$, whose entries generate the rotations of the Gauss lattice $\Z[i]$ and of the Eisenstein lattice $\Z[\zeta_3]$, satisfies the same identity; and the norm of the operator is $\tfrac12$.
@@ -3371,7 +3371,7 @@ confocal pencil of \cref{ssec:joukowski}); the fifth face counted in the tally \
 \code{tstarPhi\_is\_the\_bridge}, \code{five\_faces\_four\_land};
 the identification of the components with the involutions in (iii), which the corpus takes as the hypothesis
 of \code{F1PCFUnified.operator\_is\_made\_of\_the\_group}, is proved in
-\witness[ComponentesInvoluciones.components\_are\_the\_involutions]{P}, and the
+\witness[components\_involutions.components\_are\_the\_involutions]{P}, and the
 descent of the involutions from $\chiv$ is proved in Lean (\witness[inversion\_gives\_sigma, negation\_gives\_tau]{P}); the third writing of (vii) is proved
 given the Mersenne clause as hypothesis (\code{Tstar\_in\_connector\_clauses});
 the agreement of $T^*(n)$ with $\gamma_n$ (\code{tstar.py} \witness[\testref{test\_tstar\_agrees\_with\_the\_zeta\_zero\_ordinates}]{N})%
@@ -3475,7 +3475,7 @@ Let $M$ act on the torus $\mathbb T=\R^2/\Z^2$.
     $\log\golden$, the regulator.
 \end{enumerate}
 
-\witness[DosCarasFibonacci.M\_pow, DosCarasFibonacci.period\_iff, DosCarasFibonacci.torsion\_is\_periodic, DosCarasFibonacci.periodic\_is\_torsion, DosCarasFibonacci.cassini, DosCarasFibonacci.det\_pow\_sub\_one\_ne\_zero, DosCarasFibonacci.no\_periodic\_vector, DosCarasFibonacci.orbit\_injective, PeriodicasSol.lefschetz\_counts, PeriodicasSol.wall\_samples, PeriodicasSol.ramified\_five, PeriodicasSol.split\_eleven, PeriodicasSol.inert\_three, PeriodicasSol.five\_tower]{P}
+\witness[fibonacci\_two\_faces.m\_pow, fibonacci\_two\_faces.period\_iff, fibonacci\_two\_faces.torsion\_is\_periodic, fibonacci\_two\_faces.periodic\_is\_torsion, fibonacci\_two\_faces.cassini, fibonacci\_two\_faces.det\_pow\_sub\_one\_ne\_zero, fibonacci\_two\_faces.no\_periodic\_vector, fibonacci\_two\_faces.orbit\_injective, periodic\_solutions.lefschetz\_counts, periodic\_solutions.wall\_samples, periodic\_solutions.ramified\_five, periodic\_solutions.split\_eleven, periodic\_solutions.inert\_three, periodic\_solutions.five\_tower]{P}
 
 in (i), that the kernel of an
 endomorphism of the torus of nonzero determinant has $|\det|$ points, counted in Lean for $n<20$ and by
@@ -3532,7 +3532,7 @@ $|\Oone|=\operatorname{diag}(m_0\golden^{\sigma})$ and the ordinate operator $\o
     normal and not self-adjoint.
 \end{enumerate}
 
-\witness[PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.level\_hom\_trivial, PCFGranularity.mu6\_is\_not\_absorbable\_into\_the\_level, PCFGranularity.H\_not\_complete, PCFGranularity.H\_degeneracy\_six, PCFGranularity.joint\_separates, PCFGranularity.ccso\_unconditional, ObservablesDelNivel.commute\_poly, ObservablesDelNivel.weyl\_not\_commute, ObservablesDelNivel.zeta3\_not\_real, FibraYReloj.deck\_weyl, FibraYReloj.y\_diag\_injective, FibraYReloj.det\_M\_sub\_one]{P}
+\witness[PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.level\_hom\_trivial, PCFGranularity.mu6\_is\_not\_absorbable\_into\_the\_level, PCFGranularity.H\_not\_complete, PCFGranularity.H\_degeneracy\_six, PCFGranularity.joint\_separates, PCFGranularity.ccso\_unconditional, observables\_of\_the\_level.commute\_poly, observables\_of\_the\_level.weyl\_not\_commute, observables\_of\_the\_level.zeta3\_not\_real, fibre\_and\_clock.deck\_weyl, fibre\_and\_clock.y\_diag\_injective, fibre\_and\_clock.det\_m\_sub\_one]{P}
 
 (i) for Borel
 functions, the spectral theorem; in (iii), that a unitary character factors through the abelianisation; (iv) also \code{retro104.py}
@@ -3581,7 +3581,7 @@ Let $H$ be a self-adjoint operator on a finite-dimensional complex Hilbert space
   \item An operator of the level has every eigenvalue of multiplicity at least six.
 \end{enumerate}
 
-\witness[EstructuraEnGUE.sector\_invariant, EstructuraEnGUE.skew\_quadratic\_zero, EstructuraEnGUE.antiunitary\_sq\_neg\_one\_no\_fixed\_ray]{P}
+\witness[structure\_in\_gue.sector\_invariant, structure\_in\_gue.skew\_quadratic\_zero, structure\_in\_gue.antiunitary\_sq\_neg\_one\_no\_fixed\_ray]{P}
 
 the commutants of (i) and the doublets of
 (ii) also \code{retro105.py}; the classes of (ii) are Dyson's \cite{dyson62threefold}
@@ -3753,7 +3753,7 @@ zeros coincide in ordinate, which is strictly weaker than repulsion.
 $\chi$ the functional equation carries the zeros of $L(s,\chi)$ to those of $L(s,\bar\chi)$ by
 $\rho\mapsto1-\rho$, and $L(\bar s,\bar\chi)=\overline{L(s,\chi)}$ carries them back by conjugation; the
 composite is the mate, so the zero set of every $L(s,\chi)$ is closed under $\rho\mapsto1-\bar\rho$
-(\witness[MateSinG.closed\_under\_mate\_of\_fe\_dual]{P}; the functional equation).  The reality
+(\witness[mate\_without\_g.closed\_under\_mate\_of\_fe\_dual]{P}; the functional equation).  The reality
 of $\chi$ --- modulo $20$, that $\chi$ factors through $G$, whose kernel is the set of squares
 (\cref{prop:G}) --- adds the other two involutions, and by \textup{(ii)} neither of them fixes a zero with
 $\gamma\ne0$ other than through the mate.  So the orbit dichotomy in its mate-only form
