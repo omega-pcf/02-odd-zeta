@@ -418,7 +418,8 @@ That space is the open part of the route.
 \begin{proposition}[Semilocal positivity and the Frobenius at $2$, numerical]\label{prop:semilocal}
 Restrict the Weil form of \cref{thm:core-positivity} to test functions
 supported in $[-L/2,L/2]$ and let $\lambda_{\min}(L)$ be its smallest
-eigenvalue.  Then (\testref{test\_weil\_window\_chi5\_threshold\_and\_floor}):
+eigenvalue.  The evidence is the window test
+\witness[\testref{test\_weil\_window\_chi5\_threshold\_and\_floor}]{N}:
 \begin{enumerate}
   \item for $L<\log2$ no prime enters and the form is the archimedean one;
     archimedean positivity alone holds up to $L_c=0.9251$ and fails beyond;
@@ -486,7 +487,7 @@ $Q\ge\int_{I\setminus S}f^2V+\int_S f^2\bigl(V-\frac{\log2}{\sqrt2}\bigr)\ge m(L
 
 \begin{theorem}[Positivity up to $L=1$, through the Frobenius at $2$]\label{thm:second-window}
 For every $f\in L^2(\mathbb{R})$ supported in an interval of length $L\le1$,
-the Weil form of $L(s,\chiv)$ satisfies $Q(f)\ge0.0445\,\|f\|^2$.  Computer-assisted in interval arithmetic, with outward rounding (\cref{rmk:rigour}); certificate \texttt{weil\_certificates/cert\_L1.0.json}, replay \testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}.
+the Weil form of $L(s,\chiv)$ satisfies $Q(f)\ge0.0445\,\|f\|^2$\witness[\testref{test\_certificate\_json\_declares\_the\_manuscript\_pairs\_and\_lipschitz}]{N}.  Computer-assisted in interval arithmetic, with outward rounding (\cref{rmk:rigour}); certificate \texttt{weil\_certificates/cert\_L1.0.json}, replay \testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}.
 \end{theorem}
 
 \begin{proof}
@@ -514,7 +515,7 @@ outward rounding, the minimum is $\ge0.04458$, and for $r\ge600$, $\Phi(r)\ge W(
 
 \begin{theorem}[Positivity up to $L=1.3$, operator form]\label{thm:third-window}
 For every $f\in L^2(\mathbb{R})$ supported in an interval of length $L\le1.3$,
-$Q(f)\ge0.0027\,\|f\|^2$; at $L\le1.2$ the margin is $0.0077$ and at $L\le1.1$,
+$Q(f)\ge0.0027\,\|f\|^2$\witness[\testref{test\_operator\_replay\_validates\_the\_three\_window\_margins}]{N}; at $L\le1.2$ the margin is $0.0077$ and at $L\le1.1$,
 $0.0261$.  Computer-assisted with validated numerics: every rounding error bounded explicitly and the top eigenvalue bounded by a verified Cholesky factorisation (\cref{rmk:rigour}); \testref{test\_operator\_replay\_validates\_the\_three\_window\_margins}.
 \end{theorem}
 
@@ -1183,7 +1184,7 @@ $2.3$ & $4,5,9$ & $150$ & $1.4234$ & $1.8873\cdot10^{-7}$ & $+1.8771\cdot10^{-7}
 \bottomrule\end{tabular}
 \end{center}
 
-\noindent (\testref{test\_rigorous\_chain\_reproduces\_the\_manuscript\_table}, \testref{test\_rho\_interval\_maxima\_cover\_the\_manuscript\_bounds}).  So the Weil form of $\Q(\sqrt5)$ is positive on
+\noindent\witness[\testref{test\_rigorous\_chain\_reproduces\_the\_manuscript\_table}, \testref{test\_rho\_interval\_maxima\_cover\_the\_manuscript\_bounds}]{N}.  So the Weil form of $\Q(\sqrt5)$ is positive on
 every test function supported in an interval of length $\le2.3$, with the places of norm $4$
 (the inert Frobenius at $2$), $5$ (ramified) and $9$ (the inert prime $3$) inside.  The status is
 that of the windows of \cref{thm:second-window,thm:third-window}: the analytic steps and $\varrho$ are

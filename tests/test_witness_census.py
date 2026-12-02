@@ -43,8 +43,8 @@ from oddzeta.harness import REPO_ROOT, TEX_SOURCES
 _TESTREF = re.compile(r"\\testref\{([^}]*)\}")
 _SNAKE_CASE = re.compile(r"^[a-z][a-z0-9_]*$")
 
-# The witness ids the manuscript cites today: 45 marks, 104 citations,
-# 82 distinct ids.  The old script names are gone from the text: each
+# The witness ids the manuscript cites today: 49 marks, 106 citations,
+# 83 distinct ids.  The old script names are gone from the text: each
 # pointed at a file this repository forbids, so the mark now cites the test of
 # this suite that fixes the same figures.  W5a added the eleven
 # ids of the nine N claims whose script has a test in this suite (INV-WIT-001
@@ -62,6 +62,7 @@ PINNED_CITED_IDS = (
     "test_castelnuovo_window_maxima",
     "test_cert_lp_flipped_frobenius_sign_gives_negative_optimum",
     "test_cert_lp_reaches_l_one_point_zero_eight_with_margin",
+    "test_certificate_json_declares_the_manuscript_pairs_and_lipschitz",
     "test_circle_and_detect_golden_values",
     "test_circle_and_detect_matches_manuscript_claim",
     "test_clock_index_hyperbola_holds_for_all_seven_primes",
