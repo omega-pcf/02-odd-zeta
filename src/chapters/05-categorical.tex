@@ -427,10 +427,10 @@ the torsion fibre does not commute with the deck step, and with it generates the
 $DY=\zeta_6\,YD$, and not $\mathbb H$ or $\mathbb O$; the colour operator $\hat\Omega$ is normal and not self-adjoint
 (\cref{prop:level-operators}).  A zero off the line would be a doublet of ordinates, two zeros at separation zero
 (\cref{thm:shared-ordinate}; the configuration of arity two of \cite{gonzalez26cw}), the configuration of the symplectic
-class at one level; the zeros computed show none (\cref{ssec:envelope-fluctuation}) \witness{N}, and that no zero shows it is form~(iv) of \cref{thm:topological-proof}.  In the tower the binary is the orientation, and it
+class at one level; the zeros computed show none (\cref{ssec:envelope-fluctuation}), and that no zero shows it is form~(iv) of \cref{thm:topological-proof}.  In the tower the binary is the orientation, and it
 enters with the colour in an operator that does not commute with the deck step, which is why no sector and no doublet
 appear.  In the tower the circularity of the diagonal argument and the binary of a spectrum meet at one point, the passage of $\alpha$ from $\{0,1\}$ to
-a ring in which $2$ is invertible, where the missing fixed point appears and, through the mate, becomes the line.  This last reading joins facts, one proved in Lean (\witness{P}) and one verified numerically (\witness{N}).
+a ring in which $2$ is invertible, where the missing fixed point appears and, through the mate, becomes the line.  This last reading joins facts, one proved in Lean and one verified numerically.
 
 \subsubsection{The operator and the envelope}\label{ssec:disc-hp-operator}
 
@@ -695,7 +695,7 @@ the observer in de Sitter space.  This section records where the mathematics of 
 The isometry of \cref{ssec:why-phi,ssec:disc-binary} is the one the Crystalline
 Worldsheet~\cite{gonzalez26cw} uses on the physical side: there it is the bulk--boundary map, with modulus
 $\tfrac12$ at every level, and the unfolded spacings of the zeros favour the Gaussian Unitary Ensemble
-over Poisson by a factor $7.6$ \witness{N}~\cite[\S2.13]{gonzalez26cw}.  That paper places a ring inside a torus in order to carry a
+over Poisson by a factor $7.6$~\cite[\S2.13]{gonzalez26cw}.  That paper places a ring inside a torus in order to carry a
 worldsheet, and uses it to attempt a bridge --- a hybrid --- between holography and string theory.  This section follows that thread.  Holography lacks an individual
 operator: a Hermitian operator with a ground state from which everything else emerges;
 in its place it writes the Gaussian unitary ensemble, the same statistics that govern
@@ -793,7 +793,7 @@ does the individual determine, and where does the ensemble still enter?
     \cref{thm:topological-proof}: the individual, one-bit form of the level repulsion
     the ensemble describes, and strictly weaker than any metric bound on the spacings.
 \end{enumerate}
-the four items are proved in Lean (\witness[extreme\_case\_is\_binary, E\_iff\_no\_shared\_ordinate, repulsion\_excludes\_zero\_spacing, F1CW.sineKernel\_at\_nonzero\_integer]{P}); (i) is verified numerically in its measurement (\witness{N}),
+the four items are proved in Lean (\witness[extreme\_case\_is\_binary, E\_iff\_no\_shared\_ordinate, repulsion\_excludes\_zero\_spacing, F1CW.sineKernel\_at\_nonzero\_integer]{P}); (i) is verified numerically in its measurement,
 and proved in the injectivity of the scale (\witness[scale\_injective\_in\_conductor]{P}); (ii) the kernel
 \end{proposition}
 
@@ -1201,7 +1201,7 @@ is proved; the list is derived from \cref{app:ledger}.
   \item \emph{Certificates.}  The window $L\le1$ is certified in interval arithmetic; the operator windows up to $L=1.3$ are validated, with every rounding error bounded and the eigenvalue bound verified by Cholesky (\cref{rmk:rigour}); the windows of the golden field up to length $2.3$ are not yet validated: their
     Lehmann matrices are computed in double precision (\cref{ssec:golden-field}).
   \item \emph{The first window} is formalised with two declared inputs, Gauss's
-    integral\ and the values of the potential \witness{N}\ (\cref{thm:first-window}).
+    integral\ and the values of the potential \witness[\testref{test\_weil\_window\_rigorous\_check\_constants}]{N}\ (\cref{thm:first-window}).
   \item \emph{The counting density.}  The function
     \texttt{kappa\_K} of Block~1 of the unified file is not the archimedean density $\kappa_K$ of \cref{thm:pcf-counting}, and is not used.
   \item \emph{The measurements of the closure.}  The positions from the structure, the

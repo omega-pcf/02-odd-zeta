@@ -13,7 +13,6 @@ For the zeros of $L(s,\chiv)$: no zero lies off the line below $\gamma=7.3241$;
 below $\gamma=70$ there are exactly $33$ zeros, all on the line; and at all heights
 $0\le\sum_\rho(r_\rho-1)^2/r_\rho\le2\lambda_1-\lambda_2/2\approx3.5695\cdot10^{-4}$.  The evidence marks are
 given item by item below.
-\witness{N}%
 \end{proposition}
 
 Alongside the equivalent forms, the corpus proves or decides quantitative statements about
@@ -28,11 +27,11 @@ regimes by height, and each carries its own status.
     $n=1,2,3,8,20$ are $5.1614$, $7.2820$, $7.3241$, $6.9615$, $6.7838$, the
     optimum is at $n=3$, and it covers the first zero $\gamma_1=6.6484$
     (\witness[optimum\_at\_three, covers\_first\_zero]{P}\ given
-    the numerical cut-offs \witness{N}).
+    the numerical cut-offs).
   \item \textbf{Below $\gamma=70$: decided.}  There are exactly $33$ zeros, all on
     the line, established numerically by counting the zeros on the line and in the strip
     and finding the two counts equal
-    (\witness[DoubleCount, invariant\_two\_on\_measured\_range]{N}).  The independent computation of
+    (\witness[DoubleCount, invariant\_two\_on\_measured\_range]{P}).  The independent computation of
     \cref{prop:envelope-exact} finds the same $33$ below $70$.
   \item \textbf{All heights: a global sandwich.}  With $r_\rho=|\rho-1|/|\rho|$,
     \[
@@ -49,7 +48,7 @@ regimes by height, and each carries its own status.
     obtained by composing the sandwich with the decided range below $\gamma=70$; that
     composition is numerical and is not formalised, and Lean checks only that the second
     value is more than a thousand times smaller (\witness[improvement\_over\_thousand]{P}\
-    given both values \witness{N}).
+    given both values).
 \end{enumerate}
 
 Four \emph{equalities} hold on the whole zero set, not merely bounds: the pairing
@@ -62,10 +61,10 @@ of $\Lambda(\tfrac12+it,\chiv)$, which gives the smooth part of the counting fun
 
 \begin{remark}[An earlier Weil window, and how it compares]\label{rmk:earlier-window}
 The corpus also records a Weil margin $Q(g_L)\ge0.0443$ for $2L<\log64$
-(\witness[extended\_window]{N}), computed on a one-parameter family $g_L$ of
+(\witness[extended\_window]{P}), computed on a one-parameter family $g_L$ of
 test functions, together with a count of the prime terms by sign: up to $64$,
 twelve enter against positivity and thirteen in its favour (a count made outside
-Lean \witness{N}; adverse\_are\_outnumbered checks only $12<13$), with $\chiv(4)=+1$ adverse and
+Lean; adverse\_are\_outnumbered checks only $12<13$), with $\chiv(4)=+1$ adverse and
 $\chiv(8)=-1$ favourable (\witness[four\_is\_adverse, eight\_is\_favourable]{P}).  The window theorems of
 \cref{ssec:weil-route} are of a different strength: they bound the Weil form over
 \emph{all} test functions supported in the window, which is what Weil's criterion
@@ -103,8 +102,7 @@ q&1&2&3&4&\mathbf5&6&8&10&20\\\hline
 \text{mean}&0.528&0.734&0.855&0.941&\mathbf{1.008}&1.062&1.148&1.215&1.422
 \end{array}
 \]
-and the value closest to $1$ is $1.008$, at $q=5$ only (\witness{N},
-\texttt{unfold\_by\_conductor.txt}).  The conductor, derived in % pending(D7)
+and the value closest to $1$ is $1.008$, at $q=5$ only (\texttt{unfold\_by\_conductor.txt}).  The conductor, derived in % pending(D7)
 \cref{sec:choice} as the $5$-component of $\operatorname{lcm}(4,5)$, is read back
 from the zeros.
 \end{proposition}
@@ -405,8 +403,7 @@ the primes with $\Frob_p=\mathrm{id}$ against those with $\Frob_p=\sigma$
 functions of width $w\in[0.2,1]$ the inert primes dominate ($2$ and $3$
 are inert), the archimedean term becomes negative, and $2P$ follows $A$ ever
 more closely: the margin $A-2P$ equals the zero side and falls from $0.63$ to
-$1.3\cdot10^{-9}$, at the rate $e^{-w^2\gamma_1^2/2}$ set by the first zero
-(\witness{N}).  The inequality of \cref{thm:core-positivity} is therefore not a gross
+$1.3\cdot10^{-9}$, at the rate $e^{-w^2\gamma_1^2/2}$ set by the first zero.  The inequality of \cref{thm:core-positivity} is therefore not a gross
 estimate but a near-cancellation between the Frobenius traces and the
 archimedean place; no bound on $P$ that loses a constant can prove it.  What
 could prove it is an exact positivity --- a positive form on a space carrying
@@ -1358,7 +1355,7 @@ decade to decade; the $16$ twists of the three families stay within $10\%$ of th
 $10^9$, and their mutual correlations are those of unrelated $L$-functions; from the primes alone, for
 the form of level $80$, the energy up to $10^9$ leaves to a single pair off the line at height
 $\gamma$ at most $\beta-\tfrac12\leq0.0013$ for $\gamma=1$ and $0.046$ for $\gamma=10$, if the rest of
-the spectrum is unchanged (\texttt{v20}--\texttt{v26}) \witness{N}\par}
+the spectrum is unchanged (\texttt{v20}--\texttt{v26})\par}
 \end{proposition}
 
 \begin{conjecture}[Closure conjecture]\label{conj:closure}
@@ -1414,7 +1411,7 @@ open, uniform over a finite set of layers, which
 bounds the energy of every real combination of the
 layers
 (\witness[F1PaperClosureClock.family\_energy\_of\_clock\_layers]{P}; that the families and their twists are such
-combinations is verified numerically beyond level $80$ (\witness{N}); each form implies the one before,
+combinations is verified numerically beyond level $80$; each form implies the one before,
 \witness[F1PaperClosureClock.assembled\_lim\_of\_through\_clock, F1PaperClosure.exact\_closure\_of\_assembled\_lim]{P}; the earlier form with an unconditional sum,
 \code{F1PaperClosure.ExactClosureAssembled}, is
 vacuous in (iii)\par}
@@ -1857,7 +1854,7 @@ a single oscillation of frequency $6.649$, the height $6.6485$ of the first zero
 (\witness[\testref{test\_w3\_orbit\_fits\_the\_first\_zero\_height}]{N}).  The three power-residue symbols of \cref{prop:phi-layers} have $L$-functions with
 functional equations of conductor $80$, $135$ and $5^7$; their zeros up to $t=60$, $50$ and $6.5$
 ($66$, $56$ and $8$ of them) lie on the line, and the explicit formula with those zeros
-reproduces the sums of the symbols (\texttt{v09}--\texttt{v11} \witness{N}).
+reproduces the sums of the symbols (\texttt{v09}--\texttt{v11}).
 
 \emph{What the numbers can and cannot see.}  A zero of $L(s,\chiv)$ at height $\gamma$ with
 $\Re\rho=\tfrac12+\delta$ would have made some Toeplitz matrix of the sweep indefinite as soon as
