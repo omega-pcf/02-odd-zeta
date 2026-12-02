@@ -10,18 +10,22 @@ computation module: each claim test owns the code that produces its numbers
 and asserts them directly — values, never printed stdout.
 
 `main.tex` and the chapters it inputs cite the tests that check their
-numbers with `\testref{...}` (forty `N` marks, fifty-two citations over
-thirty-six ids), which
+numbers with `\testref{...}` (fifty `N` marks, 107 citations over
+eighty-four ids), which
 `tests/test_witness_census.py` parses to prove that every reference the
 manuscript makes exists in the suite, that the cited set equals the pinned
-set, and that every id is snake_case. The same file holds the guard that
+set, and that every id is snake_case.  `tests/test_witness_coverage.py`
+closes the other half of the contract: every id of every `\witness[...]`
+bracket -- the `P` ids too -- must name a test of this suite or a
+declaration of `lean/F1_pentagonal_descent_UNIFIED.lean`, and no `N` mark
+may print without the `\testref` of its test. `test_witness_census.py` also holds the guard that
 closes the port of the self-baked verification script: the script must not
 exist, and no module of `tests/` or `scripts/` may import it (AST sweep).
 
 ```bash
 # counts:begin id="commands"
-uv run pytest tests/ -q                 # whole suite   (228 tests)
-uv run pytest tests/ -q -m 'not slow'   # without >10 s (215 tests)
+uv run pytest tests/ -q                 # whole suite   (232 tests)
+uv run pytest tests/ -q -m 'not slow'   # without >10 s (219 tests)
 # counts:end id="commands"
 pnpm run verify:py                      # the same gate through package.json
 ```
@@ -29,9 +33,9 @@ pnpm run verify:py                      # the same gate through package.json
 The pytest configuration lives in `pyproject.toml` under
 `[tool.pytest.ini_options]` (`testpaths`, `pythonpath`, `markers`,
 `addopts`), so a bare `uv run pytest` collects the same
-<!-- counts:begin id="suite-total" -->228<!-- counts:end id="suite-total" -->
+<!-- counts:begin id="suite-total" -->232<!-- counts:end id="suite-total" -->
 tests as `uv run pytest tests/ -q`, and
-<!-- counts:begin id="suite-not-slow" -->215<!-- counts:end id="suite-not-slow" -->
+<!-- counts:begin id="suite-not-slow" -->219<!-- counts:end id="suite-not-slow" -->
 of them carry no `slow` mark. The numbers in those two spans are generated
 from a real run by `pnpm run counts`; `pnpm run counts:check` (inside
 `validate`) fails when they drift.
@@ -76,7 +80,8 @@ tests/
 ├── test_closures_and_sweeps.py     # classes_test, dh_logderiv, orbita_cert, oz_carried,
 │                                   # rho_interval, rigorous_chain, sweep,
 │                                   # W3_orbita_lado_primos, w4exact: their claim tests
-└── test_witness_census.py          # \testref <-> suite contract, port guard
+├── test_witness_census.py          # \testref <-> suite contract, port guard
+└── test_witness_coverage.py        # every \witness id resolves; no bare `N`
 ```
 
 ## Markers
@@ -85,7 +90,7 @@ tests/
 |---|---|
 | `slow` | takes more than ~10 s; `verify:py` runs `-m 'not slow'`, the full run is `uv run pytest tests/ -q` |
 | `golden` | compares a committed output of `tests/fixtures/` (`salidas/`, `datos/` or the script's own directory) against the manuscript figures (pinned artifact, nothing recomputed) |
-| `witness` | contract test between the manuscript's `\testref` tags and the suite |
+| `witness` | contract test between the manuscript's `\testref` tags, its `\witness` ids and the suite |
 
 ## Tolerances
 
