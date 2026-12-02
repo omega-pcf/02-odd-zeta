@@ -97,7 +97,7 @@ references:
     notes: "Concept DOI; v1.4.10 (17 April 2026) appeared as <i>Odd Zeta Values from
       the PCF Torus: φ and π as Arithmetic-Geometric Sources</i>,
       10.5281/zenodo.19636252. The present paper is its successor version. Code:
-      github.com/omega-pcf/02-odd-zeta"
+      github.com/omega-pcf/02-odd-zeta. Preprint, version 2.0.2"
     publisher:
       name: Preprint, Zenodo
     type: article
