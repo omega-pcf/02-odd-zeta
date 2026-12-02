@@ -75,6 +75,7 @@ references:
       - family-names: Moreno
         given-names: M.
     year: 2026
+    journal: Zenodo
     doi: 10.5281/zenodo.17619486
   - authors:
       - family-names: González García
@@ -92,13 +93,14 @@ references:
     title: Odd Zeta Values from Pentagonal 𝔽₁-Descent
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     notes: "Concept DOI; v1.4.10 (17 April 2026) appeared as <i>Odd Zeta Values from
       the PCF Torus: φ and π as Arithmetic-Geometric Sources</i>,
       10.5281/zenodo.19636252. The present paper is its successor version. Code:
       github.com/omega-pcf/02-odd-zeta"
     publisher:
       name: Preprint, Zenodo
-    type: generic
+    type: article
   - authors:
       - family-names: González García
         given-names: Jorge Armando
@@ -116,10 +118,11 @@ references:
       for the de Sitter Observer Problem"
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     notes: Concept DOI (all versions); cited in its version 1.0.4
     publisher:
       name: Preprint, Zenodo
-    type: generic
+    type: article
   - authors:
       - family-names: González García
         given-names: Jorge Armando
@@ -137,9 +140,10 @@ references:
       Formally Verified in Lean 4 over the Known Mersenne Prime Exponents
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     publisher:
       name: Preprint, Zenodo
-    type: generic
+    type: article
   - authors:
       - family-names: Grisales Herrera
         given-names: Javier
@@ -232,7 +236,7 @@ references:
     date-published: 1982-01-01
     year: 1982
     notes: Correspondence
-    type: generic
+    type: personal-communication
   - authors:
       - family-names: Odlyzko
         given-names: Andrew M.
@@ -540,8 +544,9 @@ references:
     title: Λ-rings and the field with one element
     date-published: 2009-01-01
     year: 2009
+    journal: arXiv
     notes: arXiv:0906.3146
-    type: generic
+    type: article
   - authors:
       - family-names: Borger
         given-names: James
@@ -651,7 +656,7 @@ references:
     journal: Colloque d'algèbre supérieure, Bruxelles
     start: "261"
     end: "289"
-    type: article
+    type: conference-paper
   - authors:
       - family-names: Haran
         given-names: Shai M. J.
@@ -760,10 +765,11 @@ references:
     title: The Riemann hypothesis for function fields over a finite field
     date-published: 2008-01-01
     year: 2008
+    journal: arXiv
     notes: "See also his book <i>The Riemann Hypothesis for Function Fields:
       Frobenius Flow and Shift Operators</i>, London Math. Soc. Student Texts
       80, Cambridge University Press, 2014; arXiv:0806.0044"
-    type: generic
+    type: article
   - authors:
       - family-names: Hasse
         given-names: Helmut
@@ -839,9 +845,10 @@ references:
     title: "The Riemann hypothesis over finite fields: from Weil to the present day"
     date-published: 2015-01-01
     year: 2015
+    journal: arXiv
     publisher:
       name: arXiv:1509.00797
-    type: generic
+    type: article
   - authors:
       - family-names: Oort
         given-names: Frans
@@ -870,9 +877,8 @@ references:
     title: Formalising perfectoid spaces
     date-published: 2020-01-01
     year: 2020
-    publisher:
-      name: Proc. CPP 2020
-    type: generic
+    journal: Proc. CPP 2020
+    type: conference-paper
   - authors:
       - family-names: Scholze
         given-names: Peter
@@ -983,9 +989,10 @@ references:
       two-sided bounds, and a Landau–Widom decay law"
     date-published: 2026-01-01
     year: 2026
+    journal: arXiv
     publisher:
       name: arXiv:2608.24827v2 [math.NT]
-    type: generic
+    type: article
   - authors:
       - family-names: Connes
         given-names: Alain
@@ -1072,9 +1079,10 @@ references:
     title: New approach to Arakelov geometry
     date-published: 2007-01-01
     year: 2007
+    journal: arXiv
     publisher:
       name: arXiv:0704.2030
-    type: generic
+    type: article
   - authors:
       - family-names: Giansiracusa
         given-names: Jeffrey
@@ -1118,7 +1126,7 @@ references:
     date-published: 1995-01-01
     year: 1995
     notes: Unpublished preprint
-    type: generic
+    type: historical-work
   - authors:
       - family-names: Lorscheid
         given-names: Oliver
@@ -1129,9 +1137,10 @@ references:
     title: 𝔽₁ for everyone
     date-published: 2018-01-01
     year: 2018
-    publisher:
-      name: Jahresbericht der DMV 120, 83–116
-    type: generic
+    journal: Jahresbericht der DMV
+    start: 83–116
+    type: article
+    volume: "120"
   - authors:
       - family-names: Manin
         given-names: Yuri I.
@@ -1152,9 +1161,10 @@ references:
     title: Cyclotomy and analytic geometry over 𝔽₁
     date-published: 2008-01-01
     year: 2008
+    journal: arXiv
     publisher:
       name: arXiv:0809.1564
-    type: generic
+    type: article
   - authors:
       - family-names: Neukirch
         given-names: Jürgen
@@ -1299,16 +1309,18 @@ references:
     title: JT gravity as a matrix integral
     date-published: 2019-01-01
     year: 2019
+    journal: arXiv
     notes: arXiv:1903.11115
-    type: generic
+    type: article
   - authors:
       - family-names: Cooper
         given-names: Nico
     title: Holographic equidistribution
     date-published: 2026-01-01
     year: 2026
+    journal: arXiv
     notes: arXiv:2602.12265
-    type: generic
+    type: article
   - authors:
       - family-names: Bost
         given-names: Jean-Benoît
@@ -1362,7 +1374,7 @@ references:
     notes: Book III treats the proportions of the human figure
     publisher:
       name: Written c. 30–15 BC
-    type: generic
+    type: book
   - authors:
       - family-names: Bhatt
         given-names: Bhargav
@@ -1385,9 +1397,10 @@ references:
       classical decomposition as its trivial character"
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     publisher:
       name: Companion note, with Lean 4 development
-    type: generic
+    type: article
   - authors:
       - family-names: Scholze
         given-names: Peter
@@ -1427,9 +1440,10 @@ references:
     title: On the absolute geometry of Spec ℤ and the Fargues–Fontaine curve
     date-published: 2026-01-01
     year: 2026
+    journal: arXiv
     publisher:
       name: arXiv:2606.06604
-    type: generic
+    type: article
   - authors:
       - family-names: Alpöge
         given-names: Levent
@@ -1438,9 +1452,10 @@ references:
     title: More than two thirds of the zeta zeros are simple and on the critical line
     date-published: 2026-01-01
     year: 2026
+    journal: arXiv
     publisher:
       name: arXiv:2608.13637
-    type: generic
+    type: article
   - authors:
       - family-names: Higham
         given-names: Nicholas J.
@@ -1579,7 +1594,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     notes: Consulted October 2026
-    type: generic
+    type: website
   - authors:
       - family-names: Gelfond
         given-names: Aleksandr O.
@@ -1629,7 +1644,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     notes: §5.4(iii), eq. 5.4.19 (Gauss's digamma theorem)
-    type: generic
+    type: website
   - authors:
       - family-names: Lawvere
         given-names: F. William
@@ -2058,7 +2073,7 @@ references:
     notes: Manuscript, 30 September 2026, in the repository
       https://github.com/openai/math; main theorem formalised in Lean by its
       authors
-    type: generic
+    type: historical-work
   - authors:
       - family-names: Patterson
         given-names: Samuel J.
@@ -2386,9 +2401,10 @@ references:
     title: Holographic codes on Bruhat–Tits buildings and Drinfeld symmetric spaces
     date-published: 2018-01-01
     year: 2018
+    journal: arXiv
     publisher:
       name: arXiv:1801.09623
-    type: generic
+    type: article
   - authors:
       - family-names: Heydeman
         given-names: Matthew
@@ -2424,9 +2440,10 @@ references:
       space
     date-published: 2026-01-01
     year: 2026
+    journal: Zenodo
     publisher:
       name: Preprint
-    type: generic
+    type: article
   - authors:
       - family-names: Cotler
         given-names: Jordan S.
@@ -2484,7 +2501,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     notes: In preparation
-    type: generic
+    type: historical-work
   - authors:
       - family-names: González García
         given-names: Jorge Armando
@@ -2493,7 +2510,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     notes: In preparation
-    type: generic
+    type: historical-work
   - authors:
       - family-names: Baker
         given-names: Alan

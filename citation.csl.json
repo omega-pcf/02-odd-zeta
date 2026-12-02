@@ -23,7 +23,7 @@
       }
     ],
     "DOI": "10.5281/zenodo.17619486",
-    "type": "document",
+    "type": "article",
     "id": "gonzalez25hp",
     "citation-key": "gonzalez25hp",
     "issued": {
@@ -35,7 +35,8 @@
     },
     "note": "Concept DOI; this-version 10.5281/zenodo.19562532",
     "publisher": "Preprint, Zenodo",
-    "title": "The Hilbert–Pólya Operator and the Primitive Structure of the Complex Plane: Between 𝔽₁, String Theory, and Ancient Geometry"
+    "title": "The Hilbert–Pólya Operator and the Primitive Structure of the Complex Plane: Between 𝔽₁, String Theory, and Ancient Geometry",
+    "container-title": "Zenodo"
   },
   {
     "author": [
@@ -57,7 +58,7 @@
       }
     ],
     "DOI": "10.5281/zenodo.19492791",
-    "type": "document",
+    "type": "article",
     "id": "gonzalez26oddzeta",
     "citation-key": "gonzalez26oddzeta",
     "issued": {
@@ -69,7 +70,8 @@
     },
     "note": "Concept DOI; v1.4.10 (17 April 2026) appeared as <i>Odd Zeta Values from the PCF Torus: φ and π as Arithmetic-Geometric Sources</i>, 10.5281/zenodo.19636252. The present paper is its successor version. Code: github.com/omega-pcf/02-odd-zeta",
     "publisher": "Preprint, Zenodo",
-    "title": "Odd Zeta Values from Pentagonal 𝔽₁-Descent"
+    "title": "Odd Zeta Values from Pentagonal 𝔽₁-Descent",
+    "container-title": "Zenodo"
   },
   {
     "author": [
@@ -91,7 +93,7 @@
       }
     ],
     "DOI": "10.5281/zenodo.21343602",
-    "type": "document",
+    "type": "article",
     "id": "gonzalez26cw",
     "citation-key": "gonzalez26cw",
     "issued": {
@@ -103,7 +105,8 @@
     },
     "note": "Concept DOI (all versions); cited in its version 1.0.4",
     "publisher": "Preprint, Zenodo",
-    "title": "The Crystalline Worldsheet: A String Theoretical Framework Based on 𝔽₁, for the de Sitter Observer Problem"
+    "title": "The Crystalline Worldsheet: A String Theoretical Framework Based on 𝔽₁, for the de Sitter Observer Problem",
+    "container-title": "Zenodo"
   },
   {
     "author": [
@@ -125,7 +128,7 @@
       }
     ],
     "DOI": "10.5281/zenodo.21731878",
-    "type": "document",
+    "type": "article",
     "id": "gonzalez26mersenne",
     "citation-key": "gonzalez26mersenne",
     "issued": {
@@ -136,7 +139,8 @@
       ]
     },
     "publisher": "Preprint, Zenodo",
-    "title": "Simultaneous Identities of the Golden Ratio and Euler's Identity, Formally Verified in Lean 4 over the Known Mersenne Prime Exponents"
+    "title": "Simultaneous Identities of the Golden Ratio and Euler's Identity, Formally Verified in Lean 4 over the Known Mersenne Prime Exponents",
+    "container-title": "Zenodo"
   },
   {
     "author": [
@@ -265,7 +269,7 @@
         "family": "Pólya"
       }
     ],
-    "type": "document",
+    "type": "personal_communication",
     "id": "polya1982letter",
     "citation-key": "polya1982letter",
     "issued": {
@@ -774,7 +778,7 @@
         "family": "Borger"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "borger09",
     "citation-key": "borger09",
     "issued": {
@@ -785,7 +789,8 @@
       ]
     },
     "note": "arXiv:0906.3146",
-    "title": "Λ-rings and the field with one element"
+    "title": "Λ-rings and the field with one element",
+    "container-title": "arXiv"
   },
   {
     "container-title": "Algebra & Number Theory",
@@ -943,7 +948,7 @@
         "family": "Tits"
       }
     ],
-    "type": "article-journal",
+    "type": "paper-conference",
     "id": "tits56",
     "citation-key": "tits56",
     "issued": {
@@ -1124,7 +1129,7 @@
         "non-dropping-particle": "van"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "vanfrankenhuijsen08",
     "citation-key": "vanfrankenhuijsen08",
     "issued": {
@@ -1135,7 +1140,8 @@
       ]
     },
     "note": "See also his book <i>The Riemann Hypothesis for Function Fields: Frobenius Flow and Shift Operators</i>, London Math. Soc. Student Texts 80, Cambridge University Press, 2014; arXiv:0806.0044",
-    "title": "The Riemann hypothesis for function fields over a finite field"
+    "title": "The Riemann hypothesis for function fields over a finite field",
+    "container-title": "arXiv"
   },
   {
     "container-title": "Abh. Math. Sem. Univ. Hamburg",
@@ -1258,7 +1264,7 @@
         "family": "Milne"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "milne15",
     "citation-key": "milne15",
     "issued": {
@@ -1269,7 +1275,8 @@
       ]
     },
     "publisher": "arXiv:1509.00797",
-    "title": "The Riemann hypothesis over finite fields: from Weil to the present day"
+    "title": "The Riemann hypothesis over finite fields: from Weil to the present day",
+    "container-title": "arXiv"
   },
   {
     "author": [
@@ -1314,7 +1321,7 @@
       }
     ],
     "DOI": "10.1145/3372885.3373830",
-    "type": "document",
+    "type": "paper-conference",
     "id": "buzzard20",
     "citation-key": "buzzard20",
     "issued": {
@@ -1324,8 +1331,8 @@
         ]
       ]
     },
-    "publisher": "Proc. CPP 2020",
-    "title": "Formalising perfectoid spaces"
+    "title": "Formalising perfectoid spaces",
+    "container-title": "Proc. CPP 2020"
   },
   {
     "container-title": "Experimental Mathematics",
@@ -1508,7 +1515,7 @@
         "family": "Zhu"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "zhu26",
     "citation-key": "zhu26",
     "issued": {
@@ -1519,7 +1526,8 @@
       ]
     },
     "publisher": "arXiv:2608.24827v2 [math.NT]",
-    "title": "Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau–Widom decay law"
+    "title": "Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau–Widom decay law",
+    "container-title": "arXiv"
   },
   {
     "container-title": "Compositio Mathematica",
@@ -1654,7 +1662,7 @@
         "family": "Durov"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "durov07",
     "citation-key": "durov07",
     "issued": {
@@ -1665,7 +1673,8 @@
       ]
     },
     "publisher": "arXiv:0704.2030",
-    "title": "New approach to Arakelov geometry"
+    "title": "New approach to Arakelov geometry",
+    "container-title": "arXiv"
   },
   {
     "container-title": "Duke Mathematical Journal",
@@ -1729,7 +1738,7 @@
         "family": "Smirnov"
       }
     ],
-    "type": "document",
+    "type": "manuscript",
     "id": "kapranovsmirnov",
     "citation-key": "kapranovsmirnov",
     "issued": {
@@ -1749,7 +1758,7 @@
         "family": "Lorscheid"
       }
     ],
-    "type": "document",
+    "type": "article-journal",
     "id": "lorscheid18",
     "citation-key": "lorscheid18",
     "issued": {
@@ -1759,9 +1768,11 @@
         ]
       ]
     },
-    "publisher": "Jahresbericht der DMV 120, 83–116",
     "title": "𝔽₁ for everyone",
-    "DOI": "10.1365/s13291-018-0177-x"
+    "DOI": "10.1365/s13291-018-0177-x",
+    "container-title": "Jahresbericht der DMV",
+    "volume": "120",
+    "page": "83–116"
   },
   {
     "author": [
@@ -1794,7 +1805,7 @@
         "family": "Manin"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "manin08",
     "citation-key": "manin08",
     "issued": {
@@ -1805,7 +1816,8 @@
       ]
     },
     "publisher": "arXiv:0809.1564",
-    "title": "Cyclotomy and analytic geometry over 𝔽₁"
+    "title": "Cyclotomy and analytic geometry over 𝔽₁",
+    "container-title": "arXiv"
   },
   {
     "author": [
@@ -2054,7 +2066,7 @@
         "family": "Stanford"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "saad19",
     "citation-key": "saad19",
     "issued": {
@@ -2065,7 +2077,8 @@
       ]
     },
     "note": "arXiv:1903.11115",
-    "title": "JT gravity as a matrix integral"
+    "title": "JT gravity as a matrix integral",
+    "container-title": "arXiv"
   },
   {
     "author": [
@@ -2074,7 +2087,7 @@
         "family": "Cooper"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "cooper26",
     "citation-key": "cooper26",
     "issued": {
@@ -2085,7 +2098,8 @@
       ]
     },
     "note": "arXiv:2602.12265",
-    "title": "Holographic equidistribution"
+    "title": "Holographic equidistribution",
+    "container-title": "arXiv"
   },
   {
     "container-title": "Selecta Mathematica (N.S.)",
@@ -2171,7 +2185,7 @@
         "family": "Vitruvius"
       }
     ],
-    "type": "document",
+    "type": "book",
     "id": "vitruvius",
     "citation-key": "vitruvius",
     "note": "Book III treats the proportions of the human figure",
@@ -2213,7 +2227,7 @@
         "family": "González García"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "gonzalez26granularity",
     "citation-key": "gonzalez26granularity",
     "issued": {
@@ -2224,7 +2238,8 @@
       ]
     },
     "publisher": "Companion note, with Lean 4 development",
-    "title": "The transform matched to the golden mapping torus: μ₆-Fourier, and the classical decomposition as its trivial character"
+    "title": "The transform matched to the golden mapping torus: μ₆-Fourier, and the classical decomposition as its trivial character",
+    "container-title": "Zenodo"
   },
   {
     "container-title": "Publications Mathématiques de l'IHÉS",
@@ -2291,7 +2306,7 @@
         "family": "Consani"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "connesconsani26",
     "citation-key": "connesconsani26",
     "issued": {
@@ -2302,7 +2317,8 @@
       ]
     },
     "publisher": "arXiv:2606.06604",
-    "title": "On the absolute geometry of Spec ℤ and the Fargues–Fontaine curve"
+    "title": "On the absolute geometry of Spec ℤ and the Fargues–Fontaine curve",
+    "container-title": "arXiv"
   },
   {
     "author": [
@@ -2315,7 +2331,7 @@
         "family": "Furman"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "alpogefurman26",
     "citation-key": "alpogefurman26",
     "issued": {
@@ -2326,7 +2342,8 @@
       ]
     },
     "publisher": "arXiv:2608.13637",
-    "title": "More than two thirds of the zeta zeros are simple and on the critical line"
+    "title": "More than two thirds of the zeta zeros are simple and on the critical line",
+    "container-title": "arXiv"
   },
   {
     "publisher-place": "Philadelphia",
@@ -2550,7 +2567,7 @@
         "family": "GIMPS"
       }
     ],
-    "type": "document",
+    "type": "webpage",
     "id": "gimps",
     "citation-key": "gimps",
     "issued": {
@@ -2639,7 +2656,7 @@
         "family": "NIST"
       }
     ],
-    "type": "document",
+    "type": "webpage",
     "id": "dlmf",
     "citation-key": "dlmf",
     "issued": {
@@ -3340,7 +3357,7 @@
         "family": "OpenAI"
       }
     ],
-    "type": "document",
+    "type": "manuscript",
     "id": "openai26",
     "citation-key": "openai26",
     "issued": {
@@ -3878,7 +3895,7 @@
         "family": "Marcolli"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "marcolli18codes",
     "citation-key": "marcolli18codes",
     "issued": {
@@ -3889,7 +3906,8 @@
       ]
     },
     "publisher": "arXiv:1801.09623",
-    "title": "Holographic codes on Bruhat–Tits buildings and Drinfeld symmetric spaces"
+    "title": "Holographic codes on Bruhat–Tits buildings and Drinfeld symmetric spaces",
+    "container-title": "arXiv"
   },
   {
     "container-title": "Adv. Theor. Math. Phys.",
@@ -3946,7 +3964,7 @@
         "family": "García Ordóñez"
       }
     ],
-    "type": "document",
+    "type": "article",
     "id": "gonzalez26ds",
     "citation-key": "gonzalez26ds",
     "issued": {
@@ -3957,7 +3975,8 @@
       ]
     },
     "publisher": "Preprint",
-    "title": "One object instead of a choice of vacuum to put the observer in de Sitter space"
+    "title": "One object instead of a choice of vacuum to put the observer in de Sitter space",
+    "container-title": "Zenodo"
   },
   {
     "container-title": "Journal of High Energy Physics",
@@ -4050,7 +4069,7 @@
         "family": "González García"
       }
     ],
-    "type": "document",
+    "type": "manuscript",
     "id": "gonzalez26presentacion",
     "citation-key": "gonzalez26presentacion",
     "issued": {
@@ -4070,7 +4089,7 @@
         "family": "González García"
       }
     ],
-    "type": "document",
+    "type": "manuscript",
     "id": "gonzalez26representacion",
     "citation-key": "gonzalez26representacion",
     "issued": {
