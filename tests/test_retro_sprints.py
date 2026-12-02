@@ -667,7 +667,7 @@ def test_retro109_wall_law_holds_for_every_prime_below_the_stated_bound() -> Non
     the lcm of the clocks over $p$ (Wall's law) and $p$ divides
     $|N(\varphi^{e}-1)|$, for every prime below $400$ other than the
     ramified $5$."""
-    bound = int(_claim("03-mechanisms.tex", r"by \\code\{retro109\.py\} for the primes below \$(\d+)\$",
+    bound = int(_claim("03-mechanisms.tex", r"by \\testref\{test\\_retro109\\_wall\\_law\\_holds\\_for\\_every\\_prime\\_below\\_the\\_stated\\_bound\} for the primes below \$(\d+)\$",
                        "the prime bound").group(1))
     for p in primerange(2, bound):
         if p == 5:
@@ -1813,7 +1813,11 @@ def test_retro99_the_off_line_zeros_are_where_the_manuscript_places_them() -> No
 def test_retro99_the_klein_orbit_of_the_zero_is_free() -> None:
     """``04-bridges:907`` — the zero off the line is a *free* orbit: its four
     Klein images are distinct zeros (no element of the group fixes it)."""
-    _claim("04-bridges.tex", r"are free orbits\s*\(\\code\{retro99\.py\}\)", "the free-orbit clause")
+    _claim(
+        "04-bridges.tex",
+        r"are free orbits\s*\(\\testref\{test\\_retro99\\_the\\_off\\_line\\_zeros\\_are\\_where\\_the\\_manuscript\\_places\\_them\}\)",
+        "the free-orbit clause",
+    )
     mp.mp.dps = 30
     om, omb, kap = _dh_series()
     rho = mp.findroot(lambda s: _DH(s, om, omb, kap), mp.mpc(0.808, 85.699))

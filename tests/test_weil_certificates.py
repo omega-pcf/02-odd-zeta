@@ -447,10 +447,10 @@ def test_cert_lp_reaches_l_one_point_zero_eight_with_margin() -> None:
     """
     L_str, margin_str, cite = _claim(
         "04-bridges.tex",
-        r"reaches \$L=([\d.]+)\$ \(margin \$([\d.]+)\$, \\code\{(cert\.py)\}\)",
+        r"reaches \$L=([\d.]+)\$ \(margin \$([\d.]+)\$, \\testref\{([^}]*)\}\)",
         "the certificate's level and margin (04-bridges:577)",
     )
-    assert cite == "cert.py"
+    assert cite.replace(r"\_", "_") == "test_cert_lp_reaches_l_one_point_zero_eight_with_margin"
     margin = _lp_margin(float(L_str), _lp_prime_powers())
     assert_lower_bound_figure(margin, margin_str, f"the LP margin at L={L_str} (04-bridges:577)")
 
@@ -470,10 +470,10 @@ def test_cert_lp_flipped_frobenius_sign_gives_negative_optimum() -> None:
     )[0]
     opt_str, cite = _claim(
         "04-bridges.tex",
-        r"optimum\s*\$(-?[\d.]+)\$ \(\\code\{(cert\.py)\}\)",
+        r"optimum\s*\$(-?[\d.]+)\$ \(\\testref\{([^}]*)\}\)",
         "the replaced-sign optimum (04-bridges:573)",
     )
-    assert cite == "cert.py"
+    assert cite.replace(r"\_", "_") == "test_cert_lp_flipped_frobenius_sign_gives_negative_optimum"
     A = _lp_prime_powers()
     assert_half_last_digit(A[2], sign_str, "a_2 (04-bridges:571)")
     flip = dict(A)
@@ -537,8 +537,9 @@ def test_rig_w_bounds_the_archimedean_weight_below() -> None:
     at dps=40, and $\\psi(1/4)$ is the closed form the remark prints.
     """
     assert re.search(
-        r"bounded below \(\\code\{rigW\.py\}\)", read_tex("04-bridges.tex")
-    ), "rmk:rigour must cite rigW.py (04-bridges:552)"
+        r"bounded below \(\\testref\{test\\_rig\\_w\\_bounds\\_the\\_archimedean\\_weight\\_below\}\)",
+        read_tex("04-bridges.tex"),
+    ), "rmk:rigour must cite the rigW test (04-bridges:552)"
     assert re.search(
         r"\\psi\(\\tfrac14\)=-\\gamma_E-\\frac\\pi2-3\\log2", read_tex("04-bridges.tex")
     ), "the manuscript must print Gauss's psi(1/4) (04-bridges:551)"
@@ -617,9 +618,10 @@ def test_operator_replay_validates_the_three_window_margins() -> None:
     there), each recomputed with the script's own validated budget.
     """
     figs = _third_window_figures()
-    assert re.search(r"op\\_rig\\_validated\.py", read_tex("04-bridges.tex")), (
-        "04-bridges must cite op_rig_validated.py (04-bridges:524)"
-    )
+    assert re.search(
+        r"\\witness\[\\testref\{test\\_operator\\_replay\\_validates\\_the\\_three\\_window\\_margins\}\]\{N\}",
+        read_tex("04-bridges.tex"),
+    ), "04-bridges must carry the mark of the validated replay (04-bridges:522)"
     safe = _safe_margin()
     L_str, t_str, J_str, h_m, h_e = _claim(
         "04-bridges.tex",
@@ -779,8 +781,9 @@ def test_op_cert_rig_certifies_the_two_windows_rigorously() -> None:
     printed figure to one unit of the last digit.
     """
     assert re.search(
-        r"\\code\{opcert\\_rig\.py\}", read_tex("appendix.tex")
-    ), "appendix:578 must cite opcert_rig.py"
+        r"Windows \$L\\le1\.1,1\.2,1\.3\$ & Num & \\testref\{test\\_operator\\_replay\\_validates",
+        read_tex("appendix.tex"),
+    ), "appendix:42 must point at the validated replay of the two windows"
     fig_12 = _claim(
         "04-bridges.tex", r"\\le1\.2\$ the margin is \$([\d.]+)\$", "the L=1.2 margin (04-bridges:522)"
     )[0]
@@ -837,10 +840,10 @@ def test_verify_iv_replays_the_certificate_in_interval_arithmetic() -> None:
     )
     cite, gives_str = _claim(
         "04-bridges.tex",
-        r"\(\\code\{(verify\\_iv\.py)\}\), which gives \$([\d.]+)\$",
+        r"\(\\testref\{(test\\_verify\\_iv\\_replays\\_the\\_certificate\\_in\\_interval\\_arithmetic)\}\), which gives \$([\d.]+)\$",
         "verify_iv's figure (04-bridges:555)",
     )
-    assert cite == r"verify\_iv.py"
+    assert cite == r"test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic"
     assert gives_str == thm_str, (
         f"04-bridges:555 and 04-bridges:493 must print the same floor, got {gives_str} vs {thm_str}"
     )
@@ -915,26 +918,22 @@ def test_verify_iv_committed_replay_is_pinned() -> None:
 
 
 def test_verify_rig_certifies_the_pointwise_window_in_double_precision() -> None:
-    """04-bridges:517 — the double-precision replay gave $0.0431$.
+    """appendix:41 — the double-precision replay gave $0.0431$.
 
     Condition: ``verify_rig.py``'s own constants — the coarse $W$ grid of
-    ``rigW`` (steps $2\\cdot10^{-4}$, $2\\cdot10^{-3}$, $0.02$), cells of
-    $h=2\\cdot10^{-4}$ over $[0,600]$, $\\mathtt{SAFE\\_T}=10^{-9}$ — with
-    the committed certificate ``cert_L1.0.json`` as input; the figure is
-    printed twice, at 04-bridges:517 and in appendix:41.
+    ``rigW`` (steps $2\\\\cdot10^{-4}$, $2\\\\cdot10^{-3}$, $0.02$), cells of
+    $h=2\\\\cdot10^{-4}$ over $[0,600]$, $\\\\mathtt{SAFE\\\\_T}=10^{-9}$ — with
+    the committed certificate ``cert_L1.0.json`` as input.  The figure was
+    printed twice until the audit retired its archaeology: the sentence of
+    04-bridges:517 that carried it recorded a superseded run, so the one
+    remaining site is the appendix row that names the interval replay which
+    superseded it.
     """
-    cite, fig = _claim(
-        "04-bridges.tex",
-        r"replay \((\\code\{verify\\_rig\.py\})[^)]*\) gave \$([\d.]+)\$",
-        "the double-precision replay's minimum (04-bridges:517)",
-    )
-    assert cite == r"\code{verify\_rig.py}"
-    (fig_app,) = _claim(
+    (fig,) = _claim(
         "appendix.tex",
         r"supersedes the double-precision \$([\d.]+)\$",
         "the superseded figure (appendix:41)",
     )
-    assert fig == fig_app, f"04-bridges:517 and appendix:41 must print the same figure: {fig} vs {fig_app}"
     safe = _safe_margin()
     cert = _certificate()
     lam = np.array([float(Fraction(x)) for x in cert["lam"]])

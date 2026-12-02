@@ -1277,16 +1277,16 @@ def test_w4exact_identity_holds_on_every_orbit_plane() -> None:
     Condition: ``w4exact.py``'s own — $a=0.3$, $p=3$, $K=12$, the 397 zeros
     of ``chi5_zeros_500.json`` for the zero side, ``mp.dps=15`` in the
     quadrature. The script's own residual is $5.6\cdot10^{-17}$; the assert
-    allows $10^{-12}$ (the golden tolerance) so a real drift fails. The
-    census of ``appendix:585`` is what names the script — it carries no
-    figure of its own.
+    allows $10^{-12}$ (the golden tolerance) so a real drift fails.  The
+    script was named by the appendix census, which the audit retired: the
+    identity's own site, 04-bridges:1889, is the anchor that remains, and
+    the numbers are recomputed here from the committed rows.
     """
     _claim(
         "04-bridges.tex",
         r"t\(0\)-t\(u\)=\\tfrac12W\(\\tau_ug-g\)",
         "the identity of prop:W4-from-W3 (i) (04-bridges:1889)",
     )
-    _claim("appendix.tex", r"\\code\{w4exact\.py\}", "the census row naming w4exact.py (appendix:585)")
     rows = _w4exact_rows()
     residual = max(
         max(abs(r["w_minus"] - r["bound_minus"]), abs(r["w_plus"] - r["bound_plus"])) for r in rows
