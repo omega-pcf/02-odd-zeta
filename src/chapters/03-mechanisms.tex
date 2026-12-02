@@ -1397,9 +1397,9 @@ $M(x)$;
 (iv) and (v); (vii) from (vi) and $\sum_{n\leq N}\phi(n)=3N^2/\pi^2+O(N\log N)$;
 (ii) for $n\leq600$ and $p\leq20000$, $p\nmid n$ ($1\,355\,192$ pairs,
 $752$ of the $2260$ primes with two clocks), (vi) up to $N=10^6$ to $3.6\cdot10^{-12}$
-(\code{v27\_reloj\_ciclotomico.py}), and (vii), whose ratio to the main term is
+(\testref{test\_cyclotomic\_clock\_scope\_matches\_the\_manuscript}), and (vii), whose ratio to the main term is
 $1.0038$, $1.0018$, $1.0008$ and $1.0006$ at $N=100$, $500$, $1000$ and $2000$
-(\code{retro69.py}).
+(\testref{test\_retro69\_clock\_mass\_over\_its\_main\_term\_matches\_the\_manuscript}).
 \par}
 
 \witness[w4\_isometry.clock\_cyclotomic\_split, w4\_isometry.cyclotomic\_clock.clock\_iff\_cyclotomic\_root, w4\_isometry.cyclotomic\_clock.mate\_pow, w4\_isometry.totient\_is\_primitive\_roots, w4\_isometry.tower\_weight\_splits\_by\_clock, w4\_isometry.cyclotomic\_clock.prod\_ncyc, w4\_isometry.cyclotomic\_clock.err\_moebius, w4\_isometry.cyclotomic\_clock.log\_npow\_bound, w4\_isometry.cyclotomic\_clock.log\_ncyc\_bound, w4\_isometry.cyclotomic\_clock.clock\_sum\_mertens, w4\_isometry.cyclotomic\_clock.clock\_sum\_le\_of\_mertens]{P}
@@ -1487,7 +1487,7 @@ on the primes listed; (i)--(ii) for every prime,
 over the
 primes $7\le p<6000$, (i)--(ii) hold in every case, (iv) holds at every prime, and of the primes that meet the
 condition of (iv) $185$ split and $197$ inert, $42$ and $52$ of them have $e_p$ prime to $3$
-(\code{retro119.py}); the first two, $47$ inert and $139$ split, are proved in Lean
+(\testref{test\_retro119\_counts\_of\_primes\_meeting\_the\_condition\_match\_the\_manuscript}); the first two, $47$ inert and $139$ split, are proved in Lean
 (\witness[all\_in\_lean.witness\_47, all\_in\_lean.witness\_139]{P})
 \begin{proof}[Proof of \textup{(iv)}]
 $e_p\mid N_p$.  If $3\mid e_p$ then $3\mid N_p$, which is $3\mid p-1$ for $p$ split and $3\mid p+1$ for $p$ inert.
@@ -1524,7 +1524,7 @@ Let $n\geq3$ and let $\mathfrak p$ be a prime of $\Zphi$ of clock $n$ over $p\ne
 (ii), the first statement, \witness[steps\_of\_the\_text.palindromic\_norm, steps\_of\_the\_text.norm\_odd\_level\_doubled]{P}\ given that $\Phi_m$ is palindromic and $\Phi_{2m}(x)=\Phi_m(-x)$ for odd $m\ge3$, the second, proved in the text; (iii) from $\sum_{m\leq x,\ m\ \mathrm{odd}}\phi(m)=2x^2/\pi^2+O(x\log x)$;
 (i)--(iii) on every prime of every level $n\leq420$; there the inert primes carry between $0.066$ and
 $0.084$ of the mass and the kernel between $0.47$ and $0.56$, with no stable value
-(\code{retro94.py}).
+(\testref{test\_retro94\_clock\_mass\_fractions\_stay\_inside\_the\_stated\_ranges}).
 
 \begin{proof}
 (i) If $p$ splits, $n\mid p-1$; if $p$ is inert, $\golden^{p+1}=N(\golden)=-1$ in the residue field, so
@@ -1623,7 +1623,7 @@ Let $p\equiv1\pmod5$ and let $\mathfrak p=(p,\golden-r)$ be a prime of $\Zphi$ a
 (ii) Chebotarev in the layer of group $F_{20}$
 (\cref{prop:phi-layers}); over the $39\,234$ prime ideals of norm $p\equiv1\pmod5$ below $10^6$
 the classes have frequencies $0.2003$, $0.3999$, $0.3999$, the identification is unambiguous at every one,
-and the two exchanged parts of the prime side coincide (\code{retro78.py}).
+and the two exchanged parts of the prime side coincide (\testref{test\_retro78\_ideal\_count\_and\_class\_frequencies\_match\_the\_manuscript}).
 
 This is where the two faces of $\golden$ meet at the primes: $\golden=2\cos(\pi/5)$ names the angle, and
 with it the root of unity in which the symbol of $\golden$ is read.  Two involutions act here, and they are
@@ -1670,7 +1670,7 @@ the consequence
 in (ii) from the two statements, \witness[steps\_of\_the\_text.hyperbola, steps\_of\_the\_text.hyperbola\_sqrt]{P}.  Over the $78\,495$ primes $7\leq p\leq10^6$, $N_p\leq2(p+1)$
 in all, and the primes of index above $X^{3/4}$ have mass $0$ at $X=10^6$, against the
 bound $1.00\sqrt X$ that the tower gives
-(\code{v28\_hiperbola\_reloj\_tamano.py}).
+(\testref{test\_clock\_index\_hyperbola\_holds\_for\_all\_seven\_primes}).
 
 \begin{remark}[The layers of the index as $L$-functions]\label{rmk:layers-L}
 The three power-residue symbols of \cref{prop:phi-layers} reach
@@ -2201,7 +2201,7 @@ formula expressing $L(2k,\chiv)$ through them is classical\ \cite[Ch.~4]{washing
 \]
 with $B_{2,\chiv}=\tfrac45$, $B_{4,\chiv}=-8$, $B_{6,\chiv}=\tfrac{804}5$, $B_{8,\chiv}=-5776$ in exact rational
 arithmetic, and the formula agreeing with the Hurwitz sums at the points $a/5$ to $40$ digits
-(\code{oz\_carried.py});
+(\testref{test\_even\_l\_values\_match\_bernoulli\_formula});
 at $s=1$, $L(1,\chiv)=2\log\golden/\sqrt5$ (\cref{sec:mersenne}).
 
 \begin{remark}[What is known of the arithmetic nature of $L(s,\chiv)$]\label{rmk:nature-L}
@@ -2224,7 +2224,7 @@ and $\sum_{a=1}^{4}\chiv(a)\,\zeta(s,a/5)\in5^{s}\,\overline{\Q}$.  Indeed, for 
 \]
 because $\sum_{a=1}^{4}\chiv(a)\zeta_5^{\,an}=2\bigl(\cos\tfrac{2\pi n}5-\cos\tfrac{4\pi n}5\bigr)=\sqrt5\,\chiv(n)$
 (\witness[F1OZ.fourier\_projection]{P}; the two forms agree with the Hurwitz sums at $s=1,3,5$ to
-$40$ digits, \code{oz\_carried.py}); and $L(s,\chiv)$ is the Hurwitz sum divided by $5^{s}$.  Both
+$40$ digits, \testref{test\_oz\_carried\_polylog\_forms\_match\_the\_hurwitz\_sums}); and $L(s,\chiv)$ is the Hurwitz sum divided by $5^{s}$.  Both
 factors, $\sqrt5$ and $5^{s}$, are algebraic and nonzero (\witness[steps\_of\_the\_text.algebraic\_scale]{P}),
 which gives the equivalence; so the determination of \cref{thm:odd-zeta} does not decide whether
 $\zeta(2k+1)$ is irrational.  $\mathrm{Li}_s(\zeta_5^{\,a})=\sum_n\zeta_5^{\,an}n^{-s}$ is the discrete Fourier
@@ -2257,7 +2257,7 @@ $w=2$ and discriminant $-20$.  So the period is the product over the $\chiv$-fib
 (\witness[F1OZ.period\_from\_the\_chi5\_fibre]{P}\ given the two values).  At $s=2k+1$ the parity
 decides.  An odd character has its odd values in $\Q\,\pi^{2k+1}$ times the square root of its conductor
 \ \cite[Ch.~4]{washington97}, as $L(3,\chi_4)=\pi^3/32$ and $L(3,\chi_4\chiv)=3\pi^3/(40\sqrt5)$
-(\code{oz\_carried.py}), and with $\pi=5\arccos(\golden/2)$ and $\sqrt5=2\golden-1$
+(\testref{test\_oz\_carried\_period\_and\_odd\_character\_values}), and with $\pi=5\arccos(\golden/2)$ and $\sqrt5=2\golden-1$
 (\eqref{eq:pentagon-id}) these are written in $\golden$; while $\zeta_K(2k+1)=\zeta(2k+1)\,L(2k+1,\chiv)$ is the
 product over the two even characters, the part without such a form.  The circle factor of $T_K$ continues at
 odd $s$ on the odd side of $G$, outside $\zeta_K$:
@@ -2487,7 +2487,7 @@ At $s=3$ the local factors of $\zeta_K$ are fixed by $\chiv(p)$, which is read o
 $f_K(3,3)=\tfrac{729}{728}$; at the ramified prime, $f_K(5,3)=(1-5^{-3})^{-1}=\tfrac{125}{124}$; at the split
 prime $11$, $f_K(11,3)=\bigl(\tfrac{1331}{1330}\bigr)^2$ (\witness[F1OZ.local\_factors\_at\_three]{P}).  No parameter is chosen at any prime.  The two products give $\zeta_K(3)=1.027548\ldots$ and
 $L(3,\chiv)=0.85482\ldots$, and their ratio is $\zeta(3)=1.2020569\ldots$ (\cref{tab:zeta-values};
-\code{oz\_carried.py}).
+\testref{test\_oz\_carried\_pentagon\_zeta\_three\_example}).
 \end{example}
 
 \begin{remark}[Structural versus closed-form determination]
@@ -3374,7 +3374,7 @@ of \code{F1PCFUnified.operator\_is\_made\_of\_the\_group}, is proved in
 \witness[components\_involutions.components\_are\_the\_involutions]{P}, and the
 descent of the involutions from $\chiv$ is proved in Lean (\witness[inversion\_gives\_sigma, negation\_gives\_tau]{P}); the third writing of (vii) is proved
 given the Mersenne clause as hypothesis (\code{Tstar\_in\_connector\_clauses});
-the agreement of $T^*(n)$ with $\gamma_n$ (\code{tstar.py} \witness[\testref{test\_tstar\_agrees\_with\_the\_zeta\_zero\_ordinates}]{N})%
+the agreement of $T^*(n)$ with $\gamma_n$ (\witness[\testref{test\_tstar\_agrees\_with\_the\_zeta\_zero\_ordinates}]{N})%
 \end{theorem}
 
 \begin{remark}[Why the ordinate form is the bridge]\label{rmk:tstar-bridge}
@@ -3480,7 +3480,7 @@ Let $M$ act on the torus $\mathbb T=\R^2/\Z^2$.
 in (i), that the kernel of an
 endomorphism of the torus of nonzero determinant has $|\det|$ points, counted in Lean for $n<20$ and by
 enumeration for $n\le8$; in (ii), the divisibility for every prime, Wall's law, in Lean on eleven primes and
-by \code{retro109.py} for the primes below $400$; in (iii), the passage from trigonometric polynomials to
+by \testref{test\_retro109\_wall\_law\_holds\_for\_every\_prime\_below\_the\_stated\_bound} for the primes below $400$; in (iii), the passage from trigonometric polynomials to
 $L^2$, by density
 \end{proposition}
 
@@ -3535,7 +3535,7 @@ $|\Oone|=\operatorname{diag}(m_0\golden^{\sigma})$ and the ordinate operator $\o
 \witness[PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.level\_hom\_trivial, PCFGranularity.mu6\_is\_not\_absorbable\_into\_the\_level, PCFGranularity.H\_not\_complete, PCFGranularity.H\_degeneracy\_six, PCFGranularity.joint\_separates, PCFGranularity.ccso\_unconditional, observables\_of\_the\_level.commute\_poly, observables\_of\_the\_level.weyl\_not\_commute, observables\_of\_the\_level.zeta3\_not\_real, fibre\_and\_clock.deck\_weyl, fibre\_and\_clock.y\_diag\_injective, fibre\_and\_clock.det\_m\_sub\_one]{P}
 
 (i) for Borel
-functions, the spectral theorem; in (iii), that a unitary character factors through the abelianisation; (iv) also \code{retro104.py}
+functions, the spectral theorem; in (iii), that a unitary character factors through the abelianisation; (iv) also \testref{test\_retro104\_the\_deck\_step\_conjugates\_colour\_and\_orientation}
 \end{proposition}
 
 \begin{proof}
@@ -3584,7 +3584,7 @@ Let $H$ be a self-adjoint operator on a finite-dimensional complex Hilbert space
 \witness[structure\_in\_gue.sector\_invariant, structure\_in\_gue.skew\_quadratic\_zero, structure\_in\_gue.antiunitary\_sq\_neg\_one\_no\_fixed\_ray]{P}
 
 the commutants of (i) and the doublets of
-(ii) also \code{retro105.py}; the classes of (ii) are Dyson's \cite{dyson62threefold}
+(ii) also \testref{test\_retro105\_commutants\_have\_the\_dimensions\_the\_manuscript\_states}; the classes of (ii) are Dyson's \cite{dyson62threefold}
 \end{proposition}
 
 \begin{proof}
