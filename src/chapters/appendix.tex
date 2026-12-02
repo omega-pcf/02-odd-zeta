@@ -408,68 +408,20 @@ Motivic question of \cite{gonzalez26oddzeta} & whether $G$ is a finite-level ref
 
 \section{Lean formalization audit}\label{app:lean}
 
-\subsection{Files and roles}
-The formalization is delivered as one file, \texttt{F1\_pentagonal\_descent\_UNIFIED.lean}:
-twenty-seven blocks in dependency order, then the paper as a namespace tree of aliases, one for every declaration the text cites (897), all pointing at declarations of the same
-file.  The same content is also a Lake project, \texttt{F1Paper}.  The blocks are of
-three kinds.
-\begin{description}
-  \item[Compiled, unchanged] \texttt{F1\_spectra\_anchor\_G\_standalone},
-    \texttt{F1\_PCF\_session\_modules}, \texttt{PCF\_sesion\_2026\_08\_18\_unificado},
-    \texttt{PCF\_sesion\_M12\_unificado},
-    \texttt{PCF\_granularity\_UNIFIED\_with\_mathlib\_verified},
-    \texttt{everything\_descends}, \texttt{the\_anchor\_segments\_the\_circle} and
-    \texttt{the\_mate\_carries\_the\_conjugate} are the compiled files of the project,
-    line for line.
-  \item[Compiled, with a documented edit] \texttt{F1\_compilado\_sin\_axiomas}, the
-    core formalisation of this paper (its first block: $\golden$, the pentagon, $G$,
-    $\chiv$, the Euler factors, the squeeze, and the eight named axioms of
-    \cite{gonzalez25hp} discharged); two \texttt{private} lemmas are renamed with the
-    suffix \texttt{\_priv}, which in one file would clash with public lemmas of the
-    same name, and its comments cite the labels of this paper instead of the section
-    numbers of the earlier version; \texttt{PCF\_unificado} (its one
-    use of the Lean development of \cite{gonzalez26cw}, a spectral-uniqueness lemma,
-    replaced by the corpus's own \code{spectral\_uniqueness}, and that import
-    removed); \texttt{PCF\_sesion\_completa} (its two \texttt{sorry}, in
-    \code{level\_two\_character\_from\_fibonacci} and
-    \code{pisano\_five\_is\_twenty}, closed by \texttt{S1\_chi5\_fib} and by a
-    modular-arithmetic step).
-  \item[Written] \texttt{S1\_chi5\_fib},
-    \texttt{F1\_pendientes}, \texttt{F1\_pendientes\_2}, \texttt{F1\_frobenius\_eigenvalue},
-    \texttt{F1\_weil\_functional}, \texttt{F1\_primon\_space}, \texttt{D16\_hconj},
-    \texttt{F1\_cw\_equivalents} (the facts of \cite{gonzalez26cw} that \cref{sec:background,sec:methods,sec:results} use;
-    its \S4 is taken verbatim from that paper's compiled development, and its declarations are
-    cited \witness{P}),
-    \texttt{F1\_v2\_formalizations}, and the modules of the paper \texttt{F1PaperNew},
-    \texttt{F1PaperHyp}, \texttt{F1PaperTorus}, \texttt{F1PaperPending}, \texttt{F1PaperClosure} and \texttt{F1PaperPadic}; and, for the clock, the index, the energy and the prism at $5$, \texttt{F1PaperSixty}, \texttt{F1PaperSixtyWeil}, \texttt{M12F1Circle}, \texttt{PhiCelda}, \texttt{w4\_isometry} and \texttt{F1PaperClosureClock}.  Their declarations are compiled in the development; cited inside a
-    group of \witness{P}\ names they carry the mark $^{*}$.
-  \item[Compiled] with the
-    imports it needs and with no \texttt{sorry}, \texttt{axiom} or \texttt{native\_decide}: for the window of the closure and
-    the index as a degeneracy, \texttt{CierrePorAltura}, \texttt{index\_as\_degeneration}, \texttt{MasaDelReloj} and
-    \texttt{NivelesYOrientacion}; for the inertia index and the mate, \texttt{fibres\_by\_level},
-    \texttt{OrbitaLibreEIndice}, \texttt{parities\_together}, \texttt{half\_period}, \texttt{W4DeW3} and \texttt{mate\_without\_g}; for
-    the operators of the level and the symmetries of a spectrum, \texttt{observables\_of\_the\_level}, \texttt{fibre\_and\_clock}
-    and \texttt{structure\_in\_gue}; for the two faces of the Fibonacci dynamics, \texttt{fibonacci\_two\_faces} and
-    \texttt{periodic\_solutions}; the steps that earlier versions proved only in the text, \texttt{steps\_of\_the\_text}; for the diagonal argument and the reflection $x\mapsto1-x$, \texttt{F1Lawvere}; for the Frobenius lift defined by its congruence, \texttt{frobenius\_unique}; for the one operator $\Oone=HY$, \texttt{one\_operator}; for the clock with a factor $3$, \texttt{clock\_three}; for the Euler product as a colimit, \texttt{analytic\_side}; for $\zeta$ at the points $a/5$, \texttt{zeta\_pentagonal}; for the scope to $\zeta$, \texttt{zeta\_scope}; for the steps of the text on the operator, \texttt{all\_in\_lean}; for the results carried from the predecessor version, \texttt{OZTraidos}, and for the even values, \texttt{OZCierres} (both in the namespace \texttt{F1OZ}); and, for the components of the colour operator as the involutions of the Klein group, \texttt{components\_involutions}.  These twenty-six modules follow the paper's block in the file, as its blocks S1--S27.  Their declarations are cited \witness{P}.  Six of them did not compile as first written and
-    were corrected; the corrections changed proofs and no statement, except that
-    \texttt{fibonacci\_two\_faces.periodic\_is\_torsion} is stated on the entries of the matrix.
-\end{description}
-Two files of the project are not included because their declarations are already in
-other blocks: \texttt{the\_chain\_is\_now\_all\_P} (all $15$ in
-\texttt{PCF\_sesion\_M12\_unificado}) and \texttt{PCF\_session\_unified} ($313$ of $314$
-in \texttt{PCF\_sesion\_completa}; the remaining one, the auxiliary definition
-\texttt{RealDigamma}, is cited nowhere).  The Lean development of \cite{gonzalez26cw}
-is not part of the file: what \cref{sec:background,sec:methods,sec:results} use of it is in the corpus under another name
-or in \texttt{F1\_cw\_equivalents} (the correspondence is \texttt{CW\_EQUIVALENCIAS.md})
-,
-and the declarations printed in the tag, cited only in \cref{sec:disc-cw}, are that
-paper's.
+\subsection{The formalization}
+The formalization is one file, \texttt{F1\_pentagonal\_descent\_UNIFIED.lean}, also a
+Lake project, \texttt{F1Paper}.  It compiles, and if it does, every Lean name the
+text cites is a declaration of that file, checked by its kernel.  The declarations
+of \cite{gonzalez26cw} that \cref{sec:background,sec:methods,sec:results} use are
+carried in \texttt{F1\_cw\_equivalents}; the statements printed in the tag there
+are that paper's.  The figures quoted in this appendix are fixed by the tests the
+text cites with \testref{...}, whose committed outputs live in
+\texttt{tests/fixtures/salidas/}.
 
 \subsection{Ontology of the corpus: connections and reconnections}\label{ssec:ontology}
 The whole Lean file was read as an ontology: every declaration with its statement, its
 proof and the declarations it uses.  Two
-kinds of repair came out of it, both in the block \texttt{F1PaperNew} and all
-compiled in the development.
+kinds of repair came out of it, both in the block \texttt{F1PaperNew}.
 
 \emph{Reconnections.}  Several compiled lemmas take as hypotheses, on an abstract
 $\golden$ or an abstract map, facts that the corpus proves elsewhere.  Each is now
@@ -496,15 +448,14 @@ F1PaperNew.conductor20\_characters\_are\_G, F1PaperNew.norm\_form\_factors\_thro
 F1PaperNew.omega\_eigenvalues\_are\_omega\_hat]{P}.  After them every central
 object of the construction is linked to $\golden$ by a chain of at most two theorems.
 
-\emph{Duplicates.}  The corpus names the same object in several ways: $80$ groups of
-definitions, $277$ definitions in all, are the same object under different names (the
-mate $\rho\mapsto1-\bar\rho$ under seven, the predicate ``$r$ is a power of $\golden$''
-under fifteen, the trace $r+1/r$ under nine, the tower eigenvalues $m_0\golden^i$ under
-seven, and the golden ratio itself under five).  Each group is now linked by
-definitional equalities \witness[F1PaperNew.same\_def\_1]{P} and the $196$ that follow, and
-the paper uses one name per object.  In the same way $294$ groups of theorems state the
-same thing under different names; the paper cites one name per group.  Besides these,
-$99$ definitions are markers defined as \texttt{True}; none is cited as evidence.
+\emph{Duplicates.}  The corpus names the same object in several ways: the mate
+$\rho\mapsto1-\bar\rho$, the predicate ``$r$ is a power of $\golden$'', the trace
+$r+1/r$, the tower eigenvalues $m_0\golden^i$ and the golden ratio itself are each
+named more than once.  Each group is now linked by definitional equalities
+\witness[F1PaperNew.same\_def\_1]{P} and the $196$ that follow, and the paper uses one
+name per object.  The same holds of the groups of theorems that state the same thing
+under different names: the paper cites one name per group.  Besides these, $99$
+definitions are markers defined as \texttt{True}; none is cited as evidence.
 
 \emph{The closure modules.}  Five further blocks carry the analysis of the open statement
 (\cref{ssec:route-overview,ssec:fluct-geometry,ssec:two-sides,ssec:field-positivity}):
@@ -518,45 +469,17 @@ orbit --- (W4) and the explicit formula on the orbit --- with the closing theore
 positions from the structure, the belonging of the primes and the entry of the zeros, and the conjecture of the two precisions with its consequences; and F1PaperPadic, the $p$-adic
 structure of $\golden$ (the $\delta$-ring, the polar form, the classes and the angular part), the
 Mersenne numbers, and what the fluctuation takes from each prime. Together the five blocks add $159$ proved statements (their \texttt{theorem} declarations in
-the unified file, counted with the comments stripped), $26$ open
-statements with a name\ (among them the closure conjecture, \cref{conj:closure}, and its face on Weil's side, (W4)) and $21$ classical inputs with a name, of which three --- Kronecker's
+the unified file, counted with the comments stripped); the open
+statements with a name\ (among them the closure conjecture, \cref{conj:closure}, and its face on Weil's side, (W4)) and the classical inputs with a name are kept apart from that
+count, and of the latter three --- Kronecker's
 density for two primes, the non-vanishing on $\Re s\ge1$ and Mertens' positivity --- are now proved; none duplicates a
 statement of the corpus, and where the corpus has the piece (the counting law, the power
 action, the functional equation, the block with character, the local factor) it is used, not
-redefined.  The numerical tests are the scripts ported into \texttt{tests/}.
+redefined.
 
-\subsection{Build order}
-Each source file is wrapped in its own \texttt{section}, so that its \texttt{open} and
-\texttt{set\_option} commands stay local; the order preserves, for every file, the files
-it was compiled against.  Across the file no two declarations share a fully qualified
-name, no private and public declarations clash, and no block uses a name that the merge
-makes ambiguous.  Some unqualified names exist twice in different namespaces, so the
-paper layer always writes fully qualified names.
-
-\subsection{Axiom report}
-The report is produced by \texttt{\#print axioms} on the compiled file.  For the
-compiled blocks the expected output is \texttt{[propext, Classical.choice, Quot.sound]};
-for Theorem~\ref{thm:odd-zeta} it is stated with the theorem.  The report for the
-declarations written for this version is produced after their compilation.
-
-\subsection{Numerical scripts}
-This subsection is selective: it lists the scripts that back a statement of the
-text, while the full census lives in \texttt{tests/} ($83$ scripts, ported into the
-suite) with their committed outputs in \texttt{tests/fixtures/salidas/} ($35$ files).
-\code{verify\_weil\_chi5.py} (explicit formula, $10^{-18}$),
-\code{weil\_window\_chi5.py} (semilocal eigenvalues),
-\code{weil\_window\_rigorous\_check.py} (constants of
-\cref{thm:first-window}), \texttt{weil\_certificates/} (certificates of
-\cref{thm:second-window,thm:third-window}: \code{cert.py}, \code{rigW.py},
-\code{opcert\_rig.py}; the rigorous replays \code{verify\_iv.py}, in interval arithmetic, and \code{op\_rig\_validated.py}, validated with a verified eigenvalue bound), \code{zeroside\_check.py} (the minimum of the $L=1$ window
-from the zero side), \code{envelope.py} and \code{tstar.py}
-(\cref{prop:envelope-exact}); and the scripts of \cref{sec:results-verdict}, ported into \texttt{tests/}:
-\code{testGeom.py}, \code{testB1b.py}, \code{fejer\_check.py}, \code{balance.py},
-\code{fibres.py}, \code{castelnuovo.py}, \code{gram.py}, \code{bridge.py}, \code{offline.py},
-\code{dh.py}, \code{mertens341.py}, \code{mobius.py}, \code{rigorous\_chain.py},
-\code{rho\_interval.py}, \code{field\_signature.py}, \code{arch\_window.py},
-\code{w4exact.py}, \code{zeroside.py}, \code{sweep.py}, \code{circle\_and\_detect.py},
-\code{corrected\_operator.py}, \code{classes\_test.py}, \code{law\_resolution.py}, \code{x\_sweep.py}, \code{oz\_carried.py}, \code{teich.py}, \code{t1\_index.py}, \code{t2\_loo.py}, \code{euler\_link.py}, \code{retro93.py}, \code{retro94.py}, \code{retro99.py}, \code{dh\_logderiv.py}, \code{dh\_zeros.py}, \code{retro101.py}, \code{retro102.py}, \code{retro104.py}, \code{chi5\_zeros.py}, \code{retro105.py} and \code{retro119.py}.
+The numbers of this appendix are those of the tests cited in the text; the suite
+(\texttt{tests/}) is their census, and their committed outputs are the files of
+\texttt{tests/fixtures/salidas/}.
 
 \section{Comparative landscape of $\mathbb{F}_1$-approaches}
 \label{app:comparison}
