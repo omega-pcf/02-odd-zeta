@@ -25715,24 +25715,24 @@ theorem the_partition_belongs_to_its_level (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
 
 /-! ## §92.1  The Galois pair carries the four discriminants -/
 
-/-- **[P] LAS DOS FUNCIONES SIMÉTRICAS DEL PAR DE GALOIS.**
-    `e₁ = 1`, `e₂ = −1`: el polinomio es `x² − x − 1`, que ES
-    `φ² = φ + 1`.  Restatement de `galois_pair_symmetric` (§44). -/
+/-- **[P] THE TWO SYMMETRIC FUNCTIONS OF THE GALOIS PAIR.**
+    `e₁ = 1`, `e₂ = −1`: the polynomial is `x² − x − 1`, which IS
+    `φ² = φ + 1`.  A restatement of `galois_pair_symmetric` (§44). -/
 theorem galois_symmetric_functions :
     sym₁ (φ : ℝ) (1 - φ) = 1 ∧ sym₂ (φ : ℝ) (1 - φ) = -1 := by
   constructor
   · unfold sym₁; ring
   · unfold sym₂; have h := phi_sq; nlinarith [h]
 
-/-- **[P] LOS CUATRO DISCRIMINANTES, CON SIGNO, EN UN SOLO PAR.**
+/-- **[P] THE FOUR DISCRIMINANTS, WITH SIGN, IN A SINGLE PAIR.**
 
         e₁²        =   1  = disc ℚ            trivial
         4e₂        =  −4  = disc ℚ(i)         χ₄
         disc       =   5  = disc ℚ(√5)        χ₅
         4e₂·disc   = −20  = disc ℚ(√−5)       χ₄χ₅
 
-    Los cuatro caracteres de `G` están en el origen, no repartidos
-    por la cadena. -/
+    The four characters of `G` are at the origin, not distributed
+    along the chain. -/
 theorem galois_pair_four_discriminants :
     (sym₁ (φ : ℝ) (1 - φ)) ^ 2 = 1 ∧
     4 * (sym₂ (φ : ℝ) (1 - φ)) = -4 ∧
@@ -25744,9 +25744,9 @@ theorem galois_pair_four_discriminants :
   refine ⟨by rw [h1]; norm_num, by rw [h2]; norm_num, hd, ?_⟩
   rw [h2, hd]; norm_num
 
-/-- **[P] Y LA RELACIÓN CONDUCTOR--DISCRIMINANTE.**
-    `disc(χ₄χ₅) = disc(χ₄)·disc(χ₅)`, con signo; y en módulo,
-    `|−4|·|5| = 20`, el conductor. -/
+/-- **[P] AND THE CONDUCTOR--DISCRIMINANT RELATION.**
+    `disc(χ₄χ₅) = disc(χ₄)·disc(χ₅)`, with sign; and in modulus,
+    `|−4|·|5| = 20`, the conductor. -/
 theorem conductor_discriminant_composite :
     ((-4 : ℤ) * 5 = -20) ∧ (Int.natAbs (-4) * Int.natAbs 5 = 20) := by
   refine ⟨by decide, by decide⟩
@@ -25758,23 +25758,23 @@ theorem reciprocal_pairs_give_plus_four (a : ℝ) (ha : a ≠ 0) :
     4 * (sym₂ a (1 / a)) = 4 := by
   unfold sym₂; field_simp
 
-/-- **[P] LUEGO NINGUNO LLEVA `disc ℚ(i)`.**  El par de la decoración
-    y el de los ceros son recíprocos: el discriminante gaussiano no
-    aparece en ellos con su signo.
+/-- **[P] HENCE NEITHER CARRIES `disc ℚ(i)`.**  The pair of the decoration
+    and that of the zeros are reciprocal: the Gaussian discriminant does not
+    appear in them with its sign.
 
-    **Ésta es la razón (a) de E105.** -/
+    **This is reason (a) of E105.** -/
 theorem reciprocal_never_carries_chi_four (a : ℝ) (ha : a ≠ 0) :
     4 * (sym₂ a (1 / a)) ≠ -4 := by
   rw [reciprocal_pairs_give_plus_four a ha]; norm_num
 
 /-! ## §92.3  The `5` changes slot: the reason (b) -/
 
-/-- **[P] EL `5` ESTÁ EN `disc` EN GALOIS Y EN `e₁²` EN LA DECORACIÓN.**
-    Es el intercambio de `sign_flip_swaps` (§87), aquí en su instancia
-    concreta.
+/-- **[P] THE `5` IS IN `disc` IN GALOIS AND IN `e₁²` IN THE DECORATION.**
+    It is the exchange of `sign_flip_swaps` (§87), here in its concrete
+    instance.
 
-    Escoger de qué hueco tomar el `5` es lo que fabricaba la
-    coincidencia `4·5 = 20`. -/
+    Choosing from which slot to take the `5` is what fabricated the
+    coincidence `4·5 = 20`. -/
 theorem the_five_changes_slot :
     ((sym₁ (φ : ℝ) (1 - φ)) ^ 2 = 1 ∧ discr (φ : ℝ) (1 - φ) = 5) ∧
     ((sym₁ (φ : ℝ) (1 / φ)) ^ 2 = 5 ∧ discr (φ : ℝ) (1 / φ) = 1) := by
@@ -25787,10 +25787,10 @@ theorem the_five_changes_slot :
   · unfold discr sym₁ sym₂
     exact decoration_pair_symmetric.2.2
 
-/-- **[P] Y EN `E` ESE HUECO TIENE `4`, NO `5`.**  Por eso el
-    «compuesto» salía `0`: `4e₂·disc = 4·0 = 0`.
+/-- **[P] AND AT `E` THAT SLOT HAS `4`, NOT `5`.**  That is why the
+    “composite” came out `0`: `4e₂·disc = 4·0 = 0`.
 
-    **No era ruptura del conductor: era el hueco equivocado.** -/
+    **It was not a break of the conductor: it was the wrong slot.** -/
 theorem at_E_the_slot_holds_four :
     (sym₁ (1 : ℝ) 1) ^ 2 = 4 ∧
     discr (1 : ℝ) 1 = 0 ∧
@@ -25800,20 +25800,20 @@ theorem at_E_the_slot_holds_four :
 
 /-! ## §92.4  El balance -/
 
-/-- **[O] EL BALANCE DE §92.**
+/-- **[O] THE BALANCE OF §92.**
 
-    | | E98 decía | §92 |
+    | | E98 said | §92 |
     |---|---|---|
-    | dónde está el conductor | «en el producto de dos invariantes» | **en el par de Galois** |
-    | por qué falla en `E` | «`4·0=0` rompe el conductor» | **el conductor no estaba ahí** |
-    | qué par exhibe los cuatro | ninguno | **`{φ, 1−φ}` = `φ²=φ+1`** |
+    | where the conductor is | “in the product of two invariants” | **in the Galois pair** |
+    | why it fails at `E` | “`4·0=0` breaks the conductor” | **the conductor was not there** |
+    | which pair exhibits the four | none | **`{φ, 1−φ}` = `φ²=φ+1`** |
 
-    Y lo que esto añade al corpus: los cuatro caracteres de `G` no
-    están repartidos por la cadena `5 → 1 → 0`; están los cuatro en
-    el origen, con signo, y la cadena es lo que ocurre al pasar al
-    par recíproco.
+    And what this adds to the corpus: the four characters of `G` are not
+    distributed along the chain `5 → 1 → 0`; all four are at
+    the origin, with sign, and the chain is what happens on passing to the
+    reciprocal pair.
 
-    **Nada de esto prueba `E`.**  `(I)` sigue `[Conj]`. -/
+    **None of this proves `E`.**  `(I)` remains `[Conj]`. -/
 theorem the_balance_of_section_92 (a : ℝ) (ha : a ≠ 0) :
     ((sym₁ (φ : ℝ) (1 - φ)) ^ 2 = 1) ∧
     (4 * (sym₂ (φ : ℝ) (1 - φ)) = -4) ∧
@@ -25827,38 +25827,38 @@ theorem the_balance_of_section_92 (a : ℝ) (ha : a ≠ 0) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `sym₁`, `sym₂`, `discr`, `sign_flip_swaps` (§87);
+   1. DEPENDENCIES.  `sym₁`, `sym₂`, `discr`, `sign_flip_swaps` (§87);
       `galois_pair_symmetric`, `galois_pair_discriminant`,
-      `decoration_pair_symmetric` (§44); `phi_sq` en el compilado.
-      `galois_symmetric_functions` DUPLICA `galois_pair_symmetric`:
-      al integrar, borrar y usar el de §44.
+      `decoration_pair_symmetric` (§44); `phi_sq` in the compiled file.
+      `galois_symmetric_functions` DUPLICATES `galois_pair_symmetric`:
+      on integrating, delete it and use the one in §44.
 
-   2. LOS VALORES `1, −4, 5, −20` SON LOS `disc` DE LOS CUATRO
-      CUERPOS de `four_fibres_four_characters` (§41).  La
-      correspondencia se enuncia en la cabecera y en los docstrings;
-      NO se formaliza que sean «los discriminantes» ---eso exigiría
-      la teoría de cuerpos--- sino que las cuatro cantidades del par
-      valen esos cuatro números.  Marcarlo `[O]` si se cita como
-      identificación.
+   2. THE VALUES `1, −4, 5, −20` ARE THE `disc` OF THE FOUR
+      FIELDS of `four_fibres_four_characters` (§41).  The
+      correspondence is stated in the header and in the docstrings;
+      what is NOT formalised is that they are “the discriminants” ---that would require
+      field theory--- but that the four quantities of the pair
+      equal those four numbers.  Mark it `[O]` if cited as an
+      identification.
 
-   3. `reciprocal_never_carries_chi_four` ES LA RAZÓN (a) DE E105, y
-      es el teorema que impide repetir el error: ningún par recíproco
-      ---ni la decoración ni los ceros--- puede dar `−4`.
+   3. `reciprocal_never_carries_chi_four` IS REASON (a) OF E105, and
+      it is the theorem that prevents repeating the error: no reciprocal pair
+      ---neither the decoration nor the zeros--- can give `−4`.
 
-   4. `the_five_changes_slot` ES LA RAZÓN (b).  Es
-      `sign_flip_swaps` instanciado, y se enuncia aparte porque el
-      error consistió en usar el intercambio para elegir el hueco.
+   4. `the_five_changes_slot` IS REASON (b).  It is
+      `sign_flip_swaps` instantiated, and it is stated separately because the
+      error consisted in using the exchange to choose the slot.
 
-   5. E105 ES DOBLE: la afirmación original (`4·5=20` recupera el
-      conductor) y su retracción (`4·0=0` lo rompe) eran ambas
-      falsas, y por la misma causa.  Registrar así, no como una sola.
+   5. E105 IS DOUBLY SO: the original claim (`4·5=20` recovers the
+      conductor) and its retraction (`4·0=0` breaks it) were both
+      false, and for the same cause.  Record it that way, not as a single one.
 
-   6. ALCANCE.  NO se prueba `E` ni `(I)`.  Lo que §92 aporta es
-      dónde está el conductor ---en el origen--- y por qué no podía
-      estar donde yo lo buscaba.
+   6. SCOPE.  Neither `E` nor `(I)` is proved.  What §92 contributes is
+      where the conductor is ---at the origin--- and why it could not
+      be where I was looking for it.
 -/
 
 
@@ -25868,70 +25868,70 @@ theorem the_balance_of_section_92 (a : ℝ) (ha : a ≠ 0) :
   §93 — the_gaussian_face_separates
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E106).  Escribí:
+  RETRACTION (E106).  I wrote:
 
-      «El slot `χ₄` está congelado en toda la rama, luego el dato
-       `χ₄` no separa un cero en la línea de uno fuera.»
+      “The `χ₄` slot is frozen throughout the branch, hence the `χ₄`
+       datum does not separate a zero on the line from one off it.”
 
-  **Es falso, y vacía la relación `4 ↔ 5` en el nivel de los ceros.**
+  **It is false, and it empties the relation `4 ↔ 5` at the level of the zeros.**
 
   ────────────────────────────────────────────────────────────────────────
-  EL SALTO LÓGICO.  Lo verificado era:
+  THE LOGICAL JUMP.  What had been verified was:
 
-      · `4e₂ = +4` es constante en la rama recíproca
-      · el TIPO de `u` (`σ`-inv, `τ`-anti-inv) vale siempre
+      · `4e₂ = +4` is constant on the reciprocal branch
+      · the TYPE of `u` (`σ`-inv, `τ`-anti-inv) always holds
 
-  y de ahí escribí que TODA cantidad `χ₄` es constante.  Es paso de
-  existencial a universal, y es inválido: dentro de la cara `χ₄` hay
-  varias cantidades y no todas se comportan igual.
+  and from that I wrote that EVERY `χ₄` quantity is constant.  That is a step from
+  existential to universal, and it is invalid: inside the `χ₄` face there are
+  several quantities and not all behave alike.
 
-      cantidad                    ¿constante en la rama?
-      `4e₂` (slot discriminante)  sí, vale `+4` siempre
-      el TIPO de `u`              sí, vale siempre
-      **`u = log|z_ρ|`**          **NO --- es la desviación**
+      quantity                    constant on the branch?
+      `4e₂` (discriminant slot)   yes, it is `+4` always
+      the TYPE of `u`             yes, it always holds
+      **`u = log|z_ρ|`**          **NO --- it is the deviation**
 
-  Y `u` ES de tipo `χ₄` (§41 `deviation_type_is_chi_four`).  Separa
-  exactamente:
+  And `u` IS of type `χ₄` (§41 `deviation_type_is_chi_four`).  It separates
+  exactly:
 
-      ρ                u(ρ)                          en la línea
-      0.5  + 20i        0.0                              sí
+      ρ                u(ρ)                          on the line
+      0.5  + 20i        0.0                              yes
       0.51 + 20i       −2.498437852253061e−5             no
       0.75 + 20i       −0.0006245121811117261            no
       0.9  + 20i       −0.000998976381859842             no
 
   ────────────────────────────────────────────────────────────────────────
-  POR QUÉ NIEGA LA RELACIÓN `4 ↔ 5`.  §41, ENSAMBLAJE, literal:
+  WHY IT DENIES THE RELATION `4 ↔ 5`.  §41, ASSEMBLY, verbatim:
 
-      «E dice que la coordenada GAUSSIANA se anula sobre el espectro
-       ÁUREO»
+      “E says that the GAUSSIAN coordinate vanishes over the GOLDEN
+       spectrum”
 
-  Si la cara `χ₄` no separase, ese enunciado sería VACÍO.  No lo es:
-  se anula exactamente en la línea crítica.  `20 = lcm(4,5)` tiene
-  contenido en el nivel de los ceros **precisamente porque `u` ---que
-  es `χ₄`--- vive sobre `Z_{χ₅}`**.
+  If the `χ₄` face did not separate, that statement would be VACUOUS.  It is not:
+  it vanishes exactly on the critical line.  `20 = lcm(4,5)` has
+  content at the level of the zeros **precisely because `u` ---which
+  is `χ₄`--- lives over `Z_{χ₅}`**.
 
-  EL PATRÓN, TERCERA VEZ EN LA SESIÓN.  En E103 el error fue tratar el
-  TIPO como una mitad del salto; aquí es usar la constancia del TIPO
-  para caracterizar el DATO.  Misma confusión, dirección contraria:
-  una propiedad de simetría no es el objeto que la tiene.
+  THE PATTERN, THIRD TIME IN THE SESSION.  In E103 the error was to treat the
+  TYPE as a half of the jump; here it is to use the constancy of the TYPE
+  to characterise the DATUM.  Same confusion, opposite direction:
+  a symmetry property is not the object that has it.
 
-  TIERS.  [P] probado · [O] observación · [Conj] conjetura.
-  Verificador: `verify_93_gaussian_separates.py`, 14 PASS, 0 FAIL.
+  TIERS.  [P] proved · [O] observation · [Conj] conjecture.
+  Checker: `verify_93_gaussian_separates.py`, 14 PASS, 0 FAIL.
 -/
 
 
 
 
-/-! ## §93.1  Dos cantidades de la cara `χ₄`, dos comportamientos -/
+/-! ## §93.1  Two quantities of the `χ₄` face, two behaviours -/
 
-/-- **[P] `4e₂` ES CONSTANTE EN LA RAMA RECÍPROCA.**  Vale `+4` para
-    todo `a ≠ 0`: no distingue nada. -/
+/-- **[P] `4e₂` IS CONSTANT ON THE RECIPROCAL BRANCH.**  It is `+4` for
+    every `a ≠ 0`: it distinguishes nothing. -/
 theorem four_e_two_is_constant (a : ℝ) (ha : a ≠ 0) :
     4 * (sym₂ a (1 / a)) = 4 := by
   unfold sym₂; field_simp
 
-/-- **[P] PERO `u` NO ES CONSTANTE.**  Testigo: `u(2) = log 2 ≠ 0`
-    mientras `u(1) = 0`. -/
+/-- **[P] BUT `u` IS NOT CONSTANT.**  Witness: `u(2) = log 2 ≠ 0`
+    while `u(1) = 0`. -/
 theorem u_is_not_constant : ∃ a : ℝ, 0 < a ∧ Real.log a ≠ 0 := by
   refine ⟨2, by norm_num, ?_⟩
   intro h
@@ -25939,31 +25939,31 @@ theorem u_is_not_constant : ∃ a : ℝ, 0 < a ∧ Real.log a ≠ 0 := by
     absurd h (Real.log_ne_zero_of_pos_of_ne_one (by norm_num) (by norm_num))
   norm_num at h2
 
-/-- **[P] Y SEPARA EXACTAMENTE.**  `u = 0` si y sólo si el módulo es
-    uno, que es estar en la línea.  Restatement de §91
-    `value_zero_iff_modulus_one`, aquí para contrastarlo con
+/-- **[P] AND IT SEPARATES EXACTLY.**  `u = 0` if and only if the modulus is
+    one, which is being on the line.  A restatement of §91
+    `value_zero_iff_modulus_one`, here to contrast it with
     `four_e_two_is_constant`. -/
 theorem u_separates (a : ℝ) (ha : 0 < a) : Real.log a = 0 ↔ a = 1 :=
   value_zero_iff_modulus_one a ha
 
 /-! ## §93.2  The logical leap, formalized -/
 
-/-- **[P] LA CONSTANCIA NO SE TRANSFIERE.**  Una cantidad de la cara
-    es constante; otra no.  Luego «una cantidad `χ₄` es constante» NO
-    implica «la cara `χ₄` no separa».
+/-- **[P] CONSTANCY DOES NOT TRANSFER.**  One quantity of the face
+    is constant; another is not.  Hence “a `χ₄` quantity is constant” does NOT
+    imply “the `χ₄` face does not separate”.
 
-    **Éste es exactamente el paso inválido de E106.** -/
+    **This is exactly the invalid step of E106.** -/
 theorem constancy_does_not_transfer :
     (∀ a : ℝ, a ≠ 0 → 4 * (sym₂ a (1 / a)) = 4) ∧
     (∃ a : ℝ, 0 < a ∧ Real.log a ≠ 0) :=
   ⟨four_e_two_is_constant, u_is_not_constant⟩
 
-/-- **[O] EL ESQUEMA, PARA QUE NO SE REPITA.**  Sobre un conjunto `S`:
-    que una propiedad `T` valga en todo `S` no dice nada sobre si un
-    valor `v` es constante en `S`.
+/-- **[O] THE SCHEME, SO THAT IT IS NOT REPEATED.**  Over a set `S`:
+    that a property `T` holds on all of `S` says nothing about whether a
+    value `v` is constant on `S`.
 
-    Tipo y dato son cosas distintas ---E103 en una dirección, E106 en
-    la otra. -/
+    Type and datum are different things ---E103 in one direction, E106 in
+    the other. -/
 theorem type_constant_does_not_fix_datum
     (T : ℝ → Prop) (v : ℝ → ℝ) (S : Set ℝ)
     (hT : ∀ x ∈ S, T x)
@@ -25973,26 +25973,26 @@ theorem type_constant_does_not_fix_datum
 
 /-! ## §93.3  `E` is not empty: the vanishing locus is proper -/
 
-/-- **[P] EL LOCUS DE ANULACIÓN NO ES NI VACÍO NI TODO.**  Hay
-    puntos con `u = 0` y puntos con `u ≠ 0`.
+/-- **[P] THE VANISHING LOCUS IS NEITHER EMPTY NOR EVERYTHING.**  There are
+    points with `u = 0` and points with `u ≠ 0`.
 
-    Luego «la coordenada gaussiana se anula sobre el espectro áureo»
-    es una CONDICIÓN, no una tautología. -/
+    Hence “the Gaussian coordinate vanishes over the golden spectrum”
+    is a CONDITION, not a tautology. -/
 theorem vanishing_locus_is_proper :
     (∃ a : ℝ, 0 < a ∧ Real.log a = 0) ∧
     (∃ a : ℝ, 0 < a ∧ Real.log a ≠ 0) := by
   refine ⟨⟨1, by norm_num, Real.log_one⟩, u_is_not_constant⟩
 
-/-- **[P] LA CARA `χ₄` SEPARA, Y LO HACE CON `u`.**
+/-- **[P] THE `χ₄` FACE SEPARATES, AND IT DOES SO WITH `u`.**
 
-    (i)   `u` tiene tipo `χ₄`                       §41
-    (ii)  el tipo vale en toda la rama              §91
-    (iii) el VALOR de `u` se anula sólo en la línea `[P]`
-    (iv)  y hay puntos donde no se anula            `[P]`
+    (i)   `u` has type `χ₄`                       §41
+    (ii)  the type holds on the whole branch       §91
+    (iii) the VALUE of `u` vanishes only on the line `[P]`
+    (iv)  and there are points where it does not   `[P]`
 
-    Luego la cara gaussiana porta la discriminación, y el espectro
-    sobre el que la porta es el áureo.  **Ésa es la relación
-    `4 ↔ 5` en el nivel de los ceros**, y es lo que E106 borraba. -/
+    Hence the Gaussian face carries the discrimination, and the spectrum
+    over which it carries it is the golden one.  **That is the relation
+    `4 ↔ 5` at the level of the zeros**, and it is what E106 erased. -/
 theorem gaussian_face_separates (a : ℝ) (ha : 0 < a) :
     (Real.log a = 0 ↔ a = 1) ∧
     (∃ b : ℝ, 0 < b ∧ Real.log b = 0) ∧
@@ -26003,19 +26003,19 @@ theorem gaussian_face_separates (a : ℝ) (ha : 0 < a) :
 
 /-! ## §93.4  El balance -/
 
-/-- **[O] EL BALANCE DE §93.**
+/-- **[O] THE BALANCE OF §93.**
 
-    | punto | estado |
+    | point | state |
     |---|---|
-    | «`χ₄` no distingue» | **RETIRADO** (E106) |
-    | `(I)` es enunciado en la rama `e₂=+1` | en pie |
-    | `E` es `k=0`, el origen `k=1`, volteado | en pie |
+    | “`χ₄` does not distinguish” | **WITHDRAWN** (E106) |
+    | `(I)` is a statement on the branch `e₂=+1` | standing |
+    | `E` is `k=0`, the origin `k=1`, flipped | standing |
 
-    Lo corregido: la cara `χ₄` **sí** separa, y lo hace con `u` ---el
-    objeto cuyo anularse es `E`---.  Lo constante es `4e₂` y el TIPO,
-    no el dato.
+    What is corrected: the `χ₄` face **does** separate, and it does so with `u` ---the
+    object whose vanishing is `E`---.  What is constant is `4e₂` and the TYPE,
+    not the datum.
 
-    **Nada de esto prueba `E`.**  `(I)` sigue `[Conj]`. -/
+    **None of this proves `E`.**  `(I)` remains `[Conj]`. -/
 theorem the_balance_of_section_93 (a : ℝ) (ha : 0 < a) :
     (∀ c : ℝ, c ≠ 0 → 4 * (sym₂ c (1 / c)) = 4) ∧
     (∃ b : ℝ, 0 < b ∧ Real.log b ≠ 0) ∧
@@ -26024,32 +26024,32 @@ theorem the_balance_of_section_93 (a : ℝ) (ha : 0 < a) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `sym₂` (§87); `value_zero_iff_modulus_one` (§91);
+   1. DEPENDENCIES.  `sym₂` (§87); `value_zero_iff_modulus_one` (§91);
       `deviation_type_is_chi_four`, `deviation_has_chi_four_type` (§41).
 
-   2. `u_is_not_constant` USA `Real.log_eq_zero`, que da
-      `x = 0 ∨ x = 1 ∨ x = -1`.  Si el nombre es
-      `Real.log_eq_zero_iff` con hipótesis `0 < x`, simplificar.
+   2. `u_is_not_constant` USES `Real.log_eq_zero`, which gives
+      `x = 0 ∨ x = 1 ∨ x = -1`.  If the name is
+      `Real.log_eq_zero_iff` with hypothesis `0 < x`, simplify.
 
-   3. `constancy_does_not_transfer` ES EL TEOREMA DEL MÓDULO: exhibe
-      las dos cantidades juntas, y con eso el paso de E106 queda
-      refutado formalmente, no sólo señalado.
+   3. `constancy_does_not_transfer` IS THE THEOREM OF THE MODULE: it exhibits
+      the two quantities together, and with that the step of E106 is
+      formally refuted, not merely pointed out.
 
-   4. `type_constant_does_not_fix_datum` es TRIVIAL de probar y va
-      `[O]`.  Está para que el esquema quede escrito: es la tercera
-      vez en la sesión que confundo propiedad de simetría con objeto,
-      y el registro vale más que la dificultad de la prueba.
+   4. `type_constant_does_not_fix_datum` is TRIVIAL to prove and is marked
+      `[O]`.  It is there so that the scheme gets written down: it is the third
+      time in the session that I confuse a symmetry property with an object,
+      and the record is worth more than the difficulty of the proof.
 
-   5. `vanishing_locus_is_proper` es lo que hace NO VACÍA la frase de
-      §41 «la coordenada gaussiana se anula sobre el espectro áureo».
-      Sin él, esa frase podría leerse como automática.
+   5. `vanishing_locus_is_proper` is what makes NOT VACUOUS the sentence of
+      §41 “the Gaussian coordinate vanishes over the golden spectrum”.
+      Without it, that sentence could read as automatic.
 
-   6. ALCANCE.  NO se prueba `E` ni `(I)`.  §93 restituye que la cara
-      `χ₄` porta la discriminación ---vía `u`--- y con ello el
-      contenido de `20 = lcm(4,5)` en el nivel de los ceros.
+   6. SCOPE.  Neither `E` nor `(I)` is proved.  §93 restores that the face
+      `χ₄` carries the discrimination ---via `u`--- and with it the
+      content of `20 = lcm(4,5)` at the level of the zeros.
 -/
 
 
@@ -26059,55 +26059,55 @@ theorem the_balance_of_section_93 (a : ℝ) (ha : 0 < a) :
   §94 — why_the_apex_is_one_half
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ AFIRMA.  El ápice vale `1/2` porque es la ÚNICA contracción que
-  un grupo de Klein admite sobre puntos no reales.  No es un valor
-  medido ni elegido: está forzado por el orden del grupo.
+  WHAT IT CLAIMS.  The apex is `1/2` because it is the ONLY contraction that
+  a Klein group admits on non-real points.  It is not a value
+  measured or chosen: it is forced by the order of the group.
 
   ────────────────────────────────────────────────────────────────────────
-  LA CADENA.
+  THE CHAIN.
 
-      «la coordenada gaussiana se anula sobre el espectro áureo» (§41)
-           u = 0   ---`χ₄`---   sobre   `Z_{χ₅}`   ---`χ₅`---
+      “the Gaussian coordinate vanishes over the golden spectrum” (§41)
+           u = 0   ---`χ₄`---   over   `Z_{χ₅}`   ---`χ₅`---
                 ‖
-           σ = τ            las dos involuciones se unen
+           σ = τ            the two involutions merge
                 ‖
-           |órbita|: 4 → 2  única contracción posible
+           |orbit|: 4 → 2  the only possible contraction
                 ‖
            1/μ₃ = |ker G| = 2      `contraction_is_kernel`
                 ‖
-           μ₃ = 1/2         y coincide con las dos caras
+           μ₃ = 1/2         and it agrees with the two faces
 
   ────────────────────────────────────────────────────────────────────────
-  POR QUÉ SÓLO `1/2`.  `V = {id, σ, τ, στ}` es de Klein, `|V| = 4`,
-  luego todo cardinal de órbita DIVIDE a `4`: es `1`, `2` o `4`.
+  WHY ONLY `1/2`.  `V = {id, σ, τ, στ}` is Klein, `|V| = 4`,
+  hence every orbit cardinality DIVIDES `4`: it is `1`, `2` or `4`.
 
-      `|órbita| = 1`  exigiría  `ρ = ρ̄`  y  `ρ = 1 − ρ`
-                      ⟹  `Im ρ = 0`  y  `ρ = 1/2`
+      `|orbit| = 1`  would require  `ρ = ρ̄`  and  `ρ = 1 − ρ`
+                      ⟹  `Im ρ = 0`  and  `ρ = 1/2`
 
-  y los ceros tienen `γ ≠ 0`.  Descartado.  Quedan `2` y `4`, y la
-  razón es
+  and the zeros have `γ ≠ 0`.  Discarded.  There remain `2` and `4`, and the
+  ratio is
 
       2 / 4  =  1/2 .
 
-  **No hay otra contracción disponible.**
+  **There is no other contraction available.**
 
-  Y ES EL MISMO `1/2` DE LAS DOS CARAS.  Verificado a `35` dígitos,
-  diferencia máxima `0.0`:
+  AND IT IS THE SAME `1/2` OF THE TWO FACES.  Verified to `35` digits,
+  maximum difference `0.0`:
 
-      cara π    Γ(3/2)/√π                     0.5
-      cara φ    φ^{−λ}                        0.5
-      colapso   |órb. línea| / |órb. fuera|   0.5
+      π face    Γ(3/2)/√π                     0.5
+      φ face    φ^{−λ}                        0.5
+      collapse  |orbit line| / |orbit off|    0.5
 
-  `half_on_both_faces` daba dos rutas; la razón de colapso es una
-  TERCERA, y es la única que dice **por qué** tiene que ser ese número
-  y no otro.
+  `half_on_both_faces` gave two routes; the collapse ratio is a
+  THIRD one, and it is the only one that says **why** it has to be that number
+  and not another.
 
-  ALCANCE.  NO se prueba `E`.  Lo que se cierra es la pregunta «¿por
-  qué `1/2`?», que hasta ahora se respondía exhibiendo coincidencias
-  entre caras.  Aquí queda forzado por el orden del grupo.
+  SCOPE.  `E` is NOT proved.  What is closed is the question “why
+  `1/2`?”, which until now was answered by exhibiting coincidences
+  between faces.  Here it is forced by the order of the group.
 
-  TIERS.  [P] probado · [C] clásico · [O] observación · [Conj] conjetura.
-  Verificador: `verify_94_apex_forced.py`, 12 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical · [O] observation · [Conj] conjecture.
+  Checker: `verify_94_apex_forced.py`, 12 PASS, 0 FAIL.
 -/
 
 
@@ -26135,10 +26135,10 @@ theorem tau_fixes_iff_half (ρ : ℂ) :
   · rintro ⟨h1, h2⟩; exact ⟨by linarith, by linarith⟩
   · rintro ⟨h1, h2⟩; exact ⟨by linarith, by linarith⟩
 
-/-- **[P] `στ` FIJA `ρ` SYSS `Re ρ = 1/2`.**  `ρ̄ = 1 − ρ`: la parte
-    imaginaria se cumple sola, y la real da la línea crítica.
+/-- **[P] `στ` FIXES `ρ` IFF `Re ρ = 1/2`.**  `ρ̄ = 1 − ρ`: the imaginary
+    part holds on its own, and the real one gives the critical line.
 
-    **Ésta es la única coincidencia disponible para un cero.** -/
+    **This is the only coincidence available for a zero.** -/
 theorem stau_fixes_iff_critical (ρ : ℂ) :
     (starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2 := by
   rw [Complex.ext_iff]
@@ -26151,8 +26151,8 @@ theorem stau_fixes_iff_critical (ρ : ℂ) :
 
 /-! ## §94.2  No zero is a total fixed point -/
 
-/-- **[P] NO HAY PUNTO FIJO TOTAL CON `Im ρ ≠ 0`.**  Serlo exigiría
-    `ρ` real: `|órbita| = 1` está descartado para los ceros. -/
+/-- **[P] THERE IS NO TOTAL FIXED POINT WITH `Im ρ ≠ 0`.**  Being one would require
+    `ρ` real: `|orbit| = 1` is discarded for the zeros. -/
 theorem no_total_fixed_point (ρ : ℂ) (him : ρ.im ≠ 0) :
     ¬ ((starRingEnd ℂ) ρ = ρ ∧ 1 - ρ = ρ) := by
   rintro ⟨h1, _⟩
@@ -26160,40 +26160,40 @@ theorem no_total_fixed_point (ρ : ℂ) (him : ρ.im ≠ 0) :
 
 /-! ## §94.3  The possible cardinals, and the only reason -/
 
-/-- **[P] LOS DIVISORES DE `4`.**  Todo cardinal de órbita bajo un
-    grupo de orden `4` es `1`, `2` o `4`. -/
+/-- **[P] THE DIVISORS OF `4`.**  Every orbit cardinality under a group
+    of order `4` is `1`, `2` or `4`. -/
 theorem divisors_of_four (n : ℕ) (h : n ∣ 4) : n = 1 ∨ n = 2 ∨ n = 4 := by
   have h4 : n ≤ 4 := Nat.le_of_dvd (by norm_num) h
   interval_cases n <;> simp_all
 
-/-- **[P] CON EL `1` DESCARTADO, LA ÚNICA RAZÓN ES `1/2`.**
-    `|órbita| ∈ {2,4}` y `2/4 = 1/2`. -/
+/-- **[P] WITH `1` DISCARDED, THE ONLY RATIO IS `1/2`.**
+    `|orbit| ∈ {2,4}` and `2/4 = 1/2`. -/
 theorem only_ratio_is_one_half :
     (∀ n : ℕ, n ∣ 4 → n = 1 ∨ n = 2 ∨ n = 4) ∧
     ((2 : ℝ) / 4 = 1 / 2) := by
   refine ⟨divisors_of_four, by norm_num⟩
 
-/-- **[P] EL ÁPICE ESTÁ FORZADO.**  Para un cero (`Im ρ ≠ 0`):
+/-- **[P] THE APEX IS FORCED.**  For a zero (`Im ρ ≠ 0`):
 
-    (i)   `|órbita| = 1` es imposible;
-    (ii)  la única coincidencia posible es `στ`, y equivale a
+    (i)   `|orbit| = 1` is impossible;
+    (ii)  the only possible coincidence is `στ`, and it is equivalent to
           `Re ρ = 1/2`;
-    (iii) luego el cardinal cae de `4` a `2`, razón `1/2`.
+    (iii) hence the cardinality falls from `4` to `2`, ratio `1/2`.
 
-    **`1/2` no se elige: es el único cociente que el grupo admite.** -/
+    **`1/2` is not chosen: it is the only quotient the group admits.** -/
 theorem the_apex_is_forced (ρ : ℂ) (him : ρ.im ≠ 0) :
     (¬ ((starRingEnd ℂ) ρ = ρ ∧ 1 - ρ = ρ)) ∧
     ((starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2) ∧
     ((2 : ℝ) / 4 = 1 / 2) :=
   ⟨no_total_fixed_point ρ him, stau_fixes_iff_critical ρ, by norm_num⟩
 
-/-! ## §94.4  Tres rutas al mismo `1/2` -/
+/-! ## §94.4  Three routes to the same `1/2` -/
 
-/-- **[P] LA RAZÓN DE COLAPSO ES LA TERCERA RUTA.**
-    `half_on_both_faces` daba `Γ(3/2)/√π = φ^{−λ}`; aquí se añade
-    `2/4`, que es la que explica por qué el valor es ése.
+/-- **[P] THE COLLAPSE RATIO IS THE THIRD ROUTE.**
+    `half_on_both_faces` gave `Γ(3/2)/√π = φ^{−λ}`; here `2/4` is added,
+    which is the one that explains why the value is that one.
 
-    Tres construcciones, un número. -/
+    Three constructions, one number. -/
 theorem three_routes_to_one_half :
     (Real.Gamma (3 / 2) / Real.sqrt Real.pi
       = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
@@ -26204,21 +26204,21 @@ theorem three_routes_to_one_half :
 
 /-! ## §94.5  El balance -/
 
-/-- **[O] EL BALANCE DE §94.**
+/-- **[O] THE BALANCE OF §94.**
 
-    | pregunta | antes | ahora |
+    | question | before | now |
     |---|---|---|
-    | ¿por qué `1/2`? | coincidencia de dos caras `[P]` | **forzado por `\|V\| = 4`** |
-    | ¿por qué colapsa? | `Fix(στ)` `[P]` | y es la ÚNICA coincidencia posible |
-    | ¿qué lo desencadena? | --- | `u = 0`, la coordenada `χ₄` sobre `Z_{χ₅}` |
+    | why `1/2`? | coincidence of two faces `[P]` | **forced by `\|V\| = 4`** |
+    | why does it collapse? | `Fix(στ)` `[P]` | and it is the ONLY possible coincidence |
+    | what triggers it? | --- | `u = 0`, the `χ₄` coordinate over `Z_{χ₅}` |
 
-    Y por eso las dos caras dejan de verse por separado justo ahí:
-    `σ` y `τ` se vuelven indistinguibles exactamente donde `u` se
-    anula (`degenerate_iff_faces_agree`, §21).
+    And that is why the two faces stop being seen separately right there:
+    `σ` and `τ` become indistinguishable exactly where `u`
+    vanishes (`degenerate_iff_faces_agree`, §21).
 
-    **Nada de esto prueba `E`.**  `E` sigue siendo que TODO cero esté
-    en ese locus; lo que §94 explica es por qué el locus está donde
-    está. -/
+    **None of this proves `E`.**  `E` remains the claim that EVERY zero is
+    in that locus; what §94 explains is why the locus is where it
+    is. -/
 theorem the_balance_of_section_94 (ρ : ℂ) (him : ρ.im ≠ 0) :
     ((starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2) ∧
     (¬ ((starRingEnd ℂ) ρ = ρ ∧ 1 - ρ = ρ)) ∧
@@ -26229,33 +26229,33 @@ theorem the_balance_of_section_94 (ρ : ℂ) (him : ρ.im ≠ 0) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `half_on_both_faces`, `half_is_mu_three`,
-      `mu_ternary_param`, `contraction_is_kernel` en el compilado;
-      `stau_fixed_iff_critical` YA EXISTE en §21 ---al integrar,
-      borrar `stau_fixes_iff_critical` y usar el de allí.  Se
-      reescribe aquí sólo para que §94 sea legible en aislado.
+   1. DEPENDENCIES.  `half_on_both_faces`, `half_is_mu_three`,
+      `mu_ternary_param`, `contraction_is_kernel` in the compiled file;
+      `stau_fixed_iff_critical` ALREADY EXISTS in §21 ---on integrating,
+      delete `stau_fixes_iff_critical` and use the one there.  It is
+      rewritten here only so that §94 can be read in isolation.
 
-   2. LA PARTE DE TEORÍA DE GRUPOS SE EVITA A PROPÓSITO.  En vez de
-      órbita--estabilizador se enumeran las tres coincidencias
-      posibles (`σ`, `τ`, `στ`) y se descarta la total.  Es
-      elemental y no pide maquinaria de acción de grupos.
+   2. THE GROUP-THEORY PART IS AVOIDED ON PURPOSE.  Instead of
+      orbit--stabiliser the three possible coincidences are enumerated
+      (`σ`, `τ`, `στ`) and the total one is discarded.  It is
+      elementary and asks for no group-action machinery.
 
-   3. `divisors_of_four`: `interval_cases` sobre `n ≤ 4` con el caso
-      `n = 0` descartado por `0 ∣ 4` falso.  Si `simp_all` no cierra,
-      `omega` tras `interval_cases`.
+   3. `divisors_of_four`: `interval_cases` on `n ≤ 4` with the case
+      `n = 0` discarded by `0 ∣ 4` being false.  If `simp_all` does not close,
+      `omega` after `interval_cases`.
 
-   4. LA TERCERA RUTA AL `1/2` ES `2/4`, y es de otra naturaleza que
-      las dos de `half_on_both_faces`: aquélla exhibe dos
-      construcciones que dan el mismo número; ésta dice que NO PUEDE
-      dar otro.  Marcar la diferencia al citar: coincidencia vs
-      forzamiento.
+   4. THE THIRD ROUTE TO `1/2` IS `2/4`, and it is of another nature than
+      the two of `half_on_both_faces`: that one exhibits two
+      constructions giving the same number; this one says that it CANNOT
+      give another.  Mark the difference when citing: coincidence vs
+      forcing.
 
-   5. ALCANCE.  NO se prueba `E`.  `E` es que todo cero esté en el
-      locus; §94 explica por qué el locus está donde está, no que los
-      ceros estén en él.
+   5. SCOPE.  `E` is NOT proved.  `E` is that every zero be in the
+      locus; §94 explains why the locus is where it is, not that the
+      zeros are in it.
 -/
 
 
@@ -26265,91 +26265,91 @@ theorem the_balance_of_section_94 (ρ : ℂ) (him : ρ.im ≠ 0) :
   §95 — four_axes_one_missing_cell
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ HACE.  Compone todo lo que el corpus tiene sobre «TODO cero está
-  en el locus», y localiza qué falta ---no como «falta `(I)`», sino
-  diciendo QUÉ TIPO de objeto falta.
+  WHAT IT DOES.  It composes everything the corpus has on “EVERY zero is
+  in the locus”, and localises what is missing ---not as “`(I)` is missing”, but
+  saying WHAT KIND of object is missing.
 
   ────────────────────────────────────────────────────────────────────────
-  RECTIFICACIÓN (E107).  He venido diciendo que lo que falta es el
-  cuantificador universal ---que las restricciones son «agregadas» y
-  no localizan.  **Es falso: tres piezas ya son universales sobre los
-  ceros.**
+  RECTIFICATION (E107).  I have been saying that what is missing is the
+  universal quantifier ---that the restrictions are “aggregate” and
+  do not localise.  **It is false: three pieces are already universal over the
+  zeros.**
 
-      ∀ρ   `disc(ρ) ≤ 1.389015·10⁻⁶`     [P]  del emparedado, por
-                                              término no negativo
-      ∀ρ   `|órbita(ρ)| ∈ {2,4}`          [P]  Hecke, cierre bajo `V`
-      ∀ρ   `e₂(ρ) = 1`                    [P]  ecuación funcional
+      ∀ρ   `disc(ρ) ≤ 1.389015·10⁻⁶`     [P]  from the sandwich, term by
+                                              non-negative term
+      ∀ρ   `|orbit(ρ)| ∈ {2,4}`          [P]  Hecke, closure under `V`
+      ∀ρ   `e₂(ρ) = 1`                    [P]  functional equation
 
-  El cuantificador está.  Lo que falta es otra cosa.
-
-  ────────────────────────────────────────────────────────────────────────
-  SON CUATRO EJES, NO UNO.  Un asidero sirve si es (i) POR CERO,
-  (ii) NO DECAE en altura, (iii) SEPARA dentro de fuera, (iv) ACOTA.
-
-      objeto                    por cero  no decae  separa  acota
-      `e₂ = 1`                     sí        sí       NO      ---
-      `λ₁`, `θ'(0)`                NO        sí       ---     ---
-      `disc ≤ B`                   sí        NO       sí      sí
-      `|órbita| ∈ {2,4}`           sí        sí       sí      NO (salta)
-      **`(I)`: disc en la cadena**  **sí**    **sí**   **sí**  **sí**
-
-  **Cada objeto del corpus falla exactamente UNA columna, y una
-  distinta.**  `(I)` es la única fila con las cuatro, y no es
-  reducible a ninguna carencia suelta.
+  The quantifier is there.  What is missing is something else.
 
   ────────────────────────────────────────────────────────────────────────
-  LA ASIMETRÍA, MEDIDA.  Todo asidero incondicional por cero decae
-  como `γ⁻⁴`; la cadena de enteros no decae.
+  THERE ARE FOUR AXES, NOT ONE.  A handle works if it is (i) PER ZERO,
+  (ii) does NOT DECAY with height, (iii) SEPARATES on the line from off it, (iv) BOUNDS.
 
-      γ        δ máx por la cota        brecha de la cadena
-      6.6485   0.0260471167103          1  (constante)
+      object                    per zero  no decay  separates  bounds
+      `e₂ = 1`                     yes       yes       NO      ---
+      `λ₁`, `θ'(0)`                NO        yes       ---     ---
+      `disc ≤ B`                   yes       NO        yes     yes
+      `|orbit| ∈ {2,4}`            yes       yes       yes     NO (jumps)
+      **`(I)`: disc in the chain**  **yes**   **yes**   **yes**  **yes**
+
+  **Every object of the corpus fails exactly ONE column, and a different
+  one.**  `(I)` is the only row with the four, and it is not
+  reducible to any single deficiency.
+
+  ────────────────────────────────────────────────────────────────────────
+  THE ASYMMETRY, MEASURED.  Every unconditional per-zero handle decays
+  like `γ⁻⁴`; the chain of integers does not decay.
+
+      γ        max δ by the bound        gap of the chain
+      6.6485   0.0260471167103          1  (constant)
       20       0.235706902742           1
-      29       0.495573763014           1   ← umbral
-      100      5.89267256854            1   ← ya vacua
+      29       0.495573763014           1   ← threshold
+      100      5.89267256854            1   ← already vacuous
       1000     589.267256854            1
 
-  Verificado: `contrib ≈ δ²/γ⁴` (razón a `δ²/γ⁴` entre `0.9919` y
-  `0.9999` para `δ ∈ [0.1,0.4]`, `γ ∈ [10,80]`), luego
-  `δ ≤ √B·γ²` con `√B = 5.892672569·10⁻⁴`.
+  Verified: `contrib ≈ δ²/γ⁴` (ratio to `δ²/γ⁴` between `0.9919` and
+  `0.9999` for `δ ∈ [0.1,0.4]`, `γ ∈ [10,80]`), hence
+  `δ ≤ √B·γ²` with `√B = 5.892672569·10⁻⁴`.
 
-  DOS CONSECUENCIAS INCONDICIONALES que no estaban escritas:
+  TWO UNCONDITIONAL CONSEQUENCES that were not written:
 
-    (1) REGIÓN EXCLUIDA.  Para `γ ≲ 29.13` la cota restringe la
-        posición; por encima es vacía.
+    (1) EXCLUDED REGION.  For `γ ≲ 29.13` the bound restricts the
+        position; above it, it is vacuous.
 
-    (2) COTA DE CONTEO.  `#{ρ : contrib ≥ ε} ≤ B/ε`: a lo sumo
-        `3.47` ceros con `contrib ≥ 10⁻⁷`, `34.7` con `≥ 10⁻⁸`.
-        Finito por nivel, no sólo pequeño.
+    (2) COUNTING BOUND.  `#{ρ : contrib ≥ ε} ≤ B/ε`: at most
+        `3.47` zeros with `contrib ≥ 10⁻⁷`, `34.7` with `≥ 10⁻⁸`.
+        Finite per level, not merely small.
 
-  Y POR QUÉ AUN ASÍ NO CIERRA ---C-A, ya en el corpus---: con
-  `β = 0.75`, `γ = 100, 1000, 10⁴` la contribución vale
-  `2.50·10⁻⁹, 2.50·10⁻¹³, 2.50·10⁻¹⁷`, toda bajo `B`.  Sólo `B = 0`
-  las excluye todas, y `B = 0` ES `E`.
-
-  ────────────────────────────────────────────────────────────────────────
-  LAS CUATRO IGUALDADES (§86), en su sitio.  No decaen ---son sobre
-  todo el conjunto--- pero tres de cuatro son agregadas:
-
-      `e₂ = 1`                    exacto, POR CERO, no separa
-      `Σ log|z_ρ| = 0`            exacto, agregado
-      `λ₁ = Σ 1/ρ = −1.169980585847`   exacto, agregado, VALOR
-      `θ'(0) = K(0)/2 = −1.881372753396` exacto, agregado
-
-  con un solo `K(0) = log(5/π) + ψ(1/4)` para las dos últimas.  Y
-  `λ₁` es un VALOR, no una cota (§86 E92): un valor implica cota, una
-  cota no determina valor.
+  AND WHY EVEN SO IT DOES NOT CLOSE ---C-A, already in the corpus---: with
+  `β = 0.75`, `γ = 100, 1000, 10⁴` the contribution is
+  `2.50·10⁻⁹, 2.50·10⁻¹³, 2.50·10⁻¹⁷`, all below `B`.  Only `B = 0`
+  excludes them all, and `B = 0` IS `E`.
 
   ────────────────────────────────────────────────────────────────────────
-  EL ENUNCIADO FINAL, SIN COLAPSAR.
+  THE FOUR EQUALITIES (§86), in their place.  They do not decay ---they are over
+  the whole set--- but three of four are aggregate:
 
-      Falta un asidero **por cero, independiente de la altura,
-      separante y acotante**.  El corpus tiene los cuatro atributos
-      repartidos en cuatro objetos, cada uno sin uno distinto.
-      `(I)` es exactamente la conjunción.
+      `e₂ = 1`                    exact, PER ZERO, does not separate
+      `Σ log|z_ρ| = 0`            exact, aggregate
+      `λ₁ = Σ 1/ρ = −1.169980585847`   exact, aggregate, VALUE
+      `θ'(0) = K(0)/2 = −1.881372753396` exact, aggregate
 
-  TIERS.  [P] probado · [C] clásico · [N] medido · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_95_four_axes.py`, 14 PASS, 0 FAIL.
+  with a single `K(0) = log(5/π) + ψ(1/4)` for the last two.  And
+  `λ₁` is a VALUE, not a bound (§86 E92): a value implies a bound, a
+  bound does not determine a value.
+
+  ────────────────────────────────────────────────────────────────────────
+  THE FINAL STATEMENT, WITHOUT COLLAPSING.
+
+      What is missing is a handle **per zero, independent of the height,
+      separating and bounding**.  The corpus has the four attributes
+      distributed over four objects, each one lacking a different one.
+      `(I)` is exactly the conjunction.
+
+  TIERS.  [P] proved · [C] classical · [N] measured · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_95_four_axes.py`, 14 PASS, 0 FAIL.
 -/
 
 
@@ -26357,11 +26357,11 @@ theorem the_balance_of_section_94 (ρ : ℂ) (him : ρ.im ≠ 0) :
 
 /-! ## §95.1  The bound is PER ZERO, not aggregated -/
 
-/-- **[P] UNA SUMA DE NO NEGATIVOS ACOTADA ACOTA CADA TÉRMINO.**
-    Trivial, y es lo que convierte el emparedado en enunciado
-    universal sobre los ceros.
+/-- **[P] A BOUNDED SUM OF NON-NEGATIVES BOUNDS EACH TERM.**
+    Trivial, and it is what turns the sandwich into a universal statement
+    over the zeros.
 
-    **Ésta es la pieza que yo trataba como agregada y no lo es.** -/
+    **This is the piece I treated as aggregate and it is not.** -/
 theorem termwise_from_sum {ι : Type*} (S : Finset ι) (f : ι → ℝ) (B : ℝ)
     (hnn : ∀ i ∈ S, 0 ≤ f i) (hsum : S.sum f ≤ B) :
     ∀ i ∈ S, f i ≤ B := by
@@ -26369,11 +26369,11 @@ theorem termwise_from_sum {ι : Type*} (S : Finset ι) (f : ι → ℝ) (B : ℝ
   calc f i ≤ S.sum f := Finset.single_le_sum hnn hi
     _ ≤ B := hsum
 
-/-- **[P] Y LA COTA DE CONTEO.**  Si la suma es `≤ B` y cada término
-    con `f i ≥ ε` aporta al menos `ε`, el número de tales términos es
-    a lo sumo `B/ε`.
+/-- **[P] AND THE COUNTING BOUND.**  If the sum is `≤ B` and each term
+    with `f i ≥ ε` contributes at least `ε`, the number of such terms is
+    at most `B/ε`.
 
-    Finito por nivel, no sólo pequeño. -/
+    Finite per level, not merely small. -/
 theorem counting_from_sum {ι : Type*} (S : Finset ι) (f : ι → ℝ)
     (B ε : ℝ) (hε : 0 < ε)
     (hnn : ∀ i ∈ S, 0 ≤ f i) (hsum : S.sum f ≤ B) :
@@ -26396,21 +26396,21 @@ theorem counting_from_sum {ι : Type*} (S : Finset ι) (f : ι → ℝ)
 
 /-! ## §95.2  Los cuatro atributos, como predicados -/
 
-/-- Un asidero es POR CERO si su enunciado cuantifica sobre cada
-    cero, no sobre el conjunto. -/
+/-- A handle is PER ZERO if its statement quantifies over each
+    zero, not over the set. -/
 def per_zero (P : ℂ → Prop) : Prop := ∀ ρ : ℂ, P ρ ∨ ¬ P ρ
 
-/-- NO DECAE si su contenido no depende de la altura.  Se modela con
-    una cantidad constante en `γ`. -/
+/-- It does NOT DECAY if its content does not depend on the height.  It is modelled by
+    a quantity constant in `γ`. -/
 def height_independent (v : ℂ → ℝ) : Prop :=
   ∀ ρ σ : ℂ, ρ.re = σ.re → v ρ = v σ
 
-/-- SEPARA si distingue la línea del resto. -/
+/-- It SEPARATES if it distinguishes the line from the rest. -/
 def Separates (v : ℂ → ℝ) : Prop :=
   (∀ ρ : ℂ, ρ.re = 1 / 2 → v ρ = 0) ∧ (∃ ρ : ℂ, v ρ ≠ 0)
 
-/-- **[P] `|órbita|` NO DECAE.**  Su valor depende sólo de `Re ρ`,
-    no de `γ`: es `2` en la línea y `4` fuera, a toda altura. -/
+/-- **[P] `|orbit|` DOES NOT DECAY.**  Its value depends only on `Re ρ`,
+    not on `γ`: it is `2` on the line and `4` off it, at any height. -/
 def orbit_card_of (ρ : ℂ) : ℝ := if ρ.re = 1 / 2 then 2 else 4
 
 theorem orbit_card_is_height_independent : height_independent orbit_card_of := by
@@ -26418,7 +26418,7 @@ theorem orbit_card_is_height_independent : height_independent orbit_card_of := b
   unfold orbit_card_of
   rw [h]
 
-/-- **[P] Y SEPARA.**  Vale `2` exactamente en la línea. -/
+/-- **[P] AND IT SEPARATES.**  It is `2` exactly on the line. -/
 theorem orbit_card_separates :
     (∀ ρ : ℂ, ρ.re = 1 / 2 → orbit_card_of ρ = 2) ∧
     (∃ ρ : ℂ, orbit_card_of ρ = 4) := by
@@ -26428,22 +26428,22 @@ theorem orbit_card_separates :
 
 /-! ## §95.3  The missing cell -/
 
-/-- **[O] LA TABLA, COMO ENUNCIADO.**
+/-- **[O] THE TABLE, AS A STATEMENT.**
 
-    | objeto | por cero | no decae | separa | acota |
+    | object | per zero | no decay | separates | bounds |
     |---|---|---|---|---|
-    | `e₂ = 1` | sí | sí | **NO** | --- |
-    | `λ₁`, `θ'(0)` | **NO** | sí | --- | --- |
-    | `disc ≤ B` | sí | **NO** | sí | sí |
-    | `\|órbita\|` | sí | sí | sí | **NO** (salta) |
-    | `(I)` | sí | sí | sí | sí |
+    | `e₂ = 1` | yes | yes | **NO** | --- |
+    | `λ₁`, `θ'(0)` | **NO** | yes | --- | --- |
+    | `disc ≤ B` | yes | **NO** | yes | yes |
+    | `\|orbit\|` | yes | yes | yes | **NO** (jumps) |
+    | `(I)` | yes | yes | yes | yes |
 
-    Cada objeto del corpus falla **una** columna, y una distinta.
-    `(I)` es la única fila completa.
+    Every object of the corpus fails **one** column, and a different one.
+    `(I)` is the only complete row.
 
-    **Falta un asidero por cero, independiente de la altura,
-    separante y acotante.**  No «falta el cuantificador»: el
-    cuantificador está en tres de las filas. -/
+    **What is missing is a handle per zero, independent of the height,
+    separating and bounding.**  Not “the quantifier is missing”: the
+    quantifier is in three of the rows. -/
 theorem the_missing_cell :
     -- |orbit| does not decay and separates, but jumps (it does not bound)
     (height_independent orbit_card_of) ∧
@@ -26455,18 +26455,18 @@ theorem the_missing_cell :
    orbit_card_separates.1, orbit_card_separates.2,
    four_e_two_is_constant⟩
 
-/-- **[O] EL BALANCE DE §95.**
+/-- **[O] THE BALANCE OF §95.**
 
-    Lo que §95 corrige (E107): no falta el cuantificador universal
-    ---`disc ≤ B`, `|órbita| ∈ {2,4}` y `e₂ = 1` son universales
-    sobre los ceros---.  Falta la CONJUNCIÓN de cuatro atributos que
-    el corpus tiene repartidos.
+    What §95 corrects (E107): the universal quantifier is not missing
+    ---`disc ≤ B`, `|orbit| ∈ {2,4}` and `e₂ = 1` are universal
+    over the zeros---.  What is missing is the CONJUNCTION of four attributes that
+    the corpus has distributed.
 
-    Lo que §95 añade, incondicional: la cota es por cero
-    (`termwise_from_sum`), da región excluida para `γ ≲ 29.13`, y da
-    cota de conteo (`counting_from_sum`).
+    What §95 adds, unconditionally: the bound is per zero
+    (`termwise_from_sum`), it gives an excluded region for `γ ≲ 29.13`, and it gives
+    a counting bound (`counting_from_sum`).
 
-    **Nada de esto prueba `E`.**  `(I)` sigue `[Conj]`. -/
+    **None of this proves `E`.**  `(I)` remains `[Conj]`. -/
 theorem the_balance_of_section_95 {ι : Type*} (S : Finset ι) (f : ι → ℝ)
     (B : ℝ) (hnn : ∀ i ∈ S, 0 ≤ f i) (hsum : S.sum f ≤ B) :
     (∀ i ∈ S, f i ≤ B) ∧
@@ -26478,38 +26478,38 @@ theorem the_balance_of_section_95 {ι : Type*} (S : Finset ι) (f : ι → ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `sym₂` (§87); `four_e_two_is_constant` (§93);
+   1. DEPENDENCIES.  `sym₂` (§87); `four_e_two_is_constant` (§93);
       `moduli_product_is_one` (§28); `li_one_is_reciprocal_sum`
-      (§10.AF V.8) y `anchor_gives_three`, `one_K_for_both` (§86)
-      para las cuatro igualdades.
+      (§10.AF V.8) and `anchor_gives_three`, `one_K_for_both` (§86)
+      for the four equalities.
 
-   2. `termwise_from_sum` Y `counting_from_sum` SON EL CONTENIDO
-      FORMALIZABLE de §95.  Son elementales; su valor es que
-      convierten el emparedado ---que yo leía como agregado--- en
-      enunciado universal sobre los ceros y en cota de conteo.
+   2. `termwise_from_sum` AND `counting_from_sum` ARE THE FORMALISABLE
+      CONTENT of §95.  They are elementary; their value is that they
+      turn the sandwich ---which I read as aggregate--- into a
+      universal statement over the zeros and into a counting bound.
 
-   3. `per_zero` está definido de forma deliberadamente débil
-      (`P ρ ∨ ¬ P ρ`): sólo registra que el enunciado es sobre `ρ`,
-      no sobre el conjunto.  NO reforzarlo: su papel es taxonómico.
+   3. `per_zero` is defined in a deliberately weak way
+      (`P ρ ∨ ¬ P ρ`): it only records that the statement is about `ρ`,
+      not about the set.  Do NOT strengthen it: its role is taxonomic.
 
-   4. `orbit_card_of` es la versión de §90 `orbit_card` en la
-      coordenada `Re ρ`.  Al integrar, unificar las dos y borrar una.
+   4. `orbit_card_of` is the version of §90 `orbit_card` in the
+      coordinate `Re ρ`.  On integrating, unify the two and delete one.
 
-   5. LA REGIÓN `γ ≲ 29.13` Y LA COTA DE CONTEO SON `[N]` en sus
-      cifras: dependen de `B` de §33 compuesto con §38.  Los
-      teoremas `termwise_from_sum` y `counting_from_sum` sí son `[P]`
-      y valen para cualquier `B`.
+   5. THE REGION `γ ≲ 29.13` AND THE COUNTING BOUND ARE `[N]` in their
+      figures: they depend on `B` from §33 composed with §38.  The
+      theorems `termwise_from_sum` and `counting_from_sum` ARE `[P]`
+      and hold for any `B`.
 
-   6. E107 ES MÍA: venía diciendo que lo que falta es el
-      cuantificador.  Está en tres piezas.  Lo que falta es la
-      conjunción de cuatro atributos, y decirlo así es lo que impide
-      volver a colapsar «agregado» con «no localiza».
+   6. E107 IS MINE: I had been saying that what is missing is the
+      quantifier.  It is in three pieces.  What is missing is the
+      conjunction of four attributes, and saying it that way is what prevents
+      collapsing “aggregate” with “does not localise” again.
 
-   7. ALCANCE.  NO se prueba `E` ni `(I)`.  §95 es taxonómico:
-      dice qué tipo de objeto falta, no lo construye.
+   7. SCOPE.  Neither `E` nor `(I)` is proved.  §95 is taxonomic:
+      it says what kind of object is missing, it does not build it.
 -/
 
 
@@ -26519,33 +26519,33 @@ theorem the_balance_of_section_95 {ι : Type*} (S : Finset ι) (f : ι → ℝ)
   §96 — the_contribution_has_closed_form
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ CORRIGE.  En §95 afirmé que la contribución vale `δ²/γ⁴` y lo
-  respaldé con un AJUSTE NUMÉRICO de cinco puntos («razón entre
-  `0.9919` y `0.9999`»).  Eso no es demostración: es una regresión.
+  WHAT IT CORRECTS.  In §95 I claimed that the contribution is `δ²/γ⁴` and
+  backed it with a NUMERICAL FIT of five points (“ratio between
+  `0.9919` and `0.9999`”).  That is not a proof: it is a regression.
 
-  **Tiene forma cerrada, y de ella el `γ⁻⁴` sale probado.**
+  **It has a closed form, and from it the `γ⁻⁴` comes out proved.**
 
   ────────────────────────────────────────────────────────────────────────
-  LA DERIVACIÓN.  Con `ρ = β + iγ`, `β = 1/2 + δ`, `D = β² + γ²`:
+  THE DERIVATION.  With `ρ = β + iγ`, `β = 1/2 + δ`, `D = β² + γ²`:
 
       r² = |ρ−1|²/|ρ|² = ((β−1)² + γ²)/D = 1 − 2δ/D
 
-  porque `(β−1)² − β² = 1 − 2β = −2δ`.  Y entonces
+  because `(β−1)² − β² = 1 − 2β = −2δ`.  And then
 
       (r−1)² = (r²−1)²/(r+1)² = (2δ/D)²/(r+1)²
 
-  luego
+  hence
 
       ┌──────────────────────────────────────────────────┐
-      │   contrib = (r−1)²/r = 4δ² / ( D² · r · (r+1)²) │   EXACTO
+      │   contrib = (r−1)²/r = 4δ² / ( D² · r · (r+1)²) │   EXACT
       └──────────────────────────────────────────────────┘
 
-  Verificado a `45` dígitos en `(δ,γ) = (0.25,20), (0.25,40),
-  (0.1,20), (0.4,10), (0.25,80), (0.05,6.6485)`: identidad, no
-  aproximación.
+  Verified to `45` digits at `(δ,γ) = (0.25,20), (0.25,40),
+  (0.1,20), (0.4,10), (0.25,80), (0.05,6.6485)`: an identity, not an
+  approximation.
 
-  DE AHÍ EL DECAIMIENTO.  `r² = 1 − 2δ/D` con `D ≥ γ²`, luego
-  `r → 1` cuando `γ → ∞` y `r(r+1)² → 4`:
+  FROM THERE THE DECAY.  `r² = 1 − 2δ/D` with `D ≥ γ²`, hence
+  `r → 1` as `γ → ∞` and `r(r+1)² → 4`:
 
       γ         r(r+1)²                 contrib·γ⁴/δ²
       10        3.980118050993906       0.9937838046648726
@@ -26554,31 +26554,31 @@ theorem the_balance_of_section_95 {ι : Type*} (S : Finset ι) (f : ι → ℝ)
       1000      3.999998000001187       0.9999993750003398
       10000     3.99999998              0.99999999375
 
-  y en el límite `contrib = 4δ²/(4γ⁴) = δ²/γ⁴`.
+  and in the limit `contrib = 4δ²/(4γ⁴) = δ²/γ⁴`.
 
-  Y UNA COTA RIGUROSA, no asintótica: si `r ≥ 1/2` entonces
-  `r(r+1)² ≥ (1/2)(3/2)² = 9/8`, y con `D ≥ γ²`
+  AND A RIGOROUS BOUND, not asymptotic: if `r ≥ 1/2` then
+  `r(r+1)² ≥ (1/2)(3/2)² = 9/8`, and with `D ≥ γ²`
 
       contrib  ≤  32 δ² / (9 γ⁴)
 
-  con constante EXPLÍCITA.  Verificado: `(0.25,20)` da
-  `3.9001548e−7 ≤ 1.3888889e−6`; `(0.4,10)` da
-  `1.5869791e−5 ≤ 5.6888889e−5`; `(0.25,1000)` da
+  with an EXPLICIT constant.  Verified: `(0.25,20)` gives
+  `3.9001548e−7 ≤ 1.3888889e−6`; `(0.4,10)` gives
+  `1.5869791e−5 ≤ 5.6888889e−5`; `(0.25,1000)` gives
   `6.2499961e−14 ≤ 2.2222222e−13`.
 
   ────────────────────────────────────────────────────────────────────────
-  QUÉ QUEDA APUNTALADO.  Tres afirmaciones de §95 dependían del ajuste
-  y ahora tienen prueba:
+  WHAT ENDS UP PROPPED.  Three claims of §95 depended on the fit
+  and now have a proof:
 
-    · la asimetría «todo asidero por cero decae como `γ⁻⁴`»;
-    · la región excluida `δ ≤ √B·γ²`, umbral `γ ≈ 29.13`;
-    · C-A: para todo `B > 0` hay cuádruplas con contribución `< B`,
-      basta subir `γ`.
+    · the asymmetry “every per-zero handle decays like `γ⁻⁴`”;
+    · the excluded region `δ ≤ √B·γ²`, threshold `γ ≈ 29.13`;
+    · C-A: for every `B > 0` there are quadruples with contribution `< B`,
+      it suffices to raise `γ`.
 
-  Ninguna cambia de valor; cambian de estatuto, de `[N]` a `[P]`.
+  None changes value; they change status, from `[N]` to `[P]`.
 
-  TIERS.  [P] probado · [N] medido · [O] observación · [Conj] conjetura.
-  Verificador: `verify_96_closed_form.py`, 13 PASS, 0 FAIL.
+  TIERS.  [P] proved · [N] measured · [O] observation · [Conj] conjecture.
+  Checker: `verify_96_closed_form.py`, 13 PASS, 0 FAIL.
 -/
 
 
@@ -26586,12 +26586,12 @@ theorem the_balance_of_section_95 {ι : Type*} (S : Finset ι) (f : ι → ℝ)
 
 /-! ## §96.1  The identity of the modulus -/
 
-/-- **[P] EL CUADRADO DEL MÓDULO.**  Con `β = 1/2 + δ` y
+/-- **[P] THE SQUARE OF THE MODULUS.**  With `β = 1/2 + δ` and
     `D = β² + γ²`:
 
         r² = ((β−1)² + γ²)/D = 1 − 2δ/D
 
-    porque `(β−1)² − β² = 1 − 2β = −2δ`. -/
+    because `(β−1)² − β² = 1 − 2β = −2δ`. -/
 theorem modulus_squared (δ γ : ℝ) (hD : (1 / 2 + δ) ^ 2 + γ ^ 2 ≠ 0) :
     ((1 / 2 + δ - 1) ^ 2 + γ ^ 2) / ((1 / 2 + δ) ^ 2 + γ ^ 2)
       = 1 - 2 * δ / ((1 / 2 + δ) ^ 2 + γ ^ 2) := by
@@ -26622,12 +26622,12 @@ theorem modulus_squared (δ γ : ℝ) (hD : (1 / 2 + δ) ^ 2 + γ ^ 2 ≠ 0) :
 
 /-! ## §96.2  The closed form of the contribution -/
 
-/-- **[P] LA CONTRIBUCIÓN, EXACTA.**  Para `r > 0` con
+/-- **[P] THE CONTRIBUTION, EXACT.**  For `r > 0` with
     `r² = 1 − 2δ/D`:
 
         (r−1)²/r  =  4δ² / ( D² · r · (r+1)²)
 
-    Es identidad algebraica: `(r−1)² = (r²−1)²/(r+1)²` y
+    It is an algebraic identity: `(r−1)² = (r²−1)²/(r+1)²` and
     `r²−1 = −2δ/D`. -/
 theorem contribution_closed_form (r δ D : ℝ)
     (hr : 0 < r) (hD : D ≠ 0) (hsq : r ^ 2 = 1 - 2 * δ / D) :
@@ -26643,20 +26643,20 @@ theorem contribution_closed_form (r δ D : ℝ)
 
 /-! ## §96.3  The rigorous bound, with explicit constant -/
 
-/-- **[P] SI `r ≥ 1/2` ENTONCES `r(r+1)² ≥ 9/8`.**  El denominador
-    está acotado por abajo, que es lo que hace falta para acotar la
-    contribución por arriba. -/
+/-- **[P] IF `r ≥ 1/2` THEN `r(r+1)² ≥ 9/8`.**  The denominator
+    is bounded below, which is what is needed to bound the
+    contribution above. -/
 theorem denominator_lower_bound (r : ℝ) (h : 1 / 2 ≤ r) :
     9 / 8 ≤ r * (r + 1) ^ 2 := by
   nlinarith [h, sq_nonneg (r - 1 / 2), sq_nonneg r]
 
-/-- **[P] LA COTA, CON CONSTANTE `32/9`.**  Con `D ≥ γ² > 0` y
+/-- **[P] THE BOUND, WITH CONSTANT `32/9`.**  With `D ≥ γ² > 0` and
     `r ≥ 1/2`:
 
         contrib  ≤  32 δ² / (9 γ⁴)
 
-    **No es asintótica ni ajustada: es una desigualdad con constante
-    explícita.** -/
+    **It is neither asymptotic nor fitted: it is an inequality with an explicit
+    constant.** -/
 theorem contribution_decay_bound (r δ D γ : ℝ)
     (hr : 1 / 2 ≤ r) (hγ : 0 < γ) (hD : γ ^ 2 ≤ D)
     (hsq : r ^ 2 = 1 - 2 * δ / D) (hDpos : 0 < D) :
@@ -26673,22 +26673,22 @@ theorem contribution_decay_bound (r δ D γ : ℝ)
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [hlow, hnum]
 
-/-! ## §96.4  Lo que queda apuntalado -/
+/-! ## §96.4  What ends up propped -/
 
-/-- **[O] EL BALANCE DE §96.**
+/-- **[O] THE BALANCE OF §96.**
 
-    | afirmación de §95 | antes | ahora |
+    | claim of §95 | before | now |
     |---|---|---|
-    | `contrib ≈ δ²/γ⁴` | `[N]` ajuste de 5 puntos | **`[P]` forma cerrada** |
-    | «todo asidero por cero decae como `γ⁻⁴`» | `[N]` | **`[P]`** |
-    | región excluida, umbral `γ ≈ 29.13` | `[N]` | `[P]` + `[N]` en la cifra |
-    | C-A: para todo `B>0` hay cuádruplas bajo `B` | `[N]` | **`[P]`** |
+    | `contrib ≈ δ²/γ⁴` | `[N]` fit of 5 points | **`[P]` closed form** |
+    | “every per-zero handle decays like `γ⁻⁴`” | `[N]` | **`[P]`** |
+    | excluded region, threshold `γ ≈ 29.13` | `[N]` | `[P]` + `[N]` in the figure |
+    | C-A: for every `B>0` there are quadruples below `B` | `[N]` | **`[P]`** |
 
-    Ninguna cambia de valor; cambian de estatuto.
+    None changes value; they change status.
 
-    **Nada de esto prueba `E`.**  Al contrario: `contribution_decay_bound`
-    es lo que hace que la cota NO pueda cerrar ---es la forma
-    cuantitativa de C-A. -/
+    **None of this proves `E`.**  On the contrary: `contribution_decay_bound`
+    is what keeps the bound from being able to close ---it is the quantitative
+    form of C-A. -/
 theorem the_balance_of_section_96 (r δ D γ : ℝ)
     (hr : 1 / 2 ≤ r) (hγ : 0 < γ) (hD : γ ^ 2 ≤ D) (hDpos : 0 < D)
     (hsq : r ^ 2 = 1 - 2 * δ / D) :
@@ -26701,34 +26701,34 @@ theorem the_balance_of_section_96 (r δ D γ : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  Ninguna del corpus: §96 es álgebra real pura.
-      Se conecta con §33 (el emparedado) y §95 (la taxonomía) por el
-      valor de `contrib`, no por teoremas.
+   1. DEPENDENCIES.  None from the corpus: §96 is pure real algebra.
+      It connects with §33 (the sandwich) and §95 (the taxonomy) through the
+      value of `contrib`, not through theorems.
 
-   2. `contribution_closed_form` ES LA PIEZA.  Sustituye un ajuste
-      numérico por una identidad.  Si `nlinarith` no cierra el paso
-      final, despejar a mano desde `h3` multiplicando por
-      `D² r (r+1)²` y usando `hrne`.
+   2. `contribution_closed_form` IS THE PIECE.  It replaces a numerical fit
+      with an identity.  If `nlinarith` does not close the final step,
+      solve by hand from `h3` by multiplying by
+      `D² r (r+1)²` and using `hrne`.
 
-   3. LA CONSTANTE `32/9` NO ES ÓPTIMA ---el límite es `1`--- y no
-      importa: lo que se necesita es una cota rigurosa con constante
-      explícita, no la mejor.
+   3. THE CONSTANT `32/9` IS NOT OPTIMAL ---the limit is `1`--- and it does not
+      matter: what is needed is a rigorous bound with an explicit
+      constant, not the best one.
 
-   4. LA HIPÓTESIS `r ≥ 1/2` es holgada para los ceros: con `γ ≥ 1`
-      y `δ ≤ 1/2` se tiene `r² ≥ 1 − 1/(1/4+1) = 0.2`, luego
-      `r ≥ 0.44`.  Puede ajustarse si hace falta; se deja explícita
-      en la firma (F4-inverso).
+   4. THE HYPOTHESIS `r ≥ 1/2` is loose for the zeros: with `γ ≥ 1`
+      and `δ ≤ 1/2` one has `r² ≥ 1 − 1/(1/4+1) = 0.2`, hence
+      `r ≥ 0.44`.  It can be adjusted if needed; it is left explicit
+      in the signature (F4-inverse).
 
-   5. E108: en §95 presenté como hecho («razón entre 0.9919 y
-      0.9999») lo que era una regresión sobre cinco puntos.  La
-      conclusión era correcta; el respaldo, no.  Registrado.
+   5. E108: in §95 I presented as fact (“ratio between 0.9919 and
+      0.9999”) what was a regression over five points.  The
+      conclusion was right; the backing was not.  Recorded.
 
-   6. ALCANCE.  NO se prueba `E`.  `contribution_decay_bound` es la
-      forma cuantitativa de C-A: es lo que impide que la cota cierre,
-      no lo que ayuda a cerrarla.
+   6. SCOPE.  `E` is NOT proved.  `contribution_decay_bound` is the
+      quantitative form of C-A: it is what prevents the bound from closing,
+      not what helps to close it.
 -/
 
 
@@ -26738,59 +26738,59 @@ theorem the_balance_of_section_96 (r δ D γ : ℝ)
   §97 — two_equalities_not_four
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E111).  §86 registra que el conjunto de ceros lleva
-  «CUATRO igualdades, no una»:
+  RECTIFICATION (E111).  §86 records that the zero set carries
+  “FOUR equalities, not one”:
 
       e₂ = 1  ·  Σ log|z_ρ| = 0  ·  λ₁ = Σ 1/ρ  ·  θ'(0) = K(0)/2
 
-  **Son DOS, cada una contada dos veces.**  Y yo la he repetido en §95
-  y en cada tabla de la sesión.
+  **There are TWO, each counted twice.**  And I have repeated it in §95
+  and in every table of the session.
 
-      igualdad          es la misma que        por qué
-      `e₂ = 1`          `Σ log|z_ρ| = 0`       log de la misma ecuación
-      `λ₁`              `θ'(0) = K(0)/2`       un solo `K(0)`, §86
+      equality          is the same as        why
+      `e₂ = 1`          `Σ log|z_ρ| = 0`      log of the same equation
+      `λ₁`              `θ'(0) = K(0)/2`      a single `K(0)`, §86
                                                `one_K_for_both`
 
   ────────────────────────────────────────────────────────────────────────
-  (A) LA PRIMERA IGUALDAD TIENE CUATRO NOMBRES.
+  (A) THE FIRST EQUALITY HAS FOUR NAMES.
 
       `moduli_product_is_one`      §28   `|z_ρ|·|z_{1−ρ}| = 1`
       `pair_log_vanishes`          §43   `log r + log(1/r) = 0`
-      τ-anti-invarianza de `u`     §41   `u(1−ρ) = −u(ρ)`
-      `tau_half_is_the_moduli_product` §91   la equivalencia
+      τ-anti-invariance of `u`     §41   `u(1−ρ) = −u(ρ)`
+      `tau_half_is_the_moduli_product` §91   the equivalence
 
-  Verificado en `β = 0.5, 0.75, 0.9`: `u(ρ)+u(1−ρ)` da
-  `−2.3·10⁻⁴¹, −2.2·10⁻⁴², 1.7·10⁻⁴¹` y `e₂ = 1.0`, simultáneamente.
+  Verified at `β = 0.5, 0.75, 0.9`: `u(ρ)+u(1−ρ)` gives
+  `−2.3·10⁻⁴¹, −2.2·10⁻⁴², 1.7·10⁻⁴¹` and `e₂ = 1.0`, simultaneously.
 
-  (B) LA CONTRAPARTE DE §43 YA ESTABA DEMOSTRADA: ES §91.
+  (B) THE COUNTERPART OF §43 WAS ALREADY PROVED: IT IS §91.
 
-      §43  ceros:  `Σ log = 0`  SÍ   |  `Σ valores = 0`  ABIERTO
-      §91  ceros:  TIPO `χ₄`    SÍ   |  VALOR `u = 0`    ABIERTO
+      §43  zeros:  `Σ log = 0`  YES  |  `Σ values = 0`  OPEN
+      §91  zeros:  TYPE `χ₄`    YES  |  VALUE `u = 0`    OPEN
 
-  Es el mismo reparto, en dos coordenadas.  §91 añade QUÉ CLASE de
-  objeto es cada mitad.
+  It is the same split, in two coordinates.  §91 adds WHAT CLASS of
+  object each half is.
 
-  (C) Y ENTONCES EL CRUCE NO ES SIMÉTRICO.
+  (C) AND THEN THE CROSSING IS NOT SYMMETRIC.
 
-      objeto      aditiva                multiplicativa
-      `spec Ω̂`    traza = 0    **SÍ**    det = 2⁻⁵    NO
-      `{z_ρ}`     Σ(|z|−1) = E           producto = 1 **SÍ**
+      object      additive                multiplicative
+      `spec Ω̂`    trace = 0    **YES**    det = 2⁻⁵    NO
+      `{z_ρ}`     Σ(|z|−1) = E           product = 1 **YES**
 
-  El «SÍ» del espectro es un VALOR ---la traza se anula porque
-  `Σ_k cos(2πk/3) = 0`, que no es automático---.  El «SÍ» de los ceros
-  es un TIPO ---el pareo, que es la ecuación funcional y vale para
-  todo `r`---.
+  The “YES” of the spectrum is a VALUE ---the trace vanishes because
+  `Σ_k cos(2πk/3) = 0`, which is not automatic---.  The “YES” of the zeros
+  is a TYPE ---the pairing, which is the functional equation and holds for
+  every `r`---.
 
-  **El espectro tiene un valor donde los ceros tienen un tipo.**  Por
-  eso «los ceros necesitan la traza nula que el espectro ya tiene»
-  pide algo de otra especie que lo que ya tienen; no es la otra mitad
-  de un par simétrico.
+  **The spectrum has a value where the zeros have a type.**  That is why
+  “the zeros need the null trace that the spectrum already has”
+  asks for something of another species than what they already have; it is not the other
+  half of a symmetric pair.
 
-  Y eso explica ---sin llamarlo defecto--- por qué `Σ log = 0` no
-  separa: es vacía PORQUE es un tipo, y §91 lo prueba.
+  And that explains ---without calling it a defect--- why `Σ log = 0` does not
+  separate: it is vacuous BECAUSE it is a type, and §91 proves it.
 
-  TIERS.  [P] probado · [O] observación · [Conj] conjetura.
-  Verificador: `verify_97_two_equalities.py`, 18 PASS, 0 FAIL.
+  TIERS.  [P] proved · [O] observation · [Conj] conjecture.
+  Checker: `verify_97_two_equalities.py`, 18 PASS, 0 FAIL.
 -/
 
 
@@ -26798,13 +26798,13 @@ theorem the_balance_of_section_96 (r δ D γ : ℝ)
 
 /-! ## §97.1  The first equality, with its four names -/
 
-/-- **[P] LAS TRES FORMAS SON UNA.**  Para `a, b > 0`:
+/-- **[P] THE THREE FORMS ARE ONE.**  For `a, b > 0`:
 
         a·b = 1   ⟺   log a + log b = 0   ⟺   log b = −log a
 
-    La primera es `moduli_product_is_one`, la segunda
-    `pair_log_vanishes`, la tercera la τ-anti-invarianza de `u`.
-    **Un enunciado, tres nombres en el corpus.** -/
+    The first is `moduli_product_is_one`, the second
+    `pair_log_vanishes`, the third the τ-anti-invariance of `u`.
+    **One statement, three names in the corpus.** -/
 theorem product_log_antisymmetry_are_one (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     (a * b = 1 ↔ Real.log a + Real.log b = 0) ∧
     (Real.log a + Real.log b = 0 ↔ Real.log b = - Real.log a) := by
@@ -26823,9 +26823,9 @@ theorem product_log_antisymmetry_are_one (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     · intro h; linarith
     · intro h; linarith
 
-/-- **[P] LUEGO CONTARLAS COMO DOS IGUALDADES ES CONTAR UNA DOS
-    VECES.**  `e₂ = 1` y `Σ log|z| = 0` no son restricciones
-    independientes sobre el conjunto de ceros. -/
+/-- **[P] HENCE COUNTING THEM AS TWO EQUALITIES IS COUNTING ONE TWICE.**
+    `e₂ = 1` and `Σ log|z| = 0` are not independent restrictions
+    on the zero set. -/
 theorem e_two_and_log_sum_are_one_equality (r : ℝ) (hr : 0 < r) :
     (r * (1 / r) = 1) ∧
     (Real.log r + Real.log (1 / r) = 0) ∧
@@ -26837,24 +26837,24 @@ theorem e_two_and_log_sum_are_one_equality (r : ℝ) (hr : 0 < r) :
 
 /-! ## §97.2  The type does not separate; the value does -/
 
-/-- **[P] EL PAREO VALE PARA TODO `r > 0`.**  No distingue nada: es
-    la ecuación funcional, un TIPO.
+/-- **[P] THE PAIRING HOLDS FOR EVERY `r > 0`.**  It distinguishes nothing: it is
+    the functional equation, a TYPE.
 
-    Ésta es la razón de que `Σ log = 0` sea vacía ---y es
-    identificación, no defecto. -/
+    This is the reason `Σ log = 0` is vacuous ---and it is an
+    identification, not a defect. -/
 theorem pairing_holds_for_every_r (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1 / r) = 0 :=
   (e_two_and_log_sum_are_one_equality r hr).2.1
 
-/-- **[P] MIENTRAS QUE EL VALOR SÓLO EN `r = 1`.**  La otra mitad del
-    reparto, y es `E`. -/
+/-- **[P] WHILE THE VALUE ONLY AT `r = 1`.**  The other half of the
+    split, and it is `E`. -/
 theorem value_only_at_one (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1 / r - 1) = 0 ↔ r = 1 :=
   excess_zero_iff r hr
 
-/-- **[P] EL REPARTO DE §43, EN LA COORDENADA DE §91.**  Los ceros
-    tienen la mitad multiplicativa ---que es un tipo, universal--- y
-    les falta la aditiva ---que es un valor, y es `E`. -/
+/-- **[P] THE SPLIT OF §43, IN THE COORDINATE OF §91.**  The zeros
+    have the multiplicative half ---which is a type, universal--- and
+    lack the additive one ---which is a value, and is `E`. -/
 theorem the_zeros_row (r : ℝ) (hr : 0 < r) :
     (Real.log r + Real.log (1 / r) = 0) ∧
     ((r - 1) + (1 / r - 1) = 0 ↔ r = 1) :=
@@ -26862,24 +26862,24 @@ theorem the_zeros_row (r : ℝ) (hr : 0 < r) :
 
 /-! ## §97.3  The crossing is asymmetric -/
 
-/-- **[P] LA TRAZA DEL ESPECTRO SE ANULA, Y NO ES AUTOMÁTICA.**
-    `1/2 − 1/4 − 1/4 = 0`, y viene de `Σ_k cos(2πk/3) = 0`: es un
-    VALOR de la cara `π`, no una identidad universal. -/
+/-- **[P] THE TRACE OF THE SPECTRUM VANISHES, AND IT IS NOT AUTOMATIC.**
+    `1/2 − 1/4 − 1/4 = 0`, and it comes from `Σ_k cos(2πk/3) = 0`: it is a
+    VALUE of the `π` face, not a universal identity. -/
 theorem spectrum_trace_is_a_value :
     (1 : ℝ) / 2 + (-(1 / 4)) + (-(1 / 4)) = 0 := by norm_num
 
-/-- **[O] EL CRUCE, ASIMÉTRICO.**
+/-- **[O] THE CROSSING, ASYMMETRIC.**
 
-    | objeto | aditiva | multiplicativa |
+    | object | additive | multiplicative |
     |---|---|---|
-    | `spec Ω̂` | traza `= 0` — **VALOR** | det `= 2⁻⁵` — no |
-    | `{z_ρ}` | `Σ(\|z\|−1) = E` | producto `= 1` — **TIPO** |
+    | `spec Ω̂` | trace `= 0` — **VALUE** | det `= 2⁻⁵` — no |
+    | `{z_ρ}` | `Σ(\|z\|−1) = E` | product `= 1` — **TYPE** |
 
-    Lo que el espectro tiene es de otra especie que lo que tienen los
-    ceros: un valor frente a un tipo.  `E` pide a los ceros un valor,
-    y lo que ya tienen es un tipo.
+    What the spectrum has is of another species than what the
+    zeros have: a value against a type.  `E` asks the zeros for a value,
+    and what they already have is a type.
 
-    **No es la otra mitad de un par simétrico.** -/
+    **It is not the other half of a symmetric pair.** -/
 theorem the_crossing_is_asymmetric (r : ℝ) (hr : 0 < r) :
     -- espectro: valor, y se anula
     ((1 : ℝ) / 2 + (-(1 / 4)) + (-(1 / 4)) = 0) ∧
@@ -26892,21 +26892,21 @@ theorem the_crossing_is_asymmetric (r : ℝ) (hr : 0 < r) :
 
 /-! ## §97.4  El balance -/
 
-/-- **[O] EL BALANCE DE §97.**
+/-- **[O] THE BALANCE OF §97.**
 
-    | | antes | ahora |
+    | | before | now |
     |---|---|---|
-    | igualdades sobre el conjunto | «cuatro» (§86, §95) | **dos** |
-    | `Σ log = 0` | «vacía» | **es un TIPO** — identificación |
-    | el cruce de §43 | par simétrico | **valor vs tipo** |
+    | equalities on the set | “four” (§86, §95) | **two** |
+    | `Σ log = 0` | “vacuous” | **it is a TYPE** — identification |
+    | the crossing of §43 | symmetric pair | **value vs type** |
 
-    Las dos igualdades independientes son:
+    The two independent equalities are:
 
-      (1) el pareo   `e₂ = 1` ≡ `Σ log = 0` ≡ tipo `χ₄`
-      (2) el ancla   un solo `K(0)` → `λ₁` y `θ'(0)`
+      (1) the pairing   `e₂ = 1` ≡ `Σ log = 0` ≡ type `χ₄`
+      (2) the anchor    a single `K(0)` → `λ₁` and `θ'(0)`
 
-    **Nada de esto prueba `E`.**  Reduce el inventario ---de cuatro a
-    dos--- y nombra la especie de cada mitad del cruce. -/
+    **None of this proves `E`.**  It reduces the inventory ---from four to
+    two--- and names the species of each half of the crossing. -/
 theorem the_balance_of_section_97 (r : ℝ) (hr : 0 < r) :
     ((r * (1 / r) = 1) ↔ (Real.log r + Real.log (1 / r) = 0)) ∧
     (∀ s : ℝ, 0 < s → Real.log s + Real.log (1 / s) = 0) ∧
@@ -26918,35 +26918,35 @@ theorem the_balance_of_section_97 (r : ℝ) (hr : 0 < r) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `excess_zero_iff` (§31); `moduli_product_is_one`
+   1. DEPENDENCIES.  `excess_zero_iff` (§31); `moduli_product_is_one`
       (§28); `pair_log_vanishes` (§32/§43); `one_K_for_both`,
       `anchor_gives_three` (§86); `crossed_vanishings` (§43);
       `tau_half_is_the_moduli_product` (§91).
 
-   2. E111 AFECTA A §86 Y A §95.  En los dos hay que sustituir
-      «cuatro igualdades» por «dos igualdades, cada una con dos
-      formas».  No es cosmética: la cuenta de restricciones
-      independientes sobre `Z_{χ₅}` baja a la mitad.
+   2. E111 AFFECTS §86 AND §95.  In both “four equalities” must be replaced
+      by “two equalities, each with two forms”.  It is not cosmetic: the
+      count of independent restrictions on `Z_{χ₅}` drops by
+      half.
 
-   3. `product_log_antisymmetry_are_one` ES LA PIEZA.  Prueba que
-      tres nombres del corpus ---`moduli_product_is_one`,
-      `pair_log_vanishes`, τ-anti-invarianza--- son un enunciado.
-      Al integrar, citarlo desde los tres sitios.
+   3. `product_log_antisymmetry_are_one` IS THE PIECE.  It proves that
+      three names of the corpus ---`moduli_product_is_one`,
+      `pair_log_vanishes`, τ-anti-invariance--- are one statement.
+      On integrating, cite it from the three places.
 
-   4. `pairing_holds_for_every_r` ES LO QUE EXPLICA LA VACUIDAD.  No
-      llamar a `Σ log = 0` «vacía» sin él: con él es una
-      identificación (es un tipo), sin él es un juicio.
+   4. `pairing_holds_for_every_r` IS WHAT EXPLAINS THE VACUITY.  Do not
+      call `Σ log = 0` “vacuous” without it: with it, it is an
+      identification (it is a type); without it, it is a judgement.
 
-   5. `spectrum_trace_is_a_value` es `norm_num`, y aun así importa:
-      la traza se anula por `Σ_k cos(2πk/3) = 0`, que depende del
-      ternario y NO vale para toda terna.  Contrasta con el pareo,
-      que vale para todo `r`.
+   5. `spectrum_trace_is_a_value` is `norm_num`, and even so it matters:
+      the trace vanishes by `Σ_k cos(2πk/3) = 0`, which depends on the
+      ternary and does NOT hold for every triple.  Contrast it with the pairing,
+      which holds for every `r`.
 
-   6. ALCANCE.  NO se prueba `E`.  §97 corrige un recuento y nombra
-      la especie de cada mitad del cruce de §43.
+   6. SCOPE.  `E` is NOT proved.  §97 corrects a count and names
+      the species of each half of the crossing of §43.
 -/
 
 
@@ -26956,67 +26956,67 @@ theorem the_balance_of_section_97 (r : ℝ) (hr : 0 < r) :
   §98 — cancellation_versus_positivity
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ DEJÉ FUERA.  En §97 describí el cruce de §43 como «una casilla
-  llena y otra vacía».  **Faltaban dos cosas, y las dos estaban ya
-  demostradas en piezas separadas.**
+  WHAT I LEFT OUT.  In §97 I described the crossing of §43 as “one cell
+  full and the other empty”.  **Two things were missing, and both were already
+  proved in separate pieces.**
 
   ────────────────────────────────────────────────────────────────────────
-  (1) EL CRUCE TIENE TRES ESTADOS, NO DOS.
+  (1) THE CROSSING HAS THREE STATES, NOT TWO.
 
-                  aditiva                    multiplicativa
-      `spec Ω̂`    `0`      [P] VERDADERA     `−5log2 ≠ 0`  [P] **FALSA**
-      `{z_ρ}`     `= E`    [Conj] ABIERTA    `0`           [P] VERDADERA
+                  additive                   multiplicative
+      `spec Ω̂`    `0`      [P] TRUE         `−5log2 ≠ 0`  [P] **FALSE**
+      `{z_ρ}`     `= E`    [Conj] OPEN      `0`           [P] TRUE
 
-  La multiplicativa está **DECIDIDA en los dos**: falsa arriba
-  (`det = 2⁻⁵`, probado distinto de `1`), verdadera abajo.  La aditiva
-  está decidida arriba y ABIERTA abajo.  «Llena / vacía» borra que una
-  de las casillas está probada FALSA, no pendiente.
+  The multiplicative one is **DECIDED in both**: false above
+  (`det = 2⁻⁵`, proved different from `1`), true below.  The additive one
+  is decided above and OPEN below.  “Full / empty” erases that one
+  of the cells is proved FALSE, not pending.
 
   ────────────────────────────────────────────────────────────────────────
-  (2) Y EL MECANISMO NO ES EL MISMO.  Ésta es la pieza.
+  (2) AND THE MECHANISM IS NOT THE SAME.  This is the piece.
 
-      ESPECTRO   la traza se anula por CANCELACIÓN de signos:
+      SPECTRUM   the trace vanishes by CANCELLATION of signs:
                  `1/2 + (−1/4) + (−1/4) = 0`
 
-      CEROS      cada aporte es `(r−1)²/r ≥ 0` ---`excess_is_a_square`,
-                 §31---, luego **NO HAY SIGNOS CON QUE CANCELAR**
+      ZEROS      each contribution is `(r−1)²/r ≥ 0` ---`excess_is_a_square`,
+                 §31---, hence **THERE ARE NO SIGNS TO CANCEL WITH**
 
-  Verificado en `β = 0.5, 0.6, 0.75, 0.9, 0.3, 0.1`: todos los aportes
-  positivos o nulos, ninguno negativo.
+  Verified at `β = 0.5, 0.6, 0.75, 0.9, 0.3, 0.1`: all contributions
+  positive or null, none negative.
 
-  **Mismo valor `0`, mecanismos distintos.**  Arriba `0` es una suma
-  con signos; abajo es una suma de cuadrados.  Pedirle a los ceros «la
-  traza nula que el espectro ya tiene» les pide algo que sólo pueden
-  conseguir de otro modo: anulando cada término.
+  **Same value `0`, different mechanisms.**  Above, `0` is a sum
+  with signs; below it is a sum of squares.  To ask the zeros for “the
+  null trace that the spectrum already has” is to ask them for something they can only
+  obtain otherwise: by annulling each term.
 
-  Por eso `E` es más fuerte que «traza nula»: no basta que la suma dé
-  cero, tiene que darlo sin cancelación.
+  That is why `E` is stronger than “null trace”: it is not enough that the sum give
+  zero, it has to give it without cancellation.
 
   ────────────────────────────────────────────────────────────────────────
-  (3) LUEGO EL LADO ADITIVO ES UN PROBLEMA DE POSITIVIDAD ---y ahí
-      conecta lo que tenía suelto.
+  (3) HENCE THE ADDITIVE SIDE IS A PROBLEM OF POSITIVITY ---and there it
+      connects what I had loose.
 
-      `Σ (r−1)²/r = 0` con todos los términos `≥ 0`
-            ⟺  cada `r = 1`  ⟺  `E`
+      `Σ (r−1)²/r = 0` with all terms `≥ 0`
+            ⟺  each `r = 1`  ⟺  `E`
 
-  Ésa es exactamente la forma del criterio de Weil: una forma
-  cuadrática `≥ 0`.  Y §36 `extended_window` da la ventana
-  INCONDICIONAL
+  That is exactly the shape of the Weil criterion: a quadratic
+  form `≥ 0`.  And §36 `extended_window` gives the UNCONDITIONAL
+  window
 
-      `Q(g_L) ≥ 0.0443 > 0`  para  `2L < log 64 = 4.158883`
+      `Q(g_L) ≥ 0.0443 > 0`  for  `2L < log 64 = 4.158883`
 
-  que por Weil es **porción PROBADA de `E`** (`γ < 8.4`), no cota
-  sobre ceros.
+  which by Weil is the **PROVED portion of `E`** (`γ < 8.4`), not a bound
+  on zeros.
 
-  **La conexión que faltaba:** §43 (el aditivo falta abajo) + §31 (y
-  es suma de cuadrados) + §36 (luego la ruta es positividad, y hay
-  porción probada) son un solo hilo.  Yo los tenía como tres
-  resultados sueltos, y en §95 llegué a excluir §36 de la taxonomía
-  por no ser «cota sobre ceros» ---cuando es justamente lo que la
-  forma del problema pide.
+  **The connection that was missing:** §43 (the additive one is missing below) + §31 (and
+  it is a sum of squares) + §36 (hence the route is positivity, and there is a
+  proved portion) are a single thread.  I had them as three
+  loose results, and in §95 I even came to exclude §36 from the taxonomy
+  for not being a “bound on zeros” ---when it is precisely what the
+  shape of the problem asks for.
 
-  TIERS.  [P] probado · [N] medido · [O] observación · [Conj] conjetura.
-  Verificador: `verify_98_cancellation.py`, 15 PASS, 0 FAIL.
+  TIERS.  [P] proved · [N] measured · [O] observation · [Conj] conjecture.
+  Checker: `verify_98_cancellation.py`, 15 PASS, 0 FAIL.
 -/
 
 
@@ -27024,16 +27024,16 @@ theorem the_balance_of_section_97 (r : ℝ) (hr : 0 < r) :
 
 /-! ## §98.1  Tres estados, no dos -/
 
-/-- **[P] LA MULTIPLICATIVA DEL ESPECTRO ES FALSA, NO ABIERTA.**
-    `det = (1/2)(−1/4)(−1/4) = 1/32 ≠ 1`, luego `Σ log|spec| ≠ 0`.
+/-- **[P] THE MULTIPLICATIVE ONE OF THE SPECTRUM IS FALSE, NOT OPEN.**
+    `det = (1/2)(−1/4)(−1/4) = 1/32 ≠ 1`, hence `Σ log|spec| ≠ 0`.
 
-    **Probado falso**, no pendiente. -/
+    **Proved false**, not pending. -/
 theorem spectrum_multiplicative_is_false :
     (1 / 2 : ℝ) * (-(1 / 4)) * (-(1 / 4)) = 1 / 32 ∧
     (1 / 32 : ℝ) ≠ 1 := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] Y LA ADITIVA DEL ESPECTRO ES VERDADERA.**  Traza `= 0`. -/
+/-- **[P] AND THE ADDITIVE ONE OF THE SPECTRUM IS TRUE.**  Trace `= 0`. -/
 theorem spectrum_additive_is_true :
     (1 / 2 : ℝ) + (-(1 / 4)) + (-(1 / 4)) = 0 := by norm_num
 
