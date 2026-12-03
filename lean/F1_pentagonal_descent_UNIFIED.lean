@@ -87422,41 +87422,41 @@ namespace frobenius_unique
 
 /-! ## 1. The quadratic ring R[ω], ω² = ω + 1, in coordinates a + bω -/
 
-@[ext] structure Q (R : Type*) where
+@[ext] structure Quadratic (R : Type*) where
   a : R
   b : R
 
-namespace Q
+namespace Quadratic
 variable {R : Type*} [CommRing R]
 
-instance : Zero (Q R) := ⟨⟨0, 0⟩⟩
-instance : One (Q R) := ⟨⟨1, 0⟩⟩
-instance : Add (Q R) := ⟨fun x y => ⟨x.a + y.a, x.b + y.b⟩⟩
-instance : Neg (Q R) := ⟨fun x => ⟨-x.a, -x.b⟩⟩
-instance : Sub (Q R) := ⟨fun x y => ⟨x.a - y.a, x.b - y.b⟩⟩
-instance : Mul (Q R) :=
+instance : Zero (Quadratic R) := ⟨⟨0, 0⟩⟩
+instance : One (Quadratic R) := ⟨⟨1, 0⟩⟩
+instance : Add (Quadratic R) := ⟨fun x y => ⟨x.a + y.a, x.b + y.b⟩⟩
+instance : Neg (Quadratic R) := ⟨fun x => ⟨-x.a, -x.b⟩⟩
+instance : Sub (Quadratic R) := ⟨fun x y => ⟨x.a - y.a, x.b - y.b⟩⟩
+instance : Mul (Quadratic R) :=
   ⟨fun x y => ⟨x.a * y.a + x.b * y.b, x.a * y.b + x.b * y.a + x.b * y.b⟩⟩
-instance : NatCast (Q R) := ⟨fun n => ⟨n, 0⟩⟩
-instance : IntCast (Q R) := ⟨fun n => ⟨n, 0⟩⟩
+instance : NatCast (Quadratic R) := ⟨fun n => ⟨n, 0⟩⟩
+instance : IntCast (Quadratic R) := ⟨fun n => ⟨n, 0⟩⟩
 
-@[simp] lemma zero_a : (0 : Q R).a = 0 := rfl
-@[simp] lemma zero_b : (0 : Q R).b = 0 := rfl
-@[simp] lemma one_a : (1 : Q R).a = 1 := rfl
-@[simp] lemma one_b : (1 : Q R).b = 0 := rfl
-@[simp] lemma add_a (x y : Q R) : (x + y).a = x.a + y.a := rfl
-@[simp] lemma add_b (x y : Q R) : (x + y).b = x.b + y.b := rfl
-@[simp] lemma neg_a (x : Q R) : (-x).a = -x.a := rfl
-@[simp] lemma neg_b (x : Q R) : (-x).b = -x.b := rfl
-@[simp] lemma sub_a (x y : Q R) : (x - y).a = x.a - y.a := rfl
-@[simp] lemma sub_b (x y : Q R) : (x - y).b = x.b - y.b := rfl
-@[simp] lemma mul_a (x y : Q R) : (x * y).a = x.a * y.a + x.b * y.b := rfl
-@[simp] lemma mul_b (x y : Q R) : (x * y).b = x.a * y.b + x.b * y.a + x.b * y.b := rfl
-@[simp] lemma nat_cast_a (n : ℕ) : (n : Q R).a = n := rfl
-@[simp] lemma nat_cast_b (n : ℕ) : (n : Q R).b = 0 := rfl
-@[simp] lemma int_cast_a (n : ℤ) : (n : Q R).a = n := rfl
-@[simp] lemma int_cast_b (n : ℤ) : (n : Q R).b = 0 := rfl
+@[simp] lemma zero_a : (0 : Quadratic R).a = 0 := rfl
+@[simp] lemma zero_b : (0 : Quadratic R).b = 0 := rfl
+@[simp] lemma one_a : (1 : Quadratic R).a = 1 := rfl
+@[simp] lemma one_b : (1 : Quadratic R).b = 0 := rfl
+@[simp] lemma add_a (x y : Quadratic R) : (x + y).a = x.a + y.a := rfl
+@[simp] lemma add_b (x y : Quadratic R) : (x + y).b = x.b + y.b := rfl
+@[simp] lemma neg_a (x : Quadratic R) : (-x).a = -x.a := rfl
+@[simp] lemma neg_b (x : Quadratic R) : (-x).b = -x.b := rfl
+@[simp] lemma sub_a (x y : Quadratic R) : (x - y).a = x.a - y.a := rfl
+@[simp] lemma sub_b (x y : Quadratic R) : (x - y).b = x.b - y.b := rfl
+@[simp] lemma mul_a (x y : Quadratic R) : (x * y).a = x.a * y.a + x.b * y.b := rfl
+@[simp] lemma mul_b (x y : Quadratic R) : (x * y).b = x.a * y.b + x.b * y.a + x.b * y.b := rfl
+@[simp] lemma nat_cast_a (n : ℕ) : (n : Quadratic R).a = n := rfl
+@[simp] lemma nat_cast_b (n : ℕ) : (n : Quadratic R).b = 0 := rfl
+@[simp] lemma int_cast_a (n : ℤ) : (n : Quadratic R).a = n := rfl
+@[simp] lemma int_cast_b (n : ℤ) : (n : Quadratic R).b = 0 := rfl
 
-instance : CommRing (Q R) where
+instance : CommRing (Quadratic R) where
   add_assoc x y z := by ext <;> simp [add_assoc]
   zero_add x := by ext <;> simp
   add_zero x := by ext <;> simp
@@ -87479,41 +87479,41 @@ instance : CommRing (Q R) where
   intCast_negSucc n := by ext <;> simp [Int.negSucc_eq]
 
 /-- The root ω. -/
-def ω : Q R := ⟨0, 1⟩
-@[simp] lemma ω_a : (ω : Q R).a = 0 := rfl
-@[simp] lemma ω_b : (ω : Q R).b = 1 := rfl
+def ω : Quadratic R := ⟨0, 1⟩
+@[simp] lemma ω_a : (ω : Quadratic R).a = 0 := rfl
+@[simp] lemma ω_b : (ω : Quadratic R).b = 1 := rfl
 
-theorem ω_sq : (ω : Q R) ^ 2 = ω + 1 := by ext <;> simp [pow_two]
+theorem ω_sq : (ω : Quadratic R) ^ 2 = ω + 1 := by ext <;> simp [pow_two]
 
 /-- The inclusion of the scalars. -/
-def sc : R →+* Q R where
+def sc : R →+* Quadratic R where
   toFun r := ⟨r, 0⟩
   map_one' := rfl
   map_mul' x y := by ext <;> simp
   map_zero' := rfl
   map_add' x y := by ext <;> simp
-@[simp] lemma sc_a (r : R) : (sc r : Q R).a = r := rfl
-@[simp] lemma sc_b (r : R) : (sc r : Q R).b = 0 := rfl
+@[simp] lemma sc_a (r : R) : (sc r : Quadratic R).a = r := rfl
+@[simp] lemma sc_b (r : R) : (sc r : Quadratic R).b = 0 := rfl
 
-theorem eq_coord (x : Q R) : x = sc x.a + sc x.b * ω := by ext <;> simp
+theorem eq_coord (x : Quadratic R) : x = sc x.a + sc x.b * ω := by ext <;> simp
 
 /-- The conjugation σ : ω ↦ 1 − ω. -/
-def σ : Q R →+* Q R where
+def σ : Quadratic R →+* Quadratic R where
   toFun x := ⟨x.a + x.b, -x.b⟩
   map_one' := by ext <;> simp
   map_mul' x y := by ext <;> simp <;> ring
   map_zero' := by ext <;> simp
   map_add' x y := by ext <;> simp <;> ring
 
-theorem σ_ω : σ (ω : Q R) = 1 - ω := by ext <;> simp [σ]
+theorem σ_ω : σ (ω : Quadratic R) = 1 - ω := by ext <;> simp [σ]
 theorem σ_C (r : R) : σ (sc r) = sc r := by ext <;> simp [σ]
 
-end Q
+end Quadratic
 
-open Q
+open Quadratic
 
 /-- ℤ[φ] en coordenadas. -/
-abbrev Zφ := Q ℤ
+abbrev Zφ := Quadratic ℤ
 
 theorem sc_int (n : ℤ) : (sc n : Zφ) = (n : Zφ) := by ext <;> simp
 
@@ -87530,9 +87530,9 @@ theorem endo_dichotomy (f : Zφ →+* Zφ) : f ω = ω ∨ f ω = 1 - ω := by
     have := congrArg f (show (ω : Zφ) * ω = ω + 1 by rw [← pow_two]; exact ω_sq)
     simpa [map_mul, map_add, map_one] using this
   have ha : u.a * u.a + u.b * u.b = u.a + 1 := by
-    have := congrArg Q.a hsq; simpa using this
+    have := congrArg Quadratic.a hsq; simpa using this
   have hb : u.a * u.b + u.b * u.a + u.b * u.b = u.b := by
-    have := congrArg Q.b hsq; simpa using this
+    have := congrArg Quadratic.b hsq; simpa using this
   have hfac : u.b * (2 * u.a + u.b - 1) = 0 := by linear_combination hb
   rcases mul_eq_zero.mp hfac with h0 | h1
   · exfalso
@@ -87552,7 +87552,7 @@ theorem endo_dichotomy (f : Zφ →+* Zφ) : f ω = ω ∨ f ω = 1 - ω := by
 /-! ## 2. Reduction mod p -/
 
 /-- The reduction ℤ[φ] → (ℤ/p)[φ]. -/
-def red (p : ℕ) : Zφ →+* Q (ZMod p) where
+def red (p : ℕ) : Zφ →+* Quadratic (ZMod p) where
   toFun x := ⟨x.a, x.b⟩
   map_one' := by ext <;> simp
   map_mul' x y := by ext <;> simp
@@ -87570,18 +87570,18 @@ theorem red_eq_zero_iff (p : ℕ) (x : Zφ) :
   rw [Ideal.mem_span_singleton]
   constructor
   · intro h
-    have ha := congrArg Q.a h; have hb := congrArg Q.b h
+    have ha := congrArg Quadratic.a h; have hb := congrArg Quadratic.b h
     simp only [red_a, red_b, zero_a, zero_b, ZMod.intCast_zmod_eq_zero_iff_dvd] at ha hb
     obtain ⟨u, hu⟩ := ha; obtain ⟨v, hv⟩ := hb
     exact ⟨⟨u, v⟩, by ext <;> simp [hu, hv]⟩
   · rintro ⟨y, rfl⟩
     ext <;> simp
 
-instance (p : ℕ) : CharP (Q (ZMod p)) p :=
+instance (p : ℕ) : CharP (Quadratic (ZMod p)) p :=
   ⟨fun n => by
     constructor
     · intro h
-      have := congrArg Q.a h
+      have := congrArg Quadratic.a h
       simpa [ZMod.natCast_eq_zero_iff] using this
     · intro h
       ext
@@ -87779,7 +87779,7 @@ theorem fib_inert_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5
 /-- Root of X² − X − 1 in ℤ/p. -/
 def has_root (p : ℕ) : Prop := ∃ α : ZMod p, α ^ 2 = α + 1
 
-theorem coords_of_root {p : ℕ} (hp2 : p ≠ 2) [Fact p.Prime] (x : Q (ZMod p))
+theorem coords_of_root {p : ℕ} (hp2 : p ≠ 2) [Fact p.Prime] (x : Quadratic (ZMod p))
     (hx : x ^ 2 = x + 1) (hd : x.b = 1 ∨ x.b = -1) :
     x = ω ∨ x = 1 - ω := by
   have h2 : (2 : ZMod p) ≠ 0 := by
@@ -87787,7 +87787,7 @@ theorem coords_of_root {p : ℕ} (hp2 : p ≠ 2) [Fact p.Prime] (x : Q (ZMod p))
     have : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
     rw [ZMod.natCast_eq_zero_iff] at this
     exact hp2 ((Nat.prime_dvd_prime_iff_eq (Fact.out) Nat.prime_two).mp this)
-  have hb := congrArg Q.b hx
+  have hb := congrArg Quadratic.b hx
   simp [pow_two] at hb
   rcases hd with hd | hd
   · left
@@ -87810,29 +87810,29 @@ theorem coords_of_root {p : ℕ} (hp2 : p ≠ 2) [Fact p.Prime] (x : Q (ZMod p))
 /-- **ω^p modulo p, via the root.**  For p prime, p ≠ 5:
     if X² − X − 1 has a root in ℤ/p, ω^p ≡ ω; otherwise, ω^p ≡ 1 − ω. -/
 theorem omega_pow_mod {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
-    (has_root p → (ω : Q (ZMod p)) ^ p = ω) ∧
-    (¬ has_root p → (ω : Q (ZMod p)) ^ p = 1 - ω) := by
+    (has_root p → (ω : Quadratic (ZMod p)) ^ p = ω) ∧
+    (¬ has_root p → (ω : Quadratic (ZMod p)) ^ p = 1 - ω) := by
   have hF : Fact p.Prime := ⟨hp⟩
   by_cases hp2 : p = 2
   · subst hp2
     refine ⟨fun ⟨α, hα⟩ => ?_, fun _ => ?_⟩
     · exfalso; revert α; decide
     · ext <;> simp [pow_two]
-  have hbin : (ω : Q (ZMod p)) ^ p = (Nat.fib p : Q (ZMod p)) * ω + (Nat.fib (p - 1) : Q (ZMod p)) :=
+  have hbin : (ω : Quadratic (ZMod p)) ^ p = (Nat.fib p : Quadratic (ZMod p)) * ω + (Nat.fib (p - 1) : Quadratic (ZMod p)) :=
     fib_pow_prime hp ω ω_sq
-  have hroot : ((ω : Q (ZMod p)) ^ p) ^ 2 = (ω : Q (ZMod p)) ^ p + 1 := by
-    calc ((ω : Q (ZMod p)) ^ p) ^ 2 = ((ω : Q (ZMod p)) ^ 2) ^ p := by ring
+  have hroot : ((ω : Quadratic (ZMod p)) ^ p) ^ 2 = (ω : Quadratic (ZMod p)) ^ p + 1 := by
+    calc ((ω : Quadratic (ZMod p)) ^ p) ^ 2 = ((ω : Quadratic (ZMod p)) ^ 2) ^ p := by ring
       _ = (ω + 1) ^ p := by rw [ω_sq]
       _ = ω ^ p + 1 ^ p := add_pow_char (p := p) ω 1
       _ = ω ^ p + 1 := by rw [one_pow]
-  have hbcoord : ((ω : Q (ZMod p)) ^ p).b = (Nat.fib p : ZMod p) := by
+  have hbcoord : ((ω : Quadratic (ZMod p)) ^ p).b = (Nat.fib p : ZMod p) := by
     rw [hbin]; simp
   refine ⟨fun ⟨α, hα⟩ => ?_, fun hno => ?_⟩
   · have hFp : (Nat.fib p : ZMod p) = 1 := fib_split_case hp hp2 hp5 α hα
     rcases coords_of_root hp2 _ hroot (Or.inl (by rw [hbcoord, hFp])) with h | h
     · exact h
     · exfalso
-      have := congrArg Q.b h
+      have := congrArg Quadratic.b h
       rw [hbcoord, hFp] at this
       simp at this
       have h2 : (2 : ZMod p) = 0 := by linear_combination this
@@ -87853,7 +87853,7 @@ theorem omega_pow_mod {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
     rw [ZMod.natCast_self, zero_sub] at hFp
     rcases coords_of_root hp2 _ hroot (Or.inr (by rw [hbcoord, hFp])) with h | h
     · exfalso
-      have := congrArg Q.b h
+      have := congrArg Quadratic.b h
       rw [hbcoord, hFp] at this
       simp at this
       have h2 : (2 : ZMod p) = 0 := by linear_combination -this
@@ -87877,7 +87877,7 @@ theorem frob_ω (p : ℕ) : frob p ω = if has_root p then (ω : Zφ) else 1 - �
   unfold frob; split_ifs <;> simp [σ_ω]
 
 theorem red_frob_ω {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
-    red p (frob p ω) = (ω : Q (ZMod p)) ^ p := by
+    red p (frob p ω) = (ω : Quadratic (ZMod p)) ^ p := by
   classical
   obtain ⟨h1, h2⟩ := omega_pow_mod hp hp5
   rw [frob_ω]
@@ -87910,14 +87910,14 @@ theorem frob_unique {p : ℕ} (hp : p.Prime) (f : Zφ →+* Zφ)
   · rw [h1, h2]
   · exfalso
     rw [h1, h2] at hfg
-    have := congrArg Q.a hfg
+    have := congrArg Quadratic.a hfg
     simp at this
     have h1' : ((1 : ℤ) : ZMod p) = 0 := by simpa using this.symm
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h1'
     exact hp.one_lt.ne' (by exact_mod_cast Int.eq_one_of_dvd_one (by positivity) h1')
   · exfalso
     rw [h1, h2] at hfg
-    have := congrArg Q.a hfg
+    have := congrArg Quadratic.a hfg
     simp at this
     have h1' : ((1 : ℤ) : ZMod p) = 0 := by simpa using this
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h1'
@@ -87936,9 +87936,9 @@ theorem fib_eq_sign {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
   classical
   have hF : Fact p.Prime := ⟨hp⟩
   have hcong := frob_congruence hp hp5 ω
-  have hbin : red p ((ω : Zφ) ^ p) = (Nat.fib p : Q (ZMod p)) * ω + (Nat.fib (p - 1) : Q (ZMod p)) := by
+  have hbin : red p ((ω : Zφ) ^ p) = (Nat.fib p : Quadratic (ZMod p)) * ω + (Nat.fib (p - 1) : Quadratic (ZMod p)) := by
     rw [map_pow, red_ω]; exact fib_pow_prime hp ω ω_sq
-  have := congrArg Q.b (hcong.trans hbin)
+  have := congrArg Quadratic.b (hcong.trans hbin)
   rw [frob_ω] at this
   unfold sign
   split_ifs at this ⊢ with h
@@ -87953,9 +87953,9 @@ theorem fib_pred_eq_sign {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
   classical
   have hF : Fact p.Prime := ⟨hp⟩
   have hcong := frob_congruence hp hp5 ω
-  have hbin : red p ((ω : Zφ) ^ p) = (Nat.fib p : Q (ZMod p)) * ω + (Nat.fib (p - 1) : Q (ZMod p)) := by
+  have hbin : red p ((ω : Zφ) ^ p) = (Nat.fib p : Quadratic (ZMod p)) * ω + (Nat.fib (p - 1) : Quadratic (ZMod p)) := by
     rw [map_pow, red_ω]; exact fib_pow_prime hp ω ω_sq
-  have := congrArg Q.a (hcong.trans hbin)
+  have := congrArg Quadratic.a (hcong.trans hbin)
   rw [frob_ω] at this
   split_ifs at this ⊢ with h
   · simpa [red_ω] using this.symm

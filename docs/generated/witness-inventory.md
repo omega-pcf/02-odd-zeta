@@ -106,8 +106,8 @@ Ids carried by `N` marks: **64 ids over 48 distinct**.
 - `endo\_on\_ω` ×1
 - `eps\_ne\_zero'` ×1
 - `fiftynine\_is\_M2\_times\_conductor\_minus\_one` ×1
-- `frobenius\_unique.Q.σ` ×1
-- `frobenius\_unique.Q.σ\_ω` ×1
+- `frobenius\_unique.Quadratic.σ` ×1
+- `frobenius\_unique.Quadratic.σ\_ω` ×1
 - `fφ\_map\_two\_irreducible` ×1
 - … 44 further distinct ids
 
