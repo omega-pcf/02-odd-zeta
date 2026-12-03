@@ -3472,9 +3472,9 @@ theorem mod5_does_not_determine_chi4 :
       red5 a = red5 b ∧ (G a).1 ≠ (G b).1 :=
   ⟨1, 11, by decide, by decide, by decide, by decide⟩
 
-/-- **TEOREMA DE ATRIBUCIÓN.**  La factorización 20 = 4·5 del conductor
-    coincide exactamente con la factorización G = (χ₄, χ₅), y la coincidencia
-    es estricta en ambos sentidos. -/
+/-- **ATTRIBUTION THEOREM.**  The factorization 20 = 4·5 of the conductor
+    coincides exactly with the factorization G = (χ₄, χ₅), and the coincidence
+    is strict in both directions. -/
 theorem conductor_attribution :
     (∀ a b : ZMod 20, a ∈ ztwenty_star → b ∈ ztwenty_star →
        red4 a = red4 b → (G a).1 = (G b).1) ∧
@@ -3494,28 +3494,28 @@ theorem conductor_attribution :
 -- ║  §3  F₁ ↔ GALOIS:  ψ_p ES G-EQUIVARIANTE                              ║
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
-/-- El Frobenius descendido preserva las unidades del conductor. -/
+/-- The descended Frobenius preserves the units of the conductor. -/
 theorem psi_mod_preserves_Z20star (p : ℕ) (hp : p.Prime) (hp5 : 5 < p)
     (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     psi_mod 20 p a ∈ ztwenty_star := by
   unfold psi_mod
   exact mul_preserved_Z20 _ _ (primes_land_in_ztwenty_star p hp hp5) ha
 
-/-- **ψ_p ES G-EQUIVARIANTE.**  El levantamiento de Frobenius de Borger,
-    descendido al conductor, actúa sobre el funtor de Galois como
-    TRASLACIÓN por G(p):
+/-- **ψ_p IS G-EQUIVARIANT.**  Borger's Frobenius lift,
+    descended to the conductor, acts on the Galois functor as
+    TRANSLATION by G(p):
 
         G(ψ_p(a)) = G(p) + G(a).
 
-    La maquinaria F₁ no perturba la estructura de Galois: se factoriza a
-    través de ella. -/
+    The F₁ machinery does not perturb the Galois structure: it factors
+    through it. -/
 theorem G_psi_equivariant (p : ℕ) (hp : p.Prime) (hp5 : 5 < p)
     (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     G (psi_mod 20 p a) = G ((p : ℕ) : ZMod 20) + G a := by
   unfold psi_mod
   exact G_hom _ _ (primes_land_in_ztwenty_star p hp hp5) ha
 
-/-- **EL CUADRADO CONMUTATIVO COMPLETO.**
+/-- **THE COMPLETE COMMUTATIVE SQUARE.**
 
         ℤ  ──── ψ_p ────▶  ℤ
         │                   │
@@ -3533,7 +3533,7 @@ theorem F1_descends_to_Galois (p : ℕ) (hp : p.Prime) (hp5 : 5 < p) (n : ℤ)
   rw [psi_descent_at_conductor]
   exact G_psi_equivariant p hp hp5 _ ha
 
-/-- Corolario: un primo p ≡ 1 (mod 20) actúa trivialmente sobre G. -/
+/-- Corollary: a prime p ≡ 1 (mod 20) acts trivially on G. -/
 theorem G_psi_trivial_at_split_primes (p : ℕ) (hp : p.Prime) (hp5 : 5 < p)
     (hsplit : ((p : ℕ) : ZMod 20) = 1) (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     G (psi_mod 20 p a) = G a := by
@@ -3542,13 +3542,13 @@ theorem G_psi_trivial_at_split_primes (p : ℕ) (hp : p.Prime) (hp5 : 5 < p)
 
 
 -- ╔═══════════════════════════════════════════════════════════════════════╗
--- ║  §4  ESPECTRO MULTIPLICATIVO: EL 4 ES EL PERIODO DEL REGISTRO BINARIO ║
+-- §4  MULTIPLICATIVE SPECTRUM: 4 IS THE PERIOD OF THE BINARY REGISTER
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
 /-! It is not i⁴ = 1.  The 4 governs the multiplicative side because 2^m mod 20
-    tiene periodo 4, vía la idempotencia de 16. -/
+    has period 4, via the idempotence of 16. -/
 
-/-- Para m ≥ 2, la potencia 2^m es absorbida por 16 (base: 4·16 = 64 = 4). -/
+/-- For m ≥ 2, the power 2^m is absorbed by 16 (base case: 4·16 = 64 = 4). -/
 theorem two_pow_absorbs_sixteen (m : ℕ) :
     (2 : ZMod 20) ^ (m + 2) * 16 = (2 : ZMod 20) ^ (m + 2) := by
   induction m with
@@ -3558,15 +3558,15 @@ theorem two_pow_absorbs_sixteen (m : ℕ) :
         rw [show k + 1 + 2 = (k + 2) + 1 from by omega, pow_succ]; ring
       rw [hstep, mul_assoc, ih]
 
-/-- **EL 4 ES EL PERIODO DEL REGISTRO BINARIO.**
-    Para todo m ≥ 2:  2^(m+4) ≡ 2^m (mod 20). -/
+/-- **4 IS THE PERIOD OF THE BINARY REGISTER.**
+    For every m ≥ 2:  2^(m+4) ≡ 2^m (mod 20). -/
 theorem binary_register_has_period_four (m : ℕ) :
     (2 : ZMod 20) ^ (m + 2 + 4) = (2 : ZMod 20) ^ (m + 2) := by
   have h4 : (2 : ZMod 20) ^ 4 = 16 := by decide
   rw [pow_add, h4]
   exact two_pow_absorbs_sixteen m
 
-/-- Forma iterada: la clase depende sólo del exponente mod 4. -/
+/-- Iterated form: the class depends only on the exponent mod 4. -/
 theorem binary_class_depends_on_exponent_mod_four (m k : ℕ) :
     (2 : ZMod 20) ^ (m + 2 + 4 * k) = (2 : ZMod 20) ^ (m + 2) := by
   induction k with
@@ -3576,7 +3576,7 @@ theorem binary_class_depends_on_exponent_mod_four (m k : ℕ) :
       have hre' : m + 2 + 4 * j = (m + 4 * j) + 2 := by omega
       rw [hre, binary_register_has_period_four, ← hre', ih]
 
-/-- El registro binario es CIEGO a la componente pentagonal. -/
+/-- The binary register is BLIND to the pentagonal component. -/
 theorem binary_period_blind_to_pentagon :
     ∃ a b : ZMod 20, a ∈ ztwenty_star ∧ b ∈ ztwenty_star ∧
       red4 a = red4 b ∧ (G a).2 ≠ (G b).2 :=
@@ -3587,9 +3587,9 @@ theorem binary_period_blind_to_pentagon :
 -- ║  §5  ESPECTRO ADITIVO: EL 5 GOBIERNA F_p VÍA χ₅                       ║
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
-/-! ### §5.1  El cambio de variable β = 2α − 1 -/
+/-! ### §5.1  The change of variable β = 2α − 1 -/
 
-/-- 2 ≠ 0 en Z_p para p primo impar. -/
+/-- 2 ≠ 0 in Z_p for p an odd prime. -/
 theorem two_ne_zero_zmod {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
     (2 : ZMod p) ≠ 0 := by
   have : Fact p.Prime := ⟨hp⟩
@@ -3600,14 +3600,14 @@ theorem two_ne_zero_zmod {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
   · have : 2 ≤ p := hp.two_le; omega
   · exact hp2 h2
 
-/-- **X² − X − 1 TIENE RAÍZ MOD p  ⟺  5 ES CUADRADO MOD p.**
+/-- **X² − X − 1 HAS A ROOT MOD p  ⟺  5 IS A SQUARE MOD p.**
 
-    Ida:    α² = α+1  ⟹  (2α−1)² = 4α²−4α+1 = 4(α+1)−4α+1 = 5.
-    Vuelta: β² = 5  ⟹  α := (1+β)/2 cumple α² = (6+2β)/4 = (3+β)/2 = α+1.
+    Forward:  α² = α+1  ⟹  (2α−1)² = 4α²−4α+1 = 4(α+1)−4α+1 = 5.
+    Converse: β² = 5  ⟹  α := (1+β)/2 satisfies α² = (6+2β)/4 = (3+β)/2 = α+1.
 
-    La ida ya estaba en el corpus, pero como `have` dentro del cuerpo de
-    `fib_split_case`, no como declaración citable.  La vuelta es nueva y es
-    la que da el sentido útil. -/
+    The forward direction was already in the corpus, but as a `have` inside the body of
+    `fib_split_case`, not as a citable declaration.  The converse is new and is
+    the one that gives the useful direction. -/
 theorem root_x2mx1_iff_five_sq {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
     (∃ α : ZMod p, α ^ 2 = α + 1) ↔ (∃ β : ZMod p, β ^ 2 = 5) := by
   have : Fact p.Prime := ⟨hp⟩
@@ -3622,13 +3622,13 @@ theorem root_x2mx1_iff_five_sq {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
 
 /-! ### §5.2  Quadratic reciprocity -/
 
-/-- Los cuadrados no nulos de Z₅ son exactamente {1, 4}. -/
+/-- The nonzero squares of Z₅ are exactly {1, 4}. -/
 theorem is_square_zmod5_iff (x : ZMod 5) (hx : x ≠ 0) :
     IsSquare x ↔ (x = 1 ∨ x = 4) := by
   revert hx; revert x; decide
 
-/-- **5 ES CUADRADO MOD p  ⟺  p ≡ ±1 (mod 5).**
-    Como 5 ≡ 1 (mod 4), el símbolo es simétrico: (5/p) = (p/5). -/
+/-- **5 IS A SQUARE MOD p  ⟺  p ≡ ±1 (mod 5).**
+    Since 5 ≡ 1 (mod 4), the symbol is symmetric: (5/p) = (p/5). -/
 theorem five_sq_iff_mod5 {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5) :
     (∃ β : ZMod p, β ^ 2 = 5) ↔
       (((p : ℕ) : ZMod 5) = 1 ∨ ((p : ℕ) : ZMod 5) = 4) := by
@@ -3677,35 +3677,35 @@ theorem fib_eq_neg_one_of_mod5_inert {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (h
     exact hnroot ⟨x, by linear_combination hx⟩
   rw [fib_inert_case hp hp2 hp5 hirr, ZMod.natCast_self]; ring
 
-/-- **LA DICOTOMÍA, CON LA CLASE ADJUNTA.**  Refuerza
-    `fibonacci_splitting_general`: allí la disyunción F_p ≡ ±1 era libre;
-    aquí cada rama queda seleccionada por p mod 5. -/
+/-- **THE DICHOTOMY, WITH THE ADJOINT CLASS.**  It strengthens
+    `fibonacci_splitting_general`: there the disjunction F_p ≡ ±1 was free;
+    here each branch is selected by p mod 5. -/
 theorem fib_value_from_mod5 {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5) :
     ((((p : ℕ) : ZMod 5) = 1 ∨ ((p : ℕ) : ZMod 5) = 4) → (Nat.fib p : ZMod p) = 1) ∧
     ((((p : ℕ) : ZMod 5) = 2 ∨ ((p : ℕ) : ZMod 5) = 3) → (Nat.fib p : ZMod p) = -1) :=
   ⟨fib_eq_one_of_mod5_split hp hp2 hp5, fib_eq_neg_one_of_mod5_inert hp hp2 hp5⟩
 
-/-! ### §5.4  El remate: χ₅ gobierna el espectro aditivo -/
+/-! ### §5.4  The closing step: χ₅ governs the additive spectrum -/
 
-/-- **EL ESPECTRO ADITIVO ESTÁ GOBERNADO POR χ₅.**
+/-- **THE ADDITIVE SPECTRUM IS GOVERNED BY χ₅.**
 
-    Para todo primo p > 5:
+    For every prime p > 5:
 
         χ₅(p mod 20) = 0  ⟹  F_p ≡ +1 (mod p)
         χ₅(p mod 20) = 1  ⟹  F_p ≡ −1 (mod p)
 
-    Éste es el enunciado que faltaba: la clasificación del espectro aditivo
-    de Fibonacci la hace un carácter de periodo 5, y ese carácter es
-    exactamente la segunda componente de G — que por §2.2 es la reducción
-    mod 5 del conductor.
+    This is the statement that was missing: the classification of the additive
+    Fibonacci spectrum is made by a character of period 5, and that character is
+    exactly the second component of G — which by §2.2 is the reduction
+    mod 5 of the conductor.
 
-    Cadena completa, cada eslabón un teorema de este archivo:
+    Complete chain, every link a theorem of this file:
 
         χ₅(p) = 0
           ⟺ red5(p mod 20) ∈ {1,4}       [chi5_is_the_mod5_component]
           ⟺ p ≡ ±1 (mod 5)                [red5_nat_cast]
-          ⟺ 5 es cuadrado mod p           [five_sq_iff_mod5]
-          ⟺ X²−X−1 tiene raíz mod p       [root_x2mx1_iff_five_sq]
+          ⟺ 5 is a square mod p           [five_sq_iff_mod5]
+          ⟺ X²−X−1 has a root mod p       [root_x2mx1_iff_five_sq]
           ⟹ F_p ≡ +1 (mod p)              [fib_split_case] -/
 theorem additive_spectrum_governed_by_chi5 (p : ℕ) (hp : p.Prime) (hp5 : 5 < p) :
     (chi5 ((p : ℕ) : ZMod 20) = 0 → (Nat.fib p : ZMod p) = 1) ∧
@@ -3735,9 +3735,9 @@ theorem additive_spectrum_governed_by_chi5 (p : ℕ) (hp : p.Prime) (hp5 : 5 < p
       decide   -- ⚠ NOTA 5
     exact fib_eq_neg_one_of_mod5_inert hp hp2 hp5' h23
 
-/-- **LOS DOS ESPECTROS, SEPARADOS POR LOS DOS FACTORES DEL CONDUCTOR.**
-    El 4 gobierna el registro binario y es ciego al pentágono; el 5 gobierna
-    el registro aditivo vía χ₅.  Ninguno invade al otro. -/
+/-- **THE TWO SPECTRA, SEPARATED BY THE TWO FACTORS OF THE CONDUCTOR.**
+    The 4 governs the binary register and is blind to the pentagon; the 5 governs
+    the additive register via χ₅.  Neither invades the other. -/
 theorem the_two_spectra_are_separated :
     (∀ m : ℕ, (2 : ZMod 20) ^ (m + 2 + 4) = (2 : ZMod 20) ^ (m + 2)) ∧
     (∀ p : ℕ, p.Prime → 5 < p →
@@ -3767,13 +3767,13 @@ theorem φ_lt_two : φ < 2 := by
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   linarith
 
-/-- **EL 2 NO ESTÁ EN EL RETÍCULO DORADO.**  Para ningún entero n vale φ^n = 2:
-    φ¹ = φ < 2 y φ² = φ+1 > 2, y n ↦ φ^n es estrictamente monótona.
+/-- **2 IS NOT IN THE GOLDEN LATTICE.**  For no integer n does φ^n = 2 hold:
+    φ¹ = φ < 2 and φ² = φ+1 > 2, and n ↦ φ^n is strictly monotone.
 
-    Consecuencia estructural: `realise : ℤ → ℝ`, la realización del objeto F₁
-    X_PCF, NO alcanza el 2.  Por tanto el puente de Mersenne φ^λ = 2 no puede
-    obtenerse por descenso F₁ — λ es exterior al retículo.  Eso es exactamente
-    lo que hace de él un ANCLA y no un teorema del descenso. -/
+    Structural consequence: `realise : ℤ → ℝ`, the realization of the F₁ object
+    X_PCF, does NOT reach 2.  Hence the Mersenne bridge φ^λ = 2 cannot
+    be obtained by F₁ descent — λ is exterior to the lattice.  That is exactly
+    what makes it an ANCHOR and not a theorem of the descent. -/
 theorem two_not_in_golden_lattice : ∀ n : ℤ, realise n ≠ 2 := by
   intro n hn
   unfold realise at hn
@@ -3794,8 +3794,8 @@ theorem two_not_in_golden_lattice : ∀ n : ℤ, realise n ≠ 2 := by
     have := φ_gt_one
     linarith
 
-/-- El ancla, con su estatus correcto: φ^λ = 2 vale en ℝ y en ningún punto
-    del retículo ℤ. -/
+/-- The anchor, with its correct status: φ^λ = 2 holds in ℝ and at no point
+    of the lattice ℤ. -/
 theorem anchor_is_exterior_to_F1_lattice :
     (φ ^ lambda_log = 2) ∧ (∀ n : ℤ, realise n ≠ 2) :=
   ⟨mersenne_bridge_via_lambda, two_not_in_golden_lattice⟩
@@ -3805,19 +3805,19 @@ theorem anchor_is_exterior_to_F1_lattice :
 -- ║  §7  MASTER THEOREM — THE FIVE PIECES, CONNECTED                   ║
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
-/-- **TEOREMA PUENTE F₁ / ESPECTROS / ANCLA / GALOIS.**
+/-- **BRIDGE THEOREM F₁ / SPECTRA / ANCHOR / GALOIS.**
 
-    (1)  F₁ ↔ G     : ψ_p descendido es G-equivariante (traslación por G(p)),
-                      y el cuadrado ℤ→ℤ→Z₂₀*→Z₂×Z₂ conmuta.
-    (2)  Atribución : mod 4 gobierna χ₄ y sólo χ₄; mod 5 gobierna χ₅ y sólo
-                      χ₅; la pareja separa (CRT).
-    (3)  Espectro M : el registro binario 2^m mod 20 tiene periodo 4.
-    (4)  Espectro A : χ₅ selecciona el valor de F_p mod p para todo p > 5.
-    (5)  Ancla      : φ^λ = 2 en ℝ, y en ningún punto de ℤ.
+    (1)  F₁ ↔ G     : the descended ψ_p is G-equivariant (translation by G(p)),
+                      and the square ℤ→ℤ→Z₂₀*→Z₂×Z₂ commutes.
+    (2)  Attribution : mod 4 governs χ₄ and only χ₄; mod 5 governs χ₅ and only
+                      χ₅; the pair separates (CRT).
+    (3)  Spectrum M : the binary register 2^m mod 20 has period 4.
+    (4)  Spectrum A : χ₅ selects the value of F_p mod p for every p > 5.
+    (5)  Anchor     : φ^λ = 2 in ℝ, and at no point of ℤ.
 
-    NO se afirma nada más.  En particular no se afirma que esto complete
-    ninguna cadena hacia E; sólo que los eslabones antes invocados y no
-    probados quedan probados. -/
+    Nothing more is asserted.  In particular it is not asserted that this completes
+    any chain towards E; only that the links previously invoked and not
+    proved are now proved. -/
 theorem F1_spectra_anchor_G_bridge :
     -- (1) F₁ ↔ Galois
     (∀ p : ℕ, p.Prime → 5 < p → ∀ a : ZMod 20, a ∈ ztwenty_star →
@@ -3860,49 +3860,49 @@ end F1SpectraAnchorG
 
 /-
   ════════════════════════════════════════════════════════════════════════════════
-  NOTAS DE COMPILACIÓN — seis puntos de fricción probables
+  COMPILATION NOTES — six probable friction points
   ════════════════════════════════════════════════════════════════════════════════
 
-  NOTA 1.  `ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one` (§5.2).
-      Firma esperada:
+  NOTE 1.  `ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one` (§5.2).
+      Expected signature:
         [Fact p.Prime] [Fact q.Prime] (hp1 : p % 4 = 1) (hq1 : q ≠ 2) :
           IsSquare (q : ZMod p) ↔ IsSquare (p : ZMod q)
-      Instanciada en p := 5, q := el primo.  Si el orden de los lados resulta
-      invertido en la revisión de Mathlib en uso, añadir `.symm`.
-      Es la ÚNICA dependencia no elemental de todo el archivo.
+      Instantiated at p := 5, q := the prime.  If the order of the sides turns out
+      inverted in the Mathlib revision in use, add `.symm`.
+      It is the ONLY non-elementary dependency of the whole file.
 
-  NOTA 2.  `zpow_le_zpow_right₀` (§6).  Ha cambiado de nombre varias veces
-      (`zpow_le_of_le`, `zpow_le_zpow_right`).  Si falla, hacer la monotonía
-      a mano vía `one_le_zpow` + `zpow_sub`.
+  NOTE 2.  `zpow_le_zpow_right₀` (§6).  It has changed name several times
+      (`zpow_le_of_le`, `zpow_le_zpow_right`).  If it fails, do the monotonicity
+      by hand via `one_le_zpow` + `zpow_sub`.
 
-  NOTA 3.  `decide` sobre `ZMod.castHom` (§1, §2).  El kernel debe reducir la
-      proyección `toFun` del RingHom.  Si se atasca o va lento, desplegar
-      `red4 a = 1` con `ZMod.castHom_apply` + `ZMod.val`.  `maxHeartbeats`
-      ya está elevado a 10⁶ en la cabecera por este motivo.
-      NO usar `native_decide`: el archivo está dentro de `noncomputable section`.
+  NOTE 3.  `decide` on `ZMod.castHom` (§1, §2).  The kernel must reduce the
+      `toFun` projection of the RingHom.  If it gets stuck or runs slow, unfold
+      `red4 a = 1` with `ZMod.castHom_apply` + `ZMod.val`.  `maxHeartbeats`
+      is already raised to 10⁶ in the header for this reason.
+      Do NOT use `native_decide`: the file is inside a `noncomputable section`.
 
-  NOTA 4.  `field_simp` + `linear_combination hβ` (§5.1, vuelta).  El objetivo
-      tras `field_simp` es, salvo reordenación, (1+β)² = 2(1+β) + 4, cuya
-      diferencia con la hipótesis es exactamente β² − 5.  Si `linear_combination`
-      no cierra por reordenación, anteponer `ring_nf`.
+  NOTE 4.  `field_simp` + `linear_combination hβ` (§5.1, converse).  The goal
+      after `field_simp` is, up to reordering, (1+β)² = 2(1+β) + 4, whose
+      difference from the hypothesis is exactly β² − 5.  If `linear_combination`
+      does not close up to reordering, prepend `ring_nf`.
 
-  NOTA 5.  `generalize` + `revert x; decide` (§5.4).  Requiere que `hne` y
-      `hnot` estén revertidas ANTES del `generalize`, como está escrito.
-      Alternativa robusta: `fin_cases` sobre los cinco valores de ZMod 5.
+  NOTE 5.  `generalize` + `revert x; decide` (§5.4).  It requires `hne` and
+      `hnot` to be reverted BEFORE the `generalize`, as written.
+      Robust alternative: `fin_cases` over the five values of ZMod 5.
 
-  NOTA 6.  `push_neg` en `not_irreducible_iff_exists_root_of_degree_two` (§0.6).
-      El corpus original (mersenne_unified.lean:813 y
-      PCF_Complete_v11_Unified.lean:590) escribe ahí literalmente `push Not`,
-      que no es táctica válida de Mathlib.  Aquí se ha escrito `push_neg`,
-      que es lo que el paso requiere.  Es la ÚNICA divergencia respecto del
-      verbatim del corpus en toda la PARTE I, y queda señalada porque
-      constituye una corrección, no una copia.
+  NOTE 6.  `push_neg` in `not_irreducible_iff_exists_root_of_degree_two` (§0.6).
+      The original corpus (mersenne_unified.lean:813 and
+      PCF_Complete_v11_Unified.lean:590) writes there literally `push Not`,
+      which is not a valid Mathlib tactic.  Here `push_neg` has been written,
+      which is what the step requires.  It is the ONLY divergence from the
+      corpus verbatim in all of PART I, and it is flagged because
+      it constitutes a correction, not a copy.
 
   ════════════════════════════════════════════════════════════════════════════════
-  INVENTARIO
+  INVENTORY
   ════════════════════════════════════════════════════════════════════════════════
 
-  PARTE I — BASE REPRODUCIDA: 30 declaraciones.  Cero contenido nuevo.
+  PART I — REPRODUCED BASE: 30 declarations.  Zero new content.
     §0.1  φ, φ_pos, φ_ne_zero, φ_gt_one, phi_sq
     §0.2  lambda_log, mersenne_bridge, mersenne_bridge_via_lambda
     §0.3  realise, realise_pos, psi, psi_zero, psi_add, psi_comp,
@@ -3916,7 +3916,7 @@ end F1SpectraAnchorG
           fib_inert_case, not_irreducible_iff_exists_root_of_degree_two,
           fibonacci_splitting_general
 
-  PARTE II — NUEVO: 29 declaraciones.  `sorry`: 0.  Axiomas: 0.
+  PART II — NEW: 29 declarations.  `sorry`: 0.  Axioms: 0.
     §1  red4, red5, red4_nat_cast, red5_nat_cast, conductor_splits
     §2  Z20star_pi1_fiber_is_mod4, Z20star_pi2_fiber_is_mod5,
         chi4_is_the_mod4_component, chi5_is_the_mod5_component,
@@ -3935,18 +3935,18 @@ end F1SpectraAnchorG
     §7  F1_spectra_anchor_G_bridge
 
   ════════════════════════════════════════════════════════════════════════════════
-  LO QUE SIGUE ABIERTO — este archivo no lo toca
+  WHAT REMAINS OPEN — this file does not touch it
   ════════════════════════════════════════════════════════════════════════════════
 
-  • `mersenne_phi_master_synthesis` y `F1_PCF_complete` siguen siendo dos
-    síntesis disjuntas.  §7 da los eslabones, pero no fusiona las dos.
-  • `fib_split_criterion` sigue siendo una tabulación de seis primos cuyo
-    statement no menciona χ₅.  §5.4 prueba el enunciado general que su
-    docstring afirmaba.
-  • `euler_factor_type` sigue definido por el definiens.
-  • `G_genus_zero` sigue nombrando g = 0 por construcción.
-  • p = 2 y p = 5 quedan fuera de §5 por hipótesis (p > 5), como en todo el
-    corpus: son el excluido y el ramificado de Z₂₀*.
+  • `mersenne_phi_master_synthesis` and `F1_PCF_complete` are still two
+    disjoint syntheses.  §7 gives the links, but does not merge the two.
+  • `fib_split_criterion` is still a tabulation of six primes whose
+    statement does not mention χ₅.  §5.4 proves the general statement that its
+    docstring asserted.
+  • `euler_factor_type` is still defined by the definiens.
+  • `G_genus_zero` still names g = 0 by construction.
+  • p = 2 and p = 5 are left out of §5 by hypothesis (p > 5), as everywhere in the
+    corpus: they are the excluded and the ramified prime of Z₂₀*.
 
   ════════════════════════════════════════════════════════════════════════════════
 -/
@@ -3961,21 +3961,21 @@ end SpectralAnchorLayer
 section Chi5FibonacciLayer
 
 /-
-  S1_chi5_fib.lean  ·  cierre del sorry S1 (tarea A1 del plan)
+  S1_chi5_fib.lean  ·  closure of the S1 sorry (task A1 of the plan)
   ────────────────────────────────────────────────────────────────────────
-  χ₅(p) ≡ F_p (mod p)  para todo primo p ≠ 5.
+  χ₅(p) ≡ F_p (mod p)  for every prime p ≠ 5.
 
-  No introduce matemática nueva: ensambla piezas ya verdes.
+  It introduces no new mathematics: it assembles pieces already green.
     · `F1SpectraAnchorG.fib_value_from_mod5`   (standalone §5.3)
         p ≡ ±1 (mod 5) ⟹ F_p ≡ +1 ;  p ≡ ±2 (mod 5) ⟹ F_p ≡ −1
-      que a su vez usa `fib_split_case`, `fib_inert_case`,
-      `root_x2mx1_iff_five_sq`, `five_sq_iff_mod5` (reciprocidad para 5).
+      which in turn uses `fib_split_case`, `fib_inert_case`,
+      `root_x2mx1_iff_five_sq`, `five_sq_iff_mod5` (reciprocity for 5).
     · `F1PCFUnified.chi5_Z`                    (F1_compilado L1060)
-  El caso p = 2 se cierra por cálculo: χ₅(2) = −1 = 1 = F₂ en ZMod 2.
+  The case p = 2 closes by computation: χ₅(2) = −1 = 1 = F₂ in ZMod 2.
 
-  ⚠ ESCRITO SIN COMPILAR (el entorno donde se redactó no tiene Lean).
-  Correr `lake build S1_chi5_fib` y `#print axioms chi5_fib_all_primes`.
-  Esperado: [propext, Classical.choice, Quot.sound].
+  ⚠ WRITTEN WITHOUT COMPILING (the environment where it was drafted has no Lean).
+  Run `lake build S1_chi5_fib` and `#print axioms chi5_fib_all_primes`.
+  Expected: [propext, Classical.choice, Quot.sound].
 -/
 
 
@@ -3983,13 +3983,13 @@ section Chi5FibonacciLayer
 
 namespace S1Closure
 
-/-- Los valores de `chi5_Z` en las clases no nulas. -/
+/-- The values of `chi5_Z` on the nonzero classes. -/
 theorem chi5_Z_one   : F1PCFUnified.chi5_Z 1 = 1  := by decide
 theorem chi5_Z_two   : F1PCFUnified.chi5_Z 2 = -1 := by decide
 theorem chi5_Z_three : F1PCFUnified.chi5_Z 3 = -1 := by decide
 theorem chi5_Z_four  : F1PCFUnified.chi5_Z 4 = 1  := by decide
 
-/-- Las clases no nulas de ZMod 5. -/
+/-- The nonzero classes of ZMod 5. -/
 theorem zmod5_nonzero_cases : ∀ x : ZMod 5, x ≠ 0 → x = 1 ∨ x = 2 ∨ x = 3 ∨ x = 4 := by
   decide
 
@@ -4000,7 +4000,7 @@ theorem chi5_fib_all_primes :
   intro p hp hp5
   by_cases hp2 : p = 2
   · subst hp2
-    -- χ₅(2) = −1 y F₂ = 1; en ZMod 2, −1 = 1.
+    -- χ₅(2) = −1 and F₂ = 1; in ZMod 2, −1 = 1.
     decide   -- alternativa: `rw [show ((2:ℕ) : ZMod 5) = 2 from rfl, chi5_Z_two]; decide`
   · have hne : ((p : ℕ) : ZMod 5) ≠ 0 := by
       rw [Ne, ZMod.natCast_eq_zero_iff]
@@ -4025,30 +4025,30 @@ end Chi5FibonacciLayer
 section FrobeniusCongruenceLayer
 
 /-
-  F1_pendientes.lean  ·  formalizaciones pendientes del plan (bloques A2, B1–B5, C2)
+  F1_pendientes.lean  ·  pending formalizations of the plan (blocks A2, B1–B5, C2)
   ────────────────────────────────────────────────────────────────────────
-  ⚠ ESCRITO SIN COMPILAR (el entorno de redacción no tiene Lean).
-    Orden de build:  S1_chi5_fib  →  F1_pendientes.
-    Tras compilar:   #print axioms F1Pendientes.frobenius_congruence
-                     (esperado: [propext, Classical.choice, Quot.sound]).
+  ⚠ WRITTEN WITHOUT COMPILING (the drafting environment has no Lean).
+    Build order:  S1_chi5_fib  →  F1_pendientes.
+    After compiling:  #print axioms F1Pendientes.frobenius_congruence
+                      (expected: [propext, Classical.choice, Quot.sound]).
 
-  CONTENIDO
-    A2  F_{p−1} mod p:  0 si p se descompone, 1 si es inerte.
-    B1  El anillo ℤ[φ] := AdjoinRoot (X² − X − 1) sobre ℤ, su raíz ω,
-        y el morfismo a ℝ que manda ω ↦ φ.
-    B2  σ (conjugación ω ↦ 1 − ω) y ψ_p : ℤ[φ] →+* ℤ[φ]  (Frobenius de Artin):
-        ψ_p = σ si χ₅(p) = −1, identidad en otro caso.  Aditividad: es RingHom.
-    B3  ψ_m ∘ ψ_n = ψ_{mn} para m, n primos con 5;  σ ∘ σ = id.
-    B4  Congruencia de Frobenius:  ψ_p(a) ≡ a^p  (mod p·ℤ[φ])  para todo a,
-        para todo primo p ≠ 5 (incluido p = 2).
-    B5  Puente monoide ↔ anillo:  ω^{pn} ≡ ψ_p(ω^n)  (mod p).
-    C2  La componente χ₅ de la clasificación elige ψ_p: p ≡ ±1 ⟹ id, p ≡ ±2 ⟹ σ.
+  CONTENTS
+    A2  F_{p−1} mod p:  0 if p splits, 1 if it is inert.
+    B1  The ring ℤ[φ] := AdjoinRoot (X² − X − 1) over ℤ, its root ω,
+        and the morphism to ℝ that sends ω ↦ φ.
+    B2  σ (conjugation ω ↦ 1 − ω) and ψ_p : ℤ[φ] →+* ℤ[φ]  (Artin Frobenius):
+        ψ_p = σ if χ₅(p) = −1, identity otherwise.  Additivity: it is a RingHom.
+    B3  ψ_m ∘ ψ_n = ψ_{mn} for m, n primes other than 5;  σ ∘ σ = id.
+    B4  Frobenius congruence:  ψ_p(a) ≡ a^p  (mod p·ℤ[φ])  for every a,
+        for every prime p ≠ 5 (including p = 2).
+    B5  Monoid ↔ ring bridge:  ω^{pn} ≡ ψ_p(ω^n)  (mod p).
+    C2  The χ₅ component of the classification chooses ψ_p: p ≡ ±1 ⟹ id, p ≡ ±2 ⟹ σ.
 
-  ALCANCE (lo que NO hace este archivo)
-    · No localiza en 5: la congruencia se prueba para p ≠ 5, que es
-      exactamente el contenido de «Λ-anillo con 5 invertido».  La obstrucción
-      en p = 5 no se formaliza aquí.
-    · No toca `bridge_axiom` (D12): eso no es ensamblaje de piezas existentes.
+  SCOPE (what this file does NOT do)
+    • It does not localize at 5: the congruence is proved for p ≠ 5, which is
+      exactly the content of “Λ-ring with 5 inverted”.  The obstruction
+      at p = 5 is not formalized here.
+    • It does not touch `bridge_axiom` (D12): that is not assembly of existing pieces.
 -/
 
 
@@ -4080,9 +4080,9 @@ theorem fib_pred_split {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5)
   linear_combination -hpow
 
 set_option maxHeartbeats 1000000 in -- the Frobenius over GF(p²) trips the default limit
-/-- **[A2, inert]** X² − X − 1 irreducible en ZMod p ⟹ F_{p−1} ≡ 1 (mod p).
-    Cuerpo tomado de `F1SpectraAnchorG.fib_inert_case` (ya compilado), que
-    obtiene α^p = 1 − α en GF(p²); aquí se lee además el coeficiente F_{p−1}. -/
+/-- **[A2, inert]** X² − X − 1 irreducible in ZMod p ⟹ F_{p−1} ≡ 1 (mod p).
+    Body taken from `F1SpectraAnchorG.fib_inert_case` (already compiled), which
+    obtains α^p = 1 − α in GF(p²); here the coefficient F_{p−1} is read off as well. -/
 theorem fib_pred_inert {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5)
     (hirr : Irreducible (X ^ 2 - X - 1 : (ZMod p)[X])) :
     (Nat.fib (p - 1) : ZMod p) = 1 := by
@@ -4206,7 +4206,7 @@ theorem fib_pred_inert {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5
   rw [map_natCast, map_one]
   exact hG_K
 
-/-- **[A2]** F_{p−1} mod p, fijado por la clase de p mod 5. -/
+/-- **[A2]** F_{p−1} mod p, fixed by the class of p mod 5. -/
 theorem fib_pred_from_mod5 {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠ 5) :
     ((((p : ℕ) : ZMod 5) = 1 ∨ ((p : ℕ) : ZMod 5) = 4) → (Nat.fib (p - 1) : ZMod p) = 0) ∧
     ((((p : ℕ) : ZMod 5) = 2 ∨ ((p : ℕ) : ZMod 5) = 3) → (Nat.fib (p - 1) : ZMod p) = 1) := by
@@ -4230,13 +4230,13 @@ theorem fib_pred_from_mod5 {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hp5 : p ≠
 
 /-! ## B1 — el anillo ℤ[φ] -/
 
-/-- El polinomio mínimo de φ sobre ℤ. -/
+/-- The minimal polynomial of φ over ℤ. -/
 abbrev fφ : ℤ[X] := X ^ 2 - X - 1
 
 /-- **[B1]** ℤ[φ] como `AdjoinRoot`. -/
 abbrev Zφ : Type := AdjoinRoot fφ
 
-/-- La raíz ω (el φ abstracto). -/
+/-- The root ω (the abstract φ). -/
 abbrev ω : Zφ := AdjoinRoot.root fφ
 
 theorem ω_sq : ω ^ 2 = ω + 1 := by
@@ -4244,7 +4244,7 @@ theorem ω_sq : ω ^ 2 = ω + 1 := by
   simp only [fφ, eval₂_sub, eval₂_pow, eval₂_X, eval₂_one] at h
   linear_combination h
 
-/-- **[B1]** El morfismo a ℝ: ω ↦ φ.  Conecta el anillo con la torre real. -/
+/-- **[B1]** The morphism to ℝ: ω ↦ φ.  It connects the ring with the real tower. -/
 def ι : Zφ →+* ℝ :=
   AdjoinRoot.lift (Int.castRingHom ℝ) F1SpectraAnchorG.φ (by
     simp only [fφ, eval₂_sub, eval₂_pow, eval₂_X, eval₂_one]
@@ -4266,7 +4266,7 @@ def σ : Zφ →+* Zφ :=
 
 theorem σ_ω : σ ω = 1 - ω := by simp [σ]
 
-/-- Morfismos desde ℤ[φ] quedan determinados por la imagen de ω. -/
+/-- Morphisms from ℤ[φ] are determined by the image of ω. -/
 theorem hom_ext {S : Type*} [CommRing S] (g h : Zφ →+* S) (hω : g ω = h ω) : g = h := by
   refine AdjoinRoot.ringHom_ext ?_ ?_
   · apply RingHom.ext
@@ -4274,17 +4274,17 @@ theorem hom_ext {S : Type*} [CommRing S] (g h : Zφ →+* S) (hω : g ω = h ω)
     exact (map_intCast g a).trans (map_intCast h a).symm
   · exact hω
 
-/-- **[B3]** σ es una involución. -/
+/-- **[B3]** σ is an involution. -/
 theorem σ_comp_σ : σ.comp σ = RingHom.id Zφ := by
   apply hom_ext
   simp only [RingHom.comp_apply, σ_ω, map_sub, map_one, RingHom.id_apply]
   ring
 
-/-- **[B2]** El Frobenius de Artin en ℤ[φ]:  ψ_n = σ si χ₅(n) = −1, id si no. -/
+/-- **[B2]** Artin's Frobenius in ℤ[φ]:  ψ_n = σ if χ₅(n) = −1, id otherwise. -/
 def ψ (n : ℕ) : Zφ →+* Zφ :=
   if F1PCFUnified.chi5_Z (n : ZMod 5) = -1 then σ else RingHom.id Zφ
 
-/-- **[B2]** ψ_n es aditivo (y multiplicativo): es un morfismo de anillos. -/
+/-- **[B2]** ψ_n is additive (and multiplicative): it is a ring morphism. -/
 theorem ψ_add (n : ℕ) (a b : Zφ) : ψ n (a + b) = ψ n a + ψ n b := map_add _ a b
 theorem ψ_mul' (n : ℕ) (a b : Zφ) : ψ n (a * b) = ψ n a * ψ n b := map_mul _ a b
 
@@ -4298,7 +4298,7 @@ theorem chi5_Z_pm (a : ZMod 5) (ha : a ≠ 0) :
     F1PCFUnified.chi5_Z a = 1 ∨ F1PCFUnified.chi5_Z a = -1 := by
   revert ha; revert a; decide
 
-/-- **[B3]** ψ_m ∘ ψ_n = ψ_{mn} para m, n primos con 5. -/
+/-- **[B3]** ψ_m ∘ ψ_n = ψ_{mn} for m, n primes other than 5. -/
 theorem ψ_comp (m n : ℕ) (hm : (m : ZMod 5) ≠ 0) (hn : (n : ZMod 5) ≠ 0) :
     (ψ m).comp (ψ n) = ψ (m * n) := by
   unfold ψ
@@ -4323,7 +4323,7 @@ theorem ψ_of_inert {p : ℕ} (h : ((p : ℕ) : ZMod 5) = 2 ∨ ((p : ℕ) : ZMo
   unfold ψ
   rcases h with h | h <;> simp [h, S1Closure.chi5_Z_two, S1Closure.chi5_Z_three]
 
-/-! ## B4 — congruencia de Frobenius -/
+/-! ## B4 — Frobenius congruence -/
 
 /-- El ideal p·ℤ[φ]. -/
 def Ip (p : ℕ) : Ideal Zφ := Ideal.span {(p : Zφ)}
@@ -4346,7 +4346,7 @@ theorem mk_nat_cast_eq {p : ℕ} [NeZero p] (n : ℕ) (c : ℤ)
   rw [Int.cast_sub, Int.cast_natCast, map_sub] at this
   exact sub_eq_zero.mp this
 
-/-- Pequeño Fermat en el cociente, sobre enteros. -/
+/-- Fermat's little theorem in the quotient, over integers. -/
 theorem mk_int_cast_pow {p : ℕ} (hp : p.Prime) (z : ℤ) :
     (Ideal.Quotient.mk (Ip p)) (z : Zφ) ^ p = (Ideal.Quotient.mk (Ip p)) (z : Zφ) := by
   have : Fact p.Prime := ⟨hp⟩
@@ -4357,7 +4357,7 @@ theorem mk_int_cast_pow {p : ℕ} (hp : p.Prime) (z : ℤ) :
   rw [Int.cast_sub, Int.cast_pow, map_sub, map_pow] at this
   exact sub_eq_zero.mp this
 
-/-- El sueño del estudiante en el cociente. -/
+/-- The freshman's dream in the quotient. -/
 theorem mk_add_pow {p : ℕ} (hp : p.Prime) (x y : Zφ) :
     ((Ideal.Quotient.mk (Ip p)) x + (Ideal.Quotient.mk (Ip p)) y) ^ p = (Ideal.Quotient.mk (Ip p)) x ^ p + (Ideal.Quotient.mk (Ip p)) y ^ p := by
   have h := add_pow_prime_eq hp x y   -- (x+y)^p = x^p + y^p + p * Σ …
