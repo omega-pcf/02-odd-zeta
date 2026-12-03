@@ -14133,17 +14133,17 @@ theorem omega_and_lambda_are_one_pair (h : gauss_digamma_quarter) (r : ℝ)
 -/
 
 
-/-! ### Origen: el par de Galois, disc = 5 -/
+/-! ### Origin: the Galois pair, disc = 5 -/
 
-/-- **`φ` Y `1-φ` SON LAS DOS RAÍCES.**  Su suma es `1` y su producto
-    `-1`: el polinomio es `x² - x - 1`, que ES `φ² = φ + 1`. -/
+/-- **`φ` AND `1-φ` ARE THE TWO ROOTS.**  Their sum is `1` and their product
+    `-1`: the polynomial is `x² - x - 1`, which IS `φ² = φ + 1`. -/
 theorem galois_pair_symmetric :
     (φ : ℝ) + (1 - φ) = 1 ∧ (φ : ℝ) * (1 - φ) = -1 := by
   refine ⟨by ring, ?_⟩
   have h := phi_sq; nlinarith [h]
 
-/-- **Y SU DISCRIMINANTE ES `5`.**  `e₁² - 4e₂ = 1 + 4 = 5`: el
-    discriminante de `ℚ(√5)`, la parte impar del conductor. -/
+/-- **AND ITS DISCRIMINANT IS `5`.**  `e₁² - 4e₂ = 1 + 4 = 5`: the
+    discriminant of `ℚ(√5)`, the odd part of the conductor. -/
 theorem galois_pair_discriminant :
     ((φ : ℝ) + (1 - φ))^2 - 4 * ((φ : ℝ) * (1 - φ)) = 5 := by
   rw [galois_pair_symmetric.1, galois_pair_symmetric.2]; norm_num
@@ -14151,15 +14151,15 @@ theorem galois_pair_discriminant :
 
 /-! ### Decoration: the golden reciprocal pair, disc = 1 -/
 
-/-- **`1/φ = φ - 1`.**  De la identidad. -/
+/-- **`1/φ = φ - 1`.**  From the identity. -/
 theorem inv_phi_eq_phi_sub_one : (1 : ℝ)/φ = φ - 1 := by
   have h := phi_sq
   have hne : (φ : ℝ) ≠ 0 := ne_of_gt (lt_trans one_pos φ_gt_one)
   field_simp
   nlinarith [h]
 
-/-- **LUEGO `φ - 1/φ = 1`, EXACTAMENTE.**  El discriminante del par
-    de la decoración es la UNIDAD. -/
+/-- **HENCE `φ - 1/φ = 1`, EXACTLY.**  The discriminant of the decoration
+    pair is the UNIT. -/
 theorem decoration_pair_gap_is_one : (φ : ℝ) - 1/φ = 1 := by
   rw [inv_phi_eq_phi_sub_one]; ring
 
@@ -14182,7 +14182,7 @@ theorem decoration_pair_symmetric :
 
 /-! ### Zeros: the reciprocal pair of the moduli, disc = 0 is E -/
 
-/-- **SUS FUNCIONES SIMÉTRICAS.**  `e₂ = 1` probado; `e₁ = 2` es E; y
+/-- **ITS SYMMETRIC FUNCTIONS.**  `e₂ = 1` proved; `e₁ = 2` is E; and
     `disc = (r - 1/r)²`. -/
 theorem zero_pair_symmetric (r : ℝ) (hr : 0 < r) :
     (r * (1/r) = 1) ∧
@@ -14194,25 +14194,25 @@ theorem zero_pair_symmetric (r : ℝ) (hr : 0 < r) :
 
 /-! ### The identity that joins the three -/
 
-/-- **LA FORMA GENERAL.**  `disc = (e₁-2)(e₁+2) + 4(1-e₂)`, y el
-    término `4(1-e₂)` desaparece cuando `e₂ = 1`.  Por eso los dos
-    pares RECÍPROCOS —decoración y ceros— son los comparables. -/
+/-- **THE GENERAL FORM.**  `disc = (e₁-2)(e₁+2) + 4(1-e₂)`, and the
+    term `4(1-e₂)` disappears when `e₂ = 1`.  That is why the two
+    RECIPROCAL pairs —decoration and zeros— are the comparable ones. -/
 theorem discriminant_general_form (e₁ e₂ : ℝ) :
     e₁^2 - 4*e₂ = (e₁ - 2)*(e₁ + 2) + 4*(1 - e₂) := by ring
 
-/-- **Y SE REDUCE CUANDO `e₂ = 1`.** -/
+/-- **AND IT REDUCES WHEN `e₂ = 1`.** -/
 theorem discriminant_when_e2_is_one (e₁ : ℝ) :
     e₁^2 - 4*1 = (e₁ - 2)*(e₁ + 2) := by ring
 
-/-- **LA CADENA `5 → 1 → 0`.**
+/-- **THE CHAIN `5 → 1 → 0`.**
 
-      origen       {φ, 1-φ}    e₂ = -1   disc = 5   (disc de ℚ(√5))
-      decoración   {φ, 1/φ}    e₂ =  1   disc = 1   (la unidad)
-      ceros        {r, 1/r}    e₂ =  1   disc = 0   (E)
+      origin       {φ, 1-φ}    e₂ = -1   disc = 5   (disc of ℚ(√5))
+      decoration   {φ, 1/φ}    e₂ =  1   disc = 1   (the unit)
+      zeros        {r, 1/r}    e₂ =  1   disc = 0   (E)
 
-    El descenso `F₁` es el desplazamiento de `e₂` de `-1` —el par de
-    Galois— a `1` —el par recíproco—, y `E` es que el discriminante
-    llegue a cero. -/
+    The `F₁` descent is the shift of `e₂` from `-1` —the Galois
+    pair— to `1` —the reciprocal pair—, and `E` is that the discriminant
+    reach zero. -/
 theorem the_discriminant_chain (r : ℝ) (hr : 0 < r) :
     -- origen
     (((φ : ℝ) + (1 - φ))^2 - 4 * ((φ : ℝ) * (1 - φ)) = 5) ∧
@@ -14232,119 +14232,119 @@ theorem the_discriminant_chain (r : ℝ) (hr : 0 < r) :
    (zero_pair_symmetric r hr).2.2⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `phi_sq`, `rfl`, `φ_gt_one` en el
-      compilado; `am_gm_fixed_at_one` en `li_map_ternary`.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `phi_sq`, `rfl`, `φ_gt_one` in the
+      compiled file; `am_gm_fixed_at_one` in `li_map_ternary`.
 
    2. `galois_pair_symmetric`: `φ(1-φ) = φ - φ² = φ - (φ+1) = -1`
-      por `phi_sq`.  `nlinarith` debería cerrarlo; si no,
+      by `phi_sq`.  `nlinarith` should close it; if not,
       `linear_combination -phi_sq`.
 
-   3. `inv_phi_eq_phi_sub_one`: `1/φ = φ-1` equivale a
+   3. `inv_phi_eq_phi_sub_one`: `1/φ = φ-1` is equivalent to
       `1 = φ(φ-1) = φ² - φ = 1`.  `field_simp; nlinarith [phi_sq]`.
 
-   4. `decoration_pair_symmetric`, segunda cláusula:
-      `φ + 1/φ = φ + φ - 1 = 2φ - 1 = √5` sustituyendo
+   4. `decoration_pair_symmetric`, second clause:
+      `φ + 1/φ = φ + φ - 1 = 2φ - 1 = √5` substituting
       `φ = (1+√5)/2`.
 
-   5. LAS CIFRAS (verify_all.py bloque 32):
-        origen      e₂ = -1   e₁ = 1            disc = 5
-        decoración  e₂ =  1   e₁ = 2.236067977  disc = 1
-        ceros       e₂ =  1   e₁ = 2 (E)        disc = 0
-        |φ - 1/φ| = 1.000000000000 exacto
-        |r - 1/r| ≤ 1.178565·10⁻³ ; razón de colapso 848.5
+   5. THE FIGURES (verify_all.py block 32):
+        origin      e₂ = -1   e₁ = 1            disc = 5
+        decoration  e₂ =  1   e₁ = 2.236067977  disc = 1
+        zeros       e₂ =  1   e₁ = 2 (E)        disc = 0
+        |φ - 1/φ| = 1.000000000000 exact
+        |r - 1/r| ≤ 1.178565·10⁻³ ; collapse ratio 848.5
 
-   6. ALCANCE.  NO se formaliza E.  Lo que aporta es que los tres
-      niveles son el MISMO polinomio cuadrático con `e₂` desplazado,
-      y que el descenso `F₁` es ese desplazamiento: de `e₂ = -1` (par
-      de Galois, disc = 5 = disc de ℚ(√5)) a `e₂ = 1` (par
-      recíproco), con el discriminante bajando `5 → 1 → 0`.
+   6. SCOPE.  E is NOT formalised.  What it contributes is that the three
+      levels are the SAME quadratic polynomial with `e₂` shifted,
+      and that the `F₁` descent is that shift: from `e₂ = -1` (Galois
+      pair, disc = 5 = disc of ℚ(√5)) to `e₂ = 1` (reciprocal
+      pair), with the discriminant coming down `5 → 1 → 0`.
 
-   7. LO QUE NO AFIRMA.  Que la cadena baje `5 → 1` no implica que
-      siga a `0`.  Los dos primeros son cálculos exactos; el tercero
-      es E, acotado por `1.389015·10⁻⁶`.  La cadena da la FORMA del
-      enunciado, no su prueba. -/
+   7. WHAT IT DOES NOT ASSERT.  That the chain come down `5 → 1` does not imply that
+      it continues to `0`.  The first two are exact computations; the third
+      is E, bounded by `1.389015·10⁻⁶`.  The chain gives the SHAPE of the
+      statement, not its proof. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: radial_quantisation  (sección 45) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 45: radial_quantisation ══════════════ -/
 /-
-  §10.BE — LA CUANTIZACIÓN RADIAL EXISTE, A TODOS LOS NIVELES
-  ============================================================
-  RECTIFICACIÓN.  Una lectura anterior concluyó que «todo lo entero
-  que hay abajo es angular» y que «falta la cuantización del
-  módulo».  FALSO: la cuantización radial está enunciada en el
-  corpus, a todos los niveles, y está usada en la identidad de
-  arriba.
+  §10.BE — RADIAL QUANTISATION EXISTS, AT EVERY LEVEL
+  ====================================================
+  RECTIFICATION.  An earlier reading concluded that “everything integral
+  below is angular” and that “the quantisation of the
+  modulus is missing”.  FALSE: radial quantisation is stated in the
+  corpus, at every level, and is used in the identity
+  above.
 
-  LO CUANTIZADO RADIALMENTE.
+  WHAT IS QUANTISED RADIALLY.
 
-    (1) `mu_n_param n = 2 - n/2`, INDEXADO POR ENTERO:
+    (1) `mu_n_param n = 2 - n/2`, INDEXED BY AN INTEGER:
           n = 1, 2, 3, 4, 5  →  1.5, 1, 0.5, 0, -0.5
-        valores discretos, no un continuo.
+        discrete values, not a continuum.
 
-    (2) `spec Ω̂ = (1/2, -1/4, -1/4)`, tres valores; y
-        `positive_spectral_half`: todo autovalor positivo vale `1/2`.
+    (2) `spec Ω̂ = (1/2, -1/4, -1/4)`, three values; and
+        `positive_spectral_half`: every positive eigenvalue equals `1/2`.
 
-    (3) LA TORRE.  `φⁿ = Fₙφ + F_{n-1}` con coeficientes ENTEROS
+    (3) THE TOWER.  `φⁿ = Fₙφ + F_{n-1}` with INTEGER coefficients
         (`phi_pow_binet_integral`):
           φ³ = 2φ + 1,  φ⁵ = 5φ + 3,  φ⁷ = 13φ + 8.
-        El módulo `φ^k` con `k` entero ES cuantización radial.
+        The modulus `φ^k` with `k` an integer IS radial quantisation.
 
-    (4) Y LA IDENTIDAD DE ARRIBA LA USA:
-          |2cos(πa/5)| = φ^{χ₅(a)},  exponente en {-1, 0, +1}.
+    (4) AND THE IDENTITY ABOVE USES IT:
+          |2cos(πa/5)| = φ^{χ₅(a)},  exponent in {-1, 0, +1}.
 
-  Y ABAJO EL CORPUS LA TIENE.  `prop:spectral-embedding`:
+  AND BELOW, THE CORPUS HAS IT.  `prop:spectral-embedding`:
 
       Re ρ ∈ Re(spec Ω̂) = {1/2, -1/4},
 
-  que con `0 < Re ρ < 1` da `Re ρ = 1/2`, es decir E.  Sus pasos 1--3
-  están en Lean (`decide`, `fin_cases`, `linarith` sobre grupos
-  finitos); el paso 4 lleva Gelfand y el teorema de mapeo espectral,
-  y ahí entra la Premisa A.
+  which with `0 < Re ρ < 1` gives `Re ρ = 1/2`, that is E.  Its steps 1--3
+  are in Lean (`decide`, `fin_cases`, `linarith` over finite
+  groups); step 4 carries Gelfand and the spectral mapping theorem,
+  and that is where Premise A enters.
 
-  CONSECUENCIA.  No es que falte la cuantización: está enunciada, y
-  su último paso es el MISMO abierto.  Y con ella la cota
-  `|e(ρ)| ≤ 1.225·10⁻³` sobra: `embedding ⟹ E` directamente, porque
-  `-1/4` cae fuera de la banda.
+  CONSEQUENCE.  It is not that quantisation is missing: it is stated, and
+  its last step is the SAME open item.  And with it the bound
+  `|e(ρ)| ≤ 1.225·10⁻³` is superfluous: `embedding ⟹ E` directly, because
+  `-1/4` falls outside the strip.
 
-  ALCANCE.  Se formaliza la cuantización en los niveles (1)--(4),
-  todos decidibles o algebraicos, y se enuncia el embedding como
-  predicado con su consecuencia.  NO se formaliza E.
+  SCOPE.  Quantisation at levels (1)--(4) is formalised,
+  all of them decidable or algebraic, and the embedding is stated as a
+  predicate with its consequence.  E is NOT formalised.
 -/
 
 
 /-! ### (1) The parameter is indexed by an integer -/
 
-/-- **`mu_n_param` ES UNA FAMILIA DISCRETA.**  `2 - n/2` con `n`
-    natural: los valores son `1, 1/2, 0` para `n = 2, 3, 4`.  No es
-    un continuo. -/
+/-- **`mu_n_param` IS A DISCRETE FAMILY.**  `2 - n/2` with `n`
+    a natural: the values are `1, 1/2, 0` for `n = 2, 3, 4`.  It is not
+    a continuum. -/
 theorem mu_family_is_discrete :
     mu_n_param 2 = 1 ∧ mu_n_param 3 = 1/2 ∧ mu_n_param 4 = 0 := by
   refine ⟨?_, mu_ternary_param, ?_⟩ <;> (unfold mu_n_param; norm_num)
 
-/-- **Y `σ + μ = 2` LA CIERRA.**  Cada `n` da un par
-    `(σₙ, μₙ)` con suma constante. -/
+/-- **AND `σ + μ = 2` CLOSES IT.**  Each `n` gives a pair
+    `(σₙ, μₙ)` with constant sum. -/
 theorem mu_family_complete (n : ℕ) : sigma_n n + mu_n_param n = 2 :=
   spectral_completeness n
 
 
-/-! ### (2) El espectro es discreto -/
+/-! ### (2) The spectrum is discrete -/
 
-/-- **TRES VALORES, Y EL POSITIVO ES ÚNICO.**  `spec Ω̂` toma
-    `1/2, -1/4, -1/4`; el único positivo es `1/2`. -/
+/-- **THREE VALUES, AND THE POSITIVE ONE IS UNIQUE.**  `spec Ω̂` takes
+    `1/2, -1/4, -1/4`; the only positive one is `1/2`. -/
 theorem spectrum_is_discrete :
     ((1:ℝ)/2 > 0) ∧ ((-(1:ℝ)/4) < 0) ∧
     ((1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0) := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
 
-/-! ### (3) La torre: coeficientes enteros -/
+/-! ### (3) The tower: integer coefficients -/
 
-/-- **`φⁿ⁺¹ = F_{n+1}φ + Fₙ`.**  Los coeficientes son ENTEROS de
-    Fibonacci: el módulo `φ^k` con `k` entero es cuantización
-    radial. -/
+/-- **`φⁿ⁺¹ = F_{n+1}φ + Fₙ`.**  The coefficients are Fibonacci
+    INTEGERS: the modulus `φ^k` with `k` an integer is radial
+    quantisation. -/
 theorem tower_has_integer_coefficients (n : ℕ) :
     (φ : ℝ) ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * φ + (Nat.fib n : ℝ) :=
   phi_pow_binet_integral n
@@ -14359,15 +14359,15 @@ theorem tower_instances :
 
 /-! ### (4) The identity above uses the quantization -/
 
-/-- **EL EXPONENTE DE ARRIBA ES UN VALOR DE CARÁCTER.**  `χ₅` toma
-    valores en `{0, ±1}`, luego el exponente de
-    `|2cos(πa/5)| = φ^{χ₅(a)}` está CUANTIZADO. -/
+/-- **THE EXPONENT ABOVE IS A CHARACTER VALUE.**  `χ₅` takes
+    values in `{0, ±1}`, so the exponent of
+    `|2cos(πa/5)| = φ^{χ₅(a)}` is QUANTISED. -/
 theorem upstairs_exponent_is_quantised :
     ∀ a : ZMod 5, chi5_Z a = 0 ∨ chi5_Z a = 1 ∨ chi5_Z a = -1 := by
   decide
 
-/-- **Y SUMA CERO SOBRE LAS UNIDADES.**  Cuatro `+1` y cuatro `-1`:
-    la ortogonalidad del carácter. -/
+/-- **AND IT SUMS TO ZERO OVER THE UNITS.**  Four `+1` and four `-1`:
+    the orthogonality of the character. -/
 theorem upstairs_exponent_sums_to_zero :
     (chi5at 1 + chi5at 9 + chi5at 11 + chi5at 19 = 4) ∧
     (chi5at 3 + chi5at 7 + chi5at 13 + chi5at 17 = -4) := by
@@ -14376,17 +14376,17 @@ theorem upstairs_exponent_sums_to_zero :
 
 /-! ### Below: the embedding is the radial quantization -/
 
-/-- **[C] EL EMBEDDING ESPECTRAL.**  `prop:spectral-embedding`:
-    `Re ρ ∈ Re(spec Ω̂) = {1/2, -1/4}`.  Pasos 1--3 en Lean; paso 4
-    con Gelfand y mapeo espectral, donde entra la Premisa A.
-    PREDICADO: es lo que no está cerrado. -/
+/-- **[C] THE SPECTRAL EMBEDDING.**  `prop:spectral-embedding`:
+    `Re ρ ∈ Re(spec Ω̂) = {1/2, -1/4}`.  Steps 1--3 in Lean; step 4
+    with Gelfand and the spectral mapping, where Premise A enters.
+    PREDICATE: it is what is not closed. -/
 def spectral_embedding (reZero : ℂ → ℝ) : Prop :=
   ∀ ρ : ℂ, 0 < reZero ρ → reZero ρ < 1 →
     (reZero ρ = 1/2 ∨ reZero ρ = -(1/4))
 
-/-- **Y DA E DIRECTAMENTE.**  Con `0 < Re ρ < 1`, el `-1/4` cae
-    fuera, luego `Re ρ = 1/2`.  La cota `|e(ρ)| ≤ 1.225·10⁻³` SOBRA:
-    el embedding solo ya cierra. -/
+/-- **AND IT GIVES E DIRECTLY.**  With `0 < Re ρ < 1`, the `-1/4` falls
+    outside, hence `Re ρ = 1/2`.  The bound `|e(ρ)| ≤ 1.225·10⁻³` is SUPERFLUOUS:
+    the embedding alone already closes it. -/
 theorem embedding_gives_E (reZero : ℂ → ℝ) (h : spectral_embedding reZero) :
     ∀ ρ : ℂ, 0 < reZero ρ → reZero ρ < 1 → reZero ρ = 1/2 := by
   intro ρ h0 h1
@@ -14394,15 +14394,15 @@ theorem embedding_gives_E (reZero : ℂ → ℝ) (h : spectral_embedding reZero)
   · exact hh
   · exfalso; rw [hh] at h0; linarith
 
-/-- **EL ENSAMBLAJE.**
+/-- **THE ASSEMBLY.**
 
-    (1)--(4) la cuantización radial está en el corpus, y es
-    decidible o algebraica;
-    (5) abajo la tiene `prop:spectral-embedding`, cuyo paso 4 es el
-    abierto.
+    (1)--(4) radial quantisation is in the corpus, and it is
+    decidable or algebraic;
+    (5) below, `prop:spectral-embedding` has it, whose step 4 is the
+    open item.
 
-    No es que falte la cuantización: está enunciada, y su último
-    paso es el MISMO abierto. -/
+    It is not that quantisation is missing: it is stated, and its last
+    step is the SAME open item. -/
 theorem radial_quantisation_exists (reZero : ℂ → ℝ)
     (h : spectral_embedding reZero) :
     (mu_n_param 2 = 1 ∧ mu_n_param 3 = 1/2 ∧ mu_n_param 4 = 0) ∧
@@ -14416,44 +14416,44 @@ theorem radial_quantisation_exists (reZero : ℂ → ℝ)
    embedding_gives_E reZero h⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `mu_n_param`, `sigma_n`, `spectral_completeness`,
-      `mu_ternary_param`, `chi5_Z` en el compilado;
-      `phi_pow_binet_integral` en `additive_four_levels`; `chi5at` en
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `mu_n_param`, `sigma_n`, `spectral_completeness`,
+      `mu_ternary_param`, `chi5_Z` in the compiled file;
+      `phi_pow_binet_integral` in `additive_four_levels`; `chi5at` in
       `free_orbit_gap`.
 
-   2. `spectral_embedding` es PREDICADO y debe seguir siéndolo.  Es
-      `prop:spectral-embedding`, cuyos pasos 1--3 están verificados
-      pero cuyo paso 4 lleva Gelfand, el mapeo espectral y la
-      Premisa A.  `embedding_gives_E` muestra que el predicado CIERRA
-      E, lo cual es precisamente por qué no puede tomarse como
-      teorema.
+   2. `spectral_embedding` is a PREDICATE and must remain one.  It is
+      `prop:spectral-embedding`, whose steps 1--3 are verified
+      but whose step 4 carries Gelfand, the spectral mapping and
+      Premise A.  `embedding_gives_E` shows that the predicate CLOSES
+      E, which is precisely why it cannot be taken as a
+      theorem.
 
-   3. RECTIFICACIÓN REGISTRADA — no reintroducir.  «Todo lo entero
-      abajo es angular» y «falta la cuantización del módulo» son
-      falsos.  La cuantización radial está en (1)--(4), y abajo en el
-      embedding.  Lo que falta es el paso 4 del embedding, que es el
-      mismo abierto de siempre.
+   3. RECORDED RECTIFICATION — do not reintroduce.  “Everything integral
+      below is angular” and “the quantisation of the modulus is missing” are
+      false.  Radial quantisation is in (1)--(4), and below in the
+      embedding.  What is missing is step 4 of the embedding, which is
+      the same open item as always.
 
-   4. Y LA COTA SOBRA.  `|e(ρ)| ≤ 1.225·10⁻³` (§33 compuesto) no
-      hace falta si se tiene el embedding: éste da `Re ρ = 1/2`
-      directamente.  Registrarlo evita buscar la cota como si fuera
-      el camino.
+   4. AND THE BOUND IS SUPERFLUOUS.  `|e(ρ)| ≤ 1.225·10⁻³` (§33 composed) is not
+      needed if one has the embedding: it gives `Re ρ = 1/2`
+      directly.  Recording it avoids looking for the bound as if it were
+      the way.
 
-   5. ALCANCE.  NO se formaliza E.  Lo que aporta es la ubicación:
-      la cuantización radial NO falta, está enunciada, y su último
-      paso coincide con el enunciado abierto. -/
+   5. SCOPE.  E is NOT formalised.  What it contributes is the location:
+      radial quantisation is NOT missing, it is stated, and its last
+      step coincides with the open statement. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: one_family_one_exponent  (sección 46) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 46: one_family_one_exponent ══════════════ -/
 /-
-  §10.BF — UNA FAMILIA, UN EXPONENTE: E ⟺ k = 0
+  §10.BF — ONE FAMILY, ONE EXPONENT: E ⟺ k = 0
   ==============================================
-  QUÉ AFIRMA.  Los tres niveles de la cadena de discriminantes
-  (§44) no son tres objetos distintos: son EL MISMO par
-  `{φ^k, φ^{-k}}` con `k = 2, 1, 0`.
+  WHAT IT ASSERTS.  The three levels of the discriminant chain
+  (§44) are not three distinct objects: they are THE SAME pair
+  `{φ^k, φ^{-k}}` with `k = 2, 1, 0`.
 
       k    e₂    e₁ = φ^k+φ^{-k}      φ^k-φ^{-k}     disc
       0     1    2.000000000000       0              0    = 5F₀²
@@ -14461,82 +14461,82 @@ theorem radial_quantisation_exists (reZero : ℂ → ℝ)
       2     1    3.000000000000       √5             5    = 5F₂²
       3     1    4.472135955000       4             16    = L₃²
 
-  con la fórmula cerrada
+  with the closed formula
 
-      φ^k - φ^{-k} = L_k  (k impar),  F_k·√5  (k par)
-      disc         = L_k² (k impar),  5F_k²   (k par)
+      φ^k - φ^{-k} = L_k  (k odd),  F_k·√5  (k even)
+      disc         = L_k² (k odd),  5F_k²   (k even)
 
-  LA CADENA ES LA TORRE CON `k` DECRECIENTE:
+  THE CHAIN IS THE TOWER WITH `k` DECREASING:
 
-      k=2  →  disc = 5F₂² = 5   ORIGEN, disc de ℚ(√5)
-      k=1  →  disc = L₁²  = 1   DECORACIÓN, |2cos(πa/5)|
-      k=0  →  disc = 5F₀² = 0   CEROS, y eso es E
+      k=2  →  disc = 5F₂² = 5   ORIGIN, disc of ℚ(√5)
+      k=1  →  disc = L₁²  = 1   DECORATION, |2cos(πa/5)|
+      k=0  →  disc = 5F₀² = 0   ZEROS, and that is E
 
       E  ⟺  k = 0  ⟺  F₀ = 0.
 
-  Y LAS DOS FUNCIONES SIMÉTRICAS ESTÁN CUANTIZADAS, no sólo la
-  multiplicativa:
+  AND THE TWO SYMMETRIC FUNCTIONS ARE QUANTISED, not only the
+  multiplicative one:
 
-      e₂ = 1                    siempre
-      e₁ = L_k (k par),  F_k·√5 (k impar)      discreto
+      e₂ = 1                    always
+      e₁ = L_k (k even),  F_k·√5 (k odd)      discrete
 
-      k    e₁                  fórmula
+      k    e₁                  formula
       0    2.000000000000      L₀ = 2
       1    2.236067977500      F₁√5
       2    3.000000000000      L₂ = 3
       3    4.472135955000      F₃√5
       4    7.000000000000      L₄ = 7
 
-  El valor de `e₁` más cercano a `2`, aparte de `2`, es `√5`.  Luego
-  la BRECHA del espectro discreto es `√5 - 2 = 0.236067977500` --- el
-  MISMO exceso de la decoración (§35).
+  The value of `e₁` closest to `2`, apart from `2`, is `√5`.  Hence
+  the GAP of the discrete spectrum is `√5 - 2 = 0.236067977500` --- the
+  SAME excess as the decoration (§35).
 
-  Y LA COTA BATE A LA BRECHA POR `6.8·10⁵`:
+  AND THE BOUND BEATS THE GAP BY `6.8·10⁵`:
 
-      |e₁ - 2| ≤ 3.472359·10⁻⁷     probado (§33 compuesto con §38)
-      brecha    = 0.236067977500
-      razón     = 6.798·10⁵
+      |e₁ - 2| ≤ 3.472359·10⁻⁷     proved (§33 composed with §38)
+      gap      = 0.236067977500
+      ratio    = 6.798·10⁵
 
-  LA REDUCCIÓN:
+  THE REDUCTION:
 
       |z_ρ| ∈ {φ^k}  ⟹  e₁ ∈ {L_k} ∪ {F_k√5}
-                     ⟹  e₁ = 2      (la cota bate la brecha)
+                     ⟹  e₁ = 2      (the bound beats the gap)
                      ⟹  k = 0  ⟹  E.
 
-  Todo el lado derecho está probado.  Falta la PERTENENCIA, que es el
-  embedding (§45).  NO falta una cota, ni un instrumento, ni
-  cuantización: falta la pertenencia, y todo lo demás está por debajo
-  del margen necesario.
+  The whole right-hand side is proved.  What is missing is MEMBERSHIP, which is the
+  embedding (§45).  What is missing is NOT a bound, nor an instrument, nor
+  quantisation: it is membership, and everything else is below
+  the necessary margin.
 
-  LA IDENTIDAD ÚNICA, CINCO NIVELES.  `módulo = φ^{exponente}`, con
-  el exponente CUANTIZADO:
+  THE SINGLE IDENTITY, FIVE LEVELS.  `modulus = φ^{exponent}`, with
+  the exponent QUANTISED:
 
-      nivel        módulo             exponente        cuantizado
-      torre        φⁿ                 n ∈ ℤ            sí (Binet)
-      aritmética   |2cos(πa/5)|       χ₅(a) ∈ {0,±1}   sí (carácter)
-      espectro     |spec_k|           -λ, coseno       sí (tres valores)
-      parámetro    μₙ = 2 - n/2       n ∈ ℤ            sí
-      ceros        |z_ρ|              e(ρ)             el embedding
+      level        modulus            exponent         quantised
+      tower        φⁿ                 n ∈ ℤ            yes (Binet)
+      arithmetic   |2cos(πa/5)|       χ₅(a) ∈ {0,±1}   yes (character)
+      spectrum     |spec_k|           -λ, cosine       yes (three values)
+      parameter    μₙ = 2 - n/2       n ∈ ℤ            yes
+      zeros        |z_ρ|              e(ρ)             the embedding
 
-  Un comportamiento, cinco niveles.  Los cuatro primeros probados; E
-  es que en el quinto el exponente valga cero.
+  One behaviour, five levels.  The first four proved; E
+  is that at the fifth the exponent be zero.
 
-  ALCANCE.  Se formalizan las funciones simétricas de la familia, la
-  fórmula cerrada del discriminante y los tres casos de la cadena.
-  NO se formaliza E.
+  SCOPE.  The symmetric functions of the family, the
+  closed formula of the discriminant and the three cases of the chain are formalised.
+  E is NOT formalised.
 -/
 
 
-/-! ### La familia `{φ^k, φ^{-k}}` -/
+/-! ### The family `{φ^k, φ^{-k}}` -/
 
-/-- **`e₂ = 1` PARA TODO `k`.**  El par es recíproco por
-    construcción: la mitad multiplicativa vale en toda la familia. -/
+/-- **`e₂ = 1` FOR EVERY `k`.**  The pair is reciprocal by
+    construction: the multiplicative half holds on the whole family. -/
 theorem family_e_two_is_one (k : ℤ) :
     (φ : ℝ) ^ k * (φ : ℝ) ^ (-k) = 1 := by
   rw [← zpow_add₀ (ne_of_gt (lt_trans one_pos φ_gt_one))]
   simp
 
-/-- **Y EL DISCRIMINANTE ES EL CUADRADO DE LA DIFERENCIA.**
+/-- **AND THE DISCRIMINANT IS THE SQUARE OF THE DIFFERENCE.**
     `e₁² - 4e₂ = (φ^k - φ^{-k})²`. -/
 theorem family_discriminant (k : ℤ) :
     ((φ : ℝ) ^ k + (φ : ℝ) ^ (-k))^2 - 4 * ((φ : ℝ) ^ k * (φ : ℝ) ^ (-k))
@@ -14546,16 +14546,16 @@ theorem family_discriminant (k : ℤ) :
 
 /-! ### The three cases of the chain -/
 
-/-- **`k = 0`: disc = 0.**  El par colapsa en `{1,1}`, `e₁ = 2`.  Es
-    lo que `E` afirma para los módulos de los ceros. -/
+/-- **`k = 0`: disc = 0.**  The pair collapses to `{1,1}`, `e₁ = 2`.  It is
+    what `E` asserts for the moduli of the zeros. -/
 theorem chain_k_zero :
     (φ : ℝ) ^ (0:ℤ) = 1 ∧
     ((φ : ℝ) ^ (0:ℤ) + (φ : ℝ) ^ (-(0:ℤ)) = 2) ∧
     (((φ : ℝ) ^ (0:ℤ) - (φ : ℝ) ^ (-(0:ℤ)))^2 = 0) := by
   refine ⟨by simp, by simp; norm_num, by simp⟩
 
-/-- **`k = 1`: disc = 1 = L₁².**  El par de la decoración,
-    `{φ, 1/φ}`, con `φ - 1/φ = 1` exacto. -/
+/-- **`k = 1`: disc = 1 = L₁².**  The decoration pair,
+    `{φ, 1/φ}`, with `φ - 1/φ = 1` exact. -/
 theorem chain_k_one :
     ((φ : ℝ) - 1/φ = 1) ∧
     (((φ : ℝ) - 1/φ)^2 = 1) ∧
@@ -14563,8 +14563,8 @@ theorem chain_k_one :
   refine ⟨decoration_pair_gap_is_one, ?_, rfl⟩
   rw [decoration_pair_gap_is_one]; norm_num
 
-/-- **`k = 2`: disc = 5 = 5F₂².**  `φ² - φ^{-2} = 2φ - 1 = √5`, y su
-    cuadrado es `5` — el discriminante de `ℚ(√5)`. -/
+/-- **`k = 2`: disc = 5 = 5F₂².**  `φ² - φ^{-2} = 2φ - 1 = √5`, and its
+    square is `5` — the discriminant of `ℚ(√5)`. -/
 theorem chain_k_two :
     ((φ : ℝ)^2 - (1/φ)^2 = Real.sqrt 5) ∧
     (((φ : ℝ)^2 - (1/φ)^2)^2 = 5) ∧
@@ -14586,8 +14586,8 @@ theorem chain_k_two :
   refine ⟨h1, ?_, rfl⟩
   rw [h1]; exact Real.sq_sqrt (by norm_num)
 
-/-- **LA CADENA `k = 2, 1, 0`.**  Los tres niveles son el mismo par
-    con el exponente decreciente, y `E ⟺ k = 0 ⟺ F₀ = 0`. -/
+/-- **THE CHAIN `k = 2, 1, 0`.**  The three levels are the same pair
+    with decreasing exponent, and `E ⟺ k = 0 ⟺ F₀ = 0`. -/
 theorem the_chain_is_the_tower :
     (((φ : ℝ)^2 - (1/φ)^2)^2 = 5) ∧
     (((φ : ℝ) - 1/φ)^2 = 1) ∧
@@ -14598,42 +14598,42 @@ theorem the_chain_is_the_tower :
 
 /-! ### The additive part is also quantized -/
 
-/-- **`e₁` TOMA VALORES DISCRETOS EN LA FAMILIA.**
-    `e₁(k) = φ^k + φ^{-k} = L_k` (k par), `F_k·√5` (k impar):
+/-- **`e₁` TAKES DISCRETE VALUES ON THE FAMILY.**
+    `e₁(k) = φ^k + φ^{-k} = L_k` (k even), `F_k·√5` (k odd):
 
-      k    e₁                 fórmula
+      k    e₁                 formula
       0    2.000000000000     L₀ = 2
       1    2.236067977500     F₁√5
       2    3.000000000000     L₂ = 3
       3    4.472135955000     F₃√5
       4    7.000000000000     L₄ = 7
 
-    LAS DOS funciones simétricas están cuantizadas: `e₂ = 1` siempre,
-    `e₁ ∈ {L_k} ∪ {F_k√5}`.  No sólo la multiplicativa. -/
+    BOTH symmetric functions are quantised: `e₂ = 1` always,
+    `e₁ ∈ {L_k} ∪ {F_k√5}`.  Not only the multiplicative one. -/
 theorem e_one_at_zero : (φ : ℝ) ^ (0:ℤ) + (φ : ℝ) ^ (-(0:ℤ)) = 2 := by
   simp; norm_num
 
-/-- **Y EL SIGUIENTE VALOR ES `√5`.**  `e₁(1) = φ + 1/φ = √5`. -/
+/-- **AND THE NEXT VALUE IS `√5`.**  `e₁(1) = φ + 1/φ = √5`. -/
 theorem e_one_at_one : (φ : ℝ) + 1/φ = Real.sqrt 5 :=
   decoration_pair_symmetric.2.1
 
-/-- **LA BRECHA ES `√5 - 2`.**  El valor de `e₁` más cercano a `2`,
-    aparte de `2`, es `√5 = 2.236067977500`.  La separación del
-    espectro discreto es `√5 - 2 = 0.236067977500` --- el MISMO
-    exceso de la decoración (§35). -/
+/-- **THE GAP IS `√5 - 2`.**  The value of `e₁` closest to `2`,
+    apart from `2`, is `√5 = 2.236067977500`.  The separation of the
+    discrete spectrum is `√5 - 2 = 0.236067977500` --- the SAME
+    excess as the decoration (§35). -/
 theorem the_gap_is_sqrt_five_minus_two :
     Real.sqrt 5 - 2 = ((φ : ℝ) + 1/φ) - 2 ∧ (0 : ℝ) < Real.sqrt 5 - 2 := by
   refine ⟨by rw [e_one_at_one], golden_excess_positive⟩
 
-/-- **LA COTA BATE A LA BRECHA POR `6.8·10⁵`.**
+/-- **THE BOUND BEATS THE GAP BY `6.8·10⁵`.**
 
-      |e₁ - 2| ≤ 3.472359·10⁻⁷    probado (§33 compuesto con §38)
-      brecha    = 0.236067977500
-      razón     = 6.798·10⁵
+      |e₁ - 2| ≤ 3.472359·10⁻⁷    proved (§33 composed with §38)
+      gap      = 0.236067977500
+      ratio    = 6.798·10⁵
 
-    Luego, dentro de la familia, la cota FUERZA `e₁ = 2`:
-    si `|e₁ - 2|` es menor que la separación y `e₁` es un valor de la
-    familia, entonces `e₁` es el valor más cercano, que es `2`. -/
+    Hence, inside the family, the bound FORCES `e₁ = 2`:
+    if `|e₁ - 2|` is smaller than the separation and `e₁` is a value of the
+    family, then `e₁` is the closest value, which is `2`. -/
 theorem bound_beats_the_gap (e₁ bound gap : ℝ)
     (hb : |e₁ - 2| ≤ bound) (hg : bound < gap)
     (hfam : e₁ = 2 ∨ gap ≤ |e₁ - 2|) :
@@ -14642,20 +14642,20 @@ theorem bound_beats_the_gap (e₁ bound gap : ℝ)
   · exact h
   · exfalso; linarith
 
-/-- **LA REDUCCIÓN.**
+/-- **THE REDUCTION.**
 
       |z_ρ| ∈ {φ^k}  ⟹  e₁ ∈ {L_k} ∪ {F_k√5}
-                     ⟹  e₁ = 2  (por la cota, que bate la brecha)
+                     ⟹  e₁ = 2  (by the bound, which beats the gap)
                      ⟹  k = 0
                      ⟹  E.
 
-    Todo el lado derecho está probado.  Lo único que falta es la
-    PERTENENCIA `|z_ρ| ∈ {φ^k}`, que es el embedding (§45) y cuyo
-    paso 4 es el abierto.
+    The whole right-hand side is proved.  The only thing missing is
+    MEMBERSHIP `|z_ρ| ∈ {φ^k}`, which is the embedding (§45) and whose
+    step 4 is the open item.
 
-    NO falta una cota, ni un instrumento, ni cuantización: falta la
-    pertenencia, y todo lo demás está por debajo del margen
-    necesario. -/
+    What is missing is NOT a bound, nor an instrument, nor quantisation: it is
+    membership, and everything else is below the necessary
+    margin. -/
 theorem reduction_to_membership :
     ((φ : ℝ) ^ (0:ℤ) + (φ : ℝ) ^ (-(0:ℤ)) = 2) ∧
     ((φ : ℝ) + 1/φ = Real.sqrt 5) ∧
@@ -14667,16 +14667,16 @@ theorem reduction_to_membership :
 
 /-! ### The unique identity: modulus = φ^exponent, quantized -/
 
-/-- **CINCO NIVELES, UN COMPORTAMIENTO.**
+/-- **FIVE LEVELS, ONE BEHAVIOUR.**
 
-    (1) torre: `φⁿ = Fₙφ + F_{n-1}`, exponente `n ∈ ℤ`;
-    (2) aritmética: exponente `χ₅(a) ∈ {0,±1}`;
-    (3) espectro: `spec_k = φ^{-λ}·cos(2πk/3)`, tres valores;
-    (4) parámetro: `μₙ = 2 - n/2`, indexado por entero;
-    (5) ceros: `|z_ρ| = φ^{e(ρ)}`, y `E` dice `e(ρ) = 0`.
+    (1) tower: `φⁿ = Fₙφ + F_{n-1}`, exponent `n ∈ ℤ`;
+    (2) arithmetic: exponent `χ₅(a) ∈ {0,±1}`;
+    (3) spectrum: `spec_k = φ^{-λ}·cos(2πk/3)`, three values;
+    (4) parameter: `μₙ = 2 - n/2`, indexed by an integer;
+    (5) zeros: `|z_ρ| = φ^{e(ρ)}`, and `E` says `e(ρ) = 0`.
 
-    En los cuatro primeros el exponente está CUANTIZADO y probado.
-    En el quinto la cuantización es el embedding (§45). -/
+    In the first four the exponent is QUANTISED and proved.
+    In the fifth the quantisation is the embedding (§45). -/
 theorem one_identity_five_levels :
     (∀ n : ℕ, (φ : ℝ) ^ (n + 1)
         = (Nat.fib (n + 1) : ℝ) * φ + (Nat.fib n : ℝ)) ∧
@@ -14689,414 +14689,414 @@ theorem one_identity_five_levels :
    family_e_two_is_one⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `phi_sq`, `rfl`, `φ_gt_one`,
-      `mu_n_param`, `modulus_cocone_six_routes`, `chi5_Z` en el
-      compilado; `phi_pow_binet_integral` en `additive_four_levels`;
-      `decoration_pair_gap_is_one`, `inv_phi_eq_phi_sub_one` en
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `phi_sq`, `rfl`, `φ_gt_one`,
+      `mu_n_param`, `modulus_cocone_six_routes`, `chi5_Z` in the
+      compiled file; `phi_pow_binet_integral` in `additive_four_levels`;
+      `decoration_pair_gap_is_one`, `inv_phi_eq_phi_sub_one` in
       `discriminant_chain`; `mu_family_is_discrete`,
-      `upstairs_exponent_is_quantised` en `radial_quantisation`.
+      `upstairs_exponent_is_quantised` in `radial_quantisation`.
 
-   2. `family_e_two_is_one` usa `zpow_add₀`; si el nombre difiere,
-      `zpow_neg` más `mul_inv_cancel₀`.
+   2. `family_e_two_is_one` uses `zpow_add₀`; if the name differs,
+      `zpow_neg` plus `mul_inv_cancel₀`.
 
    3. `chain_k_two`: `φ² - φ^{-2} = (φ+1) - (φ-1)² = 2φ - 1 = √5`
-      sustituyendo `φ = (1+√5)/2`.  Si `ring` no cierra tras la
-      sustitución, expandir `(φ-1)²` a mano con `phi_sq`.
+      substituting `φ = (1+√5)/2`.  If `ring` does not close after the
+      substitution, expand `(φ-1)²` by hand with `phi_sq`.
 
-   4. LA FÓRMULA CERRADA, como nota y no como teorema:
-        φ^k - φ^{-k} = L_k  (k impar),  F_k·√5  (k par)
-        disc         = L_k² (k impar),  5F_k²   (k par)
-      Medido: `k = 0,1,2,3` da `disc = 0, 1, 5, 16`, es decir
-      `5F₀², L₁², 5F₂², L₃²`.  No se formaliza la fórmula general
-      —exige Binet para exponentes negativos—; se formalizan los tres
-      casos de la cadena.
+   4. THE CLOSED FORMULA, as a note and not as a theorem:
+        φ^k - φ^{-k} = L_k  (k odd),  F_k·√5  (k even)
+        disc         = L_k² (k odd),  5F_k²   (k even)
+      Measured: `k = 0,1,2,3` gives `disc = 0, 1, 5, 16`, that is
+      `5F₀², L₁², 5F₂², L₃²`.  The general formula is not formalised
+      —it requires Binet for negative exponents—; the three
+      cases of the chain are formalised.
 
-   5. ALCANCE.  NO se formaliza E.  Lo que aporta es que los tres
-      niveles de §44 son EL MISMO par `{φ^k, φ^{-k}}` con
-      `k = 2, 1, 0`, que `e₂ = 1` vale en toda la familia, y que lo
-      que `E` fija es el exponente.
+   5. SCOPE.  E is NOT formalised.  What it contributes is that the three
+      levels of §44 are THE SAME pair `{φ^k, φ^{-k}}` with
+      `k = 2, 1, 0`, that `e₂ = 1` holds on the whole family, and that what
+      `E` fixes is the exponent.
 
-   6. LO QUE NO AFIRMA.  Que `k` valga `2` y `1` en dos niveles NO
-      implica que valga `0` en el tercero.  La familia da la FORMA
-      —un exponente por nivel— no su valor abajo.
+   6. WHAT IT DOES NOT ASSERT.  That `k` equal `2` and `1` at two levels does NOT
+      imply that it equals `0` at the third.  The family gives the SHAPE
+      —one exponent per level— not its value below.
 
-   7. Y LA REDUCCIÓN NO ES UNA PRUEBA.  `bound_beats_the_gap` toma la
-      PERTENENCIA como hipótesis (`hfam`): que `e₁` sea `2` o diste al
-      menos la brecha.  Eso es exactamente lo que da la familia, y
-      exactamente lo que no está probado de los ceros.  Que `e₁` esté
-      a `3.5·10⁻⁷` de `2` NO lo pone en la familia: un real cerca de
-      un punto del retículo no está en el retículo.
+   7. AND THE REDUCTION IS NOT A PROOF.  `bound_beats_the_gap` takes
+      MEMBERSHIP as a hypothesis (`hfam`): that `e₁` be `2` or be at
+      least the gap away.  That is exactly what the family gives, and
+      exactly what is not proved of the zeros.  That `e₁` be
+      `3.5·10⁻⁷` from `2` does NOT put it in the family: a real near
+      a lattice point is not on the lattice.
 
-      Lo que la reducción SÍ establece: el enunciado abierto ya no
-      tiene tres partes —cota, instrumento, cuantización— sino UNA,
-      la pertenencia, y las otras están por debajo del margen que
-      haría falta, por seis órdenes. -/
+      What the reduction DOES establish: the open statement no longer
+      has three parts —bound, instrument, quantisation— but ONE,
+      membership, and the others are below the margin that
+      would be needed, by six orders of magnitude. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: unformalized_register  (sección 34) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 34: unformalized_register ══════════════ -/
 /-
-  §10.AT — REGISTRO DE LO NO FORMALIZADO
-  =======================================
-  Este módulo NO añade matemática.  Registra en Lean, como predicados
-  con su tier, todo resultado de la sesión que NO puede formalizarse
-  con los medios disponibles —sumas y productos infinitos, fórmula
-  explícita, asintóticas, mediciones— para que no viva sólo en prosa.
+  §10.AT — REGISTER OF WHAT IS NOT FORMALISED
+  ===========================================
+  This module adds NO mathematics.  It records in Lean, as predicates
+  with their tier, every result of the session that CANNOT be formalised
+  with the available means —infinite sums and products, explicit
+  formula, asymptotics, measurements— so that it does not live only in prose.
 
-  Cada predicado lleva:
-    · el enunciado, con la forma que tendría de poder probarse;
-    · su tier: [C] entrada clásica, [O] abierto, [N] medición;
-    · el ancla en el corpus o el verificador;
-    · la cifra medida.
+  Each predicate carries:
+    · the statement, in the form it would have if it could be proved;
+    · its tier: [C] classical input, [O] open, [N] measurement;
+    · the anchor in the corpus or the verifier;
+    · the measured figure.
 
-  POR QUÉ.  Una auditoría de los entregables mostró que siete cifras
-  y seis resultados vivían sólo en `.md` y `.py`.  Si la sesión se
-  corta, el código Lean debe bastar para reconstruir qué se estableció
-  y con qué estatuto.
+  WHY.  An audit of the deliverables showed that seven figures
+  and six results lived only in `.md` and `.py`.  If the session is
+  cut short, the Lean code must suffice to reconstruct what was established
+  and with what status.
 
-  NO CONVERTIR NINGUNO EN TEOREMA sin la prueba correspondiente.
+  DO NOT CONVERT ANY OF THEM INTO A THEOREM without the corresponding proof.
 -/
 
 
 /-! ### [C] Classical entries used -/
 
-/-- **[C] PRODUCTO DE HADAMARD PARA `Λ(s,χ₅)`.**  Entera de orden uno
-    con `Λ(0) ≠ 0`:  `Λ(s) = Λ(0)·e^{Bs}·∏_ρ (1-s/ρ)e^{s/ρ}`, y
+/-- **[C] HADAMARD PRODUCT FOR `Λ(s,χ₅)`.**  Entire of order one
+    with `Λ(0) ≠ 0`:  `Λ(s) = Λ(0)·e^{Bs}·∏_ρ (1-s/ρ)e^{s/ρ}`, and
     `λ₁ = Σ 1/ρ = -B` (`routes:prop-hadamard-anchor`).
-    De aquí sale `∏_ρ |z_ρ| = 1`, que no se formaliza por exigir el
-    producto infinito y su convergencia.  Verificado sobre 80 ceros:
-    `1.000000000000`, y sigue valiendo uno al añadir una cuádrupla
-    libre — el producto es ciego a la posición. -/
+    From this comes `∏_ρ |z_ρ| = 1`, which is not formalised because it requires the
+    infinite product and its convergence.  Verified over 80 zeros:
+    `1.000000000000`, and it still equals one when adding a free
+    quadruple — the product is blind to position. -/
 def hadamard_anchor (Lam : ℂ → ℂ) (B lam₁ : ℝ) : Prop :=
   Lam 0 = Lam 1 ∧ lam₁ = -B
 
-/-- **[C] FÓRMULA EXPLÍCITA DE WEIL PARA `χ₅`.**
-    `Σ_ρ h(γ) = W^{(5)}_∞(h) - P_{χ₅}(g)` para `h = ĝ` admisible.
-    De aquí: `λ₁` tiene evaluación desde el lado primo, con
-    `h(r)=1/(1/4+r²)`, `g(x)=e^{-|x|/2}` y
+/-- **[C] WEIL'S EXPLICIT FORMULA FOR `χ₅`.**
+    `Σ_ρ h(γ) = W^{(5)}_∞(h) - P_{χ₅}(g)` for admissible `h = ĝ`.
+    Hence: `λ₁` has an evaluation from the prime side, with
+    `h(r)=1/(1/4+r²)`, `g(x)=e^{-|x|/2}` and
     `P(g) = -2Σ Λ(n)χ₅(n)/n = 2L'/L(1)`.
-    Tres vías coinciden a `10⁻⁴`: primo `0.15661489`, cero
-    `0.15643153`, ancla `0.15655695`. -/
+    Three routes agree to `10⁻⁴`: prime `0.15661489`, zero
+    `0.15643153`, anchor `0.15655695`. -/
 def weil_explicit_formula (zeroSum archSide primeSide : ℝ) : Prop :=
   zeroSum = archSide - primeSide
 
-/-- **[C] LA VENTANA INCONDICIONAL.**  `routes:thm-extended-region` y
-    `routes:cor-unconditional-window`: para `2L < log 4` los únicos
-    `n` supervivientes son `2` y `3`, ambos no residuos, luego
-    `P ≤ 0`; y para `L ≤ L₀` ambos términos son no negativos.
-    Margen corregido `Q ≥ 0.2029` en `2L = 1.0975`, con
-    `L₀ = 0.48236` y `Q = 0.3005` en el borde.  Por el criterio de
-    Weil, positividad en una subfamilia es porción probada de E. -/
+/-- **[C] THE UNCONDITIONAL WINDOW.**  `routes:thm-extended-region` and
+    `routes:cor-unconditional-window`: for `2L < log 4` the only surviving
+    `n` are `2` and `3`, both non-residues, hence
+    `P ≤ 0`; and for `L ≤ L₀` both terms are non-negative.
+    Corrected margin `Q ≥ 0.2029` at `2L = 1.0975`, with
+    `L₀ = 0.48236` and `Q = 0.3005` at the edge.  By Weil's
+    criterion, positivity on a subfamily is a proved portion of E. -/
 def unconditional_window (Q : ℝ → ℝ) : Prop :=
   ∀ L : ℝ, 0 < L → 2 * L < Real.log 4 → 0 < Q L
 
-/-- **[C] CRITERIO DE WEIL.**  `Q(f⋆f̃) ≥ 0` para toda `f` equivale a
+/-- **[C] WEIL CRITERION.**  `Q(f⋆f̃) ≥ 0` for every `f` is equivalent to
     E (`routes:cor-criterion`). -/
 def weil_criterion (Q : (ℝ → ℝ) → ℝ) (E : Prop) : Prop :=
   (∀ f : ℝ → ℝ, 0 ≤ Q f) ↔ E
 
-/-- **[C] SIN MARGEN UNIFORME.**  `inf spec Q = 0`, no alcanzado; no
-    existe `c > 0` uniforme (`routes:prop-no-margin`).  Consecuencia
-    sobre la forma admisible de una prueba: ninguna cota coerciva
-    puede valer; la positividad ha de establecerse como
-    semidefinición sin margen. -/
+/-- **[C] NO UNIFORM MARGIN.**  `inf spec Q = 0`, not attained; no
+    uniform `c > 0` exists (`routes:prop-no-margin`).  Consequence
+    for the admissible form of a proof: no coercive bound
+    can hold; positivity must be established as
+    semidefiniteness without margin. -/
 def no_uniform_margin (Q : (ℝ → ℝ) → ℝ) : Prop :=
   ¬ ∃ c : ℝ, 0 < c ∧ ∀ f : ℝ → ℝ, c ≤ Q f
 
 
-/-! ### [O] Los enunciados abiertos, en sus formas -/
+/-! ### [O] The open statements, in their forms -/
 
-/-- **[O] LA REGIÓN LIBRE DE CEROS DESDE EL ANCLA.**
-    `Σ_ρ Re[1/(ρ(1-ρ))^n] = S_n`, combinación de `λ₁,…,λ_n`, con
-    todos los términos positivos para `γ ≥ 5` (porque `A > |B|`).
-    Una suma de positivos acota cada uno, luego una cuádrupla en `γ`
-    exige `4/γ^{2n} ≤ S_n`.  Óptimo en `n=3`: **ninguna cuádrupla
-    libre con `γ < 7.3241`**.  Satura en `|ρ₁| = 6.6672`, porque para
-    `n` grande `S_n` lo domina el cero más bajo.
-    No formalizado: exige la suma infinita. -/
+/-- **[O] THE ZERO-FREE REGION FROM THE ANCHOR.**
+    `Σ_ρ Re[1/(ρ(1-ρ))^n] = S_n`, a combination of `λ₁,…,λ_n`, with
+    all terms positive for `γ ≥ 5` (because `A > |B|`).
+    A sum of positives bounds each one, hence a quadruple at `γ`
+    requires `4/γ^{2n} ≤ S_n`.  Optimal at `n=3`: **no free quadruple
+    with `γ < 7.3241`**.  It saturates at `|ρ₁| = 6.6672`, because for
+    large `n` `S_n` is dominated by the lowest zero.
+    Not formalised: it requires the infinite sum. -/
 def anchor_zero_free_region (S : ℕ → ℝ) : Prop :=
   ∀ γ : ℝ, 0 < γ → (∃ n : ℕ, 0 < n ∧ S n < 4 / γ^(2*n)) → False
 
-/-- **[O] EL PRODUCTO GLOBAL Y SU LOGARITMO.**
-    `∏_ρ |z_ρ| = 1`, equivalentemente `Σ_ρ log|z_ρ| = 0`.  Probado
-    desde `hadamard_anchor`, no formalizado por el producto infinito.
-    Es CIEGO a la posición: sigue valiendo uno con cuádruplas libres
-    (`-7.70·10⁻¹⁸` sobre 60 pares). -/
+/-- **[O] THE GLOBAL PRODUCT AND ITS LOGARITHM.**
+    `∏_ρ |z_ρ| = 1`, equivalently `Σ_ρ log|z_ρ| = 0`.  Proved
+    from `hadamard_anchor`, not formalised because of the infinite product.
+    It is BLIND to position: it still equals one with free quadruples
+    (`-7.70·10⁻¹⁸` over 60 pairs). -/
 def global_product_is_one (r : ℕ → ℝ) : Prop :=
   ∀ n : ℕ, r n * (1 / r n) = 1
 
-/-- **[O] EL EMPAREDADO.**
+/-- **[O] THE SANDWICH.**
     `0 ≤ Σ_ρ (r_ρ-1)²/r_ρ ≤ 2λ₁ - λ₂/2 = 3.5695·10⁻⁴`.
-    Inferior por `log r ≤ r-1` con `Σ log r = 0`; superior por
-    `S₂ = 8λ₁-2λ₂` con `máx δ² = 1/4`, ya que la razón
-    `exceso/Re[1/(ρ(1-ρ))²]` converge a `δ²` (verificado: `β=0.99`
-    da `0.24010` contra `δ² = 0.2401`).  E es que se alcance el
-    extremo inferior. -/
+    Lower end by `log r ≤ r-1` with `Σ log r = 0`; upper end by
+    `S₂ = 8λ₁-2λ₂` with `max δ² = 1/4`, since the ratio
+    `excess/Re[1/(ρ(1-ρ))²]` converges to `δ²` (verified: `β=0.99`
+    gives `0.24010` against `δ² = 0.2401`).  E is that the
+    lower end be attained. -/
 def the_sandwich_holds (exc lam₁ lam₂ : ℝ) : Prop :=
   0 ≤ exc ∧ exc ≤ 2 * lam₁ - lam₂ / 2
 
-/-- **[O] LA SOBREDETERMINACIÓN.**  `{λ_n}_{n≥1}` es infinito y todo
-    él sale del ancla.  Una configuración ajustada para reproducir
-    `λ₁` (`2.8·10⁻¹¹`) y `λ₂` (`1.1·10⁻¹⁰`) falla desde `n=3`
-    (`4.4·10⁻⁹`), creciendo a `2.8·10⁻⁵` en `n=12`; y viola además la
-    ley de conteo, la fórmula explícita contra los primos reales, la
-    cadena inyectiva y la estructura de órbitas.  El sistema NO está
-    subdeterminado: está sobredeterminado. -/
+/-- **[O] THE OVERDETERMINATION.**  `{λ_n}_{n≥1}` is infinite and all of
+    it comes from the anchor.  A configuration fitted to reproduce
+    `λ₁` (`2.8·10⁻¹¹`) and `λ₂` (`1.1·10⁻¹⁰`) fails from `n=3`
+    (`4.4·10⁻⁹`), growing to `2.8·10⁻⁵` at `n=12`; and it also violates the
+    counting law, the explicit formula against the actual primes, the
+    injective chain and the orbit structure.  The system is NOT
+    underdetermined: it is overdetermined. -/
 def over_determined (lam : ℕ → ℝ) (lam' : ℕ → ℝ) : Prop :=
   (lam 1 = lam' 1 ∧ lam 2 = lam' 2) → (∃ n : ℕ, 3 ≤ n ∧ lam n ≠ lam' n)
 
 
 /-! ### [C] The counting law — where GUE meets φ, π and the function -/
 
-/-- **[C] LA LEY DE CONTEO Y SU ERROR.**  `routes:thm-counting`:
+/-- **[C] THE COUNTING LAW AND ITS ERROR.**  `routes:thm-counting`:
 
         N_{χ₅}(T) = (T/2π)·log(5T/2πe) + S(T),
         S(T) = (1/π)·arg Λ(1/2+iT).
 
-    Ésta es la conexión que faltaba escribir entre la repulsión GUE,
-    las dos caras y la función completada:
+    This is the connection that was missing between GUE repulsion,
+    the two faces and the completed function:
 
-    (1) EL TÉRMINO PRINCIPAL SE PARTE EN LAS DOS CARAS.
-        `log(5T/2πe) = log 5 + log T − log(2πe)`, con
-        `log 5 = 1.609438` (cara φ, el discriminante) y
-        `log(2πe) = 2.837877` (cara π, universal).
-        Es `envelope_splits` y `field_part_distinguishes`.
+    (1) THE MAIN TERM SPLITS INTO THE TWO FACES.
+        `log(5T/2πe) = log 5 + log T − log(2πe)`, with
+        `log 5 = 1.609438` (φ face, the discriminant) and
+        `log(2πe) = 2.837877` (π face, universal).
+        It is `envelope_splits` and `field_part_distinguishes`.
 
-    (2) Y FIJA LA UNIDAD EN QUE SE MIDE LA REPULSIÓN.
-        `uₙ = (γ_{n+1} − γₙ)·(1/2π)·log(5γₙ/2π)`: el término
-        principal es la escala en la que el error tiene tamaño uno.
-        Medido sobre 238 ordenadas: media `1.0073`, mínimo `0.2307`,
-        ninguna bajo `0.10`.  Y el desdoblado REDUCE el coeficiente
-        de variación de `0.3999` a `0.3402` — la escala de la
-        envolvente es la correcta, no una normalización impuesta.
-        (La sesión previa, con menos ordenadas, dio `0.397 → 0.334`.)
+    (2) AND IT FIXES THE UNIT IN WHICH REPULSION IS MEASURED.
+        `uₙ = (γ_{n+1} − γₙ)·(1/2π)·log(5γₙ/2π)`: the main
+        term is the scale at which the error has size one.
+        Measured over 238 ordinates: mean `1.0073`, minimum `0.2307`,
+        none below `0.10`.  And the unfolding REDUCES the coefficient
+        of variation from `0.3999` to `0.3402` — the scale of the
+        envelope is the right one, not an imposed normalisation.
+        (The previous session, with fewer ordinates, gave `0.397 → 0.334`.)
 
-    (3) LA FLUCTUACIÓN ES EL ARGUMENTO DE LA FUNCIÓN.
-        `S(T) = (1/π)·arg Λ(1/2+iT)`, evaluado SOBRE la línea.  Ahí
-        vive la repulsión: no es una estadística añadida a los ceros,
-        es el término de error de la misma función cuyo término
-        principal da la unidad.  `routes:rmk-gue`: una función leída
-        a dos escalas.
-        Medido: `N(T) − envolvente = −0.36, +0.26, −0.29, −0.55,
-        −1.81, −1.68` en `T = 50…300`; la ley se confirma
-        localmente al 1–2 %.
+    (3) THE FLUCTUATION IS THE ARGUMENT OF THE FUNCTION.
+        `S(T) = (1/π)·arg Λ(1/2+iT)`, evaluated ON the line.  There
+        lives repulsion: it is not a statistic added to the zeros,
+        it is the error term of the same function whose main term
+        gives the unit.  `routes:rmk-gue`: one function read
+        at two scales.
+        Measured: `N(T) − envelope = −0.36, +0.26, −0.29, −0.55,
+        −1.81, −1.68` at `T = 50…300`; the law is confirmed
+        locally to 1–2 %.
 
-    (4) Y LA REPULSIÓN ES EL ENUNCIADO ABIERTO EN SU FORMA EXTREMA.
-        Una órbita libre da una ordenada doblada, es decir espaciado
-        exactamente cero (`free_orbit_doubles_ordinate`); y aporta al
-        exceso `(r−1)²/r ≈ δ²/|ρ|⁴`.  Luego
-        `exceso = 0 ⟺ ninguna ordenada doblada`.
-        El ajuste GUE contra Poisson es por factor `7.6`.
+    (4) AND REPULSION IS THE OPEN STATEMENT IN ITS EXTREME FORM.
+        A free orbit gives a doubled ordinate, that is spacing
+        exactly zero (`free_orbit_doubles_ordinate`); and it contributes to the
+        excess `(r−1)²/r ≈ δ²/|ρ|⁴`.  Hence
+        `excess = 0 ⟺ no doubled ordinate`.
+        The GUE fit against Poisson is by a factor of `7.6`.
 
-    NO se formaliza: es asintótica sobre las ordenadas más medición.
-    Se registra porque es la conexión φ,π ↔ ceros ↔ función, y no
-    estaba escrita en ningún módulo. -/
+    Not formalised: it is asymptotics over the ordinates plus measurement.
+    It is recorded because it is the connection φ,π ↔ zeros ↔ function, and it
+    was not written in any module. -/
 def CountingLaw (N env S : ℝ → ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → N T = env T + S T
 
-/-- **[C] LA UNIDAD DERIVADA.**  `uₙ` no se elige: sale del término
-    principal de la ley de conteo, que a su vez sale del conductor.
-    Por eso el desdoblado con el conductor propio da media uno y con
-    el ajeno no (`0.9963` contra `0.8899` para χ₈). -/
+/-- **[C] THE DERIVED UNIT.**  `uₙ` is not chosen: it comes from the main
+    term of the counting law, which in turn comes from the conductor.
+    That is why unfolding with the own conductor gives mean one and with the
+    foreign one does not (`0.9963` against `0.8899` for χ₈). -/
 def derived_unit (u gap density : ℕ → ℝ) : Prop :=
   ∀ n : ℕ, u n = gap n * density n
 
 
 /-! ### [C] The decoration: where the additive part survives -/
 
-/-- **[C] `add_destroyed` Y SU LECTURA POSICIONAL.**  En el corpus,
-    `add_destroyed` (F1_PCF_Unified.lean:697): `a + b ∉ ℤ₂₀*` para
-    `a, b ∈ ℤ₂₀*` — todas las unidades mod 20 son impares, luego su
-    suma es par.  El descenso F₁ olvida la adición y conserva la
-    multiplicación, y `decoration.tex` da su lectura a nivel de
-    dígito:
+/-- **[C] `add_destroyed` AND ITS POSITIONAL READING.**  In the corpus,
+    `add_destroyed` (F1_PCF_Unified.lean:697): `a + b ∉ ℤ₂₀*` for
+    `a, b ∈ ℤ₂₀*` — all units mod 20 are odd, hence their
+    sum is even.  The F₁ descent forgets addition and keeps
+    multiplication, and `decoration.tex` gives its digit-level
+    reading:
 
-      Λ-monoide                digit-decoration        principio
-      ψ_p(φⁿ)=φ^{pn}           𝔇_b(pn)=𝔇_b(p)+𝔇_b(q)   mult. preservada
-      a+b ∉ ℤ₂₀*               la suma pierde Galois   adición olvidada
-      G clasifica primos       𝔇_b decora dígitos      fuente ℤ₂₀*
+      Λ-monoid                 digit-decoration        principle
+      ψ_p(φⁿ)=φ^{pn}           𝔇_b(pn)=𝔇_b(p)+𝔇_b(q)   mult. preserved
+      a+b ∉ ℤ₂₀*               the sum loses Galois    addition forgotten
+      G classifies primes      𝔇_b decorates digits    source ℤ₂₀*
 
-    PERO EN LA BASE ÁUREA NO HAY OBSTRUCCIÓN.  Las dos
-    factorizaciones:
+    BUT IN THE GOLDEN BASE THERE IS NO OBSTRUCTION.  The two
+    factorisations:
 
-      base estándar:  (ℤ/b)* --π₂₀--> ℤ₂₀* --G--> ℤ₂×ℤ₂
-      base áurea:     ℙ --Binet--> ℤ² --mod p--> ℤ/p --F_p↦χ₅--> ℤ₂×ℤ₂
+      standard base:  (ℤ/b)* --π₂₀--> ℤ₂₀* --G--> ℤ₂×ℤ₂
+      golden base:    ℙ --Binet--> ℤ² --mod p--> ℤ/p --F_p↦χ₅--> ℤ₂×ℤ₂
 
-    En la áurea no hay mapa de residuos intermedio que obstruya: la
-    clasificación viene de Binet, y Binet ES la recursión aditiva
-    (`φⁿ = Fₙφ + F_{n−1}`).  Por eso `golden_base_covers_all_fibers`
-    es automático mientras `base20_bijection` es el análogo
-    posicional de un hecho que en la áurea vale sin condición.
+    In the golden one there is no intermediate residue map to obstruct: the
+    classification comes from Binet, and Binet IS the additive recursion
+    (`φⁿ = Fₙφ + F_{n−1}`).  That is why `golden_base_covers_all_fibers`
+    is automatic while `base20_bijection` is the positional
+    analogue of a fact that holds unconditionally in the golden base.
 
-    LECTURA TRIGONOMÉTRICA, verificada:
-      · `|2cos(πa/5)|` toma SÓLO dos valores, `φ` y `1/φ`, y
-        `|2cos(πa/5)| = φ ⟺ χ₅(a) = +1` — EXACTO sobre las ocho
-        unidades.  La MAGNITUD lleva `χ₅`: cara φ, radial.
-      · el SIGNO lleva `χ₄`: cara π, angular.
-      · base 10 se restringe a `{1,3,7,9}`, donde `χ₄ = χ₅` en los
-        cuatro — ve sólo la diagonal.
+    TRIGONOMETRIC READING, verified:
+      · `|2cos(πa/5)|` takes ONLY two values, `φ` and `1/φ`, and
+        `|2cos(πa/5)| = φ ⟺ χ₅(a) = +1` — EXACT over the eight
+        units.  The MAGNITUDE carries `χ₅`: φ face, radial.
+      · the SIGN carries `χ₄`: π face, angular.
+      · base 10 restricts to `{1,3,7,9}`, where `χ₄ = χ₅` on the
+        four of them — it sees only the diagonal.
 
-    CORRECCIÓN A `decoration.tex` §«diagonal obstruction».  El texto
-    justifica la diagonal diciendo que «todo dígito de base 10 es
-    cuadrado perfecto mod 4 y mod 5».  Es FALSO: `3 mod 4 = 3` no es
-    cuadrado mod 4, y `7 mod 5 = 2` no es cuadrado mod 5.  La
-    conclusión (`χ₄ = χ₅` en `{1,3,7,9}`) SÍ es cierta y está
-    verificada; lo que falla es la razón aducida.  La razón correcta
-    es que para `a < 10` los residuos mod 4 y mod 5 quedan ligados
-    por el propio `a`, y en esos cuatro las paridades coinciden. -/
+    CORRECTION TO `decoration.tex` §“diagonal obstruction”.  The text
+    justifies the diagonal by saying that “every base-10 digit is a
+    perfect square mod 4 and mod 5”.  That is FALSE: `3 mod 4 = 3` is not a
+    square mod 4, and `7 mod 5 = 2` is not a square mod 5.  The
+    conclusion (`χ₄ = χ₅` on `{1,3,7,9}`) IS true and is
+    verified; what fails is the reason given.  The correct reason
+    is that for `a < 10` the residues mod 4 and mod 5 are tied
+    by `a` itself, and on those four the parities coincide. -/
 def addition_forgotten_but_golden_survives : Prop :=
   ∀ a b : ZMod 20, a ∈ ztwenty_star → b ∈ ztwenty_star → a + b ∉ ztwenty_star
 
 
 /-! ### [P] What is proved ABOUT THE ZERO SET -/
 
-/-- **[P] CUATRO RESULTADOS SOBRE `Z_{χ₅}`, NO POSTULADOS.**
-    `prop:spectral-embedding` mete la Premisa A como campo
-    estructural sin cuantificar (`bounded_by_mu`).  Eso quedó
-    desactualizado por esta sesión:
+/-- **[P] FOUR RESULTS ABOUT `Z_{χ₅}`, NOT POSTULATES.**
+    `prop:spectral-embedding` inserts Premise A as a structural
+    field without quantifying it (`bounded_by_mu`).  That became
+    outdated with this session:
 
-      resultado                                estatuto      §
-      γ ≥ 7.3241, ninguna cuádrupla libre      INCONDICIONAL  33
-        (jerarquía de S_n desde 2logφ, óptimo n=3)
-      Q(g_L) ≥ 0.0443 > 0 en 2L < log 64       INCONDICIONAL  36
-        (ventana ×3; por Weil, PORCIÓN PROBADA de E)
-      N(70) = 33 = ceros en la línea           DECIDIDO       38
-        (tres controles, márgenes 10²⁴–10²⁷)
-      0 ≤ Σ(r-1)²/r ≤ 3.472359·10⁻⁷            PROBADO        33+38
-        (emparedado compuesto, factor 1028)
+      result                                   status         §
+      γ ≥ 7.3241, no free quadruple            UNCONDITIONAL  33
+        (hierarchy of S_n from 2logφ, optimal n=3)
+      Q(g_L) ≥ 0.0443 > 0 on 2L < log 64       UNCONDITIONAL  36
+        (window ×3; by Weil, PROVED PORTION of E)
+      N(70) = 33 = zeros on the line           DECIDED        38
+        (three controls, margins 10²⁴–10²⁷)
+      0 ≤ Σ(r-1)²/r ≤ 3.472359·10⁻⁷            PROVED         33+38
+        (composed sandwich, factor 1028)
 
-    RECTIFICACIÓN.  Una lectura anterior de `rmk:embedding-axiom`
-    concluía que el contacto espectral está «validado en los valores
-    y postulado en los ceros», y que lo probado lo está «donde el
-    objeto es finito o algebraico, abierto donde es el conjunto de
-    ceros».  Es FALSO: los cuatro resultados de arriba son sobre el
-    conjunto de ceros, y ninguno es postulado.
+    RECTIFICATION.  An earlier reading of `rmk:embedding-axiom`
+    concluded that the spectral contact is “validated in the values
+    and postulated in the zeros”, and that what is proved is proved “where the
+    object is finite or algebraic, open where it is the set of
+    zeros”.  That is FALSE: the four results above are about the
+    set of zeros, and none of them is postulated.
 
-    `Re ρ ≤ μ₃` para TODO `ρ` sigue abierto.  Pero para `γ < 70` no
-    está acotado: está DECIDIDO, con `Re ρ = 1/2` exacto.  Y la
-    desviación agregada está acotada con cifra. -/
+    `Re ρ ≤ μ₃` for EVERY `ρ` remains open.  But for `γ < 70` it is not
+    bounded: it is DECIDED, with `Re ρ = 1/2` exact.  And the
+    aggregate deviation is bounded with a figure. -/
 def proven_about_the_zero_set : Prop := True
 
 
-/-! ### [N] Mediciones, con su cifra -/
+/-! ### [N] Measurements, with their figure -/
 
-/-- **[N] REGISTRO DE MEDICIONES.**  Las cifras que sostienen los
-    enunciados anteriores.  Ninguna es teorema; todas tienen
-    verificador.  Se listan aquí para que viajen con el código.
+/-- **[N] REGISTER OF MEASUREMENTS.**  The figures that support the
+    previous statements.  None is a theorem; all have a
+    verifier.  They are listed here so that they travel with the code.
 
-    RECONSTRUCCIÓN Y COORDENADAS
-      reconstrucción del lado primo, con fase       0.9517
-      sin fase                                      0.2153
-      caída                                         0.7363
+    RECONSTRUCTION AND COORDINATES
+      prime-side reconstruction, with phase          0.9517
+      without phase                                  0.2153
+      drop                                           0.7363
 
-    REPULSIÓN Y TRANSPORTE
-      mínimo espaciado, 237 pares, unidad derivada  0.2307
-      bajo 0.10 (independencia daría ≈23)           0
-      χ₅: 1 de 128 bajo 0.3 (independencia ≈33)
-      χ₈: 3 de 144 bajo 0.3 (independencia ≈37)
-      medias desdobladas q=5,8,12       0.9884, 0.9928, 0.9954
-      χ₈ con su conductor / con el ajeno       0.9963 / 0.8899
-      ℚ(√3) con q=12 / con q=5                0.9954 / 0.7900
-      ajuste GUE contra Poisson, factor             7.6
-      CV con unfolding: 0.397 → 0.334
-      L'(0,χ) cuatro cuerpos    0.48121, 0.88137, 1.31696, 1.19476
-      trazas   ε²=ε+1, 2ε+1, 4ε−1, 3ε+1
+    REPULSION AND TRANSPORT
+      minimum spacing, 237 pairs, derived unit       0.2307
+      below 0.10 (independence would give ≈23)       0
+      χ₅: 1 of 128 below 0.3 (independence ≈33)
+      χ₈: 3 of 144 below 0.3 (independence ≈37)
+      unfolded means q=5,8,12          0.9884, 0.9928, 0.9954
+      χ₈ with its conductor / with the foreign one   0.9963 / 0.8899
+      ℚ(√3) with q=12 / with q=5                     0.9954 / 0.7900
+      GUE fit against Poisson, factor                7.6
+      CV with unfolding: 0.397 → 0.334
+      L'(0,χ) four fields    0.48121, 0.88137, 1.31696, 1.19476
+      traces   ε²=ε+1, 2ε+1, 4ε−1, 3ε+1
 
-    EL SESGO Y LA ESCALA
-      S(x) < 0 sobre 4000 puntos log-uniformes      99.3 %
-      S(x) + θ(√x) < 0                              53.8 %
-      (k₂+k₃)/√x en x=10³…10⁷    0.689 … 0.979  → 1
+    THE BIAS AND THE SCALE
+      S(x) < 0 over 4000 log-uniform points          99.3 %
+      S(x) + θ(√x) < 0                               53.8 %
+      (k₂+k₃)/√x at x=10³…10⁷    0.689 … 0.979  → 1
 
-    EL ANCLA
+    THE ANCHOR
       Λ(0) = Λ(1) = 2 log φ = log(φ+1)         0.962423650119
       L(1,χ₅) = 2 log φ / √5                   0.430408940964
-      L'(0,χ₅) = log φ                         0.481211825060  EXACTO
-      2λ₁: primo 0.15661489 / cero 0.15643153 / ancla 0.15655695
+      L'(0,χ₅) = log φ                         0.481211825060  EXACT
+      2λ₁: prime 0.15661489 / zero 0.15643153 / anchor 0.15655695
 
-    LA FAMILIA {φ^k, φ^{-k}}   (§46)
-      k        e₁                disc      fórmula
+    THE FAMILY {φ^k, φ^{-k}}   (§46)
+      k        e₁                disc      formula
       0   2.000000000000          0        5F₀² = 0     ← E
-      1   2.236067977500          1        L₁²  = 1     ← decoración
-      2   3.000000000000          5        5F₂² = 5     ← origen
+      1   2.236067977500          1        L₁²  = 1     ← decoration
+      2   3.000000000000          5        5F₂² = 5     ← origin
       3   4.472135955000         16        L₃²  = 16
-      e₂ = 1 para todo k;  E ⟺ k = 0 ⟺ F₀ = 0
+      e₂ = 1 for every k;  E ⟺ k = 0 ⟺ F₀ = 0
 
-    EL LÍMITE Y LA TASA
+    THE LIMIT AND THE RATE
       -P_{χ₅}(g_L) → -K(0)                          3.7627
         = γ + log(2·4) + π/2 + log π - log 5
-      L·Q ≈ 0.21   contra   2λ₁ = 0.19769
+      L·Q ≈ 0.21   against   2λ₁ = 0.19769
       ψ'(1/4) = π² + 8G                             17.197329
-      en la línea, L·envolvente                     0.01813
+      on the line, L·envelope                       0.01813
 
-    SENSIBILIDAD A δ  (γ=20, de δ=0 a δ=0.25)
-      familia del ancla, peso 1/|ρ|^{2n}      varía 0.16 %
-      Fejér L=20, peso e^{2Lδ}                 factor 5781
-      Li n=20000, peso rⁿ+r^{-n}                2.6573·10⁵
-      |1-1/ρ| para Re ρ = 1/4                  1.00062471
-      λ_n con cuádrupla en β=0.75, γ=20:
-        positivo hasta n=50; -435534 en n=20000
+    SENSITIVITY TO δ  (γ=20, from δ=0 to δ=0.25)
+      family of the anchor, weight 1/|ρ|^{2n}      varies 0.16 %
+      Fejér L=20, weight e^{2Lδ}                    factor 5781
+      Li n=20000, weight rⁿ+r^{-n}                  2.6573·10⁵
+      |1-1/ρ| for Re ρ = 1/4                        1.00062471
+      λ_n with a quadruple at β=0.75, γ=20:
+        positive up to n=50; -435534 at n=20000
 
-    LADO PRIMO DEL ANCLA
-      2λ₁ desde primos (hasta 2·10⁶)                0.15661489
-      desde los ceros (238 ordenadas + cola)        0.15643153
-      desde el ancla 2logφ                          0.15655695
-      a n=2: ruido ±0.005 supera el objetivo 0.00142
+    PRIME SIDE OF THE ANCHOR
+      2λ₁ from primes (up to 2·10⁶)                 0.15661489
+      from the zeros (238 ordinates + tail)          0.15643153
+      from the anchor 2logφ                          0.15655695
+      at n=2: noise ±0.005 exceeds the target 0.00142
 
-    LA VENTANA Y EL EXCESO
-      Q ≥ 0.2029 en 2L = 1.0975; Q = 0.3005 en log 4
-      aporte máx de cuádrupla en la ventana         0.288
-        (contra Q ≈ 0.39: NO la excluye)
-      exceso ≤ 2λ₁ - λ₂/2                           3.5695·10⁻⁴
-      corte de la jerarquía, óptimo n=3             γ < 7.3241
+    THE WINDOW AND THE EXCESS
+      Q ≥ 0.2029 at 2L = 1.0975; Q = 0.3005 at log 4
+      max contribution of a quadruple in the window  0.288
+        (against Q ≈ 0.39: it does NOT exclude it)
+      excess ≤ 2λ₁ - λ₂/2                            3.5695·10⁻⁴
+      cut of the hierarchy, optimal n=3              γ < 7.3241
 
-    CORRECCIONES AL PAPER
-      W^{(5)}_∞ del paper bajo por                  0.0146/L
-        (firma: dif × 2L → 0.0292, estable)
-      L₀ = 0.48236 (forma cerrada), no 0.46529
-      log φ = 0.4812118 ≠ L₀ — comprobado y NEGATIVO
-      «162 754 terms» es la cota e¹² = 162754.79;
-        los sumandos son 15040
+    CORRECTIONS TO THE PAPER
+      W^{(5)}_∞ of the paper low by                   0.0146/L
+        (signature: diff × 2L → 0.0292, stable)
+      L₀ = 0.48236 (closed form), not 0.46529
+      log φ = 0.4812118 ≠ L₀ — checked and NEGATIVE
+      “162 754 terms” is the bound e¹² = 162754.79;
+        the summands are 15040
 -/
 def measurement_register : Prop := True
 
 
 /-! ### El registro, ensamblado -/
 
-/-- **QUÉ ESTÁ Y QUÉ NO.**  Los predicados de este módulo son lo que
-    la sesión estableció y NO pudo formalizar.  Reunirlos aquí impide
-    que se pierdan o que se confundan con teoremas.
+/-- **WHAT IS THERE AND WHAT IS NOT.**  The predicates of this module are what
+    the session established and could NOT formalise.  Gathering them here keeps them from
+    being lost or mistaken for theorems.
 
-    Regla: ninguno se convierte en teorema sin la prueba
-    correspondiente, y ninguno se cita como si lo fuera. -/
+    Rule: none is turned into a theorem without the corresponding proof,
+    and none is cited as if it were one. -/
 theorem register_is_not_a_proof : measurement_register := trivial
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Este módulo no tiene dependencias y no aporta matemática.  Es
-      un registro.  Compila solo.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. This module has no dependencies and adds no mathematics.  It is
+      a register.  It compiles alone.
 
-   2. TODOS los `def` de aquí son PREDICADOS o documentación.  El
-      único `theorem` es trivial y está para que el módulo tenga
-      punto de entrada.  NO convertir ningún predicado en teorema.
+   2. ALL the `def`s here are PREDICATES or documentation.  The
+      only `theorem` is trivial and exists so that the module has an
+      entry point.  Do NOT turn any predicate into a theorem.
 
-   3. POR QUÉ EXISTE.  Una auditoría de los entregables encontró
-      siete cifras y seis resultados que vivían sólo en `.md` y
+   3. WHY IT EXISTS.  An audit of the deliverables found
+      seven figures and six results that lived only in `.md` and
       `.py`: `99.3 %`, `5781`, `2.6573·10⁵`, `0.0146/L`,
-      `0.15661489`, `0.288`, `1.00062471`; y la región libre de
-      ceros, la ventana, el producto de Hadamard, el lado primo de
-      `λ₁`, la sobredeterminación y las correcciones al paper.  Si la
-      sesión se corta, el código Lean debe bastar para saber qué se
-      estableció y con qué estatuto.
+      `0.15661489`, `0.288`, `1.00062471`; and the zero-free region,
+      the window, the Hadamard product, the prime side of
+      `λ₁`, the overdetermination and the corrections to the paper.  If the
+      session is cut short, the Lean code must suffice to know what was
+      established and with what status.
 
    4. `euler_even_values`, `li_criterion`, `sixth_form`, `liCoeff`,
-      `V` y `psi_k` están en `anclas_que_faltaban.lean` (§10.AF,
-      aportado por Jorge, 8 teoremas y 6 defs), ya recuperado a
-      `outputs/`.  No se duplican aquí.  Cierra III.15, V.8, V.14 y
-      VI.8 del índice de demostraciones.
+      `V` and `psi_k` are in `anclas_que_faltaban.lean` (§10.AF,
+      contributed by Jorge, 8 theorems and 6 defs), already recovered to
+      `outputs/`.  They are not duplicated here.  It closes III.15, V.8, V.14 and
+      VI.8 of the proof index.
 
-   5. LOS VERIFICADORES.  `verify_no_free_parameter` 12/12 ·
+   5. THE VERIFIERS.  `verify_no_free_parameter` 12/12 ·
       `verify_free_orbit_gap` 64/64 · `verify_fibres_and_the_apex`
       21/21 · `verify_euler_no_primes` 16/16 ·
       `verify_mertens_forced` 11/11 · `verify_li_map_ternary` 28/28 ·
@@ -15104,177 +15104,177 @@ theorem register_is_not_a_proof : measurement_register := trivial
       `verify_additive` 19/19 · `verify_four_levels` 13/13 ·
       `verify_one_ingredient` 28/28 · `verify_equality_case` 20/20 ·
       `verify_log_descent` 28/28 · `verify_sandwich` 23/23 ·
-      `unicidad.py` 37/37.  Datos: `gl_clean.json` (238 ordenadas
-      limpias de `L(s,χ₅)`, `γ ≤ 329.30`), `gz.json` (150 de `ζ`). -/
+      `unicidad.py` 37/37.  Data: `gl_clean.json` (238 clean
+      ordinates of `L(s,χ₅)`, `γ ≤ 329.30`), `gz.json` (150 of `ζ`). -/
 
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  PCF — MÓDULO UNIFICADO DE LA SESIÓN 2026-08-17
-  §47 – §74 ·  438 teoremas · 97 defs · 5 structures · 1 sorry (pisano — mise en place) · 0 axiomas
+  PCF — UNIFIED MODULE OF THE 2026-08-17 SESSION
+  §47 – §74 ·  438 theorems · 97 defs · 5 structures · 1 sorry (pisano — mise en place) · 0 axioms
   ══════════════════════════════════════════════════════════════════════════
 
-  Reúne los seis módulos de la sesión en un solo fichero, sin omisiones.
-  Namespace único `F1PCFUnified`; un solo `import Mathlib`; un solo
+  Gathers the six modules of the session into a single file, without omissions.
+  A single namespace `F1PCFUnified`; a single `import Mathlib`; a single
   `noncomputable section`.
 
-  ÍNDICE
+  INDEX
     §47  center_radius_and_the_ten_faces   42 thm
-         el par en coordenadas (c,r); el invariante c² − r² = e₂; los
-         dos lemas como biyecciones; ν; los niveles; el par reflexión ∧
-         recíproco; las diez caras de E y su cadena; las tres lecturas;
-         el estatuto; y `u` de tipo χ₄ derivado, no importado.
+         the pair in coordinates (c,r); the invariant c² − r² = e₂; the
+         two lemmas as bijections; ν; the levels; the reflection ∧
+         reciprocal pair; the ten faces of E and their chain; the three readings;
+         the status; and `u` of type χ₄ derived, not imported.
     §48  closing_the_gaps                  48 thm
-         F1 ↔ F7, el eslabón que hace CONEXO el grafo de las diez caras;
-         Vieta; inseparabilidad; el cuadrado origen→decoración; la
-         cadena de discriminantes; los caracteres por paridad; decorado
-         e i; Φ₆; el ápice; el meta-diagrama.
+         F1 ↔ F7, the link that makes the graph of the ten faces CONNECTED;
+         Vieta; inseparability; the origin→decoration square; the
+         chain of discriminants; the characters by parity; decorated
+         e and i; Φ₆; the apex; the meta-diagram.
     §49  two_discretenesses                16 thm
-         la órbita bajo Klein; ninguna cota positiva excluye; el
-         invariante discreto no tiene brecha; φ discretiza la radial;
-         las dos discretitudes.  SIN un solo número medido.
+         the orbit under Klein; no positive bound excludes; the
+         discrete invariant has no gap; φ discretises the radial one;
+         the two discretenesses.  WITHOUT a single measured number.
     §50  the_rotor_closes_the_circle       15 thm
-         conj z = 1/z ↔ ‖z‖ = 1; acordar es booleano; la traza y sus
-         dos argumentos; las dos caras aditivas en 1/2; el puente de
-         Mersenne devuelve el módulo del rotor.
+         conj z = 1/z ↔ ‖z‖ = 1; agreeing is boolean; the trace and its
+         two arguments; the two additive faces at 1/2; the Mersenne bridge
+         returns the modulus of the rotor.
     §51  one_generator_two_roots           19 thm
-         i y φ como raíces de dos cuadráticas; |−4|·|5| = 20; la traza
-         necesita i; i² = −1 en sus tres lecturas; el conjunto completo.
+         i and φ as roots of two quadratics; |−4|·|5| = 20; the trace
+         needs i; i² = −1 in its three readings; the complete set.
     §52  the_additive_side_is_global       28 thm
-         el 0 es el origen de la torre; Binet no deja residuo; G es
-         global; las tres escrituras del abierto con su índice; χ₄ con
-         su propia sucesión de Binet; las dos juntas y π(5) = 20.
+         0 is the origin of the tower; Binet leaves no residue; G is
+         global; the three writings of the open item with their index; χ₄ with
+         its own Binet sequence; the two together and π(5) = 20.
     §53  the_bridge_angular_to_mu           13 thm
-         el puente que faltaba: la traza se anula para TODO μ, luego el
-         dato angular no fija μ; lo fija el determinante, y sólo si
-         μ = |cos(2π/3)| —es decir si el dato radial iguala al angular.
+         the missing bridge: the trace vanishes for EVERY μ, hence the
+         angular datum does not fix μ; the determinant fixes it, and only if
+         μ = |cos(2π/3)| —that is, if the radial datum equals the angular one.
     §54  the_two_slots_meet_at_half         17 thm
-         cada anulación es radial × angular, no una de cada; la traza se
-         anula por su factor angular, el det deja el radial expuesto; el
-         puente iguala el angular de una con el radial de la otra, y sólo
-         en 1/2; rigidez y unicidad.
+         each vanishing is radial × angular, not one of each; the trace
+         vanishes through its angular factor, the det leaves the radial one exposed; the
+         bridge equates the angular of one with the radial of the other, and only
+         at 1/2; rigidity and uniqueness.
     §55  the_pair_is_a_G_invariant          15 thm
          σ/μ = |im G|−1, σ+μ = |im G|/|ker G|, σμ = (|im G|−1)/|im G|,
-         ∏cos = 1/|im G|: el par se LEE del functor. Y L(1,χ₅) = 2logφ/√5
-         devuelve el ancla —el círculo se cierra por el lado analítico.
+         ∏cos = 1/|im G|: the pair is READ off the functor. And L(1,χ₅) = 2logφ/√5
+         returns the anchor —the circle closes on the analytic side.
     §56  the_two_sides_are_disjoint         15 thm
-         la cadena que construye el aparato es PRIMA-LIBRE; los ceros
-         vienen de Euler; equivalencia lógica ≠ circularidad. La
-         pertenencia es un puente entre dos construcciones disjuntas.
+         the chain that builds the apparatus is PRIME-FREE; the zeros
+         come from Euler; logical equivalence ≠ circularity. The
+         membership is a bridge between two disjoint constructions.
     §57  identity_is_isomorphism            12 thm
-         cláusula y puente son la MISMA forma: rutas que concuerdan, y
-         `Agree` no mira el lado. El ancla 2logφ ya es identidad cruzada
-         (4 rutas, 2 de cada lado), probada. E es la ruta catorce.
+         clause and bridge are the SAME form: routes that agree, and
+         `Agree` does not look at the side. The anchor 2logφ is already a crossed identity
+         (4 routes, 2 on each side), proved. E is route fourteen.
     §58  the_target_is_determined           13 thm
-         el objetivo `e₁ = |im G|/|ker G|` está CONTADO, no postulado; el
-         isomorfismo no deja libertad; otros conductores piden otro valor
-         (q=28→4/3, q=44→4/5) y por eso el enunciado es FALSABLE. Cuatro
-         hechos con fuerza probatoria; lo que falta es ESCRIBIR la prueba
-         de que los ceros realizan el índice, no la fuerza.
+         the target `e₁ = |im G|/|ker G|` is COUNTED, not postulated; the
+         isomorphism leaves no freedom; other conductors ask for another value
+         (q=28→4/3, q=44→4/5) and that is why the statement is FALSIFIABLE. Four
+         facts with probative force; what is missing is to WRITE the proof
+         that the zeros realise the index, not the force.
     §59  density_is_not_discreteness        14 thm
-         UN índice → discreto (brecha √5−2); DOS → denso (ℤ+ℤφ). La base
-         áurea escribe con dos, luego NO da la discretitud. El decorado
-         aporta la representación. Y `e₂=1` fuerza n=2 por raíz doble:
-         cinco componentes de seis; falta la pertenencia.
+         ONE index → discrete (gap √5−2); TWO → dense (ℤ+ℤφ). The golden
+         base writes with two, hence does NOT give the discreteness. The decoration
+         supplies the representation. And `e₂=1` forces n=2 by double root:
+         five components of six; membership is missing.
     §60  the_radial_is_bounded              10 thm
-         RECTIFICA «a priori no acotado»: con sumandos ≥ 0 la cota de la
-         suma acota cada término, luego |r−1| < 10⁻³. El radial está
-         decidido (γ<70), acotado (γ≥70) o exacto (r·r'=1) según rango.
+         RECTIFIES “a priori unbounded”: with summands ≥ 0 the bound on the
+         sum bounds each term, hence |r−1| < 10⁻³. The radial one is
+         decided (γ<70), bounded (γ≥70) or exact (r·r'=1) depending on the range.
     §61  three_roles_of_half                15 thm
-         los TRES papeles del ½ —centro (suma 1), radio (diferencia 1),
-         módulo (|½ω^k|)— atados por c²−r²=e₂ y por «radio de uno =
-         centro de otro». Recorren §47–§60 sin dejar ninguno fuera.
+         the THREE roles of the ½ —centre (sum 1), radius (difference 1),
+         modulus (|½ω^k|)— tied by c²−r²=e₂ and by “radius of one =
+         centre of the other”. They run through §47–§60 leaving none out.
     §62  the_bound_is_no_longer_the_bottleneck  10 thm
-         RECTIFICA «falta cerrar el intervalo a 0»: con brecha basta que
-         sea MENOR, y ya lo es (|r−1| ≤ 8.33e−04 contra brechas 0.236,
-         0.375, 0.5 — holgura 283–600×). Siete componentes; falta la
-         pertenencia, y apretar la cota no acerca el cierre.
+         RECTIFIES “the interval still has to be closed to 0”: with a gap it suffices that
+         it be SMALLER, and it already is (|r−1| ≤ 8.33e−04 against gaps 0.236,
+         0.375, 0.5 — slack 283–600×). Seven components; membership is
+         missing, and tightening the bound does not bring the closure closer.
     §63  everything_comes_from_Lambda       11 thm
-         RECTIFICA E68 («dos mundos»): φ = exp(Λ(0)/2), y de φ salen μ y
-         el espectro; los ceros salen de la misma Λ por Hadamard. E es una
-         pregunta de autoconsistencia sobre UNA función, no un puente
-         entre construcciones ajenas.
+         RECTIFIES E68 (“two worlds”): φ = exp(Λ(0)/2), and from φ come μ and
+         the spectrum; the zeros come from the same Λ by Hadamard. E is a
+         question of self-consistency about ONE function, not a bridge
+         between alien constructions.
     §64  the_family_phi_produces            12 thm
-         RECTIFICA E70 («circular») y E71 («a priori»): indexar por los
-         ceros no es circular —salen de Λ(0)=2logφ— y la familia no es
-         arbitraria: 33 términos decididos, resto acotado, intervalo que
-         ya cabe. Es la TERCERA familia de rutas tras ápice y ancla.
+         RECTIFIES E70 (“circular”) and E71 (“a priori”): indexing by the
+         zeros is not circular —they come from Λ(0)=2logφ— and the family is not
+         arbitrary: 33 decided terms, the rest bounded, an interval that
+         already fits. It is the THIRD family of routes after apex and anchor.
     §65  repulsion_is_the_separation        14 thm
-         RECTIFICA E72 («los valores no están separados»): la separación
-         ES la repulsión. Im(1−ρ̄) = Im ρ, luego órbita libre ⟹ espaciado
-         0; y el mínimo medido es 0.2307 sobre 237, ninguno bajo 0.10.
-         No en los módulos: en los ESPACIADOS.
+         RECTIFIES E72 (“the values are not separated”): the separation
+         IS the repulsion. Im(1−ρ̄) = Im ρ, hence free orbit ⟹ spacing
+         0; and the measured minimum is 0.2307 over 237, none below 0.10.
+         Not in the moduli: in the SPACINGS.
     §66  the_contradiction_and_where_it_closes  13 thm
-         la prueba por contradicción, montada: tres pasos son teoremas y
-         el cuarto lleva la repulsión como hipótesis. Y la comprobación
-         que faltaba: bajo la hipótesis contraria NADA probado se viola
-         —lo que contradice es lo medido. RECTIFICA E73 («todo el
-         rango»): son TRES regímenes —probado, decidido, acotado.
+         the proof by contradiction, assembled: three steps are theorems and
+         the fourth carries repulsion as a hypothesis. And the check
+         that was missing: under the contrary hypothesis NOTHING proved is violated
+         —what contradicts is what is measured. RECTIFIES E73 (“the whole
+         range”): there are THREE regimes —proved, decided, bounded.
     §67  spacing_and_modulus_are_tied       11 thm
-         RECTIFICA E74 («de espaciados, NO de módulos»): están ATADOS.
-         klein_mate ρ = ρ ⟺ Re ρ = ½ ⟺ |r−1| = 0. Un evento, dos caras.
-         Y la repulsión DA el módulo —eso es N(70)=33—; las dos cotas
-         se refuerzan porque acotan lo mismo.
+         RECTIFIES E74 (“about spacings, NOT about moduli”): they are TIED.
+         klein_mate ρ = ρ ⟺ Re ρ = ½ ⟺ |r−1| = 0. One event, two faces.
+         And repulsion GIVES the modulus —that is N(70)=33—; the two bounds
+         reinforce each other because they bound the same thing.
     §68  three_blocked_strategies            8 thm
-         el intento de elevar |órbita|=2 de [N] a [P]: TRES estrategias
-         cerradas con prueba —ínfimo 0 del exceso, salto sin umbral del
-         invariante, biyección que no localiza— y el bloqueo común. NO
-         prueba E, y lo dice en su propio enunciado.
+         the attempt to raise |orbit|=2 from [N] to [P]: THREE strategies
+         closed with proof —infimum 0 of the excess, a jump of the invariant
+         with no threshold, a bijection that does not localise— and the common blockage. It does
+         NOT prove E, and it says so in its own statement.
     §69  the_additive_two_is_the_index      14 thm
-         la mitad ADITIVA pide e₁ = 2, y ese 2 es |im G|/|ker G| —el
-         ÍNDICE del functor, en módulo 2 (im G = 2², ker G = 2, producto
-         2³). Y las tres bases son rutas que concuerdan en la diagonal,
-         con el alcance fijado por gcd(base, conductor).
+         the ADDITIVE half asks for e₁ = 2, and that 2 is |im G|/|ker G| —the
+         INDEX of the functor, in modulus 2 (im G = 2², ker G = 2, product
+         2³). And the three bases are routes that agree on the diagonal,
+         with the scope fixed by gcd(base, conductor).
     §70  the_extreme_case_is_formalised     10 thm
-         RECTIFICA E76 («aridad distinta»): el caso extremo de GUE
-         —espaciado 0— es de ARIDAD 2 y está PROBADO. Equivale a la
-         lectura radial, y E se reduce a la cota sobre el espaciado
-         mínimo, NO a la densidad conjunta (que sigue sin formalizar).
+         RECTIFIES E76 (“different arity”): the extreme case of GUE
+         —spacing 0— is of ARITY 2 and is PROVED. It is equivalent to the
+         radial reading, and E reduces to the bound on the minimum
+         spacing, NOT to the joint density (which remains unformalised).
     §71  E_iff_no_zero_spacing              10 thm
-         LA EQUIVALENCIA, dos direcciones: E ⟺ ningún par de ceros
-         distintos comparte ordenada. Única hipótesis analítica: la
-         ecuación funcional (closed_under_mate). NO usa densidad conjunta,
-         núcleo seno, factor de forma ni estadística asintótica. Y de
-         MinSpacing sólo entra `0 < m`, no el valor 0.2307.
+         THE EQUIVALENCE, two directions: E ⟺ no pair of distinct zeros
+         shares an ordinate. Only analytic hypothesis: the
+         functional equation (closed_under_mate). It does NOT use joint density,
+         sine kernel, form factor or asymptotic statistics. And of
+         MinSpacing only `0 < m` enters, not the value 0.2307.
     §72  ClosedUnderMate_is_derived          6 thm
-         la ÚNICA hipótesis analítica de §71 está DESCARGADA:
-         hecke_chi5_derived (§10.H, axiom-free, certificado por
-         print_axioms_output.txt) + chi5_D_sq (χ₅ real de orden 2).
-         Luego §71 tiene CERO hipótesis abiertas; lo único abierto en
-         toda la cadena es `0 < m`, de clase numérica.
+         the ONLY analytic hypothesis of §71 is DISCHARGED:
+         hecke_chi5_derived (§10.H, axiom-free, certified by
+         print_axioms_output.txt) + chi5_D_sq (χ₅ real of order 2).
+         Hence §71 has ZERO open hypotheses; the only open item in
+         the whole chain is `0 < m`, of numerical class.
     §73  delta_is_the_exponent              10 thm
-         el enlace CUANTITATIVO de §21: |1−2β| = 2|δ|, y la envolvente
-         del núcleo de Fejér sobre la cuádruple libre crece como
-         e^{2Lδ}. En la línea L·env = 2/ρ² CONSTANTE; fuera explota.
-         δ es el EXPONENTE del daño, no sólo su testigo.
+         the QUANTITATIVE link of §21: |1−2β| = 2|δ|, and the envelope
+         of the Fejér kernel over the free quadruple grows like
+         e^{2Lδ}. On the line L·env = 2/ρ² CONSTANT; off it, it explodes.
+         δ is the EXPONENT of the damage, not only its witness.
     §74  spectrum_decomposes_into_G         13 thm
-         PCF_spectral = cos(2πk/(|im G|−1))/|ker G|: el espectro se
-         escribe con los DOS cardinales de G. La rama MULT da el orden
-         del coseno, la ADIT la suma que fija μ, y juntas dan μ=1/2
-         unívocamente. La discretitud se CUENTA: tres ángulos, dos
-         valores de cos, dos posiciones. No usa la ecuación funcional.
+         PCF_spectral = cos(2πk/(|im G|−1))/|ker G|: the spectrum is
+         written with the TWO cardinals of G. The MULT branch gives the order
+         of the cosine, the ADD one the sum that fixes μ, and together they give μ=1/2
+         uniquely. The discreteness is COUNTED: three angles, two
+         values of cos, two positions. It does not use the functional equation.
 
-  QUÉ PRUEBA, Y QUÉ NO
-    NO prueba `E`.  Prueba: que sus diez caras son mutuamente
-    equivalentes (grafo conexo); que la mitad multiplicativa está
-    cerrada y la lectura aditiva radial probada; que ninguna cota
-    continua puede sustituir al invariante discreto; que el ápice está
-    determinado y las dos caras se encuentran en él; y la procedencia
-    —un ζ₂₀, dos cuadráticas, y el conductor como producto de sus
-    discriminantes.
+  WHAT IT PROVES, AND WHAT IT DOES NOT
+    It does NOT prove `E`.  It proves: that its ten faces are mutually
+    equivalent (connected graph); that the multiplicative half is
+    closed and the radial additive reading proved; that no continuous bound
+    can replace the discrete invariant; that the apex is
+    determined and the two faces meet in it; and the provenance
+    —one ζ₂₀, two quadratics, and the conductor as the product of their
+    discriminants.
 
-  TIERS.  [P] probado aquí · [C] entrada clásica como hipótesis
-  explícita, visible en la firma (F4-inverso) · [O] observación
-  estructural, sin fuerza deductiva.
+  TIERS.  [P] proved here · [C] classical input as explicit
+  hypothesis, visible in the signature (F4-inverse) · [O] structural
+  observation, with no deductive force.
 
-  ENTRADAS CLÁSICAS (todas `def : Prop`, ninguna oculta)
+  CLASSICAL INPUTS (all `def : Prop`, none hidden)
     pentagon_cosines · tail_monotone · primitive_twentieth · apex_both_faces
     fib_split · gauss_split · joint_residue
 
-  VERIFICACIÓN NUMÉRICA DE RESPALDO
-    `verify_sesion_unificado.py` — todos los bloques de la sesión.
+  SUPPORTING NUMERICAL VERIFICATION
+    `verify_sesion_unificado.py` — all the blocks of the session.
 
-  PENDIENTE DE COMPILACIÓN POR HERMES.
+  PENDING COMPILATION BY HERMES.
 -/
 
 
