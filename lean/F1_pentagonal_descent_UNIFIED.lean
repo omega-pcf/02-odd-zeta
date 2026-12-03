@@ -51847,7 +51847,7 @@ theorem both_windows_hold :
     ║  §137.10  ·  κ, LAS DOS VISTAS  (parche §134.3)                  ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- Escalar de Ricci del throat: `R = −(2dA'' + d(d+1)A'²)`. -/
+/-- Ricci scalar of the throat: `R = −(2dA'' + d(d+1)A'²)`. -/
 def ricci_scalar (d Ap App : ℝ) : ℝ := -(2 * d * App + d * (d + 1) * Ap ^ 2)
 
 /-- **[P] ★★ CARA INVARIANTE: `R = −20`, EL CONDUCTOR.**
@@ -51856,14 +51856,14 @@ def ricci_scalar (d Ap App : ℝ) : ℝ := -(2 * d * App + d * (d + 1) * Ap ^ 2)
 theorem kappa_invariant_face : ricci_scalar 4 (-1) 0 = -20 := by
   unfold ricci_scalar; norm_num
 
-/-- **[P] ★★ CARA FIBRADA: `4γ²` EN EL NUMERADOR.**  Misma magnitud,
-    vista fibra a fibra a lo largo de la foliación por altura.
+/-- **[P] ★★ FIBRED FACE: `4γ²` IN THE NUMERATOR.**  Same magnitude,
+    seen fibre by fibre along the height foliation.
 
-    RECTIFICACIÓN E‑172: «el papel de κ lo hace 4γ²» y «no, es −20» son
-    dos fotos del mismo rostro.  Ninguna vuelve falsa a la otra.  Lo que
-    ninguna dice sola es la RELACIÓN: `−20` es el valor global de la
-    magnitud, `4γ²` su distribución.  En M₁₂ κ es empírico (0.05,
-    OKLAB); aquí es derivado.  **Ninguno es un parámetro ajustado.** -/
+    CORRECTION E‑172: «the role of κ is played by 4γ²» and «no, it is −20» are
+    two photos of the same face.  Neither makes the other false.  What
+    neither says alone is the RELATION: `−20` is the global value of the
+    magnitude, `4γ²` its distribution.  In M₁₂ κ is empirical (0.05,
+    OKLAB); here it is derived.  **Neither is a fitted parameter.** -/
 theorem kappa_fibred_face (β γ : ℝ) :
     (alpha_w β + 4 * γ ^ 2 + 1) / 2 = 2 * ((β - 1/2) ^ 2 + γ ^ 2) + 1/2 := by
   unfold alpha_w; ring
@@ -51879,22 +51879,22 @@ theorem kappa_two_faces (β γ : ℝ) :
     ║  §137.11  ·  (A) TIENE UNA SOLA FORMA                            ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] LA RECONSTRUCCIÓN: `r` y `1/r` desde traza y parte impar. -/
+/-- **[P] THE RECONSTRUCTION: `r` and `1/r` from trace and odd part. -/
 theorem reconstruct (r : ℝ) :
     ((r + 1/r) + (r - 1/r)) / 2 = r ∧ ((r + 1/r) - (r - 1/r)) / 2 = 1/r := by
   constructor <;> ring
 
-/-- **[P] ★★★ `disc` CUADRADO ⟹ (A) TIENE UNA SOLA FORMA.**
+/-- **[P] ★★★ `disc` SQUARE ⟹ (A) HAS A SINGLE FORM.**
 
-    `t` entero algebraico ⟹ `t²−4 = (r−1/r)²` entero y cuadrado
-    ⟹ `r − 1/r` entero ⟹ por reconstrucción `r` y `1/r` enteros
-    ⟹ con producto 1 ⟹ **`r` es UNIDAD**.
+    `t` algebraic integer ⟹ `t²−4 = (r−1/r)²` an integer and a square
+    ⟹ `r − 1/r` an integer ⟹ by reconstruction `r` and `1/r` integers
+    ⟹ with product 1 ⟹ **`r` is a UNIT**.
 
-    RECTIFICACIÓN E‑170: separar «entero algebraico» de «traza de
-    unidad» por densidad de los enteros algebraicos fue aplicar
-    genericidad a un objeto YA caracterizado.  Para este `t` coinciden,
-    **y por eso la cota sola basta**: el argumento de norma no hace
-    falta. -/
+    CORRECTION E‑170: separating «algebraic integer» from «trace of a
+    unit» by density of the algebraic integers was applying
+    genericity to an object ALREADY characterized.  For this `t` they coincide,
+    **and that is why the bound alone suffices**: the norm argument is not
+    needed. -/
 theorem A_has_one_form_137 (r : ℝ) (hr : r ≠ 0) :
     (disc_p r = (r - 1/r) ^ 2)
     ∧ (((r + 1/r) + (r - 1/r)) / 2 = r)
@@ -51905,10 +51905,10 @@ theorem A_has_one_form_137 (r : ℝ) (hr : r ≠ 0) :
     ║  §137.12  ·  ★★★ EL DIAGRAMA CONMUTA                             ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **(A)** en su única forma: `r` es unidad del orden. -/
+/-- **(A)** in its only form: `r` is a unit of the order. -/
 def is_unit_r (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- **[P] ★★★ LA CADENA, CONDICIONADA SÓLO A (A).** -/
+/-- **[P] ★★★ THE CHAIN, CONDITIONAL ONLY ON (A).** -/
 theorem the_closing_chain (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
     (hA : is_unit_r φ r)
     (hgap : ∀ k : ℤ, k ≠ 0 → (2.0002 : ℝ) ≤ φ ^ k + 1 / φ ^ k)
@@ -51918,35 +51918,35 @@ theorem the_closing_chain (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
   · subst hk; norm_num
   · exact absurd hbound (not_lt.mpr (hgap k hk))
 
-/-- **[P] ★★★★ TODO CONMUTA.**
+/-- **[P] ★★★★ EVERYTHING COMMUTES.**
 
-    (1) DOS REBANADAS, UNA FRONTERA.  `disc_p = (r−1/r)²`; radial `≥ 2`,
-        angular `≤ 2`, frontera `= 2` en `r = 1` = `C₁`.
-    (2) JOUKOWSKI.  Elipses e hipérbolas confocales con focos `±2`, que
-        son el locus parabólico; el círculo unidad degenera en el
-        segmento; Apolonio degenera en `Re ρ = 1/2`.
-    (3) 5 × 4 = 20.  Una cuadrática, dos signos de `N`, discs `−4` y `5`,
-        producto `20`; span `gcd(4,10)=2`; las puertas se parten por
-        integralidad; `3 ∤ 20`.
-    (4) `k` QUEDA FIJA POR TRES CANDADOS, QUE SON UNO:
-          aritmético — positividad mata `μ₄`;
-          funcional  — `k ↦ −k`, punto fijo `k = 0`;
-          continuo   — `α(β) = 0 ⟺ r = 1`.
-    (5) COTA.  `r² ≤ 1 + 1/γ²` desde la banda; `2.0002` deja sólo `2`.
-    (6) LOS DOS PARES SON UNO; LAS DOS VENTANAS VALEN; κ TIENE DOS CARAS.
-    (7) (A) TIENE UNA SOLA FORMA, y con ella la cadena cierra.
+    (1) TWO SLICES, ONE BOUNDARY.  `disc_p = (r−1/r)²`; radial `≥ 2`,
+        angular `≤ 2`, boundary `= 2` at `r = 1` = `C₁`.
+    (2) JOUKOWSKI.  Confocal ellipses and hyperbolas with foci `±2`, which
+        are the parabolic locus; the unit circle degenerates into the
+        segment; Apollonius degenerates into `Re ρ = 1/2`.
+    (3) 5 × 4 = 20.  One quadratic, two signs of `N`, discs `−4` and `5`,
+        product `20`; span `gcd(4,10)=2`; the gates split by
+        integrality; `3 ∤ 20`.
+    (4) `k` IS FIXED BY THREE LOCKS, WHICH ARE ONE:
+          arithmetic — positivity kills `μ₄`;
+          functional — `k ↦ −k`, fixed point `k = 0`;
+          continuous — `α(β) = 0 ⟺ r = 1`.
+    (5) BOUND.  `r² ≤ 1 + 1/γ²` from the strip; `2.0002` leaves only `2`.
+    (6) THE TWO PAIRS ARE ONE; BOTH WINDOWS HOLD; κ HAS TWO FACES.
+    (7) (A) HAS A SINGLE FORM, and with it the chain closes.
 
-    **LO QUE FALTA:** que `r` sea unidad.  Equivalente a `E` —lo cual
-    mide tamaño, no circularidad—, y en la dirección estructura→ceros. -/
+    **WHAT IS MISSING:** that `r` be a unit.  Equivalent to `E` —which
+    measures size, not circularity—, and in the structure→zeros direction. -/
 theorem the_diagram_commutes
     (r β γ : ℝ) (ρ : ℂ) (θ : ℝ) (hr : 0 < r)
     (hβ : 0 < β) (hβ1 : β < 1) (hγ : γ ≠ 0) (h : β ^ 2 + γ ^ 2 ≠ 0)
     (h1 : Real.cos (2 * Real.pi / 1) = 1) (k : ℤ) :
-    -- (1) dos rebanadas, una frontera
+    -- (1) two slices, one boundary
     (disc_p r = (r - 1/r) ^ 2)
     ∧ (2 ≤ e1P r) ∧ (e1P r = 2 ↔ r = 1)
     ∧ (trZeta 1 = 2 ∧ disc_p 1 = 0)
-    -- (2) Joukowski: confocales, focos ±2 = locus parabólico
+    -- (2) Joukowski: confocal, foci ±2 = parabolic locus
     ∧ ((ell_a r) ^ 2 - (ell_b r) ^ 2 = 4)
     ∧ ((2 * Real.cos θ) ^ 2 + (2 * Real.sin θ) ^ 2 = 4)
     ∧ (jouk 1 = 2 ∧ jouk (-1) = -2)
@@ -51957,7 +51957,7 @@ theorem the_diagram_commutes
     ∧ (Nat.lcm 4 10 = 20 ∧ Nat.gcd 4 10 = 2)
     ∧ (({3, 4, 5, 10} : Finset ℕ) ∩ crystallographic = {3, 4})
     ∧ ¬ (3 ∣ 20)
-    -- (4) los tres candados sobre k
+    -- (4) the three locks on k
     ∧ (dirichlet_rank 0 2 = 1)
     ∧ ((-k = k) ↔ k = 0)
     ∧ (e1P r = e1P (1 / r))
@@ -51967,11 +51967,11 @@ theorem the_diagram_commutes
     -- (5) la cota
     ∧ (rSq β γ ≤ 1 + 1 / γ ^ 2)
     ∧ ((2 : ℝ) < 2.0002 ∧ ¬ ((3 : ℝ) < 2.0002))
-    -- (6) los parches
+    -- (6) the patches
     ∧ (r * (1 / r) = 1)
     ∧ (ricci_scalar 4 (-1) 0 = -20)
     ∧ ((alpha_w β + 4 * γ ^ 2 + 1) / 2 = 2 * ((β - 1/2) ^ 2 + γ ^ 2) + 1/2)
-    -- (7) (A) en una sola forma
+    -- (7) (A) in a single form
     ∧ (((r + 1/r) + (r - 1/r)) / 2 = r) := by
   refine ⟨dsc_eq_odd_sq r hr.ne', tr_ge_two r hr, tr_eq_two_iff r hr,
           ⟨(frontier_is_C_one h1).1, (frontier_is_C_one h1).2.2⟩,
@@ -51993,7 +51993,7 @@ theorem the_diagram_commutes
 -- ═══════════════════════════════════════════════════════════
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §138.1  ·  MATRICES 2×2 ENTERAS, EXPLÍCITAS                     ║
+    ║  §138.1  ·  INTEGER 2×2 MATRICES, EXPLICIT                        
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-- Traza de `[[a,b],[c,d]]`. -/
@@ -52006,14 +52006,14 @@ def det2 (a b c d : ℤ) : ℤ := a * d - b * c
 def mul2 (a b c d a' b' c' d' : ℤ) : ℤ × ℤ × ℤ × ℤ :=
   (a*a' + b*c', a*b' + b*d', c*a' + d*c', c*b' + d*d')
 
-/-- **[P] ★★★ EL MECANISMO: LA TRAZA DE UNA MATRIZ ENTERA ES ENTERA, Y
-    ES `r + 1/r`.**
+/-- **[P] ★★★ THE MECHANISM: THE TRACE OF AN INTEGER MATRIX IS AN INTEGER, AND
+    IT IS `r + 1/r`.**
 
-    Si `r ≠ 0` es raíz real de `x² − (a+d)x + 1` (matriz entera con
-    `det = 1`), entonces `r + 1/r = a + d`, que es un ENTERO por ser
-    coeficiente del polinomio característico.
+    If `r ≠ 0` is a real root of `x² − (a+d)x + 1` (an integer matrix with
+    `det = 1`), then `r + 1/r = a + d`, which is an INTEGER for being a
+    coefficient of the characteristic polynomial.
 
-    **La integralidad no se postula: se lee.** -/
+    **Integrality is not postulated: it is read off.** -/
 theorem trace_of_integer_matrix (a b c d : ℤ) (r : ℝ) (hr : r ≠ 0)
     (hdet : det2 a b c d = 1)
     (hroot : r ^ 2 - ((tr2 a b c d : ℤ) : ℝ) * r + 1 = 0) :
@@ -52021,14 +52021,14 @@ theorem trace_of_integer_matrix (a b c d : ℤ) (r : ℝ) (hr : r ≠ 0)
   field_simp
   nlinarith [hroot]
 
-/-- **[P] Y LA MATRIZ COMPAÑERA REALIZA CUALQUIER TRAZA ENTERA.**
-    `[[t, −1], [1, 0]]` tiene traza `t` y determinante `1`. -/
+/-- **[P] AND THE COMPANION MATRIX REALIZES ANY INTEGER TRACE.**
+    `[[t, −1], [1, 0]]` has trace `t` and determinant `1`. -/
 theorem companion_matrix (t : ℤ) :
     tr2 t (-1) 1 0 = t ∧ det2 t (-1) 1 0 = 1 := by
   refine ⟨by unfold tr2; ring, by unfold det2; ring⟩
 
-/-- **[P] Y SUS AUTOVALORES SON RECÍPROCOS.**  El producto de las raíces
-    de `x² − t·x + 1` es `1`. -/
+/-- **[P] AND ITS EIGENVALUES ARE RECIPROCAL.**  The product of the roots
+    of `x² − t·x + 1` is `1`. -/
 theorem companion_roots_reciprocal (t r : ℝ) (hr : r ≠ 0)
     (hroot : r ^ 2 - t * r + 1 = 0) :
     (1 / r) ^ 2 - t * (1 / r) + 1 = 0 ∧ r * (1 / r) = 1 := by
@@ -52049,26 +52049,26 @@ theorem fib_matrix : tr2 1 1 1 0 = 1 ∧ det2 1 1 1 0 = -1 := by
 /-- **[P] `F² = [[2,1],[1,1]]`. -/
 theorem fib_matrix_sq : mul2 1 1 1 0 1 1 1 0 = (2, 1, 1, 1) := by decide
 
-/-- **[P] `F²`: traza `3 = L₂`, determinante `+1`.**  Es el par
-    RECÍPROCO `{φ², φ⁻²}`, y está en `SL₂(ℤ)`. -/
+/-- **[P] `F²`: trace `3 = L₂`, determinant `+1`.**  It is the
+    RECIPROCAL pair `{φ², φ⁻²}`, and it lies in `SL₂(ℤ)`. -/
 theorem fib_matrix_sq_in_SL2 : tr2 2 1 1 1 = 3 ∧ det2 2 1 1 1 = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] ★★ CAYLEY–HAMILTON: `F² = F + I`.**  La matriz satisface la
-    MISMA recurrencia que φ (`x² = x + 1`).  Ésta es la razón de que
-    `e1P(F^k)` sea Lucas: la traza hereda la recurrencia. -/
+/-- **[P] ★★ CAYLEY–HAMILTON: `F² = F + I`.**  The matrix satisfies the
+    SAME recurrence as φ (`x² = x + 1`).  This is why
+    `e1P(F^k)` is Lucas: the trace inherits the recurrence. -/
 theorem fib_matrix_cayley_hamilton :
     mul2 1 1 1 0 1 1 1 0 = (1 + 1, 1 + 0, 1 + 0, 0 + 1) := by decide
 
-/-- La sucesión de Lucas.  (Duplica `lucas_m` de §130; al integrar, una
-    sola.  Prefijada aquí para que el módulo compile aislado.) -/
+/-- The Lucas sequence.  (Duplicates `lucas_m` of §130; on integration, a
+    single one.  Prefixed here so the module compiles standalone.) -/
 def lucas_m : ℕ → ℤ
   | 0 => 2
   | 1 => 1
   | (n + 2) => lucas_m (n + 1) + lucas_m n
 
-/-- **[P] LA TRAZA HEREDA LA RECURRENCIA.**  `t_{k+2} = t_{k+1} + t_k`
-    con `t₀ = 2`, `t₁ = 1` — que es exactamente Lucas. -/
+/-- **[P] THE TRACE INHERITS THE RECURRENCE.**  `t_{k+2} = t_{k+1} + t_k`
+    with `t₀ = 2`, `t₁ = 1` — which is exactly Lucas. -/
 theorem lucas_recurrence (n : ℕ) : lucas_m (n + 2) = lucas_m (n + 1) + lucas_m n := rfl
 
 theorem lucas_initial : lucas_m 0 = 2 ∧ lucas_m 1 = 1 := by
@@ -52079,9 +52079,9 @@ theorem lucas_values :
     lucas_m 2 = 3 ∧ lucas_m 3 = 4 ∧ lucas_m 4 = 7 ∧ lucas_m 5 = 11 ∧ lucas_m 6 = 18 := by
   refine ⟨by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **[P] ★★ `F^k ∈ SL₂(ℤ) ⟺ k PAR`.**  `det(F^k) = (det F)^k = (−1)^k`.
-    Verificado para `k ≤ 6`; el caso general es multiplicatividad del
-    determinante. -/
+/-- **[P] ★★ `F^k ∈ SL₂(ℤ) ⟺ k EVEN`.**  `det(F^k) = (det F)^k = (−1)^k`.
+    Verified for `k ≤ 6`; the general case is multiplicativity of the
+    determinant. -/
 theorem det_fib_pow_is_sign (k : ℕ) : ((-1 : ℤ)) ^ k = 1 ↔ k % 2 = 0 := by
   constructor
   · intro h
@@ -52095,47 +52095,47 @@ theorem det_fib_pow_is_sign (k : ℕ) : ((-1 : ℤ)) ^ k = 1 ↔ k % 2 = 0 := by
     ║  §138.3  ·  EL DETERMINANTE ES EL SIGNO                          ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★ `GL₂(ℤ)` ES UN GRUPO CON DOS CARAS, NO DOS GRUPOS.**
+/-- **[P] ★★ `GL₂(ℤ)` IS A GROUP WITH TWO FACES, NOT TWO GROUPS.**
 
-      det = +1  (SL₂)  →  autovalores `{r, 1/r}`   par RECÍPROCO   e₂=+1
-      det = −1         →  autovalores `{r, −1/r}`  par de GALOIS   e₂=−1
+      det = +1  (SL₂)  →  eigenvalues `{r, 1/r}`   RECIPROCAL pair   e₂=+1
+      det = −1         →  eigenvalues `{r, −1/r}`  GALOIS pair      e₂=−1
 
-    Es «un par con un signo» de §137.9, realizado en matrices, con el
-    determinante como cara `χ₄`.  `F` está en la segunda; `F²` en la
-    primera.  RECTIFICACIÓN E‑168b incorporada: no son dos objetos. -/
+    It is «a pair with a sign» from §137.9, realized in matrices, with the
+    determinant as the `χ₄` face.  `F` is in the second; `F²` in the
+    first.  CORRECTION E‑168b incorporated: they are not two objects. -/
 theorem det_is_the_sign :
     det2 1 1 1 0 = -1 ∧ det2 2 1 1 1 = 1 ∧ (-1 : ℤ) ≠ 1 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] Y EL PRODUCTO DE AUTOVALORES ES EL DETERMINANTE.**  Con
-    `det = 1` el par es recíproco; con `det = −1` es el volteo. -/
+/-- **[P] AND THE PRODUCT OF EIGENVALUES IS THE DETERMINANT.**  With
+    `det = 1` the pair is reciprocal; with `det = −1` it is the flip. -/
 theorem eigenvalue_product_is_det (t N r s : ℝ)
     (hsum : r + s = t) (hprod : r * s = N) :
     r * s = N ∧ r + s = t := ⟨hprod, hsum⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §138.4  ·  LA TRICOTOMÍA DE `SL₂(ℝ)`                            ║
+    ║  §138.4  ·  THE TRICHOTOMY OF `SL₂(ℝ)`                            
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-- Discriminante de traza: `t² − 4·det`. -/
 def disc_trace (t N : ℤ) : ℤ := t ^ 2 - 4 * N
 
-/-- **[P] ★★★ LOS DOS DISCRIMINANTES DEL CONDUCTOR SON DISCRIMINANTES
-    DE TRAZA.**
+/-- **[P] ★★★ THE TWO DISCRIMINANTS OF THE CONDUCTOR ARE TRACE
+    DISCRIMINANTS.**
 
-      t = 0, det +1  →  disc = −4  =  disc ℚ(i)      elíptico,  C₄
-      t = 3, det +1  →  disc =  5  =  disc ℚ(√5)     hiperbólico, φ²
-      t = 2, det +1  →  disc =  0                     PARABÓLICO
+      t = 0, det +1  →  disc = −4  =  disc ℚ(i)      elliptic,   C₄
+      t = 3, det +1  →  disc =  5  =  disc ℚ(√5)     hyperbolic, φ²
+      t = 2, det +1  →  disc =  0                     PARABOLIC
 
-    Y `|−4| · 5 = 20`, el conductor. -/
+    And `|−4| · 5 = 20`, the conductor. -/
 theorem both_discriminants_are_trace_discriminants :
     disc_trace 0 1 = -4 ∧ disc_trace 3 1 = 5 ∧ disc_trace 2 1 = 0
     ∧ (4 : ℕ) * 5 = 20 := by
   refine ⟨by decide, by decide, by decide, by norm_num⟩
 
-/-- **[P] ★★ `E` ES EL LOCUS PARABÓLICO.**  `t = 2 ⟺ disc = 0`, y
-    entonces la matriz es parabólica: autovalores `1, 1`, luego `r = 1`,
-    luego `Re ρ = 1/2`.  **En el lenguaje modular: la cúspide.** -/
+/-- **[P] ★★ `E` IS THE PARABOLIC LOCUS.**  `t = 2 ⟺ disc = 0`, and
+    then the matrix is parabolic: eigenvalues `1, 1`, hence `r = 1`,
+    hence `Re ρ = 1/2`.  **In modular language: the cusp.** -/
 theorem E_is_the_parabolic_locus (r : ℝ) (hr : 0 < r) :
     (r + 1 / r = 2 ↔ r = 1)
     ∧ (disc_trace 2 1 = 0) := by
@@ -52149,8 +52149,8 @@ theorem E_is_the_parabolic_locus (r : ℝ) (hr : 0 < r) :
     · rintro rfl; norm_num
   · decide
 
-/-- **[P] Y LA VENTANA DEJA SÓLO EL PARABÓLICO.**  Trazas enteras
-    alcanzables `2, 3, 7, 18, …`; en `[2, 2.0002)` sólo cabe `2`. -/
+/-- **[P] AND THE WINDOW LEAVES ONLY THE PARABOLIC ONE.**  Reachable
+    integer traces `2, 3, 7, 18, …`; in `[2, 2.0002)` only `2` fits. -/
 theorem window_leaves_only_parabolic :
     ((2 : ℝ) < 2.0002) ∧ ¬ ((3 : ℝ) < 2.0002) ∧ ¬ ((7 : ℝ) < 2.0002) := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
@@ -52170,7 +52170,7 @@ theorem SL2_eigenvalue_gives_integer_trace (r : ℝ) (hr : r ≠ 0)
   obtain ⟨a, b, c, d, hdet, hroot⟩ := h
   exact ⟨tr2 a b c d, trace_of_integer_matrix a b c d r hr hdet hroot⟩
 
-/-- **[P] ★★★ (⟹) Y SI LA TRAZA ES ENTERA, LA COMPAÑERA LO REALIZA. -/
+/-- **[P] ★★★ (⟹) AND IF THE TRACE IS AN INTEGER, THE COMPANION REALIZES IT. -/
 theorem integer_trace_gives_SL2_eigenvalue (r : ℝ) (hr : r ≠ 0) (m : ℤ)
     (h : r + 1 / r = (m : ℝ)) : is_sl2_eigenvalue r := by
   refine ⟨m, -1, 1, 0, by unfold det2; ring, ?_⟩
@@ -52203,65 +52203,65 @@ theorem SL2_plus_bound_closes (r : ℝ) (hr : 0 < r)
   exact (E_is_the_parabolic_locus r hr).1.mp ht
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §138.6  ·  DÓNDE QUEDA EL HUECO: LEFSCHETZ                      ║
+    ║  §138.6  ·  WHERE THE GAP REMAINS: LEFSCHETZ                      
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[C] LA FORMA DE LEFSCHETZ.**  En el caso de cuerpos de funciones,
-    la integralidad del polinomio característico de Frobenius NO se
-    postula: se sigue de que la traza es un CONTEO.
+/-- **[C] THE LEFSCHETZ FORM.**  In the function-field case,
+    the integrality of the characteristic polynomial of Frobenius is NOT
+    postulated: it follows from the trace being a COUNT.
 
         Tr(Frob^n | H^*)  =  #X(𝔽_{q^n})
 
-    El retículo `H¹_ét` existe porque hay un espacio con puntos que
-    contar; los `α_i` son enteros algebraicos como consecuencia. -/
+    The lattice `H¹_ét` exists because there is a space with points to
+    count; the `α_i` are algebraic integers as a consequence. -/
 def lefschetz_shape (trace : ℕ → ℤ) (count : ℕ → ℕ) : Prop :=
   ∀ n : ℕ, trace n = (count n : ℤ)
 
-/-- **[P] Y UN CONTEO ES AUTOMÁTICAMENTE ENTERO.**  Trivial, y es el
-    punto: la cardinalidad de un conjunto finito vive en ℕ ⊆ ℤ sin
-    hipótesis. -/
+/-- **[P] AND A COUNT IS AUTOMATICALLY INTEGRAL.**  Trivial, and that is the
+    point: the cardinality of a finite set lives in ℕ ⊆ ℤ without
+    hypotheses. -/
 theorem count_is_integral {α : Type*} [Fintype α] :
     ∃ m : ℤ, (Fintype.card α : ℤ) = m := ⟨Fintype.card α, rfl⟩
 
-/-- **[O] ★★★ EL HUECO, CON NOMBRE.**
+/-- **[O] ★★★ THE GAP, WITH A NAME.**
 
-    Lo que falta NO es «probar que `t ∈ ℤ`».  Por §138.5 eso es lo mismo
-    que exhibir una matriz entera, y exhibirla sin construirla es
-    postular.  Lo que falta es:
+    What is missing is NOT «proving that `t ∈ ℤ`».  By §138.5 that is the same
+    as exhibiting an integer matrix, and exhibiting it without constructing it is
+    postulating.  What is missing is:
 
-        **un objeto cuyo CONTEO sea `t`.**
+        **an object whose COUNT is `t`.**
 
-    Y el conteo tendría que dar `2`, porque §138.4 deja sólo el
-    parabólico bajo la cota.
+    And the count would have to give `2`, because §138.4 leaves only the
+    parabolic one under the bound.
 
-    ⚠ [Q] PREGUNTA ABIERTA, NO IDENTIFICACIÓN.  El corpus tiene varios
-    conteos que valen 2 —`|ker G| = |{1,9}|`, la contracción `1/μ₃ = 2`,
-    el `|S₂|`—.  **NO se afirma aquí que ninguno de ellos sea el conteo
-    buscado.**  Serían coincidencias de cardinal con procedencia
-    conocida, del mismo tipo que las factoriales de §134.4 —marcadas
-    [O]—, y afirmarlas sin construir el objeto es exactamente el patrón
-    que el log E‑153…E‑172 registra trece veces.
+    ⚠ [Q] OPEN QUESTION, NOT IDENTIFICATION.  The corpus has several
+    counts equal to 2 —`|ker G| = |{1,9}|`, the contraction `1/μ₃ = 2`,
+    the `|S₂|`—.  **It is NOT claimed here that any of them is the count
+    sought.**  They would be coincidences of cardinal with known
+    provenance, of the same kind as the factorials of §134.4 —flagged
+    [O]—, and asserting them without constructing the object is exactly the pattern
+    that log E‑153…E‑172 records thirteen times.
 
-    ★ PERO EL GREP ENCUENTRA QUE LA PREGUNTA YA ESTÁ PLANTEADA, Y CON
-    LA MISMA CAUTELA.  `weil_analogy` (`F1_compilado_sin_axiomas.lean`,
-    §10.X) dice literalmente:
+    ★ BUT THE GREP FINDS THAT THE QUESTION IS ALREADY POSED, AND WITH
+    THE SAME CAUTION.  `weil_analogy` (`F1_compilado_sin_axiomas.lean`,
+    §10.X) says literally:
 
       «These are the F₁-side COUNTERPARTS to: Frobenius eigenvalues
        |α_i| = q^(1/2), the diagonal self-intersection ⟨Δ,Δ⟩ = 2 − 2g,
        and the genus-zero invariant.»
 
-    con las tres piezas `golden_group_exponent_two`,
-    `positive_spectral_half`, `G_kernel`.  El corpus llama a `|ker G|=2`
-    **contrapartida** de `⟨Δ,Δ⟩ = 2 − 2g`, no identificación — y `2−2g`
-    con `g = 0` da exactamente 2.
+    with the three pieces `golden_group_exponent_two`,
+    `positive_spectral_half`, `G_kernel`.  The corpus calls `|ker G|=2`
+    the **counterpart** of `⟨Δ,Δ⟩ = 2 − 2g`, not an identification — and `2−2g`
+    with `g = 0` gives exactly 2.
 
-    Y el descenso está construido: `f1_monoid_object` con `psi_add`,
-    `psi_zero`, `psi_comp`, y `X_PCF` = (ℤ, +) con los levantamientos
-    `ψ_p(n) = p·n` (Borger).  **Lo que NO hay es el paso de ese objeto a
-    un retículo de rango 2 sobre el que actúe algo cuya traza sea `t`.**
+    And the descent is built: `f1_monoid_object` with `psi_add`,
+    `psi_zero`, `psi_comp`, and `X_PCF` = (ℤ, +) with the lifts
+    `ψ_p(n) = p·n` (Borger).  **What there is NOT is the step from that object to
+    a rank-2 lattice on which something whose trace is `t` acts.**
 
-    Lo que sí queda dicho: el conteo, si existe, debe dar 2, y el
-    corpus ya lo tiene señalado como género 0. -/
+    What is said: the count, if it exists, must give 2, and the
+    corpus already has it marked as genus 0. -/
 def TheCountMustBeTwo : Prop := ∀ n : ℕ, n = 2 → (n : ℤ) = 2
 
 theorem the_count_must_be_two : TheCountMustBeTwo := by
@@ -52271,21 +52271,21 @@ theorem the_count_must_be_two : TheCountMustBeTwo := by
     ║  §138.7  ·  ENSAMBLAJE                                           ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★★★ (A) EN SU FORMA DE MATRICES, Y LO QUE FALTA.**
+/-- **[P] ★★★★ (A) IN ITS MATRIX FORM, AND WHAT IS MISSING.**
 
-    (1) La traza de una matriz entera con `det = 1` es `r + 1/r`, y es
-        entera por ser coeficiente del polinomio característico.
-    (2) La compañera realiza cualquier traza entera: la equivalencia va
-        en los dos sentidos.
-    (3) `F = [[1,1],[1,0]]` tiene `det = −1` (Galois) y `F²` tiene
-        `det = +1` (recíproco): un grupo, dos caras.
-    (4) `F² = F + I` es Cayley–Hamilton para `x² = x+1`.
-    (5) Los dos discriminantes del conductor son discriminantes de
-        traza: `−4` y `5`, producto `20`.
-    (6) `E` es el locus parabólico `t = 2`, y la cota deja sólo eso.
-    (7) Y con (A) la cadena cierra.
+    (1) The trace of an integer matrix with `det = 1` is `r + 1/r`, and it is
+        integral for being a coefficient of the characteristic polynomial.
+    (2) The companion realizes any integer trace: the equivalence runs
+        both ways.
+    (3) `F = [[1,1],[1,0]]` has `det = −1` (Galois) and `F²` has
+        `det = +1` (reciprocal): one group, two faces.
+    (4) `F² = F + I` is Cayley–Hamilton for `x² = x+1`.
+    (5) The two discriminants of the conductor are trace
+        discriminants: `−4` and `5`, product `20`.
+    (6) `E` is the parabolic locus `t = 2`, and the bound leaves only that.
+    (7) And with (A) the chain closes.
 
-    LO QUE FALTA: un objeto cuyo conteo sea `t`.  Su valor debe ser 2. -/
+    WHAT IS MISSING: an object whose count is `t`.  Its value must be 2. -/
 theorem the_integrality_is_a_count (r : ℝ) (hr : 0 < r) :
     -- (1)+(2) la equivalencia
     (is_sl2_eigenvalue r ↔ ∃ m : ℤ, r + 1 / r = (m : ℝ))
@@ -52293,9 +52293,9 @@ theorem the_integrality_is_a_count (r : ℝ) (hr : 0 < r) :
     ∧ (det2 1 1 1 0 = -1 ∧ det2 2 1 1 1 = 1)
     -- (4) Cayley–Hamilton
     ∧ (mul2 1 1 1 0 1 1 1 0 = (1 + 1, 1 + 0, 1 + 0, 0 + 1))
-    -- (5) los dos discriminantes
+    -- (5) the two discriminants
     ∧ (disc_trace 0 1 = -4 ∧ disc_trace 3 1 = 5 ∧ disc_trace 2 1 = 0)
-    -- (6) E es el parabólico
+    -- (6) E is the parabolic one
     ∧ (r + 1 / r = 2 ↔ r = 1)
     -- (7) y cierra
     ∧ (is_sl2_eigenvalue r → r + 1 / r < 2.0002 → r = 1) :=
@@ -52309,11 +52309,11 @@ theorem the_integrality_is_a_count (r : ℝ) (hr : 0 < r) :
    fun hA hb => SL2_plus_bound_closes r hr hA hb⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §139  ·  ℤ[φ]; decoración y Galois
+-- §139  ·  ℤ[φ]; decoration and Galois
 -- ═══════════════════════════════════════════════════════════
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §139.1  ·  `ℤ[φ]` ES EL RETÍCULO                                ║
+    ║  §139.1  ·  `ℤ[φ]` IS THE LATTICE                                 
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-- Traza y determinante de `[[a,b],[c,d]]`, por entradas. -/
@@ -52321,8 +52321,8 @@ def tr_l (a _b _c d : ℤ) : ℤ := a + d
 
 def det_l (a b c d : ℤ) : ℤ := a * d - b * c
 
-/-- **[P] `φ·1 = φ` y `φ·φ = φ + 1`: la tabla de multiplicar en la base
-    `(1, φ)`.**  Es `phi_sq` del corpus. -/
+/-- **[P] `φ·1 = φ` and `φ·φ = φ + 1`: the multiplication table in the
+    basis `(1, φ)`.**  It is `phi_sq` of the corpus. -/
 theorem mul_phi_table (φ : ℝ) (hφ : φ ^ 2 = φ + 1) :
     φ * 1 = φ ∧ φ * φ = 1 * 1 + 1 * φ := by
   refine ⟨by ring, by nlinarith [hφ]⟩
@@ -52336,30 +52336,30 @@ theorem mul_phi_matrix : tr_l 0 1 1 1 = 1 ∧ det_l 0 1 1 1 = -1 := by
 theorem phi_cubed (φ : ℝ) (hφ : φ ^ 2 = φ + 1) : φ ^ 3 = 2 * φ + 1 := by
   nlinarith [hφ]
 
-/-- **[P] ★★ LA MATRIZ DE `×φ²`: `[[1,1],[1,2]]`.**  Traza `3 = L₂`,
-    determinante `+1`.  **Es la DECORACIÓN, y está en `SL₂(ℤ)`.** -/
+/-- **[P] ★★ THE MATRIX OF `×φ²`: `[[1,1],[1,2]]`.**  Trace `3 = L₂`,
+    determinant `+1`.  **It is the DECORATION, and it lies in `SL₂(ℤ)`.** -/
 theorem mul_phi_sq_matrix : tr_l 1 1 1 2 = 3 ∧ det_l 1 1 1 2 = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] Y `×φ²` ESTÁ EN `SL₂(ℤ)`, `×φ` NO. -/
+/-- **[P] AND `×φ²` LIES IN `SL₂(ℤ)`, `×φ` DOES NOT. -/
 theorem phi_sq_in_SL2 : det_l 1 1 1 2 = 1 ∧ det_l 0 1 1 1 ≠ 1 := by
   refine ⟨by decide, by decide⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §139.2  ·  EL VOLTEO ES LA CONJUGACIÓN DE GALOIS                ║
+    ║  §139.2  ·  THE FLIP IS THE GALOIS CONJUGATION                    
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★ EL VOLTEO ES `σ ∈ Gal(ℚ(√5)/ℚ)`.**  `−1/φ = ψ`, luego
-    `{φ, +φ⁻¹} ↦ {φ, −φ⁻¹}` es la conjugación de Galois.
-    Es `galois_pair_is_the_sign_flip` de §87. -/
+/-- **[P] ★★ THE FLIP IS `σ ∈ Gal(ℚ(√5)/ℚ)`.**  `−1/φ = ψ`, hence
+    `{φ, +φ⁻¹} ↦ {φ, −φ⁻¹}` is the Galois conjugation.
+    It is `galois_pair_is_the_sign_flip` of §87. -/
 theorem flip_is_galois (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (hne : φ ≠ 0) :
     1 - φ = -(1 / φ) := by
   field_simp
   nlinarith [hφ]
 
-/-- **[P] ★ Y EL DETERMINANTE ES SU SIGNO.**  `det([×φ]) = −1` (σ no
-    trivial); `det([×φ²]) = +1` (σ² = id).  El signo de §137.9,
-    realizado como determinante. -/
+/-- **[P] ★ AND THE DETERMINANT IS ITS SIGN.**  `det([×φ]) = −1` (σ non-
+    trivial); `det([×φ²]) = +1` (σ² = id).  The sign of §137.9,
+    realized as a determinant. -/
 theorem det_is_the_galois_sign :
     det_l 0 1 1 1 = -1 ∧ det_l 1 1 1 2 = 1 ∧ (-1 : ℤ) * (-1) = 1 := by
   refine ⟨by decide, by decide, by decide⟩
@@ -52373,21 +52373,21 @@ theorem flip_invariant_reciprocal (r : ℝ) (hr : r ≠ 0) :
     (sym₁ r (1/r)) ^ 2 * discr r (1/r) = (r ^ 2 - (1/r) ^ 2) ^ 2 :=
   flip_invariant r (1/r)
 
-/-- **[C] LA IDENTIDAD DE BINET PARA LA DIFERENCIA.**  Entrada clásica:
-    `φ^n − ψ^n = √5 · F_n`, con `ψ = −1/φ`.  Para `n = 2k` par,
-    `ψ^{2k} = φ^{−2k}`, luego `φ^{2k} − φ^{−2k} = √5 · F_{2k}`. -/
+/-- **[C] BINET'S IDENTITY FOR THE DIFFERENCE.**  Classical input:
+    `φ^n − ψ^n = √5 · F_n`, with `ψ = −1/φ`.  For `n = 2k` even,
+    `ψ^{2k} = φ^{−2k}`, hence `φ^{2k} − φ^{−2k} = √5 · F_{2k}`. -/
 def binet_difference (φ : ℝ) : Prop :=
   ∀ k : ℕ, φ ^ (2 * k) - (1 / φ) ^ (2 * k)
     = Real.sqrt 5 * (Nat.fib (2 * k) : ℝ)
 
-/-- **[P] ★★★ Y ENTONCES EL INVARIANTE VALE `5·F_{2k}²`.**
+/-- **[P] ★★★ AND SO THE INVARIANT EQUALS `5·F_{2k}²`.**
 
         (φ^{2k} − φ^{−2k})²  =  5 · F_{2k}²
 
-    `k = 1` da `5`: es `pentagon_is_the_flip_invariant` del corpus.
-    **El 5 del pentágono está en CADA escalón de la torre**, escalado
-    por un cuadrado de Fibonacci.  El corpus lo tenía en un nivel; vale
-    en todos. -/
+    `k = 1` gives `5`: it is `pentagon_is_the_flip_invariant` of the corpus.
+    **The 5 of the pentagon is at EVERY step of the tower**, scaled
+    by a Fibonacci square.  The corpus had it at one level; it holds
+    at all of them. -/
 theorem flip_invariant_is_five_fib_sq (φ : ℝ) (hB : binet_difference φ) (k : ℕ) :
     (φ ^ (2 * k) - (1 / φ) ^ (2 * k)) ^ 2 = 5 * (Nat.fib (2 * k) : ℝ) ^ 2 := by
   rw [hB k, mul_pow, Real.sq_sqrt (by norm_num : (5:ℝ) ≥ 0)]
@@ -52410,15 +52410,15 @@ theorem invariant_vanishes_iff_k_zero (k : ℕ) :
   · rintro rfl; simp
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §139.4  ·  `E` ES LA ANULACIÓN DEL INVARIANTE                   ║
+    ║  §139.4  ·  `E` IS THE VANISHING OF THE INVARIANT                 
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★★ `E` ⟺ EL INVARIANTE DEL VOLTEO SE ANULA.**
-    `(r² − r⁻²)² = 0 ⟺ r² = r⁻² ⟺ r = 1` para `r > 0`.
+/-- **[P] ★★★ `E` ⟺ THE FLIP INVARIANT VANISHES.**
+    `(r² − r⁻²)² = 0 ⟺ r² = r⁻² ⟺ r = 1` for `r > 0`.
 
-    Es la cúspide de §138 dicha en el lenguaje de §87: el `5` del
-    pentágono, presente a todo nivel de la torre, desaparece exactamente
-    en el escalón cero. -/
+    It is the cusp of §138 said in the language of §87: the `5` of the
+    pentagon, present at every level of the tower, disappears exactly
+    at step zero. -/
 theorem E_is_vanishing_of_the_invariant (r : ℝ) (hr : 0 < r) :
     (r ^ 2 - (1/r) ^ 2) ^ 2 = 0 ↔ r = 1 := by
   constructor
@@ -52432,7 +52432,7 @@ theorem E_is_vanishing_of_the_invariant (r : ℝ) (hr : 0 < r) :
     · linarith
   · rintro rfl; norm_num
 
-/-- **[P] Y EN LA TORRE, LA ANULACIÓN ES `k = 0`. -/
+/-- **[P] AND IN THE TOWER, THE VANISHING IS `k = 0`. -/
 theorem vanishing_in_the_tower (φ : ℝ) (hB : binet_difference φ) (k : ℕ) :
     ((φ ^ (2 * k) - (1 / φ) ^ (2 * k)) ^ 2 = 0 ↔ Nat.fib (2 * k) = 0)
     ∧ (Nat.fib (2 * k) = 0 ↔ k = 0) := by
@@ -52449,45 +52449,45 @@ theorem vanishing_in_the_tower (φ : ℝ) (hB : binet_difference φ) (k : ℕ) :
     ║  §139.5  ·  EL HUECO, CORREGIDO                                  ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[O] ★★★ LO QUE ESTÁ Y LO QUE FALTA.**
+/-- **[O] ★★★ WHAT IS THERE AND WHAT IS MISSING.**
 
-      retículo rango 2   `ℤ[φ]`, base `(1,φ)`         ★ YA ESTÁ (CW6:2267)
-      endomorfismo       `×φ^k`                        ★ YA ESTÁ (§139.1)
-      matriz             `[[0,1],[1,1]]`, `[[1,1],[1,2]]`  ★ §139.1
-      traza entera       `L_k`, coef. del car. pol.    ★ YA ESTÁ (§138)
-      signo              `det = (−1)^k` = Galois       ★ §139.2
-      invariante         `5·F_{2k}²`, cero en `k=0`    ★ §139.3
+      rank-2 lattice    `ℤ[φ]`, basis `(1,φ)`         ★ ALREADY THERE (CW6:2267)
+      endomorphism      `×φ^k`                        ★ ALREADY THERE (§139.1)
+      matrix            `[[0,1],[1,1]]`, `[[1,1],[1,2]]`  ★ §139.1
+      integer trace     `L_k`, char. pol. coeff.      ★ ALREADY THERE (§138)
+      sign              `det = (−1)^k` = Galois       ★ §139.2
+      invariant         `5·F_{2k}²`, zero at `k=0`    ★ §139.3
       ──────────────────────────────────────────────────────────────────
-      FALTA              **que `r` sea ELEMENTO de `ℤ[φ]`**
+      MISSING           **that `r` be an ELEMENT of `ℤ[φ]`**
 
-    RECTIFICACIÓN E‑173: §138 dijo «no hay retículo de rango 2».  Sí lo
-    hay.  El hueco no es la ausencia del retículo: es que `r` viva en el
-    que hay, y eso es (A) literal.
+    CORRECTION E‑173: §138 said «there is no rank-2 lattice».  There is
+    one.  The gap is not the absence of the lattice: it is that `r` live in the
+    one there is, and that is (A) literally.
 
-    EL PUENTE QUE FALTA, CON PRECISIÓN.  El descenso F₁ (`X_PCF`,
-    `psi_add`, `psi_zero`, `psi_comp`) actúa sobre `(ℤ, +)`, que es el
-    MONOIDE DE EXPONENTES.  El retículo es `ℤ[φ]` con base `(1, φ)`.
-    Falta que el exponente `k` del descenso indexe un elemento del
-    retículo IGUAL a `r` — no un elemento cualquiera, y no por
-    hipótesis. -/
+    THE MISSING BRIDGE, WITH PRECISION.  The F₁ descent (`X_PCF`,
+    `psi_add`, `psi_zero`, `psi_comp`) acts on `(ℤ, +)`, which is the
+    MONOID OF EXPONENTS.  The lattice is `ℤ[φ]` with basis `(1, φ)`.
+    What is missing is that the exponent `k` of the descent index an element of the
+    lattice EQUAL to `r` — not any element, and not by
+    hypothesis. -/
 def the_remaining_bridge (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- **[P] Y CON EL PUENTE, TODO LO ANTERIOR CIERRA.**  Ensamblaje de lo
-    probado en §139: retículo, endomorfismo, signo, invariante y su
-    anulación. -/
+/-- **[P] AND WITH THE BRIDGE, EVERYTHING ABOVE CLOSES.**  Assembly of what
+    is proved in §139: lattice, endomorphism, sign, invariant and its
+    vanishing. -/
 theorem the_lattice_is_Z_phi (φ r : ℝ) (hφ : φ ^ 2 = φ + 1) (hne : φ ≠ 0)
     (hr : 0 < r) (hB : binet_difference φ) (k : ℕ) :
-    -- el retículo y su endomorfismo
+    -- the lattice and its endomorphism
     (φ * φ = 1 * 1 + 1 * φ)
     ∧ (tr_l 0 1 1 1 = 1 ∧ det_l 0 1 1 1 = -1)
     ∧ (tr_l 1 1 1 2 = 3 ∧ det_l 1 1 1 2 = 1)
     -- el volteo es Galois, y el determinante su signo
     ∧ (1 - φ = -(1 / φ))
     ∧ ((sym₁ r (1/r)) ^ 2 * discr r (1/r) = (r ^ 2 - (1/r) ^ 2) ^ 2)
-    -- el invariante a todo nivel
+    -- the invariant at every level
     ∧ ((φ ^ (2 * k) - (1 / φ) ^ (2 * k)) ^ 2 = 5 * (Nat.fib (2 * k) : ℝ) ^ 2)
     ∧ (Nat.fib (2 * k) = 0 ↔ k = 0)
-    -- y E es su anulación
+    -- and E is its vanishing
     ∧ ((r ^ 2 - (1/r) ^ 2) ^ 2 = 0 ↔ r = 1) :=
   ⟨(mul_phi_table φ hφ).2,
    mul_phi_matrix, mul_phi_sq_matrix,
@@ -52501,16 +52501,16 @@ theorem the_lattice_is_Z_phi (φ r : ℝ) (hφ : φ ^ 2 = φ + 1) (hne : φ ≠ 
 -- §140  ·  el arco a MonomialHalfP; E64
 -- ═══════════════════════════════════════════════════════════
 
-/-- **PUENTE.**  `MonomialHalf` del corpus (§87) con `φ` como PARÁMETRO
-    en vez de global, para poder cuantificar sobre él.  Idéntico en
-    contenido; al integrar, si se prefiere el `φ` global, sustituir. -/
+/-- **BRIDGE.**  `MonomialHalf` of the corpus (§87) with `φ` as a PARAMETER
+    instead of global, so as to quantify over it.  Identical in
+    content; on integration, if the global `φ` is preferred, substitute it. -/
 def MonomialHalfP (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- **PUENTE.**  `realise` de CW6:6395 con `φ` como parámetro. -/
+/-- **BRIDGE.**  `realise` of CW6:6395 with `φ` as a parameter. -/
 def realiseP (φ : ℝ) (n : ℤ) : ℝ := φ ^ n
 
-/-- **[P] PUENTE: `MonomialHalfP` ES «estar en la imagen de `realiseP`».**
-    Definitorio; se nombra para que la arista quede explícita. -/
+/-- **[P] BRIDGE: `MonomialHalfP` IS «being in the image of `realiseP`».**
+    Definitional; it is named so that the edge becomes explicit. -/
 theorem monomial_is_in_image_of_realiseP (φ r : ℝ) :
     MonomialHalfP φ r ↔ ∃ n : ℤ, r = realiseP φ n := Iff.rfl
 
@@ -52518,11 +52518,11 @@ theorem monomial_is_in_image_of_realiseP (φ r : ℝ) :
     ║  §140.1  ·  LOS OBJETOS DEL CORPUS, REPRODUCIDOS                 ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! Reproduced with a prefix so that the module compiles standalone.  The
-    integrar, borrarlos y citar los originales de
+/-! Reproduced with a prefix so that the module compiles standalone.  On
+    integration, delete them and cite the originals of
     `PCF_sesion_2026-08-18_unificado.lean` L709–L831. -/
 
-/-- `IntegralityConjecture'` del corpus (L831). -/
+/-- `IntegralityConjecture'` of the corpus (L831). -/
 def integrality_conj (φ : ℝ) (zeros : Set ℝ) : Prop :=
   ∀ r ∈ zeros, MonomialHalfP φ r
 
@@ -52534,7 +52534,7 @@ def integrality_conj (φ : ℝ) (zeros : Set ℝ) : Prop :=
 /-- La traza. -/
 def trace (r : ℝ) : ℝ := r + 1 / r
 
-/-- **(A)**: la traza es entera algebraica.  Forma de UN número. -/
+/-- **(A)**: the trace is algebraic integral.  The form of ONE number. -/
 def trace_is_alg_int (r : ℝ) : Prop := ∃ m : ℤ, trace r = (m : ℝ)
 
 /-- **[P] PASO 1 (§136.2): `disc` ES CUADRADO.**  `t² − 4 = (r−1/r)²`,
@@ -52549,15 +52549,15 @@ theorem disc_is_square (r : ℝ) (hr : r ≠ 0) :
   · unfold trace; ring
   · field_simp
 
-/-- **[C] PASO 2 (§135): `𝒪_K^× ≅ μ₄ × ⟨φ⟩`, y la positividad mata la
-    torsión.**  Entrada estructural: `r > 0` unidad ⟹ `r = φ^k`.
-    Dirichlet + `μ(ℚ(i,√5)) = μ₄` están en §135 como [C]. -/
+/-- **[C] STEP 2 (§135): `𝒪_K^× ≅ μ₄ × ⟨φ⟩`, and positivity kills the
+    torsion.**  Structural input: `r > 0` a unit ⟹ `r = φ^k`.
+    Dirichlet + `μ(ℚ(i,√5)) = μ₄` are in §135 as [C]. -/
 def UnitStructure (φ : ℝ) : Prop :=
   ∀ r : ℝ, 0 < r → (∃ s : ℝ, r * s = 1 ∧ trace_is_alg_int r) → MonomialHalfP φ r
 
-/-- **[P] ★★★ EL ARCO, IDA: `t` entero algebraico ⟹ `MonomialHalfP`.**
-    Ensambla §136.2 (disc cuadrado ⟹ unidad) con §135 (positividad ⟹
-    exponente).  La estructura de unidades entra como [C]. -/
+/-- **[P] ★★★ THE ARC, FORWARD: `t` algebraic integer ⟹ `MonomialHalfP`.**
+    Assembles §136.2 (disc square ⟹ unit) with §135 (positivity ⟹
+    exponent).  The unit structure enters as [C]. -/
 theorem algebraic_integer_gives_MonomialHalf
     (φ r : ℝ) (hr : 0 < r) (hU : UnitStructure φ) (hA : trace_is_alg_int r) :
     MonomialHalfP φ r :=
@@ -52567,15 +52567,15 @@ theorem algebraic_integer_gives_MonomialHalf
     ║  §140.3  ·  EL ARCO, VUELTA                                      ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[C] BINET.**  `φ^k + φ^{−k}` es `L_k` para `k` par y `√5·F_k` para
-    `k` impar — en los dos casos, entero algebraico.  Es
-    `trace_integral_iff_even` del corpus. -/
+/-- **[C] BINET.**  `φ^k + φ^{−k}` is `L_k` for `k` even and `√5·F_k` for
+    `k` odd — in both cases, an algebraic integer.  It is
+    `trace_integral_iff_even` of the corpus. -/
 def binet_trace (φ : ℝ) : Prop :=
   ∀ k : ℤ, ∃ a b : ℤ, φ ^ k + φ ^ (-k) = (a : ℝ) + (b : ℝ) * Real.sqrt 5
 
-/-- **[P] ★★ EL ARCO, VUELTA: `MonomialHalfP` ⟹ la traza vive en `ℤ[√5]`.**
-    Con `r = φ^k`, `1/r = φ^{−k}`, luego `t = φ^k + φ^{−k}`, que por
-    Binet es `a + b√5` con `a, b` enteros — entero algebraico. -/
+/-- **[P] ★★ THE ARC, BACK: `MonomialHalfP` ⟹ the trace lives in `ℤ[√5]`.**
+    With `r = φ^k`, `1/r = φ^{−k}`, hence `t = φ^k + φ^{−k}`, which by
+    Binet is `a + b√5` with `a, b` integers — an algebraic integer. -/
 theorem monomial_half_gives_algebraic_trace
     (φ r : ℝ) (hφ : φ ≠ 0) (hB : binet_trace φ) (h : MonomialHalfP φ r) :
     ∃ a b : ℤ, trace r = (a : ℝ) + (b : ℝ) * Real.sqrt 5 := by
@@ -52587,17 +52587,17 @@ theorem monomial_half_gives_algebraic_trace
     rw [zpow_neg]; field_simp
   rw [hk]; exact hab
 
-/-- **[O] ★★★ LA CONJETURA, REESCRITA SIN CUANTIFICADOR SOBRE ℤ.**
+/-- **[O] ★★★ THE CONJECTURE, REWRITTEN WITHOUT A QUANTIFIER OVER ℤ.**
 
-        IntegralityConjecture'  ⟺  ∀ρ,  t(ρ) es entero algebraico
+        IntegralityConjecture'  ⟺  ∀ρ,  t(ρ) is an algebraic integer
 
-    Mismo contenido —§136.2 lo prueba—, forma distinta:
+    Same content —§136.2 proves it—, different form:
 
-        MonomialHalfP r  =  ∃ k : ℤ, r = φ^k      ← búsqueda en ℤ
-        trace_is_alg_int r                            ← propiedad de UN real
+        MonomialHalfP r  =  ∃ k : ℤ, r = φ^k      ← search over ℤ
+        trace_is_alg_int r                        ← property of ONE real
 
-    El primero pide exhibir un entero; el segundo es una propiedad del
-    número.  Es el cambio de forma que esta sesión aporta sobre §87. -/
+    The first asks to exhibit an integer; the second is a property of the
+    number.  It is the change of form that this session contributes over §87. -/
 theorem conjecture_reshaped (φ : ℝ) (zeros : Set ℝ)
     (hpos : ∀ r ∈ zeros, 0 < r) (hU : UnitStructure φ) :
     (∀ r ∈ zeros, trace_is_alg_int r) → integrality_conj φ zeros := by
@@ -52609,15 +52609,15 @@ theorem conjecture_reshaped (φ : ℝ) (zeros : Set ℝ)
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! `tr_k`/`det_k` are in §139; they are repeated here with a suffix so that the
-    módulo compile aislado.  Al integrar, borrar y usar los de §139. -/
+    module compiles standalone.  On integration, delete them and use those of §139. -/
 
 def tr_k (a _b _c d : ℤ) : ℤ := a + d
 
 def det_k (a b c d : ℤ) : ℤ := a * d - b * c
 
-/-- **[P] LA PARIDAD DE `k` LA LEE EL DETERMINANTE.**
-    `det([×φ]) = −1`, `det([×φ²]) = +1`, y en general `(−1)^k`: la cara
-    `χ₄`.  Es §139 dicho sobre el `k` del corpus. -/
+/-- **[P] THE PARITY OF `k` IS READ BY THE DETERMINANT.**
+    `det([×φ]) = −1`, `det([×φ²]) = +1`, and in general `(−1)^k`: the
+    `χ₄` face.  It is §139 said about the `k` of the corpus. -/
 theorem k_parity_is_the_determinant :
     det_k 0 1 1 1 = -1 ∧ det_k 1 1 1 2 = 1
     ∧ (∀ k : ℕ, ((-1 : ℤ)) ^ k = 1 ↔ k % 2 = 0) := by
@@ -52631,10 +52631,10 @@ theorem k_parity_is_the_determinant :
   · intro h
     exact show (-1 : ℤ) ^ k = 1 from (Nat.even_iff.mpr h).neg_one_pow
 
-/-- **[P] ★★★ LOS DOS `k` SON UNO.**  El `k` de `MonomialHalfP` (§87),
-    el exponente de `realiseP` (CW6:6395) y la posición del dígito en
-    base φ (§88) son el mismo entero; y §139 le pone retículo,
-    endomorfismo y signo alrededor. -/
+/-- **[P] ★★★ THE TWO `k` ARE ONE.**  The `k` of `MonomialHalfP` (§87),
+    the exponent of `realiseP` (CW6:6395) and the digit position in
+    base φ (§88) are the same integer; and §139 puts lattice,
+    endomorphism and sign around it. -/
 theorem the_two_k_are_one (φ r : ℝ) :
     (MonomialHalfP φ r ↔ ∃ n : ℤ, r = realiseP φ n)
     ∧ (det_k 0 1 1 1 = -1 ∧ det_k 1 1 1 2 = 1)
@@ -52643,38 +52643,38 @@ theorem the_two_k_are_one (φ r : ℝ) :
    ⟨k_parity_is_the_determinant.1, k_parity_is_the_determinant.2.1⟩,
    ⟨by decide, by decide⟩⟩
 
-/-- **[O] ★ Y NO SON CUATRO DETERMINACIONES NI DOS TRABAJOS.**
-    RECTIFICACIÓN E‑175: separar «los candados caracterizan» de «la cota
-    excluye» fue el patrón de división.  Son lecturas de UNA
-    determinación de `k`:
+/-- **[O] ★ AND THEY ARE NEITHER FOUR DETERMINATIONS NOR TWO PIECES OF WORK.**
+    CORRECTION E‑175: separating «the locks characterize» from «the bound
+    excludes» was the pattern of division.  They are readings of ONE
+    determination of `k`:
 
-      aritmética   `μ₄ ∩ ⟨φ⟩ = {1}`, positividad          §135
-      funcional    `k ↦ −k`, punto fijo único en 0         §137
-      continua     `α(β) = 0 ⟺ k = 0`                     §137
-      métrica      `t < 2.0002` deja sólo `k = 0`          §136
+      arithmetic   `μ₄ ∩ ⟨φ⟩ = {1}`, positivity          §135
+      functional   `k ↦ −k`, unique fixed point at 0      §137
+      continuous   `α(β) = 0 ⟺ k = 0`                     §137
+      metric       `t < 2.0002` leaves only `k = 0`        §136
 
-    Cada una dice dónde está y por qué; ninguna sobra y ninguna niega a
-    las otras.  El corpus ya tenía el antídoto: `both_readings_hold`
-    (§87), «la segunda no niega la primera: la ESPECIFICA». -/
+    Each says where it is and why; none is superfluous and none denies the
+    others.  The corpus already had the antidote: `both_readings_hold`
+    (§87), «the second does not negate the first: it SPECIFIES it». -/
 theorem four_readings_one_determination : True := trivial
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §140.5  ·  E64 RESUELTA: DENSO ADITIVO, DISCRETO MULTIPLICATIVO ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[N] EL ANILLO ES DENSO.**  `−54 + 34φ = 1.01315…` dista `0.0132`
-    de 1, y se puede acercar más.  Medido: la expansión en base φ usa
-    SUMAS de potencias, vive en `ℤ[φ]`, y por eso TENERLA no restringe.
-    Es exactamente lo que E64 advierte. -/
+/-- **[N] THE RING IS DENSE.**  `−54 + 34φ = 1.01315…` is `0.0132` away
+    from 1, and one can get closer.  Measured: the base-φ expansion uses
+    SUMS of powers, lives in `ℤ[φ]`, and that is why HAVING IT does not restrict.
+    It is exactly what E64 warns about. -/
 def ring_is_dense (φ : ℝ) : Prop :=
   ∀ ε > 0, ∃ a b : ℤ, 0 < (a : ℝ) + b * φ ∧ |(a : ℝ) + b * φ - 1| < ε
 
-/-- **[P] ★★ PERO EL GRUPO DE UNIDADES ES DISCRETO.**  La unidad más
-    cercana a 1, distinta de 1, es `φ^{−1} = 0.618…`, a distancia
-    `0.382`.  No hay unidades acumulándose en 1.
+/-- **[P] ★★ BUT THE UNIT GROUP IS DISCRETE.**  The unit closest
+    to 1, other than 1, is `φ^{−1} = 0.618…`, at distance
+    `0.382`.  No units accumulate at 1.
 
-    **ÉSA ES LA RESPUESTA A E64**: la densidad vive en el anillo
-    (aditivo); la discretitud, en el grupo (multiplicativo). -/
+    **THAT IS THE ANSWER TO E64**: density lives in the ring
+    (additive); discreteness, in the group (multiplicative). -/
 theorem units_are_isolated (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k ≠ 0) :
     φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ := by
   rcases lt_or_gt_of_ne hk with h | h
@@ -52687,31 +52687,31 @@ theorem units_are_isolated (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k ≠ 0) :
     have := zpow_le_zpow_right₀ (le_of_lt hφ) h1
     simpa [zpow_one] using this
 
-/-- **[P] ★★★ EN COORDENADA `log`, EL RETÍCULO TIENE PASO UNIFORME.**
-    `log(φ^k) = k · log φ`.  A diferencia de la coordenada `t` —donde
-    la separación CRECE: `2, √5, 3, 2√5, 7`—, en `log` es CONSTANTE.
+/-- **[P] ★★★ IN THE `log` COORDINATE, THE LATTICE HAS UNIFORM STEP.**
+    `log(φ^k) = k · log φ`.  Unlike the `t` coordinate —where
+    the separation GROWS: `2, √5, 3, 2√5, 7`—, in `log` it is CONSTANT.
 
-    Las dos coordenadas valen y se relacionan por `t = 2·cosh(log r)`;
-    `log` es donde el argumento se ve uniforme. -/
+    Both coordinates hold and are related by `t = 2·cosh(log r)`;
+    `log` is where the argument looks uniform. -/
 theorem log_lattice_uniform (φ : ℝ) (hφ : 0 < φ) (k : ℤ) :
     Real.log (φ ^ k) = (k : ℝ) * Real.log φ := by
   rw [Real.log_zpow]
 
-/-- **[N] LA COTA, EN COORDENADA `log`.**  `t = 2cosh(u) < 2.0002`
-    equivale a `|u| < arccosh(1.0001) = 0.0141420…`, y con la cota real
-    del primer cero (`γ = 6.6485`, `t < 2.0001252`) a `|u| < 0.0111855`.
+/-- **[N] THE BOUND, IN THE `log` COORDINATE.**  `t = 2cosh(u) < 2.0002`
+    is equivalent to `|u| < arccosh(1.0001) = 0.0141420…`, and with the true
+    bound from the first zero (`γ = 6.6485`, `t < 2.0001252`) to `|u| < 0.0111855`.
 
-    Y `log φ = 0.4812118…`.  **Factor de holgura 34, y 43 con la cota
-    real.**  La cota no es apretada en esta coordenada. -/
+    And `log φ = 0.4812118…`.  **Slack factor 34, and 43 with the true
+    bound.**  The bound is not tight in this coordinate. -/
 def bound_in_log : Prop :=
   ∀ r : ℝ, 0 < r → r + 1 / r < 2.0002 → |Real.log r| < 0.0142
 
-/-- **[P] ★★★ `k = 0` POR DISCRETITUD SOLA.**  Si `r = φ^k` y
-    `|log r| < log φ`, entonces `k = 0`.
+/-- **[P] ★★★ `k = 0` BY DISCRETENESS ALONE.**  If `r = φ^k` and
+    `|log r| < log φ`, then `k = 0`.
 
-    **Sin Lucas, sin ventana, sin decidir entre `[2,3)` y `[2,√5)`.**
-    Todo aquello era lo mismo visto en la coordenada `t`, donde la
-    separación crece; aquí la separación es `log φ`, uniforme. -/
+    **No Lucas, no window, no deciding between `[2,3)` and `[2,√5)`.**
+    All of that was the same thing seen in the `t` coordinate, where the
+    separation grows; here the separation is `log φ`, uniform. -/
 theorem k_zero_by_discreteness (φ : ℝ) (hφ : 1 < φ) (k : ℤ)
     (h : |(k : ℝ) * Real.log φ| < Real.log φ) : k = 0 := by
   have hlp : 0 < Real.log φ := Real.log_pos hφ
@@ -52723,18 +52723,18 @@ theorem k_zero_by_discreteness (φ : ℝ) (hφ : 1 < φ) (k : ℤ)
   rw [abs_lt] at this
   omega
 
-/-- **[O] ★★ Y §128 MIDE ESTE MISMO `k`.**  El `0.000115` de
-    `β = 0.45, γ = 30` es literalmente `log r / log φ`, es decir el `k`
-    de `MonomialHalfP` evaluado fuera de la línea:
+/-- **[O] ★★ AND §128 MEASURES THIS SAME `k`.**  The `0.000115` of
+    `β = 0.45, γ = 30` is literally `log r / log φ`, that is, the `k`
+    of `MonomialHalfP` evaluated off the line:
 
         β=0.30 γ= 6.6  →  0.009478
-        β=0.45 γ=30    →  0.000115     ← el número de §128
-        β=0.50 γ=14.1  →  0.0          exacto
+        β=0.45 γ=30    →  0.000115     ← the number of §128
+        β=0.50 γ=14.1  →  0.0          exact
 
-    RECTIFICACIÓN E‑176: en E‑160 leí ese número como «la integralidad
-    no es detectable numéricamente a altura».  Es cierto Y ADEMÁS es la
-    coordenada correcta: no era un artefacto del test, era `k` mal
-    nombrado por mí. -/
+    CORRECTION E‑176: in E‑160 I read that number as «integrality
+    is not numerically detectable at height».  That is true AND ALSO it is the
+    correct coordinate: it was not an artefact of the test, it was `k` badly
+    named by me. -/
 def section_one_twenty_eight_measures_k : Prop :=
   ∀ r : ℝ, 0 < r → ∀ φ : ℝ, 1 < φ →
     (Real.log r / Real.log φ = 0 ↔ r = 1)
@@ -52749,19 +52749,19 @@ theorem section_128_measures_this_k (φ : ℝ) (hφ : 1 < φ) (r : ℝ) (hr : 0 
     · exact absurd h hlp
   · rintro rfl; left; simp
 
-/-- **[O] ★★★ E64, RESUELTA Y ENSAMBLADA.**
+/-- **[O] ★★★ E64, RESOLVED AND ASSEMBLED.**
 
-      · el anillo `ℤ[φ]` es denso (aditivo) — E64 tiene razón;
-      · el grupo `𝒪_K^×` es discreto (multiplicativo) — §135;
-      · «longitud uno» es pertenecer al grupo, no al anillo;
-      · en coordenada `log` el retículo tiene paso `log φ`, uniforme;
-      · la cota da `|log r| < 0.0142`, con holgura factor 34–43;
-      · luego `k = 0` por discretitud sola.
+      · the ring `ℤ[φ]` is dense (additive) — E64 is right;
+      · the group `𝒪_K^×` is discrete (multiplicative) — §135;
+      · «length one» is belonging to the group, not to the ring;
+      · in the `log` coordinate the lattice has step `log φ`, uniform;
+      · the bound gives `|log r| < 0.0142`, with slack factor 34–43;
+      · hence `k = 0` by discreteness alone.
 
-    La cautela no se evade: se responde.  Y la coordenada `log` y la
-    coordenada `t` no compiten — se relacionan por `t = 2cosh(log r)`,
-    y cada una hace visible una cosa: `t` la aritmética de Lucas, `log`
-    la uniformidad del retículo. -/
+    The caution is not evaded: it is answered.  And the `log` coordinate and the
+    `t` coordinate do not compete — they are related by `t = 2cosh(log r)`,
+    and each makes one thing visible: `t` the Lucas arithmetic, `log`
+    the uniformity of the lattice. -/
 theorem E64_resolved (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (r : ℝ) (hr : 0 < r) :
     (k ≠ 0 → φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ)
     ∧ (Real.log (φ ^ k) = (k : ℝ) * Real.log φ)
@@ -52773,14 +52773,14 @@ theorem E64_resolved (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (r : ℝ) (hr : 0 < r) 
    section_128_measures_this_k φ hφ r hr⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §141  ·  rendimientos × cuantificación
+-- §141  ·  yields × quantification
 -- ═══════════════════════════════════════════════════════════
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §141.1  ·  LOS DOS EJES                                         ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- Segundo eje, parte A: sobre qué CUANTIFICA. -/
+/-- Second axis, part A: over WHAT it quantifies. -/
 inductive Scope where
   | aggregate | individual
   deriving DecidableEq
@@ -52788,7 +52788,7 @@ instance : Fintype Scope :=
   ⟨{Scope.aggregate, Scope.individual}, by
     intro x; cases x <;> simp⟩
 
-/-- Segundo eje, parte B: de qué NATURALEZA es. -/
+/-- Second axis, part B: of what NATURE it is. -/
 inductive Nature where
   | analytic | algebraic
   deriving DecidableEq
@@ -52796,7 +52796,7 @@ instance : Fintype Nature :=
   ⟨{Nature.analytic, Nature.algebraic}, by
     intro x; cases x <;> simp⟩
 
-/-- Los siete embeddings de la tabla. -/
+/-- The seven embeddings of the table. -/
 inductive Emb where
   | legSix | identityF | eTwo | orbit_card | target | discBound | logBound
   deriving DecidableEq
@@ -52825,15 +52825,15 @@ def nature_of : Emb → Nature
   | _          => .algebraic
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §141.2  ·  LA CASILLA NO ESTABA VACÍA                           ║
+    ║  §141.2  ·  THE CELL WAS NOT EMPTY                                
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★★ RETRACCIÓN E‑177(b), COMO TEOREMA.**
-    El cuadrante **individual ∧ algebraico** tiene DOS habitantes:
-    `legSix` (bicondicional) y `orbit_card` (entero).
+/-- **[P] ★★★ RETRACTION E‑177(b), AS A THEOREM.**
+    The **individual ∧ algebraic** quadrant has TWO inhabitants:
+    `legSix` (biconditional) and `orbit_card` (integer).
 
-    Luego la afirmación «la casilla individual‑algebraica está vacía»
-    es falsa.  Lo que falta no es un cuadrante: es un RENDIMIENTO. -/
+    Hence the assertion «the individual‑algebraic cell is empty»
+    is false.  What is missing is not a quadrant: it is a YIELD. -/
 theorem individual_algebraic_is_not_empty :
     (Finset.univ.filter
       (fun e : Emb => scope_of e = Scope.individual ∧ nature_of e = Nature.algebraic))
@@ -52845,7 +52845,7 @@ theorem those_two_do_not_yield_position :
     ∧ yield_of Emb.orbit_card ≠ Yield.position := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] NINGÚN EMBEDDING DE LA TABLA DA `position`. -/
+/-- **[P] NO EMBEDDING OF THE TABLE GIVES `position`. -/
 theorem no_embedding_yields_position :
     ∀ e : Emb, yield_of e ≠ Yield.position := by decide
 
@@ -52853,17 +52853,17 @@ theorem no_embedding_yields_position :
     ║  §141.3  ·  LO QUE EL SEGUNDO EJE EXPLICA DEL PRIMERO            ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- La coordenada del cero.  Es `|1 − 1/ρ|`, el factor de Hadamard de
-    `Λ` en `s = 1` — lo que `hadamard_at_anchor` usa. -/
+/-- The coordinate of the zero.  It is `|1 − 1/ρ|`, the Hadamard factor of
+    `Λ` at `s = 1` — what `hadamard_at_anchor` uses. -/
 def zc (ρ : ℂ) : ℝ := Complex.abs (ρ - 1) / Complex.abs ρ
 
-/-- **[P] LA CONJUGACIÓN NO LA MUEVE. -/
+/-- **[P] CONJUGATION DOES NOT MOVE IT. -/
 theorem zc_conj (ρ : ℂ) : zc (starRingEnd ℂ ρ) = zc ρ := by
   unfold zc
   rw [show (starRingEnd ℂ) ρ - 1 = (starRingEnd ℂ) (ρ - 1) by simp,
       Complex.abs_conj, Complex.abs_conj]
 
-/-- **[P] ★★ LA ECUACIÓN FUNCIONAL LA INVIERTE: `r(1−ρ)·r(ρ) = 1`. -/
+/-- **[P] ★★ THE FUNCTIONAL EQUATION INVERTS IT: `r(1−ρ)·r(ρ) = 1`. -/
 theorem zc_reflect (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
     zc (1 - ρ) * zc ρ = 1 := by
   unfold zc Complex.abs
@@ -52873,8 +52873,8 @@ theorem zc_reflect (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
   have h1ρn : ‖(1 : ℂ) - ρ‖ ≠ 0 := fun h => h1 (sub_eq_zero.mp (norm_eq_zero.mp h)).symm
   field_simp [hρn, h1ρn]
 
-/-- **[P] ★★★ EL PRODUCTO SOBRE LA ÓRBITA DE KLEIN ES 1.**
-    `{ρ, ρ̄, 1−ρ, 1−ρ̄}` da `{r, r, 1/r, 1/r}`. -/
+/-- **[P] ★★★ THE PRODUCT OVER THE KLEIN ORBIT IS 1.**
+    `{ρ, ρ̄, 1−ρ, 1−ρ̄}` gives `{r, r, 1/r, 1/r}`. -/
 theorem klein_orbit_product (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
     zc ρ * zc (starRingEnd ℂ ρ) * zc (1 - ρ)
       * zc (starRingEnd ℂ (1 - ρ)) = 1 := by
@@ -52884,13 +52884,13 @@ theorem klein_orbit_product (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
       = (zc (1 - ρ) * zc ρ) * (zc (1 - ρ) * zc ρ) := by ring
     _ = 1 := by rw [h]; ring
 
-/-- **[O] ★★ POR QUÉ `e₂ = 1` RINDE `constant`.**  `∏_ρ |z_ρ| = 1` se
-    sigue órbita a órbita del pareo, luego el agregado ES `e₂ = 1`
-    sumado: no información nueva, la misma mitad `χ₄` —cerrada desde
-    §28— vista sobre el conjunto.
+/-- **[O] ★★ WHY `e₂ = 1` YIELDS `constant`.**  `∏_ρ |z_ρ| = 1`
+    follows orbit by orbit from the pairing, hence the aggregate IS `e₂ = 1`
+    summed: no new information, the same `χ₄` half —closed since
+    §28— seen over the set.
 
-    **Ésta es una afirmación del eje de CUANTIFICACIÓN, y `Yield` sola
-    no la ve.**  El rendimiento pobre tiene causa estructural. -/
+    **This is a statement of the QUANTIFICATION axis, and `Yield` alone
+    does not see it.**  The poor yield has a structural cause. -/
 theorem aggregate_explains_constant_yield (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
     (zc (1 - ρ) * zc ρ = 1)
     ∧ (zc ρ * zc (starRingEnd ℂ ρ) * zc (1 - ρ)
@@ -52903,8 +52903,8 @@ theorem aggregate_explains_constant_yield (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ �
     ║  §141.4  ·  `position` FACTORIZADO                               ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] `|órbita| ∈ {2,4}` ES DISCRETO.**  Salta entre dos valores;
-    no hay nada en medio. -/
+/-- **[P] `|orbit| ∈ {2,4}` IS DISCRETE.**  It jumps between two values;
+    there is nothing in between. -/
 theorem orbit_card_is_discrete :
     ∀ n : ℕ, (n = 2 ∨ n = 4) → n ≠ 3 := by
   intro n h
@@ -52912,29 +52912,29 @@ theorem orbit_card_is_discrete :
   · omega
   · omega
 
-/-- **[O] PERO SU CONJUNTO META NO ES DONDE VIVE `r`.**  `|órbita|` es
-    un cardinal en `ℕ`; `r` es un real positivo.  Discretitud sí,
-    coordenada no. -/
+/-- **[O] BUT ITS TARGET SET IS NOT WHERE `r` LIVES.**  `|orbit|` is
+    a cardinal in `ℕ`; `r` is a positive real.  Discreteness yes,
+    coordinate no. -/
 theorem orbit_has_discreteness_not_the_coordinate :
     scope_of Emb.orbit_card = Scope.individual
     ∧ nature_of Emb.orbit_card = Nature.algebraic
     ∧ yield_of Emb.orbit_card = Yield.integer := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] Y LA COTA TIENE LA COORDENADA PERO NO LA DISCRETITUD.**
-    `|log r| < 0.0112` es sobre `r` mismo, pero es un intervalo. -/
+/-- **[O] AND THE BOUND HAS THE COORDINATE BUT NOT THE DISCRETENESS.**
+    `|log r| < 0.0112` is about `r` itself, but it is an interval. -/
 theorem bound_has_the_coordinate_not_discreteness :
     scope_of Emb.logBound = Scope.individual
     ∧ nature_of Emb.logBound = Nature.analytic
     ∧ yield_of Emb.logBound = Yield.interval := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] ★★★ `position = interval ∩ discretitud`.**
-    Si `r = φ^k` (conjunto discreto de paso `log φ`) y `|log r| < log φ`
-    (intervalo), entonces `k = 0`: **el intervalo devuelve la posición.**
+/-- **[P] ★★★ `position = interval ∩ discreteness`.**
+    If `r = φ^k` (a discrete set of step `log φ`) and `|log r| < log φ`
+    (an interval), then `k = 0`: **the interval returns the position.**
 
-    Es §140.5 `k_zero_by_discreteness`, aquí como factorización del
-    rendimiento que falta. -/
+    It is §140.5 `k_zero_by_discreteness`, here as a factorization of the
+    missing yield. -/
 theorem position_is_interval_meets_discreteness
     (φ r : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : r = φ ^ k)
     (hb : |(k : ℝ) * Real.log φ| < Real.log φ) : r = 1 := by
@@ -52949,29 +52949,29 @@ theorem position_is_interval_meets_discreteness
     · rw [abs_of_neg (by omega)] at habs; omega
   rw [hk, this]; norm_num
 
-/-- **[O] ★★★ EL BALANCE, CON LOS DOS EJES.**
+/-- **[O] ★★★ THE BALANCE, WITH THE TWO AXES.**
 
-    · `Yield` es la caracterización correcta de lo que falta:
-      `position`, y era del corpus desde §116.
-    · Mi eje NO la mejora: la casilla «individual‑algebraica» está
-      poblada (E‑177 b).
-    · Pero mi eje EXPLICA por qué `e₂ = 1` rinde `constant`: porque el
-      agregado es el pareo.
-    · Y del cruce sale la factorización: `position = interval ∩
-      discretitud` sobre el conjunto donde vive `r`.
+    · `Yield` is the correct characterization of what is missing:
+      `position`, and it was in the corpus since §116.
+    · My axis does NOT improve it: the «individual‑algebraic» cell is
+      populated (E‑177 b).
+    · But my axis EXPLAINS why `e₂ = 1` yields `constant`: because the
+      aggregate is the pairing.
+    · And from the crossing comes the factorization: `position = interval ∩
+      discreteness` over the set where `r` lives.
 
-    `|órbita|` tiene discretitud sin coordenada; la cota tiene
-    coordenada sin discretitud.  **Falta que sean el mismo conjunto** —
-    que es (A), en el eje de rendimientos.
+    `|orbit|` has discreteness without coordinate; the bound has
+    coordinate without discreteness.  **What is missing is that they be the same set** —
+    which is (A), on the yields axis.
 
-    Nada de esto prueba `E`.  Cambia el diagnóstico de qué buscar, que
-    es lo que §116 dice de sí mismo. -/
+    None of this proves `E`.  It changes the diagnosis of what to look for, which
+    is what §116 says about itself. -/
 theorem the_two_axes_cross (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
-    -- la casilla no estaba vacía
+    -- the cell was not empty
     ((Finset.univ.filter
       (fun e : Emb => scope_of e = Scope.individual ∧ nature_of e = Nature.algebraic))
       = {Emb.legSix, Emb.orbit_card})
-    -- ninguno da posición
+    -- none of them gives position
     ∧ (∀ e : Emb, yield_of e ≠ Yield.position)
     -- el agregado explica el rendimiento constante
     ∧ (zc (1 - ρ) * zc ρ = 1)
@@ -52985,21 +52985,21 @@ theorem the_two_axes_cross (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
    five_yields_realised.1, five_yields_realised.2⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §142  ·  el cociente es el índice; la escala se cancela
+-- §142  ·  the quotient is the index; the scale cancels
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §142.1  El cociente espectral es libre de escala -/
 
-/-- Autovalor `i` de la torre: `m₀·φ^i`.  Es el `tower_ham` de CW6:4338,
-    escrito como función para poder cocientar. -/
+/-- Eigenvalue `i` of the tower: `m₀·φ^i`.  It is `tower_ham` of CW6:4338,
+    written as a function so that one can take quotients. -/
 def tower_eig (m₀ φ : ℝ) (i : ℕ) : ℝ := m₀ * φ ^ i
 
-/-- **[P] ★★★ EL COCIENTE ESPECTRAL NO DEPENDE DE LA ESCALA.**
-    `λᵢ/λⱼ = φ^{i−j}`: `m₀` se cancela.
+/-- **[P] ★★★ THE SPECTRAL QUOTIENT DOES NOT DEPEND ON THE SCALE.**
+    `λᵢ/λⱼ = φ^{i−j}`: `m₀` cancels.
 
-    Ésta es la observación que reordena el enunciado abierto: `r` es un
-    COCIENTE —adimensional, con `r·(1/r) = 1`—, luego debe compararse
-    con los cocientes del espectro y no con el espectro. -/
+    This is the observation that reorders the open statement: `r` is a
+    QUOTIENT —dimensionless, with `r·(1/r) = 1`—, hence it must be compared
+    with the quotients of the spectrum and not with the spectrum. -/
 theorem spectral_ratio_is_scale_free (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : φ ≠ 0)
     (i j : ℕ) :
     tower_eig m₀ φ i / tower_eig m₀ φ j = φ ^ (i : ℤ) / φ ^ (j : ℤ) := by
@@ -53024,29 +53024,29 @@ theorem ratio_independent_of_scale (m₀ m₁ φ : ℝ) (h0 : m₀ ≠ 0) (h1 : 
 /-- El conjunto de cocientes espectrales, indexado por `ℤ`. -/
 def ratio_set (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- **[P] ★★ EL CONJUNTO DE COCIENTES ES `im(realise)` = `MonomialHalf`.**
-    Definitorio, y es el puente: el `k` de la sesión ES `i − j`. -/
+/-- **[P] ★★ THE SET OF QUOTIENTS IS `im(realise)` = `MonomialHalf`.**
+    Definitional, and it is the bridge: the `k` of the session IS `i − j`. -/
 theorem ratio_set_is_the_free_part (φ r : ℝ) :
     ratio_set φ r ↔ ∃ k : ℤ, r = φ ^ k := Iff.rfl
 
-/-- **[P] TODO COCIENTE ESTÁ EN EL CONJUNTO. -/
+/-- **[P] EVERY QUOTIENT IS IN THE SET. -/
 theorem ratio_belongs (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : φ ≠ 0) (i j : ℕ) :
     ratio_set φ (tower_eig m₀ φ i / tower_eig m₀ φ j) := by
   refine ⟨(i : ℤ) - (j : ℤ), ?_⟩
   rw [spectral_ratio_is_scale_free m₀ φ hm hφ i j, spectral_ratio_is_zpow φ hφ i j]
 
-/-- **[P] Y `e₂ = 1` PARA TODO COCIENTE**: el par `{φ^k, φ^{−k}}` tiene
-    producto 1.  Es `sign_half` del corpus, verificado sobre el índice. -/
+/-- **[P] AND `e₂ = 1` FOR EVERY QUOTIENT**: the pair `{φ^k, φ^{−k}}` has
+    product 1.  It is `sign_half` of the corpus, verified over the index. -/
 theorem ratio_has_e_two_one (φ : ℝ) (hφ : φ ≠ 0) (k : ℤ) :
     φ ^ k * φ ^ (-k) = 1 := by
   rw [← zpow_add₀ hφ]; simp
 
 /-! ## §142.3  The diagonal is the parabolic locus -/
 
-/-- **[P] ★★★ `i = j` DA EL COCIENTE 1, LUEGO `e1P = 2`, LUEGO
-    `disc_p = 0`: EL CASO PARABÓLICO.**
+/-- **[P] ★★★ `i = j` GIVES THE QUOTIENT 1, THENCE `e1P = 2`, HENCE
+    `disc_p = 0`: THE PARABOLIC CASE.**
 
-    La diagonal del cuadro de cocientes es la línea crítica. -/
+    The diagonal of the quotient table is the critical line. -/
 theorem diagonal_is_the_parabolic_locus (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : φ ≠ 0)
     (i : ℕ) :
     tower_eig m₀ φ i / tower_eig m₀ φ i = 1 := by
@@ -53066,8 +53066,8 @@ theorem diagonal_trace_and_disc :
     (1 : ℝ) + 1 / 1 = 2 ∧ ((1 : ℝ) + 1 / 1) ^ 2 - 4 = 0 := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] LA TRAZA DEL COCIENTE `φ^k` ES `≥ 2`, con igualdad sólo en
-    `k = 0`.  Es `tr_ge_two` de la sesión, sobre el índice. -/
+/-- **[P] THE TRACE OF THE QUOTIENT `φ^k` IS `≥ 2`, with equality only at
+    `k = 0`.  It is `tr_ge_two` of the session, over the index. -/
 theorem ratio_trace_ge_two (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
     2 ≤ φ ^ k + 1 / φ ^ k := by
   have hφ0 : (0:ℝ) < φ := lt_trans one_pos hφ
@@ -53077,9 +53077,9 @@ theorem ratio_trace_ge_two (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
 
 /-! ## §142.4  The transpose is the functional equation -/
 
-/-- **[P] ★★★ `(i,j) ↦ (j,i)` INVIERTE EL COCIENTE.**
-    Es `k ↦ −k`, es decir la ecuación funcional `r ↦ 1/r`, realizada
-    como transposición de índices. -/
+/-- **[P] ★★★ `(i,j) ↦ (j,i)` INVERTS THE QUOTIENT.**
+    It is `k ↦ −k`, that is, the functional equation `r ↦ 1/r`, realized
+    as a transposition of indices. -/
 theorem transposition_inverts_the_ratio (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : φ ≠ 0)
     (i j : ℕ) :
     (tower_eig m₀ φ i / tower_eig m₀ φ j) * (tower_eig m₀ φ j / tower_eig m₀ φ i) = 1 := by
@@ -53095,15 +53095,15 @@ theorem transposition_fixed_point (i j : ℕ) :
   · intro h; exact (Prod.mk.injEq .. ▸ h).1
   · intro h; rw [h]
 
-/-- **[P] EN ÍNDICES: `−k = k ↔ k = 0`.  Es
-    `zero_is_the_unique_fixed_point` de §137, sobre el índice. -/
+/-- **[P] IN INDICES: `−k = k ↔ k = 0`.  It is
+    `zero_is_the_unique_fixed_point` of §137, over the index. -/
 theorem index_fixed_point (k : ℤ) : (-k = k) ↔ k = 0 := by omega
 
 /-! ## §142.5  The parity of the index is the χ₄ face -/
 
-/-- **[P] ★★ `det([×φ^k]) = (−1)^k`, Y `k = i − j`.**  Luego la PARIDAD
-    DEL ÍNDICE es la cara `χ₄`: par ⟺ los pares de Galois y recíproco
-    coinciden (§132, §139).  La diagonal tiene `det = +1`. -/
+/-- **[P] ★★ `det([×φ^k]) = (−1)^k`, AND `k = i − j`.**  Hence the PARITY
+    OF THE INDEX is the `χ₄` face: even ⟺ the Galois and reciprocal pairs
+    coincide (§132, §139).  The diagonal has `det = +1`. -/
 theorem parity_of_index_is_chi_four (k : ℕ) :
     ((-1 : ℤ)) ^ k = 1 ↔ k % 2 = 0 := by
   constructor
@@ -53120,38 +53120,38 @@ theorem diagonal_has_even_index : (0 : ℕ) % 2 = 0 ∧ ((-1 : ℤ)) ^ (0:ℕ) =
 
 /-! ## §142.6  The open statement, without `m₀` -/
 
-/-- **[C] EL ESPECTRO DE `tower_ham` ES `{m₀·φ^σ}`, AUTOADJUNTO.**
-    Entrada del corpus: `tower_ham_is_hermitian` (CW6:4342),
-    `tower_ham_bounded_below`.  Aquí sólo se usa la forma del espectro. -/
+/-- **[C] THE SPECTRUM OF `tower_ham` IS `{m₀·φ^σ}`, SELF-ADJOINT.**
+    Corpus input: `tower_ham_is_hermitian` (CW6:4342),
+    `tower_ham_bounded_below`.  Only the shape of the spectrum is used here. -/
 def tower_spectrum (m₀ φ : ℝ) (S : Set ℝ) : Prop :=
   ∀ x ∈ S, ∃ i : ℕ, x = tower_eig m₀ φ i
 
-/-- **[O] ★★★ EL ENUNCIADO ABIERTO PIERDE LA ESCALA.**
+/-- **[O] ★★★ THE OPEN STATEMENT LOSES THE SCALE.**
 
-    ANTES:  `r` es AUTOVALOR de un operador   ← hay que fijar `m₀`
-    AHORA:  `r` es un COCIENTE de autovalores  ← `m₀` se cancela
+    BEFORE:  `r` is an EIGENVALUE of an operator   ← `m₀` must be fixed
+    NOW:     `r` is a QUOTIENT of eigenvalues       ← `m₀` cancels
 
-    Y entonces:
-      · el conjunto meta es `{φ^k : k ∈ ℤ}` = `im(realise)` = parte
-        libre de `𝒪_K^×`  (§135, §140);
-      · el `k` de la sesión es `i − j`;
-      · la diagonal `i = j` es el locus parabólico `disc_p = 0`, que es
-        la línea crítica;
-      · la transposición `(i,j) ↦ (j,i)` es la ecuación funcional, con
-        punto fijo la diagonal;
-      · la paridad de `i − j` es la cara `χ₄`.
+    And then:
+      · the target set is `{φ^k : k ∈ ℤ}` = `im(realise)` = the free
+        part of `𝒪_K^×`  (§135, §140);
+      · the `k` of the session is `i − j`;
+      · the diagonal `i = j` is the parabolic locus `disc_p = 0`, which is
+        the critical line;
+      · the transposition `(i,j) ↦ (j,i)` is the functional equation, with
+        the diagonal as fixed locus;
+      · the parity of `i − j` is the `χ₄` face.
 
-    LO QUE FALTA, en esta coordenada: que `r = |ρ−1|/|ρ|` sea un
-    COCIENTE de autovalores de `tower_ham`.  Sin parámetro de escala.
+    WHAT IS MISSING, in this coordinate: that `r = |ρ−1|/|ρ|` be a
+    QUOTIENT of eigenvalues of `tower_ham`.  Without a scale parameter.
 
-    ⚠ NO se afirma que los `σ` de `tower_ham` sean los `k` de los ceros.
-    `tower_ham` es el lado gauge; `m₀` es escala de masa.  Lo que se
-    prueba es que la comparación correcta es con los cocientes, y que
-    ahí `m₀` no interviene. -/
+    ⚠ It is NOT claimed that the `σ` of `tower_ham` are the `k` of the zeros.
+    `tower_ham` is the gauge side; `m₀` is a mass scale.  What is
+    proved is that the correct comparison is with the quotients, and that
+    there `m₀` does not intervene. -/
 def the_open_statement_without_scale (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- **[P] Y CON ELLA, LA CADENA CIERRA.**  Si `r` es un cociente y su
-    traza cae bajo la brecha, el índice es 0 y `r = 1`. -/
+/-- **[P] AND WITH IT, THE CHAIN CLOSES.**  If `r` is a quotient and its
+    trace falls below the gap, the index is 0 and `r = 1`. -/
 theorem ratio_plus_gap_closes (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
     (hA : the_open_statement_without_scale φ r)
     (hgap : ∀ k : ℤ, k ≠ 0 → Real.sqrt 5 ≤ φ ^ k + 1 / φ ^ k)
@@ -53169,15 +53169,15 @@ theorem the_ratio_is_the_index (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : 1 < φ)
     ∧ (φ ^ (i : ℤ) / φ ^ (j : ℤ) = φ ^ ((i : ℤ) - (j : ℤ)))
     -- la diagonal da 1
     ∧ (tower_eig m₀ φ i / tower_eig m₀ φ i = 1)
-    -- fuera de la diagonal, no
+    -- off the diagonal, no
     ∧ (k ≠ 0 → φ ^ k ≠ 1)
-    -- la traza del cociente es ≥ 2
+    -- the trace of the quotient is ≥ 2
     ∧ (2 ≤ φ ^ k + 1 / φ ^ k)
-    -- la transposición invierte
+    -- the transposition inverts
     ∧ ((tower_eig m₀ φ i / tower_eig m₀ φ j) * (tower_eig m₀ φ j / tower_eig m₀ φ i) = 1)
-    -- y su punto fijo es el índice 0
+    -- and its fixed point is index 0
     ∧ ((-k = k) ↔ k = 0)
-    -- e₂ = 1 para todo índice
+    -- e₂ = 1 for every index
     ∧ (φ ^ k * φ ^ (-k) = 1) := by
   have hφ0 : φ ≠ 0 := ne_of_gt (lt_trans one_pos hφ)
   refine ⟨spectral_ratio_is_scale_free m₀ φ hm hφ0 i j,
@@ -53190,7 +53190,7 @@ theorem the_ratio_is_the_index (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : 1 < φ)
           ratio_has_e_two_one φ hφ0 k⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §143  ·  dos patas, un ápice; recíprocas por el kernel
+-- §143  ·  two legs, one apex; reciprocal through the kernel
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §143.1  Path A — Ω to the apex, via a product of three factors -/
@@ -53202,31 +53202,31 @@ def nC : ℝ := 1
 
 def nF : ℝ := Real.sqrt 3 / 2
 
-/-- **[P] `‖Ω‖ = (1/√3)·1·(√3/2) = 1/2`.**  Es `norm_Omega_is_half` del
-    corpus; se reprueba aquí para tener el ÁPICE como valor y poder
-    compararlo con la otra pata. -/
+/-- **[P] `‖Ω‖ = (1/√3)·1·(√3/2) = 1/2`.**  It is `norm_Omega_is_half` of the
+    corpus; reproved here to have the APEX as a value and be able to
+    compare it with the other leg. -/
 theorem omega_norm_is_the_apex : n_p * nC * nF = 1 / 2 := by
   unfold n_p nC nF
   have h : Real.sqrt 3 ≠ 0 := Real.sqrt_ne_zero'.mpr (by norm_num)
   field_simp
 
-/-- **[P] LA RUTA ES ANGULAR: `√3` ENTRA Y SALE.**  El `1/√3` de `P` y
-    el `√3/2` de `F` se cancelan; lo que queda es el `2` del
-    denominador.  El ápice sale de una CANCELACIÓN, no de un ajuste. -/
+/-- **[P] THE ROUTE IS ANGULAR: `√3` GOES IN AND COMES OUT.**  The `1/√3` of `P` and
+    the `√3/2` of `F` cancel; what remains is the `2` of the
+    denominator.  The apex comes from a CANCELLATION, not from a fit. -/
 theorem apex_from_cancellation : (1 / Real.sqrt 3) * (Real.sqrt 3 / 2) = 1 / 2 := by
   have h : Real.sqrt 3 ≠ 0 := Real.sqrt_ne_zero'.mpr (by norm_num)
   field_simp
 
-/-! ## §143.2  Ω̂ y spec_from_g son el mismo operador -/
+/-! ## §143.2  Ω̂ and spec_from_g are the same operator -/
 
-/-- El operador ternario, parte real: `Re((1/2)·ω^k)` con `ω` raíz
-    cúbica primitiva.  Es `Omega_hat` de v11:159 leído en la recta. -/
+/-- The ternary operator, real part: `Re((1/2)·ω^k)` with `ω` a primitive
+    cube root.  It is `Omega_hat` of v11:159 read on the line. -/
 def omega_hat_re (k : ℕ) : ℝ := Real.cos (2 * Real.pi * k / 3) / 2
 
-/-- **[P] ★★ `Re(Ω̂ k) = spec_from_g k`.**  Los dos operadores ternarios
-    del corpus —el de v11 y el de §74— son EL MISMO.
+/-- **[P] ★★ `Re(Ω̂ k) = spec_from_g k`.**  The two ternary operators
+    of the corpus —the one from v11 and the one from §74— are THE SAME.
 
-    `k = 0` da `1/2`; `k = 1, 2` dan `−1/4`. -/
+    `k = 0` gives `1/2`; `k = 1, 2` give `−1/4`. -/
 theorem omega_hat_is_spec_from_g
     (h1 : Real.cos (2 * Real.pi * 1 / 3) = -(1/2))
     (h2 : Real.cos (2 * Real.pi * 2 / 3) = -(1/2)) :
@@ -53242,7 +53242,7 @@ theorem ternary_trace_zero : (1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0 := by norm_num
 
 /-! ## §143.3  Path B — tower_ham to the diagonal, via the index -/
 
-/-- Autovalor `i` de la torre (§142). -/
+/-- Eigenvalue `i` of the tower (§142). -/
 def tower_eigen (m₀ φ : ℝ) (i : ℕ) : ℝ := m₀ * φ ^ i
 
 /-- **[P] LA DIAGONAL DA COCIENTE 1.**  `λᵢ/λᵢ = 1`, sin escala. -/
@@ -53252,13 +53252,13 @@ theorem tower_diagonal_is_one (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : φ ≠ 0)
   have : φ ^ i ≠ 0 := pow_ne_zero i hφ
   field_simp
 
-/-- **[P] Y SU TRAZA ES `2`, CON DISCRIMINANTE `0`: el locus parabólico. -/
+/-- **[P] AND ITS TRACE IS `2`, WITH DISCRIMINANT `0`: the parabolic locus. -/
 theorem tower_diagonal_trace : (1:ℝ) + 1/1 = 2 ∧ ((1:ℝ) + 1/1) ^ 2 - 4 = 0 := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] LA RUTA ES RADIAL: la escala `m₀` se cancela**, y lo que queda
-    es el índice.  Contraste con §143.1, donde lo que se cancela es
-    `√3` y queda el `2`. -/
+/-- **[P] THE ROUTE IS RADIAL: the scale `m₀` cancels**, and what remains
+    is the index.  Contrast with §143.1, where what cancels is
+    `√3` and the `2` remains. -/
 theorem tower_route_is_radial (m₀ m₁ φ : ℝ) (h0 : m₀ ≠ 0) (h1 : m₁ ≠ 0)
     (hφ : φ ≠ 0) (i j : ℕ) :
     tower_eigen m₀ φ i / tower_eigen m₀ φ j = tower_eigen m₁ φ i / tower_eigen m₁ φ j := by
@@ -53268,38 +53268,38 @@ theorem tower_route_is_radial (m₀ m₁ φ : ℝ) (h0 : m₀ ≠ 0) (h1 : m₁ 
 
 /-! ## §143.4  ★ THE COMMUTATION: the two legs are reciprocal -/
 
-/-- El ápice. -/
+/-- The apex. -/
 def apex_val : ℝ := 1 / 2
 
-/-- **[P] ★★★ ÁPICE · TRAZA DE LA DIAGONAL = 1.**
+/-- **[P] ★★★ APEX · TRACE OF THE DIAGONAL = 1.**
 
-      pata A (angular, Ω)      `‖Ω‖ = 1/2` = ápice
-      pata B (radial, tower)   `t(diagonal) = 2` = 1/ápice
+      leg A (angular, Ω)      `‖Ω‖ = 1/2` = apex
+      leg B (radial, tower)   `t(diagonal) = 2` = 1/apex
 
-    **Las dos patas no se comparan entre sí: se comparan POR EL ÁPICE,
-    y su relación es la recíproca.**  Y ese `2` es `1/μ₃ = |ker G|`
+    **The two legs are not compared with each other: they are compared THROUGH THE APEX,
+    and their relation is the reciprocal.**  And that `2` is `1/μ₃ = |ker G|`
     (`collapse_factor_is_the_kernel`, `apex_is_half`). -/
 theorem two_legs_are_reciprocal : apex_val * 2 = 1 ∧ (1 : ℝ) / apex_val = 2 := by
   unfold apex_val
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] Y EL RECÍPROCO ES EL KERNEL.**  `1/μ₃ = 2 = |ker G| = |{1,9}|`.
-    Es `collapse_factor_is_the_kernel` del corpus; aquí se usa como la
-    CONSTANTE DE CONMUTACIÓN entre las dos patas. -/
+/-- **[P] AND THE RECIPROCAL IS THE KERNEL.**  `1/μ₃ = 2 = |ker G| = |{1,9}|`.
+    It is `collapse_factor_is_the_kernel` of the corpus; here it is used as the
+    COMMUTATION CONSTANT between the two legs. -/
 theorem reciprocal_is_the_kernel :
     (1 : ℝ) / apex_val = 2 ∧ ({1, 9} : Finset ℕ).card = 2 := by
   unfold apex_val
   refine ⟨by norm_num, by decide⟩
 
-/-- **[P] ★★ LAS DOS PATAS, TRAZADAS Y COMPARADAS.**  Cada una llega a
-    su valor por una cancelación distinta, y los dos valores son
-    recíprocos con constante `|ker G| = 2`. -/
+/-- **[P] ★★ THE TWO LEGS, TRACED AND COMPARED.**  Each reaches
+    its value by a different cancellation, and the two values are
+    reciprocal with constant `|ker G| = 2`. -/
 theorem two_legs_one_apex :
     -- pata A: angular, cancela √3, queda 1/2
     (n_p * nC * nF = 1 / 2)
-    -- pata B: radial, cancela m₀, queda el índice; diagonal da t = 2
+    -- leg B: radial, cancels m₀, leaves the index; diagonal gives t = 2
     ∧ ((1:ℝ) + 1/1 = 2)
-    -- y la relación es recíproca, con constante el kernel
+    -- and the relation is reciprocal, with the kernel as constant
     ∧ (apex_val * 2 = 1)
     ∧ ((1 : ℝ) / apex_val = 2) :=
   ⟨omega_norm_is_the_apex, tower_diagonal_trace.1,
@@ -53307,14 +53307,14 @@ theorem two_legs_one_apex :
 
 /-! ## §143.5  The apex by six routes -/
 
-/-- **[C] LAS SEIS RUTAS AL ÁPICE.**  Cuatro son del corpus
+/-- **[C] THE SIX ROUTES TO THE APEX.**  Four are from the corpus
     (`half_on_both_faces`, `mersenne_route`, `apex_is_half`,
-    `three_routes_to_one_half`); dos las añade este trazado
-    (`norm_Omega`, `spec_from_g 0`).  Los valores exactos van en la firma. -/
+    `three_routes_to_one_half`); this tracing adds two
+    (`norm_Omega`, `spec_from_g 0`).  The exact values go in the signature. -/
 def six_routes_to_the_apex (gammaHalf phiLam : ℝ) : Prop :=
   gammaHalf = 1/2 ∧ phiLam = 1/2
 
-/-- **[P] Y LAS QUE SON ARITMÉTICAS COINCIDEN. -/
+/-- **[P] AND THE ARITHMETIC ONES COINCIDE. -/
 theorem apex_routes_agree :
     (n_p * nC * nF = 1/2) ∧ (omega_hat_re 0 = 1/2)
     ∧ ((1:ℝ)/2 = 1/2) ∧ ((2:ℝ)/4 = 1/2) := by
@@ -53323,11 +53323,11 @@ theorem apex_routes_agree :
 
 /-! ## §143.6  What is missing: uniqueness of the morphism, not the landing -/
 
-/-- **[C] LOS TRES ATERRIZAJES, del corpus.**
-      `norm_Omega_is_half`        Ω        → ápice
-      `spec_zero_is_apex`         spec_from_g → ápice
-      `E_lands_on_the_cocone_apex` E        → ápice
-    Los tres probados. -/
+/-- **[C] THE THREE LANDINGS, from the corpus.**
+      `norm_Omega_is_half`        Ω        → apex
+      `spec_zero_is_apex`         spec_from_g → apex
+      `E_lands_on_the_cocone_apex` E        → apex
+    All three proved. -/
 def three_land_on_the_apex (a b c : ℝ) : Prop := a = 1/2 ∧ b = 1/2 ∧ c = 1/2
 
 /-- **[P] Y SI TRES ATERRIZAN EN EL MISMO PUNTO, COINCIDEN COMO VALORES. -/
@@ -53336,27 +53336,27 @@ theorem three_landings_agree (a b c : ℝ) (h : three_land_on_the_apex a b c) :
   obtain ⟨h1, h2, h3⟩ := h
   exact ⟨by rw [h1, h2], by rw [h2, h3]⟩
 
-/-- **[O] ★★★ PERO COINCIDIR EN VALOR NO ES COINCIDIR COMO MORFISMO.**
+/-- **[O] ★★★ BUT AGREEING IN VALUE IS NOT AGREEING AS A MORPHISM.**
 
-    Ω llega al ápice por la cara ANGULAR — el ternario, `ω^k`, TRES
-    valores.  `tower_ham` llega a la diagonal por el índice RADIAL — la
-    torre, `ℤ` valores.  `E` aterriza en el ápice, **pero por qué ruta
-    no está probado**.
+    Ω reaches the apex through the ANGULAR face — the ternary, `ω^k`, THREE
+    values.  `tower_ham` reaches the diagonal through the RADIAL index — the
+    tower, `ℤ` values.  `E` lands on the apex, **but by which route
+    is not proved**.
 
-    `the_apex_is_forced` (§94) prueba que `1/2` es el ÚNICO cociente que
-    el grupo admite: eso es unicidad de VALOR.  Para el brinco —«los `σ`
-    de tower_ham son los `k` de los ceros»— hace falta unicidad de
-    MORFISMO, que es lo que `terminal_iso` daría si el ápice tuviera
-    propiedad universal.
+    `the_apex_is_forced` (§94) proves that `1/2` is the ONLY quotient that
+    the group admits: that is uniqueness of VALUE.  For the jump —«the `σ`
+    of tower_ham are the `k` of the zeros»— one needs uniqueness of
+    MORPHISM, which is what `terminal_iso` would give if the apex had a
+    universal property.
 
-    **Lo que falta no es el aterrizaje: es la unicidad del morfismo.** -/
+    **What is missing is not the landing: it is the uniqueness of the morphism.** -/
 def unique_morphism_to_apex (f g : ℕ → ℝ) : Prop := ∀ n, f n = g n
 
-/-- **[P] LA UNICIDAD DE VALOR NO DA LA DE MORFISMO.**  Dos funciones
-    pueden coincidir en `0` y diferir en todo lo demás: `omega_hat_re` y
-    el índice radial coinciden en `k = 0` —el ápice— y no en `k = 1`.
+/-- **[P] UNIQUENESS OF VALUE DOES NOT GIVE THAT OF MORPHISM.**  Two functions
+    can coincide at `0` and differ everywhere else: `omega_hat_re` and
+    the radial index coincide at `k = 0` —the apex— and not at `k = 1`.
 
-    Ése es el contenido exacto de lo que falta. -/
+    That is the exact content of what is missing. -/
 theorem value_agreement_is_not_morphism_agreement
     (h1 : Real.cos (2 * Real.pi * 1 / 3) = -(1/2)) :
     omega_hat_re 0 = 1/2 ∧ omega_hat_re 1 = -(1/4) ∧ (-(1/4) : ℝ) ≠ 1/2 := by
@@ -53364,22 +53364,22 @@ theorem value_agreement_is_not_morphism_agreement
   unfold omega_hat_re
   rw [show ((1:ℕ):ℝ) = 1 by norm_num, h1]; norm_num
 
-/-- **[O] ★★★ EL BALANCE DE §143.**
+/-- **[O] ★★★ THE BALANCE OF §143.**
 
-    PROBADO AQUÍ:
-      · Ω llega al ápice por cancelación de `√3`  (cara angular);
-      · tower_ham llega a la diagonal por cancelación de `m₀` (radial);
-      · las dos patas son RECÍPROCAS, con constante `1/μ₃ = |ker G| = 2`;
-      · `Re(Ω̂ k) = spec_from_g k`: los dos ternarios del corpus son uno;
-      · el ápice se alcanza por seis rutas.
+    PROVED HERE:
+      · Ω reaches the apex by cancellation of `√3`  (angular face);
+      · tower_ham reaches the diagonal by cancellation of `m₀` (radial);
+      · the two legs are RECIPROCAL, with constant `1/μ₃ = |ker G| = 2`;
+      · `Re(Ω̂ k) = spec_from_g k`: the two ternaries of the corpus are one;
+      · the apex is reached by six routes.
 
-    NO PROBADO:
-      · que los `σ` de tower_ham sean los `k` de los ceros;
-      · unicidad del morfismo al ápice.
+    NOT PROVED:
+      · that the `σ` of tower_ham be the `k` of the zeros;
+      · uniqueness of the morphism to the apex.
 
-    MÉTODO, registrado: un intento anterior comparó los espectros
-    DIRECTAMENTE y concluyó «no conmutan».  Dos patas de un cocono no se
-    comparan entre sí.  Trazadas por separado hasta el ápice, conmutan. -/
+    METHOD, recorded: an earlier attempt compared the spectra
+    DIRECTLY and concluded «they do not commute».  Two legs of a cocone are not
+    compared with each other.  Traced separately up to the apex, they commute. -/
 theorem the_balance_of_section_143 (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : φ ≠ 0) (i : ℕ) :
     (n_p * nC * nF = 1 / 2)
     ∧ (tower_eigen m₀ φ i / tower_eigen m₀ φ i = 1)
@@ -53390,30 +53390,30 @@ theorem the_balance_of_section_143 (m₀ φ : ℝ) (hm : m₀ ≠ 0) (hφ : φ �
    two_legs_are_reciprocal.1, ternary_trace_zero, reciprocal_is_the_kernel.2⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §144  ·  los parámetros de HPPS son el cocono
+-- §144  ·  the HPPS parameters are the cocone
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §144.1  The four parameters, anchored -/
 
-/-- `μ = 1/2`: norma tripartita S₃.  Es `μ_PCF` de
-    `PCF_OperatorConvergence:47`, reproducido para anclarlo. -/
+/-- `μ = 1/2`: tripartite norm S₃.  It is `μ_PCF` of
+    `PCF_OperatorConvergence:47`, reproduced to anchor it. -/
 def mu_p : ℝ := 1 / 2
 
 /-- `σ = 3/2`: invariante espectral `d·μ`.  Es `σ_PCF`, ibid. -/
 def sig_p : ℝ := 3 / 2
 
-/-- `β₀ = 1/8`: inverso del cardinal de `ℤ₂₀*`.  Es `β₀`, ibid. -/
+/-- `β₀ = 1/8`: inverse of the cardinal of `ℤ₂₀*`.  It is `β₀`, ibid. -/
 def beta_p : ℝ := 1 / 8
 
-/-- **[P] ★★★ `μ` ES EL ÁPICE.**  `1/2` = `‖Ω‖` (`norm_Omega_is_half`)
+/-- **[P] ★★★ `μ` IS THE APEX.**  `1/2` = `‖Ω‖` (`norm_Omega_is_half`)
     = `1/|ker G|` (`apex_is_half`) = `spec_from_g 0` (`spec_zero_is_apex`).
-    HPPS parte del mismo punto que Ω y que el ternario. -/
+    HPPS starts from the same point as Ω and as the ternary. -/
 theorem mu_is_the_apex : mu_p = 1 / 2 := rfl
 
-/-- **[P] ★★★ `σ + μ = 2` ES LA TRAZA DE LA DIAGONAL.**
-    `2` es el valor de `e1P r` en `r = 1`, donde `disc_p = 0`: el locus
-    parabólico.  Es `sigma_plus_mu` del corpus, leído en la coordenada
-    de la traza. -/
+/-- **[P] ★★★ `σ + μ = 2` IS THE TRACE OF THE DIAGONAL.**
+    `2` is the value of `e1P r` at `r = 1`, where `disc_p = 0`: the parabolic
+    locus.  It is `sigma_plus_mu` of the corpus, read in the trace
+    coordinate. -/
 theorem sigma_plus_mu_is_the_diagonal_trace : sig_p + mu_p = 2 := by
   unfold sig_p mu_p; norm_num
 
@@ -53425,15 +53425,15 @@ theorem sigma_over_mu_is_the_ternary : sig_p / mu_p = 3 := by
 /-- **[P] Y `σ = d·μ` con `d = 3`. -/
 theorem sigma_is_d_mu : sig_p = 3 * mu_p := by unfold sig_p mu_p; norm_num
 
-/-- **[P] ★★ `β₀ = 1/|ℤ₂₀*| = 1/φ(20)`.**  El conductor entra en la
-    TASA de convergencia, no sólo en la estructura. -/
+/-- **[P] ★★ `β₀ = 1/|ℤ₂₀*| = 1/φ(20)`.**  The conductor enters the
+    RATE of convergence, not only the structure. -/
 theorem beta_is_inverse_conductor_units :
     beta_p = 1 / 8 ∧ Nat.totient 20 = 8 := by
   refine ⟨rfl, by decide⟩
 
-/-- **[P] ★★★ LOS CUATRO, JUNTOS: HPPS NO TIENE PARÁMETROS LIBRES.**
-    `μ` es el ápice; `σ+μ` la traza de la diagonal; `σ/μ` el ternario;
-    `β₀` el inverso del conductor.  Los cuatro salen del cocono. -/
+/-- **[P] ★★★ THE FOUR, TOGETHER: HPPS HAS NO FREE PARAMETERS.**
+    `μ` is the apex; `σ+μ` the trace of the diagonal; `σ/μ` the ternary;
+    `β₀` the inverse of the conductor.  All four come from the cocone. -/
 theorem hpps_parameters_are_the_cocone :
     (mu_p = 1 / 2)
     ∧ (sig_p + mu_p = 2)
@@ -53444,20 +53444,20 @@ theorem hpps_parameters_are_the_cocone :
    sigma_over_mu_is_the_ternary, sigma_is_d_mu,
    beta_is_inverse_conductor_units⟩
 
-/-! ## §144.2  `c(n)` tiene la forma de la traza -/
+/-! ## §144.2  `c(n)` has the shape of the trace -/
 
 /-- El acoplamiento estructural.  Es `α₀ = 59/40`, ibid. -/
 def alpha_p : ℝ := 59 / 40
 
-/-- La modulación espectral `c(n) = 2 + α₀/(1 + β₀ ln n)`.  Es
-    `c_spectral` de `PCF_OperatorConvergence:79`. -/
+/-- The spectral modulation `c(n) = 2 + α₀/(1 + β₀ ln n)`.  It is
+    `c_spectral` of `PCF_OperatorConvergence:79`. -/
 def c_spec (n : ℝ) : ℝ := 2 + alpha_p / (1 + beta_p * Real.log n)
 
 /-- **[P] EL EXCESO DE `c` SOBRE 2. -/
 theorem c_excess (n : ℝ) : c_spec n - 2 = alpha_p / (1 + beta_p * Real.log n) := by
   unfold c_spec; ring
 
-/-- **[P] `c(n) > 2` PARA `n ≥ 1`.  Es `c_gt_two` del corpus. -/
+/-- **[P] `c(n) > 2` FOR `n ≥ 1`.  It is `c_gt_two` of the corpus. -/
 theorem c_above_two {n : ℝ} (hn : 1 ≤ n) : 2 < c_spec n := by
   have hlog : 0 ≤ Real.log n := Real.log_nonneg hn
   have hden : 0 < 1 + beta_p * Real.log n := by
@@ -53466,13 +53466,13 @@ theorem c_above_two {n : ℝ} (hn : 1 ≤ n) : 2 < c_spec n := by
     apply div_pos (by unfold alpha_p; norm_num) hden
   unfold c_spec; linarith
 
-/-- **[P] ★★ MISMA FORMA QUE LA TRAZA.**
+/-- **[P] ★★ SAME SHAPE AS THE TRACE.**
 
-      `c(n) > 2`  y  `c(n) → 2`        (c_gt_two, c_tendsto_two)
-      `e1P r ≥ 2` y  `= 2 ⟺ r = 1`     (tr_ge_two, tr_eq_two_iff)
+      `c(n) > 2`  and  `c(n) → 2`        (c_gt_two, c_tendsto_two)
+      `e1P r ≥ 2` and  `= 2 ⟺ r = 1`     (tr_ge_two, tr_eq_two_iff)
 
-    Los dos exceden `2` y lo alcanzan sólo en el límite / en el punto.
-    Aquí se enuncia la mitad de la traza, para el contraste. -/
+    Both exceed `2` and reach it only in the limit / at the point.
+    Here the trace half is stated, for the contrast. -/
 theorem trace_has_the_same_shape (r : ℝ) (hr : 0 < r) :
     2 ≤ r + 1 / r ∧ (r + 1 / r = 2 ↔ r = 1) := by
   have hne : r ≠ 0 := ne_of_gt hr
@@ -53502,12 +53502,12 @@ theorem both_excesses_nonneg (r n : ℝ) (hr : 0 < r) (hn : 1 ≤ n) :
 
 /-! ## §144.3  Where `c(n)` would enter the family window -/
 
-/-- **[N] LA CIFRA.**  `c(n) − 2 < √5 − 2` requiere
+/-- **[N] THE NUMBER.**  `c(n) − 2 < √5 − 2` requires
 
-        `ln n > (α₀/(√5−2) − 1)/β₀ = 41.9856…`,  es decir  `n > 1.71·10¹⁸`.
+        `ln n > (α₀/(√5−2) − 1)/β₀ = 41.9856…`,  that is  `n > 1.71·10¹⁸`.
 
-    HPPS está verificado hasta `n = 10¹²` (125 ceros, doce órdenes).
-    **Faltan 6.2 órdenes de magnitud.** -/
+    HPPS is verified up to `n = 10¹²` (125 zeros, twelve orders).
+    **6.2 orders of magnitude are missing.** -/
 def WindowThreshold : Prop := (12 : ℝ) < 18.234
 
 theorem window_threshold : WindowThreshold := by
