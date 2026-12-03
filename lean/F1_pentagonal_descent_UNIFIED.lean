@@ -2853,82 +2853,82 @@ section SpectralAnchorLayer
   F1_spectra_anchor_G_standalone.lean
   ════════════════════════════════════════════════════════════════════════════════
 
-  AUTOCONTENIDO.  La única línea de importación es `import Mathlib`.
-  No depende de F1_PCF_Unified.lean, mersenne_unified.lean, CW6_complete_v2.lean
-  ni de ningún otro archivo del corpus.  Todo lo que necesita está aquí dentro.
+  SELF-CONTAINED.  The only import line is `import Mathlib`.
+  It does not depend on F1_PCF_Unified.lean, mersenne_unified.lean, CW6_complete_v2.lean
+  or on any other file of the corpus.  Everything it needs is in here.
 
   ════════════════════════════════════════════════════════════════════════════════
-  QUÉ CONECTA
+  WHAT IT CONNECTS
   ════════════════════════════════════════════════════════════════════════════════
 
-      (F1)  la maquinaria F₁       — X_PCF = (ℤ, +) con levantamientos ψ_p
-      (M)   el espectro multiplicativo — 2^m mod 20, puente de Mersenne φ^λ = 2
-      (A)   el espectro aditivo    — F_p, vía α² = α + 1
-      (⚓)   el ancla               — φ^λ = 2
-      (G)   el funtor de Galois    — G : Z₂₀* → Z₂ × Z₂,  G = (χ₄, χ₅)
+      (F1)  the F₁ machinery      — X_PCF = (ℤ, +) with the lifts ψ_p
+      (M)   the multiplicative spectrum — 2^m mod 20, Mersenne bridge φ^λ = 2
+      (A)   the additive spectrum    — F_p, via α² = α + 1
+      (⚓)   the anchor              — φ^λ = 2
+      (G)   the Galois functor    — G : Z₂₀* → Z₂ × Z₂,  G = (χ₄, χ₅)
 
   ════════════════════════════════════════════════════════════════════════════════
-  ORGANIZACIÓN Y PROCEDENCIA
+  ORGANIZATION AND PROVENANCE
   ════════════════════════════════════════════════════════════════════════════════
 
-  PARTE I  (§0)  — BASE REPRODUCIDA.  Copia verbatim de declaraciones que ya
-                   estaban probadas en el corpus.  Cero contenido nuevo.
-                   Se incluyen sólo para que el archivo compile solo.
+  PART I  (§0)  — REPRODUCED BASE.  Verbatim copy of declarations already
+                   proved in the corpus.  Zero new content.
+                   They are included only so that the file compiles on its own.
 
-      §0.1  φ y sus identidades      ← F1_PCF_Unified.lean PART 1
-      §0.2  λ y el puente de Mersenne ← F1_PCF_Unified.lean PART 4 (L530, L555)
+      §0.1  φ and its identities      ← F1_PCF_Unified.lean PART 1
+      §0.2  λ and the Mersenne bridge ← F1_PCF_Unified.lean PART 4 (L530, L555)
       §0.3  realise, ψ_p, X_PCF       ← F1_PCF_Unified.lean PART 7, PART 9
-      §0.4  Z₂₀* y sus primos         ← F1_PCF_Unified.lean PART 5
-      §0.5  G y sus dos proyecciones  ← F1_PCF_Unified.lean PART 6
+      §0.4  Z₂₀* and its primes         ← F1_PCF_Unified.lean PART 5
+      §0.5  G and its two projections  ← F1_PCF_Unified.lean PART 6
       §0.6  Binet, split, inert       ← mersenne_unified.lean §5.2 (L627–L833)
-                                        (allí `private`; aquí públicas, que es
-                                         justamente lo que exigía autocontención)
+                                        (there `private`; here public, which is
+                                         precisely what self-containment required)
 
-  PARTE II (§1–§7) — CONTENIDO NUEVO.  29 declaraciones.  Es lo que no existía
-                   en ninguna parte del corpus:
+  PART II (§1–§7) — NEW CONTENT.  29 declarations.  It is what did not exist
+                   anywhere in the corpus:
 
-      §1  las dos reducciones del conductor
-      §2  ATRIBUCIÓN: qué factor gobierna qué carácter (y qué NO gobierna)
-      §3  F₁ ↔ Galois: ψ_p es G-equivariante; el cuadrado conmuta
-      §4  espectro multiplicativo: el 4 es el periodo del registro binario
-      §5  espectro aditivo: el 5 gobierna F_p vía χ₅
-      §6  el ancla es exterior al retículo F₁
-      §7  teorema maestro
+      §1  the two reductions of the conductor
+      §2  ATTRIBUTION: which factor governs which character (and what does NOT govern)
+      §3  F₁ ↔ Galois: ψ_p is G-equivariant; the square commutes
+      §4  multiplicative spectrum: 4 is the period of the binary register
+      §5  additive spectrum: 5 governs F_p via χ₅
+      §6  the anchor is exterior to the F₁ lattice
+      §7  master theorem
 
   ════════════════════════════════════════════════════════════════════════════════
-  ESTADO DE AUDITORÍA
+  AUDIT STATUS
   ════════════════════════════════════════════════════════════════════════════════
 
-  NO EXISTÍA EN NINGÚN ARCHIVO DEL CORPUS (grep sobre los 9 .lean):
-    • Ningún teorema relacionando ψ_p con G.  grep "psi.*G\|G.*psi" → 0.
-    • Ninguna atribución de los factores 4 y 5 a χ₄ y χ₅.  Sólo se sabía que
-      las fibras eran las listas {1,9,13,17} y {1,9,11,19}, sin decir que
-      fuesen fibras de reducción.
-    • `root_x2mx1_iff_five_sq` ni `five_sq_iff_mod5` en ninguna forma.
-    • Ningún enlace entre `fibonacci_splitting_general` y χ₅: la disyunción
-      F_p ≡ ±1 estaba libre, sin selector.
+  IT DID NOT EXIST IN ANY FILE OF THE CORPUS (grep over the 9 .lean files):
+    • No theorem relating ψ_p to G.  grep "psi.*G\|G.*psi" → 0.
+    • No attribution of the factors 4 and 5 to χ₄ and χ₅.  It was only known that
+      the fibres were the lists {1,9,13,17} and {1,9,11,19}, without saying that
+      they were reduction fibres.
+    • `root_x2mx1_iff_five_sq` nor `five_sq_iff_mod5` in any form.
+    • No link between `fibonacci_splitting_general` and χ₅: the disjunction
+      F_p ≡ ±1 was free, with no selector.
 
-  EXISTÍA PERO NO ERA CITABLE:
-    • En `mersenne_unified.lean:682`, DENTRO del cuerpo de `fib_split_case`:
+  IT EXISTED BUT WAS NOT CITABLE:
+    • In `mersenne_unified.lean:682`, INSIDE the body of `fib_split_case`:
           have h2α1_sq : (2 * α - 1) ^ 2 = (5 : ZMod p) := by linear_combination 4 * hα
-      Es la mitad de ida de §5.1, pero es un `have` dentro de una prueba, no
-      una declaración.  §5.1 lo enuncia como teorema y añade la vuelta.
+      It is the forward half of §5.1, but it is a `have` inside a proof, not
+      a declaration.  §5.1 states it as a theorem and adds the converse.
 
-  FLAGS QUE ESTE ARCHIVO NO REPARA:
-    • `fib_split_criterion` (F1_PCF_Unified_con_OddZ.lean:875) es una tabulación
-      de seis primos por `native_decide` sobre ℕ.  Su STATEMENT no menciona χ₅;
-      la afirmación «χ₅(p)=+1 sii F_p≡+1» vive sólo en su docstring.  §5.4 aquí
-      prueba el enunciado general.
-    • `euler_factor_type` está DEFINIDO como `if chi5 a = 0 then .split else
-      .inert`; por eso `euler_type_from_G` y `frobenius_dR_etale_shadow` son
-      despliegue del definiens, no evidencia de escisión en Q(√5)/Q.
-    • `G_genus_zero` sigue nombrando g = 0 por construcción (`⟨0, rfl, _⟩`).
+  FLAGS THAT THIS FILE DOES NOT REPAIR:
+    • `fib_split_criterion` (F1_PCF_Unified_con_OddZ.lean:875) is a tabulation
+      of six primes by `native_decide` over ℕ.  Its STATEMENT does not mention χ₅;
+      the assertion “χ₅(p)=+1 iff F_p≡+1” lives only in its docstring.  §5.4 here
+      proves the general statement.
+    • `euler_factor_type` is DEFINED as `if chi5 a = 0 then .split else
+      .inert`; that is why `euler_type_from_G` and `frobenius_dR_etale_shadow` are
+      an unfolding of the definiens, not evidence of splitting in Q(√5)/Q.
+    • `G_genus_zero` still names g = 0 by construction (`⟨0, rfl, _⟩`).
 
   ════════════════════════════════════════════════════════════════════════════════
-  VERIFICACIÓN ARITMÉTICA PREVIA (Python, exacta sobre ℤ; ningún flotante)
+  PRIOR ARITHMETIC VERIFICATION (Python, exact over ℤ; no floating point)
   ════════════════════════════════════════════════════════════════════════════════
 
-    Z₂₀* con las dos reducciones:
+    Z₂₀* with the two reductions:
 
       a    a mod 4   a mod 5    G(a)
       1       1         1       (0,0)
@@ -2942,27 +2942,27 @@ section SpectralAnchorLayer
 
       π₁(G a)=0 ⟺ a ≡ 1 (mod 4)        π₁(G a)=1 ⟺ a ≡ 3 (mod 4)
       π₂(G a)=0 ⟺ a mod 5 ∈ {1,4}      π₂(G a)=1 ⟺ a mod 5 ∈ {2,3}
-      mod 4 NO determina π₂  — testigo (1,13)
-      mod 5 NO determina π₁  — testigo (1,11)
-      (red4,red5) inyectiva: 20 fibras distintas.
+      mod 4 does NOT determine π₂  — witness (1,13)
+      mod 5 does NOT determine π₁  — witness (1,11)
+      (red4,red5) injective: 20 distinct fibres.
 
-    Registro binario, 2^m mod 20 para m = 1..14:
-      2,4,8,16,12,4,8,16,12,4,8,16,12,4     periodo 4 desde m=2 (16 idempotente)
+    Binary register, 2^m mod 20 for m = 1..14:
+      2,4,8,16,12,4,8,16,12,4,8,16,12,4    period 4 from m=2 (16 idempotent)
 
-    Cadena aditiva, comprobada para TODO primo 7 ≤ p ≤ 200, sin excepción:
-      5 cuadrado mod p ⟺ X²−X−1 con raíz mod p ⟺ p ≡ ±1 (mod 5)
+    Additive chain, checked for EVERY prime 7 ≤ p ≤ 200, without exception:
+      5 is a square mod p ⟺ X²−X−1 has a root mod p ⟺ p ≡ ±1 (mod 5)
                        ⟺ χ₅(p mod 20) = 0  ⟹  F_p ≡ +1 (mod p)
-      y en el caso complementario F_p ≡ p−1 ≡ −1 (mod p).
-      Cuadrados mod 5 = {0,1,4}.
-      Testigo del cambio de variable: p=11, β=4 ⟹ α=(1+β)/2=8, α²−α−1 ≡ 0.
+      and in the complementary case F_p ≡ p−1 ≡ −1 (mod p).
+      Squares mod 5 = {0,1,4}.
+      Witness of the change of variable: p=11, β=4 ⟹ α=(1+β)/2=8, α²−α−1 ≡ 0.
 
   ════════════════════════════════════════════════════════════════════════════════
-  ADVERTENCIA DE PROTOCOLO
+  PROTOCOL WARNING
   ════════════════════════════════════════════════════════════════════════════════
 
-  NO compilado: no hay Lean ni Mathlib en el entorno donde se escribió.
-  `lake build` es la palabra final.  Puntos de fricción marcados con  -- ⚠
-  y recogidos en NOTAS DE COMPILACIÓN al final.
+  NOT compiled: there is no Lean or Mathlib in the environment where it was written.
+  `lake build` has the final word.  Friction points are marked with  -- ⚠
+  and collected in COMPILATION NOTES at the end.
 
   ════════════════════════════════════════════════════════════════════════════════
 -/
@@ -2979,14 +2979,14 @@ noncomputable section
 
 -- ╔═══════════════════════════════════════════════════════════════════════╗
 -- ║                                                                       ║
--- ║   PARTE I — BASE REPRODUCIDA                                          ║
--- ║   Copia verbatim del corpus.  Cero contenido nuevo.                   ║
+-- ║   PART I — REPRODUCED BASE                                            ║
+-- ║   Verbatim copy of the corpus.  Zero new content.                     ║
 -- ║                                                                       ║
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
-/-! ## §0.1  φ y sus identidades   (F1_PCF_Unified.lean PART 1) -/
+/-! ## §0.1  φ and its identities   (F1_PCF_Unified.lean PART 1) -/
 
-/-- La razón áurea φ = (1 + √5)/2. -/
+/-- The golden ratio φ = (1 + √5)/2. -/
 def φ : ℝ := (1 + Real.sqrt 5) / 2
 
 theorem φ_pos : 0 < φ := by
@@ -3010,12 +3010,12 @@ theorem phi_sq : φ ^ 2 = φ + 1 := by
   have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
   nlinarith [h5, Real.sqrt_nonneg 5]
 
-/-! ## §0.2  λ y el puente de Mersenne   (F1_PCF_Unified.lean L530, L555) -/
+/-! ## §0.2  λ and the Mersenne bridge   (F1_PCF_Unified.lean L530, L555) -/
 
 /-- λ = log 2 / log φ. -/
 def lambda_log : ℝ := Real.log 2 / Real.log φ
 
-/-- **Puente de Mersenne**: φ^(log 2 / log φ) = 2. -/
+/-- **Mersenne bridge**: φ^(log 2 / log φ) = 2. -/
 theorem mersenne_bridge : φ ^ (Real.log 2 / Real.log φ) = 2 := by
   have hlogφ : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos φ_gt_one)
   rw [Real.rpow_def_of_pos φ_pos]
@@ -3028,13 +3028,13 @@ theorem mersenne_bridge_via_lambda : φ ^ lambda_log = 2 := by
 
 /-! ## §0.3  realise, ψ_p, X_PCF   (F1_PCF_Unified.lean PART 7, PART 9) -/
 
-/-- La realización del retículo F₁: n ↦ φⁿ. -/
+/-- The realization of the F₁ lattice: n ↦ φⁿ. -/
 def realise (n : ℤ) : ℝ := φ ^ n
 
 theorem realise_pos (n : ℤ) : 0 < realise n := by
   unfold realise; exact zpow_pos φ_pos _
 
-/-- El levantamiento de Frobenius ψ_p sobre el monoide de exponentes (ℤ, +). -/
+/-- The Frobenius lift ψ_p over the exponent monoid (ℤ, +). -/
 def psi (p : ℕ) : ℤ → ℤ := fun n => (p : ℤ) * n
 
 theorem psi_zero (p : ℕ) : psi p 0 = 0 := by unfold psi; ring
@@ -3042,18 +3042,18 @@ theorem psi_zero (p : ℕ) : psi p 0 = 0 := by unfold psi; ring
 theorem psi_add (p : ℕ) (m n : ℤ) : psi p (m + n) = psi p m + psi p n := by
   unfold psi; ring
 
-/-- Axioma B1 de Borger: ψ_p ∘ ψ_q = ψ_{pq}. -/
+/-- Borger's axiom B1: ψ_p ∘ ψ_q = ψ_{pq}. -/
 theorem psi_comp (p q : ℕ) (n : ℤ) : psi p (psi q n) = psi (p * q) n := by
   unfold psi; push_cast; ring
 
-/-- Axioma B3 de Borger: realise(ψ_p n) = realise(n)^p. -/
+/-- Borger's axiom B3: realise(ψ_p n) = realise(n)^p. -/
 theorem psi_realise_pow (p : ℕ) (n : ℤ) : realise (psi p n) = realise n ^ p := by
   unfold realise psi
   rw [show (p : ℤ) * n = n * (p : ℤ) from mul_comm _ _]
   rw [zpow_mul φ n (p : ℤ)]
   exact zpow_natCast (φ ^ n) p
 
-/-- Un objeto-monoide F₁ con descenso de Frobenius. -/
+/-- An F₁ monoid object with Frobenius descent. -/
 structure f1_monoid_object where
   carrier : Type
   addCommMonoid : AddCommMonoid carrier
@@ -3062,7 +3062,7 @@ structure f1_monoid_object where
   psi_zero : ∀ (p : ℕ), psi p 0 = 0
   psi_comp : ∀ (p q : ℕ) (n : carrier), psi p (psi q n) = psi (p * q) n
 
-/-- El objeto F₁ X_PCF: el grupo aditivo ℤ con los levantamientos ψ_p. -/
+/-- The F₁ object X_PCF: the additive group ℤ with the lifts ψ_p. -/
 abbrev X_PCF : f1_monoid_object where
   carrier := ℤ
   addCommMonoid := inferInstance
@@ -3073,7 +3073,7 @@ abbrev X_PCF : f1_monoid_object where
 
 theorem X_PCF_carrier_eq : X_PCF.carrier = ℤ := rfl
 
-/-- El Frobenius descendido a ZMod N. -/
+/-- The Frobenius descended to ZMod N. -/
 def psi_mod (N : ℕ) (p : ℕ) : ZMod N → ZMod N := fun a => (p : ZMod N) * a
 
 theorem psi_descent_general (N : ℕ) (p : ℕ) (n : ℤ) :
@@ -3085,7 +3085,7 @@ theorem psi_descent_at_conductor (p : ℕ) (n : ℤ) :
     ((X_PCF.psi p n : ℤ) : ZMod 20) = psi_mod 20 p ((n : ZMod 20)) :=
   psi_descent_general 20 p n
 
-/-! ## §0.4  Z₂₀* y sus primos   (F1_PCF_Unified.lean PART 5) -/
+/-! ## §0.4  Z₂₀* and its primes   (F1_PCF_Unified.lean PART 5) -/
 
 def ztwenty_star : Finset (ZMod 20) := {1, 3, 7, 9, 11, 13, 17, 19}
 
@@ -3100,7 +3100,7 @@ theorem add_destroyed :
     ∀ a ∈ ztwenty_star, ∀ b ∈ ztwenty_star, (a + b) ∉ ztwenty_star := by
   intro a ha b hb; revert hb ha b a; decide
 
-/-- Todo primo p > 5 cae en Z₂₀* módulo 20. -/
+/-- Every prime p > 5 falls in Z₂₀* modulo 20. -/
 theorem primes_land_in_ztwenty_star (p : ℕ) (hp : p.Prime) (hp5 : 5 < p) :
     ((p : ℕ) : ZMod 20) ∈ ztwenty_star := by
   have h2 : ¬ 2 ∣ p := fun h => absurd (hp.eq_one_or_self_of_dvd 2 h) (by omega)
@@ -3118,7 +3118,7 @@ theorem primes_land_in_ztwenty_star (p : ℕ) (hp : p.Prime) (hp5 : 5 < p) :
   rw [cast_eq]
   rcases hmod with h|h|h|h|h|h|h|h <;> rw [h] <;> decide
 
-/-! ## §0.5  El funtor de Galois G   (F1_PCF_Unified.lean PART 6) -/
+/-! ## §0.5  The Galois functor G   (F1_PCF_Unified.lean PART 6) -/
 
 /-- G : Z₂₀* → Z₂ × Z₂. -/
 def G : ZMod 20 → ZMod 2 × ZMod 2 := fun a =>
@@ -3139,17 +3139,17 @@ theorem G_surj : ∀ y : ZMod 2 × ZMod 2, ∃ a : ZMod 20,
 theorem G_kernel : ∀ a : ZMod 20, a ∈ ztwenty_star →
     (G a = (0, 0) ↔ a = 1 ∨ a = 9) := by decide
 
-/-- La primera proyección de G es el carácter χ₄. -/
+/-- The first projection of G is the character χ₄. -/
 theorem G_pi1_is_chi4 (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     (G a).1 = 0 ↔ a = 1 ∨ a = 9 ∨ a = 13 ∨ a = 17 := by
   revert ha; revert a; decide
 
-/-- La segunda proyección de G es el carácter χ₅. -/
+/-- The second projection of G is the character χ₅. -/
 theorem G_pi2_is_chi5 (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     (G a).2 = 0 ↔ a = 1 ∨ a = 9 ∨ a = 11 ∨ a = 19 := by
   revert ha; revert a; decide
 
-/-- χ₅ como función: la segunda componente de G. -/
+/-- χ₅ as a function: the second component of G. -/
 def chi5 (a : ZMod 20) : ZMod 2 := (G a).2
 
 theorem chi5_from_G : ∀ a ∈ ztwenty_star, chi5 a = (G a).2 := fun _ _ => rfl
@@ -3159,12 +3159,12 @@ theorem chi5_values :
     chi5 3 = 1 ∧ chi5 7 = 1 ∧ chi5 13 = 1 ∧ chi5 17 = 1 := by
   unfold chi5 G; decide
 
-/-! ## §0.6  Binet, caso split, caso inert   (mersenne_unified.lean §5.2)
+/-! ## §0.6  Binet, split case, inert case   (mersenne_unified.lean §5.2)
 
-    Las cinco declaraciones que en `mersenne_unified.lean` son `private`
-    y que por eso obligaban a anexar en vez de importar.  Aquí públicas. -/
+    The five declarations that are `private` in `mersenne_unified.lean`
+    and that therefore forced appending instead of importing.  Here public. -/
 
-/-- Identidad de Binet en cualquier anillo conmutativo con α² = α + 1. -/
+/-- Binet identity in any commutative ring with α² = α + 1. -/
 theorem fib_pow_aux {R : Type*} [CommRing R] (α : R) (hα : α ^ 2 = α + 1) :
     ∀ n : ℕ, α ^ (n + 1) = (Nat.fib (n + 1) : R) * α + (Nat.fib n : R) := by
   intro n
@@ -3204,7 +3204,7 @@ theorem five_ne_zero_zmod {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
     omega
   · exact hp5 h5
 
-/-- **Caso split.**  Si X² − X − 1 tiene raíz α ∈ Z_p, entonces F_p ≡ 1 (mod p). -/
+/-- **Split case.**  If X² − X − 1 has a root α ∈ Z_p, then F_p ≡ 1 (mod p). -/
 theorem fib_split_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (hp5 : p ≠ 5)
     (α : ZMod p) (hα : α ^ 2 = α + 1) :
     (Nat.fib p : ZMod p) = 1 := by
@@ -3231,8 +3231,8 @@ theorem fib_split_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (hp5 : p ≠ 5)
   · exact absurd h2 h2α1_ne
 
 set_option maxHeartbeats 1000000 in -- the Frobenius over GF(p²) blows the limit
-/-- **Caso inert.**  Si X² − X − 1 es irreducible en Z_p[X], F_p ≡ −1 (mod p).
-    Vía GF(p²) = AdjoinRoot(X²−X−1) y el Frobenius. -/
+/-- **Inert case.**  If X² − X − 1 is irreducible in Z_p[X], then F_p ≡ −1 (mod p).
+    Via GF(p²) = AdjoinRoot(X²−X−1) and the Frobenius. -/
 theorem fib_inert_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5)
     (hirr : Irreducible (X ^ 2 - X - 1 : (ZMod p)[X])) :
     (Nat.fib p : ZMod p) = p - 1 := by
@@ -3247,7 +3247,7 @@ theorem fib_inert_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5
       AdjoinRoot.eval₂_root _
     simp only [map_sub, map_pow, map_one, Polynomial.aeval_X] at h
     linear_combination h
-  -- Paso 1: (α^p)² = α^p + 1  (freshman's dream)
+  -- Step 1: (α^p)² = α^p + 1  (freshman's dream)
   have hαp_root : (α ^ p) ^ 2 = α ^ p + 1 := by
     calc (α ^ p) ^ 2
         = (α ^ 2) ^ p := by ring
@@ -3276,7 +3276,7 @@ theorem fib_inert_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5
     · exact hnu (1 - c) h
   have hinj : Function.Injective (algebraMap (ZMod p) K) :=
     (algebraMap (ZMod p) K).injective
-  -- Paso 3: α^p ≠ α
+  -- Step 3: α^p ≠ α
   have hαp_ne : α ^ p ≠ α := by
     intro heq
     have hXpX : (X ^ p - X : (ZMod p)[X]) = ∏ a : ZMod p, (X - C a) := by
@@ -3317,7 +3317,7 @@ theorem fib_inert_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5
       rw [map_pow, map_add, map_one, ← hα_eq]
       exact hα_sq
     exact hirr_no_root c hc_sq
-  -- Paso 4: α^p = 1 − α
+  -- Step 4: α^p = 1 − α
   have hfrob : α ^ p = 1 - α := by
     have hprod : (α ^ p - α) * (α ^ p - (1 - α)) = 0 := by
       linear_combination hαp_root - hα_sq
@@ -3326,7 +3326,7 @@ theorem fib_inert_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5
     · exact sub_eq_zero.mp h
   have hfib_K : (Nat.fib p : K) * α + (Nat.fib (p - 1) : K) = 1 - α :=
     (fib_pow_prime hp α hα_sq).symm ▸ hfrob
-  -- Paso 5: F_p ≡ −1 (mod p)
+  -- Step 5: F_p ≡ −1 (mod p)
   have hFp : (Nat.fib p : ZMod p) = -1 := by
     by_contra hne
     have hFp1_ne : (Nat.fib p : ZMod p) + 1 ≠ 0 := fun h => hne (by linear_combination h)
@@ -3349,7 +3349,7 @@ theorem fib_inert_case {p : ℕ} (hp : p.Prime) (_hp2 : p ≠ 2) (_hp5 : p ≠ 5
   have hp_two : 2 ≤ p := hp.two_le
   rw [hFp, ZMod.natCast_self, zero_sub]
 
-/-- Grado dos: no irreducible ⟺ tiene raíz. -/
+/-- Degree two: not irreducible ⟺ has a root. -/
 theorem not_irreducible_iff_exists_root_of_degree_two {F : Type*} [Field F]
     (f : F[X]) (hdeg : f.natDegree = 2) :
     ¬ Irreducible f ↔ ∃ x : F, IsRoot f x := by
@@ -3364,7 +3364,7 @@ theorem not_irreducible_iff_exists_root_of_degree_two {F : Type*} [Field F]
   push Not           -- ⚠ the corpus writes `push Not` here; see NOTE 6
   simp [mem_roots hne, IsRoot]
 
-/-- **Escisión Fibonacci general** (reproducida): F_p ≡ ±1 (mod p). -/
+/-- **General Fibonacci splitting** (reproduced): F_p ≡ ±1 (mod p). -/
 theorem fibonacci_splitting_general (p : ℕ) (hp : p.Prime)
     (hp2 : p ≠ 2) (hp5 : p ≠ 5) :
     (Nat.fib p : ZMod p) = 1 ∨ (Nat.fib p : ZMod p) = p - 1 := by
@@ -3385,19 +3385,19 @@ theorem fibonacci_splitting_general (p : ℕ) (hp : p.Prime)
 
 -- ╔═══════════════════════════════════════════════════════════════════════╗
 -- ║                                                                       ║
--- ║   PARTE II — CONTENIDO NUEVO                                          ║
+-- ║   PART II — NEW CONTENT                                               ║
 -- ║                                                                       ║
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
 
 -- ╔═══════════════════════════════════════════════════════════════════════╗
--- ║  §1  LAS DOS REDUCCIONES DEL CONDUCTOR                                ║
+-- ║  §1  THE TWO REDUCTIONS OF THE CONDUCTOR                              ║
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
-/-- Reducción mod 4.  Morfismo de anillos, no una función ad hoc. -/
+/-- Reduction mod 4.  A ring morphism, not an ad hoc function. -/
 def red4 : ZMod 20 →+* ZMod 4 := ZMod.castHom (by decide) (ZMod 4)
 
-/-- Reducción mod 5.  Morfismo de anillos. -/
+/-- Reduction mod 5.  A ring morphism. -/
 def red5 : ZMod 20 →+* ZMod 5 := ZMod.castHom (by decide) (ZMod 5)
 
 theorem red4_nat_cast (n : ℕ) : red4 ((n : ℕ) : ZMod 20) = ((n : ℕ) : ZMod 4) :=
@@ -3406,40 +3406,40 @@ theorem red4_nat_cast (n : ℕ) : red4 ((n : ℕ) : ZMod 20) = ((n : ℕ) : ZMod
 theorem red5_nat_cast (n : ℕ) : red5 ((n : ℕ) : ZMod 20) = ((n : ℕ) : ZMod 5) :=
   map_natCast red5 n
 
-/-- **El conductor se separa.**  La pareja de reducciones es inyectiva:
-    el teorema chino del resto en la forma que hace falta aquí, por
-    decisión finita sobre las 400 parejas. -/
+/-- **The conductor separates.**  The pair of reductions is injective:
+    the Chinese remainder theorem in the form needed here, by
+    finite decision over the 400 pairs. -/
 theorem conductor_splits (a b : ZMod 20)
     (h4 : red4 a = red4 b) (h5 : red5 a = red5 b) : a = b := by
   revert h5 h4; revert b a; decide
 
 
 -- ╔═══════════════════════════════════════════════════════════════════════╗
--- ║  §2  ATRIBUCIÓN: QUÉ FACTOR GOBIERNA QUÉ CARÁCTER                     ║
+-- ║  §2  ATTRIBUTION: WHICH FACTOR GOVERNS WHICH CHARACTER               ║
 -- ╚═══════════════════════════════════════════════════════════════════════╝
 
 /-! ### §2.1  The fibres of G are reduction fibres, not lists -/
 
-/-- {1,9,13,17} es exactamente la fibra de `red4` sobre 1: la condición que
-    define χ₄ es una congruencia mod 4. -/
+/-- {1,9,13,17} is exactly the fibre of `red4` over 1: the condition that
+    defines χ₄ is a congruence mod 4. -/
 theorem Z20star_pi1_fiber_is_mod4 (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     red4 a = 1 ↔ (a = 1 ∨ a = 9 ∨ a = 13 ∨ a = 17) := by
   revert ha; revert a; decide   -- ⚠ NOTA 3
 
-/-- {1,9,11,19} es exactamente el conjunto de elementos cuya reducción mod 5
-    es un resto cuadrático (1 ó 4). -/
+/-- {1,9,11,19} is exactly the set of elements whose reduction mod 5
+    is a quadratic residue (1 or 4). -/
 theorem Z20star_pi2_fiber_is_mod5 (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     (red5 a = 1 ∨ red5 a = 4) ↔ (a = 1 ∨ a = 9 ∨ a = 11 ∨ a = 19) := by
   revert ha; revert a; decide
 
-/-! ### §2.2  Los dos caracteres, enunciados como congruencias -/
+/-! ### §2.2  The two characters, stated as congruences -/
 
-/-- **χ₄ ES la reducción mod 4.** -/
+/-- **χ₄ IS the reduction mod 4.** -/
 theorem chi4_is_the_mod4_component (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     (G a).1 = 0 ↔ red4 a = 1 :=
   (G_pi1_is_chi4 a ha).trans (Z20star_pi1_fiber_is_mod4 a ha).symm
 
-/-- **χ₅ ES la reducción mod 5**, leída como carácter cuadrático. -/
+/-- **χ₅ IS the reduction mod 5**, read as a quadratic character. -/
 theorem chi5_is_the_mod5_component (a : ZMod 20) (ha : a ∈ ztwenty_star) :
     (G a).2 = 0 ↔ (red5 a = 1 ∨ red5 a = 4) :=
   (G_pi2_is_chi5 a ha).trans (Z20star_pi2_fiber_is_mod5 a ha).symm
@@ -3456,11 +3456,11 @@ theorem mod5_determines_chi5 (a b : ZMod 20)
     (G a).2 = (G b).2 := by
   revert h hb ha; revert b a; decide
 
-/-- **El factor 4 NO determina χ₅.**  Testigo: 1 y 13, ambos ≡ 1 (mod 4),
-    con (G 1).2 = 0 ≠ 1 = (G 13).2.
+/-- **The factor 4 does NOT determine χ₅.**  Witness: 1 and 13, both ≡ 1 (mod 4),
+    with (G 1).2 = 0 ≠ 1 = (G 13).2.
 
-    Sin este enunciado «el 4 gobierna el lado binario» sería vacuo:
-    podría gobernarlo todo. -/
+    Without this statement “the 4 governs the binary side” would be vacuous:
+    it could govern everything. -/
 theorem mod4_does_not_determine_chi5 :
     ∃ a b : ZMod 20, a ∈ ztwenty_star ∧ b ∈ ztwenty_star ∧
       red4 a = red4 b ∧ (G a).2 ≠ (G b).2 :=
