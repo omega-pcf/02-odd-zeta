@@ -5457,10 +5457,10 @@ theorem quarter_turn_and_pentagon_split :
   ===============================================================
   It closes F5 of the extended-identity map.
 
-  “We can prove that it is a perpetual invariant rigid
-  structure. You never stop counting from 1 to 10. Thus the count increases…
-  There is no outside of this geometry, nor outside of the same
-  behavior.”  — J. González García
+  “Podemos demostrar que es una estructura rígida invariante
+  perpetua. Nunca dejas de contar del 1 al 10. Así aumenta la cuenta…
+  No hay afuera de esta geometría, ni afuera del mismo
+  comportamiento.”  — J. González García
 
   CENTRAL FINDING.  The quarter turn has period 4; the pentagon
   has period 5; and
@@ -5748,10 +5748,10 @@ theorem integer_orbit_structure :
   ==============================================================
   It closes F6 and F4 of the extended-identity map.
 
-  “All the growth of the rings, the decomposition into arithmetic φ
-  and Mersenne, all from a single structure.”
-  “Under the joint relation of φ and π, multiplication and addition
-  preserve the same structure.”   — J. González García
+  “Todo el crecimiento de los anillos, la descomposición en φ
+  aritmética y de Mersenne, todo desde una estructura única.”
+  “Bajo la relación conjunta de φ y π, multiplicación y adición
+  preservan la misma estructura.”   — J. González García
 
   F6.  The ring ℤ[φ] grows with INTEGER coefficients:
            φ^n = F_n·φ + F_{n-1}
