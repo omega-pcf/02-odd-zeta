@@ -113,7 +113,7 @@ set_option linter.style.longLine false
 -- the core of this paper: φ, the pentagon, G, χ₅, the Euler factors, the squeeze, the eight HP axioms discharged
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block01
+section CoreLayer
 
 /-
   F1_PCF_Unified.lean
@@ -2840,14 +2840,14 @@ end F1PCFUnified
   ════════════════════════════════════════════════════════════════════════════════
 -/
 
-end Block01
+end CoreLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 2. F1_spectra_anchor_G_standalone.lean
 -- the two spectra, the anchor, Binet in any ring
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block02
+section SpectralAnchorLayer
 
 /-
   F1_spectra_anchor_G_standalone.lean
@@ -3951,14 +3951,14 @@ end F1SpectraAnchorG
   ════════════════════════════════════════════════════════════════════════════════
 -/
 
-end Block02
+end SpectralAnchorLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 3. S1_chi5_fib.lean
 -- χ₅(p) ≡ F_p for every p ≠ 5
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block03
+section Chi5FibonacciLayer
 
 /-
   S1_chi5_fib.lean  ·  cierre del sorry S1 (tarea A1 del plan)
@@ -4015,14 +4015,14 @@ theorem chi5_fib_all_primes :
 
 end S1Closure
 
-end Block03
+end Chi5FibonacciLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 4. F1_pendientes.lean
 -- ℤ[φ] is a domain with two endomorphisms; the Frobenius congruence
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block04
+section FrobeniusCongruenceLayer
 
 /-
   F1_pendientes.lean  ·  formalizaciones pendientes del plan (bloques A2, B1–B5, C2)
@@ -4448,14 +4448,14 @@ end F1Pendientes
 -- closing the scopes this file left open
 end
 
-end Block04
+end FrobeniusCongruenceLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 5. F1_pendientes_2.lean
 -- the obstruction at 5, the monoid–ring bridge
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block05
+section MonoidRingBridgeLayer
 
 /-
   F1_pendientes_2.lean  ·  obstrucción en p = 5 y eslabón C1 como implicación
@@ -4682,14 +4682,14 @@ end F1Pendientes
 -- closing the scopes this file left open
 end
 
-end Block05
+end MonoidRingBridgeLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 6. F1_frobenius_eigenvalue.lean
 -- the Frobenius eigenvalue on √5, the characteristic polynomial
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block06
+section FrobeniusEigenvalueLayer
 
 /-
   F1_frobenius_eigenvalue.lean
@@ -4823,14 +4823,14 @@ end F1FrobeniusEigen
       como traza del Frobenius, y la positividad.
 -/
 
-end Block06
+end FrobeniusEigenvalueLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 7. F1_weil_functional.lean
 -- the explicit formula with the Frobenius traces
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block07
+section WeilFunctionalLayer
 
 /-
   F1_weil_functional.lean
@@ -5000,14 +5000,14 @@ theorem prime_side_splits_by_frobenius (χ : ℕ → ℤ)
 
 end F1WeilFunctional
 
-end Block07
+end WeilFunctionalLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 8. F1_primon_space.lean
 -- one space for all the Frobenius lifts
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block08
+section PrimonSpaceLayer
 
 /-
   F1_primon_space.lean
@@ -5112,14 +5112,14 @@ end F1PrimonSpace
   positividad es equivalente a GRH(χ₅).  Ése sigue siendo el núcleo.
 -/
 
-end Block08
+end PrimonSpaceLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 9. F1_PCF_session_modules.lean
 -- the conductor, the places, the zero structure Chi5Zero
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block09
+section ConductorAndPlacesLayer
 
 /-
   ============================================================================
@@ -7793,14 +7793,14 @@ def Chi5Zero.mk' (ρ : ℂ) (h_pos : 0 < ρ.re)
 
 end F1PCFUnified
 
-end Block09
+end ConductorAndPlacesLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 10. PCF_sesion_completa.lean
 -- the analytic inputs, the orbit, the squeeze, the shared ordinate
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block10
+section AnalyticSqueezeLayer
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -23597,14 +23597,14 @@ end
 
 end F1PCFUnified
 
-end Block10
+end AnalyticSqueezeLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 11. PCF_sesion_2026_08_18_unificado.lean
 -- the cocone, the operator made of the group, the isometry
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block11
+section CoconeOperatorLayer
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -33072,14 +33072,14 @@ end
 
 end F1PCFUnified
 
-end Block11
+end CoconeOperatorLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 12. PCF_unificado.lean
 -- the membership, the span, the topological chain
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block12
+section MembershipSpanLayer
 
 
 
@@ -44218,14 +44218,14 @@ end F1PCFUnified
 -- closing the scopes this file left open
 end
 
-end Block12
+end MembershipSpanLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 13. D16_hconj.lean
 -- the conjugation symmetry discharged
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block13
+section ConjugationDischargedLayer
 
 /-
   D16_hconj.lean  ·  descarga de `hconj`:  L(s̄, χ₅) = conj L(s, χ₅)
@@ -44357,14 +44357,14 @@ end F1PCFUnified
 -- closing the scopes this file left open
 end
 
-end Block13
+end ConjugationDischargedLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 14. PCF_granularity_UNIFIED_with_mathlib_verified.lean
 -- μ₆–Fourier: the geometric form of the operator
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block14
+section PCFGranularityLayer
 
 /-
   ==========================================================================
@@ -48163,14 +48163,14 @@ end PCFGranularity
 #print axioms PCFGranularity.lattice_condition
 #print axioms PCFGranularity.no_MRA_golden_dilation
 
-end Block14
+end PCFGranularityLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 15. everything_descends.lean
 -- descent of the invariants
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block15
+section InvariantDescentLayer
 
 
 /-
@@ -48354,14 +48354,14 @@ theorem everything_descends_but_the_verdict (ρ : ℂ) (γ : ℝ)
    6. ALCANCE.  NO prueba `E`.
 -/
 
-end Block15
+end InvariantDescentLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 16. the_anchor_segments_the_circle.lean
 -- the anchor segments the circle
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block16
+section AnchorSegmentsCircleLayer
 
 
 /-
@@ -48564,14 +48564,14 @@ theorem the_balance_of_section_128 (δ γ : ℝ)
       dirección contraria.
 -/
 
-end Block16
+end AnchorSegmentsCircleLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 17. the_mate_carries_the_conjugate.lean
 -- the mate carries the conjugate
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block17
+section MateCarriesConjugateLayer
 
 
 /-
@@ -48749,14 +48749,14 @@ theorem the_balance_of_section_130 (ρ : ℂ) (γ : ℝ) (hγ : γ ≠ 0) :
    5. ALCANCE.  NO prueba `E`.
 -/
 
-end Block17
+end MateCarriesConjugateLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 18. F1_cw_equivalents.lean
 -- the facts of The Crystalline Worldsheet used by the proof, proved here
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block18
+section CrystallineImportsLayer
 
 /-
   F1_cw_equivalents.lean
@@ -48764,8 +48764,8 @@ section Block18
   The facts of The Crystalline Worldsheet that Parts I–V of the F1 paper use and that
   the corpus does not already contain under another name.  Each is proved here from
   Mathlib alone, so that the paper's proof chain does not depend on the Lean file of
-  CW (`CW6_complete_v2.lean`).  The facts the corpus already contains are listed in
-  `CW_EQUIVALENCIAS.md` with their corpus names and are not repeated here.
+  CW (`CW6_complete_v2.lean`).  The facts the corpus already contains are not
+  repeated here.
 
   Tier [P*]: written here, not compiled.  No `sorry`, no `axiom`.
 -/
@@ -49160,14 +49160,14 @@ theorem bernoulli_eval_rational (n a : ℕ) :
 
 end F1CW
 
-end Block18
+end CrystallineImportsLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 19. PCF_sesion_M12_unificado.lean
 -- the trace spectrum, the arrow, T*(n), the forms of the operator
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block19
+section TraceSpectrumLayer
 
 /-
   PCF_sesion_M12_unificado.lean   ·   §129 – §205
@@ -67894,14 +67894,14 @@ end
     §150  clause_five_...     2^p en rpow: usar Real.rpow_natCast
 -/
 
-end Block19
+end TraceSpectrumLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 20. F1_v2_formalizations.lean
 -- the statements written for version 2 of the paper
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block20
+section VersionTwoStatementsLayer
 
 /-
   F1_v2_formalizations.lean
@@ -68945,14 +68945,14 @@ theorem pentagon_log_signature_full :
 
 end F1v2
 
-end Block20
+end VersionTwoStatementsLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 21. F1Lawvere
 -- Lawvere, the diagonal argument, fixed points of Frobenius lifts, the reflection (sections 5.3, 20.5)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block21
+section LawvereLayer
 /-
   F1Paper/Lawvere.lean  (from F1_Lawvere_descent.lean)
   Lawvere's fixed-point theorem and the F1-descent of the PCF ring.
@@ -69123,13 +69123,13 @@ theorem reflection_fixed_point_free_zomega : ∀ x : Zω, 1 - x ≠ x := by
 end
 
 end F1Lawvere
-end Block21
+end LawvereLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 22. F1PaperNew
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block22
+section PaperNewAliasesLayer
 /-
   F1Paper/New.lean — declarations written for version 2 of the paper that are not in
   the corpus yet.  Tier [P*]: drafted, not compiled.
@@ -69713,14 +69713,14 @@ theorem phi_residue_not_class_function :
   decide
 
 end F1PaperNew
-end Block22
+end PaperNewAliasesLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 23. F1PaperHyp
 -- the forms of the open statement, connected to the corpus
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block23
+section PaperHypothesesLayer
 /-
   F1Paper/Hypotheses.lean — las formas del enunciado abierto, conectadas al corpus (la conjetura de cierre está en Closure.lean)
   ════════════════════════════════════════════════════════════════════════
@@ -69852,14 +69852,14 @@ def RealPartIsStructural {α : Type*} (σ : ℕ → α) (E : zero_enumeration) :
 end F1PaperHyp
 
 end
-end Block23
+end PaperHypothesesLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 24. F1PaperTorus
 -- the fluctuation as geometry of the torus, the Weil route and the closing theorem
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block24
+section PaperTorusLayer
 /-
   F1Paper/FluctuationTorus.lean — la fluctuación como geometría del toro
   ════════════════════════════════════════════════════════════════════════
@@ -71809,14 +71809,14 @@ def OperatorRealization (O : orbit_data) (family : Set ℝ) : Prop :=
 end F1PaperTorus
 
 end
-end Block24
+end PaperTorusLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 25. F1PaperPending
 -- what remains to be proved for the closure
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block25
+section PaperPendingLayer
 /-
   F1Paper/Pending.lean — LO QUE FALTA POR DEMOSTRAR PARA EL CIERRE
 
@@ -71894,14 +71894,14 @@ theorem the_line_from_the_operator (p : ℝ) (hp : 1 < p)
 end F1PaperPending
 
 end
-end Block25
+end PaperPendingLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 26. F1PaperClosure
 -- the closure of the paper: positions from the structure, the half, the conjecture
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block26
+section PaperClosureLayer
 /-
   F1Paper/Closure.lean — EL CIERRE DEL PAPER, CON LA CONJETURA
 
@@ -72387,14 +72387,14 @@ theorem exact_closure_of_assembled_lim {Lf : ℂ → ℂ} {Z : l_zero_enumeratio
 
 end F1PaperClosure
 end
-end Block26
+end PaperClosureLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 27. F1PaperPadic
 -- R1 and S1 separated at each p-adic place: delta-ring, polar form of phi, Mersenne
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block27
+section PaperPadicLayer
 /-
   F1Paper/PadicPolar.lean — R1 y S¹ separados en cada lugar p-ádico, sin ℝ ni ℂ
 
@@ -74129,13 +74129,13 @@ end F1PaperSixty
 
 
 end
-end Block27
+end PaperPadicLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK 28. THE PAPER, IN ITS ORDER
 -- ════════════════════════════════════════════════════════════════════════════
 
-section Block28
+section PaperInOrderLayer
 /-
   F1Paper/Layer.lean — the paper, in the paper's order.
 
@@ -76202,7 +76202,7 @@ namespace Paper.P5.S32_Limitations_and_future_work
 end Paper.P5.S32_Limitations_and_future_work
 
 -- ════════ Section 6: Conclusions ════════
-end Block28
+end PaperInOrderLayer
 
 /- F1Paper/SixtyWeil.lean -/
 namespace F1PaperSixtyWeil
@@ -76793,7 +76793,7 @@ theorem prerealization_of_isometric (O : orbit_data) (a : ℝ) (h : IsometricRea
 end F1PaperSixtyWeil
 
 /- F1Paper/M12Circle.lean — el círculo de 60 entre M12 y el F1 (sesión del 13 de octubre) [P*] -/
-section M12CircleBlock
+section M12CircleLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
   M12_F1_Circulo60_Unificado.lean
@@ -78949,10 +78949,10 @@ end
 
 end M12F1Circle
 
-end M12CircleBlock
+end M12CircleLayer
 
 /- F1Paper/PhiCelda.lean — φ y la celda en sus tres caras, independiente (13 de octubre) [P*] -/
-section PhiCeldaBlock
+section PhiCellLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
   PhiCeldaTresCaras.lean
@@ -79701,10 +79701,10 @@ end
 
 end PhiCelda
 
-end PhiCeldaBlock
+end PhiCellLayer
 
 /- F1Paper/w4_isometry.lean — W4 como isometría del círculo; la ley de los índices y las capas p-ádicas de φ (sesión del 13–16 de octubre) [P*] -/
-section W4IsometriaBlock
+section W4IsometryLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
   W4IsometriaCirculo.lean
@@ -83032,7 +83032,7 @@ theorem class_error_of_unified {ι : Type*} (s : Finset ι) (ψ : ι → ℕ →
   aparece se absorbe en ε.
 -/
 
-section SumacionPorPartes
+section SummationByParts
 open Finset
 
 /-- Sumación por partes, forma discreta: con S_k = Σ_{n ≤ k} c_n,
@@ -83140,7 +83140,7 @@ theorem count_pow_of_weighted_pow (b : ℕ → ℝ) (a C : ℝ) (ha : 0 ≤ a) (
   calc |∑ n ∈ range (X+1), b n| ≤ C * (X:ℝ)^a / Real.log 2 := this
     _ = C / Real.log 2 * (X:ℝ)^a := by ring
 
-end SumacionPorPartes
+end SummationByParts
 
 
 /-! ## §53  De conteos a proporciones: la cota de Chebyshev
@@ -83420,7 +83420,7 @@ theorem split_layer_indicator {p : ℕ} [Fact p.Prime] (r : ZMod p) (hr : r^2 = 
   es teorema.  La no acumulación (la fase) es PythagorasLaw.
 -/
 
-section RaizDeX
+section RootOfX
 open Finset
 
 /-- Suma prima de un símbolo y su energía (Pitágoras), sobre los primos ≤ X. -/
@@ -83491,7 +83491,7 @@ theorem sqrt_law_of_pythagoras (a : ℕ → ℝ) (A : ℝ) (hA : ∀ p, |a p| �
     _ = Real.sqrt (C * A^2 * Real.log 4) * (X:ℝ)^((1:ℝ)/2 + ε) * Real.sqrt (Real.log X) := by
         rw [Real.sqrt_mul (by positivity), Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
 
-end RaizDeX
+end RootOfX
 
 
 /-! ## §56  The phase by classes: Pythagoras by class and compensation between classes
@@ -83536,7 +83536,7 @@ end RaizDeX
     (para el nivel 135, cuyo primer cero está en 2,04, la suma es 0,88).
 -/
 
-section FasePorClases
+section PhaseByClasses
 open Finset
 
 /-- Pitágoras por clases ⇒ Pitágoras global, con el número de clases como
@@ -83567,7 +83567,7 @@ theorem pythagoras_of_compensation {ι : Type*} [DecidableEq ι] (s : Finset ι)
   have := sum_le_sum hcl
   linarith
 
-end FasePorClases
+end PhaseByClasses
 
 
 /-! ## §57  La ley de amplitud: conductor, primos y la recta
@@ -83605,7 +83605,7 @@ end FasePorClases
   la condición de igualdad.
 -/
 
-section LeyDeAmplitud
+section AmplitudeLaw
 open Finset
 
 /-- Para ρ = β + iγ y su simétrico 1 − ρ̄ = (1−β) + iγ:
@@ -83654,7 +83654,7 @@ theorem amplitude_eq_iff_line {ι : Type*} (s : Finset ι) (β γ : ι → ℝ)
   exact ⟨fun h i hi => (pair_defect_eq_zero_iff _ _ (hA i hi) (hB i hi)).mp (h i hi),
          fun h i hi => (pair_defect_eq_zero_iff _ _ (hA i hi) (hB i hi)).mpr (h i hi)⟩
 
-end LeyDeAmplitud
+end AmplitudeLaw
 
 
 /-! ## §58  The amplitude law in the family: twists, conductors and compensation
@@ -83747,7 +83747,7 @@ theorem klein_compensation_iff (T : Fin 4 → ℝ) :
   está por debajo del promedio, que es lo que pide la compensación.
 -/
 
-section FamiliaNivel135
+section Level135Family
 open Finset ComplexConjugate
 
 /-- Parseval por clases para cualquier tabla de caracteres ortogonal (n clases,
@@ -83784,7 +83784,7 @@ theorem class_parseval (n : ℕ) (hn : 0 < n) (χ : Fin n → Fin n → ℂ)
       sum_congr rfl (fun a _ => inner a), ← Finset.sum_mul]
   field_simp
 
-end FamiliaNivel135
+end Level135Family
 
 /-! ## §60  La familia de F₂₀: grado 4, conductor N·cond(χ)⁴
 
@@ -83943,7 +83943,7 @@ end
   diagonal: la energía acotada a toda escala (§62).
 -/
 
-section PotenciasDePrimos
+section PrimePowers
 
 variable {R : Type*} [CommRing R]
 
@@ -83968,7 +83968,7 @@ theorem twist_square_common (α β c : R) (hc : c^2 = 1) :
     (c*α)^2 + (c*β)^2 = α^2 + β^2 := by
   rw [twist_power_sum, hc, one_mul]
 
-end PotenciasDePrimos
+end PrimePowers
 
 /-! ## §64  Landau–Plancherel, parte elemental (finita)
 
@@ -84031,7 +84031,7 @@ theorem integral_osc_bound (γ : ℝ) (hγ : γ ≠ 0) (a b : ℝ) :
         have h1 := norm_osc γ b; have h2 := norm_osc γ a
         unfold osc at h1 h2; rw [h1, h2]; norm_num
 
-section Finita
+section Finite
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- Suma trigonométrica finita Σ c_j e^{iγ_j u}: la fórmula explícita truncada con todos los
@@ -84109,7 +84109,7 @@ theorem energy_bounded_on_line (c : ι → ℂ) (γ : ι → ℝ) (hγ : Functio
   rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ hL, add_mul, div_mul_cancel₀ _ hL.ne']
   linarith
 
-end Finita
+end Finite
 
 /-- **Fuera de la recta la energía media no está acotada.**  Un término c·e^{δu}·e^{iγu} con
     δ = β − ½ > 0, más un resto continuo y acotado: la media de |S|² en [0, U] supera
@@ -85456,9 +85456,9 @@ end polygon_layers
 namespace reduction_to_the_clock
 open MeasureTheory
 
-/-! Coeficientes de las familias como desviaciones de capa. -/
+/-! Coefficients of the families as layer deviations. -/
 
-section Coeficientes
+section Coefficients
 variable {K : Type*} [Field K]
 
 /-- En el primo partido φ ↦ (r, 1 − r): φ^m = 1 ⇔ r^m = 1 y m par (vía (1 − r)·r = −1). -/
@@ -85490,7 +85490,7 @@ theorem level80_coeff_out (r : K) (hr : r ^ 2 = r + 1) {m : ℕ} (hm : Even m) (
     r ^ m + (1 - r) ^ m = -2 := by
   rw [mate_even_pow r hr hm (Or.inr h), h]; norm_num
 
-end Coeficientes
+end Coefficients
 
 /-! ## §74  H1 written as a statement about the clock
 
@@ -85630,7 +85630,7 @@ theorem delta_idx_four_is_not_the_frequency :
    v₅ = 1, 2, 2, 2 en n = 4, 20, 100, 500.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-section cyclotomic_clock
+section CyclotomicClockAux
 open Polynomial
 
 /-- **El reloj se parte en polinomios ciclotómicos:** φⁿ − 1 = Π_{d | n} Φ_d(φ). -/
@@ -85666,16 +85666,16 @@ theorem conductor_cyclotomic_norms {R : Type*} [CommRing R] (x : R) (hx : x ^ 2 
   · linear_combination (3 - x + x ^ 3 + 2 * x ^ 4 - 3 * x ^ 5 + x ^ 6) * hx
   · linear_combination (6 - x + 2 * x ^ 2 - 3 * x ^ 3 + 4 * x ^ 4 - 3 * x ^ 5 + x ^ 6) * hx
 
-end cyclotomic_clock
+end CyclotomicClockAux
 
 end
 
 end w4_isometry
 
-end W4IsometriaBlock
+end W4IsometryLayer
 
 /- F1Paper/ClosureClock.lean — la conjetura de cierre, precisada por el reloj [P*/O] -/
-section ClosureClockBlock
+section ClosureClockLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
   F1Paper/ClosureClock.lean — la conjetura de cierre, precisada por el reloj
@@ -85783,7 +85783,7 @@ theorem family_energy_of_clock_layers {ι : Type*} (s : Finset ι) (D : ι → �
 
 end F1PaperClosureClock
 
-end ClosureClockBlock
+end ClosureClockLayer
 
 
 -- ════════════════════════════════════════════════════════════════════════════
@@ -85798,7 +85798,7 @@ end ClosureClockBlock
 -- BLOCK S1. mate_without_g.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section MateSinGBlock
+section MateWithoutGLayer
 
 /-
 mate_without_g.lean — Sprint 101. El gemelo (mate) no usa la realidad del carácter.
@@ -85838,13 +85838,13 @@ theorem mate_fixed_iff (ρ : ℂ) : 1 - (starRingEnd ℂ) ρ = ρ ↔ ρ.re = 1 
     norm_num
 end mate_without_g
 
-end MateSinGBlock
+end MateWithoutGLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S2. W4DeW3.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section W4DeW3Block
+section W4OverW3Layer
 
 /-
 W4DeW3.lean — Sprint 102. La flecha W3 ⇒ W4 del diccionario (en Weil: índice de Hodge ⇒ Castelnuovo–Severi).
@@ -85873,13 +85873,13 @@ theorem W3_on_plane_of_W4 (t₀ t : ℝ) (h : |t| ≤ t₀) : 0 ≤ 2 * (t₀ - 
 
 end W4DeW3
 
-end W4DeW3Block
+end W4OverW3Layer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S3. OrbitaLibreEIndice.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section OrbitaLibreEIndiceBlock
+section FreeOrbitAndIndexLayer
 
 /-!
 # Sprint 93. Una órbita libre de Klein aporta dos planos hiperbólicos a la forma de Weil.
@@ -85918,13 +85918,13 @@ theorem on_line_nonneg (A : ℂ) : 0 ≤ (A * (starRingEnd ℂ) A).re := by
 
 end free_orbit
 
-end OrbitaLibreEIndiceBlock
+end FreeOrbitAndIndexLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S4. parities_together.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section ParidadesJuntasBlock
+section ParitiesTogetherLayer
 
 /-!
 # Sprint 94. Las dos paridades aparecen juntas (salvo un ensanchamiento finito de la ventana).
@@ -85964,13 +85964,13 @@ theorem exceeds_of_unbounded (B E : ℝ → ℝ) (M t0 : ℝ) (hB : ∀ u, |B u|
 
 end parities_together
 
-end ParidadesJuntasBlock
+end ParitiesTogetherLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S5. half_period.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section MedioPeriodoBlock
+section HalfPeriodLayer
 
 /-!
 # Sprint 96. La cota de medio periodo.
@@ -86008,13 +86008,13 @@ theorem orbit_factor (c : ℝ) : Complex.cos (Real.pi + c * Complex.I) = -Real.c
 
 end half_period
 
-end MedioPeriodoBlock
+end HalfPeriodLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S6. fibres_by_level.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section FibrasPorNivelBlock
+section FibresByLevelLayer
 
 /-
 fibres_by_level.lean — sprint 94, la aritmetica de prop:fibres-levels (i).
@@ -86071,13 +86071,13 @@ theorem inert_not_at_five (p n : ℕ) (h5 : 5 ∣ n) (h : n ∣ 2 * (p + 1)) : p
 
 end fibres_by_level
 
-end FibrasPorNivelBlock
+end FibresByLevelLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S7. observables_of_the_level.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section ObservablesDelNivelBlock
+section ObservablesOfTheLevelLayer
 
 /-
 observables_of_the_level.lean — Sprint 104. Lo que un operador del nivel no separa, y el par que sí separa.
@@ -86114,13 +86114,13 @@ theorem zeta3_not_real : (Complex.exp (2 * Real.pi * Complex.I / 3)).im ≠ 0 :=
 
 end observables_of_the_level
 
-end ObservablesDelNivelBlock
+end ObservablesOfTheLevelLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S8. structure_in_gue.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section EstructuraEnGUEBlock
+section StructureInGUELayer
 
 /-
 structure_in_gue.lean — Sprint 105. Autorreferencia y binario: dos problemas distintos; y lo que una simetría haría ver
@@ -86192,13 +86192,13 @@ theorem antiunitary_sq_neg_one_no_fixed_ray {n : Type*} [Fintype n] [DecidableEq
 
 end structure_in_gue
 
-end EstructuraEnGUEBlock
+end StructureInGUELayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S9. index_as_degeneration.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section IndiceComoDegeneracionBlock
+section IndexAsDegenerationLayer
 
 /-
 index_as_degeneration.lean — sprint 84, el paso combinatorio de prop:index-degeneracy (ii)-(iii).
@@ -86257,13 +86257,13 @@ theorem sigma_phase (e m : ℕ) (he : 0 < e) (hq : 2 ∣ e * m) :
 
 end index_as_degeneration
 
-end IndiceComoDegeneracionBlock
+end IndexAsDegenerationLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S10. CierrePorAltura.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section CierrePorAlturaBlock
+section ClosureByHeightLayer
 
 /-
 CierrePorAltura.lean — Sprints 64 y 65. Estado P* (escrito sin compilar: el entorno de Claude
@@ -86472,13 +86472,13 @@ theorem closure_support (Q n i p X : ℕ) (hn : 0 < n) (hpr : Nat.Prime p) (h5 :
 
 end CierrePorAltura
 
-end CierrePorAlturaBlock
+end ClosureByHeightLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S11. MasaDelReloj.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section MasaDelRelojBlock
+section ClockMassLayer
 
 /-
 MasaDelReloj.lean — prop:clock-mass (i), sprint 70. Estado P* (sin compilar: el entorno de Claude no
@@ -86525,13 +86525,13 @@ theorem level_size_main (c : ℝ) (a : ℕ → ℝ)
 
 end MasaDelReloj
 
-end MasaDelRelojBlock
+end ClockMassLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S12. NivelesYOrientacion.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section NivelesYOrientacionBlock
+section LevelsAndOrientationLayer
 
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
@@ -86658,13 +86658,13 @@ theorem eleven_one_ideal_at_level_five :
 
 end NivelesYOrientacion
 
-end NivelesYOrientacionBlock
+end LevelsAndOrientationLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S13. periodic_solutions.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section PeriodicasSolBlock
+section PeriodicSolutionsLayer
 
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
@@ -86836,13 +86836,13 @@ theorem five_tower : pisano_is 5 20 ∧ pisano_is 25 100 := by decide
 
 end periodic_solutions
 
-end PeriodicasSolBlock
+end PeriodicSolutionsLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S15. fibonacci_two_faces.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section DosCarasFibonacciBlock
+section FibonacciTwoFacesLayer
 
 /-
 fibonacci_two_faces.lean — Sprint 109/111. Las dos caras de la dinámica de Fibonacci:
@@ -86964,13 +86964,13 @@ theorem periodic_is_torsion (a b c d k l : ℤ) (x y : ℝ)
 
 end fibonacci_two_faces
 
-end DosCarasFibonacciBlock
+end FibonacciTwoFacesLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S16. fibre_and_clock.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section FibraYRelojBlock
+section FibreAndClockLayer
 
 /-
 fibre_and_clock.lean — Sprint 111. La fibra μ₆ = ℤ/3 × ℤ/2: el paso de la cubierta D, el operador Y = 2 Ω̂ W
@@ -87079,13 +87079,13 @@ theorem y_diag_injective (ζ : ℂ) (hζ : ζ ^ 3 = 1) (h1 : ζ ≠ 1) : Functio
 
 end fibre_and_clock
 
-end FibraYRelojBlock
+end FibreAndClockLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S17. steps_of_the_text.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section PasosDelTextoBlock
+section StepsOfTheTextLayer
 
 /-
 steps_of_the_text.lean — Sprint 112. Pasos que el artículo daba como probados en el texto (nivel T).
@@ -87386,13 +87386,13 @@ theorem fib_four_mul_mod_five (m : ℕ) :
 
 end steps_of_the_text
 
-end PasosDelTextoBlock
+end StepsOfTheTextLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S18. frobenius_unique.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
-section FrobeniusUnicoBlock
+section FrobeniusUniqueLayer
 
 /-
 frobenius_unique.lean — Sprint 114, bloque 1.
@@ -88020,7 +88020,7 @@ theorem lambda_structure_away_from_five :
 
 end frobenius_unique
 
-end FrobeniusUnicoBlock
+end FrobeniusUniqueLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S19. one_operator  (sprint 118): the one operator 𝒪 = H·Y on ℓ²(𝒥)
@@ -88028,7 +88028,7 @@ end FrobeniusUnicoBlock
 -- its phase is Y; Y³ = W and Y⁴ = 2Ω̂ (fibre_and_clock.y_diag_pow_three, y_diag_pow_four).
 -- ════════════════════════════════════════════════════════════════════════════
 
-section UnOperadorBlock
+section OneOperatorLayer
 
 namespace one_operator
 open fibre_and_clock
@@ -88102,14 +88102,14 @@ theorem forms_from_spec (m₀ φ : ℝ) (hm : 0 < m₀) (hφ : 0 < φ) (ζ : ℂ
 
 end one_operator
 
-end UnOperadorBlock
+end OneOperatorLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S20. clock_three  (sprint 119): when the clock has a factor 3,
 -- and the class 9 of ker G on μ₅.
 -- ════════════════════════════════════════════════════════════════════════════
 
-section RelojTresBlock
+section ClockThreeLayer
 
 namespace clock_three
 
@@ -88148,7 +88148,7 @@ theorem classes_that_conjugate :
 
 end clock_three
 
-end RelojTresBlock
+end ClockThreeLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S21. analytic_side  (sprint 120): the Euler product as a colimit of
@@ -88156,7 +88156,7 @@ end RelojTresBlock
 -- spectral data.
 -- ════════════════════════════════════════════════════════════════════════════
 
-section LadoAnaliticoBlock
+section AnalyticSideLayer
 
 namespace analytic_side
 
@@ -88224,13 +88224,13 @@ theorem spectral_datum_below_one (σ μ : ℝ) (h : σ + μ = 2 ∧ σ * μ = 3 
 
 end analytic_side
 
-end LadoAnaliticoBlock
+end AnalyticSideLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S22. zeta_pentagonal  (sprint 120): ζ(s) at the five points a/5.
 -- ════════════════════════════════════════════════════════════════════════════
 
-section ZetaPentagonalBlock
+section ZetaPentagonalLayer
 
 namespace zeta_pentagonal
 open Complex HurwitzZeta
@@ -88275,14 +88275,14 @@ theorem riemann_zeta_pentagonal_points {s : ℂ} (hs : 1 < s.re) :
 
 end zeta_pentagonal
 
-end ZetaPentagonalBlock
+end ZetaPentagonalLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S23. zeta_scope  (sprint 121): RH and GRH(χ₅) give RH for the zeros of
 -- ζ · L(·, χ₅), the Dedekind zeta function of ℚ(√5), in the critical strip.
 -- ════════════════════════════════════════════════════════════════════════════
 
-section AlcanceZetaBlock
+section ZetaScopeLayer
 
 namespace zeta_scope
 open F1PCFUnified
@@ -88314,14 +88314,14 @@ theorem dedekind_strip_zeros_on_line (hζ : riemann_zeta_zeros_on_line)
 
 end zeta_scope
 
-end AlcanceZetaBlock
+end ZetaScopeLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- BLOCK S24. all_in_lean (sprint 122): the steps of sprints 118–121 that were
 -- stated in the text only, now in Lean.
 -- ════════════════════════════════════════════════════════════════════════════
 
-section TodoEnLeanBlock
+section AllInLeanLayer
 
 namespace all_in_lean
 open Matrix fibre_and_clock one_operator
@@ -88434,9 +88434,9 @@ theorem modulus_deck_invariant (m₀ φ : ℝ) (hm : 0 < m₀) (hφ : 0 < φ) (�
 
 end all_in_lean
 
-end TodoEnLeanBlock
+end AllInLeanLayer
 
-section TodoEnLeanBlockB
+section AllInLeanLayerB
 
 namespace all_in_lean
 open scoped LSeries.notation
@@ -88580,9 +88580,9 @@ theorem witness_139 : 139 % 5 = 4 ∧ 139 % 3 = 1 ∧ Nat.fib 46 % 139 = 0 ∧ N
 
 end all_in_lean
 
-end TodoEnLeanBlockB
+end AllInLeanLayerB
 
-section TodoEnLeanBlockC
+section AllInLeanLayerC
 namespace all_in_lean
 open scoped LSeries.notation
 open Filter Topology
@@ -88603,7 +88603,7 @@ theorem zeta_k_tendsto_one {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) 
   simpa using hz'.mul hL
 
 end all_in_lean
-end TodoEnLeanBlockC
+end AllInLeanLayerC
 
 -- =====================================================================
 -- BLOCK S25. components_involutions (sprint 123): the three components P, C, F of Ω̂
@@ -88612,7 +88612,7 @@ end TodoEnLeanBlockC
 -- `components_are_involutions` of `operator_is_made_of_the_group`.
 -- =====================================================================
 
-section ComponentesInvolucionesBlock
+section ComponentsInvolutionsLayer
 /-! S25 · components_involutions
 The Klein group generated by `σ s = 1 - s` and `τ s = conj s` on `ℂ` has exactly three
 non-identity elements, each an involution; indexing the three components `P, C, F` of `Ω̂`
@@ -88686,7 +88686,7 @@ theorem components_are_the_involutions :
   ⟨comp_injective, comp_involution, comp_ne_id, nonidentity_is_component⟩
 
 end components_involutions
-end ComponentesInvolucionesBlock
+end ComponentsInvolutionsLayer
 
 
 -- ════════════════════════════════════════════════════════════════════════════
@@ -88696,7 +88696,7 @@ end ComponentesInvolucionesBlock
 -- Facts already in the corpus are cited, not restated; private helpers are marked.
 -- ════════════════════════════════════════════════════════════════════════════
 
-section OZTraidosBlock
+section F1OddZetaImportsLayer
 namespace F1OZ
 
 open Real
@@ -88863,7 +88863,7 @@ theorem fourier_projection (n : ℕ) :
 
 end F1OZ
 
-end OZTraidosBlock
+end F1OddZetaImportsLayer
 
 
 -- ════════════════════════════════════════════════════════════════════════════
@@ -88873,7 +88873,7 @@ end OZTraidosBlock
 -- Uses steps_of_the_text.algebraic_scale (block S17 of this file); pi transcendental is a hypothesis.
 -- ════════════════════════════════════════════════════════════════════════════
 
-section OZCierresBlock
+section F1OddZetaClosuresLayer
 namespace F1OZ
 
 open Real
@@ -88926,4 +88926,4 @@ theorem period_from_the_chi5_fibre (l L1 Lm : ℝ) (h1 : L1 * √5 = 2 * l) (hm 
 
 end F1OZ
 
-end OZCierresBlock
+end F1OddZetaClosuresLayer
