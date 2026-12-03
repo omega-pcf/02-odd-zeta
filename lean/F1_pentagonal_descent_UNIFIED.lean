@@ -4407,9 +4407,9 @@ theorem frobenius_on_ω {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
         mk_nat_cast_eq (Nat.fib (p - 1)) 0 (by rw [fib_pred_split hp hp2 hp5 hs]; simp)]
       simp only [Int.cast_one, Int.cast_zero, map_one, map_zero, one_mul, add_zero]
 
-/-- **[P·B4] ★ CONGRUENCIA DE FROBENIUS.**  Para todo primo p ≠ 5 y todo
-    a ∈ ℤ[φ]:  ψ_p(a) ≡ a^p (mod p).  Con B2–B3, ésta es la estructura de
-    Λ-anillo de Borger sobre ℤ[φ] fuera de 5. -/
+/-- **[P·B4] ★ FROBENIUS CONGRUENCE.**  For every prime p ≠ 5 and every
+    a ∈ ℤ[φ]:  ψ_p(a) ≡ a^p (mod p).  With B2–B3, this is Borger's
+    Λ-ring structure on ℤ[φ] away from 5. -/
 theorem frobenius_congruence {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) (a : Zφ) :
     (Ideal.Quotient.mk (Ip p)) (ψ p a) = (Ideal.Quotient.mk (Ip p)) a ^ p := by
   refine AdjoinRoot.induction_on (f := fφ) a (fun g => ?_)
@@ -4430,13 +4430,13 @@ theorem frobenius_congruence {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) (a : Zφ) 
 
 /-! ## B5 — puente monoide ↔ anillo -/
 
-/-- **[B5]** El ψ del Λ-monoide (n ↦ p·n en exponentes) y el ψ_p del anillo
-    coinciden módulo p:  ω^{p·n} ≡ ψ_p(ω^n). -/
+/-- **[B5]** The ψ of the Λ-monoid (n ↦ p·n on exponents) and the ψ_p of the ring
+    agree modulo p:  ω^{p·n} ≡ ψ_p(ω^n). -/
 theorem monoid_ring_bridge {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) (n : ℕ) :
     (Ideal.Quotient.mk (Ip p)) (ω ^ (p * n)) = (Ideal.Quotient.mk (Ip p)) (ψ p (ω ^ n)) := by
   rw [frobenius_congruence hp hp5, ← map_pow, ← pow_mul, mul_comm]
 
-/-- **[B5]** Y bajo ι, la potencia del monoide es la torre real `realise`. -/
+/-- **[B5]** And under ι, the power of the monoid is the real tower `realise`. -/
 theorem monoid_side_is_realise (p n : ℕ) :
     ι (ω ^ (p * n)) = F1SpectraAnchorG.realise (F1SpectraAnchorG.psi p n) := by
   rw [ι_pow]
@@ -4458,22 +4458,22 @@ end FrobeniusCongruenceLayer
 section MonoidRingBridgeLayer
 
 /-
-  F1_pendientes_2.lean  ·  obstrucción en p = 5 y eslabón C1 como implicación
+  F1_pendientes_2.lean  ·  obstruction at p = 5 and link C1 as an implication
   ────────────────────────────────────────────────────────────────────────
-  ⚠ ESCRITO SIN COMPILAR.  Orden: S1_chi5_fib → F1_pendientes → F1_pendientes_2.
+  ⚠ WRITTEN WITHOUT COMPILING.  Order: S1_chi5_fib → F1_pendientes → F1_pendientes_2.
 
-  CONTENIDO
-    D1  ℤ[φ] es dominio:  X² − X − 1 es irreducible sobre ℤ (vía su reducción
-        mod 2, sin raíces en 𝔽₂) y por tanto primo en ℤ[X] (UFD).
-    D2  Todo endomorfismo de ℤ[φ] manda ω a ω o a 1 − ω.
-    O5  OBSTRUCCIÓN EN 5: ningún endomorfismo f de ℤ[φ] cumple
-        f(ω) ≡ ω⁵ (mod 5).  Testigo: el morfismo ℤ[φ] → 𝔽₅[ε], ω ↦ 3 + ε.
-        Por eso el Λ-anillo exige invertir 5.
-    C1  ψ_p DETERMINA χ₅(p) ≡ F_p:  de la sola congruencia de Frobenius en el
-        generador se deduce F_p ≡ χ₅(p) y F_{p−1} ≡ (1 − χ₅(p))/2 (mod p).
-        Es la dirección que el manuscrito afirma (HP L4766) — ahora teorema.
-        Herramienta: los coeficientes en la base {1, ω} se leen módulo p
-        (reducción ℤ[φ] → 𝔽_p[X]/(X² − X − 1) y grado < 2).
+  CONTENTS
+    D1  ℤ[φ] is a domain:  X² − X − 1 is irreducible over ℤ (via its reduction
+        mod 2, with no roots in 𝔽₂) and hence prime in ℤ[X] (UFD).
+    D2  Every endomorphism of ℤ[φ] sends ω to ω or to 1 − ω.
+    O5  OBSTRUCTION AT 5: no endomorphism f of ℤ[φ] satisfies
+        f(ω) ≡ ω⁵ (mod 5).  Witness: the morphism ℤ[φ] → 𝔽₅[ε], ω ↦ 3 + ε.
+        That is why the Λ-ring requires 5 to be inverted.
+    C1  ψ_p DETERMINES χ₅(p) ≡ F_p:  from the Frobenius congruence at the
+        generator alone one deduces F_p ≡ χ₅(p) and F_{p−1} ≡ (1 − χ₅(p))/2 (mod p).
+        It is the direction that the manuscript asserts (HP L4766) — now a theorem.
+        Tool: the coefficients in the basis {1, ω} are read modulo p
+        (reduction ℤ[φ] → 𝔽_p[X]/(X² − X − 1) and degree < 2).
 -/
 
 
@@ -4489,7 +4489,7 @@ noncomputable section
 
 namespace F1Pendientes
 
-/-! ## D1 — ℤ[φ] es un dominio -/
+/-! ## D1 — ℤ[φ] is a domain -/
 
 theorem fφ_monic : fφ.Monic := by unfold fφ; monicity!
 
@@ -4514,9 +4514,9 @@ theorem fφ_prime : Prime fφ :=
 
 instance : IsDomain Zφ := AdjoinRoot.isDomain_of_prime fφ_prime
 
-/-! ## D2 — los endomorfismos de ℤ[φ] -/
+/-! ## D2 — the endomorphisms of ℤ[φ] -/
 
-/-- Todo endomorfismo manda ω a una de las dos raíces. -/
+/-- Every endomorphism sends ω to one of the two roots. -/
 theorem endo_on_ω (f : Zφ →+* Zφ) : f ω = ω ∨ f ω = 1 - ω := by
   have hf : f ω ^ 2 = f ω + 1 := by rw [← map_pow, ω_sq, map_add, map_one]
   have hprod : (f ω - ω) * (f ω - (1 - ω)) = 0 := by
@@ -4527,8 +4527,8 @@ theorem endo_on_ω (f : Zφ →+* Zφ) : f ω = ω ∨ f ω = 1 - ω := by
 
 /-! ## O5 — the obstruction at 5 -/
 
-/-- El testigo: ℤ[φ] → 𝔽₅[ε],  ω ↦ 3 + ε.  (3 es la raíz doble de X² − X − 1
-    en 𝔽₅; ε registra la ramificación.) -/
+/-- The witness: ℤ[φ] → 𝔽₅[ε],  ω ↦ 3 + ε.  (3 is the double root of X² − X − 1
+    in 𝔽₅; ε records the ramification.) -/
 theorem five_eq_zero_dual : (5 : DualNumber (ZMod 5)) = 0 := by
   have h : (5 : ZMod 5) = 0 := by decide
   have := congrArg (algebraMap (ZMod 5) (DualNumber (ZMod 5))) h
@@ -4558,10 +4558,10 @@ theorem eps_ne_zero' : (DualNumber.eps : DualNumber (ZMod 5)) ≠ 0 := by
 theorem ω_pow_five : ω ^ 5 = 5 * ω + 3 := by
   linear_combination (ω ^ 3 + ω ^ 2 + 2 * ω + 3) * ω_sq
 
-/-- **[P·O5] ★ OBSTRUCCIÓN EN 5.**  Ningún endomorfismo de ℤ[φ] satisface la
-    congruencia de Frobenius en p = 5.  Luego ℤ[φ, φ⁻¹, ½] (5 NO invertido)
-    no admite estructura de Λ-anillo; con 5 invertido, la condición en 5 es
-    vacía y B4 da el resto. -/
+/-- **[P·O5] ★ OBSTRUCTION AT 5.**  No endomorphism of ℤ[φ] satisfies the
+    Frobenius congruence at p = 5.  Hence ℤ[φ, φ⁻¹, ½] (5 NOT inverted)
+    admits no Λ-ring structure; with 5 inverted, the condition at 5 is
+    vacuous and B4 gives the rest. -/
 theorem no_frobenius_lift_at_five (f : Zφ →+* Zφ) :
     (Ideal.Quotient.mk (Ip 5)) (f ω) ≠ (Ideal.Quotient.mk (Ip 5)) ω ^ 5 := by
   intro h
@@ -4582,7 +4582,7 @@ theorem no_frobenius_lift_at_five (f : Zφ →+* Zφ) :
 
 /-! ## C1 — ψ_p determina χ₅(p) ≡ F_p -/
 
-/-- La reducción ℤ[φ] → 𝔽_p[X]/(X² − X − 1). -/
+/-- The reduction ℤ[φ] → 𝔽_p[X]/(X² − X − 1). -/
 def redp (p : ℕ) : Zφ →+* AdjoinRoot (X ^ 2 - X - 1 : (ZMod p)[X]) :=
   AdjoinRoot.lift ((AdjoinRoot.of _).comp (Int.castRingHom (ZMod p)))
     (AdjoinRoot.root _) (by
@@ -4600,7 +4600,7 @@ theorem redp_kills_Ip (p : ℕ) {x : Zφ} (hx : (Ideal.Quotient.mk (Ip p)) x = 0
       map_zero]
   rw [this, mul_zero]
 
-/-- **Los coeficientes se leen módulo p.**  a·ω + b ≡ 0 (mod p) ⟹ p ∣ a y p ∣ b. -/
+/-- **The coefficients are read modulo p.**  a·ω + b ≡ 0 (mod p) ⟹ p ∣ a and p ∣ b. -/
 theorem coeffs_mod_p {p : ℕ} (hp : p.Prime) (a b : ℤ)
     (h : (Ideal.Quotient.mk (Ip p)) ((a : Zφ) * ω + (b : Zφ)) = 0) :
     (a : ZMod p) = 0 ∧ (b : ZMod p) = 0 := by
@@ -4625,9 +4625,9 @@ theorem coeffs_mod_p {p : ℕ} (hp : p.Prime) (a b : ℤ)
   norm_num at ca cb
   exact ⟨ca, cb⟩
 
-/-- **[P·C1] ★ ψ_p DETERMINA χ₅(p) ≡ F_p.**  De la congruencia de Frobenius en
-    el generador (hipótesis `H`, que B4 prueba) se DEDUCE F_p ≡ χ₅(p) (mod p).
-    Es la implicación que `bridge_components` sólo yuxtaponía. -/
+/-- **[P·C1] ★ ψ_p DETERMINES χ₅(p) ≡ F_p.**  From the Frobenius congruence at
+    the generator (hypothesis `H`, which B4 proves) one DEDUCES F_p ≡ χ₅(p) (mod p).
+    It is the implication that `bridge_components` only juxtaposed. -/
 theorem chi5_from_frobenius {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5)
     (H : (Ideal.Quotient.mk (Ip p)) (ψ p ω) = (Ideal.Quotient.mk (Ip p)) ω ^ p) :
     ((F1PCFUnified.chi5_Z (p : ZMod 5) : ℤ) : ZMod p) = (Nat.fib p : ZMod p) := by
@@ -4669,10 +4669,10 @@ theorem chi5_from_frobenius {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5)
     obtain ⟨ha, -⟩ := coeffs_mod_p hp _ _ H
     rw [h, S1Closure.chi5_Z_four]; push_cast at ha ⊢; linear_combination ha
 
-/-- **[P·C1] La cadena como implicación:  Λ-estructura (B4) ⟹ χ₅(p) ≡ F_p.**
-    Instancia `chi5_from_frobenius` con la congruencia probada en B4.  Da una
-    segunda prueba de S1, independiente de `fib_value_from_mod5` en su último
-    paso: el carácter se LEE del Frobenius. -/
+/-- **[P·C1] The chain as an implication:  Λ-structure (B4) ⟹ χ₅(p) ≡ F_p.**
+    It instantiates `chi5_from_frobenius` with the congruence proved in B4.  It gives a
+    second proof of S1, independent of `fib_value_from_mod5` in its last
+    step: the character is READ off the Frobenius. -/
 theorem lambda_structure_gives_chi5 {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
     ((F1PCFUnified.chi5_Z (p : ZMod 5) : ℤ) : ZMod p) = (Nat.fib p : ZMod p) :=
   chi5_from_frobenius hp hp5 (frobenius_on_ω hp hp5)
@@ -4694,24 +4694,24 @@ section FrobeniusEigenvalueLayer
 /-
   F1_frobenius_eigenvalue.lean
   ────────────────────────────────────────────────────────────────────────
-  RUTA AL NÚCLEO — PASO 1: el Frobenius de ℤ[φ] tiene valor propio χ₅(p)
-  sobre √5, y el factor de Euler de L(s,χ₅) es su polinomio característico.
+  ROUTE TO THE CORE — STEP 1: the Frobenius of ℤ[φ] has eigenvalue χ₅(p)
+  on √5, and the Euler factor of L(s,χ₅) is its characteristic polynomial.
 
-  Contexto (ver `the_floating_piece.lean` y el plan):
-    · La pieza que falta es `RadiusInTower`: la coordenada de cada cero en
-      el monoide aditivo ⟨φ⟩.  En el corpus es equivalente a E y los únicos
-      mecanismos que actúan sobre ceros individuales son de orden dos
+  Context (see `the_floating_piece.lean` and the plan):
+    · The missing piece is `RadiusInTower`: the coordinate of each zero in
+      the additive monoid ⟨φ⟩.  In the corpus it is equivalent to E and the only
+      mechanisms that act on individual zeros are of order two
       (`the_available_mechanisms_are_of_order_two`).
-    · La única vía clásica que lleva información del lado de los primos
-      (donde vive el Frobenius) a TODOS los ceros a la vez es la fórmula
-      explícita de Weil, con la positividad de Weil como forma equivalente
-      de GRH(χ₅).  En esa fórmula los primos entran por la TRAZA del
-      Frobenius.  Este archivo construye ese lado: el Frobenius de ℤ[φ]
-      actúa sobre la recta anti-invariante √5 = 2ω − 1 con valor propio
-      χ₅(p), y el factor local de L(s,χ₅) es det(1 − p^{−s} ψ_p | ℤ·√5).
+    · The only classical route that carries information from the prime side
+      (where the Frobenius lives) to ALL zeros at once is Weil's
+      explicit formula, with Weil positivity as an equivalent form
+      of GRH(χ₅).  In that formula the primes enter through the TRACE of the
+      Frobenius.  This file builds that side: the Frobenius of ℤ[φ]
+      acts on the anti-invariant line √5 = 2ω − 1 with eigenvalue
+      χ₅(p), and the local factor of L(s,χ₅) is det(1 − p^{−s} ψ_p | ℤ·√5).
 
-  Estado:  [P*] redactado, sin compilar.  Depende de `F1_pendientes`.
-  Nada de este archivo afirma E.
+  Status:  [P*] drafted, not compiled.  It depends on `F1_pendientes`.
+  Nothing in this file asserts E.
 -/
 
 
@@ -4729,22 +4729,22 @@ theorem sqrt5_sq : sqrt5 ^ 2 = 5 := by
   have h := ω_sq
   linear_combination 4 * h
 
-/-- **[P*]** La conjugación cambia el signo de √5. -/
+/-- **[P*]** Conjugation changes the sign of √5. -/
 theorem σ_sqrt5 : σ sqrt5 = -sqrt5 := by
   unfold sqrt5
   simp only [map_sub, map_mul, map_one, map_ofNat, σ_ω]
   ring
 
-/-- **[P*]** El Frobenius fija la recta invariante. -/
+/-- **[P*]** The Frobenius fixes the invariant line. -/
 theorem ψ_one (n : ℕ) : ψ n 1 = 1 := map_one _
 
-/-- **[P*] ★★★★★ VALOR PROPIO DEL FROBENIUS SOBRE √5.**
+/-- **[P*] ★★★★★ EIGENVALUE OF THE FROBENIUS ON √5.**
 
-    Para n primo con 5:  ψ_n(√5) = χ₅(n) · √5.
+    For n a prime other than 5:  ψ_n(√5) = χ₅(n) · √5.
 
-    Es el análogo exacto del ingrediente (b) de la plantilla de Weil a nivel
-    finito: el carácter es el valor propio del Frobenius sobre la parte
-    anti-invariante de ℤ[φ]. -/
+    It is the exact analogue of ingredient (b) of the Weil template at the
+    finite level: the character is the eigenvalue of the Frobenius on the
+    anti-invariant part of ℤ[φ]. -/
 theorem frobenius_eigenvalue_on_sqrt5 (n : ℕ) (hn : ((n : ℕ) : ZMod 5) ≠ 0) :
     ψ n sqrt5 = ((F1PCFUnified.chi5_Z (n : ZMod 5) : ℤ) : Zφ) * sqrt5 := by
   unfold ψ
@@ -4754,18 +4754,18 @@ theorem frobenius_eigenvalue_on_sqrt5 (n : ℕ) (hn : ((n : ℕ) : ZMod 5) ≠ 0
     · rw [h1]; simp
     · exact absurd h1 h
 
-/-- **[P*]** La traza del Frobenius sobre ℤ[φ] ⊗ ℚ, en la base (1, √5),
-    es 1 + χ₅(n).  El carácter es traza − 1. -/
+/-- **[P*]** The trace of the Frobenius on ℤ[φ] ⊗ ℚ, in the basis (1, √5),
+    is 1 + χ₅(n).  The character is trace − 1. -/
 theorem trace_minus_one_is_chi5 (χ : ℤ) :
     Matrix.trace (!![1, 0; 0, χ] : Matrix (Fin 2) (Fin 2) ℤ) - 1 = χ := by
   simp [Matrix.trace_fin_two]
 
-/-- **[P*] ★★★★ EL FACTOR DE EULER ES EL POLINOMIO CARACTERÍSTICO.**
+/-- **[P*] ★★★★ THE EULER FACTOR IS THE CHARACTERISTIC POLYNOMIAL.**
 
-    Con M = diag(1, χ₅(p)) la matriz de ψ_p en la base (1, √5):
+    With M = diag(1, χ₅(p)) the matrix of ψ_p in the basis (1, √5):
       det(1 − t·M) = (1 − t)(1 − χ₅(p) t),
-    que con t = p^{−s} es el inverso del factor local de
-    ζ_{ℚ(√5)} = ζ · L(·,χ₅); el factor de L(·,χ₅) es el de la recta √5. -/
+    which with t = p^{−s} is the inverse of the local factor of
+    ζ_{ℚ(√5)} = ζ · L(·,χ₅); the factor of L(·,χ₅) is the one of the line √5. -/
 theorem euler_factor_is_char_poly {R : Type*} [CommRing R] (t χ : R) :
     Matrix.det ((1 : Matrix (Fin 2) (Fin 2) R) - t • !![1, 0; 0, χ])
       = (1 - t) * (1 - χ * t) := by
@@ -4779,8 +4779,8 @@ theorem euler_factor_split {R : Type*} [CommRing R] (t : R) :
 theorem euler_factor_inert {R : Type*} [CommRing R] (t : R) :
     (1 - t) * (1 - (-1) * t) = 1 - t ^ 2 := by ring
 
-/-- **[P*]** Potencias: la traza de ψ_p^k sobre √5 es χ₅(p)^k, que es el
-    coeficiente con el que p^k entra en la fórmula explícita. -/
+/-- **[P*]** Powers: the trace of ψ_p^k on √5 is χ₅(p)^k, which is the
+    coefficient with which p^k enters the explicit formula. -/
 theorem frobenius_power_eigenvalue (n k : ℕ) (hn : ((n : ℕ) : ZMod 5) ≠ 0) :
     (ψ n)^[k] sqrt5 = ((F1PCFUnified.chi5_Z (n : ZMod 5) : ℤ) : Zφ) ^ k * sqrt5 := by
   induction k with
@@ -4794,33 +4794,33 @@ end F1FrobeniusEigen
 
 /-
   ════════════════════════════════════════════════════════════════════════
-  LOS PASOS SIGUIENTES DE LA RUTA (no están en este archivo)
+  THE NEXT STEPS OF THE ROUTE (they are not in this file)
   ════════════════════════════════════════════════════════════════════════
 
-  PASO 2 · [C] Fórmula explícita de Weil para L(s,χ₅) (Weil 1952).
-      Para g de prueba par con transformada ĝ:
-        Σ_ρ ĝ(γ_ρ) = (término arquimediano en Γ_ℝ)
+  STEP 2 · [C] Weil's explicit formula for L(s,χ₅) (Weil 1952).
+      For an even test function g with transform ĝ:
+        Σ_ρ ĝ(γ_ρ) = (archimedean term in Γ_ℝ)
                      − Σ_p Σ_k (log p) · χ₅(p)^k · p^{−k/2} · (g(k log p) + g(−k log p)).
-      χ₅(p)^k es la traza de ψ_p^k sobre √5  (`frobenius_power_eigenvalue`).
-      Entra como [C] con cita, como Hecke entró antes de descargarse.
+      χ₅(p)^k is the trace of ψ_p^k on √5  (`frobenius_power_eigenvalue`).
+      It enters as [C] with a citation, the way Hecke entered before being discharged.
 
-  PASO 3 · [C] Criterio de positividad de Weil:
-        GRH(χ₅)  ⟺  W(f ∗ f̃*) ≥ 0 para toda f de prueba.
+  STEP 3 · [C] Weil's positivity criterion:
+        GRH(χ₅)  ⟺  W(f ∗ f̃*) ≥ 0 for every test function f.
 
-  PASO 4 · [O] EL NÚCLEO, en forma de positividad:
-        probar W(f ∗ f̃*) ≥ 0 desde la estructura — el lado de los primos
-        es la traza del Frobenius de ℤ[φ]; el arquimediano es Γ_ℝ.
-      Con E, `FloatingPiece.closes_if_radius_in_tower` da RadiusInTower
-      para todo cero (k = 0), y la cadena queda cerrada.
+  STEP 4 · [O] THE CORE, in positivity form:
+        prove W(f ∗ f̃*) ≥ 0 from the structure — the prime side
+        is the trace of the Frobenius of ℤ[φ]; the archimedean term is Γ_ℝ.
+      With E, `FloatingPiece.closes_if_radius_in_tower` gives RadiusInTower
+      for every zero (k = 0), and the chain is closed.
 
-  Por qué esta ruta y no las otras tres del corpus:
-    · RadiusInTower, ZeroCoordsCarryPowerAction e integralidad de la traza
-      son enunciados PUNTUALES sobre cada cero; el corpus prueba que los
-      mecanismos puntuales disponibles son de orden dos.
-    · La fórmula explícita es un enunciado sobre TODOS los ceros a la vez,
-      probado (clásico), y es el único puente conocido de primos a ceros.
-    · Es la plantilla de Weil (a)–(b)–(c): el espacio (ℤ[φ]), los ceros
-      como traza del Frobenius, y la positividad.
+  Why this route and not the other three of the corpus:
+    · RadiusInTower, ZeroCoordsCarryPowerAction and integrality of the trace
+      are POINTWISE statements about each zero; the corpus proves that the
+      available pointwise mechanisms are of order two.
+    · The explicit formula is a statement about ALL zeros at once,
+      proved (classical), and it is the only known bridge from primes to zeros.
+    · It is the Weil template (a)–(b)–(c): the space (ℤ[φ]), the zeros
+      as trace of the Frobenius, and positivity.
 -/
 
 end FrobeniusEigenvalueLayer
@@ -4835,31 +4835,31 @@ section WeilFunctionalLayer
 /-
   F1_weil_functional.lean
   ────────────────────────────────────────────────────────────────────────
-  RUTA AL NÚCLEO — PASOS 2 y 3: el funcional de Weil de L(s,χ₅), con el lado
-  de los primos escrito como traza del Frobenius de ℤ[φ].
+  ROUTE TO THE CORE — STEPS 2 and 3: the Weil functional of L(s,χ₅), with the
+  prime side written as the trace of the Frobenius of ℤ[φ].
 
-  Qué hace este archivo
-    (A) [P*] El coeficiente con el que p^k entra en la fórmula explícita,
-        Λ(p^k)·χ₅(p^k), es  log p · tr(ψ_p^k | √5).
-    (B) [P*] La dirección fácil de Weil, en forma finita: si todas las
-        ordenadas son reales, el lado de los ceros con h = |F|² es ≥ 0.
-    (C) [C] La fórmula explícita entra como HIPÓTESIS con nombre
-        (`ExplicitFormulaChi5`), con su cita, igual que entró Hecke antes de
-        descargarse.  No se usa en ninguna prueba de este archivo salvo en
-        la firma del enunciado final, para que se vea.
-    (D) [O] El núcleo, en forma de positividad: `weil_positivity_chi5`.
+  What this file does
+    (A) [P*] The coefficient with which p^k enters the explicit formula,
+        Λ(p^k)·χ₅(p^k), is  log p · tr(ψ_p^k | √5).
+    (B) [P*] The easy direction of Weil, in finite form: if all
+        ordinates are real, the zero side with h = |F|² is ≥ 0.
+    (C) [C] The explicit formula enters as a NAMED HYPOTHESIS
+        (`ExplicitFormulaChi5`), with its citation, just as Hecke entered before
+        being discharged.  It is used in no proof of this file except in
+        the signature of the final statement, so that it is visible.
+    (D) [O] The core, in positivity form: `weil_positivity_chi5`.
 
-  Estado: [P*] redactado, sin compilar.  Nada de este archivo afirma E.
+  Status: [P*] drafted, not compiled.  Nothing in this file asserts E.
 
-  Fórmula explícita de Weil para χ primitivo par, real, conductor q
-  (Weil 1952; Iwaniec–Kowalski 2004, Thm 5.12).  Para g par, suave, de
-  soporte compacto, con h(r) = ∫ g(u) e^{iru} du, y ceros ρ = ½ + iγ:
+  Weil's explicit formula for a primitive even real χ of conductor q
+  (Weil 1952; Iwaniec–Kowalski 2004, Thm 5.12).  For g even, smooth, of
+  compact support, with h(r) = ∫ g(u) e^{iru} du, and zeros ρ = ½ + iγ:
 
       Σ_γ h(γ) = (1/2π) ∫ h(r) [ log(q/π) + Re ψ(¼ + ir/2) ] dr
                  − 2 Σ_{n≥1} Λ(n) χ(n) n^{−1/2} g(log n).
 
-  L(s,χ₅) completada es ENTERA: no hay términos de polos.
-  ⚠ Verificar la normalización exacta contra la fuente (fase Consensus).
+  The completed L(s,χ₅) is ENTIRE: there are no pole terms.
+  ⚠ Verify the exact normalization against the source (Consensus phase).
 -/
 
 
@@ -4870,7 +4870,7 @@ open F1Pendientes F1FrobeniusEigen ArithmeticFunction
 
 /-! ## (A) The prime side is the trace of the Frobenius -/
 
-/-- El coeficiente aritmético de p^k en la fórmula explícita. -/
+/-- The arithmetic coefficient of p^k in the explicit formula. -/
 noncomputable def prime_coeff (χ : ℕ → ℤ) (n : ℕ) : ℝ :=
   (vonMangoldt n : ℝ) * (χ n : ℝ)
 
@@ -4881,11 +4881,11 @@ theorem von_mangoldt_prime_pow {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
     (vonMangoldt (p ^ k) : ℝ) = Real.log p := by
   rw [vonMangoldt_apply_pow hk, vonMangoldt_apply_prime hp]
 
-/-- **[P*] ★★★★★ EL COEFICIENTE DE p^k ES log p POR LA TRAZA DEL FROBENIUS.**
+/-- **[P*] ★★★★★ THE COEFFICIENT OF p^k IS log p TIMES THE TRACE OF THE FROBENIUS.**
 
-    Si χ es completamente multiplicativo y χ(p) es el valor propio de ψ_p
-    sobre √5, entonces el coeficiente de p^k es  log p · χ(p)^k, y χ(p)^k es
-    el valor propio de ψ_p^k sobre √5 (`frobenius_power_eigenvalue`). -/
+    If χ is completely multiplicative and χ(p) is the eigenvalue of ψ_p
+    on √5, then the coefficient of p^k is  log p · χ(p)^k, and χ(p)^k is
+    the eigenvalue of ψ_p^k on √5 (`frobenius_power_eigenvalue`). -/
 theorem prime_side_is_frobenius_trace
     (χ : ℕ → ℤ) (hmul : ∀ a b, χ (a * b) = χ a * χ b)
     {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
@@ -4900,19 +4900,19 @@ theorem prime_side_is_frobenius_trace
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
   rw [hpow m]; push_cast; ring
 
-/-- **[P*]** Y ese valor propio vive en ℤ[φ]: para p primo con 5,
-    ψ_p^k(√5) = χ₅(p)^k · √5.  (Reexportado para la firma final.) -/
+/-- **[P*]** And that eigenvalue lives in ℤ[φ]: for p a prime other than 5,
+    ψ_p^k(√5) = χ₅(p)^k · √5.  (Re-exported for the final signature.) -/
 theorem eigen_of_power (p k : ℕ) (hp : ((p : ℕ) : ZMod 5) ≠ 0) :
     (ψ p)^[k] sqrt5 = ((F1PCFUnified.chi5_Z (p : ZMod 5) : ℤ) : Zφ) ^ k * sqrt5 :=
   frobenius_power_eigenvalue p k hp
 
 /-! ## (B) The easy direction of Weil, in finite form -/
 
-/-- **[P*] ★★★★ SI LAS ORDENADAS SON REALES, EL LADO DE LOS CEROS ES ≥ 0.**
+/-- **[P*] ★★★★ IF THE ORDINATES ARE REAL, THE ZERO SIDE IS ≥ 0.**
 
-    Con h = |F|², la suma sobre un conjunto finito de ordenadas REALES es no
-    negativa.  Es la mitad trivial del criterio de Weil: GRH ⟹ positividad.
-    La otra mitad (positividad ⟹ GRH) es el teorema de Weil. -/
+    With h = |F|², the sum over a finite set of REAL ordinates is non-
+    negative.  It is the trivial half of Weil's criterion: GRH ⟹ positivity.
+    The other half (positivity ⟹ GRH) is Weil's theorem. -/
 theorem zero_side_nonneg_of_real_ordinates
     (F : ℝ → ℂ) (Γ : Finset ℝ) :
     0 ≤ ∑ γ ∈ Γ, Complex.normSq (F γ) :=
@@ -4920,27 +4920,27 @@ theorem zero_side_nonneg_of_real_ordinates
 
 /-! ## (C) The explicit formula, as a named hypothesis -/
 
-/-- **[C] Fórmula explícita de Weil para L(s,χ₅)** (Weil 1952;
-    Iwaniec–Kowalski 2004, Thm 5.12).  Se lleva como `Prop` con los datos
-    abstractos: el lado de los ceros `Z g`, el término arquimediano `A g` y el
-    lado de los primos `P g` como funcionales en las funciones de prueba. -/
+/-- **[C] Weil's explicit formula for L(s,χ₅)** (Weil 1952;
+    Iwaniec–Kowalski 2004, Thm 5.12).  It is carried as a `Prop` with abstract
+    data: the zero side `Z g`, the archimedean term `A g` and the
+    prime side `P g` as functionals on the test functions. -/
 def ExplicitFormulaChi5 (Z A P : (ℝ → ℝ) → ℝ) : Prop :=
   ∀ g : ℝ → ℝ, (∀ u, g (-u) = g u) → Z g = A g - 2 * P g
 
 /-! ## (D) The kernel, in positivity form -/
 
-/-- **[O] El núcleo como positividad de Weil.**  Para toda f de prueba, el
-    funcional sobre g = f ∗ f̃ es ≥ 0.  `conv` es la autocorrelación. -/
+/-- **[O] The core as Weil positivity.**  For every test function f, the
+    functional on g = f ∗ f̃ is ≥ 0.  `conv` is the autocorrelation. -/
 def weil_positivity_chi5 (Z : (ℝ → ℝ) → ℝ) (conv : (ℝ → ℝ) → (ℝ → ℝ)) : Prop :=
   ∀ f : ℝ → ℝ, 0 ≤ Z (conv f)
 
-/-- **[P*] ★★★★ LA POSITIVIDAD, LEÍDA DESDE LOS PRIMOS.**
+/-- **[P*] ★★★★ POSITIVITY, READ FROM THE PRIMES.**
 
-    Dada la fórmula explícita, la positividad de los ceros es la
-    desigualdad  2·P(f∗f̃) ≤ A(f∗f̃): el lado de los primos —cuyos
-    coeficientes son las trazas del Frobenius de ℤ[φ]— acotado por el
-    arquimediano.  Ésta es la forma en que el núcleo queda escrito en
-    términos de la estructura. -/
+    Given the explicit formula, positivity of the zeros is the
+    inequality  2·P(f∗f̃) ≤ A(f∗f̃): the prime side — whose
+    coefficients are the traces of the Frobenius of ℤ[φ] — bounded by the
+    archimedean term.  This is the form in which the core is written in
+    terms of the structure. -/
 theorem positivity_is_a_prime_side_bound
     (Z A P : (ℝ → ℝ) → ℝ) (conv : (ℝ → ℝ) → (ℝ → ℝ))
     (heven : ∀ f u, conv f (-u) = conv f u)
@@ -4958,22 +4958,22 @@ theorem positivity_is_a_prime_side_bound
 end F1WeilFunctional
 
 /-
-  NOTAS
+  NOTES
   ─────
-  1. `ExplicitFormulaChi5` y `weil_positivity_chi5` son abstractos en Z, A, P:
-     este archivo NO define la suma sobre ceros ni la integral arquimediana.
-     Lo que fija es la FORMA del núcleo: una cota del lado de los primos por
-     el arquimediano, con coeficientes = trazas de Frobenius (sección A).
+  1. `ExplicitFormulaChi5` and `weil_positivity_chi5` are abstract in Z, A, P:
+     this file does NOT define the sum over zeros nor the archimedean integral.
+     What it fixes is the FORM of the core: a bound of the prime side by
+     the archimedean term, with coefficients = Frobenius traces (section A).
 
-  2. Sobre el "2" de |ker G|: L(s,χ₅) completada es entera, así que su
-     fórmula explícita NO tiene términos de polos.  Los dos polos (s = 0, 1)
-     aparecen en ζ, y por tanto en ζ_{ℚ(√5)} = ζ · L(s,χ₅), pero ese conteo
-     (dos) vale para la ζ completada de CUALQUIER cuerpo de números.  En
-     cambio |ker G| = |ℤ₂₀*| / |ℤ₂×ℤ₂| = 8/4 = 2 es específico del conductor
-     20.  La coincidencia es numérica, no estructural: el "2" de ker G NO
-     tiene un lugar preciso como contribución de polos.  Queda registrado.
+  2. On the "2" of |ker G|: the completed L(s,χ₅) is entire, so its
+     explicit formula has NO pole terms.  The two poles (s = 0, 1)
+     appear in ζ, and hence in ζ_{ℚ(√5)} = ζ · L(s,χ₅), but that count
+     (two) holds for the completed ζ of ANY number field.  By
+     contrast |ker G| = |ℤ₂₀*| / |ℤ₂×ℤ₂| = 8/4 = 2 is specific to the conductor
+     20.  The coincidence is numerical, not structural: the "2" of ker G has NO
+     precise place as a pole contribution.  It is recorded here.
 
-  3. Nombres de Mathlib a verificar al compilar: `vonMangoldt_apply_pow`,
+  3. Mathlib names to verify when compiling: `vonMangoldt_apply_pow`,
      `vonMangoldt_apply_prime`, `Complex.normSq_nonneg`.
 -/
 
@@ -4983,9 +4983,9 @@ namespace F1WeilFunctional
 
 /-- **[P*] ★★★★ P = P_split − P_inert.**
 
-    Para un carácter con valores en {−1, 0, 1}, toda suma ponderada por χ se
-    parte en los términos con χ = 1 (Frobenius = id, primos descompuestos) y
-    con χ = −1 (Frobenius = σ, primos inertes).  Forma finita. -/
+    For a character with values in {−1, 0, 1}, every sum weighted by χ
+    splits into the terms with χ = 1 (Frobenius = id, split primes) and
+    with χ = −1 (Frobenius = σ, inert primes).  Finite form. -/
 theorem prime_side_splits_by_frobenius (χ : ℕ → ℤ)
     (hχ : ∀ n, χ n = 1 ∨ χ n = -1 ∨ χ n = 0) (w : ℕ → ℝ) (N : ℕ) :
     ∑ n ∈ Finset.range N, (χ n : ℝ) * w n
@@ -5012,22 +5012,22 @@ section PrimonSpaceLayer
 /-
   F1_primon_space.lean
   ────────────────────────────────────────────────────────────────────────
-  RUTA AL NÚCLEO — el espacio que lleva todos los ψ_p a la vez.
+  ROUTE TO THE CORE — the space that carries all the ψ_p at once.
 
-  El operador hermitiano H̃_PCF del manuscrito HP vive en ℓ²(ℕ) con base
-  {e_n}.  Ese mismo espacio es el que pide la positividad de Weil, si sobre
-  él actúan TODOS los Frobenius a la vez.  Aquí se construye esa acción, en
-  su forma algebraica (funciones de soporte finito ℕ →₀ ℂ, que son el núcleo
-  algebraico 𝒟₀ denso en ℓ²(ℕ) del manuscrito, thm:domain-dense):
+  The hermitian operator H̃_PCF of the HP manuscript lives in ℓ²(ℕ) with basis
+  {e_n}.  That same space is the one that Weil positivity demands, if ALL
+  the Frobeniuses act on it at once.  Here that action is built, in
+  its algebraic form (finitely supported functions ℕ →₀ ℂ, which are the
+  algebraic core 𝒟₀ dense in ℓ²(ℕ) of the manuscript, thm:domain-dense):
 
-    · el monoide multiplicativo actúa por desplazamientos U_p : e_n ↦ e_{pn},
-      con U_p ∘ U_q = U_{pq} — la misma ley que X_PCF (ψ_p ∘ ψ_q = ψ_{pq});
-    · el Frobenius de ℤ[φ] da el giro: sobre √5, ψ_n actúa por χ₅(n);
-    · la traza torcida truncada Σ_{n<N} χ₅(n) n^{−s} es la suma parcial de
-      L(s,χ₅): el gas de primones de la Parte III, torcido por el Frobenius.
+    · the multiplicative monoid acts by shifts U_p : e_n ↦ e_{pn},
+      with U_p ∘ U_q = U_{pq} — the same law as X_PCF (ψ_p ∘ ψ_q = ψ_{pq});
+    · the Frobenius of ℤ[φ] gives the twist: on √5, ψ_n acts by χ₅(n);
+    · the truncated twisted trace Σ_{n<N} χ₅(n) n^{−s} is the partial sum of
+      L(s,χ₅): the gas of primons of Part III, twisted by the Frobenius.
 
-  Estado: [P*] redactado, sin compilar.  Nada de este archivo afirma E.
-  Nombres de Mathlib a verificar: `Finsupp.lmapDomain`, `Finsupp.lmapDomain_apply`,
+  Status: [P*] drafted, not compiled.  Nothing in this file asserts E.
+  Mathlib names to verify: `Finsupp.lmapDomain`, `Finsupp.lmapDomain_apply`,
   `Finsupp.mapDomain_comp`, `Finsupp.mapDomain_single`.
 -/
 
@@ -5037,7 +5037,7 @@ namespace F1PrimonSpace
 
 open F1Pendientes F1FrobeniusEigen
 
-/-- El núcleo algebraico 𝒟₀ de ℓ²(ℕ): combinaciones finitas de los e_n. -/
+/-- The algebraic core 𝒟₀ of ℓ²(ℕ): finite combinations of the e_n. -/
 abbrev D0 := ℕ →₀ ℂ
 
 /-- e_n. -/
@@ -5052,8 +5052,8 @@ theorem U_e (p n : ℕ) : U p (e n) = e (p * n) := by
   unfold U e
   rw [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
-/-- **[P*] ★★★★ LEY DE BORGER EN ℓ²(ℕ): U_p ∘ U_q = U_{pq}.**
-    La misma ley de composición que `psi_comp` en X_PCF. -/
+/-- **[P*] ★★★★ BORGER LAW IN ℓ²(ℕ): U_p ∘ U_q = U_{pq}.**
+    The same composition law as `psi_comp` in X_PCF. -/
 theorem U_comp (p q : ℕ) : (U p).comp (U q) = U (p * q) := by
   apply LinearMap.ext
   intro f
@@ -5063,36 +5063,36 @@ theorem U_comp (p q : ℕ) : (U p).comp (U q) = U (p * q) := by
   funext n
   simp [Function.comp, mul_assoc]
 
-/-- **[P*]** Los desplazamientos conmutan. -/
+/-- **[P*]** The shifts commute. -/
 theorem U_commute (p q : ℕ) : (U p).comp (U q) = (U q).comp (U p) := by
   rw [U_comp, U_comp, mul_comm]
 
-/-- χ₅ sobre ℕ, con valores en ℤ, vía `chi5_Z` de ZMod 5. -/
+/-- χ₅ on ℕ, with values in ℤ, via `chi5_Z` of ZMod 5. -/
 def χ5 (n : ℕ) : ℤ := F1PCFUnified.chi5_Z (n : ZMod 5)
 
-/-- **[P*]** χ₅ es completamente multiplicativo. -/
+/-- **[P*]** χ₅ is completely multiplicative. -/
 theorem χ5_mul (m n : ℕ) : χ5 (m * n) = χ5 m * χ5 n := by
   unfold χ5; push_cast; exact chi5_Z_mul' _ _
 
-/-- **[P*] ★★★★★ EL GIRO ES EL FROBENIUS.**
-    Para n primo con 5, el coeficiente χ₅(n) con el que e_n entra en la traza
-    torcida es el valor propio de ψ_n sobre √5. -/
+/-- **[P*] ★★★★★ THE TWIST IS THE FROBENIUS.**
+    For n a prime other than 5, the coefficient χ₅(n) with which e_n enters the twisted
+    trace is the eigenvalue of ψ_n on √5. -/
 theorem twist_is_frobenius (n : ℕ) (hn : ((n : ℕ) : ZMod 5) ≠ 0) :
     ψ n sqrt5 = ((χ5 n : ℤ) : Zφ) * sqrt5 :=
   frobenius_eigenvalue_on_sqrt5 n hn
 
-/-- **[P*] ★★★★ COVARIANCIA.**  Mover e_n a e_{pn} multiplica el giro por el
-    valor propio de ψ_p:  χ₅(pn) = χ₅(p)·χ₅(n).  En operadores:
-    D_χ ∘ U_p = χ₅(p) · U_p ∘ D_χ, con D_χ el diagonal e_n ↦ χ₅(n) e_n. -/
+/-- **[P*] ★★★★ COVARIANCE.**  Moving e_n to e_{pn} multiplies the twist by the
+    eigenvalue of ψ_p:  χ₅(pn) = χ₅(p)·χ₅(n).  In operators:
+    D_χ ∘ U_p = χ₅(p) · U_p ∘ D_χ, with D_χ the diagonal e_n ↦ χ₅(n) e_n. -/
 theorem covariance (p n : ℕ) : χ5 (p * n) = χ5 p * χ5 n := χ5_mul p n
 
 /-- **La traza torcida truncada**: Σ_{n<N} χ₅(n) n^{−s}. -/
 noncomputable def twisted_trace (s : ℂ) (N : ℕ) : ℂ :=
   ∑ n ∈ Finset.range N, (χ5 n : ℂ) * (n : ℂ) ^ (-s)
 
-/-- **[P*]** Es la suma parcial de la serie de Dirichlet de χ₅: cada término es
-    el valor propio de ψ_n sobre √5 por n^{−s}.  El límite N → ∞ para Re s > 1
-    es L(s,χ₅) [C: Mathlib `LSeries`, a enlazar al compilar]. -/
+/-- **[P*]** It is the partial sum of the Dirichlet series of χ₅: each term is
+    the eigenvalue of ψ_n on √5 times n^{−s}.  The limit N → ∞ for Re s > 1
+    is L(s,χ₅) [C: Mathlib `LSeries`, to be linked when compiling]. -/
 theorem twisted_trace_succ (s : ℂ) (N : ℕ) :
     twisted_trace s (N + 1) = twisted_trace s N + (χ5 N : ℂ) * (N : ℂ) ^ (-s) := by
   unfold twisted_trace; rw [Finset.sum_range_succ]
@@ -5100,16 +5100,16 @@ theorem twisted_trace_succ (s : ℂ) (N : ℕ) :
 end F1PrimonSpace
 
 /-
-  QUÉ QUEDA ABIERTO
+  WHAT REMAINS OPEN
   ─────────────────
-  Esta construcción da, para Re s > 1, la función de partición torcida:
-  Tr(N^{−s} ⊗ ψ_N | ℓ²(ℕ) ⊗ ℚ√5) = L(s,χ₅).  Es el sistema de Bost–Connes /
-  gas de primones con el giro de Frobenius de ℤ[φ].
+  This construction gives, for Re s > 1, the twisted partition function:
+  Tr(N^{−s} ⊗ ψ_N | ℓ²(ℕ) ⊗ ℚ√5) = L(s,χ₅).  It is the Bost–Connes system /
+  gas of primons with the Frobenius twist of ℤ[φ].
 
-  Los ceros viven en la continuación analítica, no en Re s > 1.  Pasar de esta
-  traza a una forma positiva cuyo lado espectral sean los ceros es el paso de
-  Connes (espacio de clases de adèles, espectro de absorción), y su
-  positividad es equivalente a GRH(χ₅).  Ése sigue siendo el núcleo.
+  The zeros live in the analytic continuation, not in Re s > 1.  Passing from this
+  trace to a positive form whose spectral side is the zeros is the Connes
+  step (adèle class space, absorption spectrum), and its
+  positivity is equivalent to GRH(χ₅).  That remains the core.
 -/
 
 end PrimonSpaceLayer
