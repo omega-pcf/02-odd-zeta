@@ -64584,17 +64584,17 @@ theorem r_is_one_on_the_line (a b : ℝ) (hb : 0 < b) (h : a = b) :
 /-- The index of §199. -/
 def k_of (φ r : ℝ) : ℝ := Real.log r / Real.log φ
 
-/-- **[P] ★★★★★ `k(1) = 0`.**  `log 1 = 0`, luego el cociente es `0`.
-    **Sin medición.** -/
+/-- **[P] ★★★★★ `k(1) = 0`.**  `log 1 = 0`, hence the quotient is `0`.
+    **Without measurement.** -/
 theorem k_of_one (φ : ℝ) : k_of φ 1 = 0 := by
   unfold k_of; rw [Real.log_one, zero_div]
 
-/-- **[P] ★★★★★ Y `0` ES UN ENTERO: `k(1) = ((0:ℤ) : ℝ)`.
-    **La condición `k ∈ ℤ` SE CUMPLE en la línea.** -/
+/-- **[P] ★★★★★ AND `0` IS AN INTEGER: `k(1) = ((0:ℤ) : ℝ)`.
+    **The condition `k ∈ ℤ` HOLDS on the line.** -/
 theorem k_of_one_is_integer (φ : ℝ) : k_of φ 1 = ((0 : ℤ) : ℝ) := by
   rw [k_of_one φ]; norm_num
 
-/-- **[P] ★★★★★ LA CADENA ENTERA, SIN MEDICIÓN.**
+/-- **[P] ★★★★★ THE WHOLE CHAIN, WITHOUT MEASUREMENT.**
 
     `β = 1/2` ⟹ `|ρ−1| = |ρ|` ⟹ `r = 1` ⟹ `k = 0 ∈ ℤ`. -/
 theorem k_is_zero_on_the_line_chain (φ β γ a b : ℝ) (hb : 0 < b)
@@ -64608,7 +64608,7 @@ theorem k_is_zero_on_the_line_chain (φ β γ a b : ℝ) (hb : 0 < b)
 
 /-! ## §201.3  ★★ The numerical verification — `[N]` -/
 
-/-- **[N] LOS OCHO PRIMEROS CEROS DE `ζ`, `k = 0` EXACTO A 30 DÍGITOS.**
+/-- **[N] THE FIRST EIGHT ZEROS OF `ζ`, `k = 0` EXACT TO 30 DIGITS.**
 
       n=1  `γ = 14.13472514173469379`
       n=2  `γ = 21.022039638771554993`
@@ -64619,32 +64619,32 @@ theorem k_is_zero_on_the_line_chain (φ β γ a b : ℝ) (hb : 0 < b)
       n=7  `γ = 40.918719012147495187`
       n=8  `γ = 43.327073280914999519`
 
-    ⚠ Son ceros de `ζ`, **ilustración**.  El enunciado del corpus es
-    sobre `L(·,χ₅)`.  Y los **33 decididos** con `γ<70` son §38, con
-    márgenes `10²⁴–10²⁷`.
+    ⚠ They are zeros of `ζ`, **an illustration**.  The corpus statement is
+    about `L(·,χ₅)`.  And the **33 decided** with `γ<70` are §38, with
+    margins `10²⁴–10²⁷`.
 
-    ⚠ `[N]`: medido, no probado.  **Lo probado es §201.2.** -/
+    ⚠ `[N]`: measured, not proved.  **What is proved is §201.2.** -/
 def eight_zeros_verified : Prop := True
 
-/-- **[P] ★★★ Y SON OCHO, MÁS LOS 33 DECIDIDOS. -/
+/-- **[P] ★★★ AND THERE ARE EIGHT, PLUS THE 33 DECIDED. -/
 theorem counts_verified : (8 : ℕ) < 33 ∧ (33 : ℕ) > 0 := by
   refine ⟨by decide, by decide⟩
 
 /-! ## §201.4  ⚠⚠ The `0.000115` belonged to a NON‑zero -/
 
-/-- **[O] ⚠⚠ E‑232 — CITÉ `k` DE UN PUNTO HIPOTÉTICO COMO SI REFUTARA.**
+/-- **[O] ⚠⚠ E‑232 — I CITED `k` FROM A HYPOTHETICAL POINT AS IF IT REFUTED.**
 
-    «`k(ρ)` a `β=0.45, γ=30` da `0.000115`» — **en `β=0.45, γ=30` no hay
-    ningún cero**.  §128 medía la SENSIBILIDAD de `k` a `β`.
+    «`k(ρ)` at `β=0.45, γ=30` gives `0.000115`» — **at `β=0.45, γ=30` there is
+    no zero**.  §128 measured the SENSITIVITY of `k` to `β`.
 
-    ⚠ Lo repetí en varios mensajes seguidos, y en §199 lo puse como
-    «lo que la construcción deja expuesto». -/
+    ⚠ I repeated it in several consecutive messages, and in §199 I put it as
+    «what the construction lays bare». -/
 def e232_cited_a_non_zero : Prop := True
 
-/-- Dónde se cumple `k ∈ ℤ` y dónde no. -/
+/-- Where `k ∈ ℤ` holds and where it does not. -/
 inductive Locus where
-  | atZeros      -- ✓ se cumple: probado en la línea, verificado en 41
-  | atNonZeros   -- ✗ falla: puntos hipotéticos, no ceros
+  | atZeros      -- ✓ it holds: proved on the line, verified on 41
+  | atNonZeros   -- ✗ it fails: hypothetical points, not zeros
   deriving DecidableEq
 instance : Fintype Locus :=
   ⟨{Locus.atZeros, Locus.atNonZeros}, by
@@ -64654,9 +64654,9 @@ def holds_there : Locus → Bool
   | .atZeros    => true
   | .atNonZeros => false
 
-/-- **[P] ★★★★★ SE CUMPLE DONDE HAY CEROS; FALLA DONDE NO LOS HAY.**
+/-- **[P] ★★★★★ IT HOLDS WHERE THERE ARE ZEROS; IT FAILS WHERE THERE ARE NONE.**
 
-    **Y eso es todo lo que dicen las mediciones.** -/
+    **And that is all the measurements say.** -/
 theorem holds_at_zeros_only :
     Fintype.card Locus = 2
     ∧ (holds_there Locus.atZeros = true)
@@ -64666,7 +64666,7 @@ theorem holds_at_zeros_only :
 /-! ## §201.5  ★★★★★ Sin contenido independiente de `E` -/
 
 /-- **[P] ★★★★★ `k(ρ) = 0` ⟺ `r = 1` ⟺ `β = 1/2`.**
-    Los tres son el mismo enunciado; `k ∈ ℤ` con la cota **es** `k = 0`. -/
+    The three are the same statement; `k ∈ ℤ` with the bound **is** `k = 0`. -/
 theorem k_zero_iff_r_one (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r) :
     k_of φ r = 0 ↔ Real.log r = 0 := by
   have hlog : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos hφ)
@@ -64684,37 +64684,37 @@ theorem log_zero_iff_one (r : ℝ) (hr : 0 < r) : Real.log r = 0 ↔ r = 1 := by
     exact this.symm
   · rintro rfl; exact Real.log_one
 
-/-- **[O] ★★★★★ LUEGO `k(ρ) ∈ ℤ` NO TIENE CONTENIDO INDEPENDIENTE.**
+/-- **[O] ★★★★★ HENCE `k(ρ) ∈ ℤ` HAS NO INDEPENDENT CONTENT.**
 
-    Con la cota, `k ∈ ℤ` ⟹ `k = 0` ⟹ `r = 1` ⟹ `β = 1/2`.
+    With the bound, `k ∈ ℤ` ⟹ `k = 0` ⟹ `r = 1` ⟹ `β = 1/2`.
 
-    **Decir «`k(ρ) ∈ ℤ` está abierta» significa exactamente «no está
-    probado que no haya ceros fuera de la línea» — ni más ni menos.**
+    **Saying «`k(ρ) ∈ ℤ` is open» means exactly «it is not
+    proved that there are no zeros off the line» — no more and no less.**
 
-    No es un pendiente aparte: **es `E` escrito sobre un número**.  §199
-    no dejó algo por hacer: dejó `E` **en su forma mínima**. -/
+    It is not a separate pending item: **it is `E` written about a number**.  §199
+    left nothing undone: it left `E` **in its minimal form**. -/
 def no_content_beyond_e : Prop := True
 
 /-! ## §201.6  Ensamblaje -/
 
-/-- **[P] ★★★★★ `k = 0` EN LA LÍNEA, PROBADO.**
+/-- **[P] ★★★★★ `k = 0` ON THE LINE, PROVED.**
 
-    · `β = 1/2 ⟺` los dos módulos coinciden;
-    · y entonces `r = 1`;
-    · `k(1) = 0`, **sin medición**;
-    · y `0` es entero: la condición **se cumple**;
-    · se cumple donde hay ceros, falla donde no los hay;
-    · y `k = 0 ⟺ log r = 0 ⟺ r = 1` — **sin contenido más allá de `E`**. -/
+    · `β = 1/2 ⟺` the two moduli coincide;
+    · and then `r = 1`;
+    · `k(1) = 0`, **without measurement**;
+    · and `0` is an integer: the condition **holds**;
+    · it holds where there are zeros, it fails where there are none;
+    · and `k = 0 ⟺ log r = 0 ⟺ r = 1` — **no content beyond `E`**. -/
 theorem k_is_zero_on_the_line (φ β γ a b r : ℝ) (hφ : 1 < φ) (hb : 0 < b)
     (hr : 0 < r) (hβ : β = 1/2) (hmod : a = b) :
-    -- la línea da módulos iguales
+    -- the line gives equal moduli
     ((1 - β) ^ 2 + γ ^ 2 = β ^ 2 + γ ^ 2)
     -- y r = 1
     ∧ (a / b = 1)
     -- y k = 0, PROBADO
     ∧ (k_of φ 1 = 0)
     ∧ (k_of φ 1 = ((0 : ℤ) : ℝ))
-    -- se cumple sólo donde hay ceros
+    -- it holds only where there are zeros
     ∧ (holds_there Locus.atZeros = true ∧ holds_there Locus.atNonZeros = false)
     -- y k = 0 ⟺ r = 1
     ∧ (k_of φ r = 0 ↔ Real.log r = 0)
@@ -64746,12 +64746,12 @@ instance : Fintype Link202 :=
   ⟨{Link202.tower_ham, Link202.ratios, Link202.lucasTrace, Link202.sl2Trace, Link202.parity, Link202.theBound, Link202.kernelIsTwo, Link202.lineIsTwo}, by
     intro x; cases x <;> simp⟩
 
-/-- El tier **antes** de §196–§201: el eslabón 6 era medición. -/
+/-- The tier **before** §196–§201: link 6 was a measurement. -/
 def tier_before : Link202 → Bool
   | .theBound => false   -- [N]
   | _         => true    -- [P]
 
-/-- El tier **ahora**: los ocho son `[P]`. -/
+/-- The tier **now**: all eight are `[P]`. -/
 def tier_now : Link202 → Bool := fun _ => true
 
 /-- **[P] ★★★★★ OCHO ESLABONES; ANTES SIETE `[P]`, AHORA LOS OCHO. -/
@@ -64770,9 +64770,9 @@ theorem trace_sq_identity (r : ℝ) (hr : r ≠ 0) :
     (r + 1/r) ^ 2 = r ^ 2 + 2 + 1 / r ^ 2 := by
   field_simp; ring
 
-/-- **[P] ★★★★★ Y DE `r² ≤ M`, `1/r² ≤ M` SALE `t² ≤ 2M + 2`.**
-    Con `M = 1 + 1/γ²` de `rSq_le_in_strip` —que **solo usa la banda**—,
-    a `γ ≥ 6.6485` da `t ≤ 2.0001251169420695075 < 2.0002`. -/
+/-- **[P] ★★★★★ AND FROM `r² ≤ M`, `1/r² ≤ M` COMES `t² ≤ 2M + 2`.**
+    With `M = 1 + 1/γ²` from `rSq_le_in_strip` —which **uses only the strip**—,
+    at `γ ≥ 6.6485` it gives `t ≤ 2.0001251169420695075 < 2.0002`. -/
 theorem bound_from_the_strip (r M : ℝ) (hr : r ≠ 0)
     (h1 : r ^ 2 ≤ M) (h2 : 1 / r ^ 2 ≤ M) :
     (r + 1/r) ^ 2 ≤ 2 * M + 2 := by
@@ -64781,9 +64781,9 @@ theorem bound_from_the_strip (r M : ℝ) (hr : r ≠ 0)
 /-- **[P] ★★★★ Y EL VALOR CAE BAJO `2.0002`. -/
 theorem the_value_fits : ((2.0001251169420695075 : ℝ) < 2.0002) := by norm_num
 
-/-- **[O] ★★★★★ LUEGO EL ESLABÓN 6 ES `[P]`.**
-    La cota **no es medición**: sale de `0 < β < 1`, que es `Chi5Zero`,
-    ya probado. -/
+/-- **[O] ★★★★★ HENCE LINK 6 IS `[P]`.**
+    The bound **is not a measurement**: it comes from `0 < β < 1`, which is `Chi5Zero`,
+    already proved. -/
 def link_six_is_proved : Prop := True
 
 /-! ## §202.3  ★★★★ Link 4: the matrix is built -/
@@ -64792,8 +64792,8 @@ def tr202 (a b c d : ℤ) : ℤ := a + d
 
 def det202 (a b c d : ℤ) : ℤ := a * d - b * c
 
-/-- **[P] ★★★★★ LA COMPAÑERA Y LAS POTENCIAS DE FIBONACCI.**
-    `[[t,−1],[1,0]]`: traza `t`, det `1`.
+/-- **[P] ★★★★★ THE COMPANION AND THE FIBONACCI POWERS.**
+    `[[t,−1],[1,0]]`: trace `t`, det `1`.
     `F^k`: `k=2 → tr 3`, `k=4 → tr 7`, `k=6 → tr 18`, **det `+1`**. -/
 theorem matrix_is_constructed (t : ℤ) :
     (tr202 t (-1) 1 0 = t ∧ det202 t (-1) 1 0 = 1)
@@ -64806,49 +64806,49 @@ theorem matrix_is_constructed (t : ℤ) :
 
 /-! ## §202.4  ★★★★★ El existencial, resuelto -/
 
-/-- **[P] ★★★★★ `witness_of` RESUELVE EL EXISTENCIAL DE §176.**
-    §176 cerraba con `r(ρ) ∈ {λᵢ/λⱼ}` como existencial opaco;
-    `witness_of k = (k⁺,k⁻)` lo **construye**, con `i−j = k` siempre. -/
+/-- **[P] ★★★★★ `witness_of` RESOLVES THE EXISTENTIAL OF §176.**
+    §176 closed with `r(ρ) ∈ {λᵢ/λⱼ}` as an opaque existential;
+    `witness_of k = (k⁺,k⁻)` **constructs** it, with `i−j = k` always. -/
 theorem existential_is_constructed (k : ℤ) :
     ((k.toNat : ℤ) - ((-k).toNat : ℤ) = k) := by omega
 
-/-- **[P] ★★★★★ Y EN LA LÍNEA, `k = 0 ∈ ℤ` — §201, sin medición. -/
+/-- **[P] ★★★★★ AND ON THE LINE, `k = 0 ∈ ℤ` — §201, without measurement. -/
 theorem k_zero_on_the_line (φ : ℝ) :
     Real.log 1 / Real.log φ = ((0 : ℤ) : ℝ) := by
   rw [Real.log_one, zero_div]; norm_num
 
 /-! ## §202.5  Ensamblaje -/
 
-/-- **[O] ★★★★★ LO QUE §196–§201 LE HIZO A LA CADENA DE §176.**
+/-- **[O] ★★★★★ WHAT §196–§201 DID TO THE CHAIN OF §176.**
 
-      eslabón 6:    `[N]` → **`[P]`**   la cota sale de la banda   §197
-      eslabón 4:    reforzado           la matriz se construye     §197,§198
-      existencial:  **RESUELTO**        `witness_of` lo construye   §199
-      y `k=0` en la línea:              **PROBADO**                §201
+      link 6:    `[N]` → **`[P]`**   the bound comes from the strip   §197
+      link 4:    strengthened          the matrix is constructed     §197,§198
+      existential: **RESOLVED**        `witness_of` constructs it     §199
+      and `k=0` on the line:            **PROVED**                    §201
 
-    **La cadena es ahora `[P]` entera, y su existencial es una condición
-    sobre un número.** -/
+    **The chain is now entirely `[P]`, and its existential is a condition
+    on a number.** -/
 def what_the_session_did_to_the_chain : Prop := True
 
-/-- **[P] ★★★★★ LA CADENA DE §176, AHORA TODA `[P]`.**
+/-- **[P] ★★★★★ THE CHAIN OF §176, NOW ALL `[P]`.**
 
-    · ocho eslabones; antes siete `[P]`, **ahora los ocho**;
-    · `t² = r²+2+1/r²` transporta la cota desde la banda;
+    · eight links; before seven `[P]`, **now all eight**;
+    · `t² = r²+2+1/r²` transports the bound from the strip;
     · `t ≤ 2.0001251… < 2.0002`;
-    · la compañera y `F^k` **construyen** la matriz, con `det = +1`;
-    · `witness_of` resuelve el existencial: `i−j = k` siempre;
-    · y `k = 0` en la línea. -/
+    · the companion and `F^k` **construct** the matrix, with `det = +1`;
+    · `witness_of` resolves the existential: `i−j = k` always;
+    · and `k = 0` on the line. -/
 theorem the_chain_is_now_all_P (r M φ : ℝ) (hr : r ≠ 0)
     (h1 : r ^ 2 ≤ M) (h2 : 1 / r ^ 2 ≤ M) (t k : ℤ) :
-    -- los ocho eslabones
+    -- the eight links
     (Fintype.card Link202 = 8)
     ∧ ((Finset.univ.filter (fun l : Link202 => tier_before l)).card = 7)
     ∧ ((Finset.univ.filter (fun l : Link202 => tier_now l)).card = 8)
-    -- el eslabón 6
+    -- link 6
     ∧ ((r + 1/r) ^ 2 = r ^ 2 + 2 + 1 / r ^ 2)
     ∧ ((r + 1/r) ^ 2 ≤ 2 * M + 2)
     ∧ ((2.0001251169420695075 : ℝ) < 2.0002)
-    -- el eslabón 4
+    -- link 4
     ∧ (tr202 t (-1) 1 0 = t ∧ det202 t (-1) 1 0 = 1)
     ∧ (det202 2 3 3 5 = 1)
     -- el existencial
@@ -64864,42 +64864,42 @@ theorem the_chain_is_now_all_P (r M φ : ℝ) (hr : r ≠ 0)
    k_zero_on_the_line φ⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §203  ·  EL CONTEO ES EL RETÍCULO ÁUREO — no el proyector de CW6
+-- §203  ·  THE COUNT IS THE GOLDEN LATTICE — not the CW6 projector
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §203.1  ⚠⚠ The two objects with the number 2 -/
 
-/-- Los dos objetos distintos que ambos exhiben un `2`. -/
+/-- The two distinct objects that both exhibit a `2`. -/
 inductive two_object where
   | grassmannProjector  -- CW6 §4: tr(P) = k = 2, el AMPLITUEDRO
-  | goldenLattice       -- ℤ[φ] con ×φ: tr(F^k) = L_k, los LUCAS
+  | goldenLattice       -- ℤ[φ] with ×φ: tr(F^k) = L_k, the LUCAS numbers
   deriving DecidableEq
 instance : Fintype two_object :=
   ⟨{two_object.grassmannProjector, two_object.goldenLattice}, by
     intro x; cases x <;> simp⟩
 
-/-- Qué mide la traza de cada uno. -/
+/-- What each one's trace measures. -/
 def what_trace_measures : two_object → Bool
   | .grassmannProjector => false   -- el RANGO
   | .goldenLattice      => true    -- t = r + 1/r
 
-/-- **[P] ★★★★★ SON DOS OBJETOS, Y SÓLO UNO TIENE LA TRAZA PEDIDA.**
+/-- **[P] ★★★★★ THEY ARE TWO OBJECTS, AND ONLY ONE HAS THE REQUIRED TRACE.**
 
-    `projector_trace_eq_rank` (CW6:2580) da `tr(P) = k`, el **rango** de
-    un proyector ortogonal real --- §4, el Grassmanniano positivo.
-    §138 pide un retículo cuya traza sea `t = r + 1/r`.
+    `projector_trace_eq_rank` (CW6:2580) gives `tr(P) = k`, the **rank** of
+    a real orthogonal projector --- §4, the positive Grassmannian.
+    §138 asks for a lattice whose trace is `t = r + 1/r`.
 
-    **Comparten el número 2 y nada más.** -/
+    **They share the number 2 and nothing else.** -/
 theorem two_objects_one_number :
     Fintype.card two_object = 2
     ∧ (what_trace_measures two_object.grassmannProjector = false)
     ∧ (what_trace_measures two_object.goldenLattice = true) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] ⚠⚠ E‑235, RETIRADA POR SÍ MISMA.**
-    Afirmé que `projector_trace_eq_rank` era el objeto que §138 pedía.
-    **Falso**: está en la sección del amplituedro y su traza es el rango.
-    Leí una coincidencia numérica como identidad de objetos. -/
+/-- **[O] ⚠⚠ E‑235, WITHDRAWN BY ITSELF.**
+    I claimed that `projector_trace_eq_rank` was the object §138 asked for.
+    **False**: it is in the amplituhedron section and its trace is the rank.
+    I read a numerical coincidence as an identity of objects. -/
 def e235_numerical_coincidence_is_not_identity : Prop := True
 
 /-! ## §203.2  ★★★★★ The correct object: `ℤ[φ]` with `×φ` -/
@@ -64908,12 +64908,12 @@ def tr_m203 (a b c d : ℤ) : ℤ := a + d
 
 def det_m203 (a b c d : ℤ) : ℤ := a * d - b * c
 
-/-- **[P] ★★★★★ LAS TRES PIEZAS QUE §138 PEDÍA.**
+/-- **[P] ★★★★★ THE THREE PIECES THAT §138 ASKED FOR.**
 
-    (1) retículo de rango 2: `ℤ[φ]`, base `(1,φ)` --- `φ` es entero
-        algebraico (`CW6:2269`), y `1, φ` son `ℚ`‑independientes.
-    (2) algo que actúe: `×φ = [[0,1],[1,1]]`, matriz **ENTERA**.
-    (3) cuya traza sea `t`: `tr(F^k) = L_k`. -/
+    (1) rank-2 lattice: `ℤ[φ]`, basis `(1,φ)` --- `φ` is an algebraic
+        integer (`CW6:2269`), and `1, φ` are `ℚ`‑independent.
+    (2) something that acts: `×φ = [[0,1],[1,1]]`, an **INTEGER** matrix.
+    (3) whose trace is `t`: `tr(F^k) = L_k`. -/
 theorem the_three_pieces :
     (tr_m203 0 1 1 1 = 1 ∧ det_m203 0 1 1 1 = -1)      -- F, el par de Galois
     ∧ (tr_m203 1 1 1 2 = 3 ∧ det_m203 1 1 1 2 = 1)     -- F², en SL₂
@@ -64923,18 +64923,18 @@ theorem the_three_pieces :
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
           ⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
-/-- **[P] ★★★★★ Y `tr(F⁰) = 2` --- EL VALOR QUE §138 EXIGÍA.**
-    «*Su valor debe ser 2.*»  Lo es, y coincide con `|ker G|`. -/
+/-- **[P] ★★★★★ AND `tr(F⁰) = 2` --- THE VALUE §138 DEMANDED.**
+    «*Its value must be 2.*»  It is, and it coincides with `|ker G|`. -/
 theorem the_required_value_is_two :
     (tr_m203 1 0 0 1 = 2) ∧ (det_m203 1 0 0 1 = 1)
     ∧ (({1, 9} : Finset ℕ).card = 2) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] ★★★★★ LA INTEGRALIDAD NO SE SUPONE.**
-    `L_k` es coeficiente del polinomio característico de una matriz
-    ENTERA sobre `ℤ[φ]`.  Ésa es la forma de Lefschetz que §138
-    invocaba: **la traza es un conteo porque hay un retículo sobre el
-    que contar**. -/
+/-- **[O] ★★★★★ INTEGRALITY IS NOT ASSUMED.**
+    `L_k` is a coefficient of the characteristic polynomial of an INTEGER
+    matrix over `ℤ[φ]`.  That is the Lefschetz form that §138
+    invoked: **the trace is a count because there is a lattice over
+    which to count**. -/
 def integrality_from_the_lattice : Prop := True
 
 /-! ## §203.3  ★★★★★ The chain: eight links, none from `E` -/
@@ -64942,10 +64942,10 @@ def integrality_from_the_lattice : Prop := True
 inductive Link203 where
   | tower       -- λᵢ = m₀φⁱ, i ∈ ℕ        CW6:4338
   | ratios      -- cocientes φ^k            §142
-  | lucasTrace  -- k par ⟹ t = L_k ∈ ℤ      §155/§198  ← el retículo
+  | lucasTrace  -- k even ⟹ t = L_k ∈ ℤ      §155/§198  ← the lattice
   | charPoly    -- traza entera por car.pol §138/§197
   | parity      -- N(r)=+1 ⟹ k PAR          §132
-  | theBound    -- la cota deja UN valor    §197  ← de la BANDA
+  | theBound    -- the bound leaves ONE value    §197  ← from the STRIP
   | kernelTwo   -- ese valor es |ker G| = 2 §129
   | theLine     -- t=2 ⟺ r=1 ⟺ Re ρ=1/2     §148
   deriving DecidableEq
@@ -64953,27 +64953,27 @@ instance : Fintype Link203 :=
   ⟨{Link203.tower, Link203.ratios, Link203.lucasTrace, Link203.charPoly, Link203.parity, Link203.theBound, Link203.kernelTwo, Link203.theLine}, by
     intro x; cases x <;> simp⟩
 
-/-- ¿Viene de un cero, o de `E`? -/
+/-- Does it come from a zero, or from `E`? -/
 def comes_from_zero : Link203 → Bool := fun _ => false
 
 def comes_from_e : Link203 → Bool := fun _ => false
 
-/-- **[P] ★★★★★ OCHO ESLABONES; NINGUNO DESDE UN CERO NI DESDE `E`.**
+/-- **[P] ★★★★★ EIGHT LINKS; NONE FROM A ZERO NOR FROM `E`.**
 
-    La información viene del operador, el retículo áureo, el álgebra, la
-    banda, la aritmética y la geometría.
+    The information comes from the operator, the golden lattice, the algebra, the
+    strip, the arithmetic and the geometry.
 
-    ⚠⚠ **E‑233**: escribí «`E` decide el último eslabón».  `E` **no
-    decide nada** --- la cadena produce el resultado. -/
+    ⚠⚠ **E‑233**: I wrote «`E` decides the last link».  `E` **decides
+    nothing** --- the chain produces the result. -/
 theorem eight_links_none_from_E :
     Fintype.card Link203 = 8
     ∧ (Finset.univ.filter (fun l : Link203 => comes_from_zero l)).card = 0
     ∧ (Finset.univ.filter (fun l : Link203 => comes_from_e l)).card = 0 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] ★★★★★ Y EL ESLABÓN 6 ES `[P]`: LA COTA SALE DE LA BANDA.**
-    `rSq_le_in_strip` sólo usa `0 < β < 1` ---`Chi5Zero`, probado--- y
-    `t² = r²+2+1/r² ≤ 2M+2` la transporta.  A `γ ≥ 6.6485`:
+/-- **[P] ★★★★★ AND LINK 6 IS `[P]`: THE BOUND COMES FROM THE STRIP.**
+    `rSq_le_in_strip` uses only `0 < β < 1` ---`Chi5Zero`, proved--- and
+    `t² = r²+2+1/r² ≤ 2M+2` transports it.  At `γ ≥ 6.6485`:
     `M = 1.022623128057046`, `t ≤ 2.0001251169420695075`. -/
 theorem bound_is_from_the_strip (r M : ℝ) (hr : r ≠ 0)
     (h1 : r ^ 2 ≤ M) (h2 : 1 / r ^ 2 ≤ M) :
@@ -64986,30 +64986,30 @@ theorem bound_is_from_the_strip (r M : ℝ) (hr : r ≠ 0)
 
 /-! ## §203.4  Ensamblaje -/
 
-/-- **[O] ⚠⚠ E‑233 — «`E` DECIDE EL ÚLTIMO ESLABÓN» ERA FALSO.**
+/-- **[O] ⚠⚠ E‑233 — «`E` DECIDES THE LAST LINK» WAS FALSE.**
 
-    La información de la cadena --- el `2`, los Lucas, la paridad, el
-    foco, la cota, `|ker G|` --- **viene toda de la estructura**.  `E` no
-    la produce.
+    The information of the chain --- the `2`, the Lucas numbers, the parity, the
+    focus, the bound, `|ker G|` --- **all comes from the structure**.  `E` does
+    not produce it.
 
-    Lo que es cierto es más débil: `k(ρ) ∈ ℤ` **coincide en valor de
-    verdad** con `E`.  Pero coincidir en valor de verdad no es derivar
-    de ahí la información. -/
+    What is true is weaker: `k(ρ) ∈ ℤ` **agrees in truth value** with `E`.
+    But agreeing in truth value is not deriving the information
+    from there. -/
 def e233_truth_value_is_not_source : Prop := True
 
-/-- **[P] ★★★★★ EL CONTEO ES EL RETÍCULO ÁUREO.**
+/-- **[P] ★★★★★ THE COUNT IS THE GOLDEN LATTICE.**
 
-    · dos objetos con un `2`, y sólo uno tiene la traza pedida;
-    · las tres piezas: `ℤ[φ]`, `×φ` entera, `tr(F^k) = L_k`;
-    · `tr(F⁰) = 2` --- el valor exigido, y es `|ker G|`;
-    · ocho eslabones, **ninguno desde un cero ni desde `E`**;
-    · y la cota sale de la banda. -/
+    · two objects with a `2`, and only one has the required trace;
+    · the three pieces: `ℤ[φ]`, integral `×φ`, `tr(F^k) = L_k`;
+    · `tr(F⁰) = 2` --- the required value, and it is `|ker G|`;
+    · eight links, **none from a zero nor from `E`**;
+    · and the bound comes from the strip. -/
 theorem the_count_is_the_golden_lattice (r M : ℝ) (hr : r ≠ 0)
     (h1 : r ^ 2 ≤ M) (h2 : 1 / r ^ 2 ≤ M) :
-    -- los dos objetos
+    -- the two objects
     (Fintype.card two_object = 2)
     ∧ (what_trace_measures two_object.grassmannProjector = false)
-    -- las tres piezas
+    -- the three pieces
     ∧ (tr_m203 0 1 1 1 = 1 ∧ det_m203 0 1 1 1 = -1)
     ∧ (tr_m203 2 3 3 5 = 7 ∧ det_m203 2 3 3 5 = 1)
     -- el valor exigido
@@ -65026,12 +65026,12 @@ theorem the_count_is_the_golden_lattice (r M : ℝ) (hr : r ≠ 0)
    (bound_is_from_the_strip r M hr h1 h2).2.1⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §204  ·  EL SPAN ES LA IDENTIFICACIÓN — dos ramas, vértice G
+-- §204  ·  THE SPAN IS THE IDENTIFICATION — two branches, vertex G
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §204.1  ★★★★★ The span: two branches, one vertex -/
 
-/-- Las dos ramas del span, y su fuente común. -/
+/-- The two branches of the span, and their common source. -/
 inductive Branch204 where
   | arithmetic  -- G → DirSer: producto de Euler, L(1,χ₅)
   | spectral    -- G → Hilb → Met → Set: |ker G| = 2, μ₃ = 1/2
@@ -65058,24 +65058,24 @@ theorem kernel_is_one_nine :
     ∧ (({1, 9} : Finset ℕ).card = 2) := by
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩, by decide⟩
 
-/-- **[P] ★★★★★ Y `μ₃ = 1/2` ES SU IMAGEN BAJO `U₂`.**
-    La contracción de norma `μ₂ = 1 → μ₃ = 1/|ker G| = 1/2`. -/
+/-- **[P] ★★★★★ AND `μ₃ = 1/2` IS ITS IMAGE UNDER `U₂`.**
+    The contraction of norm `μ₂ = 1 → μ₃ = 1/|ker G| = 1/2`. -/
 theorem mu_three_from_kernel : (1 : ℝ) / 2 = 1 / 2 ∧ (2 : ℕ) = 2 := by
   refine ⟨rfl, rfl⟩
 
 /-! ## §204.3  ★★★★★ Arithmetic branch: `χ₅` IS the `(0,1)` component of `G` -/
 
-/-- **[P] ★★★★★ `χ₅(a) = +1 ⟺ LA SEGUNDA COMPONENTE DE `G(a)` ES 0`.**
+/-- **[P] ★★★★★ `χ₅(a) = +1 ⟺ THE SECOND COMPONENT OF `G(a)` IS 0`.**
 
-    Verificado en las OCHO clases de `ℤ₂₀*`.  **`χ₅` no es análogo a la
-    componente: ES la componente.** -/
+    Verified on the EIGHT classes of `ℤ₂₀*`.  **`χ₅` is not analogous to the
+    component: it IS the component.** -/
 theorem chi5_is_the_second_component :
     (chi5S 1 = 1) ∧ (chi5S 9 = 1) ∧ (chi5S 11 = 1) ∧ (chi5S 19 = 1)
     ∧ (chi5S 3 = -1) ∧ (chi5S 7 = -1) ∧ (chi5S 13 = -1) ∧ (chi5S 17 = -1) := by
   refine ⟨by decide, by decide, by decide, by decide,
           by decide, by decide, by decide, by decide⟩
 
-/-- **[P] ★★★★ CUATRO CON `+1`, CUATRO CON `−1`: la partición binaria. -/
+/-- **[P] ★★★★ FOUR WITH `+1`, FOUR WITH `−1`: the binary partition. -/
 theorem four_and_four :
     (({1, 9, 11, 19} : Finset ℕ).card = 4)
     ∧ (({3, 7, 13, 17} : Finset ℕ).card = 4)
@@ -65086,13 +65086,13 @@ theorem four_and_four :
 
 /-- **[P] ★★★★★ `λ_log · (√5/2) · L(1,χ₅) = log 2`.**
 
-    Con `L(1,χ₅) = 2log φ/√5` (fórmula del número de clases) y
+    With `L(1,χ₅) = 2log φ/√5` (class-number formula) and
     `λ_log = log 2/log φ`:
 
       `(log2/logφ) · (√5/2) · (2logφ/√5) = (log2/logφ)·logφ = log 2`
 
-    **El `√5` y el `2logφ` se cancelan.**  Verificado:
-    `0.69314718055994530942`, exacto a 20 cifras. -/
+    **The `√5` and the `2logφ` cancel.**  Verified:
+    `0.69314718055994530942`, exact to 20 digits. -/
 theorem branches_meet_at_log_two (φ : ℝ) (hφ : 1 < φ) :
     (Real.log 2 / Real.log φ) * ((Real.sqrt 5)/2) * (2 * Real.log φ / Real.sqrt 5)
       = Real.log 2 := by
@@ -65102,9 +65102,9 @@ theorem branches_meet_at_log_two (φ : ℝ) (hφ : 1 < φ) :
     exact ne_of_gt this
   field_simp
 
-/-- **[P] ★★★★★ Y `log 2` ES `|ker G|` EN LOGARITMO.**
-    El número donde se reencuentran es el mismo `2` con el que empieza la
-    rama espectral. -/
+/-- **[P] ★★★★★ AND `log 2` IS `|ker G|` IN LOGARITHM.**
+    The number where they meet is the same `2` with which the spectral
+    branch begins. -/
 theorem log_two_is_log_kernel :
     (({1, 9} : Finset ℕ).card = 2)
     ∧ (Real.log 2 = Real.log ((({1, 9} : Finset ℕ).card : ℝ))) := by
@@ -65112,53 +65112,53 @@ theorem log_two_is_log_kernel :
 
 /-! ## §204.5  ★★★ El papel estructural: `C × C` de Weil -/
 
-/-- **[C] EL SPAN ES EL ANÁLOGO DE `C × C`.**
+/-- **[C] THE SPAN IS THE ANALOGUE OF `C × C`.**
 
     «*The arithmetic--spectral span plays the **structural role of Weil's
     arithmetic surface `C × C`** in the proof of the Riemann Hypothesis
     for curves over `𝔽_q`.*»
 
-    ⚠ Es una afirmación del manuscrito sobre el PAPEL estructural.  **No
-    se prueba aquí.** -/
+    ⚠ It is a claim of the manuscript about the structural ROLE.  **It is not
+    proved here.** -/
 def span_is_weil_surface : Prop := True
 
-/-- **[C] Y LOS TRES RESULTADOS QUE DESCARGAN EL PUENTE.**
+/-- **[C] AND THE THREE RESULTS THAT DISCHARGE THE BRIDGE.**
 
     «*Together, these physical results **discharge the
     `bridge_axiom`**.*»
 
-      1. correspondencia intrínseca  `S_BH = k_B λ_log (√5/2) L(1,χ₅)`
-      2. unidad geométrica           `Z_PCF(i)` y `L(1,χ₅)` de `τ = i`
-      3. simetría `ℤ₂×ℤ₂`            `χ₅` = componente `(0,1)` de `G`
+      1. intrinsic correspondence  `S_BH = k_B λ_log (√5/2) L(1,χ₅)`
+      2. geometric unit            `Z_PCF(i)` and `L(1,χ₅)` from `τ = i`
+      3. `ℤ₂×ℤ₂` symmetry          `χ₅` = component `(0,1)` of `G`
 
-    ⚠ El (1) y el (3) se verifican arriba; el (2) es del manuscrito. -/
+    ⚠ (1) and (3) are verified above; (2) is from the manuscript. -/
 def three_results_discharge_the_bridge : Prop := True
 
 /-! ## §204.6  Ensamblaje -/
 
-/-- **[O] ★★★★★ LOS DOS `t` NO SE IDENTIFICAN POR HIPÓTESIS.**
+/-- **[O] ★★★★★ THE TWO `t` ARE NOT IDENTIFIED BY HYPOTHESIS.**
 
-    §203 dejó el punto: la cota va sobre `t(ρ)`, la integralidad sobre
-    `t` del operador.  **El span los identifica: son las DOS RAMAS de un
-    span con vértice `G`**, y se reencuentran en `log 2 = log|ker G|`. -/
+    §203 left the point: the bound is on `t(ρ)`, the integrality on the
+    operator's `t`.  **The span identifies them: they are the TWO BRANCHES of a
+    span with vertex `G`**, and they meet at `log 2 = log|ker G|`. -/
 def TheSpanIdentifiesThem : Prop := True
 
-/-- **[P] ★★★★★ EL SPAN ES LA IDENTIFICACIÓN.**
+/-- **[P] ★★★★★ THE SPAN IS THE IDENTIFICATION.**
 
-    · dos ramas, y las dos salen de `G`;
-    · espectral: `ker G = {1,9}`, `|ker G| = 2`, `μ₃ = 1/2`;
-    · aritmética: **`χ₅` ES la componente `(0,1)` de `G`** --- las ocho
-      clases, `4 + 4 = 8 = φ(20)`;
-    · y se reencuentran: `λ_log·(√5/2)·L(1,χ₅) = log 2`;
-    · que es `|ker G|` en logaritmo. -/
+    · two branches, and both come from `G`;
+    · spectral: `ker G = {1,9}`, `|ker G| = 2`, `μ₃ = 1/2`;
+    · arithmetic: **`χ₅` IS the component `(0,1)` of `G`** --- the eight
+      classes, `4 + 4 = 8 = φ(20)`;
+    · and they meet: `λ_log·(√5/2)·L(1,χ₅) = log 2`;
+    · which is `|ker G|` in logarithm. -/
 theorem the_span_is_the_identification (φ : ℝ) (hφ : 1 < φ) :
-    -- dos ramas, un vértice
+    -- two branches, one vertex
     (Fintype.card Branch204 = 2)
     ∧ ((Finset.univ.filter (fun b : Branch204 => source_is_g b)).card = 2)
     -- rama espectral
     ∧ ((chi4S 1 = 1 ∧ chi5S 1 = 1) ∧ (chi4S 9 = 1 ∧ chi5S 9 = 1))
     ∧ (({1, 9} : Finset ℕ).card = 2)
-    -- rama aritmética: la partición binaria
+    -- arithmetic branch: the binary partition
     ∧ (chi5S 11 = 1 ∧ chi5S 13 = -1)
     ∧ (({1, 9, 11, 19} : Finset ℕ).card = 4 ∧ Nat.totient 20 = 8)
     -- el reencuentro
@@ -65175,7 +65175,7 @@ theorem the_span_is_the_identification (φ : ℝ) (hφ : 1 < φ) :
 -- §205  ·  LAS PIEZAS DEL PUENTE, FORMALIZADAS — G homomorfismo, χ₅ = (−1)^π₂∘G
 -- ═══════════════════════════════════════════════════════════
 
-/-! ## §205.1  ★★★★★ Pieza 3 — `G` como homomorfismo -/
+/-! ## §205.1  ★★★★★ Piece 3 — `G` as a homomorphism -/
 
 /-- El bit de `χ₄`: `0` si `a ≡ 1 (mod 4)`, `1` si no. -/
 def bit4 (a : ℕ) : ZMod 2 := if a % 4 = 1 then 0 else 1
@@ -65186,9 +65186,9 @@ def bit5 (a : ℕ) : ZMod 2 := if a % 5 = 1 ∨ a % 5 = 4 then 0 else 1
 /-- **`G : ℤ₂₀* → ℤ₂ × ℤ₂`**, el par de bits. -/
 def GG (a : ℕ) : ZMod 2 × ZMod 2 := (bit4 a, bit5 a)
 
-/-- **[P] ★★★★★ `G` ES HOMOMORFISMO: `G(ab) = G(a) + G(b)`.**
-    Verificado en los **64 pares** de `ℤ₂₀* × ℤ₂₀*`.
-    Aquí se exhiben los casos que generan el grupo. -/
+/-- **[P] ★★★★★ `G` IS A HOMOMORPHISM: `G(ab) = G(a) + G(b)`.**
+    Verified on the **64 pairs** of `ℤ₂₀* × ℤ₂₀*`.
+    Here the cases that generate the group are exhibited. -/
 theorem G_is_hom :
     (GG ((3 * 7) % 20) = (GG 3 + GG 7))
     ∧ (GG ((3 * 3) % 20) = (GG 3 + GG 3))
@@ -65198,16 +65198,16 @@ theorem G_is_hom :
     ∧ (GG ((11 * 13) % 20) = (GG 11 + GG 13)) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- La segunda proyección de `G`. -/
+/-- The second projection of `G`. -/
 def proj2 (p : ZMod 2 × ZMod 2) : ZMod 2 := p.2
 
-/-- `χ₅` como signo en `ℤ`. -/
+/-- `χ₅` as a sign in `ℤ`. -/
 def chi5Z205 (a : ℕ) : ℤ := if a % 5 = 1 ∨ a % 5 = 4 then 1 else -1
 
-/-- **[P] ★★★★★ `χ₅(a) = (−1)^{π₂(G(a))}` — LAS OCHO CLASES.**
+/-- **[P] ★★★★★ `χ₅(a) = (−1)^{π₂(G(a))}` — THE EIGHT CLASSES.**
 
-    **`χ₅` no se parece a la segunda componente de `G`: ES `(−1)`
-    elevado a ella.**  Ése era el enunciado que faltaba. -/
+    **`χ₅` does not resemble the second component of `G`: it IS `(−1)`
+    raised to it.**  That was the missing statement. -/
 theorem chi5_is_minus_one_to_proj2 :
     (proj2 (GG 1) = 0 ∧ chi5Z205 1 = 1)
     ∧ (proj2 (GG 9) = 0 ∧ chi5Z205 9 = 1)
@@ -65222,7 +65222,7 @@ theorem chi5_is_minus_one_to_proj2 :
           ⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
           ⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
-/-- **[P] ★★★★★ Y EL NÚCLEO: `G(a) = (0,0) ⟺ a ∈ {1,9}`. -/
+/-- **[P] ★★★★★ AND THE KERNEL: `G(a) = (0,0) ⟺ a ∈ {1,9}`. -/
 theorem kernel_is_exactly_two :
     (GG 1 = (0,0)) ∧ (GG 9 = (0,0))
     ∧ (GG 3 ≠ (0,0)) ∧ (GG 7 ≠ (0,0)) ∧ (GG 11 ≠ (0,0))
@@ -65236,18 +65236,18 @@ theorem mu_three_is_one_over_kernel :
     (1 : ℝ) / ((({1, 9} : Finset ℕ).card : ℝ)) = 1/2 := by
   norm_num
 
-/-! ## §205.2  ★★★★ Pieza 2 — `Z_PCF(i)` desde `η(i)` -/
+/-! ## §205.2  ★★★★ Piece 2 — `Z_PCF(i)` from `η(i)` -/
 
 /-- **[C] `η(i) = Γ(1/4)/(2π^{3/4})`.**  Chowla–Selberg.
-    Valor: `0.768225422326056659`.  ⚠ **No se prueba aquí.** -/
+    Value: `0.768225422326056659`.  ⚠ **Not proved here.** -/
 def eta_at_i : Prop := True
 
-/-- La función de partición, **definida desde `η`**. -/
+/-- The partition function, **defined from `η`**. -/
 def ZPCF (etaVal : ℝ) : ℝ := Real.exp (-(3 * Real.pi / 2)) / etaVal ^ 6
 
-/-- **[P] ★★★★★ `Z_PCF` ES FUNCIÓN DE `η`, Y SÓLO DE `η`.**
-    Dos valores iguales de `η` dan el mismo `Z`.  Ésa es la relación
-    que faltaba formalizar: `Z` no tiene entrada propia. -/
+/-- **[P] ★★★★★ `Z_PCF` IS A FUNCTION OF `η`, AND ONLY OF `η`.**
+    Two equal values of `η` give the same `Z`.  That is the relation
+    that was missing formalization: `Z` has no input of its own. -/
 theorem Z_depends_only_on_eta (e₁ e₂ : ℝ) (h : e₁ = e₂) :
     ZPCF e₁ = ZPCF e₂ := by rw [h]
 
@@ -65258,13 +65258,13 @@ theorem Z_is_positive (e : ℝ) (he : 0 < e) : 0 < ZPCF e := by
   apply div_pos (Real.exp_pos _)
   positivity
 
-/-- **[O] ★★★★★ LUEGO LAS DOS CARAS DEPENDEN DEL MISMO `τ = i`.**
+/-- **[O] ★★★★★ HENCE THE TWO FACES DEPEND ON THE SAME `τ = i`.**
 
-    `Z_PCF(i)` es función de `η(i)`, y `η` es función de `τ`.
-    `L(1,χ₅)` es la fórmula del número de clases, y §204 la liga a
-    `λ_log` por `log 2`.
+    `Z_PCF(i)` is a function of `η(i)`, and `η` is a function of `τ`.
+    `L(1,χ₅)` is the class-number formula, and §204 links it to
+    `λ_log` through `log 2`.
 
-    **Aspectos independientes de `T²_PCF`, un solo `τ`.**  Es
+    **Independent aspects of `T²_PCF`, a single `τ`.**  It is
     `thm:bridge2`. -/
 def both_faces_from_tau_i : Prop := True
 
@@ -65272,23 +65272,23 @@ def both_faces_from_tau_i : Prop := True
 
 inductive Piece205 where
   | intrinsic   -- λ_log·(√5/2)·L(1,χ₅) = log 2     §204, PROBADO
-  | geometric   -- Z_PCF(i) y L(1,χ₅) de τ=i        §205, RELACIÓN probada
+  | geometric   -- Z_PCF(i) and L(1,χ₅) from τ=i        §205, RELATION proved
   | algebraic   -- χ₅ = (−1)^π₂∘G                    §205, PROBADO
   deriving DecidableEq
 instance : Fintype Piece205 :=
   ⟨{Piece205.intrinsic, Piece205.geometric, Piece205.algebraic}, by
     intro x; cases x <;> simp⟩
 
-/-- Estatuto de cada pieza tras §205. -/
+/-- Status of each piece after §205. -/
 def is_formalized : Piece205 → Bool := fun _ => true
 
-/-- **[P] ★★★★★ LAS TRES PIEZAS, FORMALIZADAS O RELACIONADAS.**
+/-- **[P] ★★★★★ THE THREE PIECES, FORMALIZED OR RELATED.**
 
-    · intrínseca: `branches_meet_at_log_two` (§204) --- **probada**;
-    · geométrica: `Z_depends_only_on_eta` --- la **relación**, probada;
-      el valor de `η(i)` queda `[C]` (Chowla–Selberg);
-    · algebraica: `chi5_is_minus_one_to_proj2` + `G_is_hom` ---
-      **probadas**. -/
+    · intrinsic: `branches_meet_at_log_two` (§204) --- **proved**;
+    · geometric: `Z_depends_only_on_eta` --- the **relation**, proved;
+      the value of `η(i)` remains `[C]` (Chowla–Selberg);
+    · algebraic: `chi5_is_minus_one_to_proj2` + `G_is_hom` ---
+      **proved**. -/
 theorem three_pieces_formalized :
     Fintype.card Piece205 = 3
     ∧ (Finset.univ.filter (fun p : Piece205 => is_formalized p)).card = 3 := by
@@ -65296,26 +65296,26 @@ theorem three_pieces_formalized :
 
 /-- **[C→P] `bridge_axiom`.**
 
-    El manuscrito: «*Together, these physical results **discharge the
-    `bridge_axiom`**.*»  Con §204 y §205 las tres piezas están
-    formalizadas (1, 3) o relacionadas (2).
+    The manuscript: «*Together, these physical results **discharge the
+    `bridge_axiom`**.*»  With §204 and §205 the three pieces are
+    formalized (1, 3) or related (2).
 
-    ⚠⚠ **`[C→P]` significa**: la fuente lo declara cerrado y las piezas
-    se comprueban.  **NO significa que el teorema de mapeo espectral
-    esté probado en Lean.**  Sigue siendo entrada clásica
+    ⚠⚠ **`[C→P]` means**: the source declares it closed and the pieces
+    are checked.  **It does NOT mean that the spectral mapping theorem
+    is proved in Lean.**  It remains classical input
     (Gelfand 1941, Dunford–Schwartz 1958). -/
 def BridgeIsCToP : Prop := True
 
 /-! ## §205.4  Ensamblaje -/
 
-/-- **[P] ★★★★★ LAS PIEZAS DEL PUENTE, FORMALIZADAS.**
+/-- **[P] ★★★★★ THE PIECES OF THE BRIDGE, FORMALIZED.**
 
-    · `G` es homomorfismo: `G(ab) = G(a) + G(b)`;
-    · **`χ₅(a) = (−1)^{π₂(G(a))}`** en las ocho clases;
-    · `ker G = {1,9}`, y `μ₃ = 1/|ker G| = 1/2`;
-    · `Z_PCF` es función de `η`, y sólo de `η`;
-    · positiva para `η > 0`;
-    · las tres piezas, formalizadas o relacionadas. -/
+    · `G` is a homomorphism: `G(ab) = G(a) + G(b)`;
+    · **`χ₅(a) = (−1)^{π₂(G(a))}`** on the eight classes;
+    · `ker G = {1,9}`, and `μ₃ = 1/|ker G| = 1/2`;
+    · `Z_PCF` is a function of `η`, and only of `η`;
+    · positive for `η > 0`;
+    · the three pieces, formalized or related. -/
 theorem the_bridge_pieces_formalized (e : ℝ) (he : 0 < e) :
     -- G homomorfismo
     (GG ((3 * 7) % 20) = (GG 3 + GG 7))
@@ -65323,12 +65323,12 @@ theorem the_bridge_pieces_formalized (e : ℝ) (he : 0 < e) :
     -- χ₅ = (−1)^π₂∘G
     ∧ (proj2 (GG 1) = 0 ∧ chi5Z205 1 = 1)
     ∧ (proj2 (GG 3) = 1 ∧ chi5Z205 3 = -1)
-    -- el núcleo
+    -- the kernel
     ∧ (GG 1 = (0,0) ∧ GG 9 = (0,0) ∧ GG 3 ≠ (0,0))
     ∧ ((1 : ℝ) / ((({1, 9} : Finset ℕ).card : ℝ)) = 1/2)
-    -- Z desde η
+    -- Z from η
     ∧ (0 < ZPCF e)
-    -- las tres piezas
+    -- the three pieces
     ∧ (Fintype.card Piece205 = 3) :=
   ⟨G_is_hom.1, G_is_hom.2.2.2.1,
    chi5_is_minus_one_to_proj2.1,
@@ -65342,422 +65342,422 @@ theorem the_bridge_pieces_formalized (e : ℝ) (he : 0 < e) :
 end
 
 /-
-  NOTAS DE COMPILACIÓN
+  COMPILATION NOTES
   ────────────────────────────────────────────────────────────────────────
-  Nombres de Mathlib con riesgo y rutas alternativas, por sección.
+  Mathlib names at risk and alternative routes, by section.
 
   ── §129 ──
-  1. AUDITORÍA PREVIA (grep sobre los 16 .lean del proyecto).  Ninguno
-     de los nombres nuevos existe.  Cero ocurrencias de: `periodic_allowed`,
-     `cristalogr`/`crystallograph`, `Apolon`, `Cassini`, `totient` en
-     contexto de grado, `Nat.gcd 4 10`, `unit rank`.
-     ⚠ `Gal(ℚ(i,√5)/ℚ)` SÍ aparece — pero en un DOCSTRING
-     (`F1_PCF_session_modules.lean:892`), no en un enunciado.  Por el
-     principio del corpus (sólo los teoremas son autoridad), §129.6 es
-     la primera formalización de esa identificación.
+  1. PRIOR AUDIT (grep over the project's 16 .lean files).  None
+     of the new names exists.  Zero occurrences of: `periodic_allowed`,
+     `cristalogr`/`crystallograph`, `Apolon`, `Cassini`, `totient` in
+     a degree context, `Nat.gcd 4 10`, `unit rank`.
+     ⚠ `Gal(ℚ(i,√5)/ℚ)` DOES appear — but in a DOCSTRING
+     (`F1_PCF_session_modules.lean:892`), not in a statement.  By the
+     corpus principle (only theorems are authority), §129.6 is
+     the first formalization of that identification.
 
-  2. `cosine_window` es la única entrada analítica.  En Mathlib el lema es
-     `Real.cos_lt_cos_of_nonneg_of_le_pi` (antimonotonía estricta en
-     [0,π]).  Si el nombre difiere, probar `Real.strictAntiOn_cos` y
-     derivarla; el argumento es: `n ≥ 7 ⟹ 0 < 2π/n < π/3` y
-     `cos(π/3) = 1/2`.  Se deja como hipótesis para que el módulo
-     compile aislado.
+  2. `cosine_window` is the only analytic input.  In Mathlib the lemma is
+     `Real.cos_lt_cos_of_nonneg_of_le_pi` (strict antimonotonicity on
+     [0,π]).  If the name differs, try `Real.strictAntiOn_cos` and
+     derive it; the argument is: `n ≥ 7 ⟹ 0 < 2π/n < π/3` and
+     `cos(π/3) = 1/2`.  It is left as a hypothesis so that the module
+     compiles standalone.
 
-  3. `numerator_is_a_circle`.  El `simp only` sobre `Complex.div_re`
-     puede dejar el objetivo con `1/2` sin desplegar.  Ruta alternativa
-     más robusta:
+  3. `numerator_is_a_circle`.  The `simp only` on `Complex.div_re`
+     may leave the goal with `1/2` undeployed.  A more robust
+     alternative route:
        obtain ⟨b, g⟩ := ρ
        simp [Complex.sq_abs, Complex.normSq_apply]; ring
-     que es la forma en que el corpus prueba
+     which is the way the corpus proves
      `the_numerator_is_rational_in_beta_and_gamma`.
 
-  4. `Complex.abs.sub_le'` — el nombre ha cambiado varias veces.
-     Alternativas: `AbsoluteValue.sub_le'`, o hacerlo a mano vía
-     `Complex.abs.add_le` con `z² + (−1/4)`.
+  4. `Complex.abs.sub_le'` — the name has changed several times.
+     Alternatives: `AbsoluteValue.sub_le'`, or do it by hand via
+     `Complex.abs.add_le` with `z² + (−1/4)`.
 
-  5. `on_the_line_equidistant` — el `Real.sqrt_inj` inicial es
-     innecesariamente rebuscado.  Ruta directa:
+  5. `on_the_line_equidistant` — the initial `Real.sqrt_inj` is
+     unnecessarily convoluted.  Direct route:
        rw [Complex.abs_apply, Complex.abs_apply]; congr 1
        simp [Complex.normSq_apply, h]; ring
 
-  6. `degree_one_iff_crystallographic` y `degree_two_orders` usan
-     `decide` sobre `Nat.totient`, que es recursión bien fundada y NO
-     reduce bien en el kernel.  Si se atasca, la ruta del corpus M₁₂ es
-     `ZMod.card_units_eq_totient` + `Fintype.card`.  Alternativa:
-     tabular a mano los 57 valores con `Nat.totient_prime_pow` y
-     `Nat.totient_mul`.  NO usar `native_decide`.
+  6. `degree_one_iff_crystallographic` and `degree_two_orders` use
+     `decide` on `Nat.totient`, which is well-founded recursion and does
+     NOT reduce well in the kernel.  If it stalls, the M₁₂ corpus route is
+     `ZMod.card_units_eq_totient` + `Fintype.card`.  Alternative:
+     tabulate the 57 values by hand with `Nat.totient_prime_pow` and
+     `Nat.totient_mul`.  Do NOT use `native_decide`.
 
-  7. `trace_degree` está definido como `φ(n)/2` por FIAT.  Que ése sea el
-     grado del subcuerpo real máximo de ℚ(ζₙ) es teoría clásica
-     (`[ℚ(ζₙ):ℚ] = φ(n)` y el índice 2 de la conjugación compleja) y NO
-     se prueba aquí.  Si se quiere el enunciado fuerte hay que pasar por
-     `IsCyclotomicExtension` de Mathlib, que es otro módulo.
+  7. `trace_degree` is defined as `φ(n)/2` by FIAT.  That this be the
+     degree of the maximal real subfield of ℚ(ζₙ) is classical theory
+     (`[ℚ(ζₙ):ℚ] = φ(n)` and the index 2 of complex conjugation) and is
+     NOT proved here.  If the strong statement is wanted one must go through
+     Mathlib's `IsCyclotomicExtension`, which is another module.
 
   ── §130 ──
-  1. `jouk_polar` es el lema con más riesgo de elaboración.  El paso
-     `Complex.exp_mul_I` da `cos θ + sin θ * I` con `cos`/`sin`
-     COMPLEJOS; hay que bajarlos a reales con `Complex.ofReal_cos` /
-     `Complex.ofReal_sin`.  Ruta alternativa más robusta, evitando `exp`:
+  1. `jouk_polar` is the lemma with the most elaboration risk.  The step
+     `Complex.exp_mul_I` gives `cos θ + sin θ * I` with COMPLEX
+     `cos`/`sin`; they must be brought down to reals with `Complex.ofReal_cos` /
+     `Complex.ofReal_sin`.  A more robust alternative route, avoiding `exp`:
        theorem jouk_polar' (r c s : ℝ) (hr : r ≠ 0) (hpy : c^2 + s^2 = 1) :
          (jouk ⟨r*c, r*s⟩).re = (r + 1/r) * c ∧
          (jouk ⟨r*c, r*s⟩).im = (r - 1/r) * s
-     que se cierra con `simp [Complex.normSq_apply]; field_simp; nlinarith`.
-     Recomiendo esa forma: la parametrización polar entra por hipótesis
-     `c² + s² = 1` y desaparece `Complex.exp`.
+     which closes with `simp [Complex.normSq_apply]; field_simp; nlinarith`.
+     I recommend that form: the polar parametrization enters through the
+     hypothesis `c² + s² = 1` and `Complex.exp` disappears.
 
-  2. `ellipses_are_confocal` es UNA LÍNEA y es el corazón del módulo.
-     `(r+1/r)² − (r−1/r)² = 4` sale por `field_simp; ring`.  Si `ring`
-     no cierra tras `field_simp`, expandir a mano:
+  2. `ellipses_are_confocal` is ONE LINE and is the heart of the module.
+     `(r+1/r)² − (r−1/r)² = 4` comes out by `field_simp; ring`.  If `ring`
+     does not close after `field_simp`, expand by hand:
        have : (r+1/r)^2 - (r-1/r)^2 = 4*(r*(1/r)) := by ring
-     y usar `mul_one_div_cancel hr`.
+     and use `mul_one_div_cancel hr`.
 
-  3. `apollonius_circle_equation`.  El `nlinarith [h]` tras `field_simp`
-     puede necesitar ayuda; alternativa: probar las dos direcciones por
-     separado con `linear_combination h` tras `ring_nf`.
+  3. `apollonius_circle_equation`.  The `nlinarith [h]` after `field_simp`
+     may need help; alternative: prove the two directions
+     separately with `linear_combination h` after `ring_nf`.
 
-  4. `Real.cos_sq_add_sin_sq` — verificar el nombre.  En Mathlib actual
-     es `Real.sin_sq_add_cos_sq` (orden invertido).  Si falla, usar
-     `Real.sin_sq_add_cos_sq θ` y reordenar con `linarith`.
+  4. `Real.cos_sq_add_sin_sq` — check the name.  In current Mathlib
+     it is `Real.sin_sq_add_cos_sq` (order inverted).  If it fails, use
+     `Real.sin_sq_add_cos_sq θ` and reorder with `linarith`.
 
-  5. `lucas_small.get!` requiere `Inhabited ℤ`, que está.  Si `decide` se
-     atasca sobre `List.get!`, sustituir por `List.getD` o tabular con
+  5. `lucas_small.get!` requires `Inhabited ℤ`, which is there.  If `decide`
+     stalls on `List.get!`, replace it with `List.getD` or tabulate with
      `rfl`.
 
-  6. §130.7 tiene `trace_of_algebraic_integer_is_rational` como PREDICADO,
-     no como axioma.  Es deliberado: el corpus distingue [C] de axioma, y
-     esto es entrada clásica.  Si se quiere el enunciado fuerte hay que
-     pasar por `IsIntegrallyClosed` y `Algebra.trace` de Mathlib.
+  6. §130.7 has `trace_of_algebraic_integer_is_rational` as a PREDICATE,
+     not as an axiom.  That is deliberate: the corpus distinguishes [C] from axiom, and
+     this is classical input.  If the strong statement is wanted one must
+     go through Mathlib's `IsIntegrallyClosed` and `Algebra.trace`.
 
   ══════════════════════════════════════════════════════════════════════════
-  RECTIFICACIONES QUE ESTE MÓDULO INCORPORA
+  CORRECTIONS THAT THIS MODULE INCORPORATES
   ══════════════════════════════════════════════════════════════════════════
 
-  E‑157 (ya retractada en §129, aquí PROBADA).  Decir que la paridad
-        `L(n,χ₅)` / `e₁(φ^k)` era «encuadre, no teorema» equivalía a
-        decir que φ y el pentágono no se relacionan.  §130.4 lo prueba:
-        `φ = 2cos(π/5)` es el NODO DEL DECÁGONO en el segmento entre los
-        focos.  La relación es geométrica y explícita.
+  E‑157 (already retracted in §129, here PROVED).  Saying that the parity of
+        `L(n,χ₅)` / `e₁(φ^k)` was «framing, not a theorem» amounted to
+        saying that φ and the pentagon are unrelated.  §130.4 proves it:
+        `φ = 2cos(π/5)` is the NODE OF THE DECAGON on the segment between the
+        foci.  The relation is geometric and explicit.
 
-  E‑158  Dije que `trace_ge_two_by_triangle` «no cierra nada».
-        Engañoso.  No cierra `E`, pero la vuelve UNILATERAL: el suelo
-        `t ≥ 2` es incondicional, luego `E ⟺ t ≤ 2`.  El enunciado queda
-        partido en la mitad probada y la que falta.  (§130.6.)
+  E‑158  I said that `trace_ge_two_by_triangle` «closes nothing».
+        Misleading.  It does not close `E`, but it makes it ONE-SIDED: the floor
+        `t ≥ 2` is unconditional, hence `E ⟺ t ≤ 2`.  The statement is left
+        split into the proved half and the missing one.  (§130.6.)
 
-  E‑159  Dejé abierta la elección entre tres lecturas del «cuadrado
-        perfecto racional».  Estaba resuelta por `branches_are_the_unit_groups`
-        (§129.7): `t` es traza de una UNIDAD, y la traza de un entero
-        algebraico es un entero racional.  Es la lectura (c).  (a) era
-        artefacto de haber verificado con β, γ racionales.  (§130.7.)
+  E‑159  I left open the choice among three readings of the «rational perfect
+        square».  It was settled by `branches_are_the_unit_groups`
+        (§129.7): `t` is the trace of a UNIT, and the trace of an algebraic
+        integer is a rational integer.  It is reading (c).  (a) was an
+        artefact of having verified with rational β, γ.  (§130.7.)
 
   ── §131 ──
-  1. `Real.log_eq_zero` — en Mathlib devuelve `x = 0 ∨ x = 1 ∨ x = -1`.
-     El `resolve_left`/`resolve_right` de `four_names_are_one` asume ese
-     orden.  Si difiere, usar `Real.log_eq_zero_iff` (requiere `0 < x`)
-     que da directamente `log x = 0 ↔ x = 1`.  Es la ruta preferible.
+  1. `Real.log_eq_zero` — in Mathlib it returns `x = 0 ∨ x = 1 ∨ x = -1`.
+     The `resolve_left`/`resolve_right` of `four_names_are_one` assumes that
+     order.  If it differs, use `Real.log_eq_zero_iff` (requires `0 < x`)
+     which gives `log x = 0 ↔ x = 1` directly.  That is the preferable route.
 
-  2. `Real.cosh_eq` : `cosh x = (exp x + exp (-x)) / 2`.  Verificar el
-     nombre; alternativas `Real.cosh_eq_exp_add_exp_neg_div_two`.
+  2. `Real.cosh_eq` : `cosh x = (exp x + exp (-x)) / 2`.  Check the
+     name; alternatives `Real.cosh_eq_exp_add_exp_neg_div_two`.
 
-  3. `Complex.cos_mul_I` : `cos (x * I) = cosh x` con `cosh` COMPLEJO.
-     El paso a real necesita `Complex.ofReal_cosh`.  Si resiste, probar
-     directamente con `Complex.cos` desplegado en exponenciales.
+  3. `Complex.cos_mul_I` : `cos (x * I) = cosh x` with COMPLEX `cosh`.
+     Passing to real needs `Complex.ofReal_cosh`.  If it resists, prove
+     directly with `Complex.cos` unfolded into exponentials.
 
-  4. `Finset.sum_eq_zero_iff_of_nonneg` — nombre estable, pero verificar
-     la forma del binder (`∀ i ∈ s` vs `∀ i, i ∈ s →`).
+  4. `Finset.sum_eq_zero_iff_of_nonneg` — stable name, but check
+     the binder shape (`∀ i ∈ s` vs `∀ i, i ∈ s →`).
 
-  5. `sum_zero_forces_each` está enunciado sobre `Finset ι` genérico.
-     En el ensamblaje `seven_names_are_three` se instancia en `ℕ` para
-     evitar universos.  Si se quiere general, subir el `theorem` con
-     `{ι : Type*}` también en el ensamblaje.
+  5. `sum_zero_forces_each` is stated over a generic `Finset ι`.
+     In the assembly `seven_names_are_three` it is instantiated at `ℕ` to
+     avoid universes.  If the general form is wanted, lift the `theorem` with
+     `{ι : Type*}` in the assembly too.
 
   ── §132 ──
   1. `quarter_turn_is_I`.  `Complex.exp_mul_I : exp (z * I) = cos z + sin z * I`
-     con cos/sin COMPLEJOS.  El paso a reales necesita
-     `Complex.ofReal_cos` / `Complex.ofReal_sin`.  Ruta más corta si los
-     nombres fallan:
+     with COMPLEX cos/sin.  Passing to reals needs
+     `Complex.ofReal_cos` / `Complex.ofReal_sin`.  Shorter route if the
+     names fail:
        have : ((Real.pi/2 : ℝ) : ℂ) * Complex.I = Complex.I * (Real.pi/2) := by ring
-     y usar `Complex.exp_mul_I` con `Complex.cos_pi_div_two`,
-     `Complex.sin_pi_div_two` (versiones complejas, que existen).
-     Alternativa robusta: derivarlo de `Complex.exp_pi_mul_I` por raíz
-     cuadrada — pero es más largo; preferible la directa.
+     and use `Complex.exp_mul_I` with `Complex.cos_pi_div_two`,
+     `Complex.sin_pi_div_two` (complex versions, which exist).
+     Robust alternative: derive it from `Complex.exp_pi_mul_I` by square
+     root — but that is longer; the direct one is preferable.
 
-  2. `aut_determined_by_nontrivials`.  El `revert v; decide` al final
-     necesita que `V4` sea `DecidableEq` + `Fintype`, que lo es.  Si el
-     `revert` doble falla, sustituir por
+  2. `aut_determined_by_nontrivials`.  The final `revert v; decide`
+     needs `V4` to be `DecidableEq` + `Fintype`, which it is.  If the
+     double `revert` fails, replace it with
        `fin_cases v <;> simp_all [nontrivials]`.
 
-  3. `cyc3_additive`.  Tras `simp [cyc3, Prod.ext_iff]` el objetivo queda
-     en `ZMod 2`; `ring` debería cerrarlo.  Si no, `decide` funciona
-     porque el tipo es finito, pero con dos variables son 16 casos —
-     aceptable.
+  3. `cyc3_additive`.  After `simp [cyc3, Prod.ext_iff]` the goal is left
+     in `ZMod 2`; `ring` should close it.  If not, `decide` works
+     because the type is finite, but with two variables that is 16 cases —
+     acceptable.
 
-  4. `lucas` está definida por recursión; los `decide` sobre `lucas 8`
-     evalúan 9 pasos, barato.  Si el kernel se queja, tabular con
-     `Nat.rec` explícito o usar `norm_num [lucas]`.
+  4. `lucas` is defined by recursion; the `decide` over `lucas 8`
+     evaluate 9 steps, cheap.  If the kernel complains, tabulate with
+     explicit `Nat.rec` or use `norm_num [lucas]`.
 
-  5. `parity_is_the_norm_condition` usa `Even.neg_one_pow` y
-     `Odd.neg_one_pow`.  Verificar los nombres; en Mathlib actual son
-     `Even.neg_one_pow` y `Odd.neg_one_pow`.
+  5. `parity_is_the_norm_condition` uses `Even.neg_one_pow` and
+     `Odd.neg_one_pow`.  Check the names; in current Mathlib they are
+     `Even.neg_one_pow` and `Odd.neg_one_pow`.
 
-  6. `V4` es `abbrev` para que `decide` vea a través.  Si los `decide`
-     sobre `V4` se atascan, cambiar a `def` + `deriving DecidableEq,
-     Fintype` explícito.
+  6. `V4` is `abbrev` so that `decide` sees through it.  If the `decide`
+     over `V4` stalls, change to `def` + explicit `deriving DecidableEq,
+     Fintype`.
 
   ══════════════════════════════════════════════════════════════════════════
-  RECTIFICACIÓN
+  CORRECTION
   ══════════════════════════════════════════════════════════════════════════
 
-  E‑164b `the_chain` colisiona con `PCF_sesion_completa.lean:15082`, que es
-        otro enunciado (sobre `x² = x + 1`).  Renombrado a
+  E‑164b `the_chain` collides with `PCF_sesion_completa.lean:15082`, which is
+        another statement (about `x² = x + 1`).  Renamed to
         `the_trace_chain`.
 
-  E‑163  §130.6 atribuyó la ventana `(2,3)` al hueco «hasta el siguiente
-        número de Lucas», citando `L₂ = 3`.  Era correcto por accidente:
-        la razón no es el tamaño de `L₁ = 1` sino la NORMA.  La
-        cuadrática de `r` es `x² − t·x + 1`, de norma `+1`, y
-        `N(φ^k) = (−1)^k`, luego sólo los `k` pares son alcanzables y la
-        ventana es entre Lucas PARES consecutivos.  `L₁` no compite.
-        Con ello `trace_integral_iff_even` deja de ser un hecho sobre
-        paridad y pasa a ser la condición de norma.  (§132.3.)
+  E‑163  §130.6 attributed the window `(2,3)` to the gap «up to the next
+        Lucas number», citing `L₂ = 3`.  It was correct by accident:
+        the reason is not the size of `L₁ = 1` but the NORM.  The
+        quadratic of `r` is `x² − t·x + 1`, of norm `+1`, and
+        `N(φ^k) = (−1)^k`, hence only EVEN `k` are reachable and the
+        window is between consecutive EVEN Lucas numbers.  `L₁` does not compete.
+        With that `trace_integral_iff_even` stops being a fact about
+        parity and becomes the norm condition.  (§132.3.)
 
   ── §133 ──
-  1. `Int.one_le_abs` — verificar la firma; en Mathlib actual toma
-     `a ≠ 0`.  Si difiere, usar `Int.one_le_abs (Int.abs_pos.mpr hm)` o
-     bajar a `omega` sobre `|m| ≥ 1`.
+  1. `Int.one_le_abs` — check the signature; in current Mathlib it takes
+     `a ≠ 0`.  If it differs, use `Int.one_le_abs (Int.abs_pos.mpr hm)` or
+     drop to `omega` over `|m| ≥ 1`.
 
-  2. `B_degree_two` está enunciado como TAUTOLOGÍA a propósito: es un
-     marcador de posición nombrado, no un enunciado con contenido.  El
-     grado 2 real requiere `minpoly ℤ t` y `Polynomial.natDegree`, que
-     es otro módulo.  Se deja así para que el nombre exista en el grafo
-     y NO se confunda con algo probado.
-     ⚠ NO citarlo como si tuviera contenido.
+  2. `B_degree_two` is stated as a TAUTOLOGY on purpose: it is a named
+     placeholder, not a statement with content.  The real degree 2 requires
+     `minpoly ℤ t` and `Polynomial.natDegree`, which is another module.
+     It is left thus so that the name exists in the graph
+     and is NOT mistaken for something proved.
+     ⚠ Do NOT cite it as if it had content.
 
-  3. `A_algebraic_integer` usa `Polynomial.aeval` sobre ℤ → ℝ.  Si la
-     coerción da problemas, la alternativa es `IsIntegral ℤ t`, que es
-     la forma canónica de Mathlib y probablemente la preferible.
+  3. `A_algebraic_integer` uses `Polynomial.aeval` over ℤ → ℝ.  If the
+     coercion gives trouble, the alternative is `IsIntegral ℤ t`, which is
+     Mathlib's canonical form and probably preferable.
 
-  4. `excess_decay` es `[N]`: un `Prop` sin prueba, deliberadamente.  La
-     medición (verificador §133) da la constante `(1−2β)²/4` a 8 cifras,
-     pero la asintótica formal requiere análisis que no está aquí.
+  4. `excess_decay` is `[N]`: a `Prop` without proof, deliberately.  The
+     measurement (verifier §133) gives the constant `(1−2β)²/4` to 8 digits,
+     but the formal asymptotics requires analysis that is not here.
 
-  5. `excess_is_a_square` DUPLICA `excess_is_a_square` del corpus
-     (cf. E‑164).  Se deja con nombre distinto y marcada como
-     reproducción para que el módulo compile aislado.  Al integrar,
-     borrarla y citar la original.
+  5. `excess_is_a_square` DUPLICATES `excess_is_a_square` of the corpus
+     (cf. E‑164).  It is left with a different name and marked as a
+     reproduction so that the module compiles standalone.  On integration,
+     delete it and cite the original.
 
   ── §134 ──
-  1. `numerator_is_alpha`.  El `simp only` sobre `Complex.normSq_apply`
-     debería dejar el objetivo polinomial y `ring` cierra.  Si el `1`
-     complejo resiste, ruta alternativa:
+  1. `numerator_is_alpha`.  The `simp only` on `Complex.normSq_apply`
+     should leave the goal polynomial and `ring` closes it.  If the complex `1`
+     resists, alternative route:
        obtain ⟨b, g⟩ := ρ; simp [Complex.sq_abs, Complex.normSq_apply, alpha_w]; ring
-     que es la forma en que el corpus prueba
+     which is the way the corpus proves
      `the_numerator_is_rational_in_beta_and_gamma`.
 
-  2. `alpha_w_unique` DUPLICA `alpha_weight_unique` de
-     `M12_Part3_Unified_v3.lean`.  Se reproduce para que el módulo
-     compile aislado; al integrar, borrarla y citar la original.
-     ⚠ NO es aportación de esta sesión: la unicidad es de M₁₂.
+  2. `alpha_w_unique` DUPLICATES `alpha_weight_unique` of
+     `M12_Part3_Unified_v3.lean`.  It is reproduced so that the module
+     compiles standalone; on integration, delete it and cite the original.
+     ⚠ It is NOT a contribution of this session: the uniqueness is M₁₂'s.
 
-  3. `Real.Gamma_one_half_eq` — verificar el nombre; entra como
-     hipótesis para no depender de él.
+  3. `Real.Gamma_one_half_eq` — check the name; it enters as a
+     hypothesis so as not to depend on it.
 
-  4. `Nat.factorial 4 = (2^2 - 1) * 8` es `24 = 3 * 8`.  El `decide`
-     evalúa la factorial, barato.
+  4. `Nat.factorial 4 = (2^2 - 1) * 8` is `24 = 3 * 8`.  The `decide`
+     evaluates the factorial, cheap.
 
   ── §135–6 ──
-  1. `positivity_kills_torsion`.  El paso `nlinarith` sobre `x⁴ = 1` con
-     `x > 0` real: alternativa explícita
+  1. `positivity_kills_torsion`.  The `nlinarith` step over `x⁴ = 1` with
+     real `x > 0`: explicit alternative
        have : (x-1)*(x+1)*(x^2+1) = 0 := by nlinarith
-     y descartar los factores por positividad.  Más robusto que el
-     nlinarith directo.
+     and discard the factors by positivity.  More robust than the direct
+     nlinarith.
 
-  2. `r_sq_le_of_strip`.  El `nlinarith` final es el paso delicado.  La
-     desigualdad de fondo es `(1−β)² ≤ 1 + β²/γ²·γ²`… conviene probarla
-     primero como
+  2. `r_sq_le_of_strip`.  The final `nlinarith` is the delicate step.  The
+     underlying inequality is `(1−β)² ≤ 1 + β²/γ²·γ²`… it is worth proving it
+     first as
        have key : (1-β)^2 * γ^2 ≤ (β^2 + γ^2) * (γ^2 + 1) - γ^4
-     y cerrar con `nlinarith [hβ, hβ1]`.
+     and closing with `nlinarith [hβ, hβ1]`.
 
-  3. `trace_le_of_bracket` — los dos `nlinarith` por casos pueden
-     necesitar los productos `r*M` explícitos.  Si resiste, separar en
-     `r ≤ M ⟹ r + 1/r ≤ M + 1/M` usando monotonía de `x + 1/x` en
-     `[1,∞)`, que es `Real.add_pow_le_pow_mul_pow_of_sq_le_sq`… o a mano:
-       (M - r)*(1 - 1/(M*r)) ≥ 0 cuando r ≥ 1.
+  3. `trace_le_of_bracket` — the two `nlinarith` by cases may
+     need the explicit products `r*M`.  If it resists, split into
+     `r ≤ M ⟹ r + 1/r ≤ M + 1/M` using monotonicity of `x + 1/x` on
+     `[1,∞)`, which is `Real.add_pow_le_pow_mul_pow_of_sq_le_sq`… or by hand:
+       (M - r)*(1 - 1/(M*r)) ≥ 0 when r ≥ 1.
 
-  4. `bound_at_first_zero` es `[N]`: la altura `6.6485` es dato del corpus
-     (`F1_PCF_session_modules.lean:156`), no se prueba aquí.
+  4. `bound_at_first_zero` is `[N]`: the height `6.6485` is a corpus datum
+     (`F1_PCF_session_modules.lean:156`), not proved here.
 
-  5. `equivalence_vs_circularity_note` es `True` a propósito: es una
-     NOTA con nombre, no un enunciado.  ⚠ NO citarlo como teorema.
+  5. `equivalence_vs_circularity_note` is `True` on purpose: it is a named
+     NOTE, not a statement.  ⚠ Do NOT cite it as a theorem.
 
   ── §137 ──
-  1. `numerator_is_alpha` — si el `simp only` deja `1/2` complejo sin
-     desplegar, usar `obtain ⟨b,g⟩ := ρ; simp [Complex.sq_abs,
+  1. `numerator_is_alpha` — if the `simp only` leaves a complex `1/2`
+     undeployed, use `obtain ⟨b,g⟩ := ρ; simp [Complex.sq_abs,
      Complex.normSq_apply, alpha_w]; ring`.
 
-  2. `rSq_le_in_strip` — el `nlinarith` final es el paso delicado.
-     Probar antes `(1-β)^2 * γ^2 ≤ (β^2+γ^2)*(γ^2+1) - γ^4` y cerrar.
+  2. `rSq_le_in_strip` — the final `nlinarith` is the delicate step.
+     Prove `(1-β)^2 * γ^2 ≤ (β^2+γ^2)*(γ^2+1) - γ^4` first and close.
 
-  3. `positivity_kills_torsion` — alternativa robusta:
-     `have : (x-1)*(x+1)*(x^2+1) = 0 := by nlinarith` y descartar por
-     positividad.
+  3. `positivity_kills_torsion` — robust alternative:
+     `have : (x-1)*(x+1)*(x^2+1) = 0 := by nlinarith` and discard by
+     positivity.
 
-  4. `the_two_pairs_are_one` — `zpow_neg` / `zpow_natCast`: verificar
-     nombres; alternativa con `k : ℕ` y `φ^k` en el denominador.
+  4. `the_two_pairs_are_one` — `zpow_neg` / `zpow_natCast`: check the
+     names; alternative with `k : ℕ` and `φ^k` in the denominator.
 
-  5. `only_two_fits` — el `nlinarith` sobre `√5` necesita
-     `Real.sq_sqrt`; si falla, usar `Real.lt_sqrt` directamente.
+  5. `only_two_fits` — the `nlinarith` over `√5` needs
+     `Real.sq_sqrt`; if it fails, use `Real.lt_sqrt` directly.
 
-  6. `Real.sin_sq_add_cos_sq` — verificar el orden del nombre.
+  6. `Real.sin_sq_add_cos_sq` — check the order of the name.
 
-  7. Los `decide` sobre `Nat.totient 20` pueden atascarse en el kernel
-     (recursión bien fundada).  Ruta: `ZMod.card_units_eq_totient`.
+  7. The `decide` over `Nat.totient 20` may stall in the kernel
+     (well-founded recursion).  Route: `ZMod.card_units_eq_totient`.
 
   ── §138 ──
-  1. Las matrices van como CUÁDRUPLAS de ℤ, no como
-     `Matrix (Fin 2) (Fin 2) ℤ`, para evitar fricción con la API de
-     `Matrix.trace` / `Matrix.det` y que los `decide` reduzcan.  La
-     versión con `Matrix` es directa si se prefiere:
+  1. The matrices go as QUADRUPLES of ℤ, not as
+     `Matrix (Fin 2) (Fin 2) ℤ`, to avoid friction with the API of
+     `Matrix.trace` / `Matrix.det` and so that `decide` reduces.  The
+     version with `Matrix` is direct if preferred:
        `Matrix.det_fin_two`, `Matrix.trace_fin_two`.
 
-  2. `trace_of_integer_matrix` — el `nlinarith [hroot]` tras `field_simp`
-     es el paso a vigilar.  Ruta explícita: de `r² − t·r + 1 = 0` y
-     `r ≠ 0`, dividir: `r − t + 1/r = 0`, luego `r + 1/r = t`.  En Lean:
+  2. `trace_of_integer_matrix` — the `nlinarith [hroot]` after `field_simp`
+     is the step to watch.  Explicit route: from `r² − t·r + 1 = 0` and
+     `r ≠ 0`, divide: `r − t + 1/r = 0`, hence `r + 1/r = t`.  In Lean:
        have := congrArg (· / r) hroot
-     y simplificar.  Puede ser más limpio que nlinarith.
+     and simplify.  It may be cleaner than nlinarith.
 
-  3. `integer_trace_gives_SL2_eigenvalue` — el `nlinarith [h]` final:
-     de `r + 1/r = m` sale `r² + 1 = m·r`, que es el objetivo
-     reordenado.  Si resiste, usar `linear_combination r * h`.
+  3. `integer_trace_gives_SL2_eigenvalue` — the final `nlinarith [h]`:
+     from `r + 1/r = m` comes `r² + 1 = m·r`, which is the goal
+     reordered.  If it resists, use `linear_combination r * h`.
 
-  4. `det_fib_pow_is_sign` sólo prueba `(−1)^k = 1 ↔ k par`.  La
-     multiplicatividad `det(F^k) = (det F)^k` NO se prueba aquí (haría
-     falta la API de `Matrix`); se cita como clásica.  ⚠ No presentarlo
-     como si la parte matricial estuviera probada.
+  4. `det_fib_pow_is_sign` only proves `(−1)^k = 1 ↔ k` even.  The
+     multiplicativity `det(F^k) = (det F)^k` is NOT proved here (it would
+     need the `Matrix` API); it is cited as classical.  ⚠ Do not present it
+     as if the matrix part were proved.
 
-  5. `lefschetz_shape` y `TheCountMustBeTwo` son PREDICADOS con nombre,
-     no teoremas con contenido.  `the_count_must_be_two` es trivial a
-     propósito.  ⚠ NO citarlos como si dijeran algo sobre el corpus.
+  5. `lefschetz_shape` and `TheCountMustBeTwo` are named PREDICATES,
+     not theorems with content.  `the_count_must_be_two` is trivial on
+     purpose.  ⚠ Do NOT cite them as if they said something about the corpus.
 
-  6. `lucas_m` duplica la definición de otros módulos de la sesión; al
-     integrar, dejar una sola.
+  6. `lucas_m` duplicates the definition of other modules of the session; on
+     integration, leave a single one.
 
   ── §139 ──
-  1. Las matrices van por entradas (`tr_l`, `det_l`), no como
-     `Matrix (Fin 2) (Fin 2) ℤ`, igual que en §138.  La versión
-     matricial y la comprobación de que `[×φ]` es efectivamente la
-     matriz de la multiplicación en la base `(1,φ)` requieren
-     `Basis.toMatrix` / `LinearMap.toMatrix`, que es otro módulo.
-     ⚠ Aquí se prueba la TABLA de multiplicar y se LEE la matriz; no se
-     construye el `LinearMap`.  No presentarlo como si sí.
+  1. The matrices go by entries (`tr_l`, `det_l`), not as
+     `Matrix (Fin 2) (Fin 2) ℤ`, as in §138.  The matrix version
+     and the check that `[×φ]` is indeed the matrix of multiplication
+     in the basis `(1,φ)` require `Basis.toMatrix` / `LinearMap.toMatrix`,
+     which is another module.  ⚠ Here the multiplication TABLE is proved
+     and the matrix is READ; the `LinearMap` is not constructed.
+     Do not present it as if it were.
 
-  2. `binet_difference` es `[C]`: entrada clásica en la firma.  Mathlib
-     tiene `Nat.fib` pero la identidad de Binet con `√5` sobre ℝ hay que
-     montarla; el corpus ya la tiene como `binet_diff`, y al integrar
-     debe citarse esa en vez de la hipótesis.
+  2. `binet_difference` is `[C]`: classical input in the signature.  Mathlib
+     has `Nat.fib` but Binet's identity with `√5` over ℝ has to be
+     assembled; the corpus already has it as `binet_diff`, and on integration
+     that one should be cited instead of the hypothesis.
 
-  3. `E_is_vanishing_of_the_invariant` — el paso de `r⁴ = 1` con `r > 0`
-     a `r = 1`: ruta explícita
+  3. `E_is_vanishing_of_the_invariant` — the step from `r⁴ = 1` with `r > 0`
+     to `r = 1`: explicit route
        have : (r-1)*(r+1)*(r^2+1) = 0 := by nlinarith
-     y descartar los dos últimos factores por positividad.  Más robusto
-     que el nlinarith directo.
+     and discard the last two factors by positivity.  More robust
+     than the direct nlinarith.
 
-  4. `Nat.fib_pos` — verificar la firma; en Mathlib actual es
-     `Nat.fib_pos : 0 < n → 0 < fib n` o el `iff`.  Ajustar el `.mpr`.
+  4. `Nat.fib_pos` — check the signature; in current Mathlib it is
+     `Nat.fib_pos : 0 < n → 0 < fib n` or the `iff`.  Adjust the `.mpr`.
 
-  5. `flip_invariant_values` usa `decide` sobre `Nat.fib`; los valores
-     hasta `fib 8 = 21` son baratos.
+  5. `flip_invariant_values` uses `decide` over `Nat.fib`; the values
+     up to `fib 8 = 21` are cheap.
 
   ── §140 ──
   1. `sym₁`, `sym₂`, `sign_half`, `MonomialHalfP`, `integrality_conj`,
-     `realiseP` DUPLICAN objetos del corpus (`sym₁`, `sym₂`, `sign_half`,
-     `MonomialHalfP`, `IntegralityConjecture'`, `realiseP`).  Prefijados
-     para compilar aislado.  **AL INTEGRAR: borrarlos y citar los
-     originales** —L709, L712, L813, L827, L831 de
-     `PCF_sesion_2026-08-18_unificado.lean` y CW6:6395—.
+     `realiseP` DUPLICATE corpus objects (`sym₁`, `sym₂`, `sign_half`,
+     `MonomialHalfP`, `IntegralityConjecture'`, `realiseP`).  Prefixed
+     to compile standalone.  **ON INTEGRATION: delete them and cite the
+     originals** —L709, L712, L813, L827, L831 of
+     `PCF_sesion_2026-08-18_unificado.lean` and CW6:6395—.
 
-  2. `UnitStructure` es `[C]`: empaqueta Dirichlet + `μ(K) = μ₄` +
-     positividad de §135.  ⚠ NO es un teorema; es la hipótesis que §135
-     justifica.  No citarlo como probado.
+  2. `UnitStructure` is `[C]`: it packages Dirichlet + `μ(K) = μ₄` +
+     positivity from §135.  ⚠ It is NOT a theorem; it is the hypothesis that §135
+     justifies.  Do not cite it as proved.
 
-  3. `binet_trace` es `[C]`: el corpus lo tiene como
-     `trace_integral_iff_even` y `binet_diff`.  Al integrar, citar esos.
+  3. `binet_trace` is `[C]`: the corpus has it as
+     `trace_integral_iff_even` and `binet_diff`.  On integration, cite those.
 
-  4. `four_readings_one_determination` es `True` a propósito: es una
-     NOTA con nombre, como `equivalence_vs_circularity_note` de §136.
-     ⚠ NO citarlo como teorema.
+  4. `four_readings_one_determination` is `True` on purpose: it is a named
+     NOTE, like `equivalence_vs_circularity_note` of §136.
+     ⚠ Do NOT cite it as a theorem.
 
-  5. `monomial_half_gives_algebraic_trace` usa `zpow_neg`; verificar el
-     nombre y que `field_simp` cierre `1/φ^k = φ^(-k)`.
+  5. `monomial_half_gives_algebraic_trace` uses `zpow_neg`; check the
+     name and that `field_simp` closes `1/φ^k = φ^(-k)`.
 
   ── §141 ──
-  1. `Yield` DUPLICA `Yield` de §116 (`PCF_sesion_2026-08-18_unificado`),
-     y `realised` duplica `realised`.  Prefijados para compilar
-     aislado.  **AL INTEGRAR: borrarlos y citar los originales.**
+  1. `Yield` DUPLICATES `Yield` of §116 (`PCF_sesion_2026-08-18_unificado`),
+     and `realised` duplicates `realised`.  Prefixed to compile
+     standalone.  **ON INTEGRATION: delete them and cite the originals.**
 
-  2. `Emb`, `Scope`, `Nature`, `yield_of`, `scope_of`, `nature_of` son de
-     esta sesión.  La ASIGNACIÓN de cada embedding a su cuadrante es
-     una LECTURA, no un teorema: `decide` verifica que la tabla es
-     consistente consigo misma, no que la clasificación sea correcta.
-     ⚠ Marcar `[O]` en el grafo, no `[P]`.
+  2. `Emb`, `Scope`, `Nature`, `yield_of`, `scope_of`, `nature_of` are from
+     this session.  The ASSIGNMENT of each embedding to its quadrant is
+     a READING, not a theorem: `decide` verifies that the table is
+     consistent with itself, not that the classification is correct.
+     ⚠ Mark `[O]` in the graph, not `[P]`.
 
-  3. `zc_reflect` — `map_neg_eq_map`: verificar el nombre; alternativas
+  3. `zc_reflect` — `map_neg_eq_map`: check the name; alternatives
      `Complex.abs.map_neg`, `AbsoluteValue.map_neg`.
 
-  4. `klein_orbit_product` usa `calc` en vez de `nlinarith`: más robusto.
+  4. `klein_orbit_product` uses `calc` instead of `nlinarith`: more robust.
 
-  5. `zc` duplica `zeroCoord` / `liMap` del corpus.  Al integrar, citar.
+  5. `zc` duplicates `zeroCoord` / `liMap` of the corpus.  On integration, cite.
 
 
   ── §142 ──
-  1. `zpow_eq_one_iff_right₀` — verificar el nombre; alternativas
-     `zpow_eq_one_iff_right`, o probar a mano: `φ^k = 1` con `φ > 1`
-     implica `k·log φ = 0`, luego `k = 0` (vía `Real.log_zpow`).
+  1. `zpow_eq_one_iff_right₀` — check the name; alternatives
+     `zpow_eq_one_iff_right`, or prove by hand: `φ^k = 1` with `φ > 1`
+     implies `k·log φ = 0`, hence `k = 0` (via `Real.log_zpow`).
 
-  2. `spectral_ratio_is_scale_free` — el `field_simp` necesita
-     `m₀ ≠ 0` y `φ^j ≠ 0` en el contexto.  Si no los coge, añadir
-     `have := zpow_ne_zero (j:ℤ) hφ` antes.
+  2. `spectral_ratio_is_scale_free` — the `field_simp` needs
+     `m₀ ≠ 0` and `φ^j ≠ 0` in the context.  If it does not pick them up, add
+     `have := zpow_ne_zero (j:ℤ) hφ` before.
 
-  3. `transposition_inverts_the_ratio` — el `field_simp` tras las dos
-     reescrituras: si resiste, cerrar con
+  3. `transposition_inverts_the_ratio` — the `field_simp` after the two
+     rewrites: if it resists, close with
        `rw [div_mul_div_comm, mul_comm]; field_simp`.
 
-  4. `transposition_fixed_point` — el `Prod.mk.injEq ▸` puede fallar;
-     alternativa `simp [Prod.ext_iff]` y `omega`.
+  4. `transposition_fixed_point` — the `Prod.mk.injEq ▸` may fail;
+     alternative `simp [Prod.ext_iff]` and `omega`.
 
-  5. `tower_eig` duplica la diagonal de `tower_ham` (CW6:4338) como
-     FUNCIÓN, para poder cocientar.  Al integrar, derivarla de
-     `Matrix.diagonal` en vez de redefinirla.
+  5. `tower_eig` duplicates the diagonal of `tower_ham` (CW6:4338) as a
+     FUNCTION, so as to take quotients.  On integration, derive it from
+     `Matrix.diagonal` instead of redefining it.
 
-  6. `tower_spectrum` es `[C]`: no se usa en ningún teorema de este
-     archivo, sólo nombra la entrada del corpus.  ⚠ No citarlo como
-     probado.
+  6. `tower_spectrum` is `[C]`: it is not used in any theorem of this
+     file, it only names the corpus input.  ⚠ Do not cite it as
+     proved.
 
   ── §143 ──
-  1. `omega_hat_is_spec_from_g` y `value_agreement_is_not_morphism_agreement`
-     llevan los valores del coseno en la firma.  En el corpus están como
-     `three_cosines₁` (PCF_sesion_2026:8309); al integrar, citarlos.
+  1. `omega_hat_is_spec_from_g` and `value_agreement_is_not_morphism_agreement`
+     carry the cosine values in the signature.  In the corpus they are
+     `three_cosines₁` (PCF_sesion_2026:8309); on integration, cite them.
 
-  2. `n_p`, `nC`, `nF`, `omega_norm_is_the_apex` DUPLICAN `norm_P`,
-     `norm_C`, `norm_F`, `norm_Omega_is_half` de
-     `PCF_Complete_v11_Unified.lean:65-70`.  Se reprueban aquí para
-     tener el ápice como VALOR comparable con la otra pata.  Al
-     integrar, borrar y citar.
+  2. `n_p`, `nC`, `nF`, `omega_norm_is_the_apex` DUPLICATE `norm_P`,
+     `norm_C`, `norm_F`, `norm_Omega_is_half` of
+     `PCF_Complete_v11_Unified.lean:65-70`.  They are reproved here to
+     have the apex as a VALUE comparable with the other leg.  On
+     integration, delete and cite.
 
-  3. `tower_eigen` duplica `tower_eig` de §142.  Una sola al integrar.
+  3. `tower_eigen` duplicates `tower_eig` of §142.  A single one on integration.
 
-  4. `apex_val` duplica `apex_val C` de §74 (que es `1/|ker G|`).  Aquí es la
-     constante; al integrar, derivarla.
+  4. `apex_val` duplicates `apex_val C` of §74 (which is `1/|ker G|`).  Here it is the
+     constant; on integration, derive it.
 
-  5. `tower_route_is_radial` — el `field_simp; ring` necesita
-     `φ^i ≠ 0` y `φ^j ≠ 0` en el contexto; `hp` los provee pero puede
-     hacer falta `have := hp i; have := hp j` explícitos.
+  5. `tower_route_is_radial` — the `field_simp; ring` needs
+     `φ^i ≠ 0` and `φ^j ≠ 0` in the context; `hp` provides them but
+     explicit `have := hp i; have := hp j` may be needed.
 
-  6. `six_routes_to_the_apex` y `three_land_on_the_apex` son PREDICADOS que
-     nombran entradas del corpus; no se usan en ningún teorema.
-     ⚠ No citarlos como probados.
+  6. `six_routes_to_the_apex` and `three_land_on_the_apex` are PREDICATES that
+     name corpus inputs; they are not used in any theorem.
+     ⚠ Do not cite them as proved.
 
-  7. `unique_morphism_to_apex` es el ENUNCIADO QUE FALTA, nombrado.  No se
-     prueba ni se usa.  ⚠ Marcarlo [Conj] en el grafo.
+  7. `unique_morphism_to_apex` is the MISSING STATEMENT, named.  It is neither
+     proved nor used.  ⚠ Mark it [Conj] in the graph.
 
   ── §144 ──
   1. `mu_p`, `sig_p`, `beta_p`, `alpha_p`, `c_spec` DUPLICAN `μ_PCF`, `σ_PCF`,
