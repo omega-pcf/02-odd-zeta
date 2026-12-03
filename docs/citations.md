@@ -59,7 +59,7 @@ Order of operations (`scripts/build.ts`):
    `docs/counts.md` up to date with the working tree, so the PDF cannot
    print a stale number.
 5. `compilePDF` — `latexmk -pdf` inside Docker (pinned image
-   `kjarosh/latex:2024.4-full`, `SOURCE_DATE_EPOCH` from the commit; every
+   `kjarosh/latex:2024.4-full`, `SOURCE_DATE_EPOCH` from the content of the sources; every
    reproducibility measure is `docs/architecture.md`); biber runs
    automatically through latexmk's `bcf → bbl` rule. The clean `vX.Y.Z`
    token is committed in `main.tex`; the `-dev@sha` form exists only in the
