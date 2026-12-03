@@ -1059,7 +1059,7 @@ $\gamma_\rho=(\rho-\tfrac12)/i$, since $h(\gamma)=\hat f(\gamma)\hat f(-\gamma)$
     $Q\ge0$ on every window, and the dichotomy $2/4$ of \cref{prop:orbits} is the dichotomy $0/2$ of the index.
 \end{enumerate}
 
-\witness[free\_orbit.quadruple\_form, free\_orbit.even\_part, free\_orbit.odd\_part, free\_orbit.on\_line\_nonneg]{P}
+\witness[FreeOrbit.quadruple\_form, FreeOrbit.even\_part, FreeOrbit.odd\_part, FreeOrbit.on\_line\_nonneg]{P}
 \end{proposition}
 \begin{proof}
 The algebra of $4\Re(AB)$ with $A=\hat f(\gamma)$, $B=\hat f(-\gamma)$: $B=A$ on even functions and $B=-A$ on
@@ -1333,7 +1333,7 @@ Let $Z(u)=\sum_jc_je^{i\gamma_ju}$, $u=\log X$, with finitely many distinct real
     $\beta-\tfrac12=\delta>0$ puts on its own term has mean above $1$ on every window
     $[u_0,u_1]\subset[0,\infty)$.
 \end{enumerate}
-{\raggedright the items (i), (ii), (iii) and (iv) carry certificates of derivation (\witness[w4\_isometry.LandauPlancherel.cramer\_uniform, w4\_isometry.LandauPlancherel.mean\_tendsto\_on\_line, w4\_isometry.cramer\_counting.cramer\_k\_bounded, w4\_isometry.explicit\_formula.energy\_bounded\_of\_explicit\_formula, w4\_isometry.LandauPlancherel.offline\_energy\_unbounded, w4\_isometry.off\_line\_excess\_pos]{P}).  With $c_j=1/\rho_j$ and
+{\raggedright the items (i), (ii), (iii) and (iv) carry certificates of derivation (\witness[w4\_isometry.LandauPlancherel.cramer\_uniform, w4\_isometry.LandauPlancherel.mean\_tendsto\_on\_line, w4\_isometry.CramerCounting.cramer\_k\_bounded, w4\_isometry.ExplicitFormula.energy\_bounded\_of\_explicit\_formula, w4\_isometry.LandauPlancherel.offline\_energy\_unbounded, w4\_isometry.off\_line\_excess\_pos]{P}).  With $c_j=1/\rho_j$ and
 $V=2\Re\,(\Lambda'/\Lambda)(1,\chiv)$, the logarithmic derivative of the completed $L$-function at $1$, (iii) bounds the energy of the normalised error of the explicit
 formula given the line, the counting law of Riemann--von Mangoldt and the truncated explicit
 formula; the last two are classical\ and not formalised here, and the line is the
@@ -1476,7 +1476,7 @@ ideals of norm at most $e^L$ enter, and the clock gives them exactly, level by l
 ideal of level $n$ has norm $n\,i+1$ if it lies over a split prime and $(n\,i/2-1)^2$ if it lies
 over an inert one, with $i$ its index; norm at most $e^L$ forces $i\le 2(e^L+1)/n$, and the sieve of
 level $n$ with that bound returns all of them and nothing else
-(\texttt{CierrePorAltura.closure\_support}), so at $e^L=10^6$ the prime side, summed
+(\texttt{ClosureByHeight.closure\_support}), so at $e^L=10^6$ the prime side, summed
 level by level, is the direct sum.  That count is the one reading of this appendix that no
 test recomputes.
 So clause~(iii), in this form, asks of the primes nothing that the clock does not compute.
@@ -1673,7 +1673,7 @@ character of $T$ once, except the quadratic character $\eta$ of $T$, which occur
 if it is non-split \cite{gurevichhadani}.  Restricting further to $\langle M^2\rangle$, of index $m=q/e$, each
 of the $e$ characters of $\langle M^2\rangle$ receives $m$ characters of $T$, and $\eta$ restricts to the
 character $M^2\mapsto\eta(\golden^2)=\golden^{q}$, which is $\golden^{p-1}=1$ if $p$ splits and
-$\golden^{p+1}=N(\golden)=-1$ if $p$ is inert.  \witness[index\_as\_degeneration.count\_residue, index\_as\_degeneration.sigma\_phase]{P}
+$\golden^{p+1}=N(\golden)=-1$ if $p$ is inert.  \witness[IndexAsDegeneration.count\_residue, IndexAsDegeneration.sigma\_phase]{P}
 \par
 (iv).  The multiplicity of $\zeta_e^j$ is $\frac1e\sum_{n<e}\operatorname{tr}U^n\zeta_e^{-jn}$.  With
 $\operatorname{tr}U^n=1$ for odd $n$ and $\operatorname{tr}U^{2m}=5^v\sqrt5\,\chiv(m')$ for $m=5^vm'$,
@@ -1873,7 +1873,7 @@ $t_k(a)=t(k\log p)$ for $g=g_a$.
     one on which the orbit is detected.
 \end{enumerate}
 
-\witness[W4DeW3.plane\_values, W4DeW3.W4\_of\_W3\_on\_plane, W4DeW3.W3\_on\_plane\_of\_W4, parities\_together.other\_parity\_value, half\_period.line\_factor, half\_period.orbit\_factor, half\_period.half\_period\_closes]{P}
+\witness[W4OverW3.plane\_values, W4OverW3.W4\_of\_W3\_on\_plane, W4OverW3.W3\_on\_plane\_of\_W4, ParitiesTogether.other\_parity\_value, HalfPeriod.line\_factor, HalfPeriod.orbit\_factor, HalfPeriod.half\_period\_closes]{P}
 
 (iii) carries a certificate of derivation (\witness[F1V2.first\_window\_integral, F1V2.dirichlet\_localisation, F1V2.midpoint\_bound, F1V2.potential\_integral\_bound, F1V2.absorption]{P}), the witness marks of the window theorems with their declared inputs;
 (iv) with the explicit formula on the orbit, as in \cref{thm:weil-closure}
@@ -1946,7 +1946,7 @@ by $\chiv$, the orbit centre, the trace spectrum of the operator and the closing
 $5$ (\cref{prop:envelope-exact}), not $1$.  The equivalent forms do not place the zeros of
 $\zeta$ on the line: GRH$(\chiv)$ does not imply RH.  RH for $\zeta_K$ implies both, and conversely RH and
 GRH$(\chiv)$ give RH for $\zeta_K$ through the factorisation, since in the strip the zeros of
-$\zeta\cdot L(\cdot,\chiv)$ are those of its two factors (\witness[zeta\_scope.dedekind\_strip\_zeros\_on\_line]{P}, with the two statements as hypotheses).  The two statements share the construction and the anchor, not
+$\zeta\cdot L(\cdot,\chiv)$ are those of its two factors (\witness[ZetaScope.dedekind\_strip\_zeros\_on\_line]{P}, with the two statements as hypotheses).  The two statements share the construction and the anchor, not
 the closing step.  The closure conjecture is stated for $\zeta$ as well (\cref{cor:closure}): if it
 holds, the line holds for $\zeta$ too; the equivalent forms do not carry it.
 

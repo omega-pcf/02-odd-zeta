@@ -1452,7 +1452,7 @@ splits, $\Zphi/p\cong\F_p\times\F_p$; if $p$ is inert, $\golden_p^{\,p+1}=N(\gol
 
 \witnessblock[StepsOfTheText.inert\_pow\_succ, StepsOfTheText.inert\_two\_part, StepsOfTheText.two\_part\_inert\_one\_mod\_four, StepsOfTheText.split\_three\_mod\_four]{P}{(iv)}
 
-\witness[clock\_three.three\_not\_dvd\_order\_iff, clock\_three.three\_dvd\_of\_three\_dvd\_order]{P}
+\witness[ClockThree.three\_not\_dvd\_order\_iff, ClockThree.three\_dvd\_of\_three\_dvd\_order]{P}
 over the
 primes $7\le p<6000$, (i)--(ii) hold in every case, (iv) holds at every prime, and of the primes that meet the
 condition of (iv) $185$ split and $197$ inert, $42$ and $52$ of them have $e_p$ prime to $3$
@@ -1591,7 +1591,7 @@ the inversion $z\mapsto z^{-1}$ of (i), and it fixes $\golden=1+\zeta_5+\zeta_5^
 identification of (i) is made up to it, and why the three classes of (ii) are unions of its orbits.  The Galois
 conjugation $\golden\mapsto\bar\golden$ of (iii) is the action of the classes with $\chiv=-1$, which send $\zeta_5$
 to $\zeta_5^{\pm2}$; it is the exact isometry of every such sum, the prime side of the explicit formula among
-them (\witness[clock\_three.class\_nine, clock\_three.classes\_that\_conjugate, AllInLean.class\_nine\_fixes\_phi]{P}).  The rotation of order $5$, $z\mapsto\zeta_5z$, does not: the class
+them (\witness[ClockThree.class\_nine, ClockThree.classes\_that\_conjugate, AllInLean.class\_nine\_fixes\_phi]{P}).  The rotation of order $5$, $z\mapsto\zeta_5z$, does not: the class
 $\{1\}$ and the class $\{\zeta_5^{\pm1}\}$ are different primes, and their parts differ as much as a
 random partition of the same primes does.
 
@@ -1605,22 +1605,22 @@ Let $p\neq2,3,5$.
     satisfy $\sum\log p\leq(m+1)\log\golden+4\golden^{-(m+1)}$; so the primes $p\leq X$ with
     $e_p\leq y+1$ weigh at most $\tfrac{y(y+3)}2\log\golden+4\golden^2$.
 
-\witness[w4\_isometry.hyperbola\_clock\_size.sum\_log\_le\_log\_phi, w4\_isometry.hyperbola\_clock\_size.tail\_bound\_phi\_explicit]{P}
+\witness[w4\_isometry.HyperbolaClockSize.sum\_log\_le\_log\_phi, w4\_isometry.HyperbolaClockSize.tail\_bound\_phi\_explicit]{P}
   \item \emph{The hyperbola.}  If $p\leq X$ and $i_p>j$, then $e_p\,j<2(X+1)$: a large index
     forces a small clock (with $N_p\leq2(p+1)$).  With $j=X^{3/4}$ and \textup{(i)}, the primes $p\leq X$ of index
     above $X^{3/4}$ weigh $O(\sqrt X)$, with no hypothesis.
 
-\witness[w4\_isometry.hyperbola\_clock\_size.large\_index\_clock]{P}
+\witness[w4\_isometry.HyperbolaClockSize.large\_index\_clock]{P}
   \item \emph{The $n$-gon.}  In a cyclic group of order $N$ the elements of index above $j$
     number $\sum_{c\mid N,\ jc<N}\phi(c)$, a fraction at most $\tau(N)/j$, with $\tau(N)$ the
     number of divisors of $N$; and for $i\mid N$ the elements whose index is a multiple of $i$
     are those with $x^{N/i}=1$, exactly $N/i$ of them, the fraction $1/i$.
 
-\witness[w4\_isometry.polygon\_geometry.card\_large\_index, w4\_isometry.polygon\_geometry.card\_large\_index\_le, w4\_isometry.polygon_layers.card\_layer, w4\_isometry.polygon_layers.layer\_iff]{P}
+\witness[w4\_isometry.PolygonGeometry.card\_large\_index, w4\_isometry.PolygonGeometry.card\_large\_index\_le, w4\_isometry.PolygonLayers.card\_layer, w4\_isometry.PolygonLayers.layer\_iff]{P}
   \item \emph{The quadratic layer as a sum.}  At a split prime $p\equiv1\pmod4$, the sum
     $a_p=(\tfrac rp)+(\tfrac{1-r}p)$ is $2$ if $2\mid i_p$ and $-2$ otherwise: $a_p=4\bigl([2\mid i_p]-\tfrac12\bigr)$.
 
-\witness[w4\_isometry.reduction\_to\_the\_clock.phi\_pow\_one\_split, w4\_isometry.reduction\_to\_the\_clock.level80\_coeff\_in, w4\_isometry.reduction\_to\_the\_clock.level80\_coeff\_out]{P}
+\witness[w4\_isometry.ReductionToTheClock.phi\_pow\_one\_split, w4\_isometry.ReductionToTheClock.level80\_coeff\_in, w4\_isometry.ReductionToTheClock.level80\_coeff\_out]{P}
 \end{enumerate}
 \end{proposition}
 
@@ -2323,7 +2323,7 @@ the term $a=5$ being $\zeta(s,1)=\zeta(s)$.  So both factors of \eqref{eq:dedeki
 function at the points $a/5$: $\zeta$ with weight $1$ over $a=1,\dots,5$, and $L(s,\chiv)$ with weight $\chiv(a)$ over
 $a=1,\dots,4$.
 \end{proposition}
-\witness[zeta\_pentagonal.riemann\_zeta\_pentagonal\_points, hurwitz\_representation\_L\_chi5, dedekind\_factorisation]{P}
+\witness[ZetaPentagonal.riemann\_zeta\_pentagonal\_points, hurwitz\_representation\_L\_chi5, dedekind\_factorisation]{P}
 \begin{proof}
 For $\Re s>1$ the series $\sum n^{-s}$ converges absolutely, so it can be summed by residues modulo $5$: writing
 $n=5m+a$ with $1\le a\le5$ and $m\ge0$, $n^{-s}=5^{-s}(m+a/5)^{-s}$, and the sum over $m$ is $\zeta(s,a/5)$.  The
@@ -3272,7 +3272,7 @@ Let $\Oone=HY$ be the operator of \cref{def:operators-J}.
   \item \emph{From the group.}  The three components $(P,C,F)$ of $\OmH$ are the three
     involutions $\sigma(s)=1-s$, $\tau(s)=\bar s$ and $\sigma\tau(s)=1-\bar s$ of the Klein group $V=\operatorname{im}G$:
     the assignment $(P,C,F)\mapsto(\sigma,\tau,\sigma\tau)$ is a bijection onto the three elements of $V$ other than the identity,
-    each of which is an involution (\witness[components\_involutions.components\_are\_the\_involutions]{P}).  The involutions
+    each of which is an involution (\witness[ComponentsInvolutions.components\_are\_the\_involutions]{P}).  The involutions
     come down from the parity and the reality of $\chiv$: negation $a\mapsto-a$ and inversion $a\mapsto a^{-1}$ on $\Zst$
     preserve $\chiv$ because it is even and real (\witness[both\_actions\_from\_one\_character]{P}; the action on the zeros is \cref{prop:descent}).
   \item \emph{Isometric.}  Normalised, the spectrum is a column $\mathcal V\colon\mathbb{C}\to\mathbb{C}^3$ with $\mathcal V^\dagger\mathcal V=1$ (\cref{ssec:why-phi}); the diagonal unitary $\operatorname{diag}(i,\zeta_3)$, whose entries generate the rotations of the Gauss lattice $\Z[i]$ and of the Eisenstein lattice $\Z[\zeta_3]$, satisfies the same identity; and the norm of the operator is $\tfrac12$.
@@ -3314,7 +3314,7 @@ The comparison of the faces is recorded as
 \code{tstarPhi\_is\_the\_bridge}, \code{five\_faces\_four\_land}.  The
 identification of the components with the involutions in (iii), which the corpus takes as the hypothesis
 of \code{F1PCFUnified.operator\_is\_made\_of\_the\_group}, has its certificate of derivation in
-\witness[components\_involutions.components\_are\_the\_involutions]{P}, and the
+\witness[ComponentsInvolutions.components\_are\_the\_involutions]{P}, and the
 descent of the involutions from $\chiv$ carries one (\witness[inversion\_gives\_sigma, negation\_gives\_tau]{P}).  The third writing of (vii) is proved
 given the Mersenne clause as hypothesis (\code{Tstar\_in\_connector\_clauses}); the agreement of $T^*(n)$ with $\gamma_n$ (\witness[\testref{test\_tstar\_agrees\_with\_the\_zeta\_zero\_ordinates}]{N}).
 \end{theorem}
@@ -3468,7 +3468,7 @@ $|\Oone|=\operatorname{diag}(m_0\golden^{\sigma})$ and the ordinate operator $\o
     normal and not self-adjoint.
 \end{enumerate}
 
-\witnessblock[PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.level\_hom\_trivial, PCFGranularity.mu6\_is\_not\_absorbable\_into\_the\_level, PCFGranularity.H\_not\_complete, PCFGranularity.H\_degeneracy\_six, PCFGranularity.joint\_separates, PCFGranularity.ccso\_unconditional, observables\_of\_the\_level.commute\_poly, observables\_of\_the\_level.weyl\_not\_commute, observables\_of\_the\_level.zeta3\_not\_real, FibreAndClock.deck\_weyl, FibreAndClock.y\_diag\_injective, FibreAndClock.det\_m\_sub\_one]{P}{(i) for Borel functions, the spectral theorem; in (iii), that a unitary character factors through the abelianisation; (iv) also \testref{test\_retro104\_the\_deck\_step\_conjugates\_colour\_and\_orientation}}
+\witnessblock[PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.level\_hom\_trivial, PCFGranularity.mu6\_is\_not\_absorbable\_into\_the\_level, PCFGranularity.H\_not\_complete, PCFGranularity.H\_degeneracy\_six, PCFGranularity.joint\_separates, PCFGranularity.ccso\_unconditional, ObservablesOfTheLevel.commute\_poly, ObservablesOfTheLevel.weyl\_not\_commute, ObservablesOfTheLevel.zeta3\_not\_real, FibreAndClock.deck\_weyl, FibreAndClock.y\_diag\_injective, FibreAndClock.det\_m\_sub\_one]{P}{(i) for Borel functions, the spectral theorem; in (iii), that a unitary character factors through the abelianisation; (iv) also \testref{test\_retro104\_the\_deck\_step\_conjugates\_colour\_and\_orientation}}
 \end{proposition}
 
 \begin{proof}
@@ -3683,7 +3683,7 @@ zeros coincide in ordinate, which is strictly weaker than repulsion.
 $\chi$ the functional equation carries the zeros of $L(s,\chi)$ to those of $L(s,\bar\chi)$ by
 $\rho\mapsto1-\rho$, and $L(\bar s,\bar\chi)=\overline{L(s,\chi)}$ carries them back by conjugation; the
 composite is the mate, so the zero set of every $L(s,\chi)$ is closed under $\rho\mapsto1-\bar\rho$
-(\witness[mate\_without\_g.closed\_under\_mate\_of\_fe\_dual]{P}; the functional equation).  The reality
+(\witness[MateWithoutG.closed\_under\_mate\_of\_fe\_dual]{P}; the functional equation).  The reality
 of $\chi$ --- modulo $20$, that $\chi$ factors through $G$, whose kernel is the set of squares
 (\cref{prop:G}) --- adds the other two involutions, and by \textup{(ii)} neither of them fixes a zero with
 $\gamma\ne0$ other than through the mate.  So the orbit dichotomy in its mate-only form

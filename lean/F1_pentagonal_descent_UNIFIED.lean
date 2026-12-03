@@ -62,7 +62,7 @@
         — the forms of the open statement, connected to the corpus
     24. F1PaperTorus
         — the fluctuation as geometry of the torus, the Weil route, the closing theorem
-    25. F1PaperPending
+    25. F1PaperWeil
         — what remains to be proved for the closure
     26. F1PaperClosure
         — positions from the structure, the closure conjecture with its assembled correction
@@ -71812,7 +71812,7 @@ end
 end PaperTorusLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK 25. F1PaperPending
+-- BLOCK 25. F1PaperWeil
 -- what remains to be proved for the closure
 -- ════════════════════════════════════════════════════════════════════════════
 
@@ -71849,7 +71849,7 @@ section PaperPendingLayer
 noncomputable section
 open F1PCFUnified F1PaperTorus
 
-namespace F1PaperPending
+namespace F1PaperWeil
 
 /-! This file holds ONLY what is pending on the Weil side, with the orbit
   DEFINED (`chi5WeilOrbit`, FluctuationTorus §40), with no free parameters.
@@ -71891,7 +71891,7 @@ theorem the_line_from_the_operator (p : ℝ) (hp : 1 < p)
   | compile everything P* | — | Hypotheses, FluctuationTorus, Pending, Closure |
 -/
 
-end F1PaperPending
+end F1PaperWeil
 
 end
 end PaperPendingLayer
@@ -84367,7 +84367,7 @@ end LandauPlancherel
   is classical and is not formalized here.
 -/
 
-namespace cramer_counting
+namespace CramerCounting
 
 /-- Polynomial weight on ℤ: (1 + |n|)^{−q}. -/
 noncomputable def wt (q : ℝ) (n : ℤ) : ℝ := (1 + |(n : ℝ)|) ^ (-q)
@@ -84598,7 +84598,7 @@ theorem energy_uniform_from_counting {ι : Type*} [Fintype ι]
   have h2 := cramer_k_bounded γ c κ hs hC₀ hB hbin hc hcount
   linarith
 
-end cramer_counting
+end CramerCounting
 
 /-! ## §67  The truncated explicit formula: the complete chain
 
@@ -84635,7 +84635,7 @@ end cramer_counting
     (Figures with v19 corrected, §73; before, the decade 10⁷–10⁸ gave 0.095 because of a
     misplaced value at X = 10⁷.)
 -/
-namespace explicit_formula
+namespace ExplicitFormula
 open MeasureTheory
 
 /-- (p + q)² ≤ (1 + η)p² + (1 + 1/η)q² for η > 0. -/
@@ -84688,7 +84688,7 @@ theorem energy_bounded_of_explicit_formula {ι : Type*} [Fintype ι]
     (γ : ι → ℝ) (c : ι → ℂ) (κ : ι → ℤ) {s C₀ B V ϱ η : ℝ}
     (hs : 1/2 < s) (hC₀ : 0 ≤ C₀) (hB : 0 ≤ B) (hη : 0 < η)
     (hγ : Function.Injective γ)
-    (hbin : ∀ j, |γ j - κ j| ≤ 1) (hc : ∀ j, ‖c j‖ ≤ C₀ * cramer_counting.wt 1 (κ j))
+    (hbin : ∀ j, |γ j - κ j| ≤ 1) (hc : ∀ j, ‖c j‖ ≤ C₀ * CramerCounting.wt 1 (κ j))
     (hcount : ∀ n : ℤ, ((Finset.univ.filter (fun j => κ j = n)).card : ℝ)
       ≤ B * (1 + |(n : ℝ)|) ^ (1 - s))
     (hV : ∑ j, ‖c j‖ ^ 2 ≤ V)
@@ -84697,25 +84697,25 @@ theorem energy_bounded_of_explicit_formula {ι : Type*} [Fintype ι]
     (hR : IntervalIntegrable (fun u => ‖E u - LandauPlancherel.trig c γ u‖ ^ 2) volume a b)
     (hϱ : (1 / (b - a)) * ∫ u in a..b, ‖E u - LandauPlancherel.trig c γ u‖ ^ 2 ≤ ϱ ^ 2) :
     (1 / (b - a)) * ∫ u in a..b, ‖E u‖ ^ 2
-      ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
+      ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, CramerCounting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
   classical
   have hab' : a < b := by linarith
   have hT : IntervalIntegrable (fun u => ‖LandauPlancherel.trig c γ u‖ ^ 2) volume a b :=
     ((continuous_norm.comp (LandauPlancherel.continuous_trig c γ)).pow 2).intervalIntegrable a b
   have h1 := energy_le_of_close E (LandauPlancherel.trig c γ) a b η hab' hη hE hT hR
-  have h2 := (abs_le.mp (cramer_counting.energy_uniform_from_counting γ c κ hs hC₀ hB hγ hbin hc
+  have h2 := (abs_le.mp (CramerCounting.energy_uniform_from_counting γ c κ hs hC₀ hB hγ hbin hc
     hcount a b hab)).2
   have hη1 : 0 ≤ 1 + η := by linarith
   have hη2 : 0 ≤ 1 + 1 / η := by positivity
   have hm : (1 / (b - a)) * ∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2
-      ≤ V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p := by linarith
+      ≤ V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, CramerCounting.kern s p := by linarith
   calc (1 / (b - a)) * ∫ u in a..b, ‖E u‖ ^ 2
       ≤ (1 + η) * ((1 / (b - a)) * ∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2)
         + (1 + 1 / η) * ((1 / (b - a)) * ∫ u in a..b, ‖E u - LandauPlancherel.trig c γ u‖ ^ 2) := h1
-    _ ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
+    _ ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, CramerCounting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
         gcongr
 
-end explicit_formula
+end ExplicitFormula
 
 /-! ## §68  The cyclotomic clock: N(Φ_n(φ)) and its two faces
 
@@ -85102,7 +85102,7 @@ end CyclotomicClock
     scale √X: that is why the line is needed there.
 -/
 
-namespace hyperbola_clock_size
+namespace HyperbolaClockSize
 open CyclotomicClock
 
 /-- norm_phi_pow m (the integer of §41) is N(φ^{m+1} − 1) also as a real number. -/
@@ -85190,7 +85190,7 @@ theorem tail_bound_phi_explicit (y X : ℕ) :
       _ = Real.goldenRatio ^ 2 := geom_gold
   rw [s1]; linarith
 
-end hyperbola_clock_size
+end HyperbolaClockSize
 
 /-! ## §70  Inside each column: the Mertens law of the clock and the tail law
 
@@ -85316,7 +85316,7 @@ end TailLaw
   is less than 4 % up to j = 250 and 8 % up to j = 1000.
 -/
 
-namespace polygon_geometry
+namespace PolygonGeometry
 open Finset
 
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
@@ -85368,7 +85368,7 @@ theorem card_large_index_le [IsCyclic G] (j : ℕ) :
     _ ≤ (Fintype.card G).divisors.card * Fintype.card G :=
         Nat.mul_le_mul_right _ (card_filter_le _ _)
 
-end polygon_geometry
+end PolygonGeometry
 
 /-! ## §72  The deviation of the random vertex, layer by layer
 
@@ -85400,7 +85400,7 @@ end polygon_geometry
   the equidistribution of φ among the vertices with error O(√X), uniform in i.
 -/
 
-namespace polygon_layers
+namespace PolygonLayers
 open Finset
 
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
@@ -85422,7 +85422,7 @@ omit [Fintype G] [DecidableEq G] in
 /-- Index a multiple of i ⇔ the clock divides N/i ⇔ x^{N/i} = 1. -/
 theorem layer_iff (x : G) (m : ℕ) : x ^ m = 1 ↔ orderOf x ∣ m := orderOf_dvd_iff_pow_eq_one.symm
 
-end polygon_layers
+end PolygonLayers
 
 /-! ## §73  The layers up to 10⁹ and the families as layers
 
@@ -85461,7 +85461,7 @@ end polygon_layers
     their base form: 0.0386, 0.1059 and 0.0923.
 -/
 
-namespace reduction_to_the_clock
+namespace ReductionToTheClock
 open MeasureTheory
 
 /-! Coefficients of the families as layer deviations. -/
@@ -85577,7 +85577,7 @@ theorem layer_energy_iff_family (D : ℝ → ℝ) {q : ℝ} (hq : 0 < q) (B a b 
   · intro h; exact le_of_mul_le_mul_left h hq2
   · intro h; exact mul_le_mul_of_nonneg_left h hq2.le
 
-end reduction_to_the_clock
+end ReductionToTheClock
 
 noncomputable section
 
@@ -85769,7 +85769,7 @@ theorem clock_angles_W3_W4 {n m : ℕ} (d : Fin n → ℝ) (μ : Fin n → ℂ) 
     energy, with the same bound, on every window of length ≥ 1.  The deviations are given
     as functions: their construction from the primes is not in Lean.  The families of
     level 80, 135 and F₂₀ are layers 2, 3 and 5 multiplied by 4, 3 and 5
-    (`reduction_to_the_clock.level80_coeff_in`, `level80_coeff_out`; [N] for 135 and F₂₀). -/
+    (`ReductionToTheClock.level80_coeff_in`, `level80_coeff_out`; [N] for 135 and F₂₀). -/
 def ClockLayerEnergyBounded {ι : Type*} (s : Finset ι) (D : ι → ℝ → ℝ) : Prop :=
   ∃ B : ℝ, ∀ i ∈ s, ∀ a b : ℝ, 1 ≤ b - a →
     (1 / (b - a)) * ∫ u in a..b, D i u ^ 2 ≤ B ^ 2
@@ -85786,7 +85786,7 @@ theorem family_energy_of_clock_layers {ι : Type*} (s : Finset ι) (D : ι → �
       (1 / (b - a)) * ∫ u in a..b, (∑ k ∈ s, c k * D k u) ^ 2 ≤ C := by
   obtain ⟨B, hB⟩ := h
   refine ⟨s.card * ∑ k ∈ s, c k ^ 2 * B ^ 2, fun a b hab => ?_⟩
-  exact w4_isometry.reduction_to_the_clock.energy_of_combination s D c (fun _ => B) a b
+  exact w4_isometry.ReductionToTheClock.energy_of_combination s D c (fun _ => B) a b
     (by linarith) (fun k hk => hint a b k hk) (hE a b) (fun k hk => hB k hk a b hab)
 
 end F1PaperClosureClock
@@ -85803,17 +85803,17 @@ end ClosureClockLayer
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S1. mate_without_g.lean  (session modules of 2026-11, compiled)
+-- BLOCK S1. MateWithoutG.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section MateWithoutGLayer
 
 /-
-mate_without_g.lean — Sprint 101. The twin (mate) does not use the reality of the character.
+MateWithoutG.lean — Sprint 101. The twin (mate) does not use the reality of the character.
 Not compiled [P*]. Classical input [C]: the functional equation of L(s, χ), which relates χ to χ̄.
 -/
 
-namespace mate_without_g
+namespace MateWithoutG
 open Complex
 
 /-- If the functional equation carries the zeros of `f` to those of `g` by `s ↦ 1 - s`, and `f (conj s) = conj (g s)`
@@ -85844,22 +85844,22 @@ theorem mate_fixed_iff (ρ : ℂ) : 1 - (starRingEnd ℂ) ρ = ρ ↔ ρ.re = 1 
   · intro h
     apply Complex.ext <;> simp [h]
     norm_num
-end mate_without_g
+end MateWithoutG
 
 end MateWithoutGLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S2. W4DeW3.lean  (session modules of 2026-11, compiled)
+-- BLOCK S2. W4OverW3.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section W4OverW3Layer
 
 /-
-W4DeW3.lean — Sprint 102. The arrow W3 ⇒ W4 of the dictionary (in Weil: Hodge index ⇒ Castelnuovo–Severi).
+W4OverW3.lean — Sprint 102. The arrow W3 ⇒ W4 of the dictionary (in Weil: Hodge index ⇒ Castelnuovo–Severi).
 Not compiled [P*]. Only algebra of a translation-invariant symmetric bilinear form.
 -/
 
-namespace W4DeW3
+namespace W4OverW3
 
 /-- For a symmetric bilinear form `B` and `t₀ = B g g = B h h`, `t = B g h`:
 `B (h - g) (h - g) = 2 (t₀ - t)` and `B (h + g) (h + g) = 2 (t₀ + t)`. -/
@@ -85879,7 +85879,7 @@ theorem W4_of_W3_on_plane (t₀ t : ℝ) (hm : 0 ≤ 2 * (t₀ - t)) (hp : 0 ≤
 theorem W3_on_plane_of_W4 (t₀ t : ℝ) (h : |t| ≤ t₀) : 0 ≤ 2 * (t₀ - t) ∧ 0 ≤ 2 * (t₀ + t) := by
   rw [abs_le] at h; constructor <;> linarith [h.1, h.2]
 
-end W4DeW3
+end W4OverW3
 
 end W4OverW3Layer
 
@@ -85901,7 +85901,7 @@ A zero on the line (γ real) gives f̂(−γ) = conj f̂(γ) and contributes |f�
 Status: [P*] written, not compiled.
 -/
 
-namespace free_orbit
+namespace FreeOrbit
 
 /-- **[P*] Re(AB) is a difference of squares: two hyperbolic planes.** -/
 theorem re_mul_two_planes (a₁ a₂ b₁ b₂ : ℝ) :
@@ -85924,12 +85924,12 @@ theorem odd_part (A : ℂ) : 4 * (A * (-A)).re = -(4 * A.re ^ 2 - 4 * A.im ^ 2) 
 theorem on_line_nonneg (A : ℂ) : 0 ≤ (A * (starRingEnd ℂ) A).re := by
   simp [Complex.mul_re]; nlinarith [sq_nonneg A.re, sq_nonneg A.im]
 
-end free_orbit
+end FreeOrbit
 
 end FreeOrbitAndIndexLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S4. parities_together.lean  (session modules of 2026-11, compiled)
+-- BLOCK S4. ParitiesTogether.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ParitiesTogetherLayer
@@ -85948,7 +85948,7 @@ C·e^{δu}·cos(gu + θ) with C = |f̂(γ)f̂(−γ)| > 0, and the zeros on the 
 Status: [P*] written, not compiled.
 -/
 
-namespace parities_together
+namespace ParitiesTogether
 
 /-- **[P*] The part of the other parity equals (t(0) − t(2a))/2.**  With
     t0 = W(g, g) = W(f, f), c = W(g, J g) = t(2a)·ε, the part (g − εJg)/2 has value (t0 − ε c)/2.
@@ -85970,12 +85970,12 @@ theorem exceeds_of_unbounded (B E : ℝ → ℝ) (M t0 : ℝ) (hB : ∀ u, |B u|
   have := (abs_le.mp (hB u)).1
   linarith
 
-end parities_together
+end ParitiesTogether
 
 end ParitiesTogetherLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S5. half_period.lean  (session modules of 2026-11, compiled)
+-- BLOCK S5. HalfPeriod.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section HalfPeriodLayer
@@ -85992,7 +85992,7 @@ If W(f) = P + Q < 0, then V(π/g) < 0.  Here, the final step, over real numbers.
 Status: [P*] written, not compiled.
 -/
 
-namespace half_period
+namespace HalfPeriod
 
 /-- **[P*] The closure.**  P ≥ 0 (line part), Q the orbit part, P + Q < 0,
     Vr ≤ 4P (the line at u = π/g) and Vq = (2 + 2cosh c)·Q (the orbit at u = π/g). -/
@@ -86014,7 +86014,7 @@ theorem orbit_factor (c : ℝ) : Complex.cos (Real.pi + c * Complex.I) = -Real.c
   rw [Complex.cos_add, Complex.cos_pi, Complex.sin_pi, Complex.cos_mul_I]
   simp [Complex.ofReal_cosh]
 
-end half_period
+end HalfPeriod
 
 end HalfPeriodLayer
 
@@ -86082,17 +86082,17 @@ end FibresByLevel
 end FibresByLevelLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S7. observables_of_the_level.lean  (session modules of 2026-11, compiled)
+-- BLOCK S7. ObservablesOfTheLevel.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ObservablesOfTheLevelLayer
 
 /-
-observables_of_the_level.lean — Sprint 104. What an operator of the level does not separate, and the pair that does separate.
+ObservablesOfTheLevel.lean — Sprint 104. What an operator of the level does not separate, and the pair that does separate.
 Not compiled [P*]. Algebra in an arbitrary ring and in ℂ.
 -/
 
-namespace observables_of_the_level
+namespace ObservablesOfTheLevel
 
 /-- If `U` commutes with `H`, it commutes with every integer combination of powers of `H`
 (the algebra generated by `H`). -/
@@ -86120,7 +86120,7 @@ theorem zeta3_not_real : (Complex.exp (2 * Real.pi * Complex.I / 3)).im ≠ 0 :=
   apply ne_of_gt
   apply Real.sin_pos_of_pos_of_lt_pi <;> nlinarith [Real.pi_pos]
 
-end observables_of_the_level
+end ObservablesOfTheLevel
 
 end ObservablesOfTheLevelLayer
 
@@ -86203,21 +86203,21 @@ end StructureInGUE
 end StructureInGUELayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S9. index_as_degeneration.lean  (session modules of 2026-11, compiled)
+-- BLOCK S9. IndexAsDegeneration.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section IndexAsDegenerationLayer
 
 /-
-index_as_degeneration.lean — sprint 84, the combinatorial step of prop:index-degeneracy (ii)-(iii).
-Status P* (not compiled). Compile with: lake env lean index_as_degeneration.lean
+IndexAsDegeneration.lean — sprint 84, the combinatorial step of prop:index-degeneracy (ii)-(iii).
+Status P* (not compiled). Compile with: lake env lean IndexAsDegeneration.lean
 
 A representation of the cyclic group Z/q (the torus) is restricted to the subgroup of order e, with q = e*m:
 the character a of Z/q gives the phase a mod e. If every character appears once, each phase appears m times;
 if the one of order 2 (a = q/2) appears twice or not at all, its phase (q/2) mod e appears m+1 or m-1 times.
 -/
 
-namespace index_as_degeneration
+namespace IndexAsDegeneration
 
 /-- Cuantos `a < q` tienen `a % e = j`: exactamente `m` si `q = e*m` y `j < e`. -/
 theorem count_residue (e m j : ℕ) (_he : 0 < e) (hj : j < e) :
@@ -86263,20 +86263,20 @@ theorem sigma_phase (e m : ℕ) (he : 0 < e) (hq : 2 ∣ e * m) :
         Nat.mod_eq_of_lt (by omega)]
     simp
 
-end index_as_degeneration
+end IndexAsDegeneration
 
 end IndexAsDegenerationLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S10. CierrePorAltura.lean  (session modules of 2026-11, compiled)
+-- BLOCK S10. ClosureByHeight.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ClosureByHeightLayer
 
 /-
-CierrePorAltura.lean — Sprints 64 and 65. Status P* (written without compiling: Claude's environment
+ClosureByHeight.lean — Sprints 64 and 65. Status P* (written without compiling: Claude's environment
 cannot reach the Mathlib cache). Compile in the corpus (Lean v4.33.1 + Mathlib) with:
-  lake env lean CierrePorAltura.lean
+  lake env lean ClosureByHeight.lean
 
 Contents.
   §1 Gaps: between admissible indices there are at most 10 (split) and 20 (inert).
@@ -86292,7 +86292,7 @@ Possible name adjustments depending on the Mathlib version:
   `le_div_iff₀` (formerly `le_div_iff`), `Real.add_one_le_exp`/`Real.log_le_sub_one_of_pos`.
 -/
 
-namespace CierrePorAltura
+namespace ClosureByHeight
 
 /-! ## §1 Gaps between admissible indices -/
 
@@ -86478,7 +86478,7 @@ theorem closure_support (Q n i p X : ℕ) (hn : 0 < n) (hpr : Nat.Prime p) (h5 :
     rw [hm] at h ⊢
     omega
 
-end CierrePorAltura
+end ClosureByHeight
 
 end ClosureByHeightLayer
 
@@ -88114,13 +88114,13 @@ end OneOperator
 end OneOperatorLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S20. clock_three  (sprint 119): when the clock has a factor 3,
+-- BLOCK S20. ClockThree  (sprint 119): when the clock has a factor 3,
 -- and the class 9 of ker G on μ₅.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ClockThreeLayer
 
-namespace clock_three
+namespace ClockThree
 
 /-- **The 3-part of an order.**  If `x ^ (3^k * m) = 1` with `3 ∤ m`, then the order
     of `x` is prime to `3` exactly when `x ^ m = 1`. -/
@@ -88155,7 +88155,7 @@ theorem classes_that_conjugate :
     (13 : ZMod 5) = 3 ∧ (17 : ZMod 5) = 2 ∧ (3 : ZMod 5) = 3 ∧ (7 : ZMod 5) = 2 := by
   decide
 
-end clock_three
+end ClockThree
 
 end ClockThreeLayer
 
@@ -88236,12 +88236,12 @@ end AnalyticSide
 end AnalyticSideLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S22. zeta_pentagonal  (sprint 120): ζ(s) at the five points a/5.
+-- BLOCK S22. ZetaPentagonal  (sprint 120): ζ(s) at the five points a/5.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ZetaPentagonalLayer
 
-namespace zeta_pentagonal
+namespace ZetaPentagonal
 open Complex HurwitzZeta
 open scoped LSeries.notation
 
@@ -88282,18 +88282,18 @@ theorem riemann_zeta_pentagonal_points {s : ℂ} (hs : 1 < s.re) :
   push_cast
   ring_nf
 
-end zeta_pentagonal
+end ZetaPentagonal
 
 end ZetaPentagonalLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S23. zeta_scope  (sprint 121): RH and GRH(χ₅) give RH for the zeros of
+-- BLOCK S23. ZetaScope  (sprint 121): RH and GRH(χ₅) give RH for the zeros of
 -- ζ · L(·, χ₅), the Dedekind zeta function of ℚ(√5), in the critical strip.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ZetaScopeLayer
 
-namespace zeta_scope
+namespace ZetaScope
 open F1PCFUnified
 
 /-- RH for `ζ`, as a statement. -/
@@ -88321,7 +88321,7 @@ theorem dedekind_strip_zeros_on_line (hζ : riemann_zeta_zeros_on_line)
       exact lt_irrefl _ h1
   · exact hL 5 chi5_D s h0 h1 h
 
-end zeta_scope
+end ZetaScope
 
 end ZetaScopeLayer
 
@@ -88615,19 +88615,19 @@ end AllInLean
 end AllInLeanLayerC
 
 -- =====================================================================
--- BLOCK S25. components_involutions (sprint 123): the three components P, C, F of Ω̂
+-- BLOCK S25. ComponentsInvolutions (sprint 123): the three components P, C, F of Ω̂
 -- are the three non-identity elements σ, τ, στ of the Klein group, each an involution.
 -- Proves the identification that the corpus took as the hypothesis
 -- `components_are_involutions` of `operator_is_made_of_the_group`.
 -- =====================================================================
 
 section ComponentsInvolutionsLayer
-/-! S25 · components_involutions
+/-! S25 · ComponentsInvolutions
 The Klein group generated by `σ s = 1 - s` and `τ s = conj s` on `ℂ` has exactly three
 non-identity elements, each an involution; indexing the three components `P, C, F` of `Ω̂`
 by `Fin 3`, the assignment `![σ, τ, σ ∘ τ]` is injective and lands on those three elements.
 -/
-namespace components_involutions
+namespace ComponentsInvolutions
 
 open Complex
 
@@ -88694,7 +88694,7 @@ theorem components_are_the_involutions :
     (∀ g : ℂ → ℂ, (g = id ∨ g = sig ∨ g = tau ∨ g = sig ∘ tau) → g ≠ id → ∃ i, comp i = g) :=
   ⟨comp_injective, comp_involution, comp_ne_id, nonidentity_is_component⟩
 
-end components_involutions
+end ComponentsInvolutions
 end ComponentsInvolutionsLayer
 
 
