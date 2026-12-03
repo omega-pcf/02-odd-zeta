@@ -271,6 +271,15 @@ owner and no file, so it is not a decision that can close today.
 The three rows of `HANDOFF-002` §8 stand, plus the two items 05 is applying
 in its own working tree (§3.4–§3.5).
 
+### 2.12 04's cover subtitle drops the certification clause (recorded)
+
+Victor, 2026-12-02 — the cover subtitle of 04 drops the certification clause;
+the title ends at "known Mersenne prime exponents". Rationale: for a formal
+paper the verification note in the title adds no information and risks
+overclaiming. Applied in `04-mersenne-cr` at `33b49dd` (title, package
+description, Lean header), with the regenerated artifacts at `4c5421a`. This
+row is a record of the ruling, not an open decision.
+
 ---
 
 ## 3. The scope of 05
