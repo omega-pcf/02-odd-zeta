@@ -82192,9 +82192,10 @@ theorem sum_log_le_log_norm (m X : ℕ) (hm : 1 ≤ m) :
         push_cast; ring
 
 /-- Σ sobre una unión ≤ suma de las sumas, para funciones no negativas. -/
-theorem sum_bi_union_le_of_nonneg {ι : Type*} [DecidableEq ι] (s : Finset ι)
+theorem sum_bi_union_le_of_nonneg {ι : Type*} (s : Finset ι)
     (t : ι → Finset ℕ) (f : ℕ → ℝ) (hf : ∀ x, 0 ≤ f x) :
     ∑ x ∈ s.biUnion t, f x ≤ ∑ i ∈ s, ∑ x ∈ t i, f x := by
+  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert a s ha ih =>
@@ -84307,10 +84308,12 @@ theorem cramer_uniform (c : ι → ℂ) (γ : ι → ℝ) (hγ : Function.Inject
         ≤ ‖c j‖ * ‖c k‖ * (3 / (1 + |γ j - γ k|)) := mul_le_mul_of_nonneg_left hw hc
       _ = 3 * (‖c j‖ * ‖c k‖ / (1 + |γ j - γ k|)) := by ring
 
+omit [DecidableEq ι] in
 /-- Sobre la recta, la energía media en [0, U] converge a Σ|c_j|² cuando U → ∞. -/
 theorem mean_tendsto_on_line (c : ι → ℂ) (γ : ι → ℝ) (hγ : Function.Injective γ) :
     Filter.Tendsto (fun U : ℝ => (1 / U) * ∫ u in (0:ℝ)..U, ‖trig c γ u‖ ^ 2)
       Filter.atTop (nhds (∑ j, ‖c j‖ ^ 2)) := by
+  classical
   set C := ∑ j, ∑ k, (if j = k then 0 else ‖c j‖ * ‖c k‖ * (2 / |γ j - γ k|)) with hC
   have hlim : Filter.Tendsto (fun U : ℝ => C / U) Filter.atTop (nhds 0) :=
     tendsto_const_nhds.div_atTop Filter.tendsto_id
@@ -84581,7 +84584,7 @@ theorem cramer_k_bounded {ι : Type*} [Fintype ι] [DecidableEq ι]
     y cumplen las hipótesis de conteo de `cramer_k_bounded`, en toda ventana de longitud ≥ 1
     la energía media de Σ c_j e^{iγ_j u} está a menos de 9·C₀²·B²·Σ K_s de Σ|c_j|².  La cota
     no depende del número de ceros ni de sus huecos. -/
-theorem energy_uniform_from_counting {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem energy_uniform_from_counting {ι : Type*} [Fintype ι]
     (γ : ι → ℝ) (c : ι → ℂ) (κ : ι → ℤ) {s C₀ B : ℝ} (hs : 1/2 < s) (hC₀ : 0 ≤ C₀) (hB : 0 ≤ B)
     (hγ : Function.Injective γ)
     (hbin : ∀ j, |γ j - κ j| ≤ 1) (hc : ∀ j, ‖c j‖ ≤ C₀ * wt 1 (κ j))
@@ -84590,6 +84593,7 @@ theorem energy_uniform_from_counting {ι : Type*} [Fintype ι] [DecidableEq ι]
     (a b : ℝ) (hab : 1 ≤ b - a) :
     |(1 / (b - a)) * (∫ u in a..b, ‖landau_plancherel.trig c γ u‖ ^ 2) - ∑ j, ‖c j‖ ^ 2|
       ≤ 9 * C₀ ^ 2 * B ^ 2 * ∑' p, kern s p := by
+  classical
   have h1 := landau_plancherel.cramer_uniform c γ hγ a b hab
   have h2 := cramer_k_bounded γ c κ hs hC₀ hB hbin hc hcount
   linarith
@@ -84680,7 +84684,7 @@ theorem energy_le_of_close (E T : ℝ → ℂ) (a b η : ℝ) (hab : a < b) (hη
       (H4) la fórmula explícita truncada: media de |E − Σ c_j e^{iγ_j u}|² en la ventana ≤ ϱ².
     Entonces la energía media de E en la ventana es ≤ (1 + η)(V + 9C₀²B²ΣK_s) + (1 + 1/η)ϱ².
     La cota no depende de la ventana ni del número de ceros usados en ella. -/
-theorem energy_bounded_of_explicit_formula {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem energy_bounded_of_explicit_formula {ι : Type*} [Fintype ι]
     (γ : ι → ℝ) (c : ι → ℂ) (κ : ι → ℤ) {s C₀ B V ϱ η : ℝ}
     (hs : 1/2 < s) (hC₀ : 0 ≤ C₀) (hB : 0 ≤ B) (hη : 0 < η)
     (hγ : Function.Injective γ)
@@ -84694,6 +84698,7 @@ theorem energy_bounded_of_explicit_formula {ι : Type*} [Fintype ι] [DecidableE
     (hϱ : (1 / (b - a)) * ∫ u in a..b, ‖E u - landau_plancherel.trig c γ u‖ ^ 2 ≤ ϱ ^ 2) :
     (1 / (b - a)) * ∫ u in a..b, ‖E u‖ ^ 2
       ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
+  classical
   have hab' : a < b := by linarith
   have hT : IntervalIntegrable (fun u => ‖landau_plancherel.trig c γ u‖ ^ 2) volume a b :=
     ((continuous_norm.comp (landau_plancherel.continuous_trig c γ)).pow 2).intervalIntegrable a b
@@ -85316,6 +85321,7 @@ open Finset
 
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 
+omit [DecidableEq G] in
 /-- Repartir el grupo por órdenes: los elementos cuyo orden cumple P se cuentan orden a orden. -/
 theorem card_filter_order (P : ℕ → Prop) [DecidablePred P] :
     #{g : G | P (orderOf g)}
@@ -85332,6 +85338,7 @@ theorem card_filter_order (P : ℕ → Prop) [DecidablePred P] :
     have hg' : P (orderOf g) := by simpa using hg
     exact mem_filter.mpr ⟨Nat.mem_divisors.mpr ⟨orderOf_dvd_card, Fintype.card_ne_zero⟩, hg'⟩
 
+omit [DecidableEq G] in
 /-- **El n-gono, exacto.**  En un grupo cíclico de orden N (el grupo de un primo, donde vive φ),
     los elementos de índice > j (j·orden < N) son Σ_{c ∣ N, j·c < N} φ(c). -/
 theorem card_large_index [IsCyclic G] (j : ℕ) :
@@ -85341,6 +85348,7 @@ theorem card_large_index [IsCyclic G] (j : ℕ) :
   refine sum_congr rfl fun c hc => ?_
   exact IsCyclic.card_orderOf_eq_totient (Nat.dvd_of_mem_divisors (mem_filter.mp hc).1)
 
+omit [DecidableEq G] in
 /-- **La ley 1/j en cada polígono:** la fracción de vértices con índice > j es ≤ d(N)/j.
     Es la geometría del n-gono; la ley de columna pide además que φ se reparta como un
     vértice al azar al variar el primo. -/
@@ -86150,7 +86158,7 @@ theorem mate_fixed_iff (ρ : ℂ) : 1 - (starRingEnd ℂ) ρ = ρ ↔ ρ.re = 1 
 
 /-- Si `H` conmuta con `D` y `v` es vector propio de `D`, entonces `H v` también lo es, con el mismo valor:
 `H` respeta cada sector de la simetría. -/
-theorem sector_invariant {n : Type*} [Fintype n] [DecidableEq n] (D H : Matrix n n ℂ) (hc : D * H = H * D)
+theorem sector_invariant {n : Type*} [Fintype n] (D H : Matrix n n ℂ) (hc : D * H = H * D)
     (v : n → ℂ) (c : ℂ) (hv : D *ᵥ v = c • v) : D *ᵥ (H *ᵥ v) = c • (H *ᵥ v) := by
   rw [mulVec_mulVec, hc, ← mulVec_mulVec, hv, mulVec_smul]
 
@@ -87128,9 +87136,10 @@ theorem two_part_inert_one_mod_four (p : ℕ) (hp : p % 4 = 1) :
 
 /-- (ii) En un primo escindido `p ≡ 3 (mód 4)`, con las dos raíces `x` y `y = 1 - x` de `X² - X - 1`
 (producto `-1`), el mínimo común múltiplo de sus órdenes tiene valuación 2-ádica `1`. -/
-theorem split_three_mod_four {F : Type*} [Field F] [Fintype F] [DecidableEq F] (x y : Fˣ)
+theorem split_three_mod_four {F : Type*} [Field F] [Fintype F] (x y : Fˣ)
     (hxy : (x : F) * y = -1) (hneg : (-1 : F) ≠ 1) (hcard : Fintype.card F % 4 = 3) :
     2 ∣ Nat.lcm (orderOf x) (orderOf y) ∧ ¬ 4 ∣ Nat.lcm (orderOf x) (orderOf y) := by
+  classical
   have hc : Fintype.card Fˣ = Fintype.card F - 1 := Fintype.card_units F
   constructor
   · by_contra hodd
