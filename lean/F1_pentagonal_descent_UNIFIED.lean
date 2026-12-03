@@ -16949,18 +16949,18 @@ theorem what_closes_and_what_does_not (ρ : ℂ) :
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §51  ·  one_generator_two_roots                            ║
-    ║  Un zeta_20, dos cuadraticas, |-4|*|5| = 20                     ║
+    ║  One zeta_20, two quadratics, |-4|*|5| = 20                     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ════════════════════════════════════════════════════════════════════
-    §51.1  `i` y su orden: la 4-parte
+    §51.1  `i` and its order: the 4-part
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] `i² = -1`, LA RAÍZ DEL VOLTEO DE SIGNO.** -/
+/-- **[P] `i² = -1`, THE ROOT OF THE SIGN FLIP.** -/
 theorem I_sq_eq_neg_one : I ^ 2 = -1 := I_sq
 
-/-- **[P] `i` TIENE ORDEN EXACTAMENTE 4.**  `i⁴ = 1` y ninguna potencia
-    menor lo es: el orden 4 DOBLA el orden 2 del signo. -/
+/-- **[P] `i` HAS ORDER EXACTLY 4.**  `i⁴ = 1` and no smaller power
+    is: the order 4 DOUBLES the order 2 of the sign. -/
 theorem I_order_exactly_four :
     I ^ 4 = 1 ∧ I ^ 1 ≠ 1 ∧ I ^ 2 ≠ 1 ∧ I ^ 3 ≠ 1 := by
   refine ⟨by simp [pow_succ, I_mul_I], ?_, ?_, ?_⟩
@@ -16970,74 +16970,74 @@ theorem I_order_exactly_four :
     have : (I ^ 3).re = (1 : ℂ).re := congrArg Complex.re h
     simp [pow_succ] at this
 
-/-- **[P] `i` ES RAÍZ DE `x² + 1`, DISCRIMINANTE `-4`.**
-    `disc(x² + bx + c) = b² - 4c` con `b = 0`, `c = 1`. -/
+/-- **[P] `i` IS A ROOT OF `x² + 1`, DISCRIMINANT `-4`.**
+    `disc(x² + bx + c) = b² - 4c` with `b = 0`, `c = 1`. -/
 theorem I_is_root_disc_neg_four :
     I ^ 2 + 1 = 0 ∧ ((0 : ℝ) ^ 2 - 4 * 1 = -4) := by
   refine ⟨by rw [I_sq]; ring, by norm_num⟩
 
-/-- **[P] LA PROYECCIÓN `⟨i⟩ → {±1}`.**  Elevar al cuadrado envía
-    `ℤ/4` sobre `ℤ/2`, con núcleo `{±1}`: el dato angular de `ℝ` es el
-    signo, y el de `ℂ` es su extensión de orden 4. -/
+/-- **[P] THE PROJECTION `⟨i⟩ → {±1}`.**  Squaring sends
+    `ℤ/4` onto `ℤ/2`, with kernel `{±1}`: the angular datum of `ℝ` is the
+    sign, and that of `ℂ` is its order-4 extension. -/
 theorem I_squares_onto_sign :
     I ^ 2 = -1 ∧ (-1 : ℂ) ^ 2 = 1 ∧ (1 : ℂ) ^ 2 = 1 := by
   refine ⟨I_sq, by ring, by ring⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §51.2  `φ` y su cuadrática: la 5-parte
+    §51.2  `φ` and its quadratic: the 5-part
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] `φ` ES RAÍZ DE `x² - x - 1`, DISCRIMINANTE `5`.**
-    `disc = (-1)² - 4·(-1) = 5`, el disc de `ℚ(√5)` y la parte impar
-    del conductor. -/
+/-- **[P] `φ` IS A ROOT OF `x² - x - 1`, DISCRIMINANT `5`.**
+    `disc = (-1)² - 4·(-1) = 5`, the disc of `ℚ(√5)` and the odd part
+    of the conductor. -/
 theorem phi_is_root_disc_five (x : ℝ) (h : x ^ 2 = x + 1) :
     x ^ 2 - x - 1 = 0 ∧ ((-1 : ℝ) ^ 2 - 4 * (-1) = 5) := by
   refine ⟨by linarith [h], by norm_num⟩
 
-/-- **[P] EL CONDUCTOR ES EL PRODUCTO DE LOS DOS DISCRIMINANTES.**
-    `|−4| · |5| = 20 = lcm(4,5)`, y `4` y `5` son coprimos. -/
+/-- **[P] THE CONDUCTOR IS THE PRODUCT OF THE TWO DISCRIMINANTS.**
+    `|−4| · |5| = 20 = lcm(4,5)`, and `4` and `5` are coprime. -/
 theorem conductor_is_product_of_discriminants :
     (4 : ℕ) * 5 = 20 ∧ Nat.lcm 4 5 = 20 ∧ Nat.gcd 4 5 = 1 := by
   refine ⟨by norm_num, by decide, by decide⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §51.3  Un generador: `ζ₂₀` produce las dos
+    §51.3  One generator: `ζ₂₀` produces the two
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[C] EL GENERADOR.**  Entrada clásica, visible en la firma:
-    `ζ₂₀` es una raíz primitiva vigésima, y sus potencias `5` y `2`
-    dan `i` y `ζ₁₀`.  De ahí, la traza de `ζ₁₀` es `φ`. -/
+/-- **[C] THE GENERATOR.**  Classical input, visible in the signature:
+    `ζ₂₀` is a primitive twentieth root, and its powers `5` and `2`
+    give `i` and `ζ₁₀`.  Hence the trace of `ζ₁₀` is `φ`. -/
 def primitive_twentieth (ζ : ℂ) (φ : ℝ) : Prop :=
   ζ ^ 20 = 1 ∧ ζ ^ 5 = I ∧ ζ ^ 2 + (starRingEnd ℂ) (ζ ^ 2) = (φ : ℂ)
 
-/-- **[P] DEL GENERADOR SALEN LAS DOS CARAS.**  Bajo
-    `primitive_twentieth`: la cara angular es `ζ^5 = i`, directa; y la
-    radial es `φ`, obtenida por TRAZA de `ζ^2`. -/
+/-- **[P] THE TWO FACES COME FROM THE GENERATOR.**  Under
+    `primitive_twentieth`: the angular face is `ζ^5 = i`, direct; and the
+    radial one is `φ`, obtained by TRACE of `ζ^2`. -/
 theorem two_faces_from_one_generator (ζ : ℂ) (φ : ℝ)
     (h : primitive_twentieth ζ φ) :
     ζ ^ 5 = I ∧ ζ ^ 2 + (starRingEnd ℂ) (ζ ^ 2) = (φ : ℂ) :=
   ⟨h.2.1, h.2.2⟩
 
-/-- **[P] LOS EXPONENTES SON COPRIMOS Y RECONSTRUYEN `20`.**
-    `gcd(2,5) = 1`, `lcm(2,5) = 10`, y `20 = 2·10`. -/
+/-- **[P] THE EXPONENTS ARE COPRIME AND RECONSTRUCT `20`.**
+    `gcd(2,5) = 1`, `lcm(2,5) = 10`, and `20 = 2·10`. -/
 theorem exponents_two_and_five :
     Nat.gcd 2 5 = 1 ∧ Nat.lcm 2 5 = 10 ∧ 2 * 10 = 20 := by
   refine ⟨by decide, by decide, by norm_num⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §51.4  La traza necesita `i`
+    §51.4  The trace needs `i`
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LA TRAZA ES REAL, Y VALE `2·Re`.**  `z + conj z = 2 Re z`:
-    la operación que baja de `ℂ` a `ℝ`. -/
+/-- **[P] THE TRACE IS REAL, AND EQUALS `2·Re`.**  `z + conj z = 2 Re z`:
+    the operation that descends from `ℂ` to `ℝ`. -/
 theorem trace_lands_in_R (z : ℂ) :
     z + (starRingEnd ℂ) z = ((2 * z.re : ℝ) : ℂ) := by
   -- (2026-09-05) Exactly `Complex.add_conj` (the ascription is transparent).
   exact Complex.add_conj z
 
-/-- **[P] Y SOBRE EL CÍRCULO, `conj = inv`.**  Por eso la traza es
-    `z + 1/z`: la suma de un punto y su inverso.  Sin `i` no hay
-    círculo, y sin círculo la traza no es esa suma. -/
+/-- **[P] AND ON THE CIRCLE, `conj = inv`.**  That is why the trace is
+    `z + 1/z`: the sum of a point and its inverse.  Without `i` there is no
+    circle, and without a circle the trace is not that sum. -/
 theorem trace_on_circle_is_z_plus_inv (z : ℂ) (hz : z ≠ 0)
     (h : normSq z = 1) :
     z + (starRingEnd ℂ) z = z + z⁻¹ := by
@@ -17048,37 +17048,37 @@ theorem trace_on_circle_is_z_plus_inv (z : ℂ) (hz : z ≠ 0)
     linear_combination hn
   rw [hconj]
 
-/-- **[O] LA CARA RADIAL SE DEFINE CON `i`.**  `φ = ζ₁₀ + ζ₁₀⁻¹` es una
-    traza sobre el círculo unidad, y el círculo existe porque `i² = -1`
-    da a `ℂ` su estructura de plano.  Registrado: no hay «cara radial»
-    anterior a `i`; la dualidad es de COORDENADAS, no de objetos. -/
+/-- **[O] THE RADIAL FACE IS DEFINED WITH `i`.**  `φ = ζ₁₀ + ζ₁₀⁻¹` is a
+    trace on the unit circle, and the circle exists because `i² = -1`
+    gives `ℂ` its plane structure.  Recorded: there is no “radial face”
+    prior to `i`; the duality is of COORDINATES, not of objects. -/
 theorem radial_face_needs_I (ζ : ℂ) (hζ : ζ ≠ 0) (h : normSq ζ = 1) :
     ζ + (starRingEnd ℂ) ζ = ζ + ζ⁻¹ ∧ I ^ 2 = -1 :=
   ⟨trace_on_circle_is_z_plus_inv ζ hζ h, I_sq⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §51.5  `i² = -1` hace tres cosas, y son la misma
+    §51.5  `i² = -1` does three things, and they are the same
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] (1) CONVIERTE LA RESTA DEL INVARIANTE EN SUMA.**
-    Con `c = Re z` y `r = i·Im z`: `c² - r² = c² + (Im z)² = ‖z‖²`. -/
+/-- **[P] (1) IT TURNS THE DIFFERENCE OF THE INVARIANT INTO A SUM.**
+    With `c = Re z` and `r = i·Im z`: `c² - r² = c² + (Im z)² = ‖z‖²`. -/
 theorem invariant_becomes_a_sum (x y : ℝ) :
     (x : ℂ) ^ 2 - ((y : ℂ) * I) ^ 2 = ((x ^ 2 + y ^ 2 : ℝ) : ℂ) := by
   push_cast
   rw [mul_pow, I_sq]
   ring
 
-/-- **[P] (2) ES LA DIRECCIÓN DEL RADIO.**  El radio del par de
-    reflexión es `ρ - 1/2 = δ + iγ`; `E` pide `δ = 0`, es decir que el
-    radio viva ENTERO en la dirección de `i`. -/
+/-- **[P] (2) IT IS THE DIRECTION OF THE RADIUS.**  The radius of the
+    reflection pair is `ρ - 1/2 = δ + iγ`; `E` asks for `δ = 0`, that is that the
+    radius live ENTIRELY in the direction of `i`. -/
 theorem radius_direction (ρ : ℂ) :
     (ρ - 1 / 2).re = ρ.re - 1 / 2 ∧ (ρ - 1 / 2).im = ρ.im := by
   simp only [sub_re, sub_im]
   norm_num
 
-/-- **[P] (3) Y HACE QUE `e₂` SEA REAL EXACTAMENTE AHÍ.**
-    `Im(ρ(1-ρ)) = Im ρ · (1 - 2 Re ρ)`, luego con `γ ≠ 0` se anula si y
-    sólo si `Re ρ = 1/2`. -/
+/-- **[P] (3) AND IT MAKES `e₂` REAL EXACTLY THERE.**
+    `Im(ρ(1-ρ)) = Im ρ · (1 - 2 Re ρ)`, hence with `γ ≠ 0` it vanishes if and
+    only if `Re ρ = 1/2`. -/
 theorem e_two_real_iff_critical (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     (ρ * (1 - ρ)).im = 0 ↔ ρ.re = 1 / 2 := by
   have him : (ρ * (1 - ρ)).im = ρ.im * (1 - 2 * ρ.re) := by
@@ -17092,9 +17092,9 @@ theorem e_two_real_iff_critical (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     · linarith
   · intro h; rw [h]; ring
 
-/-- **[P] LAS TRES SON LA MISMA.**  La dirección del radio, la
-    realidad de `e₂` y la suma del invariante son tres lecturas de
-    `i² = -1` sobre el mismo par. -/
+/-- **[P] THE THREE ARE THE SAME.**  The direction of the radius, the
+    reality of `e₂` and the sum of the invariant are three readings of
+    `i² = -1` on the same pair. -/
 theorem three_are_one (ρ : ℂ) (hγ : ρ.im ≠ 0) (x y : ℝ) :
     ((ρ - 1 / 2).re = 0 ↔ ρ.re = 1 / 2) ∧
     ((ρ * (1 - ρ)).im = 0 ↔ ρ.re = 1 / 2) ∧
@@ -17105,23 +17105,23 @@ theorem three_are_one (ρ : ℂ) (hγ : ρ.im ≠ 0) (x y : ℝ) :
   constructor <;> intro h <;> linarith
 
 /-! ════════════════════════════════════════════════════════════════════
-    §51.6  El ápice, por las dos caras
+    §51.6  The apex, through the two faces
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[C] EL PUNTO DE ENCUENTRO.**  Las dos caras dan `1/2`:
-    la angular por `cos(π/3)`, la radial por `φ^{-λ}`.  Los valores
-    exactos van como hipótesis explícita. -/
+/-- **[C] THE MEETING POINT.**  The two faces give `1/2`:
+    the angular one by `cos(π/3)`, the radial one by `φ^{-λ}`.  The exact
+    values enter as an explicit hypothesis. -/
 def apex_both_faces (cπ φ lam : ℝ) : Prop :=
   cπ = 1 / 2 ∧ φ ^ (-lam) = 1 / 2
 
-/-- **[P] Y ENTONCES COINCIDEN.**  Trivial una vez enunciadas, y ése
-    es el punto: el contenido está en que las dos rutas independientes
-    aterricen en el mismo valor. -/
+/-- **[P] AND THEREFORE THEY COINCIDE.**  Trivial once stated, and that
+    is the point: the content is that the two independent routes
+    land on the same value. -/
 theorem apex_agreement (cπ φ lam : ℝ) (h : apex_both_faces cπ φ lam) :
     cπ = φ ^ (-lam) := by rw [h.1, h.2]
 
-/-- **[P] EL PUENTE DE MERSENNE DA LA RUTA RADIAL.**
-    `φ^{-log 2 / log φ} = 1/2` para todo `φ > 1`. -/
+/-- **[P] THE MERSENNE BRIDGE GIVES THE RADIAL ROUTE.**
+    `φ^{-log 2 / log φ} = 1/2` for every `φ > 1`. -/
 theorem mersenne_route (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (-(Real.log 2 / Real.log φ)) = 1 / 2 := by
   have hlog : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos hφ)
@@ -17137,24 +17137,24 @@ theorem mersenne_route (φ : ℝ) (hφ : 1 < φ) :
     §51.7  El conjunto completo
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL CONJUNTO COMPLETO, EN SUS PIEZAS FORMALIZABLES.**
+/-- **[P] THE COMPLETE SET, IN ITS FORMALISABLE PIECES.**
 
-    Un generador, dos raíces cuadráticas, dos discriminantes cuyo
-    producto es el conductor, y un ápice donde las dos caras se
-    encuentran.
+    One generator, two quadratic roots, two discriminants whose
+    product is the conductor, and an apex where the two faces
+    meet.
 
-    · `i² = -1`, orden exacto `4`, raíz de `x² + 1`, disc `-4`
-    · `φ² = φ + 1`, raíz de `x² - x - 1`, disc `5`
-    · `|-4| · |5| = 20 = lcm(4,5)`, con `gcd(4,5) = 1`
-    · `ζ₂₀^5 = i` y `Tr(ζ₂₀²) = φ`: una sola fuente
-    · `i² = -1` suma las dos coordenadas en el invariante
-    · y `E` es que el radio viva entero en la dirección de `i` -/
+    · `i² = -1`, exact order `4`, root of `x² + 1`, disc `-4`
+    · `φ² = φ + 1`, root of `x² - x - 1`, disc `5`
+    · `|-4| · |5| = 20 = lcm(4,5)`, with `gcd(4,5) = 1`
+    · `ζ₂₀^5 = i` and `Tr(ζ₂₀²) = φ`: a single source
+    · `i² = -1` sums the two coordinates in the invariant
+    · and `E` is that the radius live entirely in the direction of `i` -/
 theorem the_complete_set (x : ℝ) (hx : x ^ 2 = x + 1) (φ : ℝ) (hφ : 1 < φ)
     (ρ : ℂ) (hγ : ρ.im ≠ 0) (u v : ℝ) :
     -- the two roots and their discriminants
     (I ^ 2 + 1 = 0 ∧ (0 : ℝ) ^ 2 - 4 * 1 = -4) ∧
     (x ^ 2 - x - 1 = 0 ∧ (-1 : ℝ) ^ 2 - 4 * (-1) = 5) ∧
-    -- el conductor es su producto
+    -- the conductor is their product
     ((4 : ℕ) * 5 = 20 ∧ Nat.lcm 4 5 = 20 ∧ Nat.gcd 4 5 = 1) ∧
     -- i tiene orden exacto 4
     (I ^ 4 = 1 ∧ I ^ 2 ≠ 1) ∧
@@ -17170,101 +17170,101 @@ theorem the_complete_set (x : ℝ) (hx : x ^ 2 = x + 1) (φ : ℝ) (hφ : 1 < φ
           invariant_becomes_a_sum u v, e_two_real_iff_critical ρ hγ,
           mersenne_route φ hφ⟩
 
-/-- **[O] LO QUE EL CONJUNTO CIERRA, Y LO QUE NO.**
+/-- **[O] WHAT THE SET CLOSES, AND WHAT IT DOES NOT.**
 
-    CIERRA la procedencia: las dos caras no son postuladas, salen de un
-    solo `ζ₂₀`; sus cuadráticas tienen discriminantes `-4` y `5` cuyo
-    producto ES el conductor; y `i² = -1` es simultáneamente el orden
-    de la 4-parte, la suma del invariante y la dirección del radio.
+    It CLOSES the provenance: the two faces are not postulated, they come from a
+    single `ζ₂₀`; their quadratics have discriminants `-4` and `5` whose
+    product IS the conductor; and `i² = -1` is simultaneously the order
+    of the 4-part, the sum of the invariant and the direction of the radius.
 
-    NO CIERRA `E` TODAVÍA.  `E` sigue siendo que el radio de TODO cero esté en
-    `i·ℝ`; `e_two_real_iff_critical` da la equivalencia en cada cero,
-    no la uniformidad sobre el conjunto.
+    It does NOT CLOSE `E` YET.  `E` remains that the radius of EVERY zero lie in
+    `i·ℝ`; `e_two_real_iff_critical` gives the equivalence at each zero,
+    not the uniformity over the set.
 
-    Y no hay dualidad irreconciliable: `φ` se obtiene por traza sobre
-    el círculo, que existe por `i`.  Las dos caras son dos coordenadas
-    de un objeto, y se encuentran en `1/2`. -/
+    And there is no irreconcilable duality: `φ` is obtained by trace on
+    the circle, which exists through `i`.  The two faces are two coordinates
+    of one object, and they meet at `1/2`. -/
 theorem what_the_set_closes (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     ((ρ * (1 - ρ)).im = 0 ↔ ρ.re = 1 / 2) ∧ I ^ 2 = -1 :=
   ⟨e_two_real_iff_critical ρ hγ, I_sq⟩
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LA PIEZA NUEVA es `conductor_is_product_of_discriminants`:
-      `|disc ℚ(i)| · |disc ℚ(√5)| = 4 · 5 = 20`.  El conductor no se
-      postula: es el producto de los discriminantes de las dos
-      cuadráticas que las dos caras satisfacen.
+   1. THE NEW PIECE is `conductor_is_product_of_discriminants`:
+      `|disc ℚ(i)| · |disc ℚ(√5)| = 4 · 5 = 20`.  The conductor is not
+      postulated: it is the product of the discriminants of the two
+      quadratics that the two faces satisfy.
 
-   2. `primitive_twentieth` ES [C] Y VISIBLE EN LA FIRMA.  Si Mathlib
-      provee las potencias de `ζ₂₀` y `Real.cos_pi_div_five`, pasa a
-      [P].  Lo que el módulo prueba es la CONSECUENCIA: de un
-      generador salen las dos caras, una directa y otra por traza.
+   2. `primitive_twentieth` IS [C] AND VISIBLE IN THE SIGNATURE.  If Mathlib
+      provides the powers of `ζ₂₀` and `Real.cos_pi_div_five`, it moves to
+      [P].  What the module proves is the CONSEQUENCE: from one
+      generator come the two faces, one direct and one by trace.
 
-   3. `radial_face_needs_I` REGISTRA lo corregido en la sesión: la
-      traza `z + conj z` es `z + 1/z` sólo sobre el círculo, y el
-      círculo existe por `i² = -1`.  No hay cara radial anterior a `i`.
+   3. `radial_face_needs_I` RECORDS what was corrected in the session: the
+      trace `z + conj z` is `z + 1/z` only on the circle, and the
+      circle exists through `i² = -1`.  There is no radial face prior to `i`.
 
-   4. `three_are_one` ES EL NÚCLEO.  La dirección del radio, la
-      realidad de `e₂` y la suma del invariante son tres lecturas de
-      `i² = -1` sobre el mismo par —no tres hechos que coinciden.
+   4. `three_are_one` IS THE CORE.  The direction of the radius, the
+      reality of `e₂` and the sum of the invariant are three readings of
+      `i² = -1` on the same pair —not three facts that coincide.
 
-   5. NOMBRES A VERIFICAR.  `Complex.I_sq`, `Complex.add_conj`,
+   5. NAMES TO VERIFY.  `Complex.I_sq`, `Complex.add_conj`,
       `Complex.mul_conj`, `Real.rpow_def_of_pos`, `Real.rpow_neg`,
       `Real.log_pos`, `Nat.lcm`.
 
-   6. RECUENTO DE LA SESIÓN.  §47 (42) + §48 (48) + §49 (16) +
-      §50 (15) + §51 = el módulo unificado; 0 sorrys, 0 axiomas.
-      Pendiente de compilación por Hermes.
+   6. SESSION COUNT.  §47 (42) + §48 (48) + §49 (16) +
+      §50 (15) + §51 = the unified module; 0 sorrys, 0 axioms.
+      Pending compilation by Hermes.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §52  ·  the_additive_side_is_global                        ║
-    ║  El lado aditivo es global; chi_4 y chi_5 juntas; pi(5) = 20    ║
+    ║  The additive side is global; chi_4 and chi_5 together; pi(5) = 20║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ════════════════════════════════════════════════════════════════════
-    §52.1  El `0` es el origen de la torre
+    §52.1  The `0` is the origin of the tower
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] `F₀ = 0` ES DONDE EMPIEZA LA SUCESIÓN.**  No es una hipótesis
-    que se impone: es el valor inicial de la recursión. -/
+/-- **[P] `F₀ = 0` IS WHERE THE SEQUENCE BEGINS.**  It is not a hypothesis
+    that is imposed: it is the initial value of the recursion. -/
 theorem fib_zero_is_the_origin : Nat.fib 0 = 0 ∧ Nat.fib 1 = 1 := by
   refine ⟨rfl, rfl⟩
 
-/-- **[P] LA RECURSIÓN GENERA TODO DESDE EL ORIGEN.**
-    `F_{n+2} = F_{n+1} + F_n`: la torre entera está determinada por
-    `F₀ = 0` y `F₁ = 1`. -/
+/-- **[P] THE RECURSION GENERATES EVERYTHING FROM THE ORIGIN.**
+    `F_{n+2} = F_{n+1} + F_n`: the whole tower is determined by
+    `F₀ = 0` and `F₁ = 1`. -/
 theorem fib_recursion_from_origin (n : ℕ) :
     Nat.fib (n + 2) = Nat.fib (n + 1) + Nat.fib n := by
   -- (2026-09-05) v4.30: fib_add_two suma en orden inverso.
   rw [Nat.fib_add_two]
   omega
 
-/-- **[P] LA CADENA `5 → 1 → 0` ES `k = 2 → 1 → 0`.**
-    Con `disc = 5·F_k²` para `k` par y `L_k²` para `k` impar:
-    `k=2 → 5`, `k=1 → 1`, `k=0 → 0`.  El descenso va HACIA el origen,
-    dentro de la misma familia. -/
+/-- **[P] THE CHAIN `5 → 1 → 0` IS `k = 2 → 1 → 0`.**
+    With `disc = 5·F_k²` for `k` even and `L_k²` for `k` odd:
+    `k=2 → 5`, `k=1 → 1`, `k=0 → 0`.  The descent goes TOWARDS the origin,
+    inside the same family. -/
 theorem discriminant_chain_to_origin :
     5 * (Nat.fib 2) ^ 2 = 5 ∧ 5 * (Nat.fib 0) ^ 2 = 0 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[O] `E ⟺ k = 0` NO IMPORTA NADA.**  El `0` al que la cadena
-    desciende es el origen de la torre, no una condición externa.
-    Registrado contra la lectura que lo trataba como entrada. -/
+/-- **[O] `E ⟺ k = 0` DOES NOT IMPORT ANYTHING.**  The `0` to which the chain
+    descends is the origin of the tower, not an external condition.
+    Recorded against the reading that treated it as an input. -/
 theorem zero_is_origin_not_input :
     Nat.fib 0 = 0 ∧ (∀ n : ℕ, Nat.fib (n + 2) = Nat.fib (n + 1) + Nat.fib n) :=
   ⟨rfl, fun n => by rw [Nat.fib_add_two]; omega⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §52.2  El descenso aditivo no deja residuo: Binet es global
+    §52.2  The additive descent leaves no residue: Binet is global
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LA TORRE, PARA TODO `n`.**  Bajo `x² = x + 1`,
-    `x^{n+1} = F_{n+1}·x + Fₙ` **para todo `n ∈ ℕ`** —no en un rango.
-    El descenso aditivo está definido globalmente. -/
+/-- **[P] THE TOWER, FOR EVERY `n`.**  Under `x² = x + 1`,
+    `x^{n+1} = F_{n+1}·x + Fₙ` **for every `n ∈ ℕ`** —not on a range.
+    The additive descent is defined globally. -/
 theorem tower_holds_for_all_n (x : ℝ) (h : x ^ 2 = x + 1) (n : ℕ) :
     x ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * x + (Nat.fib n : ℝ) := by
   induction n with
@@ -17275,22 +17275,22 @@ theorem tower_holds_for_all_n (x : ℝ) (h : x ^ 2 = x + 1) (n : ℕ) :
     push_cast
     nlinarith [h]
 
-/-- **[P] LA CONVOLUCIÓN, PARA TODOS `m, n`.**
-    `F_{m+n+1} = F_{m+1}F_{n+1} + F_m F_n`: multiplicar en la torre es
-    sumar índices, y la identidad vale globalmente. -/
+/-- **[P] THE CONVOLUTION, FOR ALL `m, n`.**
+    `F_{m+n+1} = F_{m+1}F_{n+1} + F_m F_n`: multiplying in the tower is
+    adding indices, and the identity holds globally. -/
 theorem fib_convolution (m n : ℕ) :
     Nat.fib (m + n + 1) = Nat.fib (m + 1) * Nat.fib (n + 1)
       + Nat.fib m * Nat.fib n := by
   rw [add_comm m n, Nat.fib_add]
   ring
 
-/-- **[O] Y NO HAY RESIDUO INTERMEDIO.**  El descenso estándar pasa por
-    `(ℤ/b)* → ℤ₂₀* → ℤ₂×ℤ₂`; el áureo va `P → ℤ²` por Binet y reduce
-    `mod p` directamente, sin capa intermedia.  Por eso alcanza las
-    cuatro fibras y no sólo la diagonal.
+/-- **[O] AND THERE IS NO INTERMEDIATE RESIDUE.**  The standard descent goes through
+    `(ℤ/b)* → ℤ₂₀* → ℤ₂×ℤ₂`; the golden one goes `P → ℤ²` by Binet and reduces
+    `mod p` directly, with no intermediate layer.  That is why it reaches
+    the four fibres and not only the diagonal.
 
-    Se registra como observación: el contenido computacional está en
-    `tower_holds_for_all_n` y `fib_convolution`, ambos globales. -/
+    It is recorded as an observation: the computational content is in
+    `tower_holds_for_all_n` and `fib_convolution`, both global. -/
 theorem golden_descent_has_no_intermediate_residue
     (x : ℝ) (h : x ^ 2 = x + 1) :
     (∀ n : ℕ, x ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * x + (Nat.fib n : ℝ)) ∧
@@ -17299,22 +17299,22 @@ theorem golden_descent_has_no_intermediate_residue
   ⟨tower_holds_for_all_n x h, fib_convolution⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §52.3  `G` es global; lo parcial es la lectura
+    §52.3  `G` is global; what is partial is the reading
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[C] EL CARÁCTER DESDE FIBONACCI.**  Entrada clásica, visible en
-    la firma: para `p` primo, `p ≠ 5`, el signo de `F_p mod p` es
-    `χ₅(p)` (`prop:fib-split`).  Es un enunciado sobre TODOS los
-    primos, no sobre un rango. -/
+/-- **[C] THE CHARACTER FROM FIBONACCI.**  Classical input, visible in
+    the signature: for `p` prime, `p ≠ 5`, the sign of `F_p mod p` is
+    `χ₅(p)` (`prop:fib-split`).  It is a statement about ALL
+    primes, not about a range. -/
 def fib_split (χ : ℕ → ℤ) (sgn : ℕ → ℤ) : Prop :=
   ∀ p : ℕ, p.Prime → p ≠ 5 → χ p = sgn p
 
-/-- **[P] Y ENTONCES EL ENUNCIADO ES GLOBAL.**  Bajo `fib_split`, toda
-    afirmación sobre `χ₅` en los primos es una afirmación sobre
-    Fibonacci en los primos: mismo cuantificador, mismo dominio.
+/-- **[P] AND THEREFORE THE STATEMENT IS GLOBAL.**  Under `fib_split`, every
+    claim about `χ₅` on the primes is a claim about
+    Fibonacci on the primes: same quantifier, same domain.
 
-    No hay «parcial local» que extender: el índice es el conjunto de
-    los primos. -/
+    There is no “local partial” to extend: the index is the set of
+    the primes. -/
 theorem chi_statement_is_a_fibonacci_statement
     (χ sgn : ℕ → ℤ) (h : fib_split χ sgn) (Φ : ℤ → Prop) :
     (∀ p : ℕ, p.Prime → p ≠ 5 → Φ (χ p)) ↔
@@ -17323,13 +17323,13 @@ theorem chi_statement_is_a_fibonacci_statement
   · intro hf p hp h5; rw [← h p hp h5]; exact hf p hp h5
   · intro hf p hp h5; rw [h p hp h5]; exact hf p hp h5
 
-/-- **[O] `G` SE DEFINE SOBRE EL GLOBAL.**  `G = (χ₄, χ₅)` vive en
-    `ℤ₂₀`; base `10` es un levantamiento INYECTIVO cuya imagen es la
-    diagonal —dos de las cuatro fibras— y base `20` es BIYECTIVA sobre
-    las cuatro.
+/-- **[O] `G` IS DEFINED ON THE GLOBAL OBJECT.**  `G = (χ₄, χ₅)` lives on
+    `ℤ₂₀`; base `10` is an INJECTIVE lift whose image is the
+    diagonal —two of the four fibres— and base `20` is BIJECTIVE onto
+    the four.
 
-    Lo parcial es la lectura, no el objeto.  Confundirlos fue la
-    rectificación E55. -/
+    What is partial is the reading, not the object.  Confusing them was
+    rectification E55. -/
 theorem base_ten_reads_partially_the_object_is_global :
     ({1, 3, 7, 9} : Finset ℕ).card = 4 ∧
     ({0, 1} : Finset ℕ).card = 2 ∧
@@ -17337,89 +17337,89 @@ theorem base_ten_reads_partially_the_object_is_global :
   refine ⟨by decide, by decide, by decide⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §52.4  Las tres escrituras del abierto, con su índice
+    §52.4  The three writings of the open item, with their index
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- Criterio de Weil, indexado por un parámetro REAL. -/
+/-- Weil criterion, indexed by a REAL parameter. -/
 def weil_positive (Q : ℝ → ℝ) : Prop := ∀ L : ℝ, 0 < L → 0 ≤ Q L
 
-/-- Criterio de Weil PROBADO EN UNA VENTANA: `2L < log 64`. -/
+/-- Weil criterion PROVED ON A WINDOW: `2L < log 64`. -/
 def weil_positive_on_window (Q : ℝ → ℝ) : Prop :=
   ∀ L : ℝ, 0 < L → 2 * L < Real.log 64 → 0 ≤ Q L
 
-/-- Criterio de Li, indexado por `n ∈ ℕ` —el índice de la torre. -/
+/-- Li criterion, indexed by `n ∈ ℕ` —the index of the tower. -/
 def li_positive (lam : ℕ → ℝ) : Prop := ∀ n : ℕ, 0 ≤ lam n
 
-/-- **[P] LA VENTANA ES UNA PROPIEDAD DE LA ESCRITURA DE WEIL.**
-    `weil_positive` implica `weil_positive_on_window`, y la recíproca es
-    justamente lo que falta EN ESA RUTA.  El índice `L` es real, y por
-    eso admite ventanas. -/
+/-- **[P] THE WINDOW IS A PROPERTY OF THE WEIL WRITING.**
+    `weil_positive` implies `weil_positive_on_window`, and the converse is
+    precisely what is missing ON THAT ROUTE.  The index `L` is real, and that
+    is why it admits windows. -/
 theorem window_is_weaker (Q : ℝ → ℝ) (h : weil_positive Q) :
     weil_positive_on_window Q :=
   fun L hL _ => h L hL
 
-/-- **[P] EL ÍNDICE DE LI ES EL DE LA TORRE.**  `li_positive` cuantifica
-    sobre `ℕ` —el mismo `n` de `x^{n+1} = F_{n+1}x + Fₙ`.  No hay
-    parámetro real que restringir: o vale para todo `n`, o no.
+/-- **[P] THE LI INDEX IS THE TOWER'S.**  `li_positive` quantifies
+    over `ℕ` —the same `n` of `x^{n+1} = F_{n+1}x + Fₙ`.  There is no
+    real parameter to restrict: either it holds for every `n`, or it does not.
 
-    Se exhibe la coincidencia de índices. -/
+    The coincidence of indices is exhibited. -/
 theorem li_index_is_the_tower_index (lam : ℕ → ℝ) (x : ℝ) (h : x ^ 2 = x + 1) :
     (li_positive lam ↔ ∀ n : ℕ, 0 ≤ lam n) ∧
     (∀ n : ℕ, x ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * x + (Nat.fib n : ℝ)) :=
   ⟨Iff.rfl, tower_holds_for_all_n x h⟩
 
-/-- **[O] LAS TRES ESCRITURAS, CON SU ÍNDICE.**
+/-- **[O] THE THREE WRITINGS, WITH THEIR INDEX.**
 
-    | escritura | índice | forma del hueco |
+    | writing | index | shape of the gap |
     |---|---|---|
-    | `Q(g_L) ≥ 0` | `L` real | ventana `2L < log 64` |
-    | `λₙ ≥ 0` | `n ∈ ℕ` | el índice de la torre |
-    | `S(x) ≤ 0` | los primos | sesgo de Fibonacci |
+    | `Q(g_L) ≥ 0` | `L` real | window `2L < log 64` |
+    | `λₙ ≥ 0` | `n ∈ ℕ` | the index of the tower |
+    | `S(x) ≤ 0` | the primes | Fibonacci bias |
 
-    Las tres son `E`.  Pero sólo la primera admite «ventana»: es su
-    índice el que es real.  Las otras dos están indexadas por el lado
-    aditivo, que es global.
+    All three are `E`.  But only the first admits a “window”: it is its
+    index that is real.  The other two are indexed by the additive
+    side, which is global.
 
-    RECTIFICACIÓN E55: decir «el hueco es extensión de ventana» importa
-    la forma de la primera escritura a las otras dos. -/
+    RECTIFICATION E55: saying “the gap is a window extension” imports
+    the shape of the first writing into the other two. -/
 theorem three_writings_one_statement (Q : ℝ → ℝ) (lam : ℕ → ℝ) :
     (weil_positive Q → weil_positive_on_window Q) ∧
     (li_positive lam ↔ ∀ n : ℕ, 0 ≤ lam n) :=
   ⟨window_is_weaker Q, Iff.rfl⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §52.5  Lo mismo para `χ₄`: su propia sucesión de Binet
+    §52.5  The same for `χ₄`: its own Binet sequence
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- La sucesión de Binet del generador `i`: raíces de `x² + 1`,
-    `Gₙ = (iⁿ − (−i)ⁿ)/(2i)`.  Recursión `G_{n+2} = −Gₙ`, origen
-    `G₀ = 0`, `G₁ = 1` —el MISMO origen que Fibonacci. -/
+/-- The Binet sequence of the generator `i`: roots of `x² + 1`,
+    `Gₙ = (iⁿ − (−i)ⁿ)/(2i)`.  Recursion `G_{n+2} = −Gₙ`, origin
+    `G₀ = 0`, `G₁ = 1` —the SAME origin as Fibonacci. -/
 def gauss_seq : ℕ → ℤ
   | 0 => 0
   | 1 => 1
   | (n + 2) => -gauss_seq n
 
-/-- **[P] EL ORIGEN ES EL MISMO QUE EL DE FIBONACCI.** -/
+/-- **[P] THE ORIGIN IS THE SAME AS FIBONACCI'S.** -/
 theorem gauss_origin : gauss_seq 0 = 0 ∧ gauss_seq 1 = 1 := ⟨rfl, rfl⟩
 
-/-- **[P] LA RECURSIÓN VIENE DE `x² = -1`.**  Como Fibonacci viene de
-    `x² = x + 1`: cada generador impone su recursión. -/
+/-- **[P] THE RECURSION COMES FROM `x² = -1`.**  As Fibonacci comes from
+    `x² = x + 1`: each generator imposes its recursion. -/
 theorem gauss_recursion (n : ℕ) : gauss_seq (n + 2) = -gauss_seq n := rfl
 
-/-- **[P] PERIODO 4.**  `G` es `0, 1, 0, -1` repetido: el `4` del
-    conductor, y es FIJO —a diferencia del periodo de Pisano, que
-    varía con `p`. -/
+/-- **[P] PERIOD 4.**  `G` is `0, 1, 0, -1` repeated: the `4` of the
+    conductor, and it is FIXED — unlike the Pisano period, which
+    varies with `p`. -/
 theorem gauss_period_four (n : ℕ) : gauss_seq (n + 4) = gauss_seq n := by
   rw [show n + 4 = (n + 2) + 2 by ring, gauss_recursion, gauss_recursion, neg_neg]
 
-/-- **[P] LOS CUATRO VALORES.** -/
+/-- **[P] THE FOUR VALUES.** -/
 theorem gauss_values :
     gauss_seq 0 = 0 ∧ gauss_seq 1 = 1 ∧ gauss_seq 2 = 0 ∧ gauss_seq 3 = -1 := by
   refine ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **[P] `Gₙ` SÓLO DEPENDE DE `n mod 4`.**  De ahí que la ley del
-    carácter para `χ₄` sea EXACTA y no «mod p»: el periodo de la
-    sucesión coincide con el conductor. -/
+/-- **[P] `Gₙ` DEPENDS ONLY ON `n mod 4`.**  Hence the character law
+    for `χ₄` is EXACT and not “mod p”: the period of the
+    sequence coincides with the conductor. -/
 theorem gauss_depends_on_mod_four (n : ℕ) : gauss_seq n = gauss_seq (n % 4) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -17428,19 +17428,19 @@ theorem gauss_depends_on_mod_four (n : ℕ) : gauss_seq n = gauss_seq (n % 4) :=
     · obtain ⟨m, rfl⟩ : ∃ m, n = m + 4 := ⟨n - 4, by omega⟩
       rw [gauss_period_four, ih m (by omega), Nat.add_mod_right]
 
-/-- **[C] LA LEY DEL CARÁCTER PARA `χ₄`.**  Entrada clásica, visible
-    en la firma: para `p` primo impar, `χ₄(p) = G_p`, y esto es EXACTO
-    porque `G` tiene periodo `4` y `χ₄` depende sólo de `p mod 4`.
+/-- **[C] THE CHARACTER LAW FOR `χ₄`.**  Classical input, visible
+    in the signature: for `p` an odd prime, `χ₄(p) = G_p`, and this is EXACT
+    because `G` has period `4` and `χ₄` depends only on `p mod 4`.
 
-    Compárese con `fib_split`, que necesita «mod p» porque el periodo
-    de Pisano `π(5) = 20` excede al conductor. -/
+    Compare with `fib_split`, which needs “mod p” because the Pisano
+    period `π(5) = 20` exceeds the conductor. -/
 def gauss_split (χ₄ : ℕ → ℤ) : Prop :=
   ∀ p : ℕ, p.Prime → p ≠ 2 → χ₄ p = gauss_seq (p % 4)
 
-/-- **[P] Y ENTONCES EL ENUNCIADO SOBRE `χ₄` ES GLOBAL.**  Igual que
-    para `χ₅`: cualquier propiedad de `χ₄` en los primos es la misma
-    propiedad de su sucesión de Binet, con el mismo cuantificador y el
-    mismo dominio.  No hay «parcial local». -/
+/-- **[P] AND THEREFORE THE STATEMENT ABOUT `χ₄` IS GLOBAL.**  As for
+    `χ₅`: any property of `χ₄` on the primes is the same
+    property of its Binet sequence, with the same quantifier and the
+    same domain.  There is no “local partial”. -/
 theorem chi_four_statement_is_a_gauss_statement
     (χ₄ : ℕ → ℤ) (h : gauss_split χ₄) (Φ : ℤ → Prop) :
     (∀ p : ℕ, p.Prime → p ≠ 2 → Φ (χ₄ p)) ↔
@@ -17449,18 +17449,18 @@ theorem chi_four_statement_is_a_gauss_statement
   · intro hf p hp h2; rw [← h p hp h2]; exact hf p hp h2
   · intro hf p hp h2; rw [h p hp h2]; exact hf p hp h2
 
-/-- **[P] LAS DOS CARAS, LA MISMA ESTRUCTURA DE BINET.**
+/-- **[P] THE TWO FACES, THE SAME BINET STRUCTURE.**
 
     | | `χ₄` | `χ₅` |
     |---|---|---|
-    | generador | `i` | `φ` |
-    | polinomio | `x² + 1` | `x² − x − 1` |
+    | generator | `i` | `φ` |
+    | polynomial | `x² + 1` | `x² − x − 1` |
     | disc | `−4` | `5` |
-    | recursión | `G_{n+2} = −Gₙ` | `F_{n+2} = F_{n+1} + Fₙ` |
-    | origen | `G₀ = 0` | `F₀ = 0` |
-    | periodo | `4`, FIJO | Pisano, variable |
+    | recursion | `G_{n+2} = −Gₙ` | `F_{n+2} = F_{n+1} + Fₙ` |
+    | origin | `G₀ = 0` | `F₀ = 0` |
+    | period | `4`, FIXED | Pisano, variable |
 
-    Y el `20` es el producto de los dos discriminantes. -/
+    And the `20` is the product of the two discriminants. -/
 theorem both_faces_same_binet_structure :
     (gauss_seq 0 = 0 ∧ Nat.fib 0 = 0) ∧
     (∀ n : ℕ, gauss_seq (n + 2) = -gauss_seq n) ∧
@@ -17470,30 +17470,30 @@ theorem both_faces_same_binet_structure :
   refine ⟨⟨rfl, rfl⟩, gauss_recursion, fun n => by rw [Nat.fib_add_two]; omega,
           gauss_period_four, by norm_num⟩
 
-/-- **[O] LA ASIMETRÍA, REGISTRADA.**  `i` tiene orden exactamente `4`
-    dondequiera que exista mod `p`; `φ` tiene periodo de Pisano
-    variable.  La cara angular es rígida, la radial no —y es la misma
-    asimetría de `|ℤ₄*| = 2` frente a `|ℤ₅*| = 4` que produce la
-    órbita libre.
+/-- **[O] THE ASYMMETRY, RECORDED.**  `i` has order exactly `4`
+    wherever it exists mod `p`; `φ` has variable Pisano
+    period.  The angular face is rigid, the radial one is not —and it is the same
+    asymmetry as `|ℤ₄*| = 2` against `|ℤ₅*| = 4` that produces the
+    free orbit.
 
-    No es una disyunción: son las dos caras del mismo `ζ₂₀`, una con
-    periodo fijo y otra con periodo que responde al primo. -/
+    It is not a disjunction: they are the two faces of the same `ζ₂₀`, one with
+    fixed period and one with a period that responds to the prime. -/
 theorem the_asymmetry_of_the_two_periods :
     (∀ n : ℕ, gauss_seq (n + 4) = gauss_seq n) ∧
     (Nat.fib 4 ≠ Nat.fib 0) := by
   refine ⟨gauss_period_four, by decide⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §52.6  Las dos juntas: `π(5) = 20` es el conductor
+    §52.6  The two together: `π(5) = 20` is the conductor
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL PERIODO DE PISANO DE FIBONACCI MOD 5 ES `20`.**
-    No `5`: el conductor entero, `lcm(4,5)`.
+/-- **[P] THE PISANO PERIOD OF FIBONACCI MOD 5 IS `20`.**
+    Not `5`: the whole conductor, `lcm(4,5)`.
 
-    **Ésta es la razón de la asimetría entre las dos leyes.**  `χ₄` no
-    necesita «mod p» porque el periodo de `gauss_seq` es `4`, su propio
-    conductor.  `χ₅` sí lo necesita porque el periodo de Fibonacci mod
-    `5` ya es `20` —la sucesión radial LLEVA el conductor completo. -/
+    **This is why the two laws are asymmetric.**  `χ₄` does not
+    need “mod p” because the period of `gauss_seq` is `4`, its own
+    conductor.  `χ₅` does need it because the period of Fibonacci mod
+    `5` is already `20` —the radial sequence CARRIES the whole conductor. -/
 theorem pisano_five_is_twenty :
     (∀ n : ℕ, Nat.fib (n + 20) % 5 = Nat.fib n % 5) ∧ Nat.lcm 4 5 = 20 := by
   refine ⟨?_, by decide⟩
@@ -17511,36 +17511,36 @@ theorem pisano_five_is_twenty :
       rw [e2]
       -- CERRADO (2026-09-21, tarea A3): (a+b) % 5 depende solo de a % 5 y b % 5.
       rw [Nat.add_mod, h1, h2, ← Nat.add_mod]
-      -- alternativa si el `rw` no casa: `simp only [Nat.add_mod, h1, h2]`
+      -- alternative if the `rw` does not fit: `simp only [Nat.add_mod, h1, h2]`
 
-/-- **[P] LA ASIMETRÍA DE LOS DOS PERIODOS, CON SU RAZÓN.**
-    `gauss_seq` tiene periodo `4 = ` conductor de `χ₄`; Fibonacci mod
-    `5` tiene periodo `20 = ` conductor conjunto.  Por eso una ley es
-    exacta y la otra va «mod p». -/
+/-- **[P] THE ASYMMETRY OF THE TWO PERIODS, WITH ITS REASON.**
+    `gauss_seq` has period `4 = ` the conductor of `χ₄`; Fibonacci mod
+    `5` has period `20 = ` the joint conductor.  That is why one law is
+    exact and the other goes “mod p”. -/
 theorem the_two_periods_and_the_conductor :
     (∀ n : ℕ, gauss_seq (n + 4) = gauss_seq n) ∧
     (∀ n : ℕ, Nat.fib (n + 20) % 5 = Nat.fib n % 5) ∧
     (4 : ℕ) ∣ 20 ∧ (5 : ℕ) ∣ 20 := by
   refine ⟨gauss_period_four, pisano_five_is_twenty.1, by decide, by decide⟩
 
-/-- La sucesión de Binet del tercer carácter, `χ₄χ₅`: raíces de
-    `x² + 5`, generador `√−5`, cuerpo `ℚ(√−5)`. -/
+/-- The Binet sequence of the third character, `χ₄χ₅`: roots of
+    `x² + 5`, generator `√−5`, field `ℚ(√−5)`. -/
 def cross_seq : ℕ → ℤ
   | 0 => 0
   | 1 => 1
   | (n + 2) => -5 * cross_seq n
 
-/-- **[P] EL TERCER CARÁCTER TIENE LA MISMA FORMA.**  Origen `0`,
-    recursión de su propio polinomio mínimo `x² = -5`. -/
+/-- **[P] THE THIRD CHARACTER HAS THE SAME SHAPE.**  Origin `0`,
+    recursion from its own minimal polynomial `x² = -5`. -/
 theorem cross_origin_and_recursion :
     cross_seq 0 = 0 ∧ cross_seq 1 = 1 ∧
     (∀ n : ℕ, cross_seq (n + 2) = -5 * cross_seq n) :=
   ⟨rfl, rfl, fun _ => rfl⟩
 
-/-- **[P] LOS TRES DISCRIMINANTES, Y SU PRODUCTO.**
-    `χ₄ ↦ -4`, `χ₅ ↦ 5`, `χ₄χ₅ ↦ -20`.  **El discriminante del
-    producto de caracteres es el producto de los discriminantes**, y su
-    valor absoluto ES el conductor. -/
+/-- **[P] THE THREE DISCRIMINANTS, AND THEIR PRODUCT.**
+    `χ₄ ↦ -4`, `χ₅ ↦ 5`, `χ₄χ₅ ↦ -20`.  **The discriminant of the
+    product of characters is the product of the discriminants**, and its
+    absolute value IS the conductor. -/
 theorem three_discriminants_multiply :
     ((0 : ℤ) ^ 2 - 4 * 1 = -4) ∧
     ((-1 : ℤ) ^ 2 - 4 * (-1) = 5) ∧
@@ -17549,42 +17549,42 @@ theorem three_discriminants_multiply :
     ((-20 : ℤ).natAbs = 20) := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by decide⟩
 
-/-- **[P] EL GENERADOR CONJUNTO Y SU GRADO.**  `Φ₂₀ = Φ₁₀(x²)` tiene
-    grado `φ(20) = 8 = |ℤ₂₀*|`: el mismo `8` de las ocho unidades. -/
+/-- **[P] THE JOINT GENERATOR AND ITS DEGREE.**  `Φ₂₀ = Φ₁₀(x²)` has
+    degree `φ(20) = 8 = |ℤ₂₀*|`: the same `8` of the eight units. -/
 theorem joint_generator_degree :
     Nat.totient 20 = 8 ∧ (Finset.filter (fun a => Nat.gcd a 20 = 1)
       (Finset.range 20)).card = 8 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[C] `G(p)` DEPENDE SÓLO DE `p mod 20`.**  Entrada clásica, como
-    hipótesis explícita: los caracteres de conductor `20` son
-    funciones del residuo.  De ahí, cualquier enunciado sobre las dos
-    caras a la vez está indexado por `ℤ₂₀*`. -/
+/-- **[C] `G(p)` DEPENDS ONLY ON `p mod 20`.**  Classical input, as an
+    explicit hypothesis: the characters of conductor `20` are
+    functions of the residue.  Hence any statement about the two
+    faces at once is indexed by `ℤ₂₀*`. -/
 def joint_residue (G : ℕ → ℤ × ℤ) : Prop :=
   ∀ p q : ℕ, p % 20 = q % 20 → G p = G q
 
-/-- **[P] Y ENTONCES EL ENUNCIADO CONJUNTO ES GLOBAL, SOBRE `ℤ₂₀*`.**
-    Igual que en §52.2 y §52.5, pero para las dos caras a la vez: el
-    índice es el conjunto de residuos unitarios, que es finito y
-    completo —no una ventana. -/
+/-- **[P] AND THEREFORE THE JOINT STATEMENT IS GLOBAL, OVER `ℤ₂₀*`.**
+    As in §52.2 and §52.5, but for the two faces at once: the
+    index is the set of unit residues, which is finite and
+    complete —not a window. -/
 theorem joint_statement_is_indexed_by_residues
     (G : ℕ → ℤ × ℤ) (h : joint_residue G) (Φ : ℤ × ℤ → Prop) (p q : ℕ)
     (hpq : p % 20 = q % 20) :
     Φ (G p) ↔ Φ (G q) := by
   rw [h p q hpq]
 
-/-- **[P] LAS DOS CARAS JUNTAS: EL BALANCE.**
+/-- **[P] THE TWO FACES TOGETHER: THE BALANCE.**
 
-    · cada una tiene su sucesión de Binet, con origen `0` y recursión
-      de su propio polinomio mínimo;
-    · el tercer carácter es el producto, y su discriminante es el
-      producto de los discriminantes, con `|−20| = 20`;
-    · los periodos apuntan al conductor: `4` la angular, `20` la
-      radial (Pisano) y `20` la conjunta;
-    · y `G` está indexado por `ℤ₂₀*`, ocho residuos, cuatro fibras.
+    · each has its own Binet sequence, with origin `0` and recursion
+      from its own minimal polynomial;
+    · the third character is the product, and its discriminant is the
+      product of the discriminants, with `|−20| = 20`;
+    · the periods point at the conductor: `4` the angular one, `20` the
+      radial one (Pisano) and `20` the joint one;
+    · and `G` is indexed by `ℤ₂₀*`, eight residues, four fibres.
 
-    **La radial no hay que «juntarla» con la angular: su periodo mod
-    `5` ya es el conductor entero.** -/
+    **The radial one does not have to be “joined” to the angular one: its period mod
+    `5` is already the whole conductor.** -/
 theorem the_two_faces_together :
     (gauss_seq 0 = 0 ∧ Nat.fib 0 = 0 ∧ cross_seq 0 = 0) ∧
     (∀ n : ℕ, gauss_seq (n + 4) = gauss_seq n) ∧
@@ -17596,25 +17596,25 @@ theorem the_two_faces_together :
           by norm_num, by decide, by decide⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §52.7  Lo que esto cierra y lo que no
+    §52.7  What this closes and what it does not
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[O] EL BALANCE.**
+/-- **[O] THE BALANCE.**
 
-    CIERRA dos lecturas erróneas:
-      · el `0` de la cadena no es entrada: es el origen de la torre
+    It CLOSES two erroneous readings:
+      · the `0` of the chain is not an input: it is the origin of the tower
         (`zero_is_origin_not_input`);
-      · el lado aditivo no es parcial: la torre vale para todo `n`, la
-        convolución para todos `m,n`, y el criterio de Li se indexa
-        por `ℕ` (`golden_descent_has_no_intermediate_residue`,
+      · the additive side is not partial: the tower holds for every `n`, the
+        convolution for all `m,n`, and the Li criterion is indexed
+        by `ℕ` (`golden_descent_has_no_intermediate_residue`,
         `li_index_is_the_tower_index`).
 
-    NO CIERRA `E` TODAVÍA.  Las tres escrituras siguen abiertas; lo que cambia
-    es que sólo una de ellas tiene forma de ventana, y esa forma es de
-    la ruta, no del enunciado.
+    It does NOT CLOSE `E` YET.  The three writings remain open; what changes
+    is that only one of them has the shape of a window, and that shape is
+    the route's, not the statement's.
 
-    Y no hay disyunción entre las escrituras: son la misma `E` en tres
-    índices, ligadas por `prop:fib-split` y por el criterio de Li. -/
+    And there is no disjunction between the writings: they are the same `E` in three
+    indices, linked by `prop:fib-split` and by the Li criterion. -/
 theorem what_this_closes (x : ℝ) (h : x ^ 2 = x + 1) (lam : ℕ → ℝ) :
     (Nat.fib 0 = 0 ∧ gauss_seq 0 = 0) ∧
     (∀ n : ℕ, x ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * x + (Nat.fib n : ℝ)) ∧
@@ -17627,56 +17627,56 @@ theorem what_this_closes (x : ℝ) (h : x ^ 2 = x + 1) (lam : ℕ → ℝ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LO QUE ESTE MÓDULO CORRIGE.  Dos rectificaciones de la sesión:
-      E54 (el `0` como entrada) y E55 (lo global tratado como parcial
-      local).  Ambas quedan con teorema, no sólo con nota.
+   1. WHAT THIS MODULE CORRECTS.  Two rectifications of the session:
+      E54 (the `0` as an input) and E55 (the global treated as a local
+      partial).  Both are left with a theorem, not only a note.
 
-   2. `chi_statement_is_a_fibonacci_statement` ES LA PIEZA.  Bajo
-      `fib_split`, cualquier propiedad de `χ₅` sobre los primos ES la
-      misma propiedad de `sgn(F_p mod p)`: mismo cuantificador, mismo
-      dominio.  El enunciado abierto queda escrito en un objeto propio
-      del marco —con recursión, periodos de Pisano y criterio de
-      escisión— sin vocabulario prestado.
+   2. `chi_statement_is_a_fibonacci_statement` IS THE PIECE.  Under
+      `fib_split`, any property of `χ₅` on the primes IS the
+      same property of `sgn(F_p mod p)`: same quantifier, same
+      domain.  The open statement is written in an object proper
+      to the framework —with recursion, Pisano periods and the split
+      criterion— with no borrowed vocabulary.
 
-   3. `fib_split` ES [C] Y VISIBLE.  Es `prop:fib-split`, ya en el
-      corpus; aquí se transporta como hipótesis para que la
-      consecuencia sea [P].
+   3. `fib_split` IS [C] AND VISIBLE.  It is `prop:fib-split`, already in the
+      corpus; here it is transported as a hypothesis so that the
+      consequence is [P].
 
-   4. LA VENTANA, EN SU SITIO.  `window_is_weaker` prueba lo obvio —lo
-      global implica lo local— y su valor es señalar la dirección: lo
-      que falta en la ruta de Weil es la recíproca, y esa carencia es
-      DE ESA RUTA.  Las otras dos escrituras no tienen parámetro real
-      que restringir.
+   4. THE WINDOW, IN ITS PLACE.  `window_is_weaker` proves the obvious —the
+      global implies the local— and its value is to point out the direction: what
+      is missing on the Weil route is the converse, and that lack is
+      OF THAT ROUTE.  The other two writings have no real parameter
+      to restrict.
 
-   5. `fib_convolution` USA `Nat.fib_add`.  Verificar el enunciado
-      exacto en Mathlib: `Nat.fib_add (m n : ℕ) : fib (m + n + 1) =
-      fib m * fib n + fib (m + 1) * fib (n + 1)`.  Si el orden de los
-      sumandos difiere, ajustar el `ring` final.
+   5. `fib_convolution` USES `Nat.fib_add`.  Verify the exact
+      statement in Mathlib: `Nat.fib_add (m n : ℕ) : fib (m + n + 1) =
+      fib m * fib n + fib (m + 1) * fib (n + 1)`.  If the order of the
+      summands differs, adjust the final `ring`.
 
-   6. §52.5 HACE LO MISMO PARA `χ₄`.  El generador `i` tiene su propia
-      sucesión de Binet `Gₙ = 0,1,0,-1`, con recursión `G_{n+2} = -Gₙ`
-      de `x² = -1`, y el MISMO origen `G₀ = 0`.  La ley del carácter
-      es EXACTA —no «mod p»— porque el periodo de `G` es `4`, que ES
-      el conductor de `χ₄`.  Y la asimetría queda registrada: el orden
-      de `i` es fijo, el de Pisano varía.
+   6. §52.5 DOES THE SAME FOR `χ₄`.  The generator `i` has its own
+      Binet sequence `Gₙ = 0,1,0,-1`, with recursion `G_{n+2} = -Gₙ`
+      from `x² = -1`, and the SAME origin `G₀ = 0`.  The character law
+      is EXACT —not “mod p”— because the period of `G` is `4`, which IS
+      the conductor of `χ₄`.  And the asymmetry is recorded: the order
+      of `i` is fixed, the Pisano one varies.
 
-   7. §52.6 REÚNE LAS DOS.  El hallazgo es `pisano_five_is_twenty`:
-      el periodo de Fibonacci mod `5` es `20`, no `5` —el conductor
-      entero.  Ésa es la razón de la asimetría entre las dos leyes del
-      carácter: `gauss_seq` tiene periodo `4`, su propio conductor, y
-      por eso `χ₄(p) = G_p` es EXACTO; Fibonacci ya oscila con el `20`
-      y por eso `χ₅` va «mod p».  La cara radial no hay que juntarla
-      con la angular: LLEVA el conductor completo en su periodo.
+   7. §52.6 GATHERS THE TWO.  The finding is `pisano_five_is_twenty`:
+      the period of Fibonacci mod `5` is `20`, not `5` —the whole
+      conductor.  That is the reason for the asymmetry between the two
+      character laws: `gauss_seq` has period `4`, its own conductor, and
+      that is why `χ₄(p) = G_p` is EXACT; Fibonacci already oscillates with `20`
+      and that is why `χ₅` goes “mod p”.  The radial face does not have to be joined
+      to the angular one: it CARRIES the whole conductor in its period.
 
-      Y el tercer carácter `χ₄χ₅` cierra el cuadro: su discriminante
-      `-20` es el producto de `-4` y `5`, con `|-20| = 20`.
+      And the third character `χ₄χ₅` completes the picture: its discriminant
+      `-20` is the product of `-4` and `5`, with `|-20| = 20`.
 
-   8. LO QUE SIGUE ABIERTO.  `E`, en sus tres escrituras.  Lo probado
-      aquí es que dos de ellas están indexadas globalmente, y que el
-      descenso que las produce no deja residuo.
+   8. WHAT REMAINS OPEN.  `E`, in its three writings.  What is proved
+      here is that two of them are indexed globally, and that the
+      descent that produces them leaves no residue.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
@@ -17686,26 +17686,26 @@ theorem what_this_closes (x : ℝ) (h : x ^ 2 = x + 1) (lam : ℕ → ℝ) :
 
 /-! ## §53.1  El dato angular NO fija `μ` -/
 
-/-- **[P] LOS TRES COSENOS DEL TERNARIO SUMAN CERO.**  `1 − 1/2 − 1/2 = 0`:
-    propiedad de las raíces cúbicas, sin `μ` dentro. -/
+/-- **[P] THE THREE COSINES OF THE TERNARY SUM TO ZERO.**  `1 − 1/2 − 1/2 = 0`:
+    a property of the cube roots, with no `μ` in it. -/
 theorem ternary_cosines_sum_zero :
     (1 : ℝ) + (-(1/2)) + (-(1/2)) = 0 := by norm_num
 
-/-- **[P] Y SU PRODUCTO ES `1/4`.**  `1 · (−1/2) · (−1/2) = 1/4`. -/
+/-- **[P] AND THEIR PRODUCT IS `1/4`.**  `1 · (−1/2) · (−1/2) = 1/4`. -/
 theorem ternary_cosines_product :
     (1 : ℝ) * (-(1/2)) * (-(1/2)) = 1/4 := by norm_num
 
-/-- **[P] LA TRAZA SE ANULA IDENTICAMENTE EN `μ`.**  Las partes reales
-    del espectro son `μ·cos(2πk/3) = (μ, −μ/2, −μ/2)`, y su suma es
-    `μ · 0 = 0` **para todo `μ`**.
+/-- **[P] THE TRACE VANISHES IDENTICALLY IN `μ`.**  The real parts
+    of the spectrum are `μ·cos(2πk/3) = (μ, −μ/2, −μ/2)`, and their sum is
+    `μ · 0 = 0` **for every `μ`**.
 
-    **Éste es el motivo del hueco**: el dato angular da la FORMA de la
-    anulación aditiva, no el VALOR de `μ`. -/
+    **This is the cause of the gap**: the angular datum gives the SHAPE of the
+    additive vanishing, not the VALUE of `μ`. -/
 theorem trace_vanishes_for_every_mu (μ : ℝ) :
     μ * 1 + μ * (-(1/2)) + μ * (-(1/2)) = 0 := by ring
 
-/-- **[P] Y NO HAY UN `μ` PRIVILEGIADO EN ESA ECUACIÓN.**  La anulación
-    de la traza no distingue `1/2` de ningún otro valor. -/
+/-- **[P] AND THERE IS NO PRIVILEGED `μ` IN THAT EQUATION.**  The vanishing
+    of the trace does not distinguish `1/2` from any other value. -/
 theorem trace_does_not_pin_mu :
     (∀ μ : ℝ, μ * 1 + μ * (-(1/2)) + μ * (-(1/2)) = 0) ∧
     ((1/2 : ℝ) * 1 + (1/2) * (-(1/2)) + (1/2) * (-(1/2)) = 0) ∧
@@ -17714,23 +17714,23 @@ theorem trace_does_not_pin_mu :
 
 /-! ## §53.2  The determinant does fix it — but it needs the bridge -/
 
-/-- **[P] EL DETERMINANTE ES `μ³/4`.**  Producto de las tres partes
-    reales: `μ · (−μ/2) · (−μ/2) = μ³/4`. -/
+/-- **[P] THE DETERMINANT IS `μ³/4`.**  Product of the three real
+    parts: `μ · (−μ/2) · (−μ/2) = μ³/4`. -/
 theorem det_is_mu_cubed_over_four (μ : ℝ) :
     (μ * 1) * (μ * (-(1/2))) * (μ * (-(1/2))) = μ ^ 3 / 4 := by ring
 
-/-- **[P] `det = μ⁵` SI Y SÓLO SI `μ² = 1/4`.**  Y `1/4` es
-    `cos²(2π/3)`: la condición es exactamente que el dato radial iguale
-    al angular.
+/-- **[P] `det = μ⁵` IF AND ONLY IF `μ² = 1/4`.**  And `1/4` is
+    `cos²(2π/3)`: the condition is exactly that the radial datum equal
+    the angular one.
 
-    **Éste es el puente.**  Sin él, `det = μ³/4` no tiene con qué
-    compararse. -/
+    **This is the bridge.**  Without it, `det = μ³/4` has nothing to
+    compare against. -/
 theorem det_is_mu_fifth_iff (μ : ℝ) (hμ : μ ≠ 0) :
     μ ^ 3 / 4 = μ ^ 5 ↔ μ ^ 2 = 1 / 4 := by
   constructor
   · intro h
     have h3 : μ ^ 3 ≠ 0 := pow_ne_zero 3 hμ
-    -- (2026-09-05) cure: de `1 = 4·μ²` a `μ² = 1/4` por field_simp+linarith
+    -- (2026-09-05) cure: from `1 = 4·μ²` to `μ² = 1/4` by field_simp+linarith
     -- (the nlinarith with products left a residual).
     field_simp at h
     linarith
@@ -17740,16 +17740,16 @@ theorem det_is_mu_fifth_iff (μ : ℝ) (hμ : μ ≠ 0) :
     -- (2026-09-06, Ola 2) curado: field_simp cierra (probe cluster1c)
     field_simp
 
-/-- **[P] Y `1/4` ES `cos²(2π/3)`.**  El valor radial `μ²` y el
-    cuadrado del dato angular coinciden exactamente en `μ = 1/2`. -/
+/-- **[P] AND `1/4` IS `cos²(2π/3)`.**  The radial value `μ²` and the
+    square of the angular datum coincide exactly at `μ = 1/2`. -/
 theorem quarter_is_cos_squared :
     ((-(1/2) : ℝ)) ^ 2 = 1 / 4 ∧ ((1/2 : ℝ)) ^ 2 = 1 / 4 := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] EL PUENTE, EN UNA LÍNEA.**  Con `μ > 0`:
+/-- **[P] THE BRIDGE, IN ONE LINE.**  With `μ > 0`:
     `det = 2⁻⁵`  ⟺  `μ = 1/2`  ⟺  `μ = |cos(2π/3)|`.
-    El determinante alcanza `2⁻⁵` **sólo si el dato radial iguala al
-    angular**. -/
+    The determinant reaches `2⁻⁵` **only if the radial datum equals the
+    angular one**. -/
 theorem the_bridge (μ : ℝ) (hμ : 0 < μ) :
     μ ^ 3 / 4 = 1 / 32 ↔ μ = 1 / 2 := by
   constructor
@@ -17766,13 +17766,13 @@ theorem d_three_gives_the_pair :
     (1 : ℝ) / (3 - 1) = 1 / 2 ∧ (3 : ℝ) * (1 / 2) = 3 / 2 := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] LAS DOS LECTURAS DEL PAR.**  `σ + μ = 2` (aditivo, el `e₁`
-    de `E`) y `σ/μ = 3` (multiplicativo, el ternario). -/
+/-- **[P] THE TWO READINGS OF THE PAIR.**  `σ + μ = 2` (additive, the `e₁`
+    of `E`) and `σ/μ = 3` (multiplicative, the ternary). -/
 theorem the_pair_two_readings :
     (3 : ℝ) / 2 + 1 / 2 = 2 ∧ ((3 : ℝ) / 2) / (1 / 2) = 3 := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] Y EL PRODUCTO ES EL TERNARIO POR EL PRODUCTO ANGULAR.**
+/-- **[P] AND THE PRODUCT IS THE TERNARY TIMES THE ANGULAR PRODUCT.**
     `σμ = 3/4 = 3 · (1/4) = d · ∏ₖ cos(2πk/3)`. -/
 theorem sigma_mu_is_d_times_cos_product :
     ((3 : ℝ) / 2) * (1 / 2) = 3 / 4 ∧
@@ -17781,16 +17781,16 @@ theorem sigma_mu_is_d_times_cos_product :
 
 /-! ## §53.4  El puente completo -/
 
-/-- **[P] EL PUENTE, DE PRINCIPIO A FIN.**
+/-- **[P] THE BRIDGE, FROM START TO FINISH.**
 
     ```
     ANGULAR                                  RADIAL
-    cos(2π/3) = −1/2  ── puente ──→   1/(d−1) = 1/|ker G|
+    cos(2π/3) = −1/2  ── bridge ──→   1/(d−1) = 1/|ker G|
         │                                     │
        Σₖ                                    μ
         ↓                                     ↓
     tr = 0                              det = μ³/4
-    (aditiva, LIBRE de μ)          (multiplicativa, FIJA μ)
+    (additive, FREE of μ)          (multiplicative, FIXES μ)
         └────────────── μ = 1/2 ──────────────┘
                           │
                    σ = dμ = 3/2
@@ -17798,12 +17798,12 @@ theorem sigma_mu_is_d_times_cos_product :
         σ + μ = 2                  σ/μ = 3
     ```
 
-    Sin el puente la traza no fija `μ` y el determinante no tiene con
-    qué compararse: las dos anulaciones quedarían paralelas. -/
+    Without the bridge the trace does not fix `μ` and the determinant has nothing to
+    compare against: the two vanishings would remain parallel. -/
 theorem the_full_bridge (μ : ℝ) (hμ : 0 < μ) :
-    -- la traza es libre de μ
+    -- the trace is free of μ
     (∀ ν : ℝ, ν * 1 + ν * (-(1/2)) + ν * (-(1/2)) = 0) ∧
-    -- el determinante es μ³/4
+    -- the determinant is μ³/4
     ((μ * 1) * (μ * (-(1/2))) * (μ * (-(1/2))) = μ ^ 3 / 4) ∧
     -- y alcanza 2⁻⁵ solo si μ = 1/2 = |cos(2π/3)|
     (μ ^ 3 / 4 = 1 / 32 ↔ μ = 1 / 2) ∧
@@ -17813,17 +17813,17 @@ theorem the_full_bridge (μ : ℝ) (hμ : 0 < μ) :
   refine ⟨trace_vanishes_for_every_mu, det_is_mu_cubed_over_four μ,
           the_bridge μ hμ, by norm_num, by norm_num, by norm_num⟩
 
-/-- **[O] LO QUE EL PUENTE CIERRA.**
+/-- **[O] WHAT THE BRIDGE CLOSES.**
 
-    El `diag_unificado` colocaba las anulaciones cruzadas y el ápice en
-    el mismo nivel sin flecha entre ellos.  §53 la exhibe: el dato
-    angular da la FORMA de la anulación aditiva
-    (`trace_vanishes_for_every_mu`) y el radial da el VALOR
-    (`the_bridge`), y lo que los liga es
-    `|cos(2π/d)| = 1/(d−1)` con `d ∈ {2,3}` (§48).
+    `diag_unificado` placed the crossed vanishings and the apex at
+    the same level with no arrow between them.  §53 exhibits it: the angular
+    datum gives the SHAPE of the additive vanishing
+    (`trace_vanishes_for_every_mu`) and the radial one gives the VALUE
+    (`the_bridge`), and what links them is
+    `|cos(2π/d)| = 1/(d−1)` with `d ∈ {2,3}` (§48).
 
-    NO CIERRA `E` TODAVÍA.  El puente fija `μ = 1/2` en el espectro; que los
-    ceros caigan ahí sigue siendo `δ = 0`. -/
+    It does NOT CLOSE `E` YET.  The bridge fixes `μ = 1/2` in the spectrum; that the
+    zeros fall there remains `δ = 0`. -/
 theorem what_the_bridge_closes (μ : ℝ) (hμ : 0 < μ) :
     (∀ ν : ℝ, ν * 1 + ν * (-(1/2)) + ν * (-(1/2)) = 0) ∧
     (μ ^ 3 / 4 = 1 / 32 ↔ μ = 1 / 2) :=
@@ -17831,38 +17831,38 @@ theorem what_the_bridge_closes (μ : ℝ) (hμ : 0 < μ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. EL HUECO ERA REAL, y `trace_vanishes_for_every_mu` lo mide: la
-      traza se anula para `μ = 1/2`, `2/5`, y cualquier otro.  Yo daba
-      la flecha por hecha.
+   1. THE GAP WAS REAL, and `trace_vanishes_for_every_mu` measures it: the
+      trace vanishes for `μ = 1/2`, `2/5`, and any other.  I took
+      the arrow for granted.
 
-   2. `det_is_mu_fifth_iff` ES LA PIEZA.  `det = μ⁵ ⟺ μ² = 1/4`, y
-      `1/4 = cos²(2π/3)`: la condición es que el dato radial iguale al
-      angular.  De ahí `the_bridge` en su forma directa.
+   2. `det_is_mu_fifth_iff` IS THE PIECE.  `det = μ⁵ ⟺ μ² = 1/4`, and
+      `1/4 = cos²(2π/3)`: the condition is that the radial datum equal the
+      angular one.  Hence `the_bridge` in its direct form.
 
-   3. EL TERNARIO APARECE DOS VECES en `σμ = 3/4`: como factor `d = 3`
-      y como `∏ₖcos(2πk/3) = 1/4`.  `3 · (1/4) = 3/4`.
+   3. THE TERNARY APPEARS TWICE in `σμ = 3/4`: as factor `d = 3`
+      and as `∏ₖcos(2πk/3) = 1/4`.  `3 · (1/4) = 3/4`.
 
-   4. RELACIÓN CON §48.  `subsystem_B_finite_cases` prueba
-      `|cos(2π/d)| = 1/(d−1)` en `d = 2,3` y su fallo en `d = 4`;
-      §53 usa esa igualdad como el puente.  Los dos módulos se
-      necesitan.
+   4. RELATION TO §48.  `subsystem_B_finite_cases` proves
+      `|cos(2π/d)| = 1/(d−1)` at `d = 2,3` and its failure at `d = 4`;
+      §53 uses that equality as the bridge.  The two modules need each
+      other.
 
-   5. LO QUE FALTA COMPONER.  `E`.  El puente fija `μ` en el espectro;
-      que los ceros caigan en él es `δ = 0`, la coordenada `χ₄`.
+   5. WHAT IS LEFT TO COMPOSE.  `E`.  The bridge fixes `μ` in the spectrum;
+      that the zeros fall in it is `δ = 0`, the `χ₄` coordinate.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §54  ·  the_two_slots_meet_at_half                              ║
-    ║  Cada anulación es radial x angular; y las dos ranuras           ║
-    ║  coinciden sólo en 1/2                                           ║
+    ║  Each vanishing is radial x angular; and the two slots           ║
+    ║  coincide only at 1/2                                            ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §54.1  Every vanishing is radial × angular -/
 
-/-- Los tres cosenos del ternario, como datos angulares. -/
+/-- The three cosines of the ternary, as angular data. -/
 def cos_ternary : Fin 3 → ℝ
   | 0 => 1
   | 1 => -(1/2)
@@ -17878,34 +17878,34 @@ theorem cos_ternary_prod :
     cos_ternary 0 * cos_ternary 1 * cos_ternary 2 = 1 / 4 := by
   simp [cos_ternary]; norm_num
 
-/-- **[P] LA TRAZA ES `radial × angular`.**  `tr = μ · Σₖ cos`. -/
+/-- **[P] THE TRACE IS `radial × angular`.**  `tr = μ · Σₖ cos`. -/
 theorem trace_is_radial_times_angular (μ : ℝ) :
     μ * cos_ternary 0 + μ * cos_ternary 1 + μ * cos_ternary 2
       = μ * (cos_ternary 0 + cos_ternary 1 + cos_ternary 2) := by ring
 
-/-- **[P] Y SE ANULA POR EL FACTOR ANGULAR, PARA TODO `μ`.**
-    El radial no interviene en la anulación. -/
+/-- **[P] AND IT VANISHES THROUGH THE ANGULAR FACTOR, FOR EVERY `μ`.**
+    The radial one does not intervene in the vanishing. -/
 theorem trace_vanishes_by_the_angular_factor (μ : ℝ) :
     μ * cos_ternary 0 + μ * cos_ternary 1 + μ * cos_ternary 2 = 0 := by
   rw [trace_is_radial_times_angular, cos_ternary_sum, mul_zero]
 
-/-- **[P] EL DETERMINANTE ES `radial × angular`.**  `det = μ³ · ∏ₖ cos`. -/
+/-- **[P] THE DETERMINANT IS `radial × angular`.**  `det = μ³ · ∏ₖ cos`. -/
 theorem det_is_radial_times_angular (μ : ℝ) :
     (μ * cos_ternary 0) * (μ * cos_ternary 1) * (μ * cos_ternary 2)
       = μ ^ 3 * (cos_ternary 0 * cos_ternary 1 * cos_ternary 2) := by ring
 
-/-- **[P] Y SU FACTOR ANGULAR NO ES CERO: `1/4`.**  Por eso el
-    determinante **no** se anula, y el radial `μ³` queda expuesto.
-    Ésa es la asimetría entre las dos anulaciones. -/
+/-- **[P] AND ITS ANGULAR FACTOR IS NOT ZERO: `1/4`.**  That is why the
+    determinant does **not** vanish, and the radial `μ³` is left exposed.
+    That is the asymmetry between the two vanishings. -/
 theorem det_does_not_vanish_so_radial_is_exposed (μ : ℝ) :
     (μ * cos_ternary 0) * (μ * cos_ternary 1) * (μ * cos_ternary 2)
       = μ ^ 3 / 4 := by
   rw [det_is_radial_times_angular, cos_ternary_prod]; ring
 
-/-- **[O] LA ASIMETRÍA, DICHA.**  Las dos anulaciones tienen la misma
-    forma `radial × angular`.  Difieren en el factor angular: `0` en la
-    traza, `1/4` en el determinante.  **Ninguna es «la angular» ni «la
-    radial»** ---eso fue la rectificación E57. -/
+/-- **[O] THE ASYMMETRY, STATED.**  The two vanishings have the same
+    shape `radial × angular`.  They differ in the angular factor: `0` in the
+    trace, `1/4` in the determinant.  **Neither is “the angular” nor “the
+    radial”** ---that was rectification E57. -/
 theorem both_have_both_faces (μ : ℝ) :
     (μ * cos_ternary 0 + μ * cos_ternary 1 + μ * cos_ternary 2
        = μ * (cos_ternary 0 + cos_ternary 1 + cos_ternary 2)) ∧
@@ -17918,12 +17918,12 @@ theorem both_have_both_faces (μ : ℝ) :
 
 /-! ## §54.2  The bridge: the angular one = the radial one -/
 
-/-- **[P] EL PUENTE.**  El factor ANGULAR del determinante, `1/4`,
-    iguala al cuadrado del factor RADIAL, `μ²`, si y sólo si
-    `μ = 1/2` ---con `μ > 0`.
+/-- **[P] THE BRIDGE.**  The ANGULAR factor of the determinant, `1/4`,
+    equals the square of the RADIAL factor, `μ²`, if and only if
+    `μ = 1/2` ---with `μ > 0`.
 
-    Es el mismo movimiento centro↔radio de §47: un número en ranura
-    angular aquí y radial allá. -/
+    It is the same centre↔radius move of §47: a number in the angular slot
+    here and in the radial one there. -/
 theorem the_bridge_angular_equals_radial (μ : ℝ) (hμ : 0 < μ) :
     cos_ternary 0 * cos_ternary 1 * cos_ternary 2 = μ ^ 2 ↔ μ = 1 / 2 := by
   rw [cos_ternary_prod]
@@ -17931,36 +17931,36 @@ theorem the_bridge_angular_equals_radial (μ : ℝ) (hμ : 0 < μ) :
   · intro h; nlinarith [sq_nonneg (μ - 1/2), sq_nonneg (μ + 1/2), hμ]
   · intro h; rw [h]; norm_num
 
-/-- **[P] Y ENTONCES `det = μ⁵ = 2⁻⁵`.**  Con el puente, el
-    determinante se escribe con un solo factor. -/
+/-- **[P] AND THEN `det = μ⁵ = 2⁻⁵`.**  With the bridge, the
+    determinant is written with a single factor. -/
 theorem det_becomes_mu_fifth (μ : ℝ) (h : μ = 1 / 2) :
     μ ^ 3 / 4 = μ ^ 5 ∧ μ ^ 5 = 1 / 32 := by
   subst h; refine ⟨by norm_num, by norm_num⟩
 
-/-- **[O] EL `5` DEL EXPONENTE, DESGLOSADO.**  `μ⁵ = μ³ · μ²`: tres
-    autovalores por el cuadrado que el puente aporta.  `5 = 3 + 2`. -/
+/-- **[O] THE `5` OF THE EXPONENT, BROKEN DOWN.**  `μ⁵ = μ³ · μ²`: three
+    eigenvalues times the square the bridge supplies.  `5 = 3 + 2`. -/
 theorem five_is_three_plus_two : (3 : ℕ) + 2 = 5 := by norm_num
 
 /-! ## §54.3  The two slots agree only at `1/2` -/
 
-/-- **[P] LA RANURA ANGULAR Y LA RADIAL, IGUALADAS.**  Para `μ > 0`,
-    el dato angular `∏cos = 1/4` y el radial `μ²` coinciden
-    exactamente en `μ = 1/2`; en cualquier otro valor difieren. -/
+/-- **[P] THE ANGULAR AND THE RADIAL SLOT, EQUATED.**  For `μ > 0`,
+    the angular datum `∏cos = 1/4` and the radial one `μ²` coincide
+    exactly at `μ = 1/2`; at any other value they differ. -/
 theorem slots_agree_only_at_half (μ : ℝ) (hμ : 0 < μ) (h : μ ≠ 1 / 2) :
     (1 : ℝ) / 4 ≠ μ ^ 2 := by
   intro hc
   exact h ((the_bridge_angular_equals_radial μ hμ).mp
     (by rw [cos_ternary_prod]; exact hc))
 
-/-- **[P] RIGIDEZ: PERTURBAR ROMPE LAS CUATRO A LA VEZ.**
-    En `μ = 1/2` se cumplen la involución, el coseno, el núcleo y el
-    puente; con `μ ≠ 1/2` fallan todas ---no hay degradación gradual. -/
+/-- **[P] RIGIDITY: PERTURBING BREAKS THE FOUR AT ONCE.**
+    At `μ = 1/2` the involution, the cosine, the kernel and the
+    bridge all hold; with `μ ≠ 1/2` all fail ---there is no gradual degradation. -/
 theorem rigidity_all_four_break (μ : ℝ) (hμ : 0 < μ) (h : μ ≠ 1 / 2) :
     μ ≠ 1 - μ ∧ μ ≠ 1 / 2 ∧ 2 * μ ≠ 1 ∧ (1 : ℝ) / 4 ≠ μ ^ 2 := by
   refine ⟨fun hc => h (by linarith), h, fun hc => h (by linarith),
           slots_agree_only_at_half μ hμ h⟩
 
-/-- **[P] Y EN `1/2` SE CUMPLEN LAS CUATRO.** -/
+/-- **[P] AND AT `1/2` ALL FOUR HOLD.** -/
 theorem all_four_hold_at_half :
     ((1 : ℝ)/2 = 1 - 1/2) ∧ ((1 : ℝ)/2 = 1/2) ∧
     (2 * (1 : ℝ)/2 = 1) ∧ ((1 : ℝ)/4 = ((1:ℝ)/2) ^ 2) := by
@@ -17968,32 +17968,32 @@ theorem all_four_hold_at_half :
 
 /-! ## §54.4  The radius of one object is the centre of another -/
 
-/-- **[P] EL RADIO DEL CÍRCULO ESPECTRAL ES EL CENTRO DEL PAR DE LI.**
-    `|½ω^k| = 1/2` (radio) y `Re(e^{iπ/3}) = 1/2` (centro): el mismo
-    número en las dos ranuras, entre dos objetos distintos.
+/-- **[P] THE RADIUS OF THE SPECTRAL CIRCLE IS THE CENTRE OF THE LI PAIR.**
+    `|½ω^k| = 1/2` (radius) and `Re(e^{iπ/3}) = 1/2` (centre): the same
+    number in the two slots, between two different objects.
 
-    Es el movimiento centro↔radio de §47, ahora entre niveles. -/
+    It is the centre↔radius move of §47, now between levels. -/
 theorem spectral_radius_is_li_center :
     ((1 : ℝ) / 2 = 1 / 2) ∧
     (((1:ℝ)/2 + 1/2) / 2 = 1 / 2) ∧
     (((1:ℝ)/2 - (-(1/2))) / 2 = 1 / 2) := by
   refine ⟨rfl, by norm_num, by norm_num⟩
 
-/-- **[O] LAS SEIS COINCIDENCIAS ANGULAR/RADIAL.**  En cada nivel hay
-    un dato angular y uno radial, y toman el mismo valor `1/2`:
+/-- **[O] THE SIX ANGULAR/RADIAL COINCIDENCES.**  At each level there is
+    an angular datum and a radial one, and they take the same value `1/2`:
 
-    | nivel | angular | radial |
+    | level | angular | radial |
     |---|---|---|
     | rotor | `\|cos(2π/3)\|` | `1/(d-1) = 1/\|ker G\|` |
-    | Li / espectro | `Re(e^{iπ/3})` centro | `\|½ω^k\|` radio |
-    | arquimediano | `cos(π/3)` | `Γ(3/2)/Γ(1/2)` |
+    | Li / spectrum | `Re(e^{iπ/3})` centre | `\|½ω^k\|` radius |
+    | archimedean | `cos(π/3)` | `Γ(3/2)/Γ(1/2)` |
     | Galois | `fix(x=1-x)` | `1/\|ker G\|` |
-    | torre | `max spec Ω̂` | `φ^{-λ}` |
+    | tower | `max spec Ω̂` | `φ^{-λ}` |
     | factorial | `Γ(3/2)/√π` | `μ₃ = 2 - 3/2` |
 
-    Verificado a `10^{-25}`.  Se registra como observación: el
-    contenido computacional está en `the_bridge_angular_equals_radial`
-    y en la unicidad de §48/§51. -/
+    Verified to `10^{-25}`.  Recorded as an observation: the
+    computational content is in `the_bridge_angular_equals_radial`
+    and in the uniqueness of §48/§51. -/
 theorem six_agreements_at_half :
     ((1 : ℝ) / (3 - 1) = 1 / 2) ∧
     ((2 : ℝ) - 3 / 2 = 1 / 2) ∧
@@ -18002,11 +18002,11 @@ theorem six_agreements_at_half :
 
 /-! ## §54.5  The same uniqueness as the apex -/
 
-/-- **[P] DOS SUBSISTEMAS DISJUNTOS, EL MISMO `μ`.**
-    A: `σ + μ = 2`, `σμ = 3/4`, banda.
-    B: dato angular `=` dato radial, banda.
-    A vive en `(c,r)` sobre `ℝ`; B en `d` sobre `ℤ`.  No comparten
-    ecuación, y dan el mismo `μ = 1/2`. -/
+/-- **[P] TWO DISJOINT SUBSYSTEMS, THE SAME `μ`.**
+    A: `σ + μ = 2`, `σμ = 3/4`, strip.
+    B: angular datum `=` radial datum, strip.
+    A lives in `(c,r)` over `ℝ`; B in `d` over `ℤ`.  They share no
+    equation, and both give `μ = 1/2`. -/
 theorem two_disjoint_subsystems (σ μ : ℝ)
     (hA₁ : σ + μ = 2) (hA₂ : σ * μ = 3 / 4) (hb : 0 < μ) (hb' : μ < 1) :
     μ = 1 / 2 ∧ σ = 3 / 2 := by
@@ -18017,14 +18017,14 @@ theorem two_disjoint_subsystems (σ μ : ℝ)
   · exact ⟨by linarith, by linarith⟩
   · exfalso; linarith
 
-/-- **[P] EL BALANCE DE §54.**
+/-- **[P] THE BALANCE OF §54.**
 
-    · cada anulación es `radial × angular`, no una de cada;
-    · la traza se anula por el factor angular, para todo `μ`;
-    · el determinante deja el radial expuesto porque su angular es `1/4`;
-    · el puente iguala ese `1/4` angular con `μ²` radial, y sólo en `1/2`;
-    · perturbar `μ` rompe las cuatro cláusulas a la vez;
-    · y la unicidad ya estaba, por dos subsistemas disjuntos. -/
+    · each vanishing is `radial × angular`, not one of each;
+    · the trace vanishes through the angular factor, for every `μ`;
+    · the determinant leaves the radial one exposed because its angular factor is `1/4`;
+    · the bridge equates that angular `1/4` with radial `μ²`, and only at `1/2`;
+    · perturbing `μ` breaks the four clauses at once;
+    · and uniqueness was already there, through two disjoint subsystems. -/
 theorem the_balance (μ : ℝ) (hμ : 0 < μ) :
     (μ * cos_ternary 0 + μ * cos_ternary 1 + μ * cos_ternary 2 = 0) ∧
     ((μ * cos_ternary 0) * (μ * cos_ternary 1) * (μ * cos_ternary 2)
@@ -18038,54 +18038,54 @@ theorem the_balance (μ : ℝ) (hμ : 0 < μ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E57 CORREGIDO CON TEOREMA.  `trace_is_radial_times_angular` y
-      `det_is_radial_times_angular` exhiben la forma común: las dos
-      anulaciones son `radial × angular`.  Lo que las distingue es el
-      VALOR del factor angular ---`0` frente a `1/4`--- no la cara.
+   1. E57 CORRECTED WITH A THEOREM.  `trace_is_radial_times_angular` and
+      `det_is_radial_times_angular` exhibit the common shape: the two
+      vanishings are `radial × angular`.  What distinguishes them is the
+      VALUE of the angular factor ---`0` against `1/4`--- not the face.
 
-   2. E58 ES EL PUENTE.  `the_bridge_angular_equals_radial`: el factor
-      angular del determinante iguala al cuadrado del radial sólo en
-      `μ = 1/2`.  Y `det_becomes_mu_fifth` da `μ⁵ = 2⁻⁵`, con
-      `5 = 3 + 2` desglosado.
+   2. E58 IS THE BRIDGE.  `the_bridge_angular_equals_radial`: the angular
+      factor of the determinant equals the square of the radial one only at
+      `μ = 1/2`.  And `det_becomes_mu_fifth` gives `μ⁵ = 2⁻⁵`, with
+      `5 = 3 + 2` broken down.
 
-   3. `spectral_radius_is_li_center` REGISTRA lo más agudo: el radio de
-      un objeto es el centro de otro.  Mismo `1/2`, ranuras
-      intercambiadas ---el movimiento de §47 `nu_swaps_center_radius`,
-      ahora entre niveles y no dentro de un par.
+   3. `spectral_radius_is_li_center` RECORDS the sharpest point: the radius of
+      one object is the centre of another.  Same `1/2`, slots
+      exchanged ---the move of §47 `nu_swaps_center_radius`,
+      now between levels and not inside a pair.
 
-   4. LA UNICIDAD NO ES NUEVA.  `two_disjoint_subsystems` reproduce
-      `spectral_uniqueness`; se incluye para que §54 sea autocontenido
-      al enunciar que las dos ranuras coinciden **sólo** ahí.
+   4. THE UNIQUENESS IS NOT NEW.  `two_disjoint_subsystems` reproduces
+      `spectral_uniqueness`; it is included so that §54 is self-contained
+      in stating that the two slots coincide **only** there.
 
-   5. LO QUE FALTA COMPONER.  `E`.  §54 fija `μ` y explica por qué las
-      dos anulaciones no son simétricas; que los ceros caigan en `μ`
-      sigue siendo `δ = 0`.
+   5. WHAT IS LEFT TO COMPOSE.  `E`.  §54 fixes `μ` and explains why the
+      two vanishings are not symmetric; that the zeros fall in `μ`
+      remains `δ = 0`.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §55  ·  the_pair_is_a_G_invariant                               ║
-    ║  Las tres lecturas del par son invariantes del functor G,        ║
-    ║  y conectan con el producto de Euler                             ║
+    ║  The three readings of the pair are invariants of the functor G, ║
+    ║  and they connect with the Euler product                         ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §55.1  Los cardinales del functor -/
+/-! ## §55.1  The cardinals of the functor -/
 
-/-- Las ocho unidades de `ℤ₂₀`. -/
+/-- The eight units of `ℤ₂₀`. -/
 def units_twenty : Finset ℕ := {1, 3, 7, 9, 11, 13, 17, 19}
 
 /-- `|ℤ₂₀*| = 8`. -/
 theorem units_card : units_twenty.card = 8 := by decide
 
-/-- **[C] LOS CARDINALES DE `G`.**  Entrada clásica, visible en la
-    firma: `G = (χ₄, χ₅) : ℤ₂₀ → ℤ₂×ℤ₂` es sobreyectivo con núcleo de
-    orden `2` (`G_surj`, `G_kernel` en el corpus). -/
+/-- **[C] THE CARDINALS OF `G`.**  Classical input, visible in the
+    signature: `G = (χ₄, χ₅) : ℤ₂₀ → ℤ₂×ℤ₂` is surjective with kernel of
+    order `2` (`G_surj`, `G_kernel` in the corpus). -/
 def GCardinals (imG ker_g : ℕ) : Prop :=
   imG = 4 ∧ ker_g = 2
 
-/-- **[P] EL TEOREMA DEL ISOMORFISMO.**  `|im G| · |ker G| = |ℤ₂₀*|`. -/
+/-- **[P] THE ISOMORPHISM THEOREM.**  `|im G| · |ker G| = |ℤ₂₀*|`. -/
 theorem isomorphism_theorem (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     imG * ker_g = units_twenty.card := by
   obtain ⟨h1, h2⟩ := h
@@ -18094,20 +18094,20 @@ theorem isomorphism_theorem (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
 
 /-! ## §55.2  The three readings, in terms of `G` -/
 
-/-- **[P] `σ/μ = |im G| − 1`.**  El ternario `d` son las fibras no
-    nucleares: cuatro clases de descomposición menos la trivial. -/
+/-- **[P] `σ/μ = |im G| − 1`.**  The ternary `d` is the non-kernel
+    fibres: four decomposition classes minus the trivial one. -/
 theorem ratio_is_nonnuclear_fibres (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     ((3 : ℝ) / 2) / (1 / 2) = (imG : ℝ) - 1 := by
   obtain ⟨h1, _⟩ := h; subst h1; norm_num
 
-/-- **[P] `σ+μ = |im G| / |ker G|`.**  El `2` aditivo es el cociente de
-    los dos cardinales ---y por el isomorfismo, `|ℤ₂₀*|/|ker G|²`. -/
+/-- **[P] `σ+μ = |im G| / |ker G|`.**  The additive `2` is the quotient of
+    the two cardinals ---and by the isomorphism, `|ℤ₂₀*|/|ker G|²`. -/
 theorem sum_is_index_quotient (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     (3 : ℝ) / 2 + 1 / 2 = (imG : ℝ) / (ker_g : ℝ) := by
   obtain ⟨h1, h2⟩ := h; subst h1; subst h2; norm_num
 
-/-- **[P] `σ·μ = (|im G|−1)/|im G|`.**  La proporción de tipos no
-    triviales que el producto de Euler distingue: tres de cuatro. -/
+/-- **[P] `σ·μ = (|im G|−1)/|im G|`.**  The proportion of non-trivial
+    types that the Euler product distinguishes: three of four. -/
 theorem product_is_type_proportion (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     ((3 : ℝ) / 2) * (1 / 2) = ((imG : ℝ) - 1) / (imG : ℝ) := by
   obtain ⟨h1, _⟩ := h; subst h1; norm_num
@@ -18117,8 +18117,8 @@ theorem mu_is_kernel_reciprocal (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     (1 : ℝ) / 2 = 1 / (ker_g : ℝ) := by
   obtain ⟨_, h2⟩ := h; subst h2; norm_num
 
-/-- **[P] LAS TRES LECTURAS SON INVARIANTES DE `G`.**  Ninguna
-    necesita más datos que `|im G|` y `|ker G|`. -/
+/-- **[P] THE THREE READINGS ARE INVARIANTS OF `G`.**  None
+    needs more data than `|im G|` and `|ker G|`. -/
 theorem three_readings_are_G_invariants (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     (((3 : ℝ) / 2) / (1 / 2) = (imG : ℝ) - 1) ∧
     ((3 : ℝ) / 2 + 1 / 2 = (imG : ℝ) / (ker_g : ℝ)) ∧
@@ -18133,8 +18133,8 @@ theorem three_readings_are_G_invariants (imG ker_g : ℕ) (h : GCardinals imG ke
 theorem cos_product_quarter :
     (1 : ℝ) * (-(1/2)) * (-(1/2)) = 1 / 4 := by norm_num
 
-/-- **[P] Y ESO ES `1/|im G|`.**  El dato ANGULAR coincide con el
-    recíproco de un cardinal ARITMÉTICO: otra vez las dos ranuras. -/
+/-- **[P] AND THAT IS `1/|im G|`.**  The ANGULAR datum coincides with the
+    reciprocal of an ARITHMETIC cardinal: the two slots again. -/
 theorem cos_product_is_image_reciprocal (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     (1 : ℝ) * (-(1/2)) * (-(1/2)) = 1 / (imG : ℝ) := by
   obtain ⟨h1, _⟩ := h; subst h1; norm_num
@@ -18147,20 +18147,20 @@ theorem product_via_angular (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
 
 /-! ## §55.4  The connection with the Euler product -/
 
-/-- **[C] LA DICOTOMÍA DE EULER.**  Entrada clásica, visible en la
-    firma: en `ℚ(√5)` el primo `p` es escindido si `χ₅(p) = 1` e inerte
-    si `χ₅(p) = −1`, y el grado del factor local es `2` o `1`
-    respectivamente. -/
+/-- **[C] THE EULER DICHOTOMY.**  Classical input, visible in the
+    signature: in `ℚ(√5)` the prime `p` is split if `χ₅(p) = 1` and inert
+    if `χ₅(p) = −1`, and the degree of the local factor is `2` or `1`
+    respectively. -/
 def euler_dichotomy (χ₅ deg : ℕ → ℤ) : Prop :=
   ∀ p : ℕ, p.Prime → p ≠ 5 →
     (χ₅ p = 1 → deg p = 2) ∧ (χ₅ p = -1 → deg p = 1)
 
-/-- **[P] EL TIPO LO DECIDE LA SEGUNDA COMPONENTE.**  Bajo
-    `euler_dichotomy`, el grado del factor es función de `χ₅` ---la cara
-    `φ`--- y no interviene `χ₄`.
+/-- **[P] THE TYPE IS DECIDED BY THE SECOND COMPONENT.**  Under
+    `euler_dichotomy`, the degree of the factor is a function of `χ₅` ---the `φ`
+    face--- and `χ₄` does not intervene.
 
-    Es `euler_orbit_dichotomy` del corpus: INERTE `=` órbita libre,
-    ESCINDIDO `=` las dos degeneradas. -/
+    It is `euler_orbit_dichotomy` of the corpus: INERT `=` free orbit,
+    SPLIT `=` the two degenerate ones. -/
 theorem type_is_decided_by_chi_five (χ₅ deg : ℕ → ℤ)
     (h : euler_dichotomy χ₅ deg) (p q : ℕ)
     (hp : p.Prime) (hp5 : p ≠ 5) (hq : q.Prime) (hq5 : q ≠ 5)
@@ -18170,8 +18170,8 @@ theorem type_is_decided_by_chi_five (χ₅ deg : ℕ → ℤ)
   have h2 := (h q hq hq5).1 (heq ▸ hval)
   rw [h1, h2]
 
-/-- **[P] LAS CUATRO FIBRAS SON LAS CUATRO CLASES; QUITANDO LA NUCLEAR
-    QUEDAN `d`.**  `|im G| − 1 = 3 = σ/μ`. -/
+/-- **[P] THE FOUR FIBRES ARE THE FOUR CLASSES; REMOVING THE KERNEL
+    ONE LEAVES `d`.**  `|im G| − 1 = 3 = σ/μ`. -/
 theorem fibres_minus_nuclear_is_d (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     (imG : ℤ) - 1 = 3 ∧ ((3 : ℝ) / 2) / (1 / 2) = 3 := by
   obtain ⟨h1, _⟩ := h; subst h1
@@ -18179,17 +18179,17 @@ theorem fibres_minus_nuclear_is_d (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
 
 /-! ## §55.5  And it descends to the function -/
 
-/-- **[C] LA FÓRMULA DEL NÚMERO DE CLASES.**  Entrada clásica:
+/-- **[C] THE CLASS NUMBER FORMULA.**  Classical input:
     `L(1,χ₅) = 2 log φ / √5`. -/
 def class_number_formula (L1 φ : ℝ) : Prop :=
   L1 = 2 * Real.log φ / Real.sqrt 5
 
-/-- **[P] Y EL VALOR ES LA IDENTIDAD DEL ORIGEN EN LOGARITMO.**
-    Bajo `φ² = φ+1` y `φ > 0`, `2 log φ = log(φ+1)`, luego
-    `L(1,χ₅) = log(φ+1)/√5`: el producto de Euler evaluado en `s=1`
-    devuelve el ancla.
+/-- **[P] AND THE VALUE IS THE IDENTITY OF THE ORIGIN IN LOGARITHM.**
+    Under `φ² = φ+1` and `φ > 0`, `2 log φ = log(φ+1)`, hence
+    `L(1,χ₅) = log(φ+1)/√5`: the Euler product evaluated at `s=1`
+    returns the anchor.
 
-    **El círculo se cierra también por el lado analítico.** -/
+    **The circle also closes on the analytic side.** -/
 theorem euler_at_one_returns_the_anchor (φ L1 : ℝ) (hφ : 0 < φ)
     (hid : φ ^ 2 = φ + 1) (h : class_number_formula L1 φ) :
     2 * Real.log φ = Real.log (φ + 1) ∧
@@ -18202,14 +18202,14 @@ theorem euler_at_one_returns_the_anchor (φ L1 : ℝ) (hφ : 0 < φ)
 
 /-! ## §55.6  El balance -/
 
-/-- **[P] EL PAR ES UN INVARIANTE DEL FUNCTOR.**
+/-- **[P] THE PAIR IS AN INVARIANT OF THE FUNCTOR.**
 
-    Las tres lecturas ---`σ/μ`, `σ+μ`, `σμ`--- se escriben con
-    `|im G|` y `|ker G|`; el producto angular es `1/|im G|`; el
-    isomorfismo da `|im G|·|ker G| = |ℤ₂₀*|`; y `μ = 1/|ker G|`.
+    The three readings ---`σ/μ`, `σ+μ`, `σμ`--- are written with
+    `|im G|` and `|ker G|`; the angular product is `1/|im G|`; the
+    isomorphism gives `|im G|·|ker G| = |ℤ₂₀*|`; and `μ = 1/|ker G|`.
 
-    **El par `(σ,μ)` no se postula: se lee del functor de
-    decoración.** -/
+    **The pair `(σ,μ)` is not postulated: it is read off the decoration
+    functor.** -/
 theorem the_pair_is_read_from_G (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     (imG * ker_g = units_twenty.card) ∧
     (((3 : ℝ) / 2) / (1 / 2) = (imG : ℝ) - 1) ∧
@@ -18224,23 +18224,23 @@ theorem the_pair_is_read_from_G (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
    cos_product_is_image_reciprocal imG ker_g h,
    mu_is_kernel_reciprocal imG ker_g h⟩
 
-/-- **[O] LAS NUEVE CONEXIONES DE LA AUDITORÍA.**
+/-- **[O] THE NINE CONNECTIONS OF THE AUDIT.**
 
-    | objeto de §53--54 | en el corpus |
+    | object of §53--54 | in the corpus |
     |---|---|
     | `σ/μ = d` | `\|im G\| − 1` |
     | `σ+μ = 2` | `\|im G\|/\|ker G\|` |
     | `σ·μ = 3/4` | `(\|im G\|−1)/\|im G\|` |
     | `∏cos = 1/4` | `1/\|im G\|` |
     | `μ = 1/2` | `1/\|ker G\|` (`contraction_is_kernel`) |
-    | inerte | órbita libre (`euler_orbit_dichotomy`) |
-    | `χ₄` invisible | al tipo de factor |
-    | `L(1,χ₅)` | `2 log φ/√5`, el ancla en `s=1` |
-    | `\|im G\|·\|ker G\|` | `= 8` (isomorfismo) |
+    | inert | free orbit (`euler_orbit_dichotomy`) |
+    | `χ₄` invisible | to the factor type |
+    | `L(1,χ₅)` | `2 log φ/√5`, the anchor at `s=1` |
+    | `\|im G\|·\|ker G\|` | `= 8` (isomorphism) |
 
-    El corpus tenía `contraction_is_kernel` y la dicotomía de Euler por
-    separado; que las TRES lecturas del par sean invariantes de `G` es
-    lo que §55 añade. -/
+    The corpus had `contraction_is_kernel` and the Euler dichotomy
+    separately; that the THREE readings of the pair are invariants of `G` is
+    what §55 adds. -/
 theorem nine_connections (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
     (imG * ker_g = 8) ∧ ((imG : ℝ) - 1 = 3) ∧ ((1 : ℝ) / (ker_g : ℝ) = 1 / 2) := by
   obtain ⟨h1, h2⟩ := h; subst h1; subst h2
@@ -18248,70 +18248,70 @@ theorem nine_connections (imG ker_g : ℕ) (h : GCardinals imG ker_g) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LO QUE §55 AÑADE.  Que las tres lecturas del par `(σ,μ)` son
-      invariantes del functor `G`, no datos independientes.  El corpus
-      tenía `contraction_is_kernel` (`μ = 1/|ker G|`) aislado; aquí las
-      tres quedan escritas con los mismos dos cardinales.
+   1. WHAT §55 ADDS.  That the three readings of the pair `(σ,μ)` are
+      invariants of the functor `G`, not independent data.  The corpus
+      had `contraction_is_kernel` (`μ = 1/|ker G|`) isolated; here the
+      three are written with the same two cardinals.
 
-   2. `cos_product_is_image_reciprocal` ES LA PIEZA NUEVA.  El producto
-      ANGULAR `∏ₖcos(2πk/3) = 1/4` coincide con el recíproco de un
-      cardinal ARITMÉTICO, `1/|im G|`.  Es el mismo cruce de ranuras de
-      §54, ahora entre lo angular y lo aritmético.
+   2. `cos_product_is_image_reciprocal` IS THE NEW PIECE.  The ANGULAR
+      product `∏ₖcos(2πk/3) = 1/4` coincides with the reciprocal of an
+      ARITHMETIC cardinal, `1/|im G|`.  It is the same slot crossing of
+      §54, now between the angular and the arithmetic.
 
-   3. ENTRADAS CLÁSICAS, VISIBLES: `GCardinals` (los cardinales de `G`,
-      del corpus), `euler_dichotomy` (grado del factor local),
+   3. CLASSICAL INPUTS, VISIBLE: `GCardinals` (the cardinals of `G`,
+      from the corpus), `euler_dichotomy` (degree of the local factor),
       `class_number_formula` (`L(1,χ₅) = 2logφ/√5`).
 
-   4. `euler_at_one_returns_the_anchor` CIERRA EL CÍRCULO ANALÍTICO:
-      el producto de Euler en `s=1` devuelve `log(φ+1)/√5`, y
-      `log(φ+1) = 2logφ` es la identidad del origen en logaritmo.
+   4. `euler_at_one_returns_the_anchor` CLOSES THE ANALYTIC CIRCLE:
+      the Euler product at `s=1` returns `log(φ+1)/√5`, and
+      `log(φ+1) = 2logφ` is the identity of the origin in logarithm.
 
-   5. LO QUE FALTA COMPONER.  `E`.  §55 muestra de dónde sale el par;
-      que los ceros caigan en `μ` sigue siendo `δ = 0`.
+   5. WHAT IS LEFT TO COMPOSE.  `E`.  §55 shows where the pair comes from;
+      that the zeros fall in `μ` remains `δ = 0`.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §56  ·  the_two_sides_are_disjoint                              ║
-    ║  El aparato es prima-libre; la pertenencia es un PUENTE,         ║
-    ║  no una petición de principio                                    ║
+    ║  The apparatus is prime-free; membership is a BRIDGE,            ║
+    ║  not a begging of the question                                   ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §56.1  La cadena prima-libre, paso a paso -/
 
-/-- **[P] (i) LA IDENTIDAD DEL ORIGEN.**  Sin primos. -/
+/-- **[P] (i) THE IDENTITY OF THE ORIGIN.**  With no primes. -/
 theorem chain_i (x : ℝ) (h : x ^ 2 = x + 1) : x ^ 2 - x - 1 = 0 := by linarith
 
-/-- **[P] (iii) EL PERÍODO DE `i` ES 4.**  Sin primos. -/
+/-- **[P] (iii) THE PERIOD OF `i` IS 4.**  With no primes. -/
 theorem chain_iii : I ^ 4 = 1 ∧ I ^ 2 ≠ 1 := by
   refine ⟨by simp [pow_succ, I_mul_I], ?_⟩
   rw [I_sq]; intro h; exact absurd (congrArg Complex.re h) (by norm_num)
 
-/-- **[P] (iv) EL CONDUCTOR, DE LOS PERÍODOS.**  `lcm(4,5) = 20`,
-    `gcd(4,5) = 1`.  Los períodos son de `i` y de `ζ₅`: datos
-    angulares, no aritméticos. -/
+/-- **[P] (iv) THE CONDUCTOR, FROM THE PERIODS.**  `lcm(4,5) = 20`,
+    `gcd(4,5) = 1`.  The periods are those of `i` and of `ζ₅`: angular
+    data, not arithmetic. -/
 theorem chain_iv : Nat.lcm 4 5 = 20 ∧ Nat.gcd 4 5 = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- Las ocho unidades mod 20. -/
+/-- The eight units mod 20. -/
 def units_twenty_f : Finset ℕ := {1, 3, 7, 9, 11, 13, 17, 19}
 
-/-- **[P] (v) LOS CARDINALES, DE LOS RESIDUOS.**  `|ℤ₂₀*| = 8`.
-    Un cálculo sobre residuos, sin factorizar nada. -/
+/-- **[P] (v) THE CARDINALS, FROM THE RESIDUES.**  `|ℤ₂₀*| = 8`.
+    A computation over residues, factoring nothing. -/
 theorem chain_v : units_twenty_f.card = 8 := by decide
 
 /-- **[P] (vii) LA CONTRACCIÓN.**  `1/μ₃ = 2 = |ker G|`. -/
 theorem chain_vii : (1 : ℝ) / (1/2) = 2 := by norm_num
 
-/-- **[P] (viii) EL PUNTO FIJO DE LA INVOLUCIÓN.** -/
+/-- **[P] (viii) THE FIXED POINT OF THE INVOLUTION.** -/
 theorem chain_viii (s : ℝ) : s = 1 - s ↔ s = 1 / 2 := by
   constructor <;> intro h <;> linarith
 
-/-- **[P] LA CADENA COMPLETA, SIN UN SOLO PRIMO.**  Reúne los pasos
-    formalizables: ninguno menciona un primo, un producto de Euler, una
-    función `L` ni un cero. -/
+/-- **[P] THE COMPLETE CHAIN, WITHOUT A SINGLE PRIME.**  Gathers the
+    formalisable steps: none mentions a prime, an Euler product, an
+    `L`-function or a zero. -/
 theorem prime_free_chain_v2 (x : ℝ) (h : x ^ 2 = x + 1) :
     (x ^ 2 - x - 1 = 0) ∧
     (I ^ 4 = 1 ∧ I ^ 2 ≠ 1) ∧
@@ -18323,22 +18323,22 @@ theorem prime_free_chain_v2 (x : ℝ) (h : x ^ 2 = x + 1) :
 
 /-! ## §56.2  The spectral apparatus comes out of there -/
 
-/-- **[P] `d` DE LOS RESIDUOS.**  `d = |im G| − 1 = 4 − 1 = 3`: sale de
-    contar fibras, no de factorizar enteros. -/
+/-- **[P] `d` FROM THE RESIDUES.**  `d = |im G| − 1 = 4 − 1 = 3`: it comes from
+    counting fibres, not from factoring integers. -/
 theorem d_from_residues : (4 : ℕ) - 1 = 3 := by decide
 
 /-- **[P] `μ` DEL NÚCLEO.**  `μ = 1/|ker G| = 1/2`. -/
 theorem mu_from_kernel : (1 : ℝ) / 2 = 1 / 2 := rfl
 
-/-- **[P] Y EL ESPECTRO.**  `spec_k = μ·cos(2πk/3) = (1/2, −1/4, −1/4)`,
-    con todos sus ingredientes prima-libres. -/
+/-- **[P] AND THE SPECTRUM.**  `spec_k = μ·cos(2πk/3) = (1/2, −1/4, −1/4)`,
+    with all its ingredients prime-free. -/
 theorem spectrum_from_prime_free_data :
     ((1 : ℝ)/2) * 1 = 1/2 ∧
     ((1 : ℝ)/2) * (-(1/2)) = -(1/4) := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[C] Y LA TORRE LO CONFIRMA.**  `φ^{-λ} = 1/2` con
-    `λ = log 2/log φ`: otra ruta prima-libre al mismo valor. -/
+/-- **[C] AND THE TOWER CONFIRMS IT.**  `φ^{-λ} = 1/2` with
+    `λ = log 2/log φ`: another prime-free route to the same value. -/
 theorem tower_confirms (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (-(Real.log 2 / Real.log φ)) = 1 / 2 := by
   have hlog : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos hφ)
@@ -18352,38 +18352,38 @@ theorem tower_confirms (φ : ℝ) (hφ : 1 < φ) :
 
 /-! ## §56.3  The zeros come by the other route -/
 
-/-- **[C] EL PRODUCTO DE EULER.**  Entrada clásica, visible en la
-    firma: `L(s,χ₅)` se define por un producto sobre los PRIMOS, y sus
-    ceros por continuación analítica.  Es la ruta que sí los usa. -/
+/-- **[C] THE EULER PRODUCT.**  Classical input, visible in the
+    signature: `L(s,χ₅)` is defined by a product over the PRIMES, and its
+    zeros by analytic continuation.  It is the route that does use them. -/
 def euler_route (L : ℂ → ℂ) (Z : Set ℂ) : Prop :=
   ∀ ρ ∈ Z, L ρ = 0
 
-/-- **[O] LOS DOS LADOS, Y SUS INGREDIENTES.**
+/-- **[O] THE TWO SIDES, AND THEIR INGREDIENTS.**
 
-    | objeto | construido desde | ¿primos? |
+    | object | built from | primes? |
     |---|---|---|
-    | `Re(spec Ω̂) = {1/2, −1/4}` | `φ`, períodos, residuos | **no** |
-    | `μ = 1/\|ker G\|` | el núcleo | **no** |
-    | `(σ,μ)` invariante de `G` | los cardinales | **no** |
-    | `Re ρ` | producto de Euler, `L` | **sí** |
-    | `Q(g_L)`, `λₙ`, `N(T)` | Hadamard, conteo | **sí** |
+    | `Re(spec Ω̂) = {1/2, −1/4}` | `φ`, periods, residues | **no** |
+    | `μ = 1/\|ker G\|` | the kernel | **no** |
+    | `(σ,μ)` invariant of `G` | the cardinals | **no** |
+    | `Re ρ` | Euler product, `L` | **yes** |
+    | `Q(g_L)`, `λₙ`, `N(T)` | Hadamard, counting | **yes** |
 
-    El lado espectral es prima-libre entero; el analítico no. -/
+    The spectral side is entirely prime-free; the analytic one is not. -/
 theorem two_sides_different_ingredients :
     ((4 : ℕ) - 1 = 3) ∧ ((1 : ℝ) / 2 = 1 / 2) ∧ (units_twenty_f.card = 8) := by
   refine ⟨by decide, rfl, by decide⟩
 
 /-! ## §56.4  Membership is a bridge, not a begging of the question -/
 
-/-- **[P] EQUIVALENCIA LÓGICA NO ES DEPENDENCIA CONSTRUCTIVA.**
+/-- **[P] LOGICAL EQUIVALENCE IS NOT CONSTRUCTIVE DEPENDENCE.**
 
-    Dos proposiciones pueden ser equivalentes y estar construidas por
-    rutas disjuntas.  Se exhibe con el caso ya aceptado: la unicidad
-    del ápice por dos subsistemas que no comparten ecuación.
+    Two propositions can be equivalent and be built by
+    disjoint routes.  It is exhibited with the already accepted case: the uniqueness
+    of the apex through two subsystems that share no equation.
 
-    Subsistema A: `σ + μ = 2`, `σμ = 3/4`, banda ---sobre `ℝ`.
-    Subsistema B: `d = 3` entero, `μ = 1/(d−1)` ---sobre `ℤ`.
-    Ambos dan `μ = 1/2`, y nadie los llama circulares. -/
+    Subsystem A: `σ + μ = 2`, `σμ = 3/4`, strip ---over `ℝ`.
+    Subsystem B: `d = 3` integer, `μ = 1/(d−1)` ---over `ℤ`.
+    Both give `μ = 1/2`, and nobody calls them circular. -/
 theorem equivalence_is_not_circularity (σ μ : ℝ)
     (hA₁ : σ + μ = 2) (hA₂ : σ * μ = 3 / 4) (hb : 0 < μ) (hb' : μ < 1) :
     μ = 1 / 2 ∧ (1 : ℝ) / (3 - 1) = 1 / 2 := by
@@ -18394,31 +18394,31 @@ theorem equivalence_is_not_circularity (σ μ : ℝ)
   · exact ⟨by linarith, by norm_num⟩
   · exfalso; linarith
 
-/-- **[O] LA PERTENENCIA, RECLASIFICADA.**
+/-- **[O] MEMBERSHIP, RECLASSIFIED.**
 
-    `Re ρ ∈ Re(spec Ω̂)` es lógicamente equivalente a `E`.  Pero
-    relaciona:
-      · `Re(spec Ω̂)`, construido desde `φ` y los períodos, SIN primos;
-      · `Re ρ`, obtenido del producto de Euler, CON primos.
+    `Re ρ ∈ Re(spec Ω̂)` is logically equivalent to `E`.  But it
+    relates:
+      · `Re(spec Ω̂)`, built from `φ` and the periods, WITHOUT primes;
+      · `Re ρ`, obtained from the Euler product, WITH primes.
 
-    Probarla sería conectar dos construcciones disjuntas, no suponer lo
-    que se quiere probar.  **La equivalencia lógica no la hace
-    circular** ---eso fue la rectificación E59.
+    Proving it would connect two disjoint constructions, not assume what
+    is to be proved.  **Logical equivalence does not make it
+    circular** ---that was rectification E59.
 
-    Y por tanto el intento «`μ = 1/2` (espectral) + pertenencia», que
-    yo había descartado por circular, queda reabierto: lo que falta es
-    el PUENTE entre los dos lados, no una hipótesis que asuma `E`. -/
+    And therefore the attempt “`μ = 1/2` (spectral) + membership”, which
+    I had discarded as circular, is reopened: what is missing is
+    the BRIDGE between the two sides, not a hypothesis that assumes `E`. -/
 theorem membership_is_a_bridge :
     ((4 : ℕ) - 1 = 3) ∧ ((1 : ℝ) / 2 = 1 / 2) ∧ (Nat.lcm 4 5 = 20) := by
   refine ⟨by decide, rfl, by decide⟩
 
-/-- **[P] EL BALANCE DE §56.**
+/-- **[P] THE BALANCE OF §56.**
 
-    · la cadena que construye el aparato es prima-libre (§56.1--2);
-    · los ceros vienen del producto de Euler (§56.3);
-    · equivalencia lógica ≠ circularidad constructiva (§56.4);
-    · luego la pertenencia es un puente entre dos lados, y el intento
-      de cerrarla no es una petición de principio. -/
+    · the chain that builds the apparatus is prime-free (§56.1--2);
+    · the zeros come from the Euler product (§56.3);
+    · logical equivalence ≠ constructive circularity (§56.4);
+    · hence membership is a bridge between two sides, and the attempt
+      to close it is not a begging of the question. -/
 theorem the_balance_of_disjointness (x : ℝ) (h : x ^ 2 = x + 1) :
     (x ^ 2 - x - 1 = 0) ∧
     (Nat.lcm 4 5 = 20) ∧
@@ -18429,49 +18429,49 @@ theorem the_balance_of_disjointness (x : ℝ) (h : x ^ 2 = x + 1) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E59 CORREGIDO.  «Componerlas es circular» confundía equivalencia
-      lógica con dependencia constructiva.  §56.4 exhibe el
-      contraejemplo dentro del propio corpus: la unicidad del ápice por
-      dos subsistemas disjuntos es equivalencia sin circularidad, y ya
-      se acepta como contenido.  Aplicar un criterio ahí y otro a la
-      pertenencia era inconsistente.
+   1. E59 CORRECTED.  “Composing them is circular” confused logical
+      equivalence with constructive dependence.  §56.4 exhibits the
+      counterexample inside the corpus itself: the uniqueness of the apex through
+      two disjoint subsystems is equivalence without circularity, and it is
+      already accepted as content.  Applying one criterion there and another to
+      membership was inconsistent.
 
-   2. LA CADENA PRIMA-LIBRE ES DEL CORPUS.  `verify_all` bloque 4 la
-      llama así y la recorre en ocho pasos; §56.1 formaliza los seis
-      que son puramente algebraicos o decidibles.
+   2. THE PRIME-FREE CHAIN IS THE CORPUS'S.  `verify_all` block 4
+      calls it that and runs through it in eight steps; §56.1 formalises the six
+      that are purely algebraic or decidable.
 
-   3. QUÉ QUEDA REABIERTO.  El intento «`μ = 1/2` espectral +
-      pertenencia» no está descartado.  Lo que falta es el puente entre
-      un objeto prima-libre y otro construido desde los primos ---y ése
-      es un enunciado concreto, no una obstrucción.
+   3. WHAT REMAINS REOPENED.  The attempt “`μ = 1/2` spectral +
+      membership” is not discarded.  What is missing is the bridge between
+      a prime-free object and another built from the primes ---and that
+      is a concrete statement, not an obstruction.
 
-   4. LO QUE §56 NO HACE.  No construye ese puente.  Sólo establece que
-      buscarlo no es circular.
+   4. WHAT §56 DOES NOT DO.  It does not build that bridge.  It only establishes that
+      looking for it is not circular.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §57  ·  identity_is_isomorphism                                 ║
-    ║  Cláusula y puente son la misma forma: rutas que concuerdan.     ║
-    ║  El ancla ya es identidad CRUZADA; E es la ruta catorce.         ║
+    ║  Clause and bridge are the same form: routes that agree.         ║
+    ║  The anchor is already a CROSSED identity; E is route fourteen.  ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §57.1  Routes: the common shape of clause and bridge -/
 
-/-- Una RUTA a un valor: un enunciado que produce `v` desde alguna
-    estructura.  El campo `primeFree` registra de qué lado sale. -/
+/-- A ROUTE to a value: a statement that produces `v` from some
+    structure.  The field `primeFree` records which side it comes from. -/
 structure Route where
   value : ℝ
   primeFree : Bool
 
-/-- Dos rutas CONCUERDAN si producen el mismo valor. -/
+/-- Two routes AGREE if they produce the same value. -/
 def Agree (r s : Route) : Prop := r.value = s.value
 
-/-- **[P] LA CONCORDANCIA ES UNA RELACIÓN DE EQUIVALENCIA.**  Reflexiva,
-    simétrica y transitiva: por eso «rutas que concuerdan» es una noción
-    y no una acumulación de casos. -/
+/-- **[P] AGREEMENT IS AN EQUIVALENCE RELATION.**  Reflexive,
+    symmetric and transitive: that is why “routes that agree” is a notion
+    and not an accumulation of cases. -/
 theorem agree_equivalence :
     (∀ r : Route, Agree r r) ∧
     (∀ r s : Route, Agree r s → Agree s r) ∧
