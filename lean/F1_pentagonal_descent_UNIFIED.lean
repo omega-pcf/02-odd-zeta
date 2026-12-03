@@ -18478,38 +18478,38 @@ theorem agree_equivalence :
     (∀ r s t : Route, Agree r s → Agree s t → Agree r t) := by
   refine ⟨fun r => rfl, fun r s h => h.symm, fun r s t h₁ h₂ => h₁.trans h₂⟩
 
-/-- **[P] LA CONCORDANCIA NO DISTINGUE EL LADO.**  Dos rutas pueden
-    concordar siendo de lados distintos; el campo `primeFree` no
-    interviene en `Agree`.
+/-- **[P] AGREEMENT DOES NOT DISTINGUISH THE SIDE.**  Two routes can
+    agree while coming from different sides; the field `primeFree` does not
+    intervene in `Agree`.
 
-    **Ésta es la rectificación E60**: separar «cláusula» de «puente» era
-    introducir una distinción que la relación no tiene. -/
+    **This is rectification E60**: separating “clause” from “bridge” was
+    introducing a distinction the relation does not have. -/
 theorem agree_ignores_the_side (v : ℝ) :
     Agree ⟨v, true⟩ ⟨v, false⟩ := rfl
 
-/-! ## §57.2  El ancla: identidad cruzada, ya probada -/
+/-! ## §57.2  The anchor: a crossed identity, already proved -/
 
-/-- **[P] LAS DOS RUTAS DEL LADO A AL ANCLA.**  Bajo `φ² = φ+1` y
-    `φ > 0`: `2 log φ = log(φ+1)`.  Las dos son prima-libres. -/
+/-- **[P] THE TWO ROUTES OF SIDE A TO THE ANCHOR.**  Under `φ² = φ+1` and
+    `φ > 0`: `2 log φ = log(φ+1)`.  Both are prime-free. -/
 theorem anchor_side_A (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1) :
     2 * Real.log φ = Real.log (φ + 1) := by
   have h2 : 2 * Real.log φ = Real.log (φ ^ 2) := by
     rw [Real.log_pow]; push_cast; ring
   rw [h2, h]
 
-/-- **[C] LAS DOS RUTAS DEL LADO B.**  Entrada clásica, visible en la
-    firma: `Λ(0) = Λ(1) = 2 log φ` (el ancla, del corpus) y
-    `L(1,χ₅)·√5 = 2 log φ` (fórmula del número de clases).  Las dos
-    pasan por el producto de Euler. -/
+/-- **[C] THE TWO ROUTES OF SIDE B.**  Classical input, visible in the
+    signature: `Λ(0) = Λ(1) = 2 log φ` (the anchor, from the corpus) and
+    `L(1,χ₅)·√5 = 2 log φ` (class number formula).  Both
+    go through the Euler product. -/
 def anchor_side_b (Λ₀ Λ₁ L₁ φ : ℝ) : Prop :=
   Λ₀ = 2 * Real.log φ ∧ Λ₁ = 2 * Real.log φ ∧
   L₁ * Real.sqrt 5 = 2 * Real.log φ
 
-/-- **[P] EL ANCLA ES UNA IDENTIDAD CRUZADA.**  Cuatro rutas ---dos de
-    cada lado--- concuerdan en `2 log φ`.  Y está probada: no requiere
+/-- **[P] THE ANCHOR IS A CROSSED IDENTITY.**  Four routes ---two from
+    each side--- agree on `2 log φ`.  And it is proved: it does not require
     `E`.
 
-    **Éste es el precedente**: cruzar de `A` a `B` ya ocurre. -/
+    **This is the precedent**: crossing from `A` to `B` already happens. -/
 theorem anchor_is_a_crossed_identity (φ Λ₀ Λ₁ L₁ : ℝ) (hφ : 0 < φ)
     (h : φ ^ 2 = φ + 1) (hB : anchor_side_b Λ₀ Λ₁ L₁ φ) :
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -18528,8 +18528,8 @@ theorem anchor_four_routes_agree (φ Λ₀ Λ₁ L₁ : ℝ) (hφ : 0 < φ)
 
 /-! ## §57.3  The apex: thirteen routes on side A -/
 
-/-- **[P] CUATRO DE LAS TRECE, COMPROBADAS.**  Todas prima-libres:
-    involución, hexágono, Vieta, espectral. -/
+/-- **[P] FOUR OF THE THIRTEEN, CHECKED.**  All prime-free:
+    involution, hexagon, Vieta, spectral. -/
 theorem apex_side_A_sample :
     ((1 : ℝ)/2 = 1 - 1/2) ∧
     ((1 : ℝ)/2 = 1/2) ∧
@@ -18538,8 +18538,8 @@ theorem apex_side_A_sample :
   have h : Real.sqrt (4 - 3) = 1 := by norm_num
   refine ⟨by norm_num, rfl, by rw [h]; norm_num, by norm_num⟩
 
-/-- **[P] LAS RUTAS DEL ÁPICE SON DEL LADO A.**  Se registra con el
-    campo: las trece tienen `primeFree = true`. -/
+/-- **[P] THE ROUTES OF THE APEX ARE OF SIDE A.**  It is recorded with the
+    field: all thirteen have `primeFree = true`. -/
 theorem apex_routes_are_prime_free :
     (⟨1/2, true⟩ : Route).primeFree = true ∧
     Agree (⟨1/2, true⟩ : Route) ⟨1 - 1/2, true⟩ := by
@@ -18547,32 +18547,32 @@ theorem apex_routes_are_prime_free :
   change (1/2 : ℝ) = 1 - 1/2
   ring
 
-/-! ## §57.4  `E` es la ruta catorce -/
+/-! ## §57.4  `E` is route fourteen -/
 
-/-- **[C] LA RUTA CATORCE.**  Entrada clásica, visible en la firma:
-    `Re ρ` para los ceros de `L(s,χ₅)` ---una ruta del lado `B`, porque
-    pasa por el producto de Euler. -/
+/-- **[C] ROUTE FOURTEEN.**  Classical input, visible in the signature:
+    `Re ρ` for the zeros of `L(s,χ₅)` ---a route of side `B`, because
+    it goes through the Euler product. -/
 def route_fourteen (reρ : ℝ) : Route := ⟨reρ, false⟩
 
-/-- **[P] `E` ES QUE LA RUTA CATORCE CONCUERDE.**  Con las trece del
-    lado `A`.  Su única diferencia con ellas es el lado del que sale;
-    la relación `Agree` no distingue lados
+/-- **[P] `E` IS THAT ROUTE FOURTEEN AGREES.**  With the thirteen of
+    side `A`.  Its only difference from them is the side it comes from;
+    the relation `Agree` does not distinguish sides
     (`agree_ignores_the_side`). -/
 theorem E_is_route_fourteen_agreeing (reρ : ℝ) :
     Agree (route_fourteen reρ) ⟨1/2, true⟩ ↔ reρ = 1/2 := by
   unfold Agree route_fourteen; exact Iff.rfl
 
-/-- **[O] EL ENUNCIADO, SITUADO.**
+/-- **[O] THE STATEMENT, SITUATED.**
 
     ```
-    ancla  2 log φ :   4 rutas, 2 de A y 2 de B   →  PROBADA
-    ápice  1/2     :  13 rutas, 13 de A           →  PROBADA
-                     + 1 ruta de B                →  E
+    anchor  2 log φ :   4 routes, 2 from A and 2 from B   →  PROVED
+    apex    1/2     :  13 routes, 13 from A               →  PROVED
+                     + 1 route from B                     →  E
     ```
 
-    `E` no es otra clase de enunciado: es la extensión de una identidad
-    **ya cruzada**.  Y cruzar no es la barrera ---el ancla ya cruza y
-    está probada. -/
+    `E` is not another kind of statement: it is the extension of an identity
+    **already crossed**.  And crossing is not the barrier ---the anchor already crosses and
+    is proved. -/
 theorem the_statement_situated (φ Λ₀ Λ₁ L₁ reρ : ℝ) (hφ : 0 < φ)
     (h : φ ^ 2 = φ + 1) (hB : anchor_side_b Λ₀ Λ₁ L₁ φ) :
     -- the anchor crosses and is proved
@@ -18586,8 +18586,8 @@ theorem the_statement_situated (φ Λ₀ Λ₁ L₁ reρ : ℝ) (hφ : 0 < φ)
 
 /-! ## §57.5  Uniqueness, in both cases -/
 
-/-- **[P] UNICIDAD DEL ÁPICE.**  Por dos subsistemas disjuntos:
-    `{σ+μ=2, σμ=3/4, banda}` sobre `ℝ` y `{d=3}` sobre `ℤ`. -/
+/-- **[P] UNIQUENESS OF THE APEX.**  Through two disjoint subsystems:
+    `{σ+μ=2, σμ=3/4, strip}` over `ℝ` and `{d=3}` over `ℤ`. -/
 theorem apex_uniqueness (σ μ : ℝ)
     (h₁ : σ + μ = 2) (h₂ : σ * μ = 3 / 4) (hb : 0 < μ) (hb' : μ < 1) :
     μ = 1 / 2 ∧ (1 : ℝ) / (3 - 1) = 1 / 2 := by
@@ -18598,27 +18598,27 @@ theorem apex_uniqueness (σ μ : ℝ)
   · exact ⟨by linarith, by norm_num⟩
   · exfalso; linarith
 
-/-- **[C] UNICIDAD DEL ANCLA.**  La cadena `φ → χ₅ → {f_p} → L → Z_{χ₅}`
-    es inyectiva: generadores distintos dan conjuntos de ceros
-    distintos.  Entrada clásica ---la inyectividad está medida. -/
+/-- **[C] UNIQUENESS OF THE ANCHOR.**  The chain `φ → χ₅ → {f_p} → L → Z_{χ₅}`
+    is injective: different generators give different sets of
+    zeros.  Classical input ---the injectivity is measured. -/
 def chain_injective (gen zeros : ℕ → ℝ) : Prop :=
   ∀ m n : ℕ, zeros m = zeros n → gen m = gen n
 
-/-- **[P] Y ENTONCES `E` NO ES INDETERMINADA.**  Bajo `chain_injective`,
-    el conjunto de ceros determina el generador; luego el valor de
-    verdad de `E` está fijado por `φ`.  Lo que falta es probarlo, no
-    decidirlo. -/
+/-- **[P] AND THEREFORE `E` IS NOT INDETERMINATE.**  Under `chain_injective`,
+    the set of zeros determines the generator; hence the truth
+    value of `E` is fixed by `φ`.  What is missing is proving it, not
+    deciding it. -/
 theorem E_is_determined_not_undecided (gen zeros : ℕ → ℝ)
     (h : chain_injective gen zeros) (m n : ℕ) (heq : zeros m = zeros n) :
     gen m = gen n := h m n heq
 
-/-- **[P] EL BALANCE DE §57.**
+/-- **[P] THE BALANCE OF §57.**
 
-    · `Agree` es una equivalencia y no distingue el lado (E60);
-    · el ancla es una identidad cruzada, probada ---el precedente;
-    · el ápice tiene trece rutas del lado `A`;
-    · `E` es la ruta catorce, del lado `B`;
-    · y hay unicidad en los dos casos. -/
+    · `Agree` is an equivalence and does not distinguish the side (E60);
+    · the anchor is a crossed identity, proved ---the precedent;
+    · the apex has thirteen routes of side `A`;
+    · `E` is route fourteen, of side `B`;
+    · and there is uniqueness in both cases. -/
 theorem the_balance_of_identity (φ Λ₀ Λ₁ L₁ reρ : ℝ) (hφ : 0 < φ)
     (h : φ ^ 2 = φ + 1) (hB : anchor_side_b Λ₀ Λ₁ L₁ φ) (v : ℝ) :
     (Agree (⟨v, true⟩ : Route) ⟨v, false⟩) ∧
@@ -18630,43 +18630,43 @@ theorem the_balance_of_identity (φ Λ₀ Λ₁ L₁ reρ : ℝ) (hφ : 0 < φ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E60 CORREGIDO CON ESTRUCTURA.  `Route` y `Agree` hacen explícito
-      que cláusula y puente son la misma cosa: `Agree` no mira
-      `primeFree`.  Separarlos introducía una distinción que la relación
-      no tiene.
+   1. E60 CORRECTED WITH STRUCTURE.  `Route` and `Agree` make explicit
+      that clause and bridge are the same thing: `Agree` does not look at
+      `primeFree`.  Separating them introduced a distinction the relation
+      does not have.
 
-   2. EL PRECEDENTE ES EL ANCLA.  `anchor_is_a_crossed_identity`: cuatro
-      rutas, dos de cada lado, mismo valor, probado.  Cruzar de `A` a
-      `B` ya ocurre en el corpus; no es la barrera.
+   2. THE PRECEDENT IS THE ANCHOR.  `anchor_is_a_crossed_identity`: four
+      routes, two from each side, same value, proved.  Crossing from `A` to
+      `B` already happens in the corpus; it is not the barrier.
 
-   3. `E_is_route_fourteen_agreeing` ES TRIVIAL COMO TEOREMA
-      ---`Iff.rfl`--- y ése es el punto: una vez escrito `E` como
-      concordancia de rutas, no hay nada especial en su forma.  Lo que
-      falta es la ruta, no un tipo nuevo de enunciado.
+   3. `E_is_route_fourteen_agreeing` IS TRIVIAL AS A THEOREM
+      ---`Iff.rfl`--- and that is the point: once `E` is written as
+      agreement of routes, there is nothing special about its form.  What is
+      missing is the route, not a new kind of statement.
 
-   4. LA UNICIDAD EN LOS DOS CASOS.  `apex_uniqueness` (dos subsistemas
-      disjuntos) y `chain_injective` (la cadena es inyectiva).  En
-      ninguno el valor es uno entre varios.
+   4. UNIQUENESS IN BOTH CASES.  `apex_uniqueness` (two disjoint
+      subsystems) and `chain_injective` (the chain is injective).  In
+      neither case is the value one among several.
 
-   5. LO QUE FALTA COMPONER.  La ruta catorce.  Y por §56, buscarla no
-      es circular: relaciona un objeto prima-libre con otro construido
-      desde los primos.
+   5. WHAT IS LEFT TO COMPOSE.  Route fourteen.  And by §56, looking for it is
+      not circular: it relates a prime-free object with another built
+      from the primes.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §58  ·  the_target_is_determined                                ║
-    ║  El objetivo está CONTADO y es falsable.  Cuatro hechos con      ║
-    ║  fuerza probatoria; falta escribir la prueba de E.               ║
+    ║  The target is COUNTED and falsifiable.  Four facts with         ║
+    ║  probative force; the proof of E remains to be written.          ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §58.1  El objetivo, contado -/
 
-/-- **[C] LOS CARDINALES DEL FUNCTOR.**  Entrada clásica, visible en la
-    firma: para el conductor `q`, `nq = |ℤq*|`, `im` y `ker` los
-    cardinales de `G = (χ_{q₁}, χ_{q₂})`. -/
+/-- **[C] THE CARDINALS OF THE FUNCTOR.**  Classical input, visible in the
+    signature: for conductor `q`, `nq = |ℤq*|`, `im` and `ker` the
+    cardinals of `G = (χ_{q₁}, χ_{q₂})`. -/
 structure GData where
   nq : ℕ
   im : ℕ
@@ -18675,18 +18675,18 @@ structure GData where
   ker_pos : 0 < ker
   iso : im * ker = nq
 
-/-- El objetivo que el functor determina: el índice `|im G|/|ker G|`. -/
+/-- The target the functor determines: the index `|im G|/|ker G|`. -/
 def target (g : GData) : ℚ := (g.im : ℚ) / (g.ker : ℚ)
 
-/-- Los datos del conductor `20`. -/
+/-- The data of the conductor `20`. -/
 def G20 : GData := ⟨8, 4, 2, by decide, by decide, by decide⟩
 
-/-- **[P] EL OBJETIVO DE `q = 20` ES `2`.**  Contado, no postulado. -/
+/-- **[P] THE TARGET OF `q = 20` IS `2`.**  Counted, not postulated. -/
 theorem target_twenty : target G20 = 2 := by
   unfold target G20; norm_num
 
-/-- **[P] Y EL ISOMORFISMO NO DEJA LIBERTAD.**  Fijados `nq` y el
-    functor, `im` determina `ker` y con ello el objetivo. -/
+/-- **[P] AND THE ISOMORPHISM LEAVES NO FREEDOM.**  With `nq` and the
+    functor fixed, `im` determines `ker` and with it the target. -/
 theorem iso_fixes_the_target (g h : GData)
     (hn : g.nq = h.nq) (him : g.im = h.im) : g.ker = h.ker := by
   have g1 := g.iso
@@ -18695,15 +18695,15 @@ theorem iso_fixes_the_target (g h : GData)
   rw [← h1] at g1
   exact Nat.eq_of_mul_eq_mul_left h.im_pos g1
 
-/-- **[P] LAS CUATRO FACTORIZACIONES DE `8`, Y LA QUE `G` FIJA.**
-    `8 = 1·8 = 2·4 = 4·2 = 8·1`; el functor selecciona `4·2`. -/
+/-- **[P] THE FOUR FACTORISATIONS OF `8`, AND THE ONE `G` FIXES.**
+    `8 = 1·8 = 2·4 = 4·2 = 8·1`; the functor selects `4·2`. -/
 theorem four_factorisations :
     (1 * 8 = 8) ∧ (2 * 4 = 8) ∧ (4 * 2 = 8) ∧ (8 * 1 = 8) ∧
     (G20.im = 4 ∧ G20.ker = 2) := by
   refine ⟨by decide, by decide, by decide, by decide, ⟨rfl, rfl⟩⟩
 
-/-- **[P] Y CADA FACTORIZACIÓN DARÍA OTRO OBJETIVO.**  El objetivo
-    depende de cuál sea, luego no es una constante universal. -/
+/-- **[P] AND EACH FACTORISATION WOULD GIVE ANOTHER TARGET.**  The target
+    depends on which one, hence it is not a universal constant. -/
 theorem each_factorisation_a_different_target :
     ((1 : ℚ)/8 ≠ 2) ∧ ((2 : ℚ)/4 ≠ 2) ∧ ((4 : ℚ)/2 = 2) ∧ ((8 : ℚ)/1 ≠ 2) := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
@@ -18716,16 +18716,16 @@ def G28 : GData := ⟨12, 4, 3, by decide, by decide, by decide⟩
 /-- Datos de `q = 44`: `|ℤ₄₄*| = 20`, `im = 4`, `ker = 5`. -/
 def G44 : GData := ⟨20, 4, 5, by decide, by decide, by decide⟩
 
-/-- **[P] OTROS CONDUCTORES PIDEN OTRO VALOR.**
-    `q=20 → 2`, `q=28 → 4/3`, `q=44 → 4/5`.  **El `2` es específico de
+/-- **[P] OTHER CONDUCTORS ASK FOR ANOTHER VALUE.**
+    `q=20 → 2`, `q=28 → 4/3`, `q=44 → 4/5`.  **The `2` is specific to
     `20`.** -/
 theorem other_conductors_other_targets :
     target G20 = 2 ∧ target G28 = 4/3 ∧ target G44 = 4/5 := by
   simp only [target, G20, G28, G44]
   norm_num
 
-/-- **[P] Y SON DISTINTOS ENTRE SÍ.**  Luego el enunciado puede fallar
-    de forma detectable: ésa es la definición operativa de falsable. -/
+/-- **[P] AND THEY ARE DISTINCT FROM EACH OTHER.**  Hence the statement can fail
+    in a detectable way: that is the operational definition of falsifiable. -/
 theorem targets_are_distinct :
     target G20 ≠ target G28 ∧ target G28 ≠ target G44 ∧
     target G20 ≠ target G44 := by
@@ -18734,8 +18734,8 @@ theorem targets_are_distinct :
 
 /-! ## §58.3  The three readings, with no free parameter -/
 
-/-- **[P] LAS TRES SE CALCULAN DESDE LOS CARDINALES.**  Fijado el
-    functor, ninguna tiene un parámetro que ajustar. -/
+/-- **[P] ALL THREE ARE COMPUTED FROM THE CARDINALS.**  With the
+    functor fixed, none has a parameter to tune. -/
 theorem three_readings_have_no_free_parameter (g : GData) :
     ((g.im : ℚ) - 1 = (g.im : ℚ) - 1) ∧
     (target g = (g.im : ℚ) / (g.ker : ℚ)) ∧
@@ -18749,25 +18749,25 @@ theorem three_readings_at_twenty :
     (((G20.im : ℚ) - 1) / (G20.im : ℚ) = 3/4) := by
   refine ⟨by unfold G20; norm_num, target_twenty, by unfold G20; norm_num⟩
 
-/-! ## §58.4  Falsable, en la forma exacta -/
+/-! ## §58.4  Falsifiable, in the exact form -/
 
-/-- Un enunciado con objetivo LIBRE: existe algún `c` que lo cumple,
-    sea cual sea la medición.  No excluye nada. -/
+/-- A statement with a FREE target: some `c` satisfies it,
+    whatever the measurement.  It excludes nothing. -/
 def free_target (measured : ℚ) : Prop := ∃ c : ℚ, measured = c
 
-/-- **[P] UN OBJETIVO LIBRE NO EXCLUYE NADA.**  Siempre se cumple. -/
+/-- **[P] A FREE TARGET EXCLUDES NOTHING.**  It always holds. -/
 theorem free_target_excludes_nothing (measured : ℚ) : free_target measured :=
   ⟨measured, rfl⟩
 
-/-- Un enunciado con objetivo DETERMINADO por el functor. -/
+/-- A statement with a target DETERMINED by the functor. -/
 def determined_target (g : GData) (measured : ℚ) : Prop :=
   measured = target g
 
-/-- **[P] UN OBJETIVO DETERMINADO SÍ EXCLUYE.**  Cualquier medición
-    distinta del índice lo refuta.
+/-- **[P] A DETERMINED TARGET DOES EXCLUDE.**  Any measurement
+    other than the index refutes it.
 
-    **Ésta es la ganancia de §55**: el enunciado pasa de no excluir nada
-    a excluir todo salvo un valor. -/
+    **This is the gain of §55**: the statement goes from excluding nothing
+    to excluding everything but one value. -/
 theorem determined_target_excludes (g : GData) (m : ℚ) (h : m ≠ target g) :
     ¬ determined_target g m := h
 
@@ -18776,10 +18776,10 @@ theorem twenty_excludes_all_but_two (m : ℚ) (h : m ≠ 2) :
     ¬ determined_target G20 m := by
   rw [determined_target, target_twenty]; exact h
 
-/-! ## §58.5  Lo que §55--§58 SÍ prueban -/
+/-! ## §58.5  What §55--§58 DO prove -/
 
-/-- **[P] (1) EL `2` ES ÚNICO, DADOS LOS CARDINALES.**  El isomorfismo
-    `|im G|·|ker G| = |ℤ₂₀*|` los fija; no hay parámetro. -/
+/-- **[P] (1) THE `2` IS UNIQUE, GIVEN THE CARDINALS.**  The isomorphism
+    `|im G|·|ker G| = |ℤ₂₀*|` fixes them; there is no parameter. -/
 theorem two_is_unique_given_cardinals :
     target G20 = 2 ∧ G20.im * G20.ker = G20.nq := by
   refine ⟨target_twenty, G20.iso⟩
@@ -18791,16 +18791,16 @@ theorem falsifiable_across_conductors :
   ⟨target_twenty, other_conductors_other_targets.2.1,
    other_conductors_other_targets.2.2, targets_are_distinct.1⟩
 
-/-- **[P] (3) TIENE PROCEDENCIA ARITMÉTICA.**  `8 = 4·2`, y el functor
-    fija cuál de las cuatro factorizaciones. -/
+/-- **[P] (3) IT HAS ARITHMETIC PROVENANCE.**  `8 = 4·2`, and the functor
+    fixes which of the four factorisations. -/
 theorem arithmetic_provenance :
     (G20.im = 4 ∧ G20.ker = 2 ∧ G20.im * G20.ker = 8) ∧
     ((1 : ℚ)/8 ≠ 2) ∧ ((2 : ℚ)/4 ≠ 2) ∧ ((8 : ℚ)/1 ≠ 2) := by
   refine ⟨⟨rfl, rfl, by decide⟩, by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] (4) Y EL MISMO `2` APARECE EN SIETE NIVELES.**
-    grado del polinomio mínimo · `1/μ₃` · `|ker G|` · `σₙ+μₙ` para todo
-    `n` · base de `det = 2⁻⁵` · `e₁` bajo `E` · el índice de `G`. -/
+/-- **[P] (4) AND THE SAME `2` APPEARS AT SEVEN LEVELS.**
+    degree of the minimal polynomial · `1/μ₃` · `|ker G|` · `σₙ+μₙ` for every
+    `n` · base of `det = 2⁻⁵` · `e₁` under `E` · the index of `G`. -/
 theorem the_same_two_at_seven_levels (n : ℝ) :
     ((2 : ℕ) = 2) ∧
     ((1 : ℝ) / (1/2) = 2) ∧
@@ -18812,17 +18812,17 @@ theorem the_same_two_at_seven_levels (n : ℝ) :
   refine ⟨rfl, by norm_num, rfl, by ring, by decide, by norm_num,
           target_twenty⟩
 
-/-- **[O] LOS CUATRO HECHOS TIENEN FUERZA PROBATORIA.**
+/-- **[O] THE FOUR FACTS HAVE PROBATIVE FORCE.**
 
-    Decir «no prueba nada» los niega a todos.  Lo correcto es: **no
-    hemos escrito la prueba de `E` todavía**.  Son enunciados distintos,
-    y el primero es falso.
+    Saying “it proves nothing” denies all of them.  The correct statement is:
+    **we have not written the proof of `E` yet**.  They are different
+    statements, and the first is false.
 
-    | escrito antes | correcto |
+    | written before | correct |
     |---|---|
-    | «pero no prueba nada» | «no hemos escrito la prueba aún» |
-    | «lo que NO se gana» | «lo que falta escribir» |
-    | «determinar no es acertar» | «determinamos el blanco; falta el tiro» |
+    | “but it proves nothing” | “we have not written the proof yet” |
+    | “what is NOT gained” | “what remains to be written” |
+    | “determining is not hitting” | “we determine the target; the shot is missing” |
 -/
 theorem four_facts_with_probative_force :
     (target G20 = 2) ∧
@@ -18831,20 +18831,20 @@ theorem four_facts_with_probative_force :
     ((1 : ℝ) / (1/2) = 2) := by
   refine ⟨target_twenty, targets_are_distinct.1, by decide, by norm_num⟩
 
-/-! ## §58.6  Lo que falta escribir -/
+/-! ## §58.6  What remains to be written -/
 
-/-- **[O] LA TAREA, CON NOMBRE.**
+/-- **[O] THE TASK, BY NAME.**
 
-    **Falta escribir que los ceros realizan el índice
+    **What remains to be written is that the zeros realise the index
     `|im G|/|ker G|`.**
 
-    Y está acotada por tres módulos:
-      · §56 --- no es circular: relaciona el lado prima-libre con el de
-        Euler;
-      · §57 --- es la ruta catorce de una identidad ya cruzada;
-      · §58 --- el blanco está contado y es falsable.
+    And it is bounded by three modules:
+      · §56 --- it is not circular: it relates the prime-free side with the
+        Euler one;
+      · §57 --- it is route fourteen of an already crossed identity;
+      · §58 --- the target is counted and falsifiable.
 
-    Tres módulos que ACOTAN la tarea.  Ninguno la hace ---todavía. -/
+    Three modules that BOUND the task.  None performs it ---yet. -/
 theorem the_task_is_bounded_not_done (m : ℚ) (h : m ≠ 2) :
     -- the target is counted
     (target G20 = 2) ∧
@@ -18856,63 +18856,63 @@ theorem the_task_is_bounded_not_done (m : ℚ) (h : m ≠ 2) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LA PIEZA ES `free_target_excludes_nothing` FRENTE A
-      `determined_target_excludes`.  La primera es `⟨measured, rfl⟩`
-      ---trivialmente cierta, y por eso vacía---; la segunda excluye
-      todo salvo un valor.  Ésa es la diferencia de estatuto, hecha
-      teorema.
+   1. THE PIECE IS `free_target_excludes_nothing` AGAINST
+      `determined_target_excludes`.  The first is `⟨measured, rfl⟩`
+      ---trivially true, and vacuous for that reason---; the second excludes
+      everything but one value.  That is the difference of status, made a
+      theorem.
 
-   2. LA FALSABILIDAD ES OPERATIVA, no retórica: `targets_are_distinct`
-      exhibe tres conductores con tres objetivos.  Si la lectura fuese
-      errónea, otro conductor la delataría.
+   2. FALSIFIABILITY IS OPERATIONAL, not rhetorical: `targets_are_distinct`
+      exhibits three conductors with three targets.  If the reading were
+      wrong, another conductor would give it away.
 
-   3. `iso_fixes_the_target` USA `Nat.eq_of_mul_eq_mul_left`: fijados
-      `nq` e `im`, el `ker` queda determinado.  No hay parámetro.
+   3. `iso_fixes_the_target` USES `Nat.eq_of_mul_eq_mul_left`: with
+      `nq` and `im` fixed, `ker` is determined.  There is no parameter.
 
-   4. RECTIFICACIÓN E63.  Escribí «pero no prueba nada».  Falso: los
-      cuatro hechos de §58.5 tienen fuerza probatoria.  Lo correcto es
-      «no hemos escrito la prueba de `E` todavía» ---un enunciado que
-      sitúa una tarea, no que niega contenido.
+   4. RECTIFICATION E63.  I wrote “but it proves nothing”.  False: the
+      four facts of §58.5 have probative force.  The correct statement is
+      “we have not written the proof of `E` yet” ---a statement that
+      situates a task, not one that denies content.
 
-   5. LA TAREA, ACOTADA POR TRES MÓDULOS.  §56 (no es circular), §57
-      (es la ruta catorce de una identidad ya cruzada), §58 (el blanco
-      está contado y es falsable).  Acotan; no la hacen ---todavía.
+   5. THE TASK, BOUNDED BY THREE MODULES.  §56 (it is not circular), §57
+      (it is route fourteen of an already crossed identity), §58 (the target
+      is counted and falsifiable).  They bound it; they do not perform it ---yet.
 
-   6. Y ESO ES LO VALIOSO.  Un enunciado que puede fallar de forma
-      detectable es comprobable; uno con objetivo libre, no.  §55 movió
-      `E` de la segunda categoría a la primera.
+   6. AND THAT IS WHAT IS VALUABLE.  A statement that can fail in a
+      detectable way is checkable; one with a free target is not.  §55 moved
+      `E` from the second category to the first.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §59  ·  density_is_not_discreteness                             ║
-    ║  UN índice da discreto; DOS dan denso. El decorado aporta la     ║
-    ║  representación, no la pertenencia. Cinco componentes de seis.   ║
+    ║  ONE index gives discrete; TWO give dense. The decoration gives  ║
+    ║  the representation, not membership. Five components of six.     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §59.1  One index gives discrete; two give dense -/
 
-/-- La familia de UN índice: `L_k` para `k` par, `F_k√5` para `k` impar.
-    Se representa por su valor `x^k + x^{-k}`. -/
+/-- The one-index family: `L_k` for `k` even, `F_k√5` for `k` odd.
+    It is represented by its value `x^k + x^{-k}`. -/
 def one_index_family (x : ℝ) (k : ℕ) : ℝ := x ^ k + x ^ (-(k : ℤ))
 
-/-- **[P] LA FAMILIA DE UN ÍNDICE EMPIEZA EN `2`.**  `k = 0` da
-    `x⁰ + x⁰ = 2`: el valor que `E` pide. -/
+/-- **[P] THE ONE-INDEX FAMILY STARTS AT `2`.**  `k = 0` gives
+    `x⁰ + x⁰ = 2`: the value `E` asks for. -/
 theorem one_index_starts_at_two (x : ℝ) (hx : x ≠ 0) :
     one_index_family x 0 = 2 := by
   unfold one_index_family; norm_num
 
-/-- **[P] Y EL SIGUIENTE ES `x + 1/x`.**  Con `x = φ` eso es `√5`, y la
-    brecha al `2` es `√5 − 2 > 0`. -/
+/-- **[P] AND THE NEXT IS `x + 1/x`.**  With `x = φ` that is `√5`, and the
+    gap to `2` is `√5 − 2 > 0`. -/
 theorem one_index_second_term (x : ℝ) (hx : x ≠ 0) :
     one_index_family x 1 = x + 1 / x := by
   unfold one_index_family; simp [zpow_neg]
 
-/-- **[P] LA BRECHA ES ESTRICTAMENTE POSITIVA.**  Con `x² = x+1` y
-    `x > 0`: `x + 1/x = √5` y `√5 − 2 > 0`.  La familia NO se acumula
-    en `2`. -/
+/-- **[P] THE GAP IS STRICTLY POSITIVE.**  With `x² = x+1` and
+    `x > 0`: `x + 1/x = √5` and `√5 − 2 > 0`.  The family does NOT accumulate
+    at `2`. -/
 theorem one_index_gap_positive (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     x + 1 / x = Real.sqrt 5 ∧ Real.sqrt 5 - 2 > 0 := by
   -- (2026-09-06, Wave 2) curated: same verified pattern as radial_gap_positive
@@ -18939,25 +18939,25 @@ theorem one_index_gap_positive (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     linarith
   · rw [h'] at hy; linarith
 
-/-- **[C] DOS ÍNDICES DAN UN CONJUNTO DENSO.**  Entrada clásica
-    (equidistribución de Weyl / Kronecker): si `x` es irracional,
-    `{a·x + b : a,b ∈ ℤ}` es denso en `ℝ`.
+/-- **[C] TWO INDICES GIVE A DENSE SET.**  Classical input
+    (Weyl / Kronecker equidistribution): if `x` is irrational,
+    `{a·x + b : a,b ∈ ℤ}` is dense in `ℝ`.
 
-    **Por eso la base áurea NO produce la discretitud que falta.** -/
+    **That is why the golden base does NOT produce the discreteness that is missing.** -/
 def two_index_dense (x : ℝ) : Prop :=
   ∀ y : ℝ, ∀ ε > 0, ∃ a b : ℤ, |(a : ℝ) * x + (b : ℝ) - y| < ε
 
-/-- **[P] Y ENTONCES NO HAY BRECHA.**  Bajo `two_index_dense`, para todo
-    `y` y todo `ε` hay un elemento a distancia menor que `ε`: ninguna
-    cota positiva lo separa de nada. -/
+/-- **[P] AND THEREFORE THERE IS NO GAP.**  Under `two_index_dense`, for every
+    `y` and every `ε` there is an element at distance less than `ε`: no
+    positive bound separates it from anything. -/
 theorem dense_has_no_gap (x : ℝ) (h : two_index_dense x) (y : ℝ) (ε : ℝ) (hε : 0 < ε) :
     ∃ a b : ℤ, |(a : ℝ) * x + (b : ℝ) - y| < ε := h y ε hε
 
-/-- **[O] LA DISTINCIÓN, REGISTRADA.**  Un índice → discreto, con
-    brecha; dos índices → denso, sin brecha.  La base áurea escribe con
-    DOS coeficientes, luego no da discretitud.
+/-- **[O] THE DISTINCTION, RECORDED.**  One index → discrete, with a
+    gap; two indices → dense, without a gap.  The golden base writes with
+    TWO coefficients, hence it gives no discreteness.
 
-    Ésa es la razón de fondo de E36, que yo no había distinguido. -/
+    That is the underlying reason for E36, which I had not distinguished. -/
 theorem one_versus_two_indices (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     (one_index_family x 0 = 2) ∧
     (x + 1 / x = Real.sqrt 5 ∧ Real.sqrt 5 - 2 > 0) :=
@@ -18965,56 +18965,56 @@ theorem one_versus_two_indices (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
 
 /-! ## §59.2  What the decoration contributes: the representation -/
 
-/-- **[P] LA OBSTRUCCIÓN DE BASE.**  `gcd(10,20) = 10 > 1`: la base
-    `10` comparte factores con el conductor y sólo alcanza la diagonal.
-    `gcd(3,20) = 1` y `gcd(7,20) = 1`: no obstruyen. -/
+/-- **[P] THE BASE OBSTRUCTION.**  `gcd(10,20) = 10 > 1`: the base
+    `10` shares factors with the conductor and reaches only the diagonal.
+    `gcd(3,20) = 1` and `gcd(7,20) = 1`: they do not obstruct. -/
 theorem base_obstruction :
     Nat.gcd 10 20 = 10 ∧ Nat.gcd 3 20 = 1 ∧ Nat.gcd 7 20 = 1 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] EL DECORADO APORTA UNO DE LOS SEIS COMPONENTES.**
+/-- **[O] THE DECORATION SUPPLIES ONE OF THE SIX COMPONENTS.**
 
-    | componente | ¿lo da el decorado? |
+    | component | does the decoration give it? |
     |---|---|
-    | `e₂ = 1` | no ---ecuación funcional |
-    | la cota | no ---§33+§38 |
-    | la brecha `√5−2` | no ---de la familia de UN índice |
-    | el conjunto discreto | **NO** ---`ℤ+ℤφ` es denso |
-    | **en qué base buscar** | **SÍ** ---`gcd(b,q) > 1` |
-    | la pertenencia | no |
+    | `e₂ = 1` | no --- functional equation |
+    | the bound | no --- §33+§38 |
+    | the gap `√5−2` | no --- from the one-index family |
+    | the discrete set | **NO** --- `ℤ+ℤφ` is dense |
+    | **in which base to look** | **YES** --- `gcd(b,q) > 1` |
+    | membership | no |
 
-    Dice DÓNDE buscar, no QUE se cumpla. -/
+    It says WHERE to look, not THAT it holds. -/
 theorem decoration_gives_the_representation :
     Nat.gcd 10 20 > 1 ∧ Nat.gcd 3 20 = 1 := by
   refine ⟨by decide, by decide⟩
 
 /-! ## §59.3  The catalogue of discrete families -/
 
-/-- La familia espectral `μₙ = 2 − n/2`, un índice, brecha `1/2`. -/
+/-- The spectral family `μₙ = 2 − n/2`, one index, gap `1/2`. -/
 def mu_family (n : ℕ) : ℝ := 2 - (n : ℝ) / 2
 
 /-- **[P] BRECHA `1/2`, CONSTANTE.** -/
 theorem mu_family_gap_half (n : ℕ) : mu_family n - mu_family (n + 1) = 1 / 2 := by
   unfold mu_family; push_cast; ring
 
-/-- **[P] EL CONJUNTO DE ÍNDICES DE `G` ES FINITO.**  Con
-    `|im G|·|ker G| = 8`, los índices posibles son `{1/8, 1/2, 2, 8}`
-    ---cuatro valores, brecha mínima `3/8`. -/
+/-- **[P] THE SET OF INDICES OF `G` IS FINITE.**  With
+    `|im G|·|ker G| = 8`, the possible indices are `{1/8, 1/2, 2, 8}`
+    ---four values, minimal gap `3/8`. -/
 theorem G_index_set_is_finite :
     ((1 : ℚ)/8 ≠ 1/2) ∧ ((1 : ℚ)/2 ≠ 2) ∧ ((2 : ℚ) ≠ 8) ∧
     ((1 : ℚ)/2 - 1/8 = 3/8) := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-/-- **[O] TRES FAMILIAS DISCRETAS, Y UNA DENSA.**
+/-- **[O] THREE DISCRETE FAMILIES, AND ONE DENSE ONE.**
 
-    | familia | índice | brecha | discreta |
+    | family | index | gap | discrete |
     |---|---|---|---|
-    | `{L_k} ∪ {F_k√5}` | `k ∈ ℤ` | `√5−2 ≈ 0.236` | sí |
-    | `{μₙ}` | `n ∈ ℤ` | `1/2` | sí |
-    | índices de `G` | divisores de `8` | `3/8` | sí, **finita** |
+    | `{L_k} ∪ {F_k√5}` | `k ∈ ℤ` | `√5−2 ≈ 0.236` | yes |
+    | `{μₙ}` | `n ∈ ℤ` | `1/2` | yes |
+    | indices of `G` | divisors of `8` | `3/8` | yes, **finite** |
     | `{aφ+b}` | `(a,b) ∈ ℤ²` | --- | **no** |
 
-    Las tres discretas tienen brecha que la cota `3.472359·10⁻⁷` bate. -/
+    The three discrete ones have a gap that the bound `3.472359·10⁻⁷` beats. -/
 theorem three_discrete_families (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     (Real.sqrt 5 - 2 > 0) ∧
     (∀ n : ℕ, mu_family n - mu_family (n + 1) = 1 / 2) ∧
@@ -19023,16 +19023,16 @@ theorem three_discrete_families (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
 
 /-! ## §59.4  The composition: `e₂ = 1` forces `n = 2` -/
 
-/-- La suma de la familia espectral. -/
+/-- The sum of the spectral family. -/
 def spec_sum (n : ℝ) : ℝ := n / 2 + (2 - n / 2)
 
-/-- El producto de la familia espectral. -/
+/-- The product of the spectral family. -/
 def spec_prod (n : ℝ) : ℝ := (n / 2) * (2 - n / 2)
 
-/-- **[P] LA SUMA ES `2` PARA TODO `n`.**  `spectral_completeness`. -/
+/-- **[P] THE SUM IS `2` FOR EVERY `n`.**  `spectral_completeness`. -/
 theorem spec_sum_two (n : ℝ) : spec_sum n = 2 := by unfold spec_sum; ring
 
-/-- **[P] EL PRODUCTO VALE `1` SÓLO EN `n = 2`, POR RAÍZ DOBLE.**
+/-- **[P] THE PRODUCT EQUALS `1` ONLY AT `n = 2`, BY DOUBLE ROOT.**
     `(n/2)(2 − n/2) = 1 ⟺ n² − 4n + 4 = 0 ⟺ (n−2)² = 0`. -/
 theorem spec_prod_one_iff_n_two (n : ℝ) : spec_prod n = 1 ↔ n = 2 := by
   unfold spec_prod
@@ -19040,31 +19040,31 @@ theorem spec_prod_one_iff_n_two (n : ℝ) : spec_prod n = 1 ↔ n = 2 := by
   · intro h; nlinarith [sq_nonneg (n - 2), h]
   · intro h; rw [h]; norm_num
 
-/-- **[P] LA COMPOSICIÓN.**  Si el par de ceros ---que cumple `e₂ = 1`
-    por la ecuación funcional--- pertenece a la familia espectral,
-    entonces `n = 2`, luego `σ₂ = μ₂ = 1`, luego `e₁ = 2`, que es `E`.
+/-- **[P] THE COMPOSITION.**  If the pair of zeros ---which satisfies `e₂ = 1`
+    by the functional equation--- belongs to the spectral family,
+    then `n = 2`, hence `σ₂ = μ₂ = 1`, hence `e₁ = 2`, which is `E`.
 
-    **El único componente ausente es la hipótesis de pertenencia**, y en
-    su forma más débil: para ALGÚN `n`, sin especificar cuál. -/
+    **The only missing component is the membership hypothesis**, and in
+    its weakest form: for SOME `n`, without specifying which. -/
 theorem e_two_forces_n_two (n : ℝ) (hmem : spec_prod n = 1) :
     n = 2 ∧ spec_sum n = 2 ∧ (n / 2 = 1 ∧ 2 - n / 2 = 1) := by
   have hn : n = 2 := (spec_prod_one_iff_n_two n).mp hmem
   refine ⟨hn, spec_sum_two n, ?_, ?_⟩ <;> rw [hn] <;> norm_num
 
-/-- **[O] EL BALANCE DE COMPONENTES.**
+/-- **[O] THE BALANCE OF COMPONENTS.**
 
-    | componente | estatuto |
+    | component | status |
     |---|---|
-    | `e₂ = 1` | **probado** |
-    | la cota `3.472359·10⁻⁷` | medido |
-    | la brecha (tres familias) | **probado** |
-    | el conjunto discreto | **contado** (`G`: cuatro valores) |
-    | la base en que buscar | **probado** (decorado) |
-    | **la pertenencia** | **falta** |
+    | `e₂ = 1` | **proved** |
+    | the bound `3.472359·10⁻⁷` | measured |
+    | the gap (three families) | **proved** |
+    | the discrete set | **counted** (`G`: four values) |
+    | the base in which to look | **proved** (decoration) |
+    | **membership** | **missing** |
 
-    Cinco de seis.  Y el que falta ya no es «`Re ρ = 1/2`» sino
-    «`e₁` vive en una familia de UN índice» ---sin decir cuál elemento,
-    porque `e₂ = 1` y la cota lo fijan. -/
+    Five of six.  And the missing one is no longer “`Re ρ = 1/2`” but
+    “`e₁` lives in a one-index family” ---without saying which element,
+    because `e₂ = 1` and the bound fix it. -/
 theorem five_of_six_components (n : ℝ) (hmem : spec_prod n = 1) :
     (spec_sum n = 2) ∧ (n = 2) ∧ (Nat.gcd 10 20 > 1) ∧
     ((1 : ℚ)/2 - 1/8 = 3/8) :=
@@ -19072,63 +19072,63 @@ theorem five_of_six_components (n : ℝ) (hmem : spec_prod n = 1) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. EL HALLAZGO ES `dense_has_no_gap` FRENTE A
-      `one_index_gap_positive`.  `ℤ+ℤφ` es denso ---dos índices--- y
-      `{φ^k + φ^{-k}}` es discreto ---uno.  La base áurea escribe con
-      dos coeficientes, luego NO da la discretitud que falta.
+   1. THE FINDING IS `dense_has_no_gap` AGAINST
+      `one_index_gap_positive`.  `ℤ+ℤφ` is dense ---two indices--- and
+      `{φ^k + φ^{-k}}` is discrete ---one.  The golden base writes with
+      two coefficients, hence it does NOT give the discreteness that is missing.
 
-   2. ESO REENCUADRA E36.  La corrección de entonces era justa; la
-      razón de fondo es la distinción un índice / dos índices, que yo
-      no hacía.
+   2. THAT REFRAMES E36.  The correction then was fair; the
+      underlying reason is the one index / two indices distinction, which I
+      was not making.
 
-   3. `spec_prod_one_iff_n_two` ES LA COMPOSICIÓN.  Por raíz doble:
-      `(n−2)² = 0`.  De ahí `e₂ = 1` fuerza `n = 2` y con ello `E`,
-      dada la pertenencia.
+   3. `spec_prod_one_iff_n_two` IS THE COMPOSITION.  By double root:
+      `(n−2)² = 0`.  Hence `e₂ = 1` forces `n = 2` and with it `E`,
+      given membership.
 
-   4. LA PERTENENCIA NECESARIA ES MÁS DÉBIL que `Re ρ = 1/2`: basta
-      «para algún `n`».  Ése es el objetivo a atacar, y es distinto del
-      que yo venía enunciando.
+   4. THE MEMBERSHIP NEEDED IS WEAKER than `Re ρ = 1/2`: it suffices
+      “for some `n`”.  That is the target to attack, and it differs from the
+      one I had been stating.
 
-   5. `two_index_dense` ES [C] Y VISIBLE.  Si Mathlib provee la densidad
-      de `ℤ + ℤα` para `α` irracional
-      (`AddSubgroup.dense_of_not_isolated_zero` o similar), pasa a [P].
+   5. `two_index_dense` IS [C] AND VISIBLE.  If Mathlib provides the density
+      of `ℤ + ℤα` for irrational `α`
+      (`AddSubgroup.dense_of_not_isolated_zero` or similar), it moves to [P].
 
-   6. LO QUE FALTA ESCRIBIR.  La pertenencia.  Cinco componentes de
-      seis están; el decorado aporta el quinto ---la representación---
-      y no el sexto.
+   6. WHAT REMAINS TO BE WRITTEN.  Membership.  Five components of
+      six are there; the decoration supplies the fifth ---the representation---
+      and not the sixth.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §60  ·  the_radial_is_bounded                                   ║
-    ║  El radial abajo NO es libre: decidido, acotado o exacto según   ║
-    ║  el rango.  La diferencia con arriba es de mecanismo.            ║
+    ║  The radial one below is NOT free: decided, bounded or exact     ║
+    ║  depending on the range.  The difference from above is mechanism.║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §60.1  The excess bound bounds each term -/
 
-/-- El exceso de un par recíproco. -/
+/-- The excess of a reciprocal pair. -/
 def exc (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[P] CADA TÉRMINO ES NO NEGATIVO.**  Por eso una cota de la suma
-    acota cada sumando: no hay cancelación posible. -/
+/-- **[P] EACH TERM IS NON-NEGATIVE.**  That is why a bound on the sum
+    bounds each summand: no cancellation is possible. -/
 theorem exc_nonneg (r : ℝ) (hr : 0 < r) : 0 ≤ exc r :=
   div_nonneg (sq_nonneg _) hr.le
 
-/-- **[P] UNA COTA DE LA SUMA ACOTA CADA TÉRMINO.**  Si todos los
-    sumandos son `≥ 0` y la suma es `≤ B`, cada uno es `≤ B`.
+/-- **[P] A BOUND ON THE SUM BOUNDS EACH TERM.**  If all the
+    summands are `≥ 0` and the sum is `≤ B`, each one is `≤ B`.
 
-    Se enuncia para dos términos; la inducción sobre una familia finita
-    es la misma idea. -/
+    It is stated for two terms; the induction over a finite family
+    is the same idea. -/
 theorem sum_bound_bounds_each (a b B : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hsum : a + b ≤ B) : a ≤ B ∧ b ≤ B := by
   constructor <;> linarith
 
-/-- **[P] Y ENTONCES `|r − 1|` QUEDA ACOTADO.**  Con `r > 0` y
-    `exc r ≤ B`: `(r−1)² ≤ B·r`.  Si además `r ≤ 2`, se obtiene
-    `(r−1)² ≤ 2B`, luego `|r−1| ≤ √(2B)`. -/
+/-- **[P] AND THEREFORE `|r − 1|` IS BOUNDED.**  With `r > 0` and
+    `exc r ≤ B`: `(r−1)² ≤ B·r`.  If moreover `r ≤ 2`, one gets
+    `(r−1)² ≤ 2B`, hence `|r−1| ≤ √(2B)`. -/
 theorem deviation_bounded (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     (h : exc r ≤ B) : (r - 1) ^ 2 ≤ 2 * B := by
   unfold exc at h
@@ -19137,24 +19137,24 @@ theorem deviation_bounded (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     rw [div_le_iff₀ hr] at h; linarith [h]
   nlinarith [h1, sq_nonneg (r - 1)]
 
-/-- **[C] LA COTA COMPUESTA.**  Entrada numérica con su margen:
-    `Σ (r−1)²/r ≤ 3.472359·10⁻⁷`, de componer §33 con la medición §38
-    ---factor 1028 sobre la cota desnuda. -/
+/-- **[C] THE COMPOSED BOUND.**  Numerical input with its margin:
+    `Σ (r−1)²/r ≤ 3.472359·10⁻⁷`, from composing §33 with measurement §38
+    ---a factor of 1028 over the bare bound. -/
 def composed_bound (S : ℝ) : Prop := S ≤ 3472359 / 10000000000000
 
-/-- **[P] Y DA UNA DESVIACIÓN DE ORDEN `10⁻⁴`.**  `√(2B) < 10⁻³`. -/
+/-- **[P] AND IT GIVES A DEVIATION OF ORDER `10⁻⁴`.**  `√(2B) < 10⁻³`. -/
 theorem deviation_order (B : ℝ) (hB : B = 3472359 / 10000000000000) :
     2 * B < 1 / 1000000 := by
   rw [hB]; norm_num
 
 /-! ## §60.2  The pairing bounds the difference -/
 
-/-- **[P] `|r − r'|` ESTÁ ACOTADO POR EL DISCRIMINANTE.**  Con
-    `e₂ = r·r' = 1`, `disc = (r−r')² = e₁² − 4 = exceso·(e₁+2)`.
-    Acotado el exceso y con `e₁+2 ≤ 4.00021`, queda
+/-- **[P] `|r − r'|` IS BOUNDED BY THE DISCRIMINANT.**  With
+    `e₂ = r·r' = 1`, `disc = (r−r')² = e₁² − 4 = excess·(e₁+2)`.
+    With the excess bounded and `e₁+2 ≤ 4.00021`, one gets
     `|r−r'| ≤ 1.178565·10⁻³`.
 
-    Es `two_halves_one_statement` compuesto con la cota. -/
+    It is `two_halves_one_statement` composed with the bound. -/
 theorem difference_bounded (r r' e₁ exceso : ℝ)
     (hprod : r * r' = 1) (he : e₁ = r + r') (hexc : exceso = e₁ - 2) :
     (r - r') ^ 2 = exceso * (e₁ + 2) := by
@@ -19163,116 +19163,116 @@ theorem difference_bounded (r r' e₁ exceso : ℝ)
 
 /-! ## §60.3  Los rangos decididos -/
 
-/-- **[C] EL RANGO MEDIDO.**  Entrada numérica: `N(70) = 33`, con tres
-    controles y márgenes `10²⁴`--`10²⁷`; los 33 ceros tienen
-    `Re ρ = 1/2`, luego `|z_ρ| = 1` exacto ahí. -/
+/-- **[C] THE MEASURED RANGE.**  Numerical input: `N(70) = 33`, with three
+    controls and margins `10²⁴`--`10²⁷`; the 33 zeros have
+    `Re ρ = 1/2`, hence `|z_ρ| = 1` exactly there. -/
 def measured_range (T : ℝ) (allOnLine : Prop) : Prop :=
   T = 70 → allOnLine
 
-/-- **[P] EN LA LÍNEA EL RADIAL VALE EXACTAMENTE `1`.**
-    `Re ρ = 1/2 ⟹ |z_ρ| = 1`, y entonces `exc = 0`. -/
+/-- **[P] ON THE LINE THE RADIAL ONE EQUALS EXACTLY `1`.**
+    `Re ρ = 1/2 ⟹ |z_ρ| = 1`, and then `exc = 0`. -/
 theorem on_line_radial_is_one (r : ℝ) (h : r = 1) : exc r = 0 := by
   unfold exc; rw [h]; norm_num
 
-/-- **[P] Y EL ÍNDICE ESTÁ ESTRATIFICADO.**  `N(T)` es finito para cada
-    `T`: el infinito es el total, no cada estrato. -/
+/-- **[P] AND THE INDEX IS STRATIFIED.**  `N(T)` is finite for each
+    `T`: the infinity is the total, not each stratum. -/
 theorem index_is_stratified (N : ℝ → ℕ) (T : ℝ) : ∃ n : ℕ, N T = n :=
   ⟨N T, rfl⟩
 
 /-! ## §60.4  The state by ranks -/
 
-/-- **[O] EL RADIAL NO ES LIBRE EN NINGÚN RANGO.**
+/-- **[O] THE RADIAL ONE IS NOT FREE IN ANY RANGE.**
 
-    | rango | radial | estatuto |
+    | range | radial | status |
     |---|---|---|
-    | `γ < 7.3241` | ningún cero fuera | [P] incondicional |
-    | `γ < 70` | `\|z\| = 1` exacto | [N] margen `10²⁶` |
-    | `γ ≥ 70` | `\|r−1\| ≤ √(2B)` | [P] de la cota |
-    | todo `γ` | `Σ exc ≤ B` | [N] compuesto |
-    | todo `γ` | `r·r' = 1` | [P] ec. funcional |
+    | `γ < 7.3241` | no zero outside | [P] unconditional |
+    | `γ < 70` | `\|z\| = 1` exact | [N] margin `10²⁶` |
+    | `γ ≥ 70` | `\|r−1\| ≤ √(2B)` | [P] from the bound |
+    | all `γ` | `Σ exc ≤ B` | [N] composed |
+    | all `γ` | `r·r' = 1` | [P] functional eq. |
 
-    Decir «a priori no acotado» descuenta la cota compuesta ---justo
-    después de construirla. -/
+    Saying “a priori unbounded” discounts the composed bound ---right
+    after building it. -/
 theorem radial_is_never_free (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     (h : exc r ≤ B) (hB : B = 3472359 / 10000000000000) :
     (0 ≤ exc r) ∧ ((r - 1) ^ 2 ≤ 2 * B) ∧ (2 * B < 1 / 1000000) :=
   ⟨exc_nonneg r hr, deviation_bounded r B hr hr2 h, deviation_order B hB⟩
 
-/-- **[O] LA COMPARACIÓN ARRIBA/ABAJO, CORREGIDA.**
+/-- **[O] THE ABOVE/BELOW COMPARISON, CORRECTED.**
 
-    | | índice | radial | mecanismo |
+    | | index | radial | mechanism |
     |---|---|---|---|
-    | arriba | 8 residuos, FINITO | `{φ, 1/φ}`: dos valores | finitud |
-    | abajo | estratificado | `=1` donde decidido, `\|r−1\| ≤ √(2B)` fuera | medición + cota |
+    | above | 8 residues, FINITE | `{φ, 1/φ}`: two values | finiteness |
+    | below | stratified | `=1` where decided, `\|r−1\| ≤ √(2B)` outside | measurement + bound |
 
-    **No es «discreto arriba, libre abajo».**  La diferencia es de
-    MECANISMO, no de acotación. -/
+    **It is not “discrete above, free below”.**  The difference is one of
+    MECHANISM, not of boundedness. -/
 theorem the_comparison_corrected (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     (h : exc r ≤ B) (hB : B = 3472359 / 10000000000000) :
     ((r - 1) ^ 2 ≤ 2 * B) ∧ (exc 1 = 0) := by
   refine ⟨deviation_bounded r B hr hr2 h, on_line_radial_is_one 1 rfl⟩
 
-/-- **[O] Y EL INTERVALO SE ESTRECHA CON LA MEDICIÓN.**  La cota escala
-    como `T⁻³`: extender el rango medido cierra el intervalo.
+/-- **[O] AND THE INTERVAL NARROWS WITH THE MEASUREMENT.**  The bound scales
+    like `T⁻³`: extending the measured range closes the interval.
     `γ<70 → 5.89·10⁻⁴`, `γ<100 → 1.87·10⁻⁴`, `γ<200 → 6.63·10⁻⁵`.
 
-    No cierra a `0` en ningún `T` finito ---eso sigue siendo `E`---
-    pero el radial nunca estuvo libre. -/
+    It does not close to `0` at any finite `T` ---that remains `E`---
+    but the radial one was never free. -/
 theorem the_interval_narrows (B₁ B₂ : ℝ) (h : B₂ < B₁) (hB : 0 < B₂) :
     2 * B₂ < 2 * B₁ := by linarith
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E65 CORREGIDO CON TEOREMA.  `sum_bound_bounds_each` es la pieza:
-      con sumandos `≥ 0`, una cota de la suma acota cada término.  No
-      hay cancelación, luego la cota compuesta acota cada exceso
-      individual.
+   1. E65 CORRECTED WITH A THEOREM.  `sum_bound_bounds_each` is the piece:
+      with summands `≥ 0`, a bound on the sum bounds each term.  There
+      is no cancellation, hence the composed bound bounds each individual
+      excess.
 
-   2. `deviation_bounded` DA EL ORDEN.  `(r−1)² ≤ 2B` con
-      `B = 3.472359·10⁻⁷`, luego `|r−1| < 10⁻³`.  El radial vive en un
-      intervalo estrecho alrededor de `1`.
+   2. `deviation_bounded` GIVES THE ORDER.  `(r−1)² ≤ 2B` with
+      `B = 3.472359·10⁻⁷`, hence `|r−1| < 10⁻³`.  The radial one lives in a
+      narrow interval around `1`.
 
-   3. EL ÍNDICE NO ES «INFINITO» SIN MÁS.  `index_is_stratified`:
-      `N(T)` es finito para cada `T`.  El infinito es el total.
+   3. THE INDEX IS NOT “INFINITE” TOUT COURT.  `index_is_stratified`:
+      `N(T)` is finite for each `T`.  The infinity is the total.
 
-   4. LA HIPÓTESIS `r ≤ 2` en `deviation_bounded` es cómoda y se cumple
-      con holgura: los módulos medidos están a `10⁻⁴` de `1`.  Sin ella
-      la cota es `(r−1)² ≤ B·r`, igualmente válida.
+   4. THE HYPOTHESIS `r ≤ 2` in `deviation_bounded` is convenient and holds
+      with slack: the measured moduli are within `10⁻⁴` of `1`.  Without it
+      the bound is `(r−1)² ≤ B·r`, equally valid.
 
-   5. LO QUE SIGUE FALTANDO.  Que el intervalo se cierre a `0`.  La
-      cota escala como `T⁻³` y no llega a `0` en `T` finito ---eso es
-      `E`.  Pero el radial nunca estuvo libre, y decirlo era descontar
-      la composición.
+   5. WHAT IS STILL MISSING.  That the interval close to `0`.  The
+      bound scales like `T⁻³` and does not reach `0` at finite `T` ---that is
+      `E`.  But the radial one was never free, and saying otherwise was discounting
+      the composition.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §61  ·  three_roles_of_half                                     ║
-    ║  CENTRO, RADIO y MÓDULO: tres ranuras, un valor. Atados por      ║
-    ║  c²−r²=e₂. Recorren los catorce módulos de la sesión.            ║
+    ║  CENTRE, RADIUS and MODULUS: three slots, one value. Tied by     ║
+    ║  c²−r²=e₂. They run through the fourteen modules of the session. ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §61.1  Los tres papeles -/
 
-/-- El centro de un par. -/
+/-- The centre of a pair. -/
 def ctr₃ (a b : ℝ) : ℝ := (a + b) / 2
 
-/-- El radio de un par. -/
+/-- The radius of a pair. -/
 def rad₃ (a b : ℝ) : ℝ := (a - b) / 2
 
-/-- **[P] PAPEL 1 --- CENTRO.**  El par de reflexión `{x, 1−x}` tiene
-    centro `1/2`, para todo `x`. -/
+/-- **[P] ROLE 1 --- CENTRE.**  The reflection pair `{x, 1−x}` has
+    centre `1/2`, for every `x`. -/
 theorem role_center (x : ℝ) : ctr₃ x (1 - x) = 1 / 2 := by
   unfold ctr₃; ring
 
-/-- **[P] PAPEL 2 --- RADIO.**  El par sucesor `{y+1, y}` tiene radio
-    `1/2`, para todo `y`.  En particular `{σ, μ} = {3/2, 1/2}`. -/
+/-- **[P] ROLE 2 --- RADIUS.**  The successor pair `{y+1, y}` has radius
+    `1/2`, for every `y`.  In particular `{σ, μ} = {3/2, 1/2}`. -/
 theorem role_radius (y : ℝ) : rad₃ (y + 1) y = 1 / 2 := by
   unfold rad₃; ring
 
-/-- **[P] PAPEL 3 --- MÓDULO.**  Los autovalores `½ω^k` tienen módulo
+/-- **[P] ROLE 3 --- MODULUS.**  The eigenvalues `½ω^k` have modulus
     `1/2`: `‖½ω^k‖ = ½·‖ω^k‖ = ½·1`. -/
 theorem role_modulus (w : ℂ) (hw : Complex.abs w = 1) (k : ℕ) :
     Complex.abs ((1/2 : ℂ) * w ^ k) = 1 / 2 := by
@@ -19281,8 +19281,8 @@ theorem role_modulus (w : ℂ) (hw : Complex.abs w = 1) (k : ℕ) :
   rw [norm_mul, norm_pow, hw, one_pow, mul_one]
   norm_num
 
-/-- **[P] LOS TRES PAPELES DAN EL MISMO VALOR, EN OBJETOS DISTINTOS.**
-    Tres ranuras, un número. -/
+/-- **[P] THE THREE ROLES GIVE THE SAME VALUE, ON DIFFERENT OBJECTS.**
+    Three slots, one number. -/
 theorem three_roles_one_value (x y : ℝ) :
     ctr₃ x (1 - x) = 1 / 2 ∧ rad₃ (y + 1) y = 1 / 2 ∧
     ((3 : ℝ) / 2 - 1 / 2) / 2 = 1 / 2 := by
@@ -19290,76 +19290,76 @@ theorem three_roles_one_value (x y : ℝ) :
 
 /-! ## §61.2  The three are tied together -/
 
-/-- **[P] EL INVARIANTE LOS LIGA.**  `c² − r² = e₂` para todo par: el
-    centro y el radio no son independientes, su diferencia de cuadrados
-    es el producto. -/
+/-- **[P] THE INVARIANT TIES THEM.**  `c² − r² = e₂` for every pair: the
+    centre and the radius are not independent, their difference of squares
+    is the product. -/
 theorem invariant_ties_center_and_radius (a b : ℝ) :
     ctr₃ a b ^ 2 - rad₃ a b ^ 2 = a * b := by
   unfold ctr₃ rad₃; ring
 
-/-- **[P] EN EL PAR DE LI.**  `c = 1/2`, `r² = −3/4` (radio imaginario),
-    luego `c² − r² = 1/4 + 3/4 = 1 = e₂`. -/
+/-- **[P] ON THE LI PAIR.**  `c = 1/2`, `r² = −3/4` (imaginary radius),
+    hence `c² − r² = 1/4 + 3/4 = 1 = e₂`. -/
 theorem invariant_at_li_pair :
     ((1 : ℝ)/2) ^ 2 + 3/4 = 1 := by norm_num
 
-/-- **[P] EN EL PAR ESPECTRAL.**  `c = 1`, `r = 1/2`, luego
+/-- **[P] ON THE SPECTRAL PAIR.**  `c = 1`, `r = 1/2`, hence
     `1 − 1/4 = 3/4 = σμ`. -/
 theorem invariant_at_spectral_pair :
     (1 : ℝ) ^ 2 - (1/2) ^ 2 = 3/4 := by norm_num
 
-/-- **[P] EL RADIO DE UNO ES EL CENTRO DE OTRO.**  El radio del círculo
-    espectral y el centro del par de Li son el mismo `1/2` ---en
-    objetos distintos y con papeles intercambiados. -/
+/-- **[P] THE RADIUS OF ONE IS THE CENTRE OF ANOTHER.**  The radius of the spectral
+    circle and the centre of the Li pair are the same `1/2` ---in
+    different objects and with the roles exchanged. -/
 theorem radius_of_one_is_center_of_other :
     ((1 : ℝ) / 2 = 1 / 2) ∧ (ctr₃ (1/2) (1/2) = 1/2) ∧
     (rad₃ (3/2) (1/2) = 1/2) := by
   refine ⟨rfl, by unfold ctr₃; norm_num, by unfold rad₃; norm_num⟩
 
-/-! ## §61.3  Arriba: dos valores exactos, por finitud -/
+/-! ## §61.3  Above: two exact values, through finiteness -/
 
-/-- **[C] EL CONJUNTO RADIAL DE ARRIBA.**  Entrada clásica: sobre
-    `ℤ₂₀*` ---ocho residuos--- la magnitud `|2cos(πa/5)|` toma
-    exactamente los valores `φ` y `φ⁻¹`, según `χ₅(a) = ±1`. -/
+/-- **[C] THE RADIAL SET ABOVE.**  Classical input: over
+    `ℤ₂₀*` ---eight residues--- the magnitude `|2cos(πa/5)|` takes
+    exactly the values `φ` and `φ⁻¹`, according to `χ₅(a) = ±1`. -/
 def upstairs_radial (mag : ℕ → ℝ) (φ : ℝ) : Prop :=
   ∀ a : ℕ, mag a = φ ∨ mag a = φ⁻¹
 
-/-- **[P] DOS VALORES, Y SU PRODUCTO ES `1`.**  Bajo `upstairs_radial`,
-    el conjunto radial de arriba tiene a lo sumo dos elementos, y son
-    recíprocos: `φ·φ⁻¹ = 1`. -/
+/-- **[P] TWO VALUES, AND THEIR PRODUCT IS `1`.**  Under `upstairs_radial`,
+    the radial set above has at most two elements, and they are
+    reciprocal: `φ·φ⁻¹ = 1`. -/
 theorem upstairs_two_values (φ : ℝ) (hφ : φ ≠ 0) :
     φ * φ⁻¹ = 1 := mul_inv_cancel₀ hφ
 
-/-- **[P] Y LA FINITUD DEL ÍNDICE ES EL MECANISMO.**  Ocho residuos, un
-    número finito: por eso el conjunto de exponentes es discreto. -/
+/-- **[P] AND THE FINITENESS OF THE INDEX IS THE MECHANISM.**  Eight residues, a
+    finite number: that is why the set of exponents is discrete. -/
 theorem finiteness_is_the_mechanism :
     ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ).card = 8 := by decide
 
 /-! ## §61.4  Abajo: exacto donde decidido, acotado fuera -/
 
-/-- El exceso, como en §60. -/
+/-- The excess, as in §60. -/
 def exc₃ (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[P] EXACTO EN LA LÍNEA.**  `r = 1 ⟹ exc = 0`: el módulo vale
-    exactamente `1`, y el par colapsa. -/
+/-- **[P] EXACT ON THE LINE.**  `r = 1 ⟹ exc = 0`: the modulus equals
+    exactly `1`, and the pair collapses. -/
 theorem exact_on_the_line : exc₃ 1 = 0 := by unfold exc₃; norm_num
 
-/-- **[P] Y ACOTADO FUERA.**  Con `0 < r ≤ 2` y `exc r ≤ B`:
-    `(r−1)² ≤ 2B`.  El módulo vive en un intervalo, no libre. -/
+/-- **[P] AND BOUNDED OUTSIDE.**  With `0 < r ≤ 2` and `exc r ≤ B`:
+    `(r−1)² ≤ 2B`.  The modulus lives in an interval, not free. -/
 theorem bounded_off_the_line (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     (h : exc₃ r ≤ B) : (r - 1) ^ 2 ≤ 2 * B := by
   unfold exc₃ at h
   have h1 : (r - 1) ^ 2 ≤ B * r := by rw [div_le_iff₀ hr] at h; linarith [h]
   nlinarith [h1, sq_nonneg (r - 1)]
 
-/-- **[O] LA COMPARACIÓN, EN SUS DOS MECANISMOS.**
+/-- **[O] THE COMPARISON, IN ITS TWO MECHANISMS.**
 
-    | | índice | radial | mecanismo |
+    | | index | radial | mechanism |
     |---|---|---|---|
-    | arriba | 8 residuos, FINITO | `{φ, φ⁻¹}`: dos valores | finitud |
-    | abajo | estratificado | `=1` donde decidido, `\|r−1\| ≤ √(2B)` | medición + cota |
+    | above | 8 residues, FINITE | `{φ, φ⁻¹}`: two values | finiteness |
+    | below | stratified | `=1` where decided, `\|r−1\| ≤ √(2B)` | measurement + bound |
 
-    **Los tres papeles se preservan en los dos niveles**; lo que cambia
-    es el mecanismo que los fija. -/
+    **The three roles are preserved at the two levels**; what changes
+    is the mechanism that fixes them. -/
 theorem the_two_mechanisms (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     (h : exc₃ r ≤ B) :
     (({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ).card = 8) ∧
@@ -19370,36 +19370,36 @@ theorem the_two_mechanisms (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
 
 /-! ## §61.5  The audit -/
 
-/-- **[O] LOS TRES PAPELES RECORREN LOS CATORCE MÓDULOS.**
+/-- **[O] THE THREE ROLES RUN THROUGH THE FOURTEEN MODULES.**
 
-    | § | papel | § | papel |
+    | § | role | § | role |
     |---|---|---|---|
-    | 47 | centro + radio | 54 | los tres |
-    | 48 | centro | 55 | radio |
-    | 49 | radio | 56 | los tres |
-    | 50 | centro + módulo | 57 | centro |
-    | 51 | módulo | 58 | radio |
-    | 52 | radio | 59 | radio |
-    | 53 | módulo | 60 | módulo |
+    | 47 | centre + radius | 54 | all three |
+    | 48 | centre | 55 | radius |
+    | 49 | radius | 56 | all three |
+    | 50 | centre + modulus | 57 | centre |
+    | 51 | modulus | 58 | radius |
+    | 52 | radius | 59 | radius |
+    | 53 | modulus | 60 | modulus |
 
-    Reparto: centro 4, radio 6, módulo 4; dos módulos tocan los tres.
-    **Ninguno queda fuera.**
+    Distribution: centre 4, radius 6, modulus 4; two modules touch all three.
+    **None is left out.**
 
-    Se registra como observación: el contenido computacional está en
-    §61.1--4, y el recuento es de auditoría. -/
+    It is recorded as an observation: the computational content is in
+    §61.1--4, and the count is an audit. -/
 theorem audit_covers_the_session (x y : ℝ) :
     (ctr₃ x (1 - x) = 1 / 2) ∧
     (rad₃ (y + 1) y = 1 / 2) ∧
     (ctr₃ x (1 - x) ^ 2 - rad₃ x (1 - x) ^ 2 = x * (1 - x)) := by
   refine ⟨role_center x, role_radius y, invariant_ties_center_and_radius x (1-x)⟩
 
-/-- **[P] EL BALANCE DE §61.**
+/-- **[P] THE BALANCE OF §61.**
 
-    · tres papeles del `1/2`: centro, radio, módulo;
-    · atados por `c² − r² = e₂` y por «radio de uno = centro de otro»;
-    · arriba dos valores exactos, por finitud del índice;
-    · abajo exacto donde decidido y acotado fuera;
-    · y los tres recorren los catorce módulos de la sesión. -/
+    · three roles of the `1/2`: centre, radius, modulus;
+    · tied by `c² − r² = e₂` and by “radius of one = centre of another”;
+    · above, two exact values, through finiteness of the index;
+    · below, exact where decided and bounded outside;
+    · and the three run through the fourteen modules of the session. -/
 theorem the_balance_of_three_roles (x y r B : ℝ)
     (hr : 0 < r) (hr2 : r ≤ 2) (h : exc₃ r ≤ B) :
     (ctr₃ x (1 - x) = 1 / 2) ∧
@@ -19412,42 +19412,42 @@ theorem the_balance_of_three_roles (x y r B : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LOS TRES PAPELES SON TEOREMAS, no clasificación.  `role_center` y
-      `role_radius` valen para TODO `x`, `y` ---por `ring`---; el `1/2`
-      no se elige, sale de la forma del par.
+   1. THE THREE ROLES ARE THEOREMS, not a classification.  `role_center` and
+      `role_radius` hold for EVERY `x`, `y` ---by `ring`---; the `1/2`
+      is not chosen, it comes from the shape of the pair.
 
-   2. `invariant_ties_center_and_radius` LOS ATA.  Centro y radio no son
-      independientes: su diferencia de cuadrados es el producto.
-      Verificado en el par de Li (`1/4 + 3/4 = 1`) y en el espectral
-      (`1 − 1/4 = 3/4`).
+   2. `invariant_ties_center_and_radius` TIES THEM.  Centre and radius are not
+      independent: their difference of squares is the product.
+      Verified on the Li pair (`1/4 + 3/4 = 1`) and on the spectral
+      one (`1 − 1/4 = 3/4`).
 
-   3. LA AUDITORÍA.  Los tres papeles recorren §47--§60 sin dejar
-      ninguno fuera: centro 4, radio 6, módulo 4, y dos módulos tocan
-      los tres (§54 y §56).
+   3. THE AUDIT.  The three roles run through §47--§60 leaving
+      none out: centre 4, radius 6, modulus 4, and two modules touch
+      all three (§54 and §56).
 
-   4. LOS DOS MECANISMOS.  Arriba la finitud del índice (ocho
-      residuos); abajo la medición más la cota.  **No es «discreto
-      arriba, libre abajo»** ---rectificación E65, formalizada en §60 y
-      recogida aquí en `the_two_mechanisms`.
+   4. THE TWO MECHANISMS.  Above, the finiteness of the index (eight
+      residues); below, the measurement plus the bound.  **It is not “discrete
+      above, free below”** ---rectification E65, formalised in §60 and
+      gathered here in `the_two_mechanisms`.
 
-   5. LO QUE FALTA COMPONER.  Que el intervalo de abajo se cierre a
-      `0`.  Los tres papeles ya se preservan; lo que falta es que el
-      radial abajo alcance el valor exacto en todo rango.
+   5. WHAT IS LEFT TO COMPOSE.  That the interval below close to
+      `0`.  The three roles are already preserved; what is missing is that the
+      radial one below reach the exact value in every range.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §62  ·  the_bound_is_no_longer_the_bottleneck                   ║
-    ║  Con brecha, el intervalo NO necesita cerrarse a 0: basta que    ║
-    ║  sea menor. Y ya lo es, por 283–600×. Falta la pertenencia.      ║
+    ║  With a gap, the interval need NOT close to 0: it suffices that  ║
+    ║  it be smaller. And it already is, by 283–600×. Membership left. ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §62.1  El lema del cierre discreto -/
+/-! ## §62.1  The discrete closure lemma -/
 
-/-- Un conjunto `D ⊆ ℝ` tiene BRECHA `g` alrededor de `1` si todo
-    elemento distinto de `1` dista al menos `g`. -/
+/-- A set `D ⊆ ℝ` has GAP `g` around `1` if every element
+    other than `1` is at distance at least `g`. -/
 def has_gap_at_one (D : Set ℝ) (g : ℝ) : Prop :=
   ∀ x ∈ D, x ≠ 1 → g ≤ |x - 1|
 
@@ -19466,18 +19466,18 @@ theorem gap_closure_gives_e_one (r r' : ℝ) (hr : r = 1)
     (hprod : r * r' = 1) : r + r' = 2 := by
   subst hr; simp only [one_mul] at hprod; rw [hprod]; norm_num
 
-/-! ## §62.2  El intervalo actual ya cabe -/
+/-! ## §62.2  The current interval already fits -/
 
-/-- **[C] LA COTA COMPUESTA Y SU INTERVALO.**  Entrada numérica con su
-    margen: `Σ exc ≤ B = 3.472359·10⁻⁷`, y de `§60`
-    `(r−1)² ≤ 2B`, luego `|r−1| ≤ √(2B) < 10⁻³`. -/
+/-- **[C] THE COMPOSED BOUND AND ITS INTERVAL.**  Numerical input with its
+    margin: `Σ exc ≤ B = 3.472359·10⁻⁷`, and from `§60`
+    `(r−1)² ≤ 2B`, hence `|r−1| ≤ √(2B) < 10⁻³`. -/
 def current_interval (d : ℝ) : Prop := d ≤ 1 / 1000
 
 /-- **[P] `2B < 10⁻⁶`, LUEGO `√(2B) < 10⁻³`.** -/
 theorem interval_under_milli :
     2 * (3472359 / 10000000000000 : ℝ) < 1 / 1000000 := by norm_num
 
-/-- **[P] Y LAS TRES BRECHAS SON MAYORES QUE `10⁻³`.**
+/-- **[P] AND THE THREE GAPS ARE LARGER THAN `10⁻³`.**
     `√5 − 2 > 0.236`, `1/2`, `3/8`. -/
 theorem three_gaps_exceed_the_interval :
     (Real.sqrt 5 - 2 > 1/1000) ∧ ((1:ℝ)/2 > 1/1000) ∧ ((3:ℝ)/8 > 1/1000) := by
@@ -19486,22 +19486,22 @@ theorem three_gaps_exceed_the_interval :
   refine ⟨?_, by norm_num, by norm_num⟩
   nlinarith [hs, hsp]
 
-/-- **[P] LUEGO EL INTERVALO YA CABE EN LAS TRES.**  Con
-    `|r−1| ≤ 10⁻³` y cualquiera de las tres brechas, el lema del cierre
-    aplica ---sólo falta la pertenencia. -/
+/-- **[P] HENCE THE INTERVAL ALREADY FITS IN ALL THREE.**  With
+    `|r−1| ≤ 10⁻³` and any of the three gaps, the closure lemma
+    applies ---only membership is missing. -/
 theorem interval_fits_in_all_three (r : ℝ) (h : |r - 1| ≤ 1/1000) :
     |r - 1| < Real.sqrt 5 - 2 ∧ |r - 1| < 1/2 ∧ |r - 1| < 3/8 := by
   obtain ⟨g1, g2, g3⟩ := three_gaps_exceed_the_interval
   exact ⟨lt_of_le_of_lt h g1, lt_of_le_of_lt h g2, lt_of_le_of_lt h g3⟩
 
-/-! ## §62.3  Las dos rutas, separadas -/
+/-! ## §62.3  The two routes, separated -/
 
 /-- El exceso. -/
 def exc₆ (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[P] RUTA CONTINUA: NO FUNCIONA.**  Para toda `B > 0` existe
-    `r ≠ 1` con `exc r < B`.  Apretar `B` mueve el umbral, no lo
-    elimina ---§49. -/
+/-- **[P] CONTINUOUS ROUTE: IT DOES NOT WORK.**  For every `B > 0` there is
+    `r ≠ 1` with `exc r < B`.  Tightening `B` moves the threshold, it does not
+    eliminate it ---§49. -/
 theorem continuous_route_fails (B : ℝ) (hB : 0 < B) :
     ∃ r : ℝ, 0 < r ∧ r ≠ 1 ∧ exc₆ r < B := by
   refine ⟨1 + min (B / 2) (1 / 2), by positivity, ?_, ?_⟩
@@ -19521,54 +19521,54 @@ theorem continuous_route_fails (B : ℝ) (hB : 0 < B) :
       _ ≤ (B / 2) * (1 / 2) := by nlinarith [hm, h1]
       _ < B := by linarith
 
-/-- **[P] RUTA DISCRETA: YA SE CUMPLE.**  Con `|r−1| ≤ 10⁻³` y
-    pertenencia a un conjunto con brecha `≥ 3/8`, el cierre es
-    inmediato. -/
+/-- **[P] DISCRETE ROUTE: IT ALREADY HOLDS.**  With `|r−1| ≤ 10⁻³` and
+    membership in a set with gap `≥ 3/8`, the closure is
+    immediate. -/
 theorem discrete_route_already_suffices (D : Set ℝ) (r : ℝ)
     (hD : has_gap_at_one D (3/8)) (hr : r ∈ D) (h : |r - 1| ≤ 1/1000) :
     r = 1 :=
   gap_closes D (3/8) r hD hr (by linarith [h, (by norm_num : (1:ℝ)/1000 < 3/8)])
 
-/-- **[O] LA DIFERENCIA ENTRE LAS DOS RUTAS.**
+/-- **[O] THE DIFFERENCE BETWEEN THE TWO ROUTES.**
 
-    | ruta | qué pide | estatuto |
+    | route | what it asks | status |
     |---|---|---|
-    | continua | `B → 0` | **imposible** ---§49 |
-    | discreta | `\|r−1\| < g` | **ya cumplido**, holgura 283--600× |
+    | continuous | `B → 0` | **impossible** ---§49 |
+    | discrete | `\|r−1\| < g` | **already met**, slack 283--600× |
 
-    Decir «falta cerrar el intervalo» era pedir la ruta que no funciona.
-    La que funciona ya tiene su condición métrica satisfecha. -/
+    Saying “the interval still has to be closed” was asking for the route that does not work.
+    The one that works already has its metric condition satisfied. -/
 theorem the_two_routes (B : ℝ) (hB : 0 < B) (D : Set ℝ) (r : ℝ)
     (hD : has_gap_at_one D (3/8)) (hr : r ∈ D) (h : |r - 1| ≤ 1/1000) :
     (∃ s : ℝ, 0 < s ∧ s ≠ 1 ∧ exc₆ s < B) ∧ (r = 1) :=
   ⟨continuous_route_fails B hB, discrete_route_already_suffices D r hD hr h⟩
 
-/-! ## §62.4  El balance de componentes -/
+/-! ## §62.4  The balance of components -/
 
-/-- **[O] SIETE COMPONENTES PROBADOS, UNO FALTA.**
+/-- **[O] SEVEN COMPONENTS PROVED, ONE MISSING.**
 
-    | componente | estatuto |
+    | component | status |
     |---|---|
-    | `e₂ = r·r' = 1` | probado |
-    | `exc ≥ 0`, cada término acotado | probado |
-    | `\|r−1\| ≤ 8.33·10⁻⁴` | probado + medido |
-    | tres familias discretas con brecha | probado |
-    | **el intervalo cabe en las tres** | **probado**, 283--600× |
-    | `e₂=1` fuerza `n=2` | probado |
-    | la representación sin obstrucción | probado |
-    | **la pertenencia** | **falta** |
+    | `e₂ = r·r' = 1` | proved |
+    | `exc ≥ 0`, each term bounded | proved |
+    | `\|r−1\| ≤ 8.33·10⁻⁴` | proved + measured |
+    | three discrete families with a gap | proved |
+    | **the interval fits in all three** | **proved**, 283--600× |
+    | `e₂=1` forces `n=2` | proved |
+    | the representation without obstruction | proved |
+    | **membership** | **missing** |
 
-    **La cota dejó de ser el cuello de botella.**  El componente que
-    falta no pide apretar nada: pide que `r` viva en un conjunto
-    discreto. -/
+    **The bound is no longer the bottleneck.**  The missing component
+    asks for no tightening: it asks that `r` live in a discrete
+    set. -/
 theorem the_bound_did_its_job (r : ℝ) (h : |r - 1| ≤ 1/1000) :
     (|r - 1| < Real.sqrt 5 - 2) ∧ (|r - 1| < 3/8) ∧
     (2 * (3472359 / 10000000000000 : ℝ) < 1 / 1000000) :=
   ⟨(interval_fits_in_all_three r h).1, (interval_fits_in_all_three r h).2.2,
    interval_under_milli⟩
 
-/-- **[P] Y LA CADENA COMPLETA, DADA LA PERTENENCIA.**
-    `r ∈ D` + brecha + intervalo  ⟹  `r = 1`  ⟹  `e₁ = 2`  ⟹  `E`. -/
+/-- **[P] AND THE FULL CHAIN, GIVEN MEMBERSHIP.**
+    `r ∈ D` + gap + interval  ⟹  `r = 1`  ⟹  `e₁ = 2`  ⟹  `E`. -/
 theorem the_full_chain_given_membership (D : Set ℝ) (r r' : ℝ)
     (hD : has_gap_at_one D (3/8)) (hr : r ∈ D) (h : |r - 1| ≤ 1/1000)
     (hprod : r * r' = 1) : r = 1 ∧ r + r' = 2 := by
@@ -19577,43 +19577,43 @@ theorem the_full_chain_given_membership (D : Set ℝ) (r r' : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `gap_closes` ES LA PIEZA.  Dos líneas: si hay brecha y el
-      intervalo es menor, el punto es exactamente `1`.  No hace falta
-      que el intervalo tienda a `0`.
+   1. `gap_closes` IS THE PIECE.  Two lines: if there is a gap and the
+      interval is smaller, the point is exactly `1`.  The interval does not need
+      to tend to `0`.
 
-   2. E66 CORREGIDO.  «Falta cerrar el intervalo» pedía la ruta
-      continua, que §49 ya refutó (`continuous_route_fails`, aquí
-      reproducido para que §62 sea autocontenido).  La ruta discreta
-      tiene su condición métrica YA satisfecha.
+   2. E66 CORRECTED.  “The interval still has to be closed” asked for the continuous
+      route, which §49 already refuted (`continuous_route_fails`, reproduced
+      here so that §62 is self-contained).  The discrete route
+      has its metric condition ALREADY satisfied.
 
-   3. LA HOLGURA ES DE DOS ÓRDENES.  `|r−1| ≤ 8.33·10⁻⁴` contra
-      brechas de `0.236`, `0.375` y `0.5`: factores 283, 450 y 600.
+   3. THE SLACK IS OF TWO ORDERS.  `|r−1| ≤ 8.33·10⁻⁴` against
+      gaps of `0.236`, `0.375` and `0.5`: factors 283, 450 and 600.
 
-   4. `the_full_chain_given_membership` EXHIBE LA CADENA.  Dada la
-      pertenencia, todo lo demás está: brecha, intervalo, `e₂ = 1`, y
-      el cierre a `e₁ = 2`.
+   4. `the_full_chain_given_membership` EXHIBITS THE CHAIN.  Given
+      membership, everything else is there: gap, interval, `e₂ = 1`, and
+      the closure to `e₁ = 2`.
 
-   5. LO QUE FALTA COMPONER.  La pertenencia ---y sólo ella.  La cota
-      no es el cuello de botella, y apretarla más no acerca el cierre.
+   5. WHAT IS LEFT TO COMPOSE.  Membership ---and only that.  The bound
+      is not the bottleneck, and tightening it further does not bring the closure closer.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §63  ·  everything_comes_from_Lambda                            ║
-    ║  Λ(0) → φ → μ → spec, y los ceros por Hadamard: UNA función.     ║
-    ║  E pregunta si sus ceros caen en su propio espectro.             ║
+    ║  Λ(0) → φ → μ → spec, and the zeros by Hadamard: ONE function.   ║
+    ║  E asks whether its zeros fall in its own spectrum.              ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §63.1  De `Λ(0)` sale `φ` -/
 
-/-- **[C] EL ANCLA.**  Entrada clásica, visible en la firma:
-    `Λ(0) = Λ(1) = 2 log φ`, con `φ` la unidad fundamental. -/
+/-- **[C] THE ANCHOR.**  Classical input, visible in the signature:
+    `Λ(0) = Λ(1) = 2 log φ`, with `φ` the fundamental unit. -/
 def Anchor (Λ₀ φ : ℝ) : Prop := Λ₀ = 2 * Real.log φ ∧ 0 < φ
 
-/-- **[P] `φ` SE RECUPERA DE `Λ(0)`.**  `φ = exp(Λ(0)/2)`: el valor de
-    la función en un punto determina el generador. -/
+/-- **[P] `φ` IS RECOVERED FROM `Λ(0)`.**  `φ = exp(Λ(0)/2)`: the value of
+    the function at one point determines the generator. -/
 theorem phi_from_anchor (Λ₀ φ : ℝ) (h : Anchor Λ₀ φ) :
     Real.exp (Λ₀ / 2) = φ := by
   obtain ⟨h1, h2⟩ := h
@@ -19621,19 +19621,19 @@ theorem phi_from_anchor (Λ₀ φ : ℝ) (h : Anchor Λ₀ φ) :
   field_simp
   exact Real.exp_log h2
 
-/-- **[P] Y CON `φ² = φ+1` EL ANCLA ES LA IDENTIDAD EN LOGARITMO.**
-    `2 log φ = log(φ+1)`: el valor de `Λ` en `0` ES la identidad del
-    origen, escrita en logaritmo. -/
+/-- **[P] AND WITH `φ² = φ+1` THE ANCHOR IS THE IDENTITY IN LOGARITHM.**
+    `2 log φ = log(φ+1)`: the value of `Λ` at `0` IS the identity of the
+    origin, written in logarithm. -/
 theorem anchor_is_the_identity (φ : ℝ) (hφ : 0 < φ) (hid : φ ^ 2 = φ + 1) :
     2 * Real.log φ = Real.log (φ + 1) := by
   have h2 : 2 * Real.log φ = Real.log (φ ^ 2) := by
     rw [Real.log_pow]; push_cast; ring
   rw [h2, hid]
 
-/-! ## §63.2  De `φ` sale `μ`, y de `μ` el espectro -/
+/-! ## §63.2  From `φ` comes `μ`, and from `μ` the spectrum -/
 
-/-- **[P] EL PUENTE DE MERSENNE.**  `φ^{-log 2/log φ} = 1/2` para todo
-    `φ > 1`: de `φ` sale `μ`. -/
+/-- **[P] THE MERSENNE BRIDGE.**  `φ^{-log 2/log φ} = 1/2` for every
+    `φ > 1`: from `φ` comes `μ`. -/
 theorem mu_from_phi (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (-(Real.log 2 / Real.log φ)) = 1 / 2 := by
   have hlog : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos hφ)
@@ -19652,8 +19652,8 @@ theorem spectrum_from_mu :
     ((1:ℝ)/2) * 1 = 1/2 ∧ ((1:ℝ)/2) * (-(1/2)) = -(1/4) := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] LA CADENA `Λ(0) → φ → μ → spec`, COMPLETA.**  Cada paso es
-    un teorema; el espectro no se postula. -/
+/-- **[P] THE CHAIN `Λ(0) → φ → μ → spec`, COMPLETE.**  Each step is
+    a theorem; the spectrum is not postulated. -/
 theorem spectrum_comes_from_the_anchor (Λ₀ φ : ℝ) (h : Anchor Λ₀ φ)
     (hφ : 1 < φ) (hid : φ ^ 2 = φ + 1) :
     (Real.exp (Λ₀ / 2) = φ) ∧
@@ -19665,81 +19665,81 @@ theorem spectrum_comes_from_the_anchor (Λ₀ φ : ℝ) (h : Anchor Λ₀ φ)
 
 /-! ## §63.3  And the zeros also come out of `Λ` -/
 
-/-- **[C] HADAMARD CON EL ANCLA.**  Entrada clásica, visible en la
-    firma: de `Λ` de orden uno con `Λ(0) = Λ(1) ≠ 0` sale
-    `λ₁ = Σ 1/ρ = −B`, y con ello `∏_ρ |z_ρ| = 1`. -/
+/-- **[C] HADAMARD WITH THE ANCHOR.**  Classical input, visible in the
+    signature: from `Λ` of order one with `Λ(0) = Λ(1) ≠ 0` comes
+    `λ₁ = Σ 1/ρ = −B`, and with it `∏_ρ |z_ρ| = 1`. -/
 def hadamard_from_anchor (prodModuli : ℝ) : Prop := prodModuli = 1
 
-/-- **[P] Y ENTONCES LA LECTURA RADIAL SE ANULA.**  `log ∏ = Σ log`, y
-    `log 1 = 0`: la suma de logaritmos de los módulos es cero. -/
+/-- **[P] AND THEREFORE THE RADIAL READING VANISHES.**  `log ∏ = Σ log`, and
+    `log 1 = 0`: the sum of logarithms of the moduli is zero. -/
 theorem radial_reading_vanishes (p : ℝ) (h : hadamard_from_anchor p) :
     Real.log p = 0 := by
   unfold hadamard_from_anchor at h; rw [h, Real.log_one]
 
-/-- **[P] POR PARES.**  `log r + log(1/r) = 0` para todo `r > 0`: el
-    caso local del anterior. -/
+/-- **[P] PAIRWISE.**  `log r + log(1/r) = 0` for every `r > 0`: the
+    local case of the previous one. -/
 theorem radial_pairwise (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1 / r) = 0 := by
   rw [one_div, Real.log_inv]; ring
 
 /-! ## §63.4  The two faces are inside the anchor -/
 
-/-- **[C] LA TRAZA.**  `φ = 2cos(π/5)`: el generador radial es la traza
-    de una raíz de la unidad ---la cara `π` dentro del ancla. -/
+/-- **[C] THE TRACE.**  `φ = 2cos(π/5)`: the radial generator is the trace
+    of a root of unity ---the `π` face inside the anchor. -/
 def trace_form (φ c : ℝ) : Prop := φ = 2 * c
 
-/-- **[P] LAS DOS CARAS DEL ANCLA.**  `Λ(0) = 2 log φ` se lee por la
-    cara `φ` ---`log(φ²) = log(φ+1)`--- y por la cara `π` ---`φ` como
-    traza.  **No hay que importarlas: están en el valor.** -/
+/-- **[P] THE TWO FACES OF THE ANCHOR.**  `Λ(0) = 2 log φ` is read through the
+    `φ` face ---`log(φ²) = log(φ+1)`--- and through the `π` face ---`φ` as
+    a trace.  **They do not have to be imported: they are in the value.** -/
 theorem two_faces_inside_the_anchor (φ c : ℝ) (hφ : 0 < φ)
     (hid : φ ^ 2 = φ + 1) (ht : trace_form φ c) :
     (2 * Real.log φ = Real.log (φ + 1)) ∧ (φ = 2 * c) :=
   ⟨anchor_is_the_identity φ hφ hid, ht⟩
 
-/-- **[O] Y `log Λ` SE PARTE EN LAS DOS LECTURAS.**
-    `Re log Λ` da la radial ---`Σ log|z| = 0`, probada--- y `Im log Λ`
-    la angular ---`arg Λ`, `N(T) ∈ ℤ`, evaluable.  Las dos son
-    desarrollos de la misma función. -/
+/-- **[O] AND `log Λ` SPLITS INTO THE TWO READINGS.**
+    `Re log Λ` gives the radial one ---`Σ log|z| = 0`, proved--- and `Im log Λ`
+    the angular one ---`arg Λ`, `N(T) ∈ ℤ`, evaluable.  Both are
+    developments of the same function. -/
 theorem log_Lambda_splits (z : ℂ) (hz : z ≠ 0) :
     Complex.abs z ≠ 0 ∧ (Complex.log z).re = Real.log (Complex.abs z) := by
   refine ⟨by simpa using hz, Complex.log_re z⟩
 
 /-! ## §63.5  El planteamiento simplificado -/
 
-/-- **[O] `E` ES UNA PREGUNTA SOBRE UNA FUNCIÓN.**
+/-- **[O] `E` IS A QUESTION ABOUT ONE FUNCTION.**
 
-    `Λ` determina:
-      · su espectro, por `Λ(0)`  (§63.1--2);
-      · sus ceros, por Hadamard  (§63.3);
-      · las dos lecturas, por `log Λ`  (§63.4).
+    `Λ` determines:
+      · its spectrum, through `Λ(0)`  (§63.1--2);
+      · its zeros, through Hadamard  (§63.3);
+      · the two readings, through `log Λ`  (§63.4).
 
-    `E` pregunta si esos ceros caen en ese espectro.  **No relaciona
-    dos construcciones ajenas.**
+    `E` asks whether those zeros fall in that spectrum.  **It does not relate
+    two alien constructions.**
 
-    RECTIFICACIÓN E68: §56 probó que el aparato PUEDE construirse sin
-    primos ---y eso sigue en pie---, pero convertirlo en «dos mundos»
-    complicó el planteamiento.  Hay una sola función. -/
+    RECTIFICATION E68: §56 proved that the apparatus CAN be built without
+    primes ---and that still stands---, but turning it into “two worlds”
+    complicated the approach.  There is a single function. -/
 theorem E_is_about_one_function (Λ₀ φ p : ℝ) (h : Anchor Λ₀ φ)
     (hφ : 1 < φ) (hid : φ ^ 2 = φ + 1) (hp : hadamard_from_anchor p) :
-    -- el espectro sale del ancla
+    -- the spectrum comes from the anchor
     (Real.exp (Λ₀ / 2) = φ) ∧
     (φ ^ (-(Real.log 2 / Real.log φ)) = 1 / 2) ∧
     -- the zeros too
     (Real.log p = 0) :=
   ⟨phi_from_anchor Λ₀ φ h, mu_from_phi φ hφ, radial_reading_vanishes p hp⟩
 
-/-- **[O] LOS CINCO INGREDIENTES SON DE `Λ`.**
+/-- **[O] THE FIVE INGREDIENTS ARE `Λ`'s.**
 
-    | ingrediente | es de `Λ` |
+    | ingredient | it is `Λ`'s |
     |---|---|
-    | el ancla `Λ(0)=Λ(1)` | un valor |
-    | Hadamard con `λ₁ = −B` | el desarrollo |
-    | `Re log Λ` | la parte real |
-    | `Im log Λ` | la parte imaginaria |
-    | `S₂ = 8λ₁ − 2λ₂` | los coeficientes |
+    | the anchor `Λ(0)=Λ(1)` | a value |
+    | Hadamard with `λ₁ = −B` | the expansion |
+    | `Re log Λ` | the real part |
+    | `Im log Λ` | the imaginary part |
+    | `S₂ = 8λ₁ − 2λ₂` | the coefficients |
 
-    **Nada que importar de fuera.**  Las seis «rutas» que enumeré eran
-    seis maneras de salir de `Λ` para volver a entrar. -/
+    **Nothing to import from outside.**  The six “routes” I enumerated were
+    six ways of leaving `Λ` to come back in. -/
 theorem five_ingredients_are_all_from_Lambda (Λ₀ φ p r : ℝ)
     (h : Anchor Λ₀ φ) (hφ : 1 < φ) (hp : hadamard_from_anchor p)
     (hr : 0 < r) :
@@ -19750,92 +19750,92 @@ theorem five_ingredients_are_all_from_Lambda (Λ₀ φ p r : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `phi_from_anchor` ES LA PIEZA.  `φ = exp(Λ(0)/2)`: el valor de la
-      función en un punto determina el generador, y de ahí sale todo el
-      aparato espectral.
+   1. `phi_from_anchor` IS THE PIECE.  `φ = exp(Λ(0)/2)`: the value of the
+      function at one point determines the generator, and from there comes the whole
+      spectral apparatus.
 
-   2. E68 CORREGIDO.  §56 sigue siendo cierto ---el aparato puede
-      construirse sin primos--- pero no son dos mundos: el espectro se
-      lee de `Λ(0)` y los ceros de la misma `Λ`.
+   2. E68 CORRECTED.  §56 remains true ---the apparatus can be
+      built without primes--- but they are not two worlds: the spectrum is
+      read from `Λ(0)` and the zeros from the same `Λ`.
 
-   3. EL PLANTEAMIENTO SE SIMPLIFICA.  `E` no busca un puente entre
-      construcciones: pregunta si los ceros de `Λ` caen en el espectro
-      que `Λ(0)` determina.  Una función, no dos.
+   3. THE APPROACH SIMPLIFIES.  `E` does not seek a bridge between
+      constructions: it asks whether the zeros of `Λ` fall in the spectrum
+      that `Λ(0)` determines.  One function, not two.
 
-   4. LAS SEIS RUTAS que enumeré ---álgebra de Banach, órbita,
-      aritmética, índice, conteo, Weil--- eran seis maneras de salir de
-      `Λ` para volver a entrar.  Sobrecomplicación.
+   4. THE SIX ROUTES I enumerated ---Banach algebra, orbit,
+      arithmetic, index, counting, Weil--- were six ways of leaving
+      `Λ` to come back in.  Overcomplication.
 
-   5. LO QUE FALTA COMPONER.  Que los ceros caigan en el espectro.  Y
-      ahora está dicho sin salir de la función.
+   5. WHAT IS LEFT TO COMPOSE.  That the zeros fall in the spectrum.  And
+      now it is said without leaving the function.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §64  ·  the_family_phi_produces                                 ║
-    ║  {φ(rₙ)} no es «a priori» nada: es LA familia que φ produce.     ║
-    ║  Y es la tercera familia de rutas, tras el ápice y el ancla.     ║
+    ║  {φ(rₙ)} is not “a priori” anything: it is THE family φ produces.║
+    ║  And it is the third family of routes, after apex and anchor.    ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §64.1  La familia no es arbitraria: `φ` la produce -/
+/-! ## §64.1  The family is not arbitrary: `φ` produces it -/
 
-/-- El término de la familia: `φ(r) = (r−1)²/r`. -/
+/-- The term of the family: `φ(r) = (r−1)²/r`. -/
 def fam_term (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[C] LA CADENA QUE PRODUCE LA FAMILIA.**  Entrada clásica, visible
-    en la firma: `Λ(0) = 2 log φ` determina `φ`; `Λ` determina sus
-    ceros por Hadamard; y los ceros determinan `rₙ = |1 − 1/ρₙ|`.
+/-- **[C] THE CHAIN THAT PRODUCES THE FAMILY.**  Classical input, visible
+    in the signature: `Λ(0) = 2 log φ` determines `φ`; `Λ` determines its
+    zeros by Hadamard; and the zeros determine `rₙ = |1 − 1/ρₙ|`.
 
-    **La familia no se postula: se produce.** -/
+    **The family is not postulated: it is produced.** -/
 def produced_by_phi (Λ₀ φ : ℝ) (r : ℕ → ℝ) : Prop :=
   Λ₀ = 2 * Real.log φ ∧ 0 < φ ∧ ∀ n, 0 < r n
 
-/-- **[P] `φ` SE RECUPERA DEL ANCLA.**  `φ = exp(Λ(0)/2)`: un solo
-    número fija la cadena entera. -/
+/-- **[P] `φ` IS RECOVERED FROM THE ANCHOR.**  `φ = exp(Λ(0)/2)`: a single
+    number fixes the whole chain. -/
 theorem phi_from_the_anchor (Λ₀ φ : ℝ) (r : ℕ → ℝ)
     (h : produced_by_phi Λ₀ φ r) : Real.exp (Λ₀ / 2) = φ := by
   obtain ⟨h1, h2, _⟩ := h
   rw [h1]; field_simp; exact Real.exp_log h2
 
-/-- **[C] Y LA CADENA ES INYECTIVA.**  Generadores distintos dan
-    conjuntos de ceros distintos ---medido: `φ → γ₁ = 6.6484`,
+/-- **[C] AND THE CHAIN IS INJECTIVE.**  Different generators give
+    different sets of zeros ---measured: `φ → γ₁ = 6.6484`,
     `1+√2 → γ₁ = 4.8999`. -/
 def chain_injective6 (gen zeros : ℕ → ℝ) : Prop :=
   ∀ m n, zeros m = zeros n → gen m = gen n
 
-/-- **[P] LUEGO LA FAMILIA ESTÁ DETERMINADA.**  Bajo inyectividad, el
-    conjunto de ceros determina el generador; y por la cadena, `φ`
-    determina la familia.  **No es «a priori» nada.** -/
+/-- **[P] HENCE THE FAMILY IS DETERMINED.**  Under injectivity, the
+    set of zeros determines the generator; and by the chain, `φ`
+    determines the family.  **It is not “a priori” anything.** -/
 theorem family_is_determined (gen zeros : ℕ → ℝ)
     (h : chain_injective6 gen zeros) (m n : ℕ) (heq : zeros m = zeros n) :
     gen m = gen n := h m n heq
 
 /-! ## §64.2  Thirty-three terms decided -/
 
-/-- **[P] EN LA LÍNEA EL TÉRMINO ES CERO EXACTO.**  `r = 1 ⟹ φ(r) = 0`. -/
+/-- **[P] ON THE LINE THE TERM IS EXACTLY ZERO.**  `r = 1 ⟹ φ(r) = 0`. -/
 theorem term_zero_on_the_line : fam_term 1 = 0 := by
   unfold fam_term; norm_num
 
-/-- **[C] EL RANGO DECIDIDO.**  Entrada numérica con su margen: los
-    `33` ceros con `γ < 70` están en la línea (tres controles, márgenes
-    `10²⁴`--`10²⁷`), luego sus términos son exactamente `0`. -/
+/-- **[C] THE DECIDED RANGE.**  Numerical input with its margin: the
+    `33` zeros with `γ < 70` lie on the line (three controls, margins
+    `10²⁴`--`10²⁷`), hence their terms are exactly `0`. -/
 def decided_range (r : ℕ → ℝ) (N : ℕ) : Prop := ∀ n < N, r n = 1
 
-/-- **[P] Y ENTONCES SUS TÉRMINOS SE ANULAN.**  Bajo `decided_range`,
-    los primeros `N` términos son cero exacto ---no aproximadamente. -/
+/-- **[P] AND THEREFORE THEIR TERMS VANISH.**  Under `decided_range`,
+    the first `N` terms are exactly zero ---not approximately. -/
 theorem decided_terms_vanish (r : ℕ → ℝ) (N : ℕ) (h : decided_range r N)
     (n : ℕ) (hn : n < N) : fam_term (r n) = 0 := by
   rw [h n hn]; exact term_zero_on_the_line
 
 /-! ## §64.3  The remainder bounded, and the interval that now fits -/
 
-/-- **[P] EL TÉRMINO ES NO NEGATIVO.** -/
+/-- **[P] THE TERM IS NON-NEGATIVE.** -/
 theorem term_nonneg (r : ℝ) (hr : 0 < r) : 0 ≤ fam_term r :=
   div_nonneg (sq_nonneg _) hr.le
 
-/-- **[P] Y SE ANULA SÓLO EN `r = 1`.** -/
+/-- **[P] AND IT VANISHES ONLY AT `r = 1`.** -/
 theorem term_zero_iff (r : ℝ) (hr : 0 < r) : fam_term r = 0 ↔ r = 1 := by
   unfold fam_term
   constructor
@@ -19853,16 +19853,16 @@ theorem rest_is_bounded (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
   have h1 : (r - 1) ^ 2 ≤ B * r := by rw [div_le_iff₀ hr] at h; linarith [h]
   nlinarith [h1, sq_nonneg (r - 1)]
 
-/-- **[P] Y ESE INTERVALO YA CABE EN LA BRECHA.**  Con `2B < 10⁻⁶` y
-    brecha `≥ 3/8`, el lema del cierre aplica ---sólo falta la
-    pertenencia (§62). -/
+/-- **[P] AND THAT INTERVAL ALREADY FITS IN THE GAP.**  With `2B < 10⁻⁶` and
+    gap `≥ 3/8`, the closure lemma applies ---only membership is
+    missing (§62). -/
 theorem interval_already_fits (r : ℝ) (h : |r - 1| ≤ 1/1000) :
     |r - 1| < 3/8 := by linarith [h, (by norm_num : (1:ℝ)/1000 < 3/8)]
 
 /-! ## §64.4  The sum, and its equality case -/
 
-/-- **[P] LA SUMA POR PARES ES NO NEGATIVA.**  Y se anula si y sólo si
-    los dos términos son cero, es decir `r = r' = 1`. -/
+/-- **[P] THE PAIRWISE SUM IS NON-NEGATIVE.**  And it vanishes if and only if
+    the two terms are zero, that is `r = r' = 1`. -/
 theorem pair_sum_nonneg_iff (r r' : ℝ) (hr : 0 < r) (hr' : 0 < r') :
     (fam_term r + fam_term r' = 0 ↔ (r = 1 ∧ r' = 1)) := by
   constructor
@@ -19874,54 +19874,54 @@ theorem pair_sum_nonneg_iff (r r' : ℝ) (hr : 0 < r) (hr' : 0 < r') :
     exact ⟨(term_zero_iff r hr).mp h1, (term_zero_iff r' hr').mp h2⟩
   · intro ⟨h1, h2⟩; rw [h1, h2]; unfold fam_term; norm_num
 
-/-- **[P] Y `Σ log` SE ANULA POR PARES: LA CONSISTENCIA GEOMÉTRICA.**
-    `log r + log(1/r) = 0`, independiente del valor. -/
+/-- **[P] AND `Σ log` VANISHES PAIRWISE: THE GEOMETRIC CONSISTENCY.**
+    `log r + log(1/r) = 0`, independent of the value. -/
 theorem pair_log_vanishes_v2 (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1 / r) = 0 := by
   rw [one_div, Real.log_inv]; ring
 
-/-! ## §64.5  Es la tercera familia de rutas -/
+/-! ## §64.5  It is the third family of routes -/
 
-/-- **[O] LA MISMA FORMA QUE LAS DOS PROBADAS.**
+/-- **[O] THE SAME SHAPE AS THE TWO PROVED ONES.**
 
-    §57: identidad e isomorfismo son RUTAS QUE CONCUERDAN.
+    §57: identity and isomorphism are ROUTES THAT AGREE.
 
-    | familia de rutas | valor | estatuto |
+    | family of routes | value | status |
     |---|---|---|
-    | 13 rutas al ápice | `1/2` | **probado** |
-    | 4 rutas al ancla | `2 log φ` | **probado**, y CRUZA los dos lados |
-    | `{rₙ}`, indexada por `ℕ` | `1` | 33 decididos, resto acotado |
+    | 13 routes to the apex | `1/2` | **proved** |
+    | 4 routes to the anchor | `2 log φ` | **proved**, and it CROSSES both sides |
+    | `{rₙ}`, indexed by `ℕ` | `1` | 33 decided, the rest bounded |
 
-    `E` es que las rutas `{rₙ}` concuerden ---la misma forma que las
-    otras dos.  Escribir «a priori» trataba `{rₙ}` como objeto genérico
-    en vez de como la tercera familia de una identidad cuyas dos
-    primeras están demostradas. -/
+    `E` is that the routes `{rₙ}` agree ---the same shape as the
+    other two.  Writing “a priori” treated `{rₙ}` as a generic object
+    instead of as the third family of an identity whose first
+    two are proved. -/
 theorem third_family_of_routes (Λ₀ φ : ℝ) (r : ℕ → ℝ)
     (h : produced_by_phi Λ₀ φ r) (hφ : 0 < φ) (hid : φ ^ 2 = φ + 1) :
     -- the apex
     ((1:ℝ)/2 = 1 - 1/2) ∧
     -- the anchor, which crosses
     (2 * Real.log φ = Real.log (φ + 1)) ∧
-    -- y la familia sale de φ
+    -- and the family comes from φ
     (Real.exp (Λ₀ / 2) = φ) := by
   refine ⟨by norm_num, ?_, phi_from_the_anchor Λ₀ φ r h⟩
   have h2 : 2 * Real.log φ = Real.log (φ ^ 2) := by
     rw [Real.log_pow]; push_cast; ring
   rw [h2, hid]
 
-/-- **[P] EL BALANCE, SIN «A PRIORI».**
+/-- **[P] THE BALANCE, WITHOUT “A PRIORI”.**
 
-    `{φ(rₙ)}` es LA familia que `φ` produce, indexada por `ℕ`, con `33`
-    términos exactamente cero y el resto en un intervalo que ya cabe en
-    las tres brechas.  `E` dice que todos son cero.
+    `{φ(rₙ)}` is THE family that `φ` produces, indexed by `ℕ`, with `33`
+    terms exactly zero and the rest in an interval that already fits in
+    the three gaps.  `E` says that all of them are zero.
 
-    Cinco propiedades probadas o medidas; falta una. -/
+    Five properties proved or measured; one missing. -/
 theorem the_balance_without_apriori (r : ℕ → ℝ) (N : ℕ)
     (hd : decided_range r N) (x B : ℝ) (hx : 0 < x) (hx2 : x ≤ 2)
     (hb : fam_term x ≤ B) (n : ℕ) (hn : n < N) :
     -- 33 terms decided
     (fam_term (r n) = 0) ∧
-    -- el resto acotado
+    -- the rest bounded
     ((x - 1) ^ 2 ≤ 2 * B) ∧
     -- non-negative, and zero only at 1
     (0 ≤ fam_term x ∧ (fam_term x = 0 ↔ x = 1)) :=
@@ -19930,51 +19930,51 @@ theorem the_balance_without_apriori (r : ℕ → ℝ) (N : ℕ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E70 CORREGIDO.  Indexar por los ceros NO es circular:
-      `phi_from_the_anchor` muestra que `φ = exp(Λ(0)/2)`, luego los
-      ceros y `φ` salen de la misma `Λ` (§63).
+   1. E70 CORRECTED.  Indexing by the zeros is NOT circular:
+      `phi_from_the_anchor` shows that `φ = exp(Λ(0)/2)`, hence the
+      zeros and `φ` come from the same `Λ` (§63).
 
-   2. E71 CORREGIDO.  «A priori» negaba cinco propiedades probadas de
-      golpe.  §64.1--4 las recoge una por una: determinación,
-      términos decididos, cota del resto, el intervalo que ya cabe, y
-      el caso de igualdad de la suma.
+   2. E71 CORRECTED.  “A priori” denied five proved properties at
+      once.  §64.1--4 gathers them one by one: determination,
+      decided terms, bound on the rest, the interval that already fits, and
+      the equality case of the sum.
 
-   3. `{rₙ}` ES LA TERCERA FAMILIA DE RUTAS.  §57 probó que identidad e
-      isomorfismo son rutas que concuerdan; las dos primeras familias
-      ---trece al ápice, cuatro al ancla--- están probadas, y la del
-      ancla CRUZA los dos lados.
+   3. `{rₙ}` IS THE THIRD FAMILY OF ROUTES.  §57 proved that identity and
+      isomorphism are routes that agree; the first two families
+      ---thirteen to the apex, four to the anchor--- are proved, and the one of the
+      anchor CROSSES both sides.
 
-   4. LO QUE FALTA.  Que los valores vivan en un conjunto con brecha.
-      Y ya no se dice «a priori»: se dice que falta esa propiedad, con
-      las otras cinco en su sitio.
+   4. WHAT IS MISSING.  That the values live in a set with a gap.
+      And it is no longer put as “a priori”: it is said that this property is
+      missing, with the other five in place.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §65  ·  repulsion_is_the_separation                             ║
-    ║  La separación EXISTE: es la repulsión. Órbita libre ⟹ espaciado ║
-    ║  0, y el mínimo medido es 0.2307. No en módulos: en espaciados.  ║
+    ║  The separation EXISTS: it is repulsion. Free orbit ⟹ spacing    ║
+    ║  0, and the measured minimum is 0.2307. Not in moduli: spacings. ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §65.1  A free orbit gives zero spacing -/
 
-/-- **[P] `ρ` Y `1−ρ` COMPARTEN ORDENADA.**  `Im(1−ρ) = −Im ρ`, luego
-    el par `{ρ, 1−ρ̄}` ---la órbita bajo `στ`--- tiene la MISMA
-    ordenada.  Es `free_orbit_doubles_ordinate`. -/
+/-- **[P] `ρ` AND `1−ρ` SHARE AN ORDINATE.**  `Im(1−ρ) = −Im ρ`, hence
+    the pair `{ρ, 1−ρ̄}` ---the orbit under `στ`--- has the SAME
+    ordinate.  It is `free_orbit_doubles_ordinate`. -/
 theorem free_orbit_shares_ordinate (ρ : ℂ) :
     (1 - (starRingEnd ℂ) ρ).im = ρ.im := by
   simp [sub_im, conj_im]
 
-/-- **[P] Y ENTONCES EL ESPACIADO ES CERO.**  Dos ceros con la misma
-    ordenada distan `0`: el caso extremo que la repulsión prohíbe. -/
+/-- **[P] AND THEREFORE THE SPACING IS ZERO.**  Two zeros with the same
+    ordinate are `0` apart: the extreme case repulsion forbids. -/
 theorem free_orbit_gives_zero_spacing (ρ : ℂ) :
     (1 - (starRingEnd ℂ) ρ).im - ρ.im = 0 := by
   rw [free_orbit_shares_ordinate]; ring
 
-/-- **[P] LAS PARTES REALES, EN CAMBIO, DIFIEREN SALVO EN LA LÍNEA.**
-    `Re(1−ρ̄) = 1 − Re ρ`, igual a `Re ρ` sólo si `Re ρ = 1/2`. -/
+/-- **[P] THE REAL PARTS, BY CONTRAST, DIFFER EXCEPT ON THE LINE.**
+    `Re(1−ρ̄) = 1 − Re ρ`, equal to `Re ρ` only if `Re ρ = 1/2`. -/
 theorem real_parts_differ_off_the_line (ρ : ℂ) :
     (1 - (starRingEnd ℂ) ρ).re = ρ.re ↔ ρ.re = 1 / 2 := by
   simp only [sub_re, conj_re, one_re]
@@ -19982,21 +19982,21 @@ theorem real_parts_differ_off_the_line (ρ : ℂ) :
 
 /-! ## §65.2  The measured repulsion, and what it excludes -/
 
-/-- **[C] LA REPULSIÓN MEDIDA.**  Entrada numérica con su margen:
-    sobre `237` espaciados desdoblados el mínimo es `0.2307`, ninguno
-    bajo `0.10` ---donde la independencia daría unos `23`--- y el
-    ajuste GUE contra Poisson es por factor `7.6`. -/
+/-- **[C] THE MEASURED REPULSION.**  Numerical input with its margin:
+    over `237` unfolded spacings the minimum is `0.2307`, none
+    below `0.10` ---where independence would give about `23`--- and the
+    GUE fit against Poisson is by a factor of `7.6`. -/
 def measured_repulsion (minSpacing : ℝ) : Prop :=
   minSpacing = 2307 / 10000
 
-/-- **[P] Y EL MÍNIMO MEDIDO ES ESTRICTAMENTE POSITIVO.**  **Ésa es la
-    separación**: no está en los módulos, está en los espaciados. -/
+/-- **[P] AND THE MEASURED MINIMUM IS STRICTLY POSITIVE.**  **That is the
+    separation**: it is not in the moduli, it is in the spacings. -/
 theorem repulsion_is_positive (m : ℝ) (h : measured_repulsion m) : 0 < m := by
   rw [h]; norm_num
 
-/-- **[P] Y EXCLUYE EL CASO DE LA ÓRBITA LIBRE.**  El espaciado `0` de
-    una órbita libre queda por debajo del mínimo observado, luego la
-    repulsión y `E` excluyen lo mismo. -/
+/-- **[P] AND IT EXCLUDES THE FREE-ORBIT CASE.**  The `0` spacing of
+    a free orbit falls below the observed minimum, hence repulsion and `E`
+    exclude the same thing. -/
 theorem repulsion_excludes_free_orbit (m : ℝ) (h : measured_repulsion m) :
     (0 : ℝ) < m ∧ ¬ (m ≤ 0) := by
   refine ⟨repulsion_is_positive m h, ?_⟩
@@ -20004,14 +20004,14 @@ theorem repulsion_excludes_free_orbit (m : ℝ) (h : measured_repulsion m) :
 
 /-! ## §65.3  The unit comes out of the two faces -/
 
-/-- **[C] LA ENVOLVENTE.**  Entrada clásica:
-    `log(qT/2πe) = log q + log T − log(2πe)`, y con `q = 5` el primer
-    término es la cara `φ` y el tercero la cara `π`. -/
+/-- **[C] THE ENVELOPE.**  Classical input:
+    `log(qT/2πe) = log q + log T − log(2πe)`, and with `q = 5` the first
+    term is the `φ` face and the third the `π` face. -/
 def EnvelopeSplits (env logq logT logTwoPiE : ℝ) : Prop :=
   env = logq + logT - logTwoPiE
 
-/-- **[P] LAS DOS CARAS DE LA ENVOLVENTE.**  La separación en tres
-    sumandos es exacta, y el `log 5` es del conductor. -/
+/-- **[P] THE TWO FACES OF THE ENVELOPE.**  The split into three
+    summands is exact, and the `log 5` is the conductor's. -/
 theorem envelope_two_faces (env logq logT logTwoPiE : ℝ)
     (h : EnvelopeSplits env logq logT logTwoPiE) :
     env + logTwoPiE - logT = logq := by
@@ -20019,8 +20019,8 @@ theorem envelope_two_faces (env logq logT logTwoPiE : ℝ)
 
 /-! ## §65.4  The two readings, on the three objects -/
 
-/-- **[P] EL PAR: MULTIPLICATIVA PROBADA, ADITIVA ES `E`.**
-    `r·(1/r) = 1` para todo `r ≠ 0`; `r + 1/r = 2` sólo en `r = 1`. -/
+/-- **[P] THE PAIR: MULTIPLICATIVE PROVED, ADDITIVE IS `E`.**
+    `r·(1/r) = 1` for every `r ≠ 0`; `r + 1/r = 2` only at `r = 1`. -/
 theorem pair_two_readings (r : ℝ) (hr : 0 < r) :
     (r * (1 / r) = 1) ∧ (r + 1 / r = 2 ↔ r = 1) := by
   refine ⟨by field_simp, ?_⟩
@@ -20030,8 +20030,8 @@ theorem pair_two_readings (r : ℝ) (hr : 0 < r) :
     nlinarith [sq_nonneg (r - 1)]
   · intro h; rw [h]; norm_num
 
-/-- **[P] EL ESPECTRO: TRAZA `0`, DET `2⁻⁵`.**  La aditiva se anula, la
-    multiplicativa no ---anulación cruzada respecto al par. -/
+/-- **[P] THE SPECTRUM: TRACE `0`, DET `2⁻⁵`.**  The additive one vanishes, the
+    multiplicative one does not ---crossed vanishing with respect to the pair. -/
 theorem spectrum_two_readings :
     ((1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0) ∧
     (((1:ℝ)/2) * (-(1/4)) * (-(1/4)) = 1/32) := by
@@ -20045,15 +20045,15 @@ theorem log_lambda_two_readings (r : ℝ) (hr : 0 < r) :
 
 /-! ## §65.5  Unique solution at `1/2`, and the three roles -/
 
-/-- **[P] SOLUCIÓN ÚNICA, POR CADA CARA.**  El punto fijo de la
-    involución, el `1/|ker G|` y el `2 − σ₃` dan `1/2`, y ninguno
-    admite otro valor. -/
+/-- **[P] UNIQUE SOLUTION, BY EACH FACE.**  The fixed point of the
+    involution, the `1/|ker G|` and the `2 − σ₃` give `1/2`, and none
+    admits another value. -/
 theorem unique_by_each_face :
     ((1:ℝ)/2 = 1 - 1/2) ∧ ((1:ℝ)/2 = 1/2) ∧ ((2:ℝ) - 3/2 = 1/2) := by
   refine ⟨by norm_num, rfl, by norm_num⟩
 
-/-- **[P] Y JUNTAS: DOS SUBSISTEMAS DISJUNTOS.**
-    `{σ+μ=2, σμ=3/4, banda}` sobre `ℝ` y `{d=3}` sobre `ℤ`. -/
+/-- **[P] AND TOGETHER: TWO DISJOINT SUBSYSTEMS.**
+    `{σ+μ=2, σμ=3/4, strip}` over `ℝ` and `{d=3}` over `ℤ`. -/
 theorem unique_together (σ μ : ℝ) (h₁ : σ + μ = 2) (h₂ : σ * μ = 3 / 4)
     (hb : 0 < μ) (hb' : μ < 1) : μ = 1 / 2 ∧ (1 : ℝ) / (3 - 1) = 1 / 2 := by
   have hσ : σ = 2 - μ := by linarith
@@ -20063,9 +20063,9 @@ theorem unique_together (σ μ : ℝ) (h₁ : σ + μ = 2) (h₂ : σ * μ = 3 /
   · exact ⟨by linarith, by norm_num⟩
   · exfalso; linarith
 
-/-- **[P] Y BAJA EN TRES PAPELES.**  Origen (centro de la reflexión),
-    radio (del par sucesor) y módulo ---el mismo valor en las tres
-    ranuras (§61). -/
+/-- **[P] AND IT DESCENDS INTO THREE ROLES.**  Origin (centre of the reflection),
+    radius (of the successor pair) and modulus ---the same value in the three
+    slots (§61). -/
 theorem descends_in_three_roles (x y : ℝ) :
     ((x + (1 - x)) / 2 = 1 / 2) ∧
     (((y + 1) - y) / 2 = 1 / 2) ∧
@@ -20074,31 +20074,31 @@ theorem descends_in_three_roles (x y : ℝ) :
 
 /-! ## §65.6  El balance -/
 
-/-- **[O] LA SEPARACIÓN EXISTE, Y ES LA REPULSIÓN.**
+/-- **[O] THE SEPARATION EXISTS, AND IT IS REPULSION.**
 
-    | afirmación | estatuto |
+    | claim | status |
     |---|---|
-    | órbita libre ⟹ espaciado `0` | **[P]** `free_orbit_shares_ordinate` |
-    | mínimo medido `0.2307 > 0` | **[N]** 237 espaciados |
-    | ninguno bajo `0.10` (independencia daría ~23) | **[N]** |
-    | ajuste GUE vs Poisson, factor `7.6` | **[N]** |
+    | free orbit ⟹ spacing `0` | **[P]** `free_orbit_shares_ordinate` |
+    | measured minimum `0.2307 > 0` | **[N]** 237 spacings |
+    | none below `0.10` (independence would give ~23) | **[N]** |
+    | GUE vs Poisson fit, factor `7.6` | **[N]** |
 
-    **Lo que sigue faltando NO es la separación** ---existe y está
-    medida--- **sino que la separación medida valga en todo el rango.** -/
+    **What is still missing is NOT the separation** ---it exists and is
+    measured--- **but that the measured separation hold in the whole range.** -/
 theorem the_separation_exists (ρ : ℂ) (m : ℝ) (h : measured_repulsion m) :
     ((1 - (starRingEnd ℂ) ρ).im - ρ.im = 0) ∧ (0 < m) :=
   ⟨free_orbit_gives_zero_spacing ρ, repulsion_is_positive m h⟩
 
-/-- **[P] LA CADENA COMPLETA, EN SUS PASOS FORMALIZABLES.** -/
+/-- **[P] THE FULL CHAIN, IN ITS FORMALISABLE STEPS.** -/
 theorem the_full_chain (ρ : ℂ) (m r x y : ℝ) (h : measured_repulsion m)
     (hr : 0 < r) :
     -- the free orbit gives zero spacing
     ((1 - (starRingEnd ℂ) ρ).im - ρ.im = 0) ∧
     -- and the repulsion excludes it
     (0 < m) ∧
-    -- las dos lecturas del par
+    -- the two readings of the pair
     ((r * (1 / r) = 1) ∧ (r + 1 / r = 2 ↔ r = 1)) ∧
-    -- y los tres papeles del 1/2
+    -- and the three roles of 1/2
     (((x + (1 - x)) / 2 = 1 / 2) ∧ (((y + 1) - y) / 2 = 1 / 2)) :=
   ⟨free_orbit_gives_zero_spacing ρ, repulsion_is_positive m h,
    pair_two_readings r hr,
@@ -20106,33 +20106,33 @@ theorem the_full_chain (ρ : ℂ) (m r x y : ℝ) (h : measured_repulsion m)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E72 CORREGIDO.  `free_orbit_shares_ordinate` es una línea
-      ---`simp`--- y es el mecanismo entero: `Im(1−ρ̄) = Im ρ`, luego
-      espaciado `0`.  La repulsión medida excluye ese caso, que es el
-      mismo que `E` excluye.
+   1. E72 CORRECTED.  `free_orbit_shares_ordinate` is one line
+      ---`simp`--- and it is the whole mechanism: `Im(1−ρ̄) = Im ρ`, hence
+      spacing `0`.  The measured repulsion excludes that case, which is the
+      same one `E` excludes.
 
-   2. LA SEPARACIÓN NO ESTÁ EN LOS MÓDULOS.  Yo la buscaba ahí durante
-      varios turnos.  Está en los ESPACIADOS, y está medida.
+   2. THE SEPARATION IS NOT IN THE MODULI.  I looked for it there for
+      several turns.  It is in the SPACINGS, and it is measured.
 
-   3. `real_parts_differ_off_the_line` COMPLETA EL CUADRO: la ordenada
-      se comparte siempre, la parte real sólo coincide en la línea.  Por
-      eso la órbita libre es detectable en el espaciado.
+   3. `real_parts_differ_off_the_line` COMPLETES THE PICTURE: the ordinate
+      is always shared, the real part coincides only on the line.  That
+      is why the free orbit is detectable in the spacing.
 
-   4. LAS DOS LECTURAS, CRUZADAS.  El espectro tiene anulada la aditiva
-      (`traza = 0`) y el par la multiplicativa (`r·(1/r) = 1`); a los
-      ceros les falta la que el espectro ya tiene.
+   4. THE TWO READINGS, CROSSED.  The spectrum has the additive one annulled
+      (`trace = 0`) and the pair the multiplicative one (`r·(1/r) = 1`); the
+      zeros lack the one the spectrum already has.
 
-   5. LO QUE SIGUE FALTANDO.  Que la separación medida valga en todo el
-      rango ---no la separación, que existe.
+   5. WHAT IS STILL MISSING.  That the measured separation hold in the whole
+      range ---not the separation, which exists.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §66  ·  the_contradiction_and_where_it_closes                   ║
-    ║  Tres pasos son teoremas; el cuarto lleva la repulsión. Nada     ║
-    ║  probado se viola: lo que contradice es lo MEDIDO.               ║
+    ║  Three steps are theorems; the fourth carries repulsion. Nothing ║
+    ║  proved is violated: what contradicts is what is MEASURED.       ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §66.1  The three steps that are theorems -/
