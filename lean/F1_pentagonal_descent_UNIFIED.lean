@@ -45827,7 +45827,7 @@ def of_mu6 (k : Mu6) : Deck :=
 
 /-! ## 2.  That it is an isomorphism, and canonical -/
 
-/-- **[P] BIYECTIVO.**  Las seis clases se recorren una vez cada una. -/
+/-- **[P] BIJECTIVE.**  The six classes are traversed once each. -/
 theorem toMu6_bijective :
     (∀ d : Deck, of_mu6 (toMu6 d) = d) ∧
     (∀ k : Nat, k < 6 → toMu6 (of_mu6 k) = k) := by
@@ -45845,9 +45845,9 @@ theorem toMu6_bijective :
     | 5, _ => rfl
     | n + 6, h => exact absurd h (by omega)
 
-/-- La ley de grupo de arriba, intrínseca: multiplicación en `𝔽₄ˣ` en el
-    primer factor —que es `Colour.shift`, o sea multiplicar por `φ̄`— y
-    producto de signos en el segundo. -/
+/-- The group law above, intrinsic: multiplication in `𝔽₄ˣ` on the
+    first factor —which is `Colour.shift`, that is, multiplying by `φ̄`— and
+    product of signs on the second. -/
 def colour_add : Colour → Colour → Colour
   | .c0, y => y
   | .c1, .c0 => .c1 | .c1, .c1 => .c2 | .c1, .c2 => .c0
@@ -45859,27 +45859,27 @@ def orient_add : Orient → Orient → Orient
 
 def deck_add (x y : Deck) : Deck := (colour_add x.1 y.1, orient_add x.2 y.2)
 
-/-- **[P] ADITIVO.**  `toMu6` es un homomorfismo: la ley de grupo de
-    `Colour × Orient` va a la suma de `μ₆`. -/
+/-- **[P] ADDITIVE.**  `toMu6` is a homomorphism: the group law of
+    `Colour × Orient` goes to the sum of `μ₆`. -/
 theorem toMu6_additive (x y : Deck) :
     toMu6 (deck_add x y) = mu6add (toMu6 x) (toMu6 y) := by
   obtain ⟨cx, ox⟩ := x
   obtain ⟨cy, oy⟩ := y
   cases cx <;> cases ox <;> cases cy <;> cases oy <;> decide
 
-/-- **[P] CANÓNICO, NO TRANSPORTADO.**  El generador distinguido de arriba
-    —color `φ̄`, orientación negativa: el paso de cubierta— va al generador
-    distinguido de abajo, `ζ₆`.
+/-- **[P] CANONICAL, NOT TRANSPORTED.**  The distinguished generator above
+    —colour `φ̄`, negative orientation: the deck step— goes to the distinguished
+    generator below, `ζ₆`.
 
-    Ésta es la diferencia con una biyección cualquiera: las dos estructuras
-    traen su generador, y el mapa los identifica. -/
+    This is the difference with an arbitrary bijection: the two structures
+    bring their generator, and the map identifies them. -/
 theorem generator_to_generator : toMu6 (.c1, .neg) = mu6gen := by decide
 
-/-- **[P] Y LA UNIDAD A LA UNIDAD.** -/
+/-- **[P] AND THE UNIT TO THE UNIT.** -/
 theorem unit_to_unit : toMu6 (.c0, .pos) = mu6zero := by decide
 
-/-- **[P] EL PASO DE CUBIERTA TIENE ORDEN 6 EN `μ₆`.**  Iterar el
-    generador seis veces vuelve al origen, y no antes. -/
+/-- **[P] THE DECK STEP HAS ORDER 6 IN `μ₆`.**  Iterating the
+    generator six times returns to the origin, and not before. -/
 def g1 : Mu6 := mu6gen
 def g2 : Mu6 := mu6add g1 mu6gen
 def g3 : Mu6 := mu6add g2 mu6gen
@@ -45895,48 +45895,48 @@ theorem mu6gen_order_six :
 
 /-! ## 3.  Why the previous obstruction does not apply here -/
 
-/-- **[P] `μ₆` NO TIENE EXPONENTE 2.**  El generador no es su propio
-    inverso: `ζ₆ + ζ₆ = ζ₆² ≠ 1`.
+/-- **[P] `μ₆` HAS NO EXPONENT 2.**  The generator is not its own
+    inverse: `ζ₆ + ζ₆ = ζ₆² ≠ 1`.
 
-    Ésa es toda la diferencia con `(ℤ/2)²`.  El argumento
-    `Hom(ℤ/3, G) = 0 si G tiene exponente 2` descarta el grupo de
-    caracteres reales módulo 20 y **no descarta `μ₆`**: aquí el `ℤ/3` entra
-    como `μ₃ ⊂ μ₆`, que es la inclusión obvia. -/
+    That is the whole difference with `(ℤ/2)²`.  The argument
+    `Hom(ℤ/3, G) = 0 if G has exponent 2` discards the group of
+    real characters modulo 20 and **does not discard `μ₆`**: here `ℤ/3` enters
+    as `μ₃ ⊂ μ₆`, which is the obvious inclusion. -/
 theorem mu6_is_not_exponent_two : mu6add mu6gen mu6gen ≠ mu6zero := by decide
 
-/-- **[P] Y EL `ℤ/3` SÍ ENTRA: `μ₃ ⊂ μ₆` ES NO TRIVIAL.**  `ζ₆² = ω` tiene
-    orden exactamente 3. -/
+/-- **[P] AND `ℤ/3` DOES ENTER: `μ₃ ⊂ μ₆` IS NON-TRIVIAL.**  `ζ₆² = ω` has
+    order exactly 3. -/
 theorem mu3_embeds_nontrivially :
     mu6add (mu6add 2 2) 2 = mu6zero ∧ (2 : Mu6) ≠ mu6zero ∧
     mu6add 2 2 ≠ mu6zero := by
   decide
 
-/-- **[P] LA PARTE COMÚN CON GAUSS ES LA ORIENTACIÓN.**  `μ₄` tiene orden
-    4, `μ₆` orden 6, `gcd(6,4) = 2`: la intersección es `μ₂ = {±1}`, que en
-    el paper es exactamente el factor de orientación `det M = N(φ) = −1`.
+/-- **[P] THE COMMON PART WITH GAUSS IS THE ORIENTATION.**  `μ₄` has order
+    4, `μ₆` order 6, `gcd(6,4) = 2`: the intersection is `μ₂ = {±1}`, which in
+    the paper is exactly the orientation factor `det M = N(φ) = −1`.
 
-    El color `ℤ/3` es puramente de Eisenstein; no vive en Gauss. -/
+    The colour `ℤ/3` is purely Eisenstein; it does not live in Gauss. -/
 theorem gauss_meets_eisenstein_in_the_orientation :
     Nat.gcd 6 4 = 2 ∧ Nat.gcd 3 4 = 1 ∧ Mat2.det M = -1 := by
   refine ⟨by decide, by decide, by decide⟩
 
 /-! ## 4.  The conjunction -/
 
-/-- **[P⊕] EL MORFISMO, EXHIBIDO.**
+/-- **[P⊕] THE MORPHISM, EXHIBITED.**
 
-    El grupo de cubierta de la fibra —`𝔽₄ˣ × {±1}`, que el kernel construye
-    desde el primo inerte 2 y desde `N(φ) = −1`— es canónicamente `μ₆`, el
-    grupo de unidades del retículo de Eisenstein `ℤ[ω]`:
+    The covering group of the fibre —`𝔽₄ˣ × {±1}`, which the kernel constructs
+    from the inert prime 2 and from `N(φ) = −1`— is canonically `μ₆`, the
+    group of units of the Eisenstein lattice `ℤ[ω]`:
 
-    · biyectivo en las dos direcciones;
-    · aditivo;
-    · **generador distinguido a generador distinguido**, que es lo que lo
-      separa de una biyección de cardinal;
-    · con `μ₃ ⊂ μ₆` no trivial, de modo que la obstrucción de exponente 2
-      no aplica;
-    · y `μ₆ ∩ μ₄ = μ₂` es el factor de orientación.
+    · bijective in both directions;
+    · additive;
+    · **distinguished generator to distinguished generator**, which is what
+      separates it from a bijection of cardinal;
+    · with `μ₃ ⊂ μ₆` non-trivial, so that the exponent-2 obstruction
+      does not apply;
+    · and `μ₆ ∩ μ₄ = μ₂` is the orientation factor.
 
-    **Lo que faltaba no era el morfismo: era el blanco.** -/
+    **What was missing was not the morphism: it was the target.** -/
 theorem the_deck_group_is_the_eisenstein_unit_group :
     (∀ d : Deck, of_mu6 (toMu6 d) = d) ∧
     (∀ x y : Deck, toMu6 (deck_add x y) = mu6add (toMu6 x) (toMu6 y)) ∧
@@ -45952,91 +45952,91 @@ theorem the_deck_group_is_the_eisenstein_unit_group :
 
 
 /- =====================================================================
-   BLOQUE 5 de 16 - PCF_golden_transform
-   el dual, y que ve cada componente
+   BLOCK 5 of 16 - PCF_golden_transform
+   the dual, and that it sees each component
    ===================================================================== -/
 
 
 /-! ## 1.  The dual of the fibre -/
 
-/-- La fibra, como exponente de `ζ₆`.  Por `the_deck_group_is_the_eisenstein_unit_group`
-    ésta es la fibra `Colour × Orient` del paper. -/
+/-- The fibre, as exponent of `ζ₆`.  By `the_deck_group_is_the_eisenstein_unit_group`
+    this is the fibre `Colour × Orient` of the paper. -/
 abbrev Fib := Nat
 
-/-- El carácter `k` del dual de `μ₆`, escrito por exponentes:
-    `χ_k(n) = ζ₆^{k n}`, aquí `k·n mod 6`. -/
+/-- The character `k` of the dual of `μ₆`, written by exponents:
+    `χ_k(n) = ζ₆^{k n}`, here `k·n mod 6`. -/
 def chr (k n : Fib) : Nat := (k * n) % 6
 
-/-- Los seis caracteres. -/
+/-- The six characters. -/
 def dual6 : List Nat := [0, 1, 2, 3, 4, 5]
 
-/-- Los seis puntos de la fibra. -/
+/-- The six points of the fibre. -/
 def fib6 : List Nat := [0, 1, 2, 3, 4, 5]
 
 /-! ## 2.  The gap, in its barest form -/
 
-/-- **[P] EL CARÁCTER TRIVIAL NO SEPARA NADA.**  `χ₀ ≡ 1`: los seis puntos
-    de la fibra tienen el mismo valor.
+/-- **[P] THE TRIVIAL CHARACTER SEPARATES NOTHING.**  `χ₀ ≡ 1`: the six points
+    of the fibre have the same value.
 
-    Ése es exactamente el contenido de `deck_invariant_is_level_function`
-    escrito sobre el dual: un observable invariante de cubierta es el
-    coeficiente `k = 0`, y el coeficiente `k = 0` es constante en la
-    fibra. -/
+    That is exactly the content of `deck_invariant_is_level_function`
+    written over the dual: a deck-invariant observable is the
+    coefficient `k = 0`, and the coefficient `k = 0` is constant on the
+    fibre. -/
 theorem trivial_character_is_blind :
     fib6.all (fun n => chr 0 n == chr 0 0) = true := by decide
 
-/-- **[P] Y NO ES QUE LA INFORMACIÓN NO ESTÉ: ESTÁ EN LOS OTROS CINCO.** -/
+/-- **[P] AND IT IS NOT THAT THE INFORMATION IS ABSENT: IT IS IN THE OTHER FIVE.** -/
 theorem the_other_five_are_not_blind :
     chr 1 0 ≠ chr 1 1 ∧ chr 2 0 ≠ chr 2 1 ∧ chr 3 0 ≠ chr 3 1 ∧
     chr 4 0 ≠ chr 4 1 ∧ chr 5 0 ≠ chr 5 1 := by decide
 
-/-! ## 3.  El relleno: el dual completo SÍ separa -/
+/-! ## 3.  The filling: the full dual DOES separate -/
 
-/-- **[P] EL DUAL DE `μ₆` SEPARA LA FIBRA.**  Para cualesquiera dos puntos
-    distintos de la fibra hay un carácter que los distingue —de hecho
-    `χ₁` los distingue siempre.
+/-- **[P] THE DUAL OF `μ₆` SEPARATES THE FIBRE.**  For any two distinct
+    points of the fibre there is a character that distinguishes them —in fact
+    `χ₁` always distinguishes them.
 
-    **Ésta es la transformada que lee lo que Fourier no lee.**  No es un
-    objeto exótico: es la transformada de Fourier del grupo correcto. -/
+    **This is the transform that reads what Fourier does not read.**  It is not an
+    exotic object: it is the Fourier transform of the right group. -/
 theorem dual_separates_the_fibre :
     ∀ a ∈ fib6, ∀ b ∈ fib6, a ≠ b → ∃ k ∈ dual6, chr k a ≠ chr k b := by
   decide
 
-/-- **[P] E INVERSIÓN: EL CARÁCTER `χ₁` ES POR SÍ SOLO UN ISOMORFISMO.**
-    `χ₁ = id` sobre la fibra, luego el punto se recupera de sus
-    coeficientes.  (En la escritura compleja: `ζ₆` genera `μ₆`.) -/
+/-- **[P] AND INVERSION: THE CHARACTER `χ₁` IS BY ITSELF AN ISOMORPHISM.**
+    `χ₁ = id` on the fibre, hence the point is recovered from its
+    coefficients.  (In complex notation: `ζ₆` generates `μ₆`.) -/
 theorem chi_one_is_the_identity : fib6.all (fun n => chr 1 n == n) = true := by
   decide
 
-/-- **[P] LA CUENTA CUADRA.**  Seis caracteres, seis puntos: la
-    transformada es cuadrada y sin pérdida. -/
+/-- **[P] THE COUNT FITS.**  Six characters, six points: the
+    transform is square and lossless. -/
 theorem dual_and_fibre_have_the_same_size :
     dual6.length = 6 ∧ fib6.length = 6 ∧ dual6.length = fib6.length := by
   decide
 
-/-! ## 4.  Las dos componentes, como observables
+/-! ## 4.  The two components, as observables
 
-  Escrito por exponentes, el carácter `k` manda el punto `n` de la fibra a
-  `ζ₆^{kn}`; aquí al exponente `k·n mod 6`.  Un observable construido con
-  la componente `k` es una función de ese exponente.
+  Written by exponents, the character `k` sends the point `n` of the fibre to
+  `ζ₆^{kn}`; here to the exponent `k·n mod 6`.  An observable built with
+  the component `k` is a function of that exponent.
 -/
 
-/-- **[P] LA COMPONENTE `k = 0` ES CIEGA.**  Cualquier observable
-    construido únicamente con el carácter trivial toma el mismo valor en
-    los seis puntos de la fibra, sea cual sea su tipo de llegada.
+/-- **[P] THE COMPONENT `k = 0` IS BLIND.**  Any observable
+    built solely with the trivial character takes the same value at
+    the six points of the fibre, whatever its arrival type.
 
-    Esto es `deck_invariant_is_level_function` escrito sobre el dual: el
-    observable invariante de cubierta **es** el coeficiente `k = 0`. -/
+    This is `deck_invariant_is_level_function` written over the dual: the
+    deck-invariant observable **is** the coefficient `k = 0`. -/
 theorem component_zero_is_blind {A : Type} (g : Nat → A) (a b : Fib) :
     g (chr 0 a) = g (chr 0 b) := by
   simp [chr]
 
-/-- **[P] Y LA COMPONENTE `k = 1` LOS SEPARA A TODOS.**  `χ₁` es la
-    identidad sobre la fibra, luego un observable inyectivo compuesto con
-    `χ₁` distingue los seis puntos.
+/-- **[P] AND THE COMPONENT `k = 1` SEPARATES THEM ALL.**  `χ₁` is the
+    identity on the fibre, hence an injective observable composed with
+    `χ₁` distinguishes the six points.
 
-    **Ésta es la transformada que lee lo que la clásica no lee**, y no es
-    otra maquinaria: es la misma, con el grupo correcto. -/
+    **This is the transform that reads what the classical one does not read**, and it is not
+    other machinery: it is the same, with the right group. -/
 theorem component_one_separates {A : Type} (g : Nat → A)
     (hg : ∀ x y : Nat, g x = g y → x = y)
     (a b : Fib) (ha : a < 6) (hb : b < 6)
@@ -46046,16 +46046,16 @@ theorem component_one_separates {A : Type} (g : Nat → A)
   rw [Nat.one_mul, Nat.one_mul, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at hx
   exact hx
 
-/-- **[P⊕] EL ENUNCIADO COMPLETO: HUECO Y RELLENO, EN UNA FIRMA.**
+/-- **[P⊕] THE COMPLETE STATEMENT: GAP AND FILLING, IN ONE SIGNATURE.**
 
-    (a) el carácter trivial —lo que Fourier clásico ve— es constante en la
-        fibra: el hueco;
-    (b) el dual completo separa la fibra: el relleno;
-    (c) `χ₁` es la identidad, luego la inversión es exacta;
-    (d) y la cuenta cuadra: seis y seis.
+    (a) the trivial character —what classical Fourier sees— is constant on the
+        fibre: the gap;
+    (b) the full dual separates the fibre: the filling;
+    (c) `χ₁` is the identity, hence the inversion is exact;
+    (d) and the count fits: six and six.
 
-    El valor no es (a).  Es que (a) y (b) son la MISMA maquinaria con dos
-    grupos distintos, y el grupo correcto está exhibido. -/
+    The value is not (a).  It is that (a) and (b) are the SAME machinery with two
+    different groups, and the right group is exhibited. -/
 theorem the_gap_and_its_filling :
     (fib6.all (fun n => chr 0 n == chr 0 0) = true) ∧
     (∀ a ∈ fib6, ∀ b ∈ fib6, a ≠ b → ∃ k ∈ dual6, chr k a ≠ chr k b) ∧
@@ -46067,26 +46067,26 @@ theorem the_gap_and_its_filling :
 
 
 /- =====================================================================
-   BLOQUE 6 de 16 - PCF_isotypic_dynamics
-   los bloques, invariantes bajo la dinamica
+   BLOCK 6 of 16 - PCF_isotypic_dynamics
+   the blocks, invariant under the dynamics
    ===================================================================== -/
 
 
 /-! ## 1.  Symmetry and dynamics commute -/
 
-/-- **[P] EL PASO DE CUBIERTA Y EL PASO DE TORRE CONMUTAN.**  El primero
-    actúa en la fibra y deja el nivel; el segundo sube el nivel y deja la
-    fibra.  Conmutan por construcción, y ésa es toda la hipótesis que hace
-    falta. -/
+/-- **[P] THE DECK STEP AND THE TOWER STEP COMMUTE.**  The first
+    acts on the fibre and leaves the level; the second raises the level and leaves the
+    fibre.  They commute by construction, and that is the whole hypothesis that is
+    needed. -/
 theorem raise_deck_commute (i : joint_idx) :
     raise (deck_step i) = deck_step (raise i) := rfl
 
-/-- **[P] Y ES GENUINO, NO VACÍO: LOS DOS PASOS HACEN COSAS DISTINTAS.**
-    El de cubierta preserva el nivel; el de torre lo cambia. -/
+/-- **[P] AND IT IS GENUINE, NOT VACUOUS: THE TWO STEPS DO DIFFERENT THINGS.**
+    The deck one preserves the level; the tower one changes it. -/
 theorem the_two_steps_are_different (i : joint_idx) :
     (deck_step i).1 = i.1 ∧ (raise i).1 = i.1 + 1 := ⟨rfl, rfl⟩
 
-/-- Iterar la dinámica sigue conmutando con la simetría. -/
+/-- Iterating the dynamics keeps commuting with the symmetry. -/
 def raise_iter : Nat → joint_idx → joint_idx
   | 0,     i => i
   | n + 1, i => raise (raise_iter n i)
@@ -46101,29 +46101,29 @@ theorem raise_iter_deck_commute :
 
 /-! ## 2.  The six types, and that dynamics preserves them -/
 
-/-- «`f` es de tipo `χ_k`»: bajo un paso de cubierta, `f` gana `k` en el
-    exponente.  En escritura compleja, `f ∘ D = ζ₆^k · f`. -/
+/-- «`f` is of type `χ_k`»: under a deck step, `f` gains `k` in the
+    exponent.  In complex notation, `f ∘ D = ζ₆^k · f`. -/
 def is_isotypic (k : Nat) (f : joint_idx → Nat) : Prop :=
   ∀ i : joint_idx, f (deck_step i) = (f i + k) % 6
 
-/-- **[P] EL TIPO ESTÁ DETERMINADO.**  Una misma `f` no puede ser de dos
-    tipos distintos: los seis bloques son disjuntos. -/
+/-- **[P] THE TYPE IS DETERMINED.**  One and the same `f` cannot be of two
+    distinct types: the six blocks are disjoint. -/
 theorem isotypic_type_is_unique (k k' : Nat) (hk : k < 6) (hk' : k' < 6)
     (f : joint_idx → Nat) (h : is_isotypic k f) (h' : is_isotypic k' f) :
     k = k' := by
   have e := (h (0, Colour.c0, Orient.pos)).symm.trans (h' (0, Colour.c0, Orient.pos))
   omega
 
-/-- **[P] EL TEOREMA.  LA DINÁMICA PRESERVA CADA BLOQUE ISOTÍPICO.**
+/-- **[P] THE THEOREM.  THE DYNAMICS PRESERVES EACH ISOTYPIC BLOCK.**
 
-    Si `f` es de tipo `χ_k`, entonces `f ∘ R` también lo es.  La prueba es
-    la conmutación y nada más:
+    If `f` is of type `χ_k`, then `f ∘ R` is too.  The proof is
+    the commutation and nothing more:
 
         (f∘R)(D i) = f(R(D i)) = f(D(R i)) = f(R i) + k = (f∘R)(i) + k.
 
-    Luego las seis componentes no son sólo un reparto estático del espacio:
-    son **subespacios invariantes de la evolución**.  La transformada de
-    `μ₆` diagonaliza la dinámica por bloques. -/
+    Hence the six components are not merely a static partition of the space:
+    they are **invariant subspaces of the evolution**.  The transform of
+    `μ₆` diagonalizes the dynamics by blocks. -/
 theorem isotypic_invariant_under_dynamics (k : Nat) (f : joint_idx → Nat)
     (hf : is_isotypic k f) : is_isotypic k (fun i => f (raise i)) := by
   intro i
@@ -46131,7 +46131,7 @@ theorem isotypic_invariant_under_dynamics (k : Nat) (f : joint_idx → Nat)
   rw [raise_deck_commute]
   exact hf (raise i)
 
-/-- **[P] Y BAJO LA DINÁMICA ITERADA.** -/
+/-- **[P] AND UNDER THE ITERATED DYNAMICS.** -/
 theorem isotypic_invariant_under_iterated_dynamics
     (k n : Nat) (f : joint_idx → Nat) (hf : is_isotypic k f) :
     is_isotypic k (fun i => f (raise_iter n i)) := by
@@ -46142,9 +46142,9 @@ theorem isotypic_invariant_under_iterated_dynamics
 
 /-! ## 3.  The block `k = 0` is exactly the classical one -/
 
-/-- **[P] TIPO `χ₀` ES INVARIANCIA DE CUBIERTA.**  Para observables con
-    valores en el rango de la fibra, ser de tipo `0` es ser invariante bajo
-    el paso de cubierta. -/
+/-- **[P] TYPE `χ₀` IS DECK INVARIANCE.**  For observables with
+    values in the range of the fibre, being of type `0` is being invariant under
+    the deck step. -/
 theorem type_zero_is_deck_invariant (f : joint_idx → Nat)
     (hrange : ∀ i, f i < 6) (hf : is_isotypic 0 f) :
     ∀ i, f (deck_step i) = f i := by
@@ -46155,17 +46155,17 @@ theorem type_zero_is_deck_invariant (f : joint_idx → Nat)
     omega
   omega
 
-/-- **[P] LUEGO EL BLOQUE `k = 0` ES FUNCIÓN DEL NIVEL SOLA.**  Composición
-    con `deck_invariant_is_level_function` del kernel: el bloque trivial es
-    exactamente la clase de observables de Fourier. -/
+/-- **[P] HENCE THE BLOCK `k = 0` IS A FUNCTION OF THE LEVEL ALONE.**  Composition
+    with `deck_invariant_is_level_function` of the kernel: the trivial block is
+    exactly the class of Fourier observables. -/
 theorem type_zero_is_a_level_function (f : joint_idx → Nat)
     (hrange : ∀ i, f i < 6) (hf : is_isotypic 0 f)
     (i j : joint_idx) (hij : i.1 = j.1) : f i = f j :=
   deck_invariant_is_level_function f (type_zero_is_deck_invariant f hrange hf) i j hij
 
-/-- **[P] Y LOS OTROS CINCO NO LO SON.**  Un observable de tipo `k ≠ 0` con
-    valores en el rango de la fibra NO es invariante de cubierta: el paso
-    lo mueve. -/
+/-- **[P] AND THE OTHER FIVE ARE NOT.**  An observable of type `k ≠ 0` with
+    values in the range of the fibre is NOT deck-invariant: the step
+    moves it. -/
 theorem nonzero_type_is_not_deck_invariant (k : Nat) (hk0 : 0 < k) (hk : k < 6)
     (f : joint_idx → Nat) (hrange : ∀ i, f i < 6) (hf : is_isotypic k f) :
     ∃ i, f (deck_step i) ≠ f i := by
@@ -46176,22 +46176,22 @@ theorem nonzero_type_is_not_deck_invariant (k : Nat) (hk0 : 0 < k) (hk : k < 6)
 
 /-! ## 4.  The conjunction: dynamic D1′ -/
 
-/-- **[P⊕] D1′, PARTE DINÁMICA.**
+/-- **[P⊕] D1′, DYNAMICAL PART.**
 
-    (a) simetría y dinámica conmutan, y no vacuamente —hacen cosas
-        distintas al nivel—;
-    (b) por tanto cada bloque isotípico es invariante bajo la dinámica, y
-        bajo la dinámica iterada;
-    (c) el tipo es único, luego los seis bloques son disjuntos;
-    (d) el bloque `k = 0` es exactamente la clase de Fourier —invariante de
-        cubierta, luego función del nivel— y
-    (e) ningún otro bloque lo es.
+    (a) symmetry and dynamics commute, and not vacuously —they do
+        different things at the level—;
+    (b) therefore each isotypic block is invariant under the dynamics, and
+        under the iterated dynamics;
+    (c) the type is unique, hence the six blocks are disjoint;
+    (d) the block `k = 0` is exactly the Fourier class —deck-invariant, hence
+        a function of the level— and
+    (e) no other block is.
 
-    **La transformada de `μ₆` no sólo separa la fibra: bloquea-diagonaliza
-    la evolución, y Fourier clásico es uno de los seis bloques.**
+    **The transform of `μ₆` not only separates the fibre: it block-diagonalizes
+    the evolution, and classical Fourier is one of the six blocks.**
 
-    ALCANCE: esto es sobre subespacios invariantes. No dice nada sobre el
-    espectro del operador de transferencia, que sigue fuera del paper. -/
+    SCOPE: this is about invariant subspaces.  It says nothing about the
+    spectrum of the transfer operator, which remains outside the paper. -/
 theorem D1prime_dynamical (k : Nat) (hk0 : 0 < k) (hk : k < 6)
     (f g : joint_idx → Nat)
     (hrange : ∀ i, f i < 6) (hgrange : ∀ i, g i < 6)
@@ -46211,14 +46211,14 @@ theorem D1prime_dynamical (k : Nat) (hk0 : 0 < k) (hk : k < 6)
 
 
 /- =====================================================================
-   BLOQUE 7 de 16 - PCF_eisenstein_dft
-   Z[w], ortogonalidad, inversion
+   BLOCK 7 of 16 - PCF_eisenstein_dft
+   Z[w], orthogonality, inversion
    ===================================================================== -/
 
 
-/-! ## 1.  El anillo `ℤ[ω]` -/
+/-! ## 1.  The ring `ℤ[ω]` -/
 
-/-- `a + b·ω` con `ω² = −1 − ω`, es decir `ω = e^{2πi/3}`. -/
+/-- `a + b·ω` with `ω² = −1 − ω`, that is, `ω = e^{2πi/3}`. -/
 structure Eis where
   a : Int
   b : Int
@@ -46268,60 +46268,60 @@ theorem mul_comm (x y : Eis) : mul x y = mul y x := by
 theorem mul_one (x : Eis) : mul x one = x := by
   simp [mul, one]
 
-/-- La conjugación es una involución. -/
+/-- Conjugation is an involution. -/
 theorem conj_conj (x : Eis) : conj (conj x) = x := by
   simp [conj]
 
-/-- `ω³ = 1`: `ω` es raíz cúbica primitiva de la unidad. -/
+/-- `ω³ = 1`: `ω` is a primitive cube root of unity. -/
 theorem w_cubed : mul (mul w w) w = one := by decide
 theorem w_order_three : w ≠ one ∧ mul w w ≠ one := by decide
 
 end Eis
 
-/-! ## 2.  `ζ₆ = 1 + ω` y los seis caracteres -/
+/-! ## 2.  `ζ₆ = 1 + ω` and the six characters -/
 
-/-- `ζ₆ = −ω² = 1 + ω = e^{iπ/3}`, el generador de `μ₆`. -/
+/-- `ζ₆ = −ω² = 1 + ω = e^{iπ/3}`, the generator of `μ₆`. -/
 def z6 : Eis := ⟨1, 1⟩
 
 def epow : Nat → Eis
   | 0     => Eis.one
   | n + 1 => Eis.mul (epow n) z6
 
-/-- **[P] `ζ₆` TIENE ORDEN EXACTAMENTE 6.**  Es el generador de
-    `μ₆ = ℤ[ω]ˣ`, el grupo de cubierta. -/
+/-- **[P] `ζ₆` HAS ORDER EXACTLY 6.**  It is the generator of
+    `μ₆ = ℤ[ω]ˣ`, the covering group. -/
 theorem z6_order_six :
     epow 6 = Eis.one ∧
     epow 1 ≠ Eis.one ∧ epow 2 ≠ Eis.one ∧ epow 3 ≠ Eis.one ∧
     epow 4 ≠ Eis.one ∧ epow 5 ≠ Eis.one := by decide
 
-/-- **[P] Y `ζ₆ = −ω²`, o sea `ζ₆` vive en el mismo anillo. -/
+/-- **[P] AND `ζ₆ = −ω²`, that is, `ζ₆` lives in the same ring. -/
 theorem z6_is_minus_w_squared : z6 = Eis.neg (Eis.mul Eis.w Eis.w) := by decide
 
-/-- El carácter `k`-ésimo, evaluado en el punto `n` de la fibra:
+/-- The `k`-th character, evaluated at the point `n` of the fibre:
     `χ_k(n) = ζ₆^{kn}`. -/
 def chi (k n : Nat) : Eis := epow ((k * n) % 6)
 
-/-- **[P] `χ₀ ≡ 1`: el carácter trivial.** -/
+/-- **[P] `χ₀ ≡ 1`: the trivial character.** -/
 theorem chi_zero_is_one : ∀ n ∈ [0,1,2,3,4,5], chi 0 n = Eis.one := by decide
 
-/-- **[P] Y `χ₁` GENERA: sus valores son las seis unidades, distintas. -/
+/-- **[P] AND `χ₁` GENERATES: its values are the six units, distinct. -/
 theorem chi_one_is_faithful :
     chi 1 0 ≠ chi 1 1 ∧ chi 1 1 ≠ chi 1 2 ∧ chi 1 2 ≠ chi 1 3 ∧
     chi 1 3 ≠ chi 1 4 ∧ chi 1 4 ≠ chi 1 5 ∧ chi 1 5 ≠ chi 1 0 := by decide
 
-/-! ## 3.  Ortogonalidad: las 36 entradas -/
+/-! ## 3.  Orthogonality: the 36 entries -/
 
-/-- `Σ_{n<6} x n`, escrita sin `Finset`. -/
+/-- `Σ_{n<6} x n`, written without `Finset`. -/
 def sum6 (f : Nat → Eis) : Eis :=
   Eis.add (Eis.add (Eis.add (Eis.add (Eis.add (f 0) (f 1)) (f 2)) (f 3)) (f 4)) (f 5)
 
-/-- **[P] LA RELACIÓN DE ORTOGONALIDAD.**
+/-- **[P] THE ORTHOGONALITY RELATION.**
 
-        `Σₙ χₖ(n)·conj(χₗ(n))  =  6`  si `k = l`,  `0` si no.
+        `Σₙ χₖ(n)·conj(χₗ(n))  =  6`  if `k = l`,  `0` otherwise.
 
-    Las 36 entradas, verificadas.  Ésta es la única propiedad que una
-    transformada de Fourier finita necesita: de ella sale la inversión, y
-    de la inversión todo lo demás. -/
+    The 36 entries, verified.  This is the only property a
+    finite Fourier transform needs: from it comes the inversion, and
+    from the inversion everything else. -/
 theorem orthogonality :
     ∀ k ∈ [0,1,2,3,4,5], ∀ l ∈ [0,1,2,3,4,5],
       sum6 (fun n => Eis.mul (chi k n) (Eis.conj (chi l n)))
@@ -46330,23 +46330,23 @@ theorem orthogonality :
 
 /-! ## 4.  Analysis, synthesis, inversion -/
 
-/-- **ANÁLISIS.**  `f̂(k) = Σₙ f(n)·conj(χ_k(n))`. -/
+/-- **ANALYSIS.**  `f̂(k) = Σₙ f(n)·conj(χ_k(n))`. -/
 def analysis (f : Nat → Eis) (k : Nat) : Eis :=
   sum6 (fun n => Eis.mul (f n) (Eis.conj (chi k n)))
 
-/-- **SÍNTESIS.**  `(Ǧ)(n) = Σ_k g(k)·χ_k(n)`. -/
+/-- **SYNTHESIS.**  `(Ǧ)(n) = Σ_k g(k)·χ_k(n)`. -/
 def synthesis (g : Nat → Eis) (n : Nat) : Eis :=
   sum6 (fun k => Eis.mul (g k) (chi k n))
 
-/-- **[P] LA INVERSIÓN.  `síntesis ∘ análisis = 6 · id` sobre la fibra.**
+/-- **[P] THE INVERSION.  `synthesis ∘ analysis = 6 · id` on the fibre.**
 
-    Para toda `f` y cada uno de los seis puntos.  Sin división: `ℤ[ω]` es
-    libre de torsión, luego `6·x = 6·y ⟹ x = y` y la reconstrucción es
-    exacta.
+    For every `f` and each of the six points.  Without division: `ℤ[ω]` is
+    torsion-free, hence `6·x = 6·y ⟹ x = y` and the reconstruction is
+    exact.
 
-    **Con esto la transformada está completa: analiza, sintetiza y
-    reconstruye, y todo con coeficientes en el anillo del propio
-    objeto.** -/
+    **With this the transform is complete: it analyzes, synthesizes and
+    reconstructs, all with coefficients in the ring of the object
+    itself.** -/
 theorem inversion (f : Nat → Eis) (n : Nat) (hn : n < 6) :
     synthesis (analysis f) n = Eis.smul 6 (f n) := by
   match n, hn with
@@ -46376,7 +46376,7 @@ theorem inversion (f : Nat → Eis) (n : Nat) (hn : n < 6) :
       refine ⟨?_, ?_⟩ <;> omega
   | m + 6, h => exact absurd h (by omega)
 
-/-- **[P] Y LA TORSIÓN NO ESTORBA: `6·x = 6·y ⟹ x = y`.** -/
+/-- **[P] AND THE TORSION DOES NOT OBSTRUCT: `6·x = 6·y ⟹ x = y`.** -/
 theorem smul_six_injective (x y : Eis) (h : Eis.smul 6 x = Eis.smul 6 y) : x = y := by
   obtain ⟨xa, xb⟩ := x
   obtain ⟨ya, yb⟩ := y
@@ -46384,20 +46384,20 @@ theorem smul_six_injective (x y : Eis) (h : Eis.smul 6 x = Eis.smul 6 y) : x = y
   simp only [Eis.mk.injEq]
   refine ⟨?_, ?_⟩ <;> omega
 
-/-! ## 5.  Lo que esto da, junto -/
+/-! ## 5.  What this gives, together -/
 
-/-- **[P⊕] LA TRANSFORMADA FINITA, COMPLETA.**
+/-- **[P⊕] THE FINITE TRANSFORM, COMPLETE.**
 
-    (a) `ζ₆` tiene orden 6 y genera `μ₆ = ℤ[ω]ˣ`, el grupo de cubierta;
-    (b) los seis caracteres son ortogonales, `Σ χₖ conj(χₗ) = 6δₖₗ`;
-    (c) análisis y síntesis se componen a `6·id`;
-    (d) y `6·` es inyectiva, luego la reconstrucción es exacta.
+    (a) `ζ₆` has order 6 and generates `μ₆ = ℤ[ω]ˣ`, the covering group;
+    (b) the six characters are orthogonal, `Σ χₖ conj(χₗ) = 6δₖₗ`;
+    (c) analysis and synthesis compose to `6·id`;
+    (d) and `6·` is injective, hence the reconstruction is exact.
 
-    Eso es una transformada de Fourier finita en el sentido completo de la
-    palabra: operador de análisis, operador de síntesis, fórmula de
-    inversión.  **Ejecutable**, porque `analysis` y `synthesis` son
-    funciones computables, y **verificada**, porque (b), (c) y (d) son
-    teoremas y no comprobaciones numéricas. -/
+    That is a finite Fourier transform in the full sense of the
+    word: analysis operator, synthesis operator, inversion formula.
+    **Executable**, because `analysis` and `synthesis` are
+    computable functions, and **verified**, because (b), (c) and (d) are
+    theorems and not numerical checks. -/
 theorem the_transform_is_complete (f : Nat → Eis) :
     (epow 6 = Eis.one ∧ epow 3 ≠ Eis.one ∧ epow 2 ≠ Eis.one) ∧
     (sum6 (fun n => Eis.mul (chi 1 n) (Eis.conj (chi 1 n))) = Eis.smul 6 Eis.one) ∧
@@ -46410,25 +46410,25 @@ theorem the_transform_is_complete (f : Nat → Eis) :
 
 
 /- =====================================================================
-   BLOQUE 8 de 16 - PCF_joint_realisation
-   la realizacion conjunta, inyectiva
+   BLOCK 8 of 16 - PCF_joint_realisation
+   the joint realisation, injective
    ===================================================================== -/
 
 
 /-! ## 1.  A concrete realisation -/
 
-/-- El nivel, como su propio índice. -/
+/-- The level, as its own index. -/
 def real_e (s : Nat) : Nat := s
 
-/-- El color, por el exponente de `φ̄` en `𝔽₄ˣ`. -/
+/-- The colour, through the exponent of `φ̄` in `𝔽₄ˣ`. -/
 def realC : Colour → Nat
   | .c0 => 0 | .c1 => 1 | .c2 => 2
 
-/-- La orientación, por el signo. -/
+/-- The orientation, through the sign. -/
 def real_o : Orient → Nat
   | .pos => 0 | .neg => 1
 
-/-! ## 2.  Los tres espectros son inyectivos -/
+/-! ## 2.  The three spectra are injective -/
 
 theorem real_e_inj : ∀ a b : Nat, real_e a = real_e b → a = b := by
   intro a b h; exact h
@@ -46439,9 +46439,9 @@ theorem real_c_inj : ∀ a b : Colour, realC a = realC b → a = b := by
 theorem real_o_inj : ∀ a b : Orient, real_o a = real_o b → a = b := by
   intro a b; cases a <;> cases b <;> (intro h; first | rfl | (revert h; decide))
 
-/-- **[P] LA REALIZACIÓN EXISTE.**  Hay tres funciones, una por coordenada,
-    cada una inyectiva sobre la suya.  Eso es exactamente la hipótesis que
-    `joint_separates` pedía. -/
+/-- **[P] THE REALISATION EXISTS.**  There are three functions, one per coordinate,
+    each injective on its own.  That is exactly the hypothesis that
+    `joint_separates` asked for. -/
 theorem joint_realisation_exists :
     ∃ (E : Nat → Nat) (C : Colour → Nat) (O : Orient → Nat),
       (∀ a b : Nat, E a = E b → a = b) ∧
@@ -46451,21 +46451,21 @@ theorem joint_realisation_exists :
 
 /-! ## 3.  And with it the separation stops being conditional -/
 
-/-- **[P] SEPARACIÓN INCONDICIONAL.**  Sobre la realización exhibida, el
-    valor conjunto de los tres observables determina el índice.  Sin
-    hipótesis.
+/-- **[P] UNCONDITIONAL SEPARATION.**  On the exhibited realisation, the
+    joint value of the three observables determines the index.  Without
+    hypothesis.
 
-    `thm:ccso` del paper decía «si admiten una realización conjunta con los
-    espectros enunciados, entonces separan».  Aquí la realización está
-    dada, luego el antecedente está descargado. -/
+    `thm:ccso` of the paper said «if they admit a joint realisation with the
+    stated spectra, then they separate».  Here the realisation is
+    given, hence the antecedent is discharged. -/
 theorem ccso_unconditional (i j : joint_idx)
     (h1 : sym_h real_e i = sym_h real_e j)
     (h2 : sym_c realC i = sym_c realC j)
     (h3 : sym_o real_o i = sym_o real_o j) : i = j :=
   joint_separates real_e realC real_o real_e_inj real_c_inj real_o_inj i j h1 h2 h3
 
-/-- **[P] Y NO ES DEGENERADA: EL NIVEL SOLO NO BASTA.**  Dos índices
-    distintos sobre el mismo nivel tienen el mismo valor de `H`. -/
+/-- **[P] AND IT IS NOT DEGENERATE: THE LEVEL ALONE IS NOT ENOUGH.**  Two distinct
+    indices over the same level have the same value of `H`. -/
 theorem level_alone_still_insufficient :
     sym_h real_e (0, Colour.c0, Orient.pos) = sym_h real_e (0, Colour.c1, Orient.pos) ∧
     (0, Colour.c0, Orient.pos) ≠ ((0, Colour.c1, Orient.pos) : joint_idx) := by
@@ -46473,10 +46473,10 @@ theorem level_alone_still_insufficient :
   intro h
   exact absurd (congrArg (fun x : joint_idx => x.2.1) h) (by decide)
 
-/-- **[P] LOS TRES SON GENUINAMENTE DISTINTOS.**  Cada uno cambia donde los
-    otros no: el nivel cambia bajo el paso de torre y no bajo el de
-    cubierta; el color cambia bajo el paso de cubierta; la orientación
-    también, y con periodo distinto. -/
+/-- **[P] THE THREE ARE GENUINELY DISTINCT.**  Each one changes where the
+    others do not: the level changes under the tower step and not under the
+    deck step; the colour changes under the deck step; the orientation
+    too, and with a different period. -/
 theorem the_three_are_independent :
     sym_h real_e (raise (0, Colour.c0, Orient.pos))
       ≠ sym_h real_e ((0, Colour.c0, Orient.pos) : joint_idx) ∧
@@ -46490,18 +46490,18 @@ theorem the_three_are_independent :
 
 /-! ## 4.  The conjunction -/
 
-/-- **[P⊕] `thm:ccso`, INCONDICIONAL.**
+/-- **[P⊕] `thm:ccso`, UNCONDITIONAL.**
 
-    (a) existe una realización con los tres espectros inyectivos;
-    (b) sobre ella la terna separa el índice conjunto, sin hipótesis;
-    (c) el nivel solo sigue sin bastar —la degeneración de orden seis
-        persiste—;
-    (d) y los tres observables son independientes: cada uno se mueve donde
-        los otros no.
+    (a) there exists a realisation with the three spectra injective;
+    (b) on it the triple separates the joint index, without hypothesis;
+    (c) the level alone remains insufficient —the degeneration of order six
+        persists—;
+    (d) and the three observables are independent: each one moves where
+        the others do not.
 
-    Lo único que queda fuera es si los autovalores de esta realización son
-    los que el corpus acompañante enuncia para sus operadores.  Eso es una
-    comparación entre trabajos, no un hueco de éste. -/
+    The only thing left out is whether the eigenvalues of this realisation are
+    those that the accompanying corpus states for its operators.  That is a
+    comparison between works, not a gap in this one. -/
 theorem ccso_is_now_unconditional :
     (∃ (E : Nat → Nat) (C : Colour → Nat) (O : Orient → Nat),
       (∀ a b : Nat, E a = E b → a = b) ∧
@@ -46520,29 +46520,29 @@ theorem ccso_is_now_unconditional :
 
 
 /- =====================================================================
-   BLOQUE 9 de 16 - PCF_not_absorbable
+   BLOCK 9 of 16 - PCF_not_absorbable
    Hom(mu6, Z) = 0
    ===================================================================== -/
 
 
-/-! ## 1.  Un homomorfismo del grupo de cubierta al grupo de niveles -/
+/-! ## 1.  A homomorphism from the deck group to the level group -/
 
-/-- «`f` es un homomorfismo `μ₆ → ℤ`», escrito por exponentes: la fibra suma
-    mod 6, el nivel suma en `ℤ`. -/
+/-- «`f` is a homomorphism `μ₆ → ℤ`», written by exponents: the fibre adds
+    mod 6, the level adds in `ℤ`. -/
 def is_level_hom (f : Nat → Int) : Prop :=
   ∀ a b : Nat, f ((a + b) % 6) = f a + f b
 
-/-- **[P] MANDA EL NEUTRO AL NEUTRO.** -/
+/-- **[P] IT SENDS THE NEUTRAL TO THE NEUTRAL.** -/
 theorem level_hom_at_zero (f : Nat → Int) (h : is_level_hom f) : f 0 = 0 := by
   have h0 : f 0 = f 0 + f 0 := h 0 0
   omega
 
-/-- **[P] Hom(μ₆, ℤ) = 0.**  Todo homomorfismo del grupo de cubierta al grupo
-    de niveles es idénticamente cero.
+/-- **[P] Hom(μ₆, ℤ) = 0.**  Every homomorphism from the deck group to the
+    group of levels is identically zero.
 
-    La razón es la de siempre y no se puede esquivar: seis pasos de cubierta
-    vuelven al origen, luego `6·f(1) = f(0) = 0` en `ℤ`, luego `f(1) = 0`
-    porque `ℤ` no tiene torsión, luego todo `f(n) = n·f(1) = 0`. -/
+    The reason is the usual one and cannot be avoided: six deck steps
+    return to the origin, hence `6·f(1) = f(0) = 0` in `ℤ`, hence `f(1) = 0`
+    because `ℤ` is torsion-free, hence every `f(n) = n·f(1) = 0`. -/
 theorem level_hom_trivial (f : Nat → Int) (h : is_level_hom f) :
     f 0 = 0 ∧ f 1 = 0 ∧ f 2 = 0 ∧ f 3 = 0 ∧ f 4 = 0 ∧ f 5 = 0 := by
   have h0 : f 0 = f 0 + f 0 := h 0 0
@@ -46553,11 +46553,11 @@ theorem level_hom_trivial (f : Nat → Int) (h : is_level_hom f) :
   have h6 : f 0 = f 5 + f 1 := h 5 1
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> omega
 
-/-! ## 2.  Luego ninguno es fiel -/
+/-! ## 2.  Hence none is faithful -/
 
-/-- **[P] NINGÚN HOMOMORFISMO AL NIVEL ES INYECTIVO.**  Dos puntos distintos
-    de la fibra reciben siempre el mismo valor.  «Absorber `μ₆` en el nivel»
-    es exactamente pedir un homomorfismo inyectivo, y no existe. -/
+/-- **[P] NO HOMOMORPHISM TO THE LEVEL IS INJECTIVE.**  Two distinct points
+    of the fibre always receive the same value.  «Absorbing `μ₆` into the level»
+    is exactly asking for an injective homomorphism, and none exists. -/
 theorem no_faithful_level_hom (f : Nat → Int) (h : is_level_hom f) :
     ¬ (∀ a b : Nat, a < 6 → b < 6 → f a = f b → a = b) := by
   intro hinj
@@ -46567,7 +46567,7 @@ theorem no_faithful_level_hom (f : Nat → Int) (h : is_level_hom f) :
     omega
   exact absurd (hinj 1 0 (by decide) (by decide) e) (by decide)
 
-/-- **[P] TODO HOMOMORFISMO AL NIVEL SE ANULA EN LA FIBRA ENTERA.** -/
+/-- **[P] EVERY HOMOMORPHISM TO THE LEVEL VANISHES ON THE WHOLE FIBRE.** -/
 theorem level_hom_vanishes (f : Nat → Int) (h : is_level_hom f) :
     ∀ a : Nat, a < 6 → f a = 0 := by
   intro a ha
@@ -46581,8 +46581,8 @@ theorem level_hom_vanishes (f : Nat → Int) (h : is_level_hom f) :
   | 5, _ => exact e5
   | (n + 6), hn => exact absurd hn (by omega)
 
-/-- **[P] Y LA DEGENERACIÓN ES TOTAL, NO PARCIAL.**  No es que colapsen dos
-    puntos: los seis reciben el mismo valor. -/
+/-- **[P] AND THE DEGENERATION IS TOTAL, NOT PARTIAL.**  It is not that two
+    points collapse: the six receive the same value. -/
 theorem level_hom_collapses_the_whole_fibre (f : Nat → Int) (h : is_level_hom f) :
     ∀ a b : Nat, a < 6 → b < 6 → f a = f b := by
   intro a b ha hb
@@ -46590,12 +46590,12 @@ theorem level_hom_collapses_the_whole_fibre (f : Nat → Int) (h : is_level_hom 
 
 /-! ## 3.  The contrast: what the level cannot, the dual can -/
 
-/-- **[P] EL DUAL NO ES UN NIVEL.**  `χ₁` separa la fibra
-    (`dual_separates_the_fibre`), luego no es un homomorfismo al nivel: si lo
-    fuera, sería trivial por `level_hom_trivial` y no separaría nada.
+/-- **[P] THE DUAL IS NOT A LEVEL.**  `χ₁` separates the fibre
+    (`dual_separates_the_fibre`), hence it is not a homomorphism to the level: if it
+    were, it would be trivial by `level_hom_trivial` and would separate nothing.
 
-    Ésta es la diferencia con el caso absorbible: la fibra se puede leer, pero
-    no con un carácter del grupo de niveles. -/
+    This is the difference with the absorbable case: the fibre can be read, but
+    not with a character of the level group. -/
 theorem the_separating_character_is_not_a_level_hom :
     ¬ ∃ f : Nat → Int, is_level_hom f ∧
         (∀ a b : Nat, a < 6 → b < 6 → a ≠ b → f a ≠ f b) := by
@@ -46604,24 +46604,24 @@ theorem the_separating_character_is_not_a_level_hom :
   exact hsep 0 1 (by decide) (by decide) (by decide)
     (level_hom_collapses_the_whole_fibre f hhom 0 1 (by decide) (by decide))
 
-/-- **[P] EL NIVEL ES CIEGO POR CONSTRUCCIÓN, NO POR ELECCIÓN.**  El paso de
-    cubierta preserva el nivel; luego cualquier observable escrito sobre el
-    nivel es constante en la órbita, y la órbita es toda la fibra. -/
+/-- **[P] THE LEVEL IS BLIND BY CONSTRUCTION, NOT BY CHOICE.**  The deck
+    step preserves the level; hence any observable written over the
+    level is constant on the orbit, and the orbit is the whole fibre. -/
 theorem deck_step_preserves_the_level (i : joint_idx) : (deck_step i).1 = i.1 := rfl
 
 /-! ## 4.  The conjunction -/
 
-/-- **[P⊕] μ₆ NO ES ABSORBIBLE EN EL NIVEL.**
+/-- **[P⊕] μ₆ IS NOT ABSORBABLE INTO THE LEVEL.**
 
-    (a) `Hom(μ₆, ℤ) = 0`: todo homomorfismo del grupo de cubierta al grupo de
-        niveles es trivial —`ℤ` no tiene torsión, `μ₆` es toda torsión—;
-    (b) luego ninguno es inyectivo, y de hecho colapsa los seis puntos;
-    (c) luego no hay carácter del grupo de niveles que separe la fibra;
-    (d) pero `μ̂₆` sí la separa.
+    (a) `Hom(μ₆, ℤ) = 0`: every homomorphism from the deck group to the group of
+        levels is trivial —`ℤ` is torsion-free, `μ₆` is all torsion—;
+    (b) hence none is injective, and it in fact collapses the six points;
+    (c) hence there is no character of the level group that separates the fibre;
+    (d) but `μ̂₆` does separate it.
 
-    La información de la fibra existe y es legible; lo que no se puede es
-    codificarla en el nivel.  Ésa es la diferencia precisa con un esquema en
-    que el factor finito se absorbe en el espacio interno. -/
+    The information of the fibre exists and is readable; what cannot be done is
+    encoding it in the level.  That is the precise difference with a scheme in
+    which the finite factor is absorbed into the internal space. -/
 theorem mu6_is_not_absorbable_into_the_level :
     (∀ f : Nat → Int, is_level_hom f →
       f 0 = 0 ∧ f 1 = 0 ∧ f 2 = 0 ∧ f 3 = 0 ∧ f 4 = 0 ∧ f 5 = 0) ∧
@@ -46636,8 +46636,8 @@ theorem mu6_is_not_absorbable_into_the_level :
 
 
 /- =====================================================================
-   BLOQUE 10 de 16 - PCF_one_form
-   una forma norma, dos evaluaciones
+   BLOCK 10 of 16 - PCF_one_form
+   a norm form, two evaluations
    ===================================================================== -/
 
 
@@ -46652,21 +46652,21 @@ theorem norm_form_mul_neg_snd (a b : Int) :
   rw [h1, h2]
   omega
 
-/-- **[P] LA IRRACIONALIDAD DE φ ES UN VALOR DE LA FORMA.**  «Ningún `m/f`
-    resuelve `x² = x + 1`» es exactamente «`N(m, −f) ≠ 0` para `f > 0`».
-    No es una analogía: es la misma expresión. -/
+/-- **[P] THE IRRATIONALITY OF φ IS A VALUE OF THE FORM.**  «No `m/f`
+    solves `x² = x + 1`» is exactly «`N(m, −f) ≠ 0` for `f > 0`».
+    It is not an analogy: it is the same expression. -/
 theorem irrationality_is_the_form_at_neg (m f : Nat) (hf : 0 < f) :
     norm_form_mul (m : Int) (-(f : Int)) ≠ 0 := by
   intro h
   rcases norm_form_mul_eq_zero h with ⟨_, h2⟩
   omega
 
-/-- **[P] Y SE RECUPERA EL ENUNCIADO EN ℕ DESDE LA FORMA.**  La ida y la
-    vuelta entre las dos escrituras, sin pasar por el descenso otra vez.
+/-- **[P] AND THE STATEMENT IN ℕ IS RECOVERED FROM THE FORM.**  The forward and
+    backward directions between the two spellings, without going through the descent again.
 
-    (Presentación, no prueba independiente: `norm_form_mul_eq_zero` usa
-    `no_golden_rational` por dentro.  El hecho único sigue siendo el descenso
-    en ℕ; lo demás es transporte.) -/
+    (Presentation, not an independent proof: `norm_form_mul_eq_zero` uses
+    `no_golden_rational` inside.  The single fact remains the descent
+    in ℕ; the rest is transport.) -/
 theorem golden_from_the_form (m f : Nat) (hf : 0 < f) :
     m * m ≠ m * f + f * f := by
   intro h
@@ -46679,20 +46679,20 @@ theorem golden_from_the_form (m f : Nat) (hf : 0 < f) :
 
 /-! ## 2.  The form, in the aperiodicity argument -/
 
-/-- **[P] EL DETERMINANTE QUE DECIDE LA PERIODICIDAD ES LA MISMA FORMA.**
-    `det(Mⁿ − I) = N(qₙ − 1, pₙ)`.  (Es `det_npow_sub_one`; se reexpone aquí
-    porque es la segunda evaluación.) -/
+/-- **[P] THE DETERMINANT THAT DECIDES PERIODICITY IS THE SAME FORM.**
+    `det(Mⁿ − I) = N(qₙ − 1, pₙ)`.  (It is `det_npow_sub_one`; re-exposed here
+    because it is the second evaluation.) -/
 theorem aperiodicity_is_the_form_at_coef (n : Nat) :
     Mat2.det (Mat2.sub (Mat2.npow M n) Mat2.one)
       = norm_form_mul ((coef n).2 - 1) (coef n).1 :=
   det_npow_sub_one n
 
-/-- **[P] LA VUELTA, CON CONTENIDO.**  Si alguna frecuencia no nula fuera
-    periódica, la forma tendría un cero no trivial.
+/-- **[P] THE CONVERSE, WITH CONTENT.**  If some non-zero frequency were
+    periodic, the form would have a non-trivial zero.
 
-    Esto es lo que faltaba para que el nombre `blindness_is_irrationality`
-    diga algo: no la implicación entre dos teoremas —que es vacía— sino la
-    construcción bajo hipótesis. -/
+    This is what was missing for the name `blindness_is_irrationality`
+    to say something: not the implication between two theorems —which is vacuous— but the
+    construction under hypothesis. -/
 theorem a_periodic_frequency_would_zero_the_form
     (n : Nat) (hn : 0 < n) (v : Zphi) (hv : v ≠ (0, 0))
     (h : act (Mat2.npow M n) v = v) :
@@ -46716,26 +46716,26 @@ theorem a_periodic_frequency_would_zero_the_form
 
 /-! ## 3.  The single fact -/
 
-/-- **[P⊕] UN SOLO HECHO, DOS EVALUACIONES.**
+/-- **[P⊕] A SINGLE FACT, TWO EVALUATIONS.**
 
-    (a) `N(m, −f) = m² − m·f − f²`: la forma en el argumento racional;
-    (b) `N(m, −f) ≠ 0` para `f > 0`: eso ES la irracionalidad de φ, y de ella
-        se recupera el enunciado en ℕ;
-    (c) `det(Mⁿ − I) = N(qₙ − 1, pₙ)`: la forma en el argumento dinámico;
-    (d) si alguna frecuencia no nula fuera periódica, ese valor sería `0` con
-        `pₙ ≥ 1`, luego un cero no trivial de `N`;
-    (e) y `N` sólo representa `0` trivialmente.
+    (a) `N(m, −f) = m² − m·f − f²`: the form at the rational argument;
+    (b) `N(m, −f) ≠ 0` for `f > 0`: that IS the irrationality of φ, and from it
+        the statement in ℕ is recovered;
+    (c) `det(Mⁿ − I) = N(qₙ − 1, pₙ)`: the form at the dynamical argument;
+    (d) if some non-zero frequency were periodic, that value would be `0` with
+        `pₙ ≥ 1`, hence a non-trivial zero of `N`;
+    (e) and `N` represents `0` only trivially.
 
-    Luego la aperiodicidad de toda frecuencia y la irracionalidad de φ no son
-    dos hechos que coincidan: son **`N` evaluada en dos sitios**, y la única
-    imposibilidad de fondo es que `N` no representa `0` fuera del origen.
+    Hence the aperiodicity of every frequency and the irrationality of φ are not
+    two facts that coincide: they are **`N` evaluated at two places**, and the only
+    underlying impossibility is that `N` does not represent `0` away from the origin.
 
-    ALCANCE, y es estrecho.  Esto vale para la ceguera en el sentido de
-    `no_periodic_frequency` —ninguna frecuencia es periódica—.  **No** vale
-    para `thm:blind`, la ceguera de cubierta: ésa sale del torsor `ℤ/6` y de
-    `Hom(μ₆, ℤ) = 0` (`PCF_not_absorbable.lean`), que es torsión contra libre
-    de torsión y no usa φ para nada.  Son dos cegueras con causas distintas,
-    en dos lugares distintos del mismo anillo. -/
+    SCOPE, and it is narrow.  This holds for blindness in the sense of
+    `no_periodic_frequency` —no frequency is periodic—.  It does **not** hold
+    for `thm:blind`, the deck blindness: that one comes from the torsor `ℤ/6` and from
+    `Hom(μ₆, ℤ) = 0` (`PCF_not_absorbable.lean`), which is torsion against
+    torsion-free and does not use φ at all.  They are two blindnesses with different causes,
+    in two different places of the same ring. -/
 theorem the_one_form_two_places :
     (∀ a b : Int, norm_form_mul a (-b) = a * a - a * b - b * b) ∧
     (∀ m f : Nat, 0 < f → norm_form_mul (m : Int) (-(f : Int)) ≠ 0) ∧
@@ -46753,38 +46753,38 @@ theorem the_one_form_two_places :
 
 
 /- =====================================================================
-   BLOQUE 11 de 16 - PCF_minimal_prime
-   que primo, y que seis es el minimo
+   BLOCK 11 of 16 - PCF_minimal_prime
+   which prime, and that six is the minimum
    ===================================================================== -/
 
 
 /-! ## 1.  Is the polynomial irreducible modulo p? -/
 
-/-- `λ² − λ − 1` evaluado en `x`, sobre ℤ. -/
+/-- `λ² − λ − 1` evaluated at `x`, over ℤ. -/
 def poly_val (x : Int) : Int := x * x - x - 1
 
-/-- ¿Tiene `λ² − λ − 1` una raíz módulo `p`?  Si no la tiene, `p` es inerte y
-    `ℤ[φ]/(p)` es el cuerpo `𝔽_{p²}`; si la tiene, el cociente no es cuerpo. -/
+/-- Does `λ² − λ − 1` have a root modulo `p`?  If it does not, `p` is inert and
+    `ℤ[φ]/(p)` is the field `𝔽_{p²}`; if it does, the quotient is not a field. -/
 def has_root_mod (p : Nat) : Bool :=
   (List.range p).any (fun x => poly_val (x : Int) % (p : Int) == 0)
 
-/-- **[P] EL 2 ES INERTE.**  (Es `golden_poly_no_root_mod2` en la forma
-    uniforme que permite comparar primos.) -/
+/-- **[P] 2 IS INERT.**  (It is `golden_poly_no_root_mod2` in the
+    uniform form that allows comparing primes.) -/
 theorem two_is_inert : has_root_mod 2 = false := by decide
 
-/-- **[P] PERO EL 3 TAMBIÉN LO ES.**  Ésta es la dependencia que faltaba
-    declarar: la inercia no singulariza al 2. -/
+/-- **[P] BUT 3 IS TOO.**  This is the dependency that was missing
+    declaring: inertia does not single out 2. -/
 theorem three_is_inert : has_root_mod 3 = false := by decide
 
-/-- **[P] Y NO TODO PRIMO ES INERTE: EL 5 RAMIFICA, EL 11 PARTE.**  Luego la
-    inercia sí es una condición sobre el primo, y el cociente es cuerpo sólo
-    para algunos.  (`λ² − λ − 1 ≡ (λ−3)² mod 5`.) -/
+/-- **[P] AND NOT EVERY PRIME IS INERT: 5 RAMIFIES, 11 SPLITS.**  Hence
+    inertia is indeed a condition on the prime, and the quotient is a field only
+    for some.  (`λ² − λ − 1 ≡ (λ−3)² mod 5`.) -/
 theorem five_and_eleven_are_not_inert :
     has_root_mod 5 = true ∧ has_root_mod 11 = true := by decide
 
 /-! ## 2.  The field `𝔽_{p²}` and the order of `φ̄` in it -/
 
-/-- `a + b·t` en `ℤ/p[t]/(t² − t − 1)`.  Multiplicación con `t² = t + 1`:
+/-- `a + b·t` in `ℤ/p[t]/(t² − t − 1)`.  Multiplication with `t² = t + 1`:
     `(a+bt)(c+dt) = (ac + bd) + (ad + bc + bd)·t`. -/
 def fmul (p : Nat) (x y : Nat × Nat) : Nat × Nat :=
   ((x.1 * y.1 + x.2 * y.2) % p,
@@ -46799,13 +46799,13 @@ def fpow (p : Nat) (x : Nat × Nat) : Nat → Nat × Nat
   | 0     => fone
   | n + 1 => fmul p (fpow p x n) x
 
-/-- **[P] EN `𝔽₄`, `φ̄` TIENE ORDEN EXACTAMENTE 3.**  El color es `ℤ/3`. -/
+/-- **[P] IN `𝔽₄`, `φ̄` HAS ORDER EXACTLY 3.**  The colour is `ℤ/3`. -/
 theorem ord_phi_bar_mod_two :
     fpow 2 phi_bar 3 = fone ∧ fpow 2 phi_bar 1 ≠ fone ∧ fpow 2 phi_bar 2 ≠ fone := by
   decide
 
-/-- **[P] EN `𝔽₉`, `φ̄` TIENE ORDEN EXACTAMENTE 8.**  Con el primo 3 el
-    «color» sería `ℤ/8`, no `ℤ/3`. -/
+/-- **[P] IN `𝔽₉`, `φ̄` HAS ORDER EXACTLY 8.**  With the prime 3 the
+    «colour» would be `ℤ/8`, not `ℤ/3`. -/
 theorem ord_phi_bar_mod_three :
     fpow 3 phi_bar 8 = fone ∧
     ((List.range 7).all (fun k => !(fpow 3 phi_bar (k + 1) == fone))) = true := by
@@ -46813,20 +46813,20 @@ theorem ord_phi_bar_mod_three :
 
 /-! ## 3.  The covering group that each prime produces -/
 
-/-- El grupo de cubierta es generado por `(φ̄ⁿ, (det M)ⁿ)`, de orden
-    `lcm(ord(φ̄), 2)`.  Escrito sin `Nat.lcm`: duplicar si el orden es impar. -/
+/-- The deck group is generated by `(φ̄ⁿ, (det M)ⁿ)`, of order
+    `lcm(ord(φ̄), 2)`.  Written without `Nat.lcm`: double if the order is odd. -/
 def deck_ord (o : Nat) : Nat := if o % 2 == 0 then o else 2 * o
 
-/-- **[P] CON EL 2 SALE 6; CON EL 3 SALDRÍA 8.** -/
+/-- **[P] WITH 2 THE RESULT IS 6; WITH 3 IT WOULD BE 8.** -/
 theorem deck_order_two_vs_three : deck_ord 3 = 6 ∧ deck_ord 8 = 8 := by decide
 
-/-- **[P] Y 6 ES EL MÍNIMO SOBRE TODO PRIMO INERTE `p ≥ 3`.**
+/-- **[P] AND 6 IS THE MINIMUM OVER EVERY INERT PRIME `p ≥ 3`.**
 
-    El orden de `φ̄` en `𝔽_{p²}ˣ` es a lo sumo `p² − 1`; lo que se usa aquí es
-    la cota por abajo que ya basta: para `p ≥ 3` el grupo de cubierta que
-    resulta del orden `p² − 1` es al menos `8 > 6`.  Con el orden efectivo
-    para `p = 3` —que es exactamente `8`, por `ord_phi_bar_mod_three`— la cota
-    se alcanza. -/
+    The order of `φ̄` in `𝔽_{p²}ˣ` is at most `p² − 1`; what is used here is
+    the lower bound that already suffices: for `p ≥ 3` the deck group that
+    results from the order `p² − 1` is at least `8 > 6`.  With the effective order
+    for `p = 3` —which is exactly `8`, by `ord_phi_bar_mod_three`— the bound
+    is attained. -/
 theorem six_is_below_every_odd_prime :
     ∀ p : Nat, 3 ≤ p → 6 < deck_ord (p * p - 1) := by
   intro p hp
@@ -46839,33 +46839,33 @@ theorem six_is_below_every_odd_prime :
 
 /-! ## 3b.  The general case: which prime works, for which matrix
 
-    Todo lo anterior es sobre `λ² − λ − 1`.  La misma pregunta —qué primo, y
-    qué grupo produce— tiene respuesta para todo `M ∈ GL₂(ℤ)` hiperbólico, y
-    **hace falta aquí**:
+    All of the above is about `λ² − λ − 1`.  The same question —which prime, and
+    which group it produces— has an answer for every hyperbolic `M ∈ GL₂(ℤ)`, and
+    **it is needed here**:
 
-    `six_is_below_every_odd_prime` acota `deck_ord (p² − 1)`, pero el color no
-    es todo `𝔽_{p²}ˣ` sino `⟨φ̄⟩`, cuyo orden `e` divide a `p² − 1` y lo divide
-    **propiamente** para todo primo inerte `p ≥ 7` (`p = 7` da `e = 16`, no
-    `48`; `p = 13` da `28`, no `168`).  Esa cota, entonces, no cierra el paso
-    (d) de `prop:minprime` por sí sola: acota una cantidad distinta de la que
-    el enunciado nombra.
+    `six_is_below_every_odd_prime` bounds `deck_ord (p² − 1)`, but the colour is not
+    all of `𝔽_{p²}ˣ` but `⟨φ̄⟩`, whose order `e` divides `p² − 1` and divides it
+    **properly** for every inert prime `p ≥ 7` (`p = 7` gives `e = 16`, not
+    `48`; `p = 13` gives `28`, not `168`).  That bound, then, does not close step
+    (d) of `prop:minprime` by itself: it bounds a different quantity from the one
+    the statement names.
 
-    Lo que sí lo cierra es el par `colour_order_even` +
-    `odd_prime_leaves_the_exact_class`, abajo, que acota `e` directamente.  Y
-    el argumento depende de `det M = −1`: §3d exhibe el contraejemplo con
+    What does close it is the pair `colour_order_even` +
+    `odd_prime_leaves_the_exact_class`, below, which bounds `e` directly.  And
+    the argument depends on `det M = −1`: §3d exhibits the counterexample with
     `det M = +1`. -/
 
-/-- `λ² − t·λ + d` evaluado en `x`.  Con `t = 1`, `d = −1` es `poly_val`. -/
+/-- `λ² − t·λ + d` evaluated at `x`.  With `t = 1`, `d = −1` it is `poly_val`. -/
 def gen_poly_val (t d x : Int) : Int := x * x - t * x + d
 
-/-- **[P] TRAZA IMPAR ⟹ EL 2 ES INERTE.**  Generaliza `two_is_inert`.
+/-- **[P] ODD TRACE ⟹ 2 IS INERT.**  Generalizes `two_is_inert`.
 
-    Si `t` es impar y `d` es impar —lo es siempre, porque `d = ±1`— entonces
-    `λ² − t·λ + d` no tiene raíz módulo 2, luego `ℤ[λ]/(2) ≅ 𝔽₄`.
+    If `t` is odd and `d` is odd —it always is, because `d = ±1`— then
+    `λ² − t·λ + d` has no root modulo 2, hence `ℤ[λ]/(2) ≅ 𝔽₄`.
 
-    La razón es de paridad pura: `x·(x − t)` es par para todo `x` cuando `t`
-    es impar —si `x` es par lo es por `x`, y si `x` es impar lo es por
-    `x − t`— así que el valor del polinomio es `par + impar = impar`. -/
+    The reason is pure parity: `x·(x − t)` is even for every `x` when `t`
+    is odd —if `x` is even it is so through `x`, and if `x` is odd it is so through
+    `x − t`— so the value of the polynomial is `even + odd = odd`. -/
 theorem two_inert_of_trace_odd (t d : Int) (ht : t % 2 = 1) (hd : d % 2 ≠ 0) :
     ∀ x : Int, gen_poly_val t d x % 2 ≠ 0 := by
   intro x
@@ -46889,16 +46889,16 @@ theorem two_inert_of_trace_odd (t d : Int) (ht : t % 2 = 1) (hd : d % 2 ≠ 0) :
   rw [hre, Int.add_mul_emod_self_right]
   exact hd
 
-/-- **[P] TRAZA PAR ⟹ EL 2 NO ES INERTE.**  `x = 1` es raíz módulo 2.  Luego
-    `ℤ[λ]/(2)` no es cuerpo, y el 2 no sirve como primo de color. -/
+/-- **[P] EVEN TRACE ⟹ 2 IS NOT INERT.**  `x = 1` is a root modulo 2.  Hence
+    `ℤ[λ]/(2)` is not a field, and 2 does not serve as a colour prime. -/
 theorem two_not_inert_of_trace_even (t d : Int) (ht : t % 2 = 0) (hd : d % 2 ≠ 0) :
     gen_poly_val t d 1 % 2 = 0 := by
   unfold gen_poly_val
   omega
 
-/-- **[P⊕] LA DICOTOMÍA DEL 2, COMPLETA.**  Para todo `M ∈ GL₂(ℤ)`: el 2 es
-    inerte en `ℤ[λ]` **si y sólo si** la traza de `M` es impar.  Para el `M`
-    de este paper la traza es `1`, y eso es todo lo que `two_is_inert` dice. -/
+/-- **[P⊕] THE DICHOTOMY OF 2, COMPLETE.**  For every `M ∈ GL₂(ℤ)`: 2 is
+    inert in `ℤ[λ]` **if and only if** the trace of `M` is odd.  For the `M`
+    of this paper the trace is `1`, and that is all that `two_is_inert` says. -/
 theorem two_inert_iff_trace_odd (t d : Int) (hd : d % 2 ≠ 0) :
     (∀ x : Int, gen_poly_val t d x % 2 ≠ 0) ↔ t % 2 = 1 := by
   constructor
@@ -46909,19 +46909,19 @@ theorem two_inert_iff_trace_odd (t d : Int) (hd : d % 2 ≠ 0) :
   · intro ht
     exact two_inert_of_trace_odd t d ht hd
 
-/-- Discriminante de `M`: `Δ = t² − 4d`.  Para el `M` del paper, `Δ = 5`. -/
+/-- Discriminant of `M`: `Δ = t² − 4d`.  For the `M` of the paper, `Δ = 5`. -/
 def disc (t d : Int) : Int := t * t - 4 * d
 
-/-- Cuadrado de un impar: `(2k+1)² = 4·k·(k+1) + 1`. -/
+/-- Square of an odd number: `(2k+1)² = 4·k·(k+1) + 1`. -/
 theorem sq_of_odd (k : Int) : (2 * k + 1) * (2 * k + 1) = 4 * (k * (k + 1)) + 1 := by
   simp [Int.add_mul, Int.mul_add, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
   omega
 
-/-- **[P] TRAZA IMPAR ⟹ `Δ ≡ 5 (mod 8)`.**  La misma dicotomía, en la forma
-    en que aparece en la literatura de cuerpos cuadráticos: el 2 es inerte en
-    un orden de discriminante `Δ` exactamente cuando `Δ ≡ 5 (mod 8)`.  Que las
-    dos formulaciones coincidan es lo que permite leer la condición sobre `M`
-    (traza impar) como una condición sobre el anillo. -/
+/-- **[P] ODD TRACE ⟹ `Δ ≡ 5 (mod 8)`.**  The same dichotomy, in the form
+    in which it appears in the quadratic-field literature: 2 is inert in
+    an order of discriminant `Δ` exactly when `Δ ≡ 5 (mod 8)`.  That the
+    two formulations coincide is what allows reading the condition on `M`
+    (odd trace) as a condition on the ring. -/
 theorem disc_mod_eight_of_trace_odd (t d : Int) (ht : t % 2 = 1)
     (hd : d = 1 ∨ d = -1) : disc t d % 8 = 5 := by
   obtain ⟨k, hk⟩ : ∃ k : Int, t = 2 * k + 1 := ⟨t / 2, by omega⟩
@@ -46944,21 +46944,21 @@ theorem disc_mod_eight_of_trace_odd (t d : Int) (ht : t % 2 = 1)
 
 /-! ## 3c.  Why no odd prime below six works when `det M = −1`
 
-    Los tres hechos de cuerpo se declaran como hipótesis en vez de
-    construirse: `𝔽_{p²}` para `p` general no está en este archivo, que lo
-    construye sólo para `p = 2, 3` (`fmul`, arriba).  Son:
+    The three field facts are declared as hypotheses instead of being
+    constructed: `𝔽_{p²}` for general `p` is not in this file, which
+    constructs it only for `p = 2, 3` (`fmul`, above).  They are:
 
-      (N)  `λ̄^(p+1) = d`          — la norma, vía Frobenius `λ̄^p = λ̄'`
-      (I)  `e ∣ p − 1 → ¬inerte`  — `λ̄ ∈ 𝔽_p` exactamente cuando `e ∣ p−1`
-      (T)  `−1` es el único elemento de orden 2, y está en `⟨λ̄⟩`
+      (N)  `λ̄^(p+1) = d`          — the norm, via Frobenius `λ̄^p = λ̄'`
+      (I)  `e ∣ p − 1 → ¬inert`  — `λ̄ ∈ 𝔽_p` exactly when `e ∣ p−1`
+      (T)  `−1` is the only element of order 2, and it is in `⟨λ̄⟩`
 
-    Dadas ellas, la conclusión es aritmética elemental y se demuestra entera. -/
+    Given them, the conclusion is elementary arithmetic and is proved in full. -/
 
-/-- La clase exacta: los `n` con `φ(n) ≤ 2`, es decir `ℚ(ζₙ)` a lo sumo
-    cuadrático.  Por Gauss, `{1,2,3,4,6}`.  Es la condición para que la
-    síntesis viva en un anillo de enteros cuadrático y la inversión sea
-    aritmética entera **sin división**, como en `thm:inversion`.  Los casos no
-    triviales son `n ∈ {3,6}` → `ℤ[ω]`, y `n = 4` → `ℤ[i]`. -/
+/-- The exact class: the `n` with `φ(n) ≤ 2`, that is, `ℚ(ζₙ)` at most
+    quadratic.  By Gauss, `{1,2,3,4,6}`.  It is the condition for the
+    synthesis to live in a quadratic ring of integers and for the inversion to be
+    integer arithmetic **without division**, as in `thm:inversion`.  The non-trivial
+    cases are `n ∈ {3,6}` → `ℤ[ω]`, and `n = 4` → `ℤ[i]`. -/
 def in_exact_class (n : Nat) : Prop :=
   n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6
 
@@ -46981,30 +46981,30 @@ theorem odd_dvd_of_dvd_two_mul (e m : Nat) (he : e % 2 = 1) (h : e ∣ 2 * m) :
   rw [h1] at hk
   omega
 
-/-- **[P] `det M = −1` Y `p` IMPAR ⟹ EL ORDEN DEL COLOR ES PAR.**
+/-- **[P] `det M = −1` AND `p` ODD ⟹ THE ORDER OF THE COLOUR IS EVEN.**
 
-    Si `e` fuese impar, de `e ∣ 2(p+1)` saldría `e ∣ p+1`, luego
-    `λ̄^(p+1) = 1`; pero `λ̄^(p+1) = d = −1 ≠ 1` para `p` impar. -/
+    If `e` were odd, from `e ∣ 2(p+1)` it would follow that `e ∣ p+1`, hence
+    `λ̄^(p+1) = 1`; but `λ̄^(p+1) = d = −1 ≠ 1` for `p` odd. -/
 theorem colour_order_even (e p : Nat) (_hp : 3 ≤ p)
     (hdvd : e ∣ 2 * (p + 1)) (hnorm : ¬ (e ∣ p + 1)) : e % 2 = 0 := by
   rcases (by omega : e % 2 = 0 ∨ e % 2 = 1) with he | he
   · exact he
   · exact absurd (odd_dvd_of_dvd_two_mul e (p + 1) he hdvd) hnorm
 
-/-- Con orden par, el grupo de cubierta es el color mismo: no hay duplicación. -/
+/-- With even order, the deck group is the colour itself: there is no doubling. -/
 theorem deck_ord_of_even (e : Nat) (h : e % 2 = 0) : deck_ord e = e := by
   unfold deck_ord; rw [h]; rfl
 
-/-- **[P⊕] `det M = −1` Y `p` IMPAR ⟹ EL GRUPO SE SALE DE LA CLASE EXACTA.**
+/-- **[P⊕] `det M = −1` AND `p` ODD ⟹ THE GROUP LEAVES THE EXACT CLASS.**
 
-    Con `e` par quedan sólo `e ∈ {2,4,6}` por descartar:
+    With `e` even, only `e ∈ {2,4,6}` remain to be discarded:
 
-      `e = 2` : `λ̄² = 1`, luego `λ̄ = ±1 ∈ 𝔽_p`  — contradice la inercia.
-      `e = 4` : `−1` es el único elemento de orden 2 de `⟨λ̄⟩`, luego
-                `−1 = λ̄²`; con `λ̄^(p+1) = −1` sale `λ̄^(p−1) = 1`, es decir
-                `λ̄ ∈ 𝔽_p`  — contradice la inercia.
-      `e = 6` : igual, `−1 = λ̄³`, luego `6 ∣ p−2`; pero `p` impar hace `p−2`
-                impar y `6` es par  — imposible. -/
+      `e = 2` : `λ̄² = 1`, hence `λ̄ = ±1 ∈ 𝔽_p`  — contradicts inertia.
+      `e = 4` : `−1` is the only element of order 2 of `⟨λ̄⟩`, hence
+                `−1 = λ̄²`; with `λ̄^(p+1) = −1` it follows that `λ̄^(p−1) = 1`, that is,
+                `λ̄ ∈ 𝔽_p`  — contradicts inertia.
+      `e = 6` : likewise, `−1 = λ̄³`, hence `6 ∣ p−2`; but `p` odd makes `p−2`
+                odd and `6` is even  — impossible. -/
 theorem odd_prime_leaves_the_exact_class
     (e p : Nat) (hp : 3 ≤ p) (hodd : p % 2 = 1)
     (heven : e % 2 = 0) (hne2 : e ≠ 2) (hne4 : e ≠ 4)
@@ -47020,11 +47020,11 @@ theorem odd_prime_leaves_the_exact_class
   unfold in_exact_class
   omega
 
-/-- **[P⊕] Y ÉSTE ES EL PASO (d) DE `prop:minprime`, CON LA COTA CORRECTA.**
+/-- **[P⊕] AND THIS IS STEP (d) OF `prop:minprime`, WITH THE CORRECT BOUND.**
 
-    Para el `M` de este paper (`det M = −1`) y todo primo inerte impar, el
-    grupo de cubierta supera a `6` — acotando el orden del color, que es la
-    cantidad que el enunciado nombra, y no `p² − 1`, que no lo es. -/
+    For the `M` of this paper (`det M = −1`) and every odd inert prime, the
+    deck group exceeds `6` — by bounding the order of the colour, which is the
+    quantity the statement names, and not `p² − 1`, which is not. -/
 theorem six_is_the_least_over_the_colour_order
     (e p : Nat) (hp : 3 ≤ p) (hodd : p % 2 = 1) (hpos : 0 < e)
     (heven : e % 2 = 0) (hne2 : e ≠ 2) (hne4 : e ≠ 4)
@@ -47041,18 +47041,18 @@ theorem six_is_the_least_over_the_colour_order
 
 /-! ## 3d.  And with `det M = +1` the argument of §3c is false
 
-    Con `t = 6`, `d = +1`, el polinomio es `λ² − 6λ + 1 ≡ λ² + 1 (mod 3)`,
-    irreducible sobre `𝔽₃`; en `𝔽₉` se tiene `λ̄² = −1`, luego `e = 4` y el
-    grupo es `μ₄ = ℤ[i]ˣ` — dentro de la clase exacta, con `p = 3`.
+    With `t = 6`, `d = +1`, the polynomial is `λ² − 6λ + 1 ≡ λ² + 1 (mod 3)`,
+    irreducible over `𝔽₃`; in `𝔽₉` one has `λ̄² = −1`, hence `e = 4` and the
+    group is `μ₄ = ℤ[i]ˣ` — inside the exact class, with `p = 3`.
 
-    Luego la hipótesis `det M = −1` de §3c no es un artefacto de la
-    demostración: sin ella el enunciado es falso.  Lo que la hace verdadera es
-    que `−1 ≠ 1` para `p` impar, y que con `d = −1` ese `−1` está forzado a
-    vivir dentro del color.  En característica 2, en cambio, `−1 = 1`: por eso
-    allí el orden del color es impar (`3`) y la orientación aporta un
-    generador **nuevo**, con `lcm(3,2) = 6`. -/
+    Hence the hypothesis `det M = −1` of §3c is not an artefact of the
+    proof: without it the statement is false.  What makes it true is
+    that `−1 ≠ 1` for `p` odd, and that with `d = −1` that `−1` is forced to
+    live inside the colour.  In characteristic 2, by contrast, `−1 = 1`: that is why
+    there the order of the colour is odd (`3`) and the orientation contributes a
+    **new** generator, with `lcm(3,2) = 6`. -/
 
-/-- Producto en `𝔽_p[λ]/(λ² − t·λ + d)`, con `λ² = t·λ − d`. -/
+/-- Product in `𝔽_p[λ]/(λ² − t·λ + d)`, with `λ² = t·λ − d`. -/
 def gfmul (p t d : Nat) (x y : Nat × Nat) : Nat × Nat :=
   ((x.1 * y.1 + x.2 * y.2 * (p - d % p)) % p,
    (x.1 * y.2 + x.2 * y.1 + x.2 * y.2 * t) % p)
@@ -47061,7 +47061,7 @@ def gfpow (p t d : Nat) (x : Nat × Nat) : Nat → Nat × Nat
   | 0     => (1, 0)
   | n + 1 => gfmul p t d (gfpow p t d x n) x
 
-/-- **[P] `λ² − 6λ + 1` ES INERTE MÓDULO 3, Y ALLÍ `λ̄` TIENE ORDEN 4.** -/
+/-- **[P] `λ² − 6λ + 1` IS INERT MODULO 3, AND THERE `λ̄` HAS ORDER 4.** -/
 theorem counterexample_order_four :
     ((List.range 3).all (fun x => !((x * x + 3 * 3 - 6 * x + 1) % 3 == 0))) = true ∧
     gfpow 3 6 1 (0, 1) 4 = (1, 0) ∧
@@ -47070,9 +47070,9 @@ theorem counterexample_order_four :
     gfpow 3 6 1 (0, 1) 3 ≠ (1, 0) := by
   decide
 
-/-- **[P⊕] EL CONTRAEJEMPLO, ENSAMBLADO.**  Con `det M = +1` un primo impar
-    puede caer dentro de la clase exacta, en `ℤ[i]`.  La hipótesis
-    `det M = −1` de §3c es necesaria. -/
+/-- **[P⊕] THE COUNTEREXAMPLE, ASSEMBLED.**  With `det M = +1` an odd prime
+    can fall inside the exact class, in `ℤ[i]`.  The hypothesis
+    `det M = −1` of §3c is necessary. -/
 theorem det_plus_one_breaks_the_dichotomy :
     gfpow 3 6 1 (0, 1) 4 = (1, 0) ∧ in_exact_class 4 ∧ disc 6 1 = 32 := by
   refine ⟨by decide, ?_, by decide⟩
@@ -47080,30 +47080,30 @@ theorem det_plus_one_breaks_the_dichotomy :
 
 /-! ## 4.  The conjunction -/
 
-/-- **[P⊕] EL PRIMO ES UNA ELECCIÓN, Y EL 2 DA EL MÍNIMO.**
+/-- **[P⊕] THE PRIME IS A CHOICE, AND 2 GIVES THE MINIMUM.**
 
-    (a) el 2 es inerte, y el 3 también: la inercia no singulariza al 2;
-    (b) el 5 y el 11 no lo son: la inercia sí es una condición;
-    (c) con el 2, `ord(φ̄) = 3` y el grupo de cubierta es `6`;
-    (d) con el 3, `ord(φ̄) = 8` y sería `8`;
-    (e) y para todo `p ≥ 3` el grupo que resulta supera a `6`.
+    (a) 2 is inert, and 3 is too: inertia does not single out 2;
+    (b) 5 and 11 are not: inertia is indeed a condition;
+    (c) with 2, `ord(φ̄) = 3` and the deck group is `6`;
+    (d) with 3, `ord(φ̄) = 8` and it would be `8`;
+    (e) and for every `p ≥ 3` the resulting group exceeds `6`.
 
-    Luego el enunciado correcto no es «μ₆ sale de la aritmética sola»: es
-    **«fijado el primo de comparación, el grupo está forzado, y el primo de
-    este paper da el grupo más pequeño que el anillo produce»**.  Cuál es el
-    primo de comparación lo decide el objeto contra el que se compara —la
-    rejilla diádica, `cor:dyadic`, `prop:nomra`— y no la conveniencia del
-    resultado. -/
+    Hence the correct statement is not «μ₆ comes from the arithmetic alone»: it is
+    **«once the comparison prime is fixed, the group is forced, and the prime of
+    this paper gives the smallest group the ring produces»**.  Which is the
+    comparison prime is decided by the object against which one compares —the
+    dyadic grid, `cor:dyadic`, `prop:nomra`— and not by the convenience of the
+    result. -/
 theorem the_prime_is_a_choice_and_two_is_the_least :
     (has_root_mod 2 = false ∧ has_root_mod 3 = false) ∧
     (has_root_mod 5 = true ∧ has_root_mod 11 = true) ∧
     (fpow 2 phi_bar 3 = fone ∧ deck_ord 3 = 6) ∧
     (fpow 3 phi_bar 8 = fone ∧ deck_ord 8 = 8) ∧
     (∀ p : Nat, 3 ≤ p → 6 < deck_ord (p * p - 1)) ∧
-    -- (f) la cota correcta para (d): sobre el ORDEN DEL COLOR, no sobre `p²−1`
+    -- (f) the correct bound for (d): on the ORDER OF THE COLOUR, not on `p²−1`
     (∀ e p : Nat, 3 ≤ p → p % 2 = 1 → 0 < e → e % 2 = 0 → e ≠ 2 → e ≠ 4 →
         (e = 6 → 6 ∣ p - 2) → 6 < deck_ord e) ∧
-    -- (g) y depende de `det M = −1`: con `+1` el contraejemplo cae en `ℤ[i]`
+    -- (g) and it depends on `det M = −1`: with `+1` the counterexample falls in `ℤ[i]`
     (gfpow 3 6 1 (0, 1) 4 = (1, 0) ∧ in_exact_class 4) :=
   ⟨⟨two_is_inert, three_is_inert⟩, five_and_eleven_are_not_inert,
    ⟨ord_phi_bar_mod_two.1, deck_order_two_vs_three.1⟩,
@@ -47116,39 +47116,39 @@ theorem the_prime_is_a_choice_and_two_is_the_least :
 
 
 /- =====================================================================
-   BLOQUE 12 de 16 - PCF_homology_visibility
-   que NO quiere decir visible en H1
+   BLOCK 12 of 16 - PCF_homology_visibility
+   which does NOT mean visible in H1
    ===================================================================== -/
 
 
 /-! ## 1.  A homomorphism from the colour to the torsion -/
 
-/-- Un elemento de `(ℤ/4)²`, como par de residuos. -/
+/-- An element of `(ℤ/4)²`, as a pair of residues. -/
 abbrev T4 := Nat × Nat
 
-/-- Un homomorfismo desde `ℤ/m` a `(ℤ/4)²` queda determinado por su valor en
-    el generador, y la única condición es que `m` veces ese valor se anule. -/
+/-- A homomorphism from `ℤ/m` to `(ℤ/4)²` is determined by its value at
+    the generator, and the only condition is that `m` times that value vanish. -/
 def killed_by (m : Nat) (v : T4) : Bool :=
   ((m * v.1) % 4 == 0) && ((m * v.2) % 4 == 0)
 
-/-- **[P] `Hom(ℤ/3, (ℤ/4)²) = 0`.**  El único valor admisible del generador
-    es el neutro: el color no se mete en la torsión de la cubierta.
+/-- **[P] `Hom(ℤ/3, (ℤ/4)²) = 0`.**  The only admissible value of the generator
+    is the neutral element: the colour does not enter the torsion of the cover.
 
-    Por eso «el refinamiento es visible en homología» no puede leerse como
-    «el grupo de cubierta está ahí dentro». -/
+    That is why «the refinement is visible in homology» cannot be read as
+    «the deck group is in there». -/
 theorem colour_does_not_embed :
     ((List.range 4).all (fun a => (List.range 4).all (fun b =>
        !(killed_by 3 (a, b)) || ((a == 0) && (b == 0))))) = true := by
   decide
 
-/-- **[P] LA ORIENTACIÓN SÍ.**  `(2,2)` es de orden dos en `(ℤ/4)²` y es
-    matado por `2`: hay homomorfismos no triviales desde `ℤ/2`. -/
+/-- **[P] THE ORIENTATION DOES.**  `(2,2)` has order two in `(ℤ/4)²` and is
+    killed by `2`: there are non-trivial homomorphisms from `ℤ/2`. -/
 theorem orientation_does_embed :
     killed_by 2 (2, 2) = true ∧ ((2, 2) : T4) ≠ ((0, 0) : T4) := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] LUEGO SÓLO LA 2-PARTE DE `μ₆` SE LEE EN LA TORSIÓN.**  Un elemento
-    matado por seis está matado por dos: el factor `ℤ/3` no contribuye. -/
+/-- **[P] HENCE ONLY THE 2-PART OF `μ₆` IS READ IN THE TORSION.**  An element
+    killed by six is killed by two: the factor `ℤ/3` does not contribute. -/
 theorem only_the_two_part_of_mu6_embeds :
     ((List.range 4).all (fun a => (List.range 4).all (fun b =>
        !(killed_by 6 (a, b)) || (killed_by 2 (a, b))))) = true := by
@@ -47156,28 +47156,28 @@ theorem only_the_two_part_of_mu6_embeds :
 
 /-! ## 2.  And the torsion is not the covering group -/
 
-/-- La torsión de `H₁(X̃₆)` es `coker(M⁶ − I) = ℤ²/4ℤ²`, de orden `16` y
-    exponente `4`; el grupo de cubierta tiene orden `6` y exponente `6`.
-    Ni los órdenes ni los exponentes coinciden. -/
+/-- The torsion of `H₁(X̃₆)` is `coker(M⁶ − I) = ℤ²/4ℤ²`, of order `16` and
+    exponent `4`; the deck group has order `6` and exponent `6`.
+    Neither the orders nor the exponents coincide. -/
 theorem torsion_is_not_the_deck_group :
     4 * 4 = 16 ∧ 16 ≠ 6 ∧ ¬ (6 ∣ 4) ∧ ¬ (3 ∣ 4) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
 /-! ## 3.  The conjunction -/
 
-/-- **[P⊕] QUÉ QUIERE DECIR «VISIBLE EN HOMOLOGÍA», EXACTAMENTE.**
+/-- **[P⊕] WHAT «VISIBLE IN HOMOLOGY» MEANS, EXACTLY.**
 
-    (a) `Hom(ℤ/3, (ℤ/4)²) = 0`: el color no inyecta en la torsión;
-    (b) pero hay homomorfismos no triviales desde `ℤ/2`;
-    (c) luego de `μ₆` sólo la orientación se lee ahí;
-    (d) y la torsión —orden `16`, exponente `4`— no es el grupo de cubierta
-        —orden `6`—, ni lo contiene.
+    (a) `Hom(ℤ/3, (ℤ/4)²) = 0`: the colour does not inject into the torsion;
+    (b) but there are non-trivial homomorphisms from `ℤ/2`;
+    (c) hence of `μ₆` only the orientation is read there;
+    (d) and the torsion —order `16`, exponent `4`— is not the deck group
+        —order `6`—, nor does it contain it.
 
-    Luego «visible» significa lo que `thm:cover-homology` demuestra y nada
-    más: **la homología de la cubierta difiere de la de la base**, y ese
-    cambio es causado por el refinamiento.  No significa que el grupo de
-    cubierta se lea dentro de `H₁`.  Leerlo así repetiría el error que
-    `no_hom_from_Z3` ya cierra en otro sitio. -/
+    Hence «visible» means what `thm:cover-homology` proves and nothing
+    more: **the homology of the cover differs from that of the base**, and that
+    change is caused by the refinement.  It does not mean that the deck
+    group is read inside `H₁`.  Reading it that way would repeat the error that
+    `no_hom_from_Z3` already closes elsewhere. -/
 theorem what_visible_in_homology_means :
     (((List.range 4).all (fun a => (List.range 4).all (fun b =>
        !(killed_by 3 (a, b)) || ((a == 0) && (b == 0))))) = true) ∧
