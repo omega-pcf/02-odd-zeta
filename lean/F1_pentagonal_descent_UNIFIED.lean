@@ -58,7 +58,7 @@
     22. F1PaperCorrected
         — the corrected unit structure, the arrow, the unconditional odd-zeta determination,
           the Lucas bound for every m
-    23. F1PaperHyp
+    23. F1PaperHypotheses
         — the forms of the open statement, connected to the corpus
     24. F1PaperTorus
         — the fluctuation as geometry of the torus, the Weil route, the closing theorem
@@ -69716,7 +69716,7 @@ end F1PaperCorrected
 end PaperNewAliasesLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK 23. F1PaperHyp
+-- BLOCK 23. F1PaperHypotheses
 -- the forms of the open statement, connected to the corpus
 -- ════════════════════════════════════════════════════════════════════════════
 
@@ -69743,7 +69743,7 @@ section PaperHypothesesLayer
 noncomputable section
 open Real
 
-namespace F1PaperHyp
+namespace F1PaperHypotheses
 
 open F1PCFUnified
 
@@ -69849,7 +69849,7 @@ def FluctuationIsFibreData (lev : ℕ → ℕ) (fib : ℕ → Fin 6) (S : ℕ �
 def RealPartIsStructural {α : Type*} (σ : ℕ → α) (E : zero_enumeration) : Prop :=
   ∃ F : α → ℝ, ∀ n, (E.z n).ρ.re = F (σ n)
 
-end F1PaperHyp
+end F1PaperHypotheses
 
 end
 end PaperHypothesesLayer
@@ -71934,7 +71934,7 @@ section PaperClosureLayer
 
 
 noncomputable section
-open F1PCFUnified F1PaperHyp F1PaperTorus
+open F1PCFUnified F1PaperHypotheses F1PaperTorus
 
 namespace F1PaperClosure
 
@@ -72075,7 +72075,7 @@ structure class_residual_law where
   corr : ℝ → ℝ
 
 /-- Enumeration of the zeros of `Lf` in the band, by height: the version for
-    any `Lf` of `F1PaperHyp.zero_enumeration`, which is the one for χ₅. -/
+    any `Lf` of `F1PaperHypotheses.zero_enumeration`, which is the one for χ₅. -/
 structure l_zero_enumeration (Lf : ℂ → ℂ) where
   ρ : ℕ → ℂ
   covers : ∀ z : ℂ, 0 < z.re → z.re < 1 → Lf z = 0 → ∃ n, ρ n = z
@@ -72902,7 +72902,7 @@ theorem mersenne_frobenius_three_lattices (n : ℕ) (hn : 1 ≤ n) :
 
 /-! ## §11  The position of a zero: what π puts, what φ puts, and the p-adic bridge
 
-  (1) The height of the n-th zero is t_n = E⁻¹(n − S(t_n)) (`F1PaperHyp.height_from_envelope`;
+  (1) The height of the n-th zero is t_n = E⁻¹(n − S(t_n)) (`F1PaperHypotheses.height_from_envelope`;
       in the paper, Prop. 24.11).
       The envelope E is the π side: the Γ factor (the factorials; ½ = Γ(3/2)/√π),
       π and the conductor (`envelope_splits`), with no primes and no zeros.
@@ -75587,13 +75587,13 @@ alias conductor_is_derived := _root_.F1PCFUnified.conductor_is_derived
 -- [proposition prop:envelope-exact] F1_PCF_session_modules.lean
 alias scale_injective_in_conductor := _root_.F1PCFUnified.scale_injective_in_conductor
 -- [proposition prop:error-partition] F1Paper/Hypotheses.lean
-alias height_from_envelope := _root_.F1PaperHyp.height_from_envelope
+alias height_from_envelope := _root_.F1PaperHypotheses.height_from_envelope
 -- [proposition prop:error-partition] F1Paper/Hypotheses.lean
-alias error_decomposition := _root_.F1PaperHyp.error_decomposition
+alias error_decomposition := _root_.F1PaperHypotheses.error_decomposition
 -- [proposition prop:error-partition] F1Paper/Hypotheses.lean
-alias parametrisation_removable := _root_.F1PaperHyp.parametrisation_removable
+alias parametrisation_removable := _root_.F1PaperHypotheses.parametrisation_removable
 -- [proposition prop:error-partition] F1Paper/Hypotheses.lean
-alias no_index_operator_fits_both := _root_.F1PaperHyp.no_index_operator_fits_both
+alias no_index_operator_fits_both := _root_.F1PaperHypotheses.no_index_operator_fits_both
 -- [proposition prop:envelope-edge] PCF_sesion_completa.lean
 alias off_line_L_env := _root_.F1PCFUnified.off_line_L_env
 -- [proposition prop:envelope-edge] PCF_sesion_completa.lean
@@ -79819,7 +79819,7 @@ section W4IsometryLayer
       c and with the true proportion are false outside that domain;
     · §76 new (formerly §61): the clock split into cyclotomic polynomials over ℝ and the
       norms of the conductor.  Its `clock_iff_cyclotomic_root` (in ℤ/p) is the particular case
-      of `cyclotomic_clock.clock_iff_cyclotomic_root` of §68 (in every field).
+      of `CyclotomicClock.clock_iff_cyclotomic_root` of §68 (in every field).
   Round of the night of 16 October: §60–§74 of the author's file, copied unchanged
   (M12_F1_lean_y_verificaciones_1.zip, W4IsometriaCirculo.lean, lines 4066–5850);
   verifications v18–v33 in w4isometria/verificaciones/.  Ontology: pass 21.
@@ -83997,7 +83997,7 @@ end PrimePowers
   [0, U] goes from 0,99 (U = 100) to 72 (U = 400) and to 1,1·10⁵ (U = 800).
 -/
 
-namespace landau_plancherel
+namespace LandauPlancherel
 open Complex MeasureTheory
 
 /-- The pure oscillation e^{iγu}: a zero on the line seen in the variable u = log X. -/
@@ -84334,7 +84334,7 @@ theorem mean_tendsto_on_line (c : ι → ℂ) (γ : ι → ℝ) (hγ : Function.
 
 end Cramer
 
-end landau_plancherel
+end LandauPlancherel
 
 /-! ## §66  K is finite from the counting law
 
@@ -84591,10 +84591,10 @@ theorem energy_uniform_from_counting {ι : Type*} [Fintype ι]
     (hcount : ∀ n : ℤ, ((Finset.univ.filter (fun j => κ j = n)).card : ℝ)
       ≤ B * (1 + |(n : ℝ)|) ^ (1 - s))
     (a b : ℝ) (hab : 1 ≤ b - a) :
-    |(1 / (b - a)) * (∫ u in a..b, ‖landau_plancherel.trig c γ u‖ ^ 2) - ∑ j, ‖c j‖ ^ 2|
+    |(1 / (b - a)) * (∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2) - ∑ j, ‖c j‖ ^ 2|
       ≤ 9 * C₀ ^ 2 * B ^ 2 * ∑' p, kern s p := by
   classical
-  have h1 := landau_plancherel.cramer_uniform c γ hγ a b hab
+  have h1 := LandauPlancherel.cramer_uniform c γ hγ a b hab
   have h2 := cramer_k_bounded γ c κ hs hC₀ hB hbin hc hcount
   linarith
 
@@ -84694,24 +84694,24 @@ theorem energy_bounded_of_explicit_formula {ι : Type*} [Fintype ι]
     (hV : ∑ j, ‖c j‖ ^ 2 ≤ V)
     (E : ℝ → ℂ) (a b : ℝ) (hab : 1 ≤ b - a)
     (hE : IntervalIntegrable (fun u => ‖E u‖ ^ 2) volume a b)
-    (hR : IntervalIntegrable (fun u => ‖E u - landau_plancherel.trig c γ u‖ ^ 2) volume a b)
-    (hϱ : (1 / (b - a)) * ∫ u in a..b, ‖E u - landau_plancherel.trig c γ u‖ ^ 2 ≤ ϱ ^ 2) :
+    (hR : IntervalIntegrable (fun u => ‖E u - LandauPlancherel.trig c γ u‖ ^ 2) volume a b)
+    (hϱ : (1 / (b - a)) * ∫ u in a..b, ‖E u - LandauPlancherel.trig c γ u‖ ^ 2 ≤ ϱ ^ 2) :
     (1 / (b - a)) * ∫ u in a..b, ‖E u‖ ^ 2
       ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
   classical
   have hab' : a < b := by linarith
-  have hT : IntervalIntegrable (fun u => ‖landau_plancherel.trig c γ u‖ ^ 2) volume a b :=
-    ((continuous_norm.comp (landau_plancherel.continuous_trig c γ)).pow 2).intervalIntegrable a b
-  have h1 := energy_le_of_close E (landau_plancherel.trig c γ) a b η hab' hη hE hT hR
+  have hT : IntervalIntegrable (fun u => ‖LandauPlancherel.trig c γ u‖ ^ 2) volume a b :=
+    ((continuous_norm.comp (LandauPlancherel.continuous_trig c γ)).pow 2).intervalIntegrable a b
+  have h1 := energy_le_of_close E (LandauPlancherel.trig c γ) a b η hab' hη hE hT hR
   have h2 := (abs_le.mp (cramer_counting.energy_uniform_from_counting γ c κ hs hC₀ hB hγ hbin hc
     hcount a b hab)).2
   have hη1 : 0 ≤ 1 + η := by linarith
   have hη2 : 0 ≤ 1 + 1 / η := by positivity
-  have hm : (1 / (b - a)) * ∫ u in a..b, ‖landau_plancherel.trig c γ u‖ ^ 2
+  have hm : (1 / (b - a)) * ∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2
       ≤ V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p := by linarith
   calc (1 / (b - a)) * ∫ u in a..b, ‖E u‖ ^ 2
-      ≤ (1 + η) * ((1 / (b - a)) * ∫ u in a..b, ‖landau_plancherel.trig c γ u‖ ^ 2)
-        + (1 + 1 / η) * ((1 / (b - a)) * ∫ u in a..b, ‖E u - landau_plancherel.trig c γ u‖ ^ 2) := h1
+      ≤ (1 + η) * ((1 / (b - a)) * ∫ u in a..b, ‖LandauPlancherel.trig c γ u‖ ^ 2)
+        + (1 + 1 / η) * ((1 / (b - a)) * ∫ u in a..b, ‖E u - LandauPlancherel.trig c γ u‖ ^ 2) := h1
     _ ≤ (1 + η) * (V + 9 * C₀ ^ 2 * B ^ 2 * ∑' p, cramer_counting.kern s p) + (1 + 1 / η) * ϱ ^ 2 := by
         gcongr
 
@@ -84764,7 +84764,7 @@ end explicit_formula
     3.6·10⁻¹²; the correlation with −log φ·(M(N) + 2M(N/2)) is 0.964;
     max |Σ err|/√N = 0.536 and max |M(N)|/√N = 0.470.
 -/
-namespace cyclotomic_clock
+namespace CyclotomicClock
 open Polynomial Real
 
 /-- The p-adic face, in any field: a root r of x² − x − 1 is a root of Φ_n if and only
@@ -85059,7 +85059,7 @@ theorem mate_pow {K : Type*} [Field K] (r : K) (hr : r ^ 2 = r + 1) (k : ℕ) :
     have := mul_right_cancel₀ hne (hk.trans (one_mul _).symm)
     exact this
 
-end cyclotomic_clock
+end CyclotomicClock
 
 /-! ## §69  From the clock to the size: the hyperbola c·i = N_p
 
@@ -85103,7 +85103,7 @@ end cyclotomic_clock
 -/
 
 namespace hyperbola_clock_size
-open cyclotomic_clock
+open CyclotomicClock
 
 /-- norm_phi_pow m (the integer of §41) is N(φ^{m+1} − 1) also as a real number. -/
 theorem norm_phi_pow_real (m : ℕ) : ((norm_phi_pow m : ℤ) : ℝ) = Npow (m + 1) := by
@@ -85719,7 +85719,7 @@ section ClosureClockLayer
 
 namespace F1PaperClosureClock
 
-open F1PaperClosure F1PaperHyp
+open F1PaperClosure F1PaperHypotheses
 
 /-- **[O] The closure conjecture, through the clock:** the form with limit of the
     conjecture, plus the scale ½ of the power symbols of φ that carry the
@@ -86019,20 +86019,20 @@ end half_period
 end HalfPeriodLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S6. fibres_by_level.lean  (session modules of 2026-11, compiled)
+-- BLOCK S6. FibresByLevel.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section FibresByLevelLayer
 
 /-
-fibres_by_level.lean — sprint 94, the arithmetic of prop:fibres-levels (i).
-Status P* (not compiled: there is no Lean in Claude's environment). Compile with: lake env lean fibres_by_level.lean
+FibresByLevel.lean — sprint 94, the arithmetic of prop:fibres-levels (i).
+Status P* (not compiled: there is no Lean in Claude's environment). Compile with: lake env lean FibresByLevel.lean
 
 A split prime of clock n satisfies n ∣ p - 1; an inert one satisfies n ∣ 2 (p + 1) and ¬ n ∣ p + 1
 (because φ^(p+1) = N(φ) = -1). From this it follows that a fibre of G can appear at each type of level.
 -/
 
-namespace fibres_by_level
+namespace FibresByLevel
 
 /-- Split at a level that is a multiple of 4: `p ≡ 1 (mod 4)`, the kernel of `G`. -/
 theorem split_level_four (p n : ℕ) (hp : 1 ≤ p) (h4 : 4 ∣ n) (hn : n ∣ p - 1) : p % 4 = 1 := by
@@ -86077,7 +86077,7 @@ theorem inert_not_at_five (p n : ℕ) (h5 : 5 ∣ n) (h : n ∣ 2 * (p + 1)) : p
   obtain ⟨k, hk⟩ := Dvd.dvd.trans h5 h
   omega
 
-end fibres_by_level
+end FibresByLevel
 
 end FibresByLevelLayer
 
@@ -86125,17 +86125,17 @@ end observables_of_the_level
 end ObservablesOfTheLevelLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S8. structure_in_gue.lean  (session modules of 2026-11, compiled)
+-- BLOCK S8. StructureInGUE.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section StructureInGUELayer
 
 /-
-structure_in_gue.lean — Sprint 105. Self-reference and binary: two distinct problems; and what a symmetry would make visible
+StructureInGUE.lean — Sprint 105. Self-reference and binary: two distinct problems; and what a symmetry would make visible
 in the spectrum. Not compiled [P*].
 -/
 
-namespace structure_in_gue
+namespace StructureInGUE
 open Matrix
 
 /-! ### 1. Lawvere's binary and the binary of symmetry -/
@@ -86198,7 +86198,7 @@ theorem antiunitary_sq_neg_one_no_fixed_ray {n : Type*} [Fintype n] [DecidableEq
     intro h; have := congrArg Complex.re h; simp at this; nlinarith [Complex.normSq_nonneg c]
   exact (smul_eq_zero.mp h3).resolve_left hne
 
-end structure_in_gue
+end StructureInGUE
 
 end StructureInGUELayer
 
@@ -86669,14 +86669,14 @@ end NivelesYOrientacion
 end LevelsAndOrientationLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S13. periodic_solutions.lean  (session modules of 2026-11, compiled)
+-- BLOCK S13. PeriodicSolutions.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section PeriodicSolutionsLayer
 
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
-  periodic_solutions.lean — the periodic orbits of the 3-manifold X = T²_M as knots,
+  PeriodicSolutions.lean — the periodic orbits of the 3-manifold X = T²_M as knots,
   and how they look modulo p: the 3-manifold in the p-adic setting.
 ═══════════════════════════════════════════════════════════════════════════════
 
@@ -86720,7 +86720,7 @@ section PeriodicSolutionsLayer
 
 set_option maxRecDepth 100000
 
-namespace periodic_solutions
+namespace PeriodicSolutions
 
 /-! ## §1  Lefschetz -/
 
@@ -86842,22 +86842,22 @@ def wall_law : Prop :=
     (At every level: `pisano_five_pow` of the corpus.) -/
 theorem five_tower : pisano_is 5 20 ∧ pisano_is 25 100 := by decide
 
-end periodic_solutions
+end PeriodicSolutions
 
 end PeriodicSolutionsLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S15. fibonacci_two_faces.lean  (session modules of 2026-11, compiled)
+-- BLOCK S15. FibonacciTwoFaces.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section FibonacciTwoFacesLayer
 
 /-
-fibonacci_two_faces.lean — Sprint 109/111. The two faces of the Fibonacci dynamics:
+FibonacciTwoFaces.lean — Sprint 109/111. The two faces of the Fibonacci dynamics:
 periodic on the torsion of the torus, without period on the characters.
 -/
 
-namespace fibonacci_two_faces
+namespace FibonacciTwoFaces
 open Matrix
 
 /-- The Fibonacci matrix over a commutative ring. -/
@@ -86970,23 +86970,23 @@ theorem periodic_is_torsion (a b c d k l : ℤ) (x y : ℝ)
   · linear_combination (d : ℝ) * h1 - (b : ℝ) * h2
   · linear_combination (a : ℝ) * h2 - (c : ℝ) * h1
 
-end fibonacci_two_faces
+end FibonacciTwoFaces
 
 end FibonacciTwoFacesLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S16. fibre_and_clock.lean  (session modules of 2026-11, compiled)
+-- BLOCK S16. FibreAndClock.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section FibreAndClockLayer
 
 /-
-fibre_and_clock.lean — Sprint 111. The fibre μ₆ = ℤ/3 × ℤ/2: the step of the cover D, the operator Y = 2 Ω̂ W
+FibreAndClock.lean — Sprint 111. The fibre μ₆ = ℤ/3 × ℤ/2: the step of the cover D, the operator Y = 2 Ω̂ W
 and its Weyl relation; Y separates the fibre; det(M - 1) = -1.
 The fibre is indexed by `Fin 3 × Fin 2` (= ℤ/3 × ℤ/2, with addition modulo 3 and modulo 2).
 -/
 
-namespace fibre_and_clock
+namespace FibreAndClock
 open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
@@ -87085,7 +87085,7 @@ theorem y_diag_injective (ζ : ℂ) (hζ : ζ ^ 3 = 1) (h1 : ζ ≠ 1) : Functio
     fin_cases e <;> fin_cases e' <;> simp [sign] <;> norm_num
   rw [hk, he]
 
-end fibre_and_clock
+end FibreAndClock
 
 end FibreAndClockLayer
 
@@ -88032,15 +88032,15 @@ end FrobeniusUnique
 end FrobeniusUniqueLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S19. one_operator  (sprint 118): the one operator 𝒪 = H·Y on ℓ²(𝒥)
+-- BLOCK S19. OneOperator  (sprint 118): the one operator 𝒪 = H·Y on ℓ²(𝒥)
 -- its spectrum m₀φ^σ·ζ₃^k·(−1)^ε is simple; its modulus is the tower form H,
--- its phase is Y; Y³ = W and Y⁴ = 2Ω̂ (fibre_and_clock.y_diag_pow_three, y_diag_pow_four).
+-- its phase is Y; Y³ = W and Y⁴ = 2Ω̂ (FibreAndClock.y_diag_pow_three, y_diag_pow_four).
 -- ════════════════════════════════════════════════════════════════════════════
 
 section OneOperatorLayer
 
-namespace one_operator
-open fibre_and_clock
+namespace OneOperator
+open FibreAndClock
 
 theorem norm_one_C : ‖(1 : ℂ)‖ = 1 := by
   have h := Complex.norm_real 1
@@ -88109,7 +88109,7 @@ theorem forms_from_spec (m₀ φ : ℝ) (hm : 0 < m₀) (hφ : 0 < φ) (ζ : ℂ
     y_diag ζ p.2 ^ 4 = colour ζ p.2.1 :=
   ⟨norm_spec m₀ φ hm hφ ζ hζ p, y_diag_pow_three ζ hζ p.2, y_diag_pow_four ζ hζ p.2⟩
 
-end one_operator
+end OneOperator
 
 end OneOperatorLayer
 
@@ -88160,14 +88160,14 @@ end clock_three
 end ClockThreeLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S21. analytic_side  (sprint 120): the Euler product as a colimit of
+-- BLOCK S21. AnalyticSide  (sprint 120): the Euler product as a colimit of
 -- coefficient systems; the norm obstruction to a contractive evaluation; the two
 -- spectral data.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section AnalyticSideLayer
 
-namespace analytic_side
+namespace AnalyticSide
 
 /-- The positive integers whose prime factors lie in `S`. -/
 def Nset (S : Finset ℕ) : Set ℕ := {n | n ≠ 0 ∧ n.primeFactors ⊆ S}
@@ -88231,7 +88231,7 @@ theorem spectral_datum_below_one (σ μ : ℝ) (h : σ + μ = 2 ∧ σ * μ = 3 
   · exact h'
   · exfalso; linarith [h'.2]
 
-end analytic_side
+end AnalyticSide
 
 end AnalyticSideLayer
 
@@ -88326,14 +88326,14 @@ end zeta_scope
 end ZetaScopeLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S24. all_in_lean (sprint 122): the steps of sprints 118–121 that were
+-- BLOCK S24. AllInLean (sprint 122): the steps of sprints 118–121 that were
 -- stated in the text only, now in Lean.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section AllInLeanLayer
 
-namespace all_in_lean
-open Matrix fibre_and_clock one_operator
+namespace AllInLean
+open Matrix FibreAndClock OneOperator
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -88441,13 +88441,13 @@ theorem modulus_deck_invariant (m₀ φ : ℝ) (hm : 0 < m₀) (hφ : 0 < φ) (�
     ‖spec m₀ φ ζ (σ, deck x)‖ = ‖spec m₀ φ ζ (σ, x)‖ := by
   rw [norm_spec m₀ φ hm hφ ζ hζ, norm_spec m₀ φ hm hφ ζ hζ]
 
-end all_in_lean
+end AllInLean
 
 end AllInLeanLayer
 
 section AllInLeanLayerB
 
-namespace all_in_lean
+namespace AllInLean
 open scoped LSeries.notation
 open Filter Topology
 
@@ -88587,12 +88587,12 @@ theorem witness_47 : 47 % 5 = 2 ∧ 47 % 3 = 2 ∧ Nat.fib 32 % 47 = 0 ∧ Nat.f
 theorem witness_139 : 139 % 5 = 4 ∧ 139 % 3 = 1 ∧ Nat.fib 46 % 139 = 0 ∧ Nat.fib 45 % 139 = 1 := by
   decide
 
-end all_in_lean
+end AllInLean
 
 end AllInLeanLayerB
 
 section AllInLeanLayerC
-namespace all_in_lean
+namespace AllInLean
 open scoped LSeries.notation
 open Filter Topology
 
@@ -88611,7 +88611,7 @@ theorem zeta_k_tendsto_one {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) 
     exact LSeries_one_eq_riemannZeta (by simpa using hx)
   simpa using hz'.mul hL
 
-end all_in_lean
+end AllInLean
 end AllInLeanLayerC
 
 -- =====================================================================
