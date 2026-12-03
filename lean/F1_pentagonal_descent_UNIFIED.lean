@@ -24425,33 +24425,33 @@ theorem both_readings_hold :
 
 /-! ## §87.4  La conjetura, corregida -/
 
-/-- **[P] LA MITAD `χ₄` DEL SALTO ESTÁ CERRADA.**  El par de los ceros
-    es `{r, +1/r}`: el signo vale `+1`, no `−1`.  Es `e₂ = 1`, la
-    ecuación funcional. -/
+/-- **[P] THE `χ₄` HALF OF THE JUMP IS CLOSED.**  The pair of the zeros
+    is `{r, +1/r}`: the sign is `+1`, not `−1`.  It is `e₂ = 1`, the
+    functional equation. -/
 def sign_half (r : ℝ) : Prop := sym₂ r (1 / r) = 1
 
 theorem sign_half_is_closed (r : ℝ) (hr : r ≠ 0) : sign_half r := by
   unfold sign_half sym₂; field_simp
 
-/-- **[Conj] LA MITAD `χ₅`, QUE ES LO QUE QUEDA.**  Que el módulo sea
-    un MONOMIO en la torre: `r = φ^k` con `k ∈ ℤ`.
+/-- **[Conj] THE `χ₅` HALF, WHICH IS WHAT REMAINS.**  That the modulus be
+    a MONOMIAL in the tower: `r = φ^k` with `k ∈ ℤ`.
 
-    En la capa de numeración: que la expansión de `r` en base `φ`
-    tenga UN SOLO dígito.
+    In the numeration layer: that the expansion of `r` in base `φ`
+    have a SINGLE digit.
 
-    CAUTELA (E64).  Toda real tiene expansión en base `φ`
-    (Bergman/Zeckendorf), igual que `ℤ[φ]` es denso: TENERLA no
-    restringe.  Lo restrictivo es la MONOMIALIDAD. -/
+    CAUTION (E64).  Every real has an expansion in base `φ`
+    (Bergman/Zeckendorf), just as `ℤ[φ]` is dense: HAVING IT does not
+    restrict.  What is restrictive is MONOMIALITY. -/
 def MonomialHalf (r : ℝ) : Prop := ∃ k : ℤ, r = (φ : ℝ) ^ k
 
-/-- **[Conj] LA CONJETURA CORREGIDA `(I')`.**  Sustituye a `(I)` de
-    §85: se conjetura SÓLO la mitad `χ₅`, porque la `χ₄` está probada. -/
+/-- **[Conj] THE CORRECTED CONJECTURE `(I')`.**  Replaces `(I)` of
+    §85: only the `χ₅` half is conjectured, because the `χ₄` one is proved. -/
 def IntegralityConjecture' (zeros : Set ℝ) : Prop :=
   ∀ r ∈ zeros, MonomialHalf r
 
-/-- **[P] `(I')` SIGUE DANDO `E`.**  Con `r = φ^k`, el discriminante es
-    `(φ^k − φ^{−k})²`, que está en la cadena de §84; con la cota bajo
-    la brecha, `k = 0` y `r = 1`. -/
+/-- **[P] `(I')` STILL GIVES `E`.**  With `r = φ^k`, the discriminant is
+    `(φ^k − φ^{−k})²`, which lies in the chain of §84; with the bound below
+    the gap, `k = 0` and `r = 1`. -/
 theorem corrected_conjecture_gives_disc_in_chain (r : ℝ)
     (h : MonomialHalf r) :
     ∃ k : ℤ, discr r (1 / r) = ((φ : ℝ) ^ k - (φ : ℝ) ^ (-k)) ^ 2 := by
@@ -24470,20 +24470,20 @@ theorem corrected_conjecture_gives_disc_in_chain (r : ℝ)
 
 /-! ## §87.5  What the conjecture of §85 ignored -/
 
-/-- **[O] EL BALANCE DE §87.**
+/-- **[O] THE BALANCE OF §87.**
 
-    | lo ignorado en §85 | dónde está |
+    | what §85 ignored | where it is |
     |---|---|
-    | el ancla da TRES cosas, no una | §86 `anchor_gives_three` |
-    | cuatro igualdades sobre el conjunto | §86 `four_equalities_on_the_set` |
-    | el par de Galois, `e₂ = −1`, `disc = 5` | §44 `galois_pair_discriminant` |
-    | el desplazamiento ES un signo (`χ₄`) | §87 `galois_pair_is_the_sign_flip` |
-    | el `5` es el INVARIANTE del volteo | §87 `pentagon_is_the_flip_invariant` |
-    | la brecha es el factor `k=1 → k=2` | §87 `unit_gap_is_the_factor` |
-    | la mitad `χ₄` del salto ya cerrada | §87 `sign_half_is_closed` |
+    | the anchor gives THREE things, not one | §86 `anchor_gives_three` |
+    | four equalities on the set | §86 `four_equalities_on_the_set` |
+    | the Galois pair, `e₂ = −1`, `disc = 5` | §44 `galois_pair_discriminant` |
+    | the displacement IS a sign (`χ₄`) | §87 `galois_pair_is_the_sign_flip` |
+    | the `5` is the INVARIANT of the flip | §87 `pentagon_is_the_flip_invariant` |
+    | the gap is the factor `k=1 → k=2` | §87 `unit_gap_is_the_factor` |
+    | the `χ₄` half of the jump already closed | §87 `sign_half_is_closed` |
     | `20 = \|disc ℚ(i)\|·\|disc ℚ(√5)\|` | §51 |
 
-    Y lo que sigue `[Conj]`: la monomialidad, `MonomialHalf`. -/
+    And what remains `[Conj]`: monomiality, `MonomialHalf`. -/
 theorem the_balance_of_section_87 (r : ℝ) (hr : r ≠ 0) :
     ((φ : ℝ) ^ 2 = φ + 1) ∧
     ((1 : ℝ) - φ = -(1 / φ)) ∧
@@ -24496,86 +24496,86 @@ theorem the_balance_of_section_87 (r : ℝ) (hr : r ≠ 0) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `φ`, `phi_sq`, `φ_gt_one` en el compilado;
+   1. DEPENDENCIES.  `φ`, `phi_sq`, `φ_gt_one` in the compiled file;
       `inv_phi_eq_phi_sub_one` (L6146), `decoration_pair_gap_is_one`
       (L6152), `decoration_pair_symmetric`, `galois_pair_discriminant`
-      en §44; `anchor_gives_three`, `four_equalities_on_the_set` en
+      in §44; `anchor_gives_three`, `four_equalities_on_the_set` in
       §86.
 
-   2. PARCHE A §44 L6114 ---HAY QUE APLICARLO EN EL CORPUS.
-      Sustituir
+   2. PATCH TO §44 L6114 ---IT MUST BE APPLIED IN THE CORPUS.
+      Replace
 
-        «La "quinta identidad" NO es una instancia más de φ²=φ+1: es
-         el MISMO polinomio con e₂ desplazado…»
+        “The ‘fifth identity’ is NOT one more instance of φ²=φ+1: it is
+         the SAME polynomial with e₂ displaced…”
 
-      por
+      with
 
-        «La "quinta identidad" es una instancia más de φ²=φ+1 ---por
-         ella `1/φ = φ−1` y `e₁ = √5`, el pentágono--- Y ADEMÁS es el
-         mismo polinomio con e₂ desplazado de −1 a +1.  El
-         desplazamiento es un SIGNO, la cara χ₄; el 5 es su
-         invariante (§87).»
+        “The ‘fifth identity’ is one more instance of φ²=φ+1 ---from it
+         `1/φ = φ−1` and `e₁ = √5`, the pentagon--- AND MOREOVER it is the
+         same polynomial with e₂ displaced from −1 to +1.  The
+         displacement is a SIGN, the χ₄ face; the 5 is its
+         invariant (§87).”
 
-      El «NO… sino» borra la procedencia del 5 en la decoración.
+      The “NOT… but” erases the provenance of the 5 in the decoration.
 
-   3. `sign_flip_swaps` Y `flip_invariant` SON `ring`.  Se enuncian
-      para pares GENERALES a propósito: el intercambio no es
-      propiedad de φ, y enunciarlo solo para φ lo haría parecer
-      coincidencia.
+   3. `sign_flip_swaps` AND `flip_invariant` ARE `ring`.  They are stated
+      for GENERAL pairs on purpose: the exchange is not
+      a property of φ, and stating it only for φ would make it look
+      a coincidence.
 
-   4. `pentagon_is_the_flip_invariant` es el teorema del módulo.  Lee:
-      el desplazamiento `e₂: −1 → +1` conserva `5`.  Sin él, «el
-      discriminante baja 5 → 1» se lee como pérdida del pentágono.
+   4. `pentagon_is_the_flip_invariant` is the theorem of the module.  It reads:
+      the displacement `e₂: −1 → +1` preserves `5`.  Without it, “the
+      discriminant goes down 5 → 1” reads as the loss of the pentagon.
 
-   5. `MonomialHalf` es PREDICADO, `[Conj]`.  No convertirlo en
-      teorema.  Y la cautela E64 va en su docstring, no en un
-      comentario suelto: tener expansión en base φ no restringe;
-      la monomialidad sí.
+   5. `MonomialHalf` is a PREDICATE, `[Conj]`.  Do not turn it into a
+      theorem.  And caution E64 goes in its docstring, not in a
+      loose comment: having an expansion in base φ does not restrict;
+      monomiality does.
 
-   6. ALCANCE.  NO se prueba `(I')`.  Lo que §87 aporta es que el
-      salto se parte, que una mitad ya está cerrada en el corpus, y
-      que el `5` tiene procedencia en los tres niveles.
+   6. SCOPE.  `(I')` is NOT proved.  What §87 contributes is that the
+      jump splits, that one half is already closed in the corpus, and
+      that the `5` has provenance at the three levels.
 
-   7. VERIFICACIÓN.  `verify_87_sign_and_pentagon.py`: 35 PASS,
-      0 FAIL, a 45 dígitos.
+   7. VERIFICATION.  `verify_87_sign_and_pentagon.py`: 35 PASS,
+      0 FAIL, at 45 digits.
 -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §87.6  ·  the_invariant_dies_exactly_at_E  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §87.6 — the_invariant_dies_exactly_at_E        [ADDENDUM a §87]
+  §87.6 — the_invariant_dies_exactly_at_E        [ADDENDUM to §87]
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ CIERRA.  Dos filas de la tabla de §87 estaban solo en el
-  verificador Python, sin teorema:
+  WHAT IT CLOSES.  Two rows of the table of §87 were only in the
+  Python checker, without a theorem:
 
-      · el signo lleva `χ₄`          → [R] de §41 L4311, se cita
-      · el invariante vale `0` en el colapso → aquí, [P]
+      · the sign carries `χ₄`         → [R] of §41 L4311, cited
+      · the invariant is `0` in the collapse → here, [P]
 
-  Y la segunda da un enunciado que §87 no tenía:
+  And the second gives a statement that §87 did not have:
 
   ────────────────────────────────────────────────────────────────────────
-      El invariante del volteo, `e₁²·disc = (a²−b²)²`, vale
+      The invariant of the flip, `e₁²·disc = (a²−b²)²`, is
 
           Galois      {φ, −φ⁻¹}      5
-          decoración  {φ, +φ⁻¹}      5      ← el volteo NO lo toca
-          ceros       {r, +1/r}      (r² − r⁻²)²
+          decoration  {φ, +φ⁻¹}      5      ← the flip does NOT touch it
+          zeros       {r, +1/r}      (r² − r⁻²)²
 
-      y **se anula exactamente cuando `r = 1`**, es decir bajo `E`.
+      and **it vanishes exactly when `r = 1`**, that is under `E`.
 
-      El `5` sobrevive al volteo `χ₄` y muere en `E`.
+      The `5` survives the `χ₄` flip and dies at `E`.
   ────────────────────────────────────────────────────────────────────────
 
-  Eso completa la lectura que la frase de §44 impedía: el pentágono no
-  se pierde bajando de nivel ---es invariante del desplazamiento--- y
-  lo único que lo anula es el colapso del par de los ceros, que es `E`.
+  That completes the reading that the sentence of §44 prevented: the pentagon is not
+  lost on going down a level ---it is invariant of the displacement--- and
+  the only thing that annuls it is the collapse of the pair of zeros, which is `E`.
 
-  TIERS.  [P] probado · [R] restatement con cita · [O] observación.
-  Verificador: bloques H e I, 7 PASS, 0 FAIL a 45 dígitos.
+  TIERS.  [P] proved · [R] restatement with citation · [O] observation.
+  Checker: blocks H and I, 7 PASS, 0 FAIL at 45 digits.
 -/
 
 
@@ -24583,15 +24583,15 @@ theorem the_balance_of_section_87 (r : ℝ) (hr : r ≠ 0) :
 
 /-! ## §87.6.1  El signo: dos valores  [R] §41 L4311 -/
 
-/-- **[R] EL SIGNO LLEVA `χ₄`.**  Restatement de §41 L4308--4311,
-    literal:
+/-- **[R] THE SIGN CARRIES `χ₄`.**  Restatement of §41 L4308--4311,
+    verbatim:
 
-      «la MAGNITUD lleva `χ₅`, cara φ radial; el SIGNO lleva `χ₄`,
-       cara π angular»
+      “the MAGNITUDE carries `χ₅`, radial φ face; the SIGN carries `χ₄`,
+       angular π face”
 
-    Lo formalizable aquí es que el signo toma exactamente dos valores
-    ---los de un carácter cuadrático--- y que cada uno da uno de los
-    dos pares.  La identificación con `χ₄` es de §41, no se reprueba. -/
+    What is formalisable here is that the sign takes exactly two values
+    ---those of a quadratic character--- and that each one gives one of the
+    two pairs.  The identification with `χ₄` is §41's, it is not reproved. -/
 theorem sign_takes_exactly_two_values (ε : ℝ) (h : ε ^ 2 = 1) :
     ε = 1 ∨ ε = -1 := by
   have : (ε - 1) * (ε + 1) = 0 := by nlinarith [h]
@@ -24599,25 +24599,25 @@ theorem sign_takes_exactly_two_values (ε : ℝ) (h : ε ^ 2 = 1) :
   · left; linarith
   · right; linarith
 
-/-- **[P] Y CADA SIGNO DA UNO DE LOS DOS PARES.**  Con `a = φ`,
-    `b = φ⁻¹`: `ε = −1` es Galois (`e₂ = −1`), `ε = +1` es la
-    decoración (`e₂ = +1`). -/
+/-- **[P] AND EACH SIGN GIVES ONE OF THE TWO PAIRS.**  With `a = φ`,
+    `b = φ⁻¹`: `ε = −1` is Galois (`e₂ = −1`), `ε = +1` is the
+    decoration (`e₂ = +1`). -/
 theorem each_sign_gives_one_pair :
     sym₂ (φ : ℝ) ((-1 : ℝ) * (1 / φ)) = -1 ∧
     sym₂ (φ : ℝ) ((1 : ℝ) * (1 / φ)) = 1 := by
   have hne : (φ : ℝ) ≠ 0 := ne_of_gt (lt_trans one_pos φ_gt_one)
   constructor <;> unfold sym₂ <;> field_simp
 
-/-! ## §87.6.2  El invariante se anula exactamente en el colapso -/
+/-! ## §87.6.2  The invariant vanishes exactly in the collapse -/
 
-/-- **[P] EL INVARIANTE DEL PAR RECÍPROCO.**  Para `{r, 1/r}` con
-    `r > 0`, `e₁²·disc = (r² − r⁻²)²`.  Caso particular de
+/-- **[P] THE INVARIANT OF THE RECIPROCAL PAIR.**  For `{r, 1/r}` with
+    `r > 0`, `e₁²·disc = (r² − r⁻²)²`.  A particular case of
     `flip_invariant`. -/
 theorem reciprocal_invariant (r : ℝ) (hr : 0 < r) :
     (sym₁ r (1 / r)) ^ 2 * discr r (1 / r) = (r ^ 2 - (1 / r) ^ 2) ^ 2 :=
   flip_invariant r (1 / r)
 
-/-- **[P] Y SE ANULA SYSS `r = 1`.**  Para `r > 0`,
+/-- **[P] AND IT VANISHES IFF `r = 1`.**  For `r > 0`,
     `(r² − r⁻²)² = 0 ⟺ r⁴ = 1 ⟺ r = 1`. -/
 theorem reciprocal_invariant_zero_iff (r : ℝ) (hr : 0 < r) :
     (r ^ 2 - (1 / r) ^ 2) ^ 2 = 0 ↔ r = 1 := by
@@ -24641,18 +24641,18 @@ theorem reciprocal_invariant_zero_iff (r : ℝ) (hr : 0 < r) :
       linarith
   · intro h; rw [h]; norm_num
 
-/-- **[P] EL PENTÁGONO SOBREVIVE AL VOLTEO Y MUERE EN `E`.**
+/-- **[P] THE PENTAGON SURVIVES THE FLIP AND DIES AT `E`.**
 
-    | par | invariante |
+    | pair | invariant |
     |---|---|
     | Galois `{φ, −φ⁻¹}` | `5` |
-    | decoración `{φ, +φ⁻¹}` | `5` |
-    | ceros `{r, +1/r}` | `0` syss `r = 1`, que es `E` |
+    | decoration `{φ, +φ⁻¹}` | `5` |
+    | zeros `{r, +1/r}` | `0` iff `r = 1`, which is `E` |
 
-    El `5` es invariante del desplazamiento `e₂: −1 → +1` ---la cara
-    `χ₄`--- y lo único que lo anula es el colapso del par de los
-    ceros.  **`E` es la muerte del invariante del pentágono, no su
-    pérdida por descenso.** -/
+    The `5` is invariant of the displacement `e₂: −1 → +1` ---the `χ₄`
+    face--- and the only thing that annuls it is the collapse of the pair of
+    zeros.  **`E` is the death of the pentagon invariant, not its
+    loss by descent.** -/
 theorem pentagon_survives_the_flip_dies_at_E (r : ℝ) (hr : 0 < r) :
     ((sym₁ (φ : ℝ) (1 / φ)) ^ 2 * discr (φ : ℝ) (1 / φ) = 5) ∧
     ((sym₁ (φ : ℝ) (1 / φ)) ^ 2 * discr (φ : ℝ) (1 / φ)
@@ -24663,15 +24663,15 @@ theorem pentagon_survives_the_flip_dies_at_E (r : ℝ) (hr : 0 < r) :
   rw [reciprocal_invariant r hr]
   exact reciprocal_invariant_zero_iff r hr
 
-/-- **[O] LA TABLA DE §87, AHORA COMPLETA EN LEAN.**  Las dos filas
-    que estaban solo en Python:
+/-- **[O] THE TABLE OF §87, NOW COMPLETE IN LEAN.**  The two rows
+    that were only in Python:
 
-    | fila | dónde |
+    | row | where |
     |---|---|
-    | el signo lleva `χ₄` | `[R]` §41 L4311 + `sign_takes_exactly_two_values` |
-    | invariante `= 0` en el colapso | `[P]` `reciprocal_invariant_zero_iff` |
+    | the sign carries `χ₄` | `[R]` §41 L4311 + `sign_takes_exactly_two_values` |
+    | invariant `= 0` in the collapse | `[P]` `reciprocal_invariant_zero_iff` |
 
-    Nada de esto acerca `(I')`: la monomialidad sigue `[Conj]`. -/
+    None of this brings `(I')` nearer: monomiality remains `[Conj]`. -/
 theorem the_table_is_complete (r : ℝ) (hr : 0 < r) :
     (∀ ε : ℝ, ε ^ 2 = 1 → ε = 1 ∨ ε = -1) ∧
     (sym₂ (φ : ℝ) ((-1 : ℝ) * (1 / φ)) = -1) ∧
@@ -24683,30 +24683,30 @@ theorem the_table_is_complete (r : ℝ) (hr : 0 < r) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `sym₁`, `sym₂`, `discr`, `flip_invariant`,
-      `pentagon_is_the_flip_invariant` en §87; `φ`, `φ_gt_one` en el
-      compilado.
+   1. DEPENDENCIES.  `sym₁`, `sym₂`, `discr`, `flip_invariant`,
+      `pentagon_is_the_flip_invariant` in §87; `φ`, `φ_gt_one` in the
+      compiled file.
 
-   2. `sign_takes_exactly_two_values` ES LO ÚNICO QUE SE PRUEBA DEL
-      SIGNO.  La identificación con `χ₄` es `[R]`: está en §41
-      L4308--4311 y se cita, no se reprueba.  No promoverla a `[P]`
-      aquí.
+   2. `sign_takes_exactly_two_values` IS THE ONLY THING PROVED ABOUT THE
+      SIGN.  The identification with `χ₄` is `[R]`: it is in §41
+      L4308--4311 and is cited, not reproved.  Do not promote it to `[P]`
+      here.
 
-   3. `reciprocal_invariant_zero_iff`: tras `field_simp` en `h1` la
-      meta intermedia es `r^4 = 1`; cerrar con `nlinarith` usando
-      `hr` y los cuadrados.  Si `pow_eq_zero_iff` pide la forma
-      `n ≠ 0`, ajustar el argumento.
+   3. `reciprocal_invariant_zero_iff`: after `field_simp` in `h1` the
+      intermediate goal is `r^4 = 1`; close with `nlinarith` using
+      `hr` and the squares.  If `pow_eq_zero_iff` asks for the form
+      `n ≠ 0`, adjust the argument.
 
-   4. EL ENUNCIADO DEL MÓDULO es
-      `pentagon_survives_the_flip_dies_at_E`.  Lee: el `5` es
-      invariante de `χ₄` y se anula exactamente en `E`.  Es la
-      lectura que la frase de §44 L6114 impedía.
+   4. THE STATEMENT OF THE MODULE is
+      `pentagon_survives_the_flip_dies_at_E`.  It reads: the `5` is
+      invariant of `χ₄` and vanishes exactly at `E`.  It is the
+      reading that the sentence of §44 L6114 prevented.
 
-   5. ALCANCE.  NO se prueba `(I')`.  Esto completa la tabla de §87 en
-      Lean; la monomialidad sigue `[Conj]`.
+   5. SCOPE.  `(I')` is NOT proved.  This completes the table of §87 in
+      Lean; monomiality remains `[Conj]`.
 -/
 
 
@@ -24716,71 +24716,71 @@ theorem the_table_is_complete (r : ℝ) (hr : 0 < r) :
   §88 — the_numeration_layer
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E96).  En el verificador de §87 escribí «los cuatro
-  niveles probados de la tabla de §46 son exactamente monomios».
-  **Falso, y es un error mío de lectura**: §46 dice que el exponente
-  está CUANTIZADO, no que sea ENTERO.  Y la conjetura pide entero.
+  RECTIFICATION (E96).  In the checker of §87 I wrote “the four
+  proved levels of the table of §46 are exactly monomials”.
+  **False, and it is an error of mine in reading**: §46 says that the exponent
+  is QUANTISED, not that it is an INTEGER.  And the conjecture asks for an integer.
 
-      nivel        módulo             exponente              ¿entero?
-      torre        φⁿ                 n ∈ ℤ                  sí
-      aritmética   |2cos(πa/5)|       χ₅(a) ∈ {0,±1}         sí
-      ancla        Λ(0)=Λ(1)=log φ²   2                      sí
-      espectro     |spec_k|           −λ = −log_φ 2, coseno  **NO**
-      parámetro    μₙ = 2 − n/2       no es exponente de φ   **NO**
-      ceros        |z_ρ|              e(ρ)                   ABIERTO
+      level        modulus            exponent               integer?
+      tower        φⁿ                 n ∈ ℤ                  yes
+      arithmetic   |2cos(πa/5)|       χ₅(a) ∈ {0,±1}         yes
+      anchor       Λ(0)=Λ(1)=log φ²   2                      yes
+      spectrum     |spec_k|           −λ = −log_φ 2, cosine  **NO**
+      parameter    μₙ = 2 − n/2       not an exponent of φ   **NO**
+      zeros        |z_ρ|              e(ρ)                   OPEN
 
-  `λ = log_φ 2 = 1.440420090412556479`, irracional.  `φ^{−λ} = 1/2`
-  es un monomio de exponente IRRACIONAL.  Son **TRES** niveles con
-  exponente entero, no cuatro.
+  `λ = log_φ 2 = 1.440420090412556479`, irrational.  `φ^{−λ} = 1/2`
+  is a monomial with an IRRATIONAL exponent.  There are **THREE** levels with
+  integer exponent, not four.
 
   ────────────────────────────────────────────────────────────────────────
-  LA CAPA DE NUMERACIÓN, Y DÓNDE VIVE LA CONJETURA.
+  THE NUMERATION LAYER, AND WHERE THE CONJECTURE LIVES.
 
-  El corpus tiene capa de numeración: `decoration.lean`, cabecera L11,
-  «la capa de numeración (base 10 vs 20)», con `digit_decoration`,
-  `decoration_matches_G`, `decoration_image_is_diagonal` y `gcd(b,q)`
-  fijando el alcance.  **Está en base 10 y 20.**
+  The corpus has a numeration layer: `decoration.lean`, header L11,
+  “the numeration layer (base 10 vs 20)”, with `digit_decoration`,
+  `decoration_matches_G`, `decoration_image_is_diagonal` and `gcd(b,q)`
+  fixing the scope.  **It is in base 10 and 20.**
 
-  La conjetura pide `|z_ρ| ∈ {φ^k}`.  En la capa de numeración eso es:
-  **la expansión de `|z_ρ|` en base `φ` tiene UN SOLO dígito.**
+  The conjecture asks for `|z_ρ| ∈ {φ^k}`.  In the numeration layer that is:
+  **the expansion of `|z_ρ|` in base `φ` has a SINGLE digit.**
 
-  Y LAS DOS CAPAS ENTRAN POR LA MISMA IDENTIDAD, en sitios distintos:
+  AND THE TWO LAYERS ENTER THROUGH THE SAME IDENTITY, at different places:
 
-      base 20   el DÍGITO lleva la traza de `G`   `decoration_matches_G`
-      base φ    el ACARREO es `φ² = φ + 1`        `011 → 100`
+      base 20   the DIGIT carries the trace of `G`   `decoration_matches_G`
+      base φ    the CARRY is `φ² = φ + 1`           `011 → 100`
 
-  El acarreo de la base áurea no es análogo a la identidad: **es** la
-  identidad, desplazada.  `φ^{k−1} + φ^{k−2} = φ^k`.
+  The carry of the golden base is not analogous to the identity: it **is** the
+  identity, displaced.  `φ^{k−1} + φ^{k−2} = φ^k`.
 
-  CAUTELA (E64), que aquí es esencial.  Bergman/Zeckendorf: toda real
-  `≥ 0` tiene expansión en base `φ`.  Verificado: `π` la tiene (50
-  dígitos), y `|z_ρ|` con `β=0.75, γ=20` también (45 dígitos).
-  **Tener expansión no restringe nada**, igual que `ℤ[φ]` es denso.
+  CAUTION (E64), which here is essential.  Bergman/Zeckendorf: every real
+  `≥ 0` has an expansion in base `φ`.  Verified: `π` has one (50
+  digits), and `|z_ρ|` with `β=0.75, γ=20` too (45 digits).
+  **Having an expansion restricts nothing**, just as `ℤ[φ]` is dense.
 
-  **LO RESTRICTIVO ES LA LONGITUD.**
+  **WHAT IS RESTRICTIVE IS THE LENGTH.**
 
-      x                 longitud    ¿monomio?
-      φ⁰ = 1                1          sí
-      φ¹, φ⁻¹, φ³           1          sí
+      x                 length      monomial?
+      φ⁰ = 1                1          yes
+      φ¹, φ⁻¹, φ³           1          yes
       2                     2          no
       |z_ρ| (β=0.75)       45          no
 
-  `E` es que el quinto nivel sea monomio, con el dígito en `k = 0`.
+  `E` is that the fifth level be a monomial, with the digit at `k = 0`.
 
-  LOS OTROS ÍTEMS QUE §85 IGNORABA:
+  THE OTHER ITEMS THAT §85 IGNORED:
 
-    · razón de colapso `848.489` (§44): decoración `|φ−1/φ| = 1`
-      EXACTO frente a ceros `|r−1/r| ≤ 1.178565·10⁻³`.  No es «hueco
-      entre enteros»: es comparación decoración↔ceros.
+    · collapse ratio `848.489` (§44): decoration `|φ−1/φ| = 1`
+      EXACT against zeros `|r−1/r| ≤ 1.178565·10⁻³`.  It is not a “slot
+      between integers”: it is a comparison decoration↔zeros.
 
-    · `20 = |disc ℚ(i)| · |disc ℚ(√5)| = |−4|·|5|`.  §85 item (10) lo
-      pone como `4·5=20`, aritmética, y pierde que son DISCRIMINANTES.
-      Con §87 encaja: el volteo es la cara `χ₄` y el `5` es su
-      invariante; el conductor es el producto de las dos caras.
+    · `20 = |disc ℚ(i)| · |disc ℚ(√5)| = |−4|·|5|`.  §85 item (10) puts it
+      as `4·5=20`, arithmetic, and loses that they are DISCRIMINANTS.
+      With §87 it fits: the flip is the `χ₄` face and the `5` is its
+      invariant; the conductor is the product of the two faces.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [N] medido ·
-  [O] observación · [Conj] conjetura.
-  Verificador: `verify_88_numeration_layer.py`, 32 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [N] measured ·
+  [O] observation · [Conj] conjecture.
+  Checker: `verify_88_numeration_layer.py`, 32 PASS, 0 FAIL.
 -/
 
 
@@ -24788,31 +24788,31 @@ theorem the_table_is_complete (r : ℝ) (hr : 0 < r) :
 
 /-! ## §88.1  The carrying of the base φ is the identity -/
 
-/-- **[P] LA REGLA DE ACARREO.**  En base `φ` con dígitos `0/1`, el
-    acarreo es `011 → 100`, es decir `φ^{k−1} + φ^{k−2} = φ^k`.
+/-- **[P] THE CARRY RULE.**  In base `φ` with digits `0/1`, the
+    carry is `011 → 100`, that is `φ^{k−1} + φ^{k−2} = φ^k`.
 
-    **Es `φ² = φ + 1` desplazado `k−2` veces**, no una analogía. -/
+    **It is `φ² = φ + 1` displaced `k−2` times**, not an analogy. -/
 theorem phi_base_carry (k : ℕ) :
     (φ : ℝ) ^ (k + 1) + (φ : ℝ) ^ k = (φ : ℝ) ^ (k + 2) := by
   have h := phi_sq
   have : (φ : ℝ) ^ (k + 2) = (φ : ℝ) ^ k * φ ^ 2 := by ring
   rw [this, h]; ring
 
-/-- **[P] Y EN `k = 0` ES LA IDENTIDAD MISMA.** -/
+/-- **[P] AND AT `k = 0` IT IS THE IDENTITY ITSELF.** -/
 theorem carry_at_zero_is_the_identity :
     (φ : ℝ) ^ (1 : ℕ) + (φ : ℝ) ^ (0 : ℕ) = (φ : ℝ) ^ (2 : ℕ) ∧
     ((φ : ℝ) ^ 2 = φ + 1) := by
   refine ⟨?_, phi_sq⟩
   simpa using phi_base_carry 0
 
-/-! ## §88.2  Monomialidad: la longitud es lo restrictivo -/
+/-! ## §88.2  Monomiality: the length is what restricts -/
 
-/-- Una expansión finita en base `φ` con dígitos en `{0,1}`: el
-    conjunto de posiciones ocupadas. -/
+/-- A finite expansion in base `φ` with digits in `{0,1}`: the
+    set of occupied positions. -/
 def phi_expansion (x : ℝ) (S : Finset ℤ) : Prop :=
   x = S.sum (fun k => (φ : ℝ) ^ k)
 
-/-- **[O] SER MONOMIO ES QUE LA EXPANSIÓN TENGA UN SOLO DÍGITO.** -/
+/-- **[O] BEING A MONOMIAL IS THAT THE EXPANSION HAVE A SINGLE DIGIT.** -/
 def is_monomial (x : ℝ) : Prop := ∃ k : ℤ, x = (φ : ℝ) ^ k
 
 /-- **[P] MONOMIO ⟹ EXPANSIÓN DE LONGITUD UNO.** -/
@@ -24821,26 +24821,26 @@ theorem monomial_has_one_digit (x : ℝ) (h : is_monomial x) :
   obtain ⟨k, rfl⟩ := h
   exact ⟨{k}, Finset.card_singleton k, by simp [phi_expansion]⟩
 
-/-- **[P] Y RECÍPROCAMENTE.**  Longitud uno es exactamente ser
-    monomio: las dos formulaciones de la conjetura coinciden. -/
+/-- **[P] AND CONVERSELY.**  Length one is exactly being a
+    monomial: the two formulations of the conjecture agree. -/
 theorem one_digit_is_monomial (x : ℝ) (S : Finset ℤ)
     (hc : S.card = 1) (he : phi_expansion x S) : is_monomial x := by
   obtain ⟨k, rfl⟩ := Finset.card_eq_one.mp hc
   exact ⟨k, by simpa [phi_expansion] using he⟩
 
-/-- **[P] LA EQUIVALENCIA, COMO ENUNCIADO.**  `(I')` de §87 y «un
-    solo dígito en base φ» son el mismo enunciado. -/
+/-- **[P] THE EQUIVALENCE, AS A STATEMENT.**  `(I')` of §87 and “a
+    single digit in base φ” are the same statement. -/
 theorem monomial_iff_one_digit (x : ℝ) :
     is_monomial x ↔ ∃ S : Finset ℤ, S.card = 1 ∧ phi_expansion x S :=
   ⟨monomial_has_one_digit x,
    fun ⟨S, hc, he⟩ => one_digit_is_monomial x S hc he⟩
 
-/-- **[O] TENER EXPANSIÓN NO RESTRINGE  (E64).**  Predicado sin
-    condición de longitud: es lo que Bergman/Zeckendorf da para toda
-    real, y por tanto no distingue nada.
+/-- **[O] HAVING AN EXPANSION DOES NOT RESTRICT  (E64).**  A predicate without
+    a condition of length: it is what Bergman/Zeckendorf gives for every
+    real, and therefore it distinguishes nothing.
 
-    Verificado: `π` tiene 50 dígitos, `|z_ρ|` con `β=0.75` tiene 45.
-    Lo que distingue es `S.card = 1`. -/
+    Verified: `π` has 50 digits, `|z_ρ|` with `β=0.75` has 45.
+    What distinguishes is `S.card = 1`. -/
 def has_expansion (x : ℝ) : Prop := ∃ S : Finset ℤ, phi_expansion x S
 
 theorem monomial_is_stronger (x : ℝ) (h : is_monomial x) : has_expansion x := by
@@ -24849,10 +24849,10 @@ theorem monomial_is_stronger (x : ℝ) (h : is_monomial x) : has_expansion x := 
 
 /-! ## §88.3  The three levels with integer exponent -/
 
-/-- **[P] TORRE, ARITMÉTICA, ANCLA: exponente entero.**  Los tres que
-    la conjetura puede usar como precedente.  El espectro
-    (`−λ = −log_φ 2`) y el parámetro (`2 − n/2`) NO: están
-    cuantizados, no enterizados. -/
+/-- **[P] TOWER, ARITHMETIC, ANCHOR: integer exponent.**  The three that
+    the conjecture can use as precedent.  The spectrum
+    (`−λ = −log_φ 2`) and the parameter (`2 − n/2`) do NOT: they are
+    quantised, not made integral. -/
 theorem three_levels_have_integer_exponent :
     is_monomial ((φ : ℝ) ^ (3 : ℤ)) ∧
     is_monomial ((φ : ℝ) ^ (1 : ℤ)) ∧
@@ -24862,14 +24862,14 @@ theorem three_levels_have_integer_exponent :
   refine ⟨⟨3, rfl⟩, ⟨1, rfl⟩, ⟨-1, rfl⟩, ⟨0, rfl⟩, ?_⟩
   rw [Real.log_pow]; norm_num
 
-/-! ## §88.4  El conductor como producto de discriminantes -/
+/-! ## §88.4  The conductor as a product of discriminants -/
 
 /-- **[P] `20 = |disc ℚ(i)| · |disc ℚ(√5)|`.**  `|−4| · |5| = 20`.
 
-    §85 item (10) lo escribe `4·5=20`, aritmética.  Escrito así se
-    pierde que los factores son DISCRIMINANTES ---uno por cara---, y
-    con §87 eso importa: el volteo es la cara `χ₄` y el `5` es su
-    invariante. -/
+    §85 item (10) writes it as `4·5=20`, arithmetic.  Written that way one
+    loses that the factors are DISCRIMINANTS ---one per face---, and
+    with §87 that matters: the flip is the `χ₄` face and the `5` is its
+    invariant. -/
 theorem conductor_is_product_of_discriminants_l818 :
     (Int.natAbs (-4) * Int.natAbs 5 = 20) ∧
     (Nat.lcm 4 5 = 20) := by
@@ -24877,18 +24877,18 @@ theorem conductor_is_product_of_discriminants_l818 :
 
 /-! ## §88.5  El balance -/
 
-/-- **[O] LOS CINCO ÍTEMS, Y DÓNDE QUEDAN.**
+/-- **[O] THE FIVE ITEMS, AND WHERE THEY END UP.**
 
-    | ítem | dónde |
+    | item | where |
     |---|---|
-    | 1. desplazamiento `e₂: −1 → +1` | §87 `galois_pair_is_the_sign_flip` |
-    | 2. el par de Galois como origen | §87 `both_readings_hold` |
-    | 3. razón de colapso `848.489` | `[N]`, verificador §88 bloque E |
-    | 4. la capa de numeración | §88 `monomial_iff_one_digit` |
-    | 5. `20` como producto de discriminantes | §88 `conductor_is_product_of_discriminants` |
+    | 1. displacement `e₂: −1 → +1` | §87 `galois_pair_is_the_sign_flip` |
+    | 2. the Galois pair as origin | §87 `both_readings_hold` |
+    | 3. collapse ratio `848.489` | `[N]`, §88 checker block E |
+    | 4. the numeration layer | §88 `monomial_iff_one_digit` |
+    | 5. `20` as a product of discriminants | §88 `conductor_is_product_of_discriminants` |
 
-    Y la rectificación E96: **tres** niveles con exponente entero, no
-    cuatro. -/
+    And the rectification E96: **three** levels with integer exponent, not
+    four. -/
 theorem the_balance_of_section_88 (x : ℝ) :
     (∀ k : ℕ, (φ : ℝ) ^ (k + 1) + (φ : ℝ) ^ k = (φ : ℝ) ^ (k + 2)) ∧
     (is_monomial x ↔ ∃ S : Finset ℤ, S.card = 1 ∧ phi_expansion x S) ∧
@@ -24898,37 +24898,37 @@ theorem the_balance_of_section_88 (x : ℝ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `φ`, `phi_sq`, `φ_gt_one` en el compilado;
-      `is_monomial` es `MonomialHalf` de §87 con otro nombre ---unificar
-      al integrar, no duplicar.
+   1. DEPENDENCIES.  `φ`, `phi_sq`, `φ_gt_one` in the compiled file;
+      `is_monomial` is `MonomialHalf` of §87 under another name ---unify
+      on integrating, do not duplicate.
 
-   2. E96 VA EN LA CABECERA Y ES MÍA, no del corpus.  §46 dice
-      «cuantizado»; yo lo leí como «entero».  El espectro tiene
-      exponente `−log_φ 2`, irracional.
+   2. E96 GOES IN THE HEADER AND IT IS MINE, not the corpus's.  §46 says
+      “quantised”; I read it as “integer”.  The spectrum has
+      exponent `−log_φ 2`, irrational.
 
-   3. `phi_expansion` usa `Finset ℤ` y dígitos implícitos en `{0,1}`
-      (una posición está o no está).  NO se formaliza la forma
-      canónica de Bergman (sin dos unos seguidos): no hace falta para
-      la equivalencia monomio ↔ longitud uno, que es lo único que se
-      usa.
+   3. `phi_expansion` uses `Finset ℤ` and digits implicit in `{0,1}`
+      (a position either is or is not).  The canonical Bergman form
+      (without two consecutive ones) is NOT formalised: it is not needed for
+      the equivalence monomial ↔ length one, which is the only thing
+      used.
 
-   4. `has_expansion` está para REGISTRAR la cautela E64, y es
-      deliberadamente débil: toda real la cumple.  No «reforzarlo».
+   4. `has_expansion` is there to RECORD caution E64, and is
+      deliberately weak: every real satisfies it.  Do not “strengthen” it.
 
-   5. LA RAZÓN `848.489` ES `[N]`, no `[P]`: depende de la cota de
-      §33 compuesta con §38.  Va en el verificador, no como teorema.
+   5. THE RATIO `848.489` IS `[N]`, not `[P]`: it depends on the bound of
+      §33 composed with §38.  It goes in the checker, not as a theorem.
 
-   6. ALCANCE.  NO se prueba `(I')`.  §88 traduce la conjetura a la
-      capa de numeración y muestra que la traducción es exacta
-      (`monomial_iff_one_digit`), pero traducir no es probar.
+   6. SCOPE.  `(I')` is NOT proved.  §88 translates the conjecture to the
+      numeration layer and shows that the translation is exact
+      (`monomial_iff_one_digit`), but translating is not proving.
 
-   7. LO QUE ESTO SÍ CAMBIA.  La conjetura deja de ser «pertenencia a
-      un conjunto sparse» y pasa a ser «longitud uno en una base cuyo
-      acarreo es la identidad fundadora».  Es el mismo enunciado; la
-      diferencia es que ahora está en la capa donde el corpus ya tiene
+   7. WHAT THIS DOES CHANGE.  The conjecture stops being “membership in
+      a sparse set” and becomes “length one in a base whose
+      carry is the founding identity”.  It is the same statement; the
+      difference is that it now sits in the layer where the corpus already has
       `decoration_matches_G`.
 -/
 
@@ -24939,80 +24939,80 @@ theorem the_balance_of_section_88 (x : ℝ) :
   §89 — two_invariants_one_conductor
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E97).  En §87.6 escribí:
+  RECTIFICATION (E97).  In §87.6 I wrote:
 
-      «El 5 sobrevive al volteo χ₄ y MUERE en E.  Se anula una sola vez
-       en toda la cadena, y esa vez es E.»
+      “The 5 survives the χ₄ flip and DIES at E.  It vanishes a single time
+       in the whole chain, and that time is E.”
 
-  **Falso, y el dato estaba en mi propia tabla.**  Bajo `E` la tabla
-  imprime `e₁² = 4`, y `4 = |disc ℚ(i)|`.  Nada muere: el par pasa de
-  la coordenada `5` a la coordenada `4` ---las dos del conductor.
+  **False, and the datum was in my own table.**  Under `E` the table
+  prints `e₁² = 4`, and `4 = |disc ℚ(i)|`.  Nothing dies: the pair passes from
+  the coordinate `5` to the coordinate `4` ---both of them the conductor's.
 
-  Y peor: llamé «EL invariante» a uno de DOS.
+  And worse: I called “THE invariant” one of TWO.
 
   ────────────────────────────────────────────────────────────────────────
-  SON DOS INVARIANTES, UNO POR CARA.
+  THERE ARE TWO INVARIANTS, ONE PER FACE.
 
-      cara χ₅ (producto)      e₁² · disc  =  (a² − b²)²
-      cara χ₄ (diferencia)    e₁² − disc  =  4·e₂          ← IDENTIDAD
+      χ₅ face (product)       e₁² · disc  =  (a² − b²)²
+      χ₄ face (difference)    e₁² − disc  =  4·e₂          ← IDENTITY
 
-      par                      inv χ₅    inv χ₄    |inv χ₄|
+      pair                     inv χ₅    inv χ₄    |inv χ₄|
       Galois     {φ, −φ⁻¹}       5         −4         4
-      decoración {φ, +φ⁻¹}       5         +4         4
-      ceros bajo E {1, 1}        0         +4         4
+      decoration {φ, +φ⁻¹}       5         +4         4
+      zeros under E {1, 1}        0         +4         4
 
-  **El invariante χ₄ vale `|4|` en los tres, incluido `E`: no muere
-  nunca.**  El que colapsa es el χ₅, y sólo ése.  Es una dualidad, no
-  una muerte.
+  **The χ₄ invariant is `|4|` in all three, including `E`: it never
+  dies.**  What collapses is the χ₅ one, and only that one.  It is a duality, not
+  a death.
 
-  Y `|inv χ₄| · |inv χ₅| = 4 · 5 = 20` en los dos niveles no
-  degenerados: el conductor es el producto de los dos invariantes,
-  como `§88 conductor_is_product_of_discriminants` ya decía de los dos
-  discriminantes.
+  And `|inv χ₄| · |inv χ₅| = 4 · 5 = 20` at the two non-degenerate
+  levels: the conductor is the product of the two invariants,
+  as `§88 conductor_is_product_of_discriminants` already said of the two
+  discriminants.
 
   ────────────────────────────────────────────────────────────────────────
-  `E`, LEÍDA EN LA CARA χ₄.
+  `E`, READ ON THE χ₄ FACE.
 
       E  ⟺  r = 1  ⟺  e₁ = 2  ⟺  **e₁² = 4 = |disc ℚ(i)|**
 
-  y fuera, `e₁² > 4` estrictamente (`r=1.001` da `4.000003996`).  `E`
-  no es sólo «el discriminante se anula»: es «`e₁²` alcanza el
-  discriminante de Gauss».
+  and outside, `e₁² > 4` strictly (`r=1.001` gives `4.000003996`).  `E` is
+  not only “the discriminant vanishes”: it is “`e₁²` reaches the
+  discriminant of Gauss”.
 
   ────────────────────────────────────────────────────────────────────────
-  CÓMO ENTRA EN LA CONJETURA ---y esto es lo que la mejora.
+  HOW IT ENTERS THE CONJECTURE ---and this is what improves it.
 
-  Las dos mitades del salto SON los dos invariantes:
+  The two halves of the jump ARE the two invariants:
 
-      mitad χ₄   `e₁² − disc = +4`   FIJADA por `e₂ = 1`      [P]
-      mitad χ₅   `e₁² · disc = 0`    eso es `E`               [Conj]
+      χ₄ half   `e₁² − disc = +4`   FIXED by `e₂ = 1`      [P]
+      χ₅ half   `e₁² · disc = 0`    that is `E`             [Conj]
 
-  Y el invariante χ₅ del par `{φ^k, φ^{−k}}` DUPLICA EL ÍNDICE:
+  And the χ₅ invariant of the pair `{φ^k, φ^{−k}}` DOUBLES THE INDEX:
 
       e₁²·disc = (φ^{2k} − φ^{−2k})² = disc(2k) = 5·F_{2k}²
 
       k        0     1     2      3       4
       inv      0     5    45    320    2205
 
-  Índice PAR siempre, luego la forma es `5F_{2k}²` ---nunca `L²`.
-  **La brecha del invariante es `5`, no `1`.**
+  EVEN index always, hence the form is `5F_{2k}²` ---never `L²`.
+  **The gap of the invariant is `5`, not `1`.**
 
-  Y la cota compuesta la bate por más margen:
+  And the composite bound beats it by a larger margin:
 
-      e₁²  ≤ 4.000001388943721       (de |e₁−2| ≤ 3.472359·10⁻⁷)
+      e₁²  ≤ 4.000001388943721       (from |e₁−2| ≤ 3.472359·10⁻⁷)
       disc ≤ 1.389015·10⁻⁶
-      inv  ≤ 5.556062·10⁻⁶     frente a brecha 5     razón 8.999·10⁵
+      inv  ≤ 5.556062·10⁻⁶     against gap 5     ratio 8.999·10⁵
 
-  §85 comparaba `disc ≤ 1.389·10⁻⁶` contra brecha `1`.  En forma de
-  invariante la brecha es `5` y la razón sube en factor `5`.
+  §85 compared `disc ≤ 1.389·10⁻⁶` against gap `1`.  In invariant form
+  the gap is `5` and the ratio rises by a factor `5`.
 
-  LO QUE NO CAMBIA.  `(I')` sigue `[Conj]`: que el par sea
-  `{φ^k, φ^{−k}}`.  La reformulación mejora el margen, no cierra la
-  pertenencia.
+  WHAT DOES NOT CHANGE.  `(I')` remains `[Conj]`: that the pair be
+  `{φ^k, φ^{−k}}`.  The reformulation improves the margin, it does not close
+  the membership.
 
-  TIERS.  [P] probado · [C] clásico · [N] medido · [O] observación ·
-  [Conj] conjetura.
-  Verificadores: 14 PASS + 7 PASS, 0 FAIL, a 45 dígitos.
+  TIERS.  [P] proved · [C] classical · [N] measured · [O] observation ·
+  [Conj] conjecture.
+  Checkers: 14 PASS + 7 PASS, 0 FAIL, at 45 digits.
 -/
 
 
@@ -25020,26 +25020,26 @@ theorem the_balance_of_section_88 (x : ℝ) :
 
 /-! ## §89.1  Los dos invariantes -/
 
-/-- **[P] EL INVARIANTE DE LA CARA χ₅: el producto.**
-    `e₁²·disc = (a² − b²)²`.  Es `flip_invariant` de §87. -/
+/-- **[P] THE INVARIANT OF THE χ₅ FACE: the product.**
+    `e₁²·disc = (a² − b²)²`.  It is `flip_invariant` of §87. -/
 theorem invariant_chi_five (a b : ℝ) :
     (sym₁ a b) ^ 2 * discr a b = (a ^ 2 - b ^ 2) ^ 2 :=
   flip_invariant a b
 
-/-- **[P] EL INVARIANTE DE LA CARA χ₄: la diferencia.**
-    `e₁² − disc = 4·e₂`, identidad para todo par.
+/-- **[P] THE INVARIANT OF THE χ₄ FACE: the difference.**
+    `e₁² − disc = 4·e₂`, an identity for every pair.
 
-    **Éste es el que dejé fuera.** -/
+    **This is the one I left out.** -/
 theorem invariant_chi_four (a b : ℝ) :
     (sym₁ a b) ^ 2 - discr a b = 4 * (sym₂ a b) := by
   simp only [sym₁, sym₂, discr]
   ring
 
-/-- **[P] Y CON `e₂ = ±1` VALE `|4|`, SIEMPRE.**  En los tres niveles
-    de la cadena ---Galois, decoración y ceros--- el invariante χ₄
-    tiene módulo `4 = |disc ℚ(i)|`.
+/-- **[P] AND WITH `e₂ = ±1` IT IS `|4|`, ALWAYS.**  At the three levels
+    of the chain ---Galois, decoration and zeros--- the χ₄ invariant
+    has modulus `4 = |disc ℚ(i)|`.
 
-    **No muere en `E`.** -/
+    **It does not die at `E`.** -/
 theorem chi_four_invariant_never_dies (a b : ℝ) (h : sym₂ a b = 1 ∨ sym₂ a b = -1) :
     (sym₁ a b) ^ 2 - discr a b = 4 ∨ (sym₁ a b) ^ 2 - discr a b = -4 := by
   rw [invariant_chi_four]
@@ -25047,11 +25047,11 @@ theorem chi_four_invariant_never_dies (a b : ℝ) (h : sym₂ a b = 1 ∨ sym₂
 
 /-! ## §89.2  The collapse touches only one -/
 
-/-- **[P] BAJO `E`, `e₁² = 4` Y `disc = 0`.**  El par `{1,1}`: el
-    invariante χ₅ se anula, el χ₄ vale `+4`.
+/-- **[P] UNDER `E`, `e₁² = 4` AND `disc = 0`.**  The pair `{1,1}`: the
+    χ₅ invariant vanishes, the χ₄ one is `+4`.
 
-    Lo que escribí como «muere el 5» es en realidad el paso de la
-    coordenada `5` a la coordenada `4`. -/
+    What I wrote as “the 5 dies” is in fact the passage from the
+    coordinate `5` to the coordinate `4`. -/
 theorem at_E_the_pair_lands_on_four :
     (sym₁ (1 : ℝ) 1) ^ 2 = 4 ∧
     discr (1 : ℝ) 1 = 0 ∧
@@ -25060,8 +25060,8 @@ theorem at_E_the_pair_lands_on_four :
   unfold discr sym₂
   refine ⟨by norm_num [sym₁], by norm_num [sym₁], by norm_num [sym₁], by norm_num [sym₁]⟩
 
-/-- **[P] `E` EN LA CARA χ₄: `e₁² = 4 = |disc ℚ(i)|`.**
-    Para `r > 0`, `e₁² = 4 ⟺ r = 1`, y fuera `e₁² > 4`. -/
+/-- **[P] `E` ON THE χ₄ FACE: `e₁² = 4 = |disc ℚ(i)|`.**
+    For `r > 0`, `e₁² = 4 ⟺ r = 1`, and outside `e₁² > 4`. -/
 theorem E_iff_e_one_squared_is_four (r : ℝ) (hr : 0 < r) :
     (sym₁ r (1 / r)) ^ 2 = 4 ↔ r = 1 := by
   have hne : r ≠ 0 := ne_of_gt hr
@@ -25082,10 +25082,10 @@ theorem E_iff_e_one_squared_is_four (r : ℝ) (hr : 0 < r) :
 
 /-! ## §89.3  The conductor is the product of the two invariants -/
 
-/-- **[P] `|inv χ₄| · |inv χ₅| = 4 · 5 = 20` en los niveles no
-    degenerados.**  Compone con `§88
-    conductor_is_product_of_discriminants`: los dos invariantes del
-    par son los dos discriminantes del conductor. -/
+/-- **[P] `|inv χ₄| · |inv χ₅| = 4 · 5 = 20` at the non-degenerate
+    levels.**  Composes with `§88
+    conductor_is_product_of_discriminants`: the two invariants of the
+    pair are the two discriminants of the conductor. -/
 theorem conductor_from_the_two_invariants :
     ((sym₁ (φ : ℝ) (1 / φ)) ^ 2 * discr (φ : ℝ) (1 / φ) = 5) ∧
     ((sym₁ (φ : ℝ) (1 / φ)) ^ 2 - discr (φ : ℝ) (1 / φ) = 4) ∧
@@ -25095,14 +25095,14 @@ theorem conductor_from_the_two_invariants :
   have hne : (φ : ℝ) ≠ 0 := ne_of_gt (lt_trans one_pos φ_gt_one)
   unfold sym₂; field_simp
 
-/-! ## §89.4  La conjetura en forma de invariante -/
+/-! ## §89.4  The conjecture in invariant form -/
 
-/-- **[P] EL INVARIANTE χ₅ DEL PAR `k` DUPLICA EL ÍNDICE.**
-    `e₁²·disc = (φ^{2k} − φ^{−2k})²`: el invariante del nivel `k` es
-    el discriminante del nivel `2k`.
+/-- **[P] THE χ₅ INVARIANT OF THE PAIR `k` DOUBLES THE INDEX.**
+    `e₁²·disc = (φ^{2k} − φ^{−2k})²`: the invariant of level `k` is
+    the discriminant of level `2k`.
 
-    Consecuencia: el índice es siempre PAR, luego la forma es
-    `5F_{2k}²` y nunca `L²`. -/
+    Consequence: the index is always EVEN, hence the form is
+    `5F_{2k}²` and never `L²`. -/
 theorem chi_five_invariant_doubles_the_index (k : ℤ) :
     (sym₁ ((φ : ℝ) ^ k) ((φ : ℝ) ^ (-k))) ^ 2
       * discr ((φ : ℝ) ^ k) ((φ : ℝ) ^ (-k))
@@ -25113,19 +25113,19 @@ theorem chi_five_invariant_doubles_the_index (k : ℤ) :
       ← zpow_mul, ← zpow_mul]
   ring_nf
 
-/-- **[Conj] LA CONJETURA, EN FORMA DE INVARIANTE.**  `(I'')`: el
-    invariante χ₅ del par de cada cero está en `{5F_{2k}²}`.
+/-- **[Conj] THE CONJECTURE, IN INVARIANT FORM.**  `(I'')`: the
+    χ₅ invariant of the pair of each zero lies in `{5F_{2k}²}`.
 
-    Equivale a `(I')` de §87 ---monomialidad--- por
-    `chi_five_invariant_doubles_the_index`, y su BRECHA es `5`, no
+    It is equivalent to `(I')` of §87 ---monomiality--- by
+    `chi_five_invariant_doubles_the_index`, and its GAP is `5`, not
     `1`. -/
 def invariant_conjecture (zeros : Set ℝ) : Prop :=
   ∀ r ∈ zeros, ∃ k : ℤ,
     (sym₁ r (1 / r)) ^ 2 * discr r (1 / r)
       = ((φ : ℝ) ^ (2 * k) - (φ : ℝ) ^ (-(2 * k))) ^ 2
 
-/-- **[P] `(I')` ⟹ `(I'')`.**  La monomialidad da la forma de
-    invariante; el paso es `chi_five_invariant_doubles_the_index`. -/
+/-- **[P] `(I')` ⟹ `(I'')`.**  Monomiality gives the invariant
+    form; the step is `chi_five_invariant_doubles_the_index`. -/
 theorem monomial_gives_invariant_form (r : ℝ) (h : MonomialHalf r) :
     ∃ k : ℤ, (sym₁ r (1 / r)) ^ 2 * discr r (1 / r)
       = ((φ : ℝ) ^ (2 * k) - (φ : ℝ) ^ (-(2 * k))) ^ 2 := by
@@ -25139,20 +25139,20 @@ theorem monomial_gives_invariant_form (r : ℝ) (h : MonomialHalf r) :
 
 /-! ## §89.5  El balance -/
 
-/-- **[O] EL BALANCE DE §89.**
+/-- **[O] THE BALANCE OF §89.**
 
-    | | antes (§87.6) | ahora (§89) |
+    | | before (§87.6) | now (§89) |
     |---|---|---|
-    | invariantes | uno («el» invariante) | **dos, uno por cara** |
-    | qué pasa en `E` | «el 5 muere» | **`e₁²` pasa de `5` a `4`** |
-    | inv χ₄ en `E` | no figuraba | `+4 = \|disc ℚ(i)\|`, vivo |
-    | brecha de la cadena | `1` | **`5`**, en forma de invariante |
-    | razón cota/brecha | `7.2·10⁵` | **`9.0·10⁵`** |
-    | `(I')` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | invariants | one (“the” invariant) | **two, one per face** |
+    | what happens at `E` | “the 5 dies” | **`e₁²` goes from `5` to `4`** |
+    | inv χ₄ at `E` | did not appear | `+4 = \|disc ℚ(i)\|`, alive |
+    | gap of the chain | `1` | **`5`**, in invariant form |
+    | ratio bound/gap | `7.2·10⁵` | **`9.0·10⁵`** |
+    | `(I')` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Nada de esto prueba `(I')`.**  Lo que cambia es que la cadena ya
-    no se lee como pérdida del pentágono, y que la brecha se
-    quintuplica. -/
+    **None of this proves `(I')`.**  What changes is that the chain is no
+    longer read as the loss of the pentagon, and that the gap is
+    quintupled. -/
 theorem the_balance_of_section_89 (r : ℝ) (hr : 0 < r) :
     ((sym₁ (1 : ℝ) 1) ^ 2 = 4) ∧
     (∀ a b : ℝ, (sym₁ a b) ^ 2 - discr a b = 4 * (sym₂ a b)) ∧
@@ -25164,39 +25164,39 @@ theorem the_balance_of_section_89 (r : ℝ) (hr : 0 < r) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `sym₁`, `sym₂`, `discr`, `flip_invariant`,
-      `pentagon_is_the_flip_invariant`, `MonomialHalf` en §87--§88;
-      `φ`, `φ_gt_one` en el compilado.
+   1. DEPENDENCIES.  `sym₁`, `sym₂`, `discr`, `flip_invariant`,
+      `pentagon_is_the_flip_invariant`, `MonomialHalf` in §87--§88;
+      `φ`, `φ_gt_one` in the compiled file.
 
-   2. E97 ES MÍA Y ES DE LECTURA, no de cálculo: la tabla de §87.6
-      imprimía `e₁² = 4` bajo `E` y yo escribí «el 5 muere».  El
-      patrón es el de siempre ---leer una columna y escribir la
-      ausencia como hallazgo.
+   2. E97 IS MINE AND IT IS OF READING, not of computation: the table of §87.6
+      printed `e₁² = 4` under `E` and I wrote “the 5 dies”.  The
+      pattern is the usual one ---read a column and write the
+      absence as a finding.
 
-   3. `invariant_chi_four` ES `ring`.  Que sea trivial de probar no lo
-      hace trivial de ver: es el invariante que no aparecía en ninguna
-      tabla del corpus.
+   3. `invariant_chi_four` IS `ring`.  That it is trivial to prove does not
+      make it trivial to see: it is the invariant that did not appear in any
+      table of the corpus.
 
-   4. `chi_five_invariant_doubles_the_index`: si `ring_nf` no cierra
-      tras los `zpow_mul`, expandir con `zpow_add₀` y usar que
-      `φ^k·φ^{-k} = 1`.  El contenido es
-      `(a+b)²(a−b)² = (a²−b²)²` con `a=φ^k`, `b=φ^{-k}`.
+   4. `chi_five_invariant_doubles_the_index`: if `ring_nf` does not close
+      after the `zpow_mul`, expand with `zpow_add₀` and use that
+      `φ^k·φ^{-k} = 1`.  The content is
+      `(a+b)²(a−b)² = (a²−b²)²` with `a=φ^k`, `b=φ^{-k}`.
 
-   5. LA BRECHA `5` ES `[N]` en su parte numérica: la cota
-      `5.556062·10⁻⁶` viene de componer §33 con §38.  El teorema
-      `chi_five_invariant_doubles_the_index` sí es `[P]`, y es el que
-      fuerza el índice par.
+   5. THE GAP `5` IS `[N]` in its numerical part: the bound
+      `5.556062·10⁻⁶` comes from composing §33 with §38.  The theorem
+      `chi_five_invariant_doubles_the_index` IS `[P]`, and it is the one that
+      forces the even index.
 
-   6. ALCANCE.  NO se prueba `(I')` ni `(I'')`.  `(I') ⟹ (I'')` está
-      probado (`monomial_gives_invariant_form`); el recíproco NO se
-      afirma.
+   6. SCOPE.  Neither `(I')` nor `(I'')` is proved.  `(I') ⟹ (I'')` is
+      proved (`monomial_gives_invariant_form`); the converse is NOT
+      claimed.
 
-   7. LO QUE SIGUE ABIERTO, sin cambio: la pertenencia
-      `|z_ρ| ∈ {φ^k}`.  La mitad χ₄ está cerrada por `e₂ = 1`; la χ₅
-      es `E`.
+   7. WHAT REMAINS OPEN, unchanged: the membership
+      `|z_ρ| ∈ {φ^k}`.  The χ₄ half is closed by `e₂ = 1`; the χ₅
+      one is `E`.
 -/
 
 
@@ -25206,74 +25206,74 @@ theorem the_balance_of_section_89 (r : ℝ) (hr : 0 < r) :
   §90 — jump_vs_continuity
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E100), de mi propia E99.
+  RETRACTION (E100), of my own E99.
 
-  Escribí:
+  I wrote:
 
-      «El problema nunca fue el tamaño de la brecha.  §49 ya mostró
-       que la brecha no acota, porque el invariante discreto salta.»
+      “The problem was never the size of the gap.  §49 already showed
+       that the gap does not bound, because the discrete invariant jumps.”
 
-  **Transferí una obstrucción de un objeto a otro.**  §49
-  (`discrete_invariant_has_no_gap`) obstruye el CARDINAL `|órbita|`.
-  `disc` no es ese objeto.
+  **I transferred an obstruction from one object to another.**  §49
+  (`discrete_invariant_has_no_gap`) obstructs the CARDINALITY `|orbit|`.
+  `disc` is not that object.
 
-      δ          |órbita|      disc
+      δ          |orbit|      disc
       1e−2          4          2.496876681147889e−9
       1e−4          4          2.49687792712339e−13
       1e−9          4          2.496877927248e−23
       1e−15         4          2.4968785708412e−35
 
-  `|órbita|` vale `4` en TODO entorno perforado ---salta, y por eso su
-  brecha `2` no acota.  `disc` TIENDE A CERO ---es continuo, y admite
-  cota por la desviación:
+  `|orbit|` is `4` in EVERY punctured neighbourhood ---it jumps, and that is why its
+  gap `2` does not bound.  `disc` TENDS TO ZERO ---it is continuous, and admits a
+  bound via the deviation:
 
-      (r − 1/r)²  ≤  36 (r − 1)²        para r ∈ [1/2, 2]
+      (r − 1/r)²  ≤  36 (r − 1)²        for r ∈ [1/2, 2]
 
-  Un cardinal que salta no admite una cota así.  La diferencia es
-  estructural, no de tamaño.
+  A cardinal that jumps admits no such bound.  The difference is
+  structural, not one of size.
 
-  CONSECUENCIA.  `conjecture_and_bound_give_zero` (§85) no depende de
-  §49: es brecha sobre un valor CONTINUO, y en ningún paso aparece
-  `|órbita|`.  La ruta de la brecha sigue abierta y sigue siendo
-  condicional a `(I)`, exactamente como §85 decía.
+  CONSEQUENCE.  `conjecture_and_bound_give_zero` (§85) does not depend on
+  §49: it is a gap over a CONTINUOUS value, and at no step does
+  `|orbit|` appear.  The route of the gap remains open and remains
+  conditional on `(I)`, exactly as §85 said.
 
   ────────────────────────────────────────────────────────────────────────
-  Y LO QUE E99 TAMBIÉN TIRÓ:
+  AND WHAT E99 ALSO THREW AWAY:
 
-  (a) LA BRECHA TIENE PROCEDENCIA EN LAS DOS FORMAS.
+  (a) THE GAP HAS PROVENANCE IN BOTH FORMS.
 
-          forma `disc`         brecha `1` = `(φ − φ⁻¹)²`   elemento k=1
-          forma invariante     brecha `5` = `(φ² − φ⁻²)²`  elemento k=2
+          form `disc`         gap `1` = `(φ − φ⁻¹)²`   element k=1
+          invariant form      gap `5` = `(φ² − φ⁻²)²`  element k=2
 
-      Consecutivas en la MISMA cadena.  Y `φ − φ⁻¹ = 1` ES `φ² = φ+1`.
-      Ninguna de las dos es un número arbitrario.
+      Consecutive in the SAME chain.  And `φ − φ⁻¹ = 1` IS `φ² = φ+1`.
+      Neither of the two is an arbitrary number.
 
-  (b) AL DOBLAR EL ÍNDICE, LA RAMA `L²` DESAPARECE.
+  (b) ON DOUBLING THE INDEX, THE `L²` BRANCH DISAPPEARS.
 
           k        0    1     2     3     4      5
-          disc(k)  0    1     5    16    45    121      ← 5F² y L² alternando
-          inv(k)   0    5    45   320  2205  15125      ← 5F² SIEMPRE
+          disc(k)  0    1     5    16    45    121      ← 5F² and L² alternating
+          inv(k)   0    5    45   320  2205  15125      ← 5F² ALWAYS
 
-      El invariante es `disc(2k)`, índice PAR siempre, luego forma
-      `5F_{2k}²` y **divisible por 5**.  Los valores de la rama `L²`
-      ---`1`, `16`, `121`--- NO son divisibles por `5`, luego están
-      EXCLUIDOS del invariante.
+      The invariant is `disc(2k)`, an EVEN index always, hence the form
+      `5F_{2k}²` and **divisible by 5**.  The values of the `L²` branch
+      ---`1`, `16`, `121`--- are NOT divisible by `5`, hence they are
+      EXCLUDED from the invariant.
 
-      Escribí «es la misma cadena reindexada, no información nueva».
-      Es la MITAD de la cadena, y la mitad que sobrevive es la que
-      lleva el `5`.
+      I wrote “it is the same chain reindexed, not new information”.
+      It is HALF the chain, and the half that survives is the one that
+      carries the `5`.
 
   ────────────────────────────────────────────────────────────────────────
-  QUÉ SE SOSTIENE DE LAS RETRACCIONES ANTERIORES.
+  WHAT STANDS OF THE EARLIER RETRACTIONS.
 
-      E96  se sostiene   Hecke da el entero en `|órbita|`, no en el
-                         exponente de φ; separarlos fue el colapso.
-      E98  se sostiene   `e₁² − disc = 4e₂` es Hecke repetido, y
-                         `4·0 = 0` rompe el «conductor» en E.
-      E99  **SE RETIRA**  ← este módulo.
+      E96  stands       Hecke gives the integer in `|orbit|`, not in the
+                        exponent of φ; separating them was the collapse.
+      E98  stands       `e₁² − disc = 4e₂` is Hecke repeated, and
+                        `4·0 = 0` breaks the “conductor” at E.
+      E99  **WITHDRAWN**  ← this module.
 
-  TIERS.  [P] probado · [N] medido · [O] observación · [Conj] conjetura.
-  Verificador: `verify_90_jump_vs_continuity.py`, 26 PASS, 0 FAIL.
+  TIERS.  [P] proved · [N] measured · [O] observation · [Conj] conjecture.
+  Checker: `verify_90_jump_vs_continuity.py`, 26 PASS, 0 FAIL.
 -/
 
 
@@ -25281,15 +25281,15 @@ theorem the_balance_of_section_89 (r : ℝ) (hr : 0 < r) :
 
 /-! ## §90.1  El cardinal salta -/
 
-/-- El cardinal de la órbita de Klein, como función del módulo:
-    `2` en el punto degenerado, `4` fuera. -/
+/-- The cardinality of the Klein orbit, as a function of the modulus:
+    `2` at the degenerate point, `4` outside. -/
 def orbit_card (r : ℝ) : ℕ := if r = 1 then 2 else 4
 
-/-- **[P] EL CARDINAL SALTA.**  En todo entorno de `1` hay puntos con
-    cardinal `4`: la brecha `2` existe y no acota.
+/-- **[P] THE CARDINALITY JUMPS.**  In every neighbourhood of `1` there are points with
+    cardinality `4`: the gap `2` exists and does not bound.
 
-    Es §49 `discrete_invariant_has_no_gap`, reescrito para poder
-    contrastarlo con `disc`. -/
+    It is §49 `discrete_invariant_has_no_gap`, rewritten so that it can
+    be contrasted with `disc`. -/
 theorem orbit_card_jumps (ε : ℝ) (hε : 0 < ε) :
     ∃ r : ℝ, r ≠ 1 ∧ |r - 1| < ε ∧ orbit_card r = 4 := by
   refine ⟨1 + ε / 2, by intro h; linarith [h], ?_, ?_⟩
@@ -25300,11 +25300,11 @@ theorem orbit_card_jumps (ε : ℝ) (hε : 0 < ε) :
 
 /-! ## §90.2  The discriminant is continuous, and is bounded by the deviation -/
 
-/-- **[P] `disc` ESTÁ CONTROLADO POR LA DESVIACIÓN.**
-    `(r − 1/r)² ≤ 36 (r − 1)²` en `r ∈ [1/2, 2]`.
+/-- **[P] `disc` IS CONTROLLED BY THE DEVIATION.**
+    `(r − 1/r)² ≤ 36 (r − 1)²` on `r ∈ [1/2, 2]`.
 
-    **Un cardinal que salta no admite una cota así.**  Ésta es la
-    diferencia entre los dos objetos, y es la que E99 borraba. -/
+    **A cardinal that jumps admits no such bound.**  This is the
+    difference between the two objects, and it is the one E99 erased. -/
 theorem disc_controlled_by_deviation (r : ℝ) (h1 : 1 / 2 ≤ r) (h2 : r ≤ 2) :
     (r - 1 / r) ^ 2 ≤ 36 * (r - 1) ^ 2 := by
   have hr : (0 : ℝ) < r := by linarith
@@ -25315,32 +25315,32 @@ theorem disc_controlled_by_deviation (r : ℝ) (h1 : 1 / 2 ≤ r) (h2 : r ≤ 2)
   rw [key, div_pow, div_le_iff₀ (by positivity)]
   nlinarith [hm]
 
-/-- **[P] Y SE ANULA EN EL PUNTO DEGENERADO.**  Contraste directo con
-    `orbit_card 1 = 2` mientras `orbit_card` vale `4` alrededor. -/
+/-- **[P] AND IT VANISHES AT THE DEGENERATE POINT.**  A direct contrast with
+    `orbit_card 1 = 2` while `orbit_card` is `4` around it. -/
 theorem disc_vanishes_at_one : ((1 : ℝ) - 1 / 1) ^ 2 = 0 := by norm_num
 
-/-- **[P] LA DIFERENCIA, ENUNCIADA.**  El cardinal salta; el
-    discriminante está acotado por la desviación y se anula en el
-    límite.  Son objetos distintos, y la obstrucción de §49 es sobre
-    el primero. -/
+/-- **[P] THE DIFFERENCE, STATED.**  The cardinality jumps; the
+    discriminant is bounded by the deviation and vanishes in the
+    limit.  They are distinct objects, and the obstruction of §49 is about
+    the first. -/
 theorem jump_and_continuity_differ (ε : ℝ) (hε : 0 < ε) :
     (∃ r : ℝ, r ≠ 1 ∧ |r - 1| < ε ∧ orbit_card r = 4) ∧
     (∀ r : ℝ, 1 / 2 ≤ r → r ≤ 2 → (r - 1 / r) ^ 2 ≤ 36 * (r - 1) ^ 2) :=
   ⟨orbit_card_jumps ε hε, disc_controlled_by_deviation⟩
 
-/-! ## §90.3  La brecha, en sus dos formas, es de la cadena -/
+/-! ## §90.3  The gap, in its two forms, belongs to the chain -/
 
-/-- **[P] LA BRECHA DE LA FORMA `disc` ES EL ELEMENTO `k=1`.**
-    `(φ − φ⁻¹)² = 1`, y `φ − φ⁻¹ = 1` ES `φ² = φ + 1`. -/
+/-- **[P] THE GAP OF THE `disc` FORM IS THE ELEMENT `k=1`.**
+    `(φ − φ⁻¹)² = 1`, and `φ − φ⁻¹ = 1` IS `φ² = φ + 1`. -/
 theorem gap_one_is_the_k_one_element :
     ((φ : ℝ) - 1 / φ = 1) ∧ (((φ : ℝ) - 1 / φ) ^ 2 = 1) ∧
     ((φ : ℝ) ^ 2 = φ + 1) := by
   refine ⟨decoration_pair_gap_is_one, ?_, phi_sq⟩
   rw [decoration_pair_gap_is_one]; norm_num
 
-/-- **[P] Y LA DE LA FORMA INVARIANTE ES EL ELEMENTO `k=2`.**
-    `(φ² − φ⁻²)² = 5`.  Las dos brechas son elementos consecutivos de
-    la misma cadena; ninguna es arbitraria. -/
+/-- **[P] AND THAT OF THE INVARIANT FORM IS THE ELEMENT `k=2`.**
+    `(φ² − φ⁻²)² = 5`.  The two gaps are consecutive elements of
+    the same chain; neither is arbitrary. -/
 theorem gap_five_is_the_k_two_element :
     (((φ : ℝ) ^ 2 - (1 / φ) ^ 2) ^ 2 = 5) ∧
     ((φ : ℝ) ^ 2 - (1 / φ) ^ 2 = ((φ : ℝ) - 1 / φ) * ((φ : ℝ) + 1 / φ)) := by
@@ -25348,29 +25348,29 @@ theorem gap_five_is_the_k_two_element :
 
 /-! ## §90.4  The doubling excludes the `L²` branch -/
 
-/-- **[P] EL ÍNDICE DEL INVARIANTE ES PAR.**  El invariante del par
-    `{φ^k, φ^{−k}}` es `disc(2k)`, y `2k` es par para todo `k`. -/
+/-- **[P] THE INDEX OF THE INVARIANT IS EVEN.**  The invariant of the pair
+    `{φ^k, φ^{−k}}` is `disc(2k)`, and `2k` is even for every `k`. -/
 theorem invariant_index_is_even (k : ℤ) : ∃ m : ℤ, 2 * k = 2 * m :=
   ⟨k, rfl⟩
 
-/-- **[P] LUEGO SU VALOR ES DIVISIBLE POR `5`.**  Índice par ⟹ rama
-    `5F²` ⟹ `5 ∣ valor`. -/
+/-- **[P] HENCE ITS VALUE IS DIVISIBLE BY `5`.**  Even index ⟹ branch
+    `5F²` ⟹ `5 ∣ value`. -/
 theorem invariant_divisible_by_five (k : ℕ) :
     5 ∣ 5 * (Nat.fib (2 * k)) ^ 2 :=
   ⟨(Nat.fib (2 * k)) ^ 2, rfl⟩
 
-/-- **[P] Y LA RAMA `L²` QUEDA EXCLUIDA.**  Los tres primeros valores
-    de la rama impar ---`L₁² = 1`, `L₃² = 16`, `L₅² = 121`--- NO son
-    divisibles por `5`, luego no pueden ser valores del invariante.
+/-- **[P] AND THE `L²` BRANCH IS EXCLUDED.**  The first three values
+    of the odd branch ---`L₁² = 1`, `L₃² = 16`, `L₅² = 121`--- are NOT
+    divisible by `5`, hence they cannot be values of the invariant.
 
-    **Esto es lo que E99 llamó «reindexado vacío».**  No lo es: es la
-    mitad de la cadena, y la mitad que lleva el `5`. -/
+    **This is what E99 called “empty reindexing”.**  It is not: it is the
+    half of the chain, and the half that carries the `5`. -/
 theorem odd_branch_is_excluded :
     ¬ (5 ∣ 1) ∧ ¬ (5 ∣ 16) ∧ ¬ (5 ∣ 121) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] EL DOBLADO, COMPLETO.**  El índice es par, el valor es
-    divisible por cinco, y la rama impar está excluida. -/
+/-- **[P] THE DOUBLING, COMPLETE.**  The index is even, the value is
+    divisible by five, and the odd branch is excluded. -/
 theorem doubling_kills_the_odd_branch (k : ℕ) :
     (∃ m : ℕ, 2 * k = 2 * m) ∧
     (5 ∣ 5 * (Nat.fib (2 * k)) ^ 2) ∧
@@ -25379,20 +25379,20 @@ theorem doubling_kills_the_odd_branch (k : ℕ) :
 
 /-! ## §90.5  El balance -/
 
-/-- **[O] EL BALANCE DE §90.**
+/-- **[O] THE BALANCE OF §90.**
 
-    | retracción | estado |
+    | retraction | state |
     |---|---|
-    | E96 (Hecke da el entero en `\|órbita\|`) | se sostiene |
-    | E98 (`e₁²−disc = 4e₂` es Hecke repetido) | se sostiene |
-    | **E99 (la brecha no sirve)** | **RETIRADA** |
+    | E96 (Hecke gives the integer in `\|orbit\|`) | stands |
+    | E98 (`e₁²−disc = 4e₂` is Hecke repeated) | stands |
+    | **E99 (the gap is useless)** | **WITHDRAWN** |
 
-    Lo que E99 borraba y aquí vuelve: la brecha es continua sobre
-    `disc` ---no salta como `\|órbita\|`---, tiene procedencia en la
-    cadena en sus dos formas, y el doblado excluye la rama `L²`.
+    What E99 erased and returns here: the gap is continuous over
+    `disc` ---it does not jump like `\|orbit\|`---, it has provenance in the
+    chain in its two forms, and the doubling excludes the `L²` branch.
 
-    **Nada de esto prueba `(I)`.**  La ruta de la brecha sigue
-    condicional a la pertenencia, como §85 decía desde el principio. -/
+    **None of this proves `(I)`.**  The route of the gap remains
+    conditional on membership, as §85 said from the start. -/
 theorem the_balance_of_section_90 (ε : ℝ) (hε : 0 < ε) (k : ℕ) :
     (∃ r : ℝ, r ≠ 1 ∧ |r - 1| < ε ∧ orbit_card r = 4) ∧
     (∀ r : ℝ, 1 / 2 ≤ r → r ≤ 2 → (r - 1 / r) ^ 2 ≤ 36 * (r - 1) ^ 2) ∧
@@ -25405,32 +25405,32 @@ theorem the_balance_of_section_90 (ε : ℝ) (hε : 0 < ε) (k : ℕ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `φ`, `phi_sq`, `φ_gt_one` en el compilado;
+   1. DEPENDENCIES.  `φ`, `phi_sq`, `φ_gt_one` in the compiled file;
       `decoration_pair_gap_is_one` (§44 L6152), `chain_k_two` (§46).
 
-   2. `orbit_card` ES UNA REESCRITURA para poder contrastar, no una
-      redefinición del objeto de §49.  Al integrar, unificar con la
-      definición de §49 y borrar ésta.
+   2. `orbit_card` IS A REWRITE so that the contrast can be made, not a
+      redefinition of the object of §49.  On integrating, unify with the
+      definition of §49 and delete this one.
 
-   3. `disc_controlled_by_deviation`: la clave es `hb : (r+1)² ≤ 36r²`
-      en `[1/2,2]`, que `nlinarith` cierra solo.  El resto es
-      `mul_le_mul_of_nonneg_left` con `sq_nonneg (r-1)`.
-      (2026-09-05: `div_le_iff` → `div_le_iff₀`, ya aplicado.)
+   3. `disc_controlled_by_deviation`: the key is `hb : (r+1)² ≤ 36r²`
+      on `[1/2,2]`, which `nlinarith` closes on its own.  The rest is
+      `mul_le_mul_of_nonneg_left` with `sq_nonneg (r-1)`.
+      (2026-09-05: `div_le_iff` → `div_le_iff₀`, already applied.)
 
-   4. LA CONSTANTE `36` NO ES ÓPTIMA y no importa: lo que el teorema
-      dice es que EXISTE cota por la desviación, que es justo lo que
-      un cardinal que salta no admite.
+   4. THE CONSTANT `36` IS NOT OPTIMAL and does not matter: what the theorem
+      says is that a bound via the deviation EXISTS, which is precisely what
+      a cardinal that jumps does not admit.
 
-   5. E100 ES RETRACCIÓN DE RETRACCIÓN.  El patrón fue el habitual
-      ---transferir una obstrucción probada de un objeto a otro--- y
-      queda registrado como tal.
+   5. E100 IS A RETRACTION OF A RETRACTION.  The pattern was the usual
+      one ---transferring a proved obstruction from one object to another--- and
+      it is recorded as such.
 
-   6. ALCANCE.  NO se prueba `(I)` ni `(I'')`.  Se restablece que la
-      ruta de la brecha está abierta y condicional, y se recupera la
-      exclusión de la rama `L²`, que E99 había descartado.
+   6. SCOPE.  Neither `(I)` nor `(I'')` is proved.  It is re-established that the
+      route of the gap is open and conditional, and the exclusion of the `L²`
+      branch is recovered, which E99 had discarded.
 -/
 
 
@@ -25440,66 +25440,66 @@ theorem the_balance_of_section_90 (ε : ℝ) (hε : 0 < ε) (k : ℕ) :
   §91 — type_not_halves
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E103).  Durante toda la sesión escribí que el salto está
-  «partido en dos mitades, una cerrada y una abierta»:
+  RETRACTION (E103).  Throughout the session I wrote that the jump is
+  “split into two halves, one closed and one open”:
 
-      mitad χ₄   el signo del par es `+1`      cerrada por `e₂ = 1`
-      mitad χ₅   `|z_ρ| = φ^k`                 abierta
+      χ₄ half   the sign of the pair is `+1`      closed by `e₂ = 1`
+      χ₅ half   `|z_ρ| = φ^k`                     open
 
-  **Es división falsa.**  Tomando logaritmos:
+  **It is a false division.**  Taking logarithms:
 
       e₂ = 1  ⟺  log|z_ρ| + log|z_{1−ρ}| = 0  ⟺  u(1−ρ) = −u(ρ)
 
-  y «`u` tiene tipo `χ₄`» es EXACTAMENTE `σ`-invariante Y
-  `τ`-anti-invariante (§41 `deviation_has_chi_four_type`).  Luego
+  and “`u` has type `χ₄`” is EXACTLY `σ`-invariant AND
+  `τ`-anti-invariant (§41 `deviation_has_chi_four_type`).  Hence
 
-      **`e₂ = 1` ES la mitad `τ` del TIPO de `u`.**
+      **`e₂ = 1` IS the `τ` half of the TYPE of `u`.**
 
-  No es una mitad del salto: es una componente del tipo del objeto
-  cuyo anularse es el salto.  `moduli_product_is_one` (§28) y
-  `deviation_type_is_chi_four` (§41) son el mismo enunciado en dos
-  coordenadas ---la multiplicativa y la logarítmica--- y el puente
-  entre ellas es §32, `log` como flecha mult.→aditiva.
-
-  ────────────────────────────────────────────────────────────────────────
-  EL ENUNCIADO SIN DIVISIÓN.
-
-      PROBADO   `u` tiene tipo `χ₄`
-                (y la mitad `τ` de ese tipo ES `e₂ = 1`)
-
-      E         ese mismo `u` se ANULA
-
-  **Tipo y valor, no dos mitades.**  Tener tipo está probado; valer
-  cero es `E`.
-
-  Y ESO EXPLICA POR QUÉ EL TIPO NO ACOTA.  Verificado en
-  `ρ = 0.75 + 20i`, fuera de la línea:
-
-      u(ρ) + u(1−ρ) = −7.31011·10⁻³⁷      el tipo, intacto
-      u(ρ)          = −0.0006245121811    el valor, no nulo
-
-  El tipo no distingue dentro de fuera.  Es la misma forma que el
-  salto de `|órbita|` en §49 ---un invariante que no separa--- pero
-  por otra razón: aquí no salta, simplemente es indiferente al valor.
+  It is not a half of the jump: it is a component of the type of the object
+  whose vanishing is the jump.  `moduli_product_is_one` (§28) and
+  `deviation_type_is_chi_four` (§41) are the same statement in two
+  coordinates ---the multiplicative and the logarithmic--- and the bridge
+  between them is §32, `log` as the arrow mult.→additive.
 
   ────────────────────────────────────────────────────────────────────────
-  DE DÓNDE VENÍA LA DIVISIÓN.  De arrastrar la partición de §28--§31
-  ---«`e₂=1` mitad multiplicativa cerrada / `e₁=2` mitad aditiva
-  abierta»--- hasta §41, donde ya no aplica: ahí `u` es el logaritmo,
-  que convierte una en otra (§32).  La partición es correcta en su
-  nivel; transportarla al nivel de `u` es lo que la vuelve falsa.
+  THE STATEMENT WITHOUT DIVISION.
 
-  §41 ya no habla de mitades.  Habla de TIPO.
+      PROVED    `u` has type `χ₄`
+                (and the `τ` half of that type IS `e₂ = 1`)
 
-  RETRACCIÓN (E104).  Escribí «las tres obstrucciones viven cada una
-  en una fibra distinta de `G`».  No lo comprobé y no se sigue de
-  nada: las cuatro fibras son clases de `ℤ₂₀*`
+      E         that same `u` VANISHES
+
+  **Type and value, not two halves.**  Having a type is proved; being
+  zero is `E`.
+
+  AND THAT EXPLAINS WHY THE TYPE DOES NOT BOUND.  Verified at
+  `ρ = 0.75 + 20i`, off the line:
+
+      u(ρ) + u(1−ρ) = −7.31011·10⁻³⁷      the type, intact
+      u(ρ)          = −0.0006245121811    the value, non-zero
+
+  The type does not distinguish on the line from off it.  It is the same shape as the
+  jump of `|orbit|` in §49 ---an invariant that does not separate--- but
+  for another reason: here it does not jump, it is simply indifferent to the value.
+
+  ────────────────────────────────────────────────────────────────────────
+  WHERE THE DIVISION CAME FROM.  From dragging the partition of §28--§31
+  ---“`e₂=1` closed multiplicative half / `e₁=2` open additive
+  half”--- up to §41, where it no longer applies: there `u` is the logarithm,
+  which turns one into the other (§32).  The partition is correct at its
+  level; carrying it to the level of `u` is what makes it false.
+
+  §41 no longer speaks of halves.  It speaks of TYPE.
+
+  RETRACTION (E104).  I wrote “the three obstructions each live
+  in a distinct fibre of `G`”.  I did not check it and it follows from
+  nothing: the four fibres are classes of `ℤ₂₀*`
   (`four_fibres_four_characters`: `(0,0)↔{1,9}`, `(1,0)↔{11,19}`,
-  `(0,1)↔{13,17}`, `(1,1)↔{3,7}`), no rutas de demostración.
-  Invención para cerrar la frase.
+  `(0,1)↔{13,17}`, `(1,1)↔{3,7}`), not routes of proof.
+  An invention to close the sentence.
 
-  TIERS.  [P] probado · [O] observación · [Conj] conjetura.
-  Verificador: `verify_91_type_not_halves.py`, 18 PASS, 0 FAIL.
+  TIERS.  [P] proved · [O] observation · [Conj] conjecture.
+  Checker: `verify_91_type_not_halves.py`, 18 PASS, 0 FAIL.
 -/
 
 
@@ -25507,12 +25507,12 @@ theorem the_balance_of_section_90 (ε : ℝ) (hε : 0 < ε) (k : ℕ) :
 
 /-! ## §91.1  The anti-invariance `τ` IS the product -/
 
-/-- **[P] EL PUENTE, EN FORMA ABSTRACTA.**  Para `a, b > 0`:
+/-- **[P] THE BRIDGE, IN ABSTRACT FORM.**  For `a, b > 0`:
 
         log b = −log a    ⟺    a · b = 1
 
-    Es `log` convirtiendo producto en suma (§32), y es lo único que
-    hace falta para identificar las dos coordenadas. -/
+    It is `log` turning product into sum (§32), and it is all that is
+    needed to identify the two coordinates. -/
 theorem log_antisymmetry_iff_product_one (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     Real.log b = - Real.log a ↔ a * b = 1 := by
   constructor
@@ -25528,11 +25528,11 @@ theorem log_antisymmetry_iff_product_one (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
       rw [← Real.log_mul (ne_of_gt ha) (ne_of_gt hb), h, Real.log_one]
     linarith
 
-/-- **[P] LUEGO `e₂ = 1` ES LA MITAD `τ` DEL TIPO.**  Aplicado a los
-    módulos de Li: la anti-invarianza de `u` bajo `τ` y
-    `moduli_product_is_one` son el mismo enunciado.
+/-- **[P] HENCE `e₂ = 1` IS THE `τ` HALF OF THE TYPE.**  Applied to the
+    Li moduli: the anti-invariance of `u` under `τ` and
+    `moduli_product_is_one` are the same statement.
 
-    **No son dos cosas: son una, en dos coordenadas.** -/
+    **They are not two things: they are one, in two coordinates.** -/
 theorem tau_half_is_the_moduli_product (ρ : ℂ)
     (hp : 0 < Complex.abs (liMap ρ))
     (hq : 0 < Complex.abs (liMap (1 - ρ))) :
@@ -25541,9 +25541,9 @@ theorem tau_half_is_the_moduli_product (ρ : ℂ)
     ↔ (Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ)) = 1) :=
   log_antisymmetry_iff_product_one _ _ hp hq
 
-/-- **[P] Y ESA MITAD ESTÁ PROBADA.**  Por `moduli_product_is_one`
-    (§28), la anti-invarianza `τ` de `u` se sigue sin hipótesis
-    adicional. -/
+/-- **[P] AND THAT HALF IS PROVED.**  By `moduli_product_is_one`
+    (§28), the `τ` anti-invariance of `u` follows with no additional
+    hypothesis. -/
 theorem tau_half_holds (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1)
     (hp : 0 < Complex.abs (liMap ρ))
     (hq : 0 < Complex.abs (liMap (1 - ρ))) :
@@ -25551,10 +25551,10 @@ theorem tau_half_holds (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1)
       = - Real.log (Complex.abs (liMap ρ)) :=
   (tau_half_is_the_moduli_product ρ hp hq).mpr (moduli_product_is_one ρ h₀ h₁)
 
-/-! ## §91.2  El tipo no fuerza el valor -/
+/-! ## §91.2  The type does not force the value -/
 
-/-- **[P] EL VALOR ES CERO SYSS EL MÓDULO ES UNO.**  `E` en la
-    coordenada logarítmica. -/
+/-- **[P] THE VALUE IS ZERO IFF THE MODULUS IS ONE.**  `E` in the
+    logarithmic coordinate. -/
 theorem value_zero_iff_modulus_one (a : ℝ) (ha : 0 < a) :
     Real.log a = 0 ↔ a = 1 := by
   constructor
@@ -25565,12 +25565,12 @@ theorem value_zero_iff_modulus_one (a : ℝ) (ha : 0 < a) :
     · nlinarith
   · intro h; rw [h]; exact Real.log_one
 
-/-- **[P] TESTIGO: EL TIPO SE CUMPLE SIN QUE EL VALOR SE ANULE.**
-    Con `a = 2`, `b = 1/2`: la anti-invarianza vale ---el producto es
-    uno--- y sin embargo `log a ≠ 0`.
+/-- **[P] WITNESS: THE TYPE HOLDS WITHOUT THE VALUE VANISHING.**
+    With `a = 2`, `b = 1/2`: the anti-invariance holds ---the product is
+    one--- and yet `log a ≠ 0`.
 
-    **Luego tener el tipo no implica valer cero**, y ésa es la razón
-    de que el tipo no acote. -/
+    **Hence having the type does not imply being zero**, and that is the reason
+    the type does not bound. -/
 theorem type_does_not_force_vanishing :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ a * b = 1 ∧
       Real.log b = - Real.log a ∧ Real.log a ≠ 0 := by
@@ -25583,16 +25583,16 @@ theorem type_does_not_force_vanishing :
 
 /-! ## §91.3  Tipo y valor, no dos mitades -/
 
-/-- **[O] EL ENUNCIADO SIN DIVISIÓN.**
+/-- **[O] THE STATEMENT WITHOUT DIVISION.**
 
-    (i)   el tipo de `u` es `χ₄`: `σ`-invariante y
-          `τ`-anti-invariante                                  `[P]`
-    (ii)  la mitad `τ` de ese tipo ES `e₂ = 1`                  `[P]`
-    (iii) el tipo NO fuerza el valor ---hay testigo---          `[P]`
-    (iv)  `E` es que el valor se anule                          `[Conj]`
+    (i)   the type of `u` is `χ₄`: `σ`-invariant and
+          `τ`-anti-invariant                                  `[P]`
+    (ii)  the `τ` half of that type IS `e₂ = 1`                 `[P]`
+    (iii) the type does NOT force the value ---there is a witness---  `[P]`
+    (iv)  `E` is that the value vanish                         `[Conj]`
 
-    **No hay «mitad cerrada» y «mitad abierta» del salto.**  Lo
-    cerrado es el TIPO; lo abierto es el VALOR del mismo objeto. -/
+    **There is no “closed half” and “open half” of the jump.**  What is
+    closed is the TYPE; what is open is the VALUE of the same object. -/
 theorem type_and_value_not_halves (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1)
     (hp : 0 < Complex.abs (liMap ρ))
     (hq : 0 < Complex.abs (liMap (1 - ρ))) :
@@ -25608,13 +25608,13 @@ theorem type_and_value_not_halves (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1)
    type_does_not_force_vanishing,
    value_zero_iff_modulus_one _ hp⟩
 
-/-- **[O] LA DIVISIÓN, LOCALIZADA.**  La partición «multiplicativa
-    cerrada / aditiva abierta» es correcta en §28--§31, donde los dos
-    objetos son `e₂` y `e₁`.  Transportarla a §41, donde el objeto es
-    `u = log|z|` ---que ya ES la flecha entre lo multiplicativo y lo
-    aditivo (§32)---, es lo que la vuelve falsa.
+/-- **[O] THE DIVISION, LOCALISED.**  The partition “multiplicative
+    closed / additive open” is correct in §28--§31, where the two
+    objects are `e₂` and `e₁`.  Carrying it to §41, where the object is
+    `u = log|z|` ---which already IS the arrow between the multiplicative and the
+    additive (§32)---, is what makes it false.
 
-    §41 no habla de mitades: habla de tipo. -/
+    §41 does not speak of halves: it speaks of type. -/
 theorem the_partition_belongs_to_its_level (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     (Real.log b = - Real.log a ↔ a * b = 1) ∧
     (Real.log a = 0 ↔ a = 1) :=
@@ -25623,35 +25623,35 @@ theorem the_partition_belongs_to_its_level (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `liMap`, `moduli_product_is_one` (§28);
+   1. DEPENDENCIES.  `liMap`, `moduli_product_is_one` (§28);
       `deviation_has_chi_four_type`, `deviation_type_is_chi_four` (§41);
-      `log_le_sub_one` y el módulo de §32 para el puente conceptual.
+      `log_le_sub_one` and the module of §32 for the conceptual bridge.
 
-   2. `Real.log_eq_zero` da `x = 0 ∨ x = 1 ∨ x = -1`.  Si en la
-      versión de Mathlib se llama `Real.log_eq_zero_iff` y pide
-      `0 < x`, sustituir y borrar los dos `nlinarith` de descarte.
+   2. `Real.log_eq_zero` gives `x = 0 ∨ x = 1 ∨ x = -1`.  If in the
+      Mathlib version it is called `Real.log_eq_zero_iff` and asks for
+      `0 < x`, substitute it and delete the two discarding `nlinarith`.
 
-   3. `tau_half_is_the_moduli_product` ES EL TEOREMA DEL MÓDULO.
-      Dice que §28 y la mitad `τ` de §41 son el mismo enunciado.  Al
-      integrar, referenciarlo desde los dos sitios para que la
-      identidad quede visible y no se vuelva a partir.
+   3. `tau_half_is_the_moduli_product` IS THE THEOREM OF THE MODULE.
+      It says that §28 and the `τ` half of §41 are the same statement.  On
+      integrating, reference it from both places so that the
+      identity stays visible and is not split again.
 
-   4. `type_does_not_force_vanishing` es un TESTIGO (`a = 2`), no un
-      teorema de imposibilidad.  Basta para lo que se afirma: que el
-      tipo no acota.
+   4. `type_does_not_force_vanishing` is a WITNESS (`a = 2`), not an
+      impossibility theorem.  It suffices for what is claimed: that the
+      type does not bound.
 
-   5. E103 Y E104 SON MÍAS.  E103 es de nivel ---transportar una
-      partición correcta fuera de donde vale---; E104 es invención
-      lisa: asigné rutas de demostración a fibras de `ℤ₂₀*` sin
-      comprobarlo.
+   5. E103 AND E104 ARE MINE.  E103 is one of level ---carrying a correct
+      partition outside where it holds---; E104 is plain invention:
+      I assigned routes of proof to fibres of `ℤ₂₀*` without
+      checking it.
 
-   6. ALCANCE.  NO se prueba `E`.  Lo que este módulo hace es quitar
-      una división que yo había introducido y que hacía parecer que
-      medio salto estaba resuelto.  **No lo está: lo resuelto es el
-      tipo, y el tipo es indiferente al valor.**
+   6. SCOPE.  `E` is NOT proved.  What this module does is remove
+      a division that I had introduced and that made it look as if
+      half the jump was solved.  **It is not: what is solved is the
+      type, and the type is indifferent to the value.**
 -/
 
 
@@ -25661,53 +25661,53 @@ theorem the_partition_belongs_to_its_level (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
   §92 — four_discriminants_at_the_origin
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ AFIRMA.  Las cuatro cantidades naturales del par de Galois
-  `{φ, 1−φ}` ---que ES `x² − x − 1 = 0`, es decir `φ² = φ + 1`--- son
-  exactamente los cuatro discriminantes de los cuatro cuerpos de las
-  cuatro fibras de `G`, **con signo**:
+  WHAT IT CLAIMS.  The four natural quantities of the Galois pair
+  `{φ, 1−φ}` ---which IS `x² − x − 1 = 0`, that is `φ² = φ + 1`--- are
+  exactly the four discriminants of the four fields of the
+  four fibres of `G`, **with sign**:
 
-      cantidad        valor     = disc de        carácter
+      quantity        value     = disc of        character
       e₁²                1        ℚ              trivial
       4e₂               −4        ℚ(i)           χ₄
       disc               5        ℚ(√5)          χ₅
       4e₂·disc         −20        ℚ(√−5)         χ₄χ₅
 
-  y `(−4)·5 = −20` es la relación conductor--discriminante para el
-  compuesto.  **Los cuatro caracteres no están repartidos por la
-  cadena: están los cuatro en el origen.**
+  and `(−4)·5 = −20` is the conductor--discriminant relation for the
+  composite.  **The four characters are not distributed along the
+  chain: all four are at the origin.**
 
   ────────────────────────────────────────────────────────────────────────
-  RECTIFICACIÓN (E105), y por qué E98 acertaba la objeción y erraba la
-  razón.
+  RECTIFICATION (E105), and why E98 got the objection right and the
+  reason wrong.
 
-  Escribí que `4·5 = 20` recupera el conductor «como producto de dos
-  invariantes», y luego lo retracté diciendo que `4·0 = 0` **rompe el
-  conductor** en `E`.  Las dos frases están mal, y por la misma causa:
+  I wrote that `4·5 = 20` recovers the conductor “as the product of two
+  invariants”, and then retracted it saying that `4·0 = 0` **breaks the
+  conductor** at `E`.  Both sentences are wrong, and for the same cause:
 
-  (a) LEÍA EL COMPUESTO EN EL PAR EQUIVOCADO.  El compuesto sale
-      `−20` sólo en el par de Galois (`e₂ = −1`).  Todo par RECÍPROCO
-      da `4e₂ = +4`, nunca `−4`, luego ningún par recíproco puede
-      llevar el discriminante de `ℚ(i)`.
+  (a) I READ THE COMPOSITE IN THE WRONG PAIR.  The composite comes out
+      `−20` only in the Galois pair (`e₂ = −1`).  Every RECIPROCAL pair
+      gives `4e₂ = +4`, never `−4`, hence no reciprocal pair can
+      carry the discriminant of `ℚ(i)`.
 
-  (b) Y DEJABA QUE EL `5` SALIERA DEL HUECO QUE LO TUVIERA:
+  (b) AND I LET THE `5` COME OUT OF THE SLOT THAT HAD IT:
 
-          par                       e₁²   4e₂   disc   4e₂·disc
+          pair                      e₁²   4e₂   disc   4e₂·disc
           Galois     {φ, 1−φ}         1    −4      5     **−20**
-          decoración {φ, 1/φ}         5    +4      1        +4
-          ceros en E {1, 1}           4    +4      0         0
+          decoration {φ, 1/φ}         5    +4      1        +4
+          zeros at E {1, 1}           4    +4      0         0
 
-      En la decoración el `5` lo aporta `e₁²`, no `disc`.  Ése es el
-      INTERCAMBIO de `sign_flip_swaps` (§87), y usarlo para escoger de
-      dónde viene el `5` es fabricar la coincidencia.
+      In the decoration the `5` is supplied by `e₁²`, not by `disc`.  That is the
+      EXCHANGE of `sign_flip_swaps` (§87), and using it to choose
+      where the `5` comes from is fabricating the coincidence.
 
-  CONSECUENCIA.  El conductor NO se rompe en `E`: **no estaba ahí**.
-  Está en el origen, completo y con signos, y allí no se anula nada.
-  El `0` que yo leía como ruptura era el resultado de mirar el par de
-  los ceros, donde el hueco que en la decoración tenía el `5` tiene
-  el `4`.
+  CONSEQUENCE.  The conductor does NOT break at `E`: **it was not there**.
+  It is at the origin, complete and with signs, and there nothing vanishes.
+  The `0` that I read as a break was the result of looking at the pair of
+  the zeros, where the slot that in the decoration held the `5` holds
+  the `4`.
 
-  TIERS.  [P] probado · [O] observación · [Conj] conjetura.
-  Verificador: `verify_92_four_discriminants.py`, 21 PASS, 0 FAIL.
+  TIERS.  [P] proved · [O] observation · [Conj] conjecture.
+  Checker: `verify_92_four_discriminants.py`, 21 PASS, 0 FAIL.
 -/
 
 
