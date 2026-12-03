@@ -47191,26 +47191,26 @@ theorem what_visible_in_homology_means :
 
 
 /- =====================================================================
-   BLOQUE 13 de 16 - PCF_two_routes
-   las dos resoluciones son una
+   BLOCK 13 of 16 - PCF_two_routes
+   the two resolutions are one
    ===================================================================== -/
 
 
 /-! ## 1.  The interlacer, and that separating is the same on both sides -/
 
-/-- La fibra vista como exponente de `ζ₆`. -/
+/-- The fibre seen as exponent of `ζ₆`. -/
 def fibre_idx (i : joint_idx) : Nat := toMu6 (i.2.1, i.2.2)
 
-/-- **[P] SOBRE LA FIBRA SOLA: `toMu6` es inyectivo.** -/
+/-- **[P] ON THE FIBRE ALONE: `toMu6` is injective.** -/
 theorem to_mu6_inj (d e : Deck) (h : toMu6 d = toMu6 e) : d = e := by
   obtain ⟨x1, y1⟩ := d
   obtain ⟨x2, y2⟩ := e
   revert h
   cases x1 <;> cases y1 <;> cases x2 <;> cases y2 <;> decide
 
-/-- **[P] LAS DOS CONDICIONES DE SEPARACIÓN SON LA MISMA.**  Dos índices
-    conjuntos tienen la misma fibra si y sólo si tienen el mismo color y la
-    misma orientación.  `toMu6` es el entrelazador y es biyectivo. -/
+/-- **[P] THE TWO SEPARATION CONDITIONS ARE THE SAME.**  Two joint
+    indices have the same fibre if and only if they have the same colour and the
+    same orientation.  `toMu6` is the intertwiner and it is bijective. -/
 theorem same_fibre_iff_same_colour_and_orientation (i j : joint_idx) :
     fibre_idx i = fibre_idx j ↔ (i.2.1 = j.2.1 ∧ i.2.2 = j.2.2) := by
   constructor
@@ -47221,8 +47221,8 @@ theorem same_fibre_iff_same_colour_and_orientation (i j : joint_idx) :
     obtain ⟨hc, ho⟩ := h
     simp [fibre_idx, hc, ho]
 
-/-- **[P] LA RUTA POR EL DUAL, SOBRE EL ÍNDICE CONJUNTO.**  Nivel más
-    exponente de fibra separan `𝒥`. -/
+/-- **[P] THE ROUTE THROUGH THE DUAL, ON THE JOINT INDEX.**  Level plus
+    fibre exponent separate `𝒥`. -/
 theorem dual_route_separates (i j : joint_idx)
     (hlev : i.1 = j.1) (hfib : fibre_idx i = fibre_idx j) : i = j := by
   obtain ⟨hc, ho⟩ := (same_fibre_iff_same_colour_and_orientation i j).mp hfib
@@ -47232,8 +47232,8 @@ theorem dual_route_separates (i j : joint_idx)
   subst hlev; subst hc; subst ho
   rfl
 
-/-- **[P] Y LA RUTA POR LOS OBSERVABLES DA EXACTAMENTE ESO.**  Con espectros
-    inyectivos, la terna reproduce la hipótesis de `dual_route_separates`. -/
+/-- **[P] AND THE ROUTE THROUGH THE OBSERVABLES GIVES EXACTLY THAT.**  With injective
+    spectra, the triple reproduces the hypothesis of `dual_route_separates`. -/
 theorem observable_route_gives_the_dual_hypotheses
     {R : Type} (E : Nat → R) (C : Colour → R) (O : Orient → R)
     (hE : ∀ a b : Nat, E a = E b → a = b)
@@ -47250,22 +47250,22 @@ theorem observable_route_gives_the_dual_hypotheses
 
 /-! ## 2.  What kind of evidence this is -/
 
-/-- **[P⊕] LAS DOS RUTAS SON UNA, EN DOS COORDENADAS.**
+/-- **[P⊕] THE TWO ROUTES ARE ONE, IN TWO COORDINATES.**
 
-    (a) `toMu6` es biyectivo `Colour × Orient → ℤ/6`;
-    (b) tener la misma fibra ⟺ tener el mismo color y la misma orientación;
-    (c) luego la ruta por el dual y la ruta por los observables tienen
-        hipótesis equivalentes y la misma conclusión.
+    (a) `toMu6` is bijective `Colour × Orient → ℤ/6`;
+    (b) having the same fibre ⟺ having the same colour and the same orientation;
+    (c) hence the route through the dual and the route through the observables have
+        equivalent hypotheses and the same conclusion.
 
-    **Lo que esto NO es:** dos pruebas independientes que se corroboran.  Las
-    dos descansan en que la fibra es un `ℤ/6`-torsor, y `toMu6` las traduce.
-    Decir que coinciden y llamar a eso confirmación sería contar dos veces.
+    **What this is NOT:** two independent proofs that corroborate each other.  The
+    two rest on the fibre being a `ℤ/6`-torsor, and `toMu6` translates them.
+    Saying that they coincide and calling that confirmation would count twice.
 
-    **Lo que sí es:** la terna `(H, Ω̂, W)` no es una construcción ajustada al
-    resultado —es el dual de `μ₆` escrito en las dos coordenadas de la fibra—.
-    La canonicidad de la transformada viene de otro sitio y ya está
-    demostrada: `the_deck_group_is_the_eisenstein_unit_group`, que lleva el
-    generador distinguido al generador distinguido. -/
+    **What it IS:** the triple `(H, Ω̂, W)` is not a construction fitted to the
+    result —it is the dual of `μ₆` written in the two coordinates of the fibre—.
+    The canonicity of the transform comes from elsewhere and is already
+    proved: `the_deck_group_is_the_eisenstein_unit_group`, which carries the
+    distinguished generator to the distinguished generator. -/
 theorem the_two_routes_are_one :
     (∀ d : Deck, of_mu6 (toMu6 d) = d) ∧
     (∀ i j : joint_idx, fibre_idx i = fibre_idx j ↔ (i.2.1 = j.2.1 ∧ i.2.2 = j.2.2)) ∧
@@ -47275,20 +47275,20 @@ theorem the_two_routes_are_one :
 
 
 /- =====================================================================
-   BLOQUE 14 de 16 - PCF_mra_obstruction
-   la mitad aritmetica de la obstruccion MRA
+   BLOCK 14 of 16 - PCF_mra_obstruction
+   the arithmetic half of the MRA obstruction
    ===================================================================== -/
 
 
 /-! ## 1.  No integer is an admissible dilation -/
 
-/-- **[P] `d² = d + 1` NO TIENE SOLUCIÓN EN `ℤ`.**
+/-- **[P] `d² = d + 1` HAS NO SOLUTION IN `ℤ`.**
 
-    El kernel lo tiene sobre `ℕ`; la condición de retículo de un MRA entrega
-    `a ∈ ℤ`, luego hace falta el enunciado sobre `ℤ`, negativos incluidos.
+    The kernel has it over `ℕ`; the lattice condition of an MRA delivers
+    `a ∈ ℤ`, hence the statement over `ℤ` is needed, negatives included.
 
-    Tres tramos: para `d ≤ -1` el cuadrado es `≥ 1` y `d + 1 ≤ 0`; para
-    `d ∈ {0,1}` se comprueba; para `d ≥ 2` vale `d·d ≥ 2d = d + d ≥ d + 2`. -/
+    Three ranges: for `d ≤ -1` the square is `≥ 1` and `d + 1 ≤ 0`; for
+    `d ∈ {0,1}` it is checked; for `d ≥ 2` one has `d·d ≥ 2d = d + d ≥ d + 2`. -/
 theorem no_int_dilation : ∀ d : Int, d * d ≠ d + 1 := by
   intro d h
   rcases Int.lt_or_le d 0 with hn | hp
@@ -47304,31 +47304,31 @@ theorem no_int_dilation : ∀ d : Int, d * d ≠ d + 1 := by
         Int.mul_le_mul hb (Int.le_refl d) (by omega) (by omega)
       omega
 
-/-- **[P] Y NINGÚN NATURAL TAMPOCO.**  (Reexposición de `no_nat_closure`, para
-    que la proposición del paper nombre las dos formas en un solo sitio.) -/
+/-- **[P] AND NO NATURAL EITHER.**  (Re-exposition of `no_nat_closure`, so
+    that the proposition of the paper names both forms in a single place.) -/
 theorem no_nat_dilation : ∀ r : Nat, r * r ≠ r + 1 := no_nat_closure
 
-/-- **[P] NI NINGÚN RACIONAL.**  `no_golden_rational` escrito como lo que la
-    obstrucción necesita: no hay `m/f` con `f ≥ 1` que cumpla `x² = x + 1`. -/
+/-- **[P] NOR ANY RATIONAL.**  `no_golden_rational` written as what the
+    obstruction needs: there is no `m/f` with `f ≥ 1` satisfying `x² = x + 1`. -/
 theorem no_rat_dilation : ∀ f m : Nat, 0 < f → m * m ≠ m * f + f * f :=
   no_golden_rational
 
 /-! ## 2.  The obstruction, and which half is compiled -/
 
-/-- **[P⊕] LA MITAD ARITMÉTICA DE `prop:nomra`, COMPLETA.**
+/-- **[P⊕] THE ARITHMETIC HALF OF `prop:nomra`, COMPLETE.**
 
-    (a) ningún entero cumple `d² = d + 1`;
-    (b) ningún natural;
-    (c) ningún racional.
+    (a) no integer satisfies `d² = d + 1`;
+    (b) no natural;
+    (c) no rational.
 
-    Con la condición de retículo —que es el paso clásico de teoría de MRA y se
-    cita, no se demuestra aquí— esto cierra la proposición: la reducción
-    entrega `a ∈ ℤ`, y (a) dice que ahí no hay nada.
+    With the lattice condition —which is the classical step of MRA theory and is
+    cited, not proved here— this closes the proposition: the reduction
+    delivers `a ∈ ℤ`, and (a) says that there is nothing there.
 
-    ALCANCE.  La reducción `V₀ ⊆ V₁ ⟹ aℤ ⊆ ℤ ⟹ a ∈ ℤ` es tier (L) y sigue
-    sin formalizar; formalizarla exigiría espacios de funciones y no es
-    aritmética.  Lo que aquí se afirma es exactamente lo que aquí se demuestra:
-    que una vez reducida, la obstrucción es esta y no tiene escapatoria. -/
+    SCOPE.  The reduction `V₀ ⊆ V₁ ⟹ aℤ ⊆ ℤ ⟹ a ∈ ℤ` is tier (L) and remains
+    unformalized; formalizing it would require function spaces and is not
+    arithmetic.  What is asserted here is exactly what is proved here:
+    that once reduced, the obstruction is this one and it has no escape. -/
 theorem the_arithmetic_half_of_the_MRA_obstruction :
     (∀ d : Int, d * d ≠ d + 1) ∧
     (∀ r : Nat, r * r ≠ r + 1) ∧
@@ -47338,19 +47338,19 @@ theorem the_arithmetic_half_of_the_MRA_obstruction :
 
 
 /- =====================================================================
-   BLOQUE 15 de 16 - PCF_conventions
-   completitud, Parseval, convolucion, incertidumbre, y por que phi
+   BLOCK 15 of 16 - PCF_conventions
+   completeness, Parseval, convolution, uncertainty, and why phi
    ===================================================================== -/
 
 
 /-! ## 1.  The completeness relation (orthogonality in the other variable) -/
 
-/-- **[P] COMPLETITUD.**  `Σ_k χ_k(m)·conj(χ_k(n)) = 6·δ_{mn}`.
+/-- **[P] COMPLETENESS.**  `Σ_k χ_k(m)·conj(χ_k(n)) = 6·δ_{mn}`.
 
-    `orthogonality` suma sobre la fibra y es la independencia de los
-    caracteres; ésta suma sobre el dual y es que los seis BASTAN.  Las dos
-    juntas son lo que hace de la matriz de caracteres una matriz cuadrada
-    invertible.  Las 36 entradas. -/
+    `orthogonality` sums over the fibre and is the independence of the
+    characters; this one sums over the dual and is that the six SUFFICE.  The two
+    together are what makes the character matrix a square
+    invertible matrix.  The 36 entries. -/
 theorem completeness :
     ∀ m ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
       sum6 (fun k => Eis.mul (chi k m) (Eis.conj (chi k n)))
@@ -47367,21 +47367,21 @@ theorem analysis_additive (f g : Nat → Eis) (k : Nat) :
   simp [Eis.add, Eis.mul, Int.add_mul]
   refine ⟨by omega, by omega⟩
 
-/-- **[P] HOMOGENEIDAD ENTERA.**  `(c·f)^ = c·f̂` para `c ∈ ℤ`. -/
+/-- **[P] INTEGER HOMOGENEITY.**  `(c·f)^ = c·f̂` for `c ∈ ℤ`. -/
 theorem analysis_smul (c : Int) (f : Nat → Eis) (k : Nat) :
     analysis (fun n => Eis.smul c (f n)) k = Eis.smul c (analysis f k) := by
   unfold analysis sum6
   simp [Eis.smul, Eis.add, Eis.mul, Int.mul_add, Int.mul_sub, Int.mul_assoc]
 
-/-! ## 3.  La base de deltas -/
+/-! ## 3.  The delta basis -/
 
-/-- `δ_j`, la delta en el punto `j` de la fibra. -/
+/-- `δ_j`, the delta at the point `j` of the fibre. -/
 def delta (j : Nat) : Nat → Eis := fun n => if n = j then Eis.one else Eis.zero
 
-/-- **[P] PARSEVAL SOBRE LA BASE.**  `Σ_k δ̂_m(k)·conj(δ̂_n(k)) = 6·δ_{mn}`.
+/-- **[P] PARSEVAL ON THE BASIS.**  `Σ_k δ̂_m(k)·conj(δ̂_n(k)) = 6·δ_{mn}`.
 
-    Con la bilinealidad de §2 —el paso clásico, que se cita— esto da Parseval
-    para toda `f`: `Σ_k N(f̂(k)) = 6·Σ_n N(f(n))`. -/
+    With the bilinearity of §2 —the classical step, which is cited— this gives Parseval
+    for every `f`: `Σ_k N(f̂(k)) = 6·Σ_n N(f(n))`. -/
 theorem parseval_on_the_basis :
     ∀ m ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
       sum6 (fun k => Eis.mul (analysis (delta m) k) (Eis.conj (analysis (delta n) k)))
@@ -47392,10 +47392,10 @@ theorem parseval_on_the_basis :
 def conv (f g : Nat → Eis) (n : Nat) : Eis :=
   sum6 (fun m => Eis.mul (f m) (g ((n + 6 - m) % 6)))
 
-/-- **[P] CONVOLUCIÓN SOBRE LA BASE.**  `(δ_i ∗ δ_j)^(k) = δ̂_i(k)·δ̂_j(k)`.
+/-- **[P] CONVOLUTION ON THE BASIS.**  `(δ_i ∗ δ_j)^(k) = δ̂_i(k)·δ̂_j(k)`.
 
-    Con la bilinealidad, el teorema de convolución para toda `f`, `g`.  Es lo
-    que vuelve utilizable a la transformada: filtrar es multiplicar. -/
+    With bilinearity, the convolution theorem for every `f`, `g`.  It is what
+    makes the transform usable: filtering is multiplying. -/
 theorem convolution_on_the_basis :
     ∀ i ∈ [0,1,2,3,4,5], ∀ j ∈ [0,1,2,3,4,5], ∀ k ∈ [0,1,2,3,4,5],
       analysis (conv (delta i) (delta j)) k
@@ -47404,19 +47404,19 @@ theorem convolution_on_the_basis :
 
 /-! ## 3b.  Parseval, FOR EVERY `f` — derived from the inversion -/
 
-/-- Suma puntual de dos funciones de la fibra. -/
+/-- Pointwise sum of two functions of the fibre. -/
 def fadd (g h : Nat → Eis) : Nat → Eis := fun n => Eis.add (g n) (h n)
 
 @[simp] theorem fadd_def (g h : Nat → Eis) : fadd g h = fun n => Eis.add (g n) (h n) := rfl
 
-/-- Producto por un escalar de `ℤ[ω]`. -/
+/-- Product by a scalar of `ℤ[ω]`. -/
 def fsmul (c : Eis) (g : Nat → Eis) : Nat → Eis := fun n => Eis.mul c (g n)
 
 /-- La forma sesquilineal del dual: `⟨f, g⟩ = Σ_k f̂(k)·conj(ĝ(k))`. -/
 def sesq (f g : Nat → Eis) : Eis :=
   sum6 (fun k => Eis.mul (analysis f k) (Eis.conj (analysis g k)))
 
-/-- La forma sesquilineal de la fibra: `Σ_n f(n)·conj(g(n))`. -/
+/-- The sesquilinear form of the fibre: `Σ_n f(n)·conj(g(n))`. -/
 def inner (f g : Nat → Eis) : Eis :=
   sum6 (fun n => Eis.mul (f n) (Eis.conj (g n)))
 
@@ -47439,8 +47439,8 @@ theorem conj_add (x y : Eis) : Eis.conj (Eis.add x y)
     = Eis.add (Eis.conj x) (Eis.conj y) := by
   simp [Eis.conj, Eis.add]; omega
 
-/-- **[P] LA TRANSFORMADA DE UNA DELTA ES UN CARÁCTER.**  `conj(δ̂_n(k)) = χ_k(n)`.
-    De aquí sale todo lo demás sin un solo expandido. -/
+/-- **[P] THE TRANSFORM OF A DELTA IS A CHARACTER.**  `conj(δ̂_n(k)) = χ_k(n)`.
+    From here everything else follows without a single expansion. -/
 theorem conj_analysis_delta (n : Nat) (hn : n < 6) (k : Nat) :
     Eis.conj (analysis (delta n) k) = chi k n := by
   match n, hn with
@@ -47452,14 +47452,14 @@ theorem conj_analysis_delta (n : Nat) (hn : n < 6) (k : Nat) :
   | 5,_ => simp [analysis, sum6, delta, Eis.mul, Eis.add, Eis.conj, Eis.one, Eis.zero]
   | (m+6),h => exact absurd h (by omega)
 
-/-- **[P] PARSEVAL CONTRA UNA DELTA — Y ES LA INVERSIÓN.**
+/-- **[P] PARSEVAL AGAINST A DELTA — AND IT IS INVERSION.**
 
-        `⟨f, δ_n⟩ = síntesis(análisis f)(n) = 6·f(n)`
+        `⟨f, δ_n⟩ = synthesis(analysis f)(n) = 6·f(n)`
 
-    Ésta es la observación que evita todo cálculo: contra una delta, la forma
-    sesquilineal **es** la síntesis, y la síntesis ya está invertida
-    (`inversion`).  Parseval no es un expandido nuevo: es la inversión leída
-    en la otra variable. -/
+    This is the observation that avoids all computation: against a delta, the sesquilinear
+    form **is** the synthesis, and the synthesis is already inverted
+    (`inversion`).  Parseval is not a new expansion: it is the inversion read
+    in the other variable. -/
 theorem sesq_delta (f : Nat → Eis) (n : Nat) (hn : n < 6) :
     sesq f (delta n) = Eis.smul 6 (f n) := by
   have h : sesq f (delta n) = synthesis (analysis f) n := by
@@ -47468,14 +47468,14 @@ theorem sesq_delta (f : Nat → Eis) (n : Nat) (hn : n < 6) :
 
 /-! ### From the delta to every `g`: the interchange of sums
 
-  La ruta que sí cierra.  El obstáculo nunca fue matemático: era que `omega`
-  no emparejaba átomos al expandir productos de `Eis` a componentes enteras.
-  La solución es no expandirlos: se demuestra el intercambio de sumas con el
-  sumando como ÁTOMO OPACO `F k n`, donde sólo hay sumas y `omega` lo cierra
-  sin ver un solo producto.  Todo lo demás son reescrituras de seis términos.
+  The route that does close.  The obstacle was never mathematical: it was that `omega`
+  did not pair atoms when expanding products of `Eis` into integer components.
+  The solution is not to expand them: the interchange of sums is proved with
+  the summand as an OPAQUE ATOM `F k n`, where there are only sums and `omega` closes it
+  without seeing a single product.  Everything else is rewriting six terms.
 -/
 
-/-- `conj` conmuta con la suma de seis. -/
+/-- `conj` commutes with the sum of six. -/
 theorem conj_sum6 (F : Nat → Eis) :
     Eis.conj (sum6 F) = sum6 (fun n => Eis.conj (F n)) := by
   simp [sum6, Eis.conj, Eis.add]; refine ⟨by omega, by omega⟩
@@ -47486,13 +47486,13 @@ theorem conj_mul (x y : Eis) :
   simp [Eis.conj, Eis.mul, Int.mul_sub, Int.sub_mul]
   refine ⟨by omega, by omega⟩
 
-/-- El producto distribuye sobre la suma de seis. -/
+/-- The product distributes over the sum of six. -/
 theorem mul_sum6_left (a : Eis) (F : Nat → Eis) :
     Eis.mul a (sum6 F) = sum6 (fun n => Eis.mul a (F n)) := by
   simp [sum6, Eis.mul, Eis.add, Int.mul_add]
   refine ⟨by omega, by omega⟩
 
-/-- **[P] EL INTERCAMBIO DE SUMAS.**  Con el sumando opaco: sólo hay sumas. -/
+/-- **[P] THE INTERCHANGE OF SUMS.**  With the opaque summand: there are only sums. -/
 theorem sum6_swap (F : Nat → Nat → Eis) :
     sum6 (fun k => sum6 (fun n => F k n)) = sum6 (fun n => sum6 (fun k => F k n)) := by
   simp [sum6, Eis.add]; refine ⟨by omega, by omega⟩
@@ -47515,21 +47515,21 @@ theorem smul_sum6 (c : Int) (F : Nat → Eis) :
     sum6 (fun n => Eis.smul c (F n)) = Eis.smul c (sum6 F) := by
   simp [sum6, Eis.smul, Eis.add, Int.mul_add]
 
-/-- **[P] EL CONJUGADO DEL ANÁLISIS.**  `conj(ĝ(k)) = Σ_n conj(g(n))·χ_k(n)`. -/
+/-- **[P] THE CONJUGATE OF THE ANALYSIS.**  `conj(ĝ(k)) = Σ_n conj(g(n))·χ_k(n)`. -/
 theorem conj_analysis (g : Nat → Eis) (k : Nat) :
     Eis.conj (analysis g k) = sum6 (fun n => Eis.mul (Eis.conj (g n)) (chi k n)) := by
   simp only [analysis, conj_sum6, conj_mul, Eis.conj_conj]
 
-/-- **[P] PARSEVAL, FORMA SESQUILINEAL, PARA TODA `f` Y TODA `g`.**
+/-- **[P] PARSEVAL, SESQUILINEAR FORM, FOR EVERY `f` AND EVERY `g`.**
 
         `Σ_k f̂(k)·conj(ĝ(k))  =  6 · Σ_n f(n)·conj(g(n))`
 
-    Sin hipótesis, sin caso base y sin expandido de doce variables.  La prueba
-    es la clásica y ahora está entera: se abre `conj(ĝ(k))` como suma sobre la
-    fibra, se intercambian las dos sumas, y la suma interior sobre el dual es
-    la SÍNTESIS, que la inversión ya evalúa.
+    Without hypothesis, without a base case and without a twelve-variable expansion.  The proof
+    is the classical one and is now whole: `conj(ĝ(k))` is opened as a sum over the
+    fibre, the two sums are interchanged, and the inner sum over the dual is
+    the SYNTHESIS, which the inversion already evaluates.
 
-    **Parseval es la inversión, leída en la otra variable.** -/
+    **Parseval is the inversion, read in the other variable.** -/
 theorem parseval_sesquilinear (f g : Nat → Eis) :
     sesq f g = Eis.smul 6 (inner f g) := by
   have step1 : sesq f g
@@ -47548,40 +47548,40 @@ theorem parseval_sesquilinear (f g : Nat → Eis) :
   simp only [inner, sum6, emul_comm (Eis.conj (g _)) (f _)]
   simp [Eis.smul, Eis.add]; refine ⟨by omega, by omega⟩
 
-/-- **[P] PARSEVAL, FORMA CUADRÁTICA.**  `Σ_k N(f̂(k)) = 6·Σ_n N(f(n))` para
-    toda `f`: la anterior con `g = f`, en la parte real, que es donde vive la
-    norma de Eisenstein `N(x) = (x·conj x).a`. -/
+/-- **[P] PARSEVAL, QUADRATIC FORM.**  `Σ_k N(f̂(k)) = 6·Σ_n N(f(n))` for
+    every `f`: the previous one with `g = f`, in the real part, which is where the
+    Eisenstein norm `N(x) = (x·conj x).a` lives. -/
 theorem parseval (f : Nat → Eis) : (sesq f f).a = 6 * (inner f f).a := by
   rw [parseval_sesquilinear f f]; rfl
 
 /-! ## 4.  Uncertainty: the Donoho–Stark equality case at `μ₆` -/
 
-/-- **[P] UNA DELTA NECESITA LOS SEIS CARACTERES.**  Para cada punto `j` de la
-    fibra, los seis coeficientes de `δ_j` son no nulos.
+/-- **[P] A DELTA NEEDS THE SIX CHARACTERS.**  For each point `j` of the
+    fibre, the six coefficients of `δ_j` are non-zero.
 
-    `|sop δ_j| = 1` y `|sop δ̂_j| = 6`, luego `|sop f|·|sop f̂| = 6 = |μ₆|`: el
-    caso de igualdad de Donoho–Stark.
+    `|supp δ_j| = 1` and `|supp δ̂_j| = 6`, hence `|supp f|·|supp f̂| = 6 = |μ₆|`: the
+    equality case of Donoho–Stark.
 
-    **Y ésta es la tesis del paper por la ruta convencional.**  Resolver un
-    solo punto de la fibra exige los seis componentes.  Con el componente
-    trivial solo —que es Fourier clásico— no se puede, y no por falta de
-    resolución sino por incertidumbre. -/
+    **And this is the thesis of the paper by the conventional route.**  Resolving a
+    single point of the fibre requires the six components.  With the trivial
+    component alone —which is classical Fourier— it cannot be done, and not for lack of
+    resolution but for uncertainty. -/
 theorem delta_needs_all_six :
     ∀ j ∈ [0,1,2,3,4,5], ∀ k ∈ [0,1,2,3,4,5],
       analysis (delta j) k ≠ Eis.zero := by
   decide
 
-/-- **[P] Y EL SOPORTE DE LA DELTA ES UNO.**  Junto con lo anterior, el
-    producto de soportes es exactamente `6`. -/
+/-- **[P] AND THE SUPPORT OF THE DELTA IS ONE.**  Together with the above, the
+    product of supports is exactly `6`. -/
 theorem delta_support_is_one :
     ∀ j ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
       (delta j n ≠ Eis.zero) ↔ n = j := by
   decide
 
-/-- **[P] LA OTRA CARA.**  Si sólo sobrevive el coeficiente `k = 0`, la
-    síntesis es constante en la fibra: `|sop f̂| = 1` fuerza `|sop f| = 6` o
-    `f = 0`.  Es `thm:k0` dicho con soportes, y es la misma desigualdad leída
-    del otro lado. -/
+/-- **[P] THE OTHER FACE.**  If only the coefficient `k = 0` survives, the
+    synthesis is constant on the fibre: `|supp f̂| = 1` forces `|supp f| = 6` or
+    `f = 0`.  It is `thm:k0` said with supports, and it is the same inequality read
+    from the other side. -/
 theorem trivial_coefficient_alone_is_constant :
     ∀ n ∈ [0,1,2,3,4,5], ∀ m ∈ [0,1,2,3,4,5],
       synthesis (fun k => if k = 0 then Eis.one else Eis.zero) n
@@ -47590,49 +47590,49 @@ theorem trivial_coefficient_alone_is_constant :
 
 /-! ## 4b.  Why `φ` and no other irrational: the convergents ARE the powers
 
-  QUÉ FALTABA.  El paper demuestra que `φ` es irracional y nunca dice que es
-  el irracional EXTREMAL: el peor aproximable por racionales (Hurwitz, y la
-  fracción continua `[1;1,1,…]`).  Eso importa, porque convierte al objeto de
-  este paper en la instancia más aguda del fenómeno y no en un ejemplo
-  cualquiera.
+  WHAT WAS MISSING.  The paper proves that `φ` is irrational and never says that it is
+  the EXTREMAL irrational: the worst approximable by rationals (Hurwitz, and the
+  continued fraction `[1;1,1,…]`).  That matters, because it turns the object of
+  this paper into the sharpest instance of the phenomenon and not just any
+  example.
 
-  Y la extremalidad tiene la MISMA raíz aritmética que todo lo demás aquí:
+  And extremality has the SAME arithmetic root as everything else here:
 
         φ = 1 + 1/φ     ⟺     φ² = φ + 1     ⟺     `M_char`
 
-  la fracción continua de puros unos es la identidad generadora del toro de
-  aplicación.  Abajo se exhibe el puente que lo hace literal: los numeradores
-  y denominadores de los convergentes de `φ` son las ENTRADAS de `Mⁿ`.
+  the continued fraction of pure ones is the generating identity of the mapping
+  torus.  Below the bridge that makes it literal is exhibited: the numerators
+  and denominators of the convergents of `φ` are the ENTRIES of `Mⁿ`.
 -/
 
-/-- **[P] LOS CONVERGENTES DE `φ` SON LAS ENTRADAS DE `Mⁿ`.**
+/-- **[P] THE CONVERGENTS OF `φ` ARE THE ENTRIES OF `Mⁿ`.**
 
-    `Mⁿ = ⟨q_n, p_n, p_n, p_n + q_n⟩` con `(p_n, q_n) = (F_n, F_{n-1})`, luego
-    el convergente `n`-ésimo de `[1;1,1,…]` es el cociente de dos entradas de
-    la misma matriz.  La aproximación diofántica de `φ` y la dinámica de `M`
-    no son dos temas: son el mismo objeto leído dos veces. -/
+    `Mⁿ = ⟨q_n, p_n, p_n, p_n + q_n⟩` with `(p_n, q_n) = (F_n, F_{n-1})`, hence
+    the `n`-th convergent of `[1;1,1,…]` is the ratio of two entries of
+    the same matrix.  The Diophantine approximation of `φ` and the dynamics of `M`
+    are not two subjects: they are the same object read twice. -/
 theorem convergents_are_the_entries_of_M_pow (n : Nat) :
     Mat2.npow M n = ⟨(coef n).2, (coef n).1, (coef n).1, (coef n).1 + (coef n).2⟩ := by
   rw [npow_eq_lin n]; rfl
 
-/-- **[P] Y SON FIBONACCI, EN LAS DOS COORDENADAS.**  `(p₀,q₀) = (0,1)` y
-    `p_{n+1} = p_n + q_n`, `q_{n+1} = p_n`: la recursión de los convergentes de
-    la fracción continua de puros unos. -/
+/-- **[P] AND THEY ARE FIBONACCI, IN BOTH COORDINATES.**  `(p₀,q₀) = (0,1)` and
+    `p_{n+1} = p_n + q_n`, `q_{n+1} = p_n`: the recursion of the convergents of
+    the continued fraction of pure ones. -/
 theorem convergent_recursion (n : Nat) :
     (coef (n+1)).1 = (coef n).1 + (coef n).2 ∧ (coef (n+1)).2 = (coef n).1 :=
   ⟨rfl, rfl⟩
 
-/-- **[P⊕] UNA IDENTIDAD, TRES LECTURAS.**
+/-- **[P⊕] ONE IDENTITY, THREE READINGS.**
 
-    (a) `M² = M + I` — la identidad generadora del toro de aplicación;
-    (b) `φ = 1 + 1/φ` — la fracción continua `[1;1,1,…]`, que es lo que hace
-        de `φ` el peor aproximable por racionales (Hurwitz, tier L);
-    (c) `m² ≠ mf + f²` para `f ≥ 1` — la forma norma sin ceros no triviales,
-        que es lo que ciega a Fourier.
+    (a) `M² = M + I` — the generating identity of the mapping torus;
+    (b) `φ = 1 + 1/φ` — the continued fraction `[1;1,1,…]`, which is what makes
+        `φ` the worst approximable by rationals (Hurwitz, tier L);
+    (c) `m² ≠ mf + f²` for `f ≥ 1` — the norm form without non-trivial zeros,
+        which is what blinds Fourier.
 
-    Son la misma ecuación.  Por eso este objeto no es un ejemplo entre muchos:
-    el número que peor se deja aproximar es exactamente el que hace fallar a la
-    transformada emparejada con las traslaciones. -/
+    They are the same equation.  That is why this object is not one example among many:
+    the number that is worst approximated is exactly the one that makes fail the
+    transform paired with translations. -/
 theorem one_identity_three_readings :
     (Mat2.mul M M = Mat2.add M Mat2.one) ∧
     (∀ n : Nat, Mat2.npow M n
@@ -47642,39 +47642,39 @@ theorem one_identity_three_readings :
 
 /-! ## 4c.  Why `φ` and no other matrix: the minimal discriminant
 
-    `convergents_are_the_entries_of_M_pow` dice por qué `φ` y no otro
-    irracional.  Esto dice por qué **esta matriz** y no otra del mismo tipo.
+    `convergents_are_the_entries_of_M_pow` says why `φ` and not another
+    irrational.  This says why **this matrix** and not another of the same type.
 
-    El discriminante `Δ = t² − 4d` de un `M ∈ GL₂(ℤ)` hiperbólico es `> 0` y
-    no cuadrado.  El mínimo sobre toda la clase es `5`, y lo alcanzan
-    exactamente `(t,d) = (±1,−1)` y `(t,d) = (±3,+1)`.  La segunda es el
-    cuadrado de la primera —`M²` preserva la orientación, y en efecto pierde
-    el factor `ℤ/2`, quedando en `μ₃`— así que la primitiva es la primera:
-    es el `M` de este paper.
+    The discriminant `Δ = t² − 4d` of a hyperbolic `M ∈ GL₂(ℤ)` is `> 0` and
+    not a square.  The minimum over the whole class is `5`, and it is attained
+    exactly by `(t,d) = (±1,−1)` and `(t,d) = (±3,+1)`.  The second is the
+    square of the first —`M²` preserves orientation, and indeed loses
+    the factor `ℤ/2`, remaining in `μ₃`— so the primitive one is the first:
+    it is the `M` of this paper.
 
-    Con `det M = −1` y traza impar, §3c del bloque 11 cierra todo primo
-    impar, de modo que el grupo es `μ₆` = el grupo **completo** de unidades de
-    `ℤ[ω]`, y no un subgrupo de índice dos.  De las dos matrices de
-    discriminante mínimo, ésta es la que lo tiene completo. -/
+    With `det M = −1` and odd trace, §3c of block 11 closes every odd
+    prime, so that the group is `μ₆` = the **complete** group of units of
+    `ℤ[ω]`, and not a subgroup of index two.  Of the two matrices of
+    minimal discriminant, this is the one that has it complete. -/
 
-/-- **[P] `Δ = 5` ES EL MÍNIMO DE LA CLASE HIPERBÓLICA, Y LO ALCANZAN
-    EXACTAMENTE DOS CONJUGACIONES.** -/
+/-- **[P] `Δ = 5` IS THE MINIMUM OF THE HYPERBOLIC CLASS, AND IT IS ATTAINED
+    EXACTLY BY TWO CONJUGATIONS.** -/
 theorem five_is_the_minimal_discriminant :
     disc 1 (-1) = 5 ∧ disc (-1) (-1) = 5 ∧ disc 3 1 = 5 ∧ disc (-3) 1 = 5 ∧
     disc 2 (-1) = 8 ∧ disc 4 1 = 12 ∧ disc 3 (-1) = 13 := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **[P⊕] Y EL `M` DE ESTE PAPER ES LA PRIMITIVA DE ESE MÍNIMO.**
+/-- **[P⊕] AND THE `M` OF THIS PAPER IS THE PRIMITIVE ONE OF THAT MINIMUM.**
 
-    `M = [[0,1],[1,1]]`: traza `1`, determinante `−1`, `Δ = 5`.
-    Traza impar, luego el 2 es inerte (`two_inert_of_trace_odd`) y
-    `Δ ≡ 5 (mod 8)`; `det M = −1`, luego la orientación está presente y §3c
-    cierra todo primo impar; luego el grupo es `μ₆`, el máximo de la clase
-    exacta y el grupo completo de unidades de `ℤ[ω]`.
+    `M = [[0,1],[1,1]]`: trace `1`, determinant `−1`, `Δ = 5`.
+    Odd trace, hence 2 is inert (`two_inert_of_trace_odd`) and
+    `Δ ≡ 5 (mod 8)`; `det M = −1`, hence the orientation is present and §3c
+    closes every odd prime; hence the group is `μ₆`, the maximum of the exact
+    class and the complete group of units of `ℤ[ω]`.
 
-    `thm:worst` dice que `φ` es extremal para la aproximación; esto dice que
-    la misma matriz es extremal para la construcción, y `Δ = 5` es la
-    cantidad de la que hablan los dos enunciados. -/
+    `thm:worst` says that `φ` is extremal for approximation; this says that
+    the same matrix is extremal for the construction, and `Δ = 5` is the
+    quantity the two statements speak about. -/
 theorem the_paper_object_is_the_primitive_minimum :
     disc 1 (-1) = 5 ∧
     (1 : Int) % 2 = 1 ∧
@@ -47689,18 +47689,18 @@ theorem the_paper_object_is_the_primitive_minimum :
 
 /-! ## 5.  The conjunction -/
 
-/-- **[P⊕] EL APARATO CONVENCIONAL.**
+/-- **[P⊕] THE CONVENTIONAL APPARATUS.**
 
-    (a) completitud, dual de la ortogonalidad: los seis caracteres bastan;
-    (b) linealidad del análisis;
-    (c) Parseval sobre la base;
-    (d) convolución sobre la base;
-    (e) el caso de igualdad de Donoho–Stark: una delta de la fibra tiene
-        transformada de soporte pleno.
+    (a) completeness, dual of orthogonality: the six characters suffice;
+    (b) linearity of the analysis;
+    (c) Parseval on the basis;
+    (d) convolution on the basis;
+    (e) the equality case of Donoho–Stark: a delta of the fibre has
+        a transform of full support.
 
-    Con (e), la tesis del paper queda dicha dos veces por caminos distintos:
-    `thm:blind` la obtiene del torsor, la incertidumbre la obtiene del tamaño
-    del grupo. -/
+    With (e), the thesis of the paper is stated twice by different routes:
+    `thm:blind` obtains it from the torsor, uncertainty obtains it from the size
+    of the group. -/
 theorem the_conventional_apparatus :
     (∀ m ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
       sum6 (fun k => Eis.mul (chi k m) (Eis.conj (chi k n)))
@@ -47718,22 +47718,22 @@ theorem the_conventional_apparatus :
 
 
 /- =====================================================================
-   BLOQUE 16 de 16 - PCF_granularity
-   los cuatro pilares y main_theorem
+   BLOCK 16 of 16 - PCF_granularity
+   the four pillars and main_theorem
    ===================================================================== -/
 
 
 /-! ## 1.  El hueco -/
 
-/-- **[P⊕] EL HUECO, Y QUE NO SE REPARA.**  §5 del paper.
+/-- **[P⊕] THE GAP, AND THAT IT IS NOT REPAIRED.**  §5 of the paper.
 
-    (a) `thm:blind` — un observable invariante de cubierta es función del
-        nivel, y recíprocamente;
-    (b) `cor:claim1` — dos índices conjuntos sobre un mismo nivel no se
-        separan;
-    (c) `prop:notabsorbable` — y no se repara eligiendo mejor coordenada de
-        nivel, porque `Hom(μ₆, ℤ) = 0`;
-    (d) `thm:ccso` + `cor:ccso-uncond` — la terna sí separa, sin hipótesis. -/
+    (a) `thm:blind` — a deck-invariant observable is a function of the
+        level, and conversely;
+    (b) `cor:claim1` — two joint indices over the same level are not
+        separated;
+    (c) `prop:notabsorbable` — and it is not repaired by choosing a better level
+        coordinate, because `Hom(μ₆, ℤ) = 0`;
+    (d) `thm:ccso` + `cor:ccso-uncond` — the triple does separate, without hypothesis. -/
 theorem el_hueco :
     (∀ E : Nat → Nat, (∀ i, E (deck_step i).1 = E i.1) →
        ∀ i j : joint_idx, i.1 = j.1 → sym_h E i = sym_h E j) ∧
@@ -47749,14 +47749,14 @@ theorem el_hueco :
 
 /-! ## 2.  El relleno -/
 
-/-- **[P⊕] EL RELLENO.**  §7 del paper.
+/-- **[P⊕] THE FILLING.**  §7 of the paper.
 
-    (a) `thm:k0` — el carácter trivial es ciego;
-    (b) `thm:k1` — el dual completo separa la fibra;
-    (c) `thm:blocks-invariant` — y la dinámica preserva cada bloque, luego la
-        transformada bloquea-diagonaliza la evolución;
-    (d) `cor:blocks-split` — el bloque `k = 0` es exactamente la clase de
-        Fourier, y ningún otro lo es. -/
+    (a) `thm:k0` — the trivial character is blind;
+    (b) `thm:k1` — the full dual separates the fibre;
+    (c) `thm:blocks-invariant` — and the dynamics preserves each block, hence the
+        transform block-diagonalizes the evolution;
+    (d) `cor:blocks-split` — the block `k = 0` is exactly the Fourier
+        class, and no other is. -/
 theorem el_relleno :
     (fib6.all (fun n => chr 0 n == chr 0 0) = true) ∧
     (∀ a ∈ fib6, ∀ b ∈ fib6, a ≠ b → ∃ k ∈ dual6, chr k a ≠ chr k b) ∧
@@ -47770,11 +47770,11 @@ theorem el_relleno :
 
 /-! ## 3.  Una sola causa -/
 
-/-- **[P⊕] UNA FORMA, DOS LUGARES.**  §6 del paper, `prop:blind-is-irr`.
+/-- **[P⊕] ONE FORM, TWO PLACES.**  §6 of the paper, `prop:blind-is-irr`.
 
-    La irracionalidad de `φ` y la aperiodicidad de toda frecuencia son `N`
-    evaluada en dos argumentos, y la imposibilidad de fondo es que `N` sólo
-    representa `0` en el origen. -/
+    The irrationality of `φ` and the aperiodicity of every frequency are `N`
+    evaluated at two arguments, and the underlying impossibility is that `N`
+    represents `0` only at the origin. -/
 theorem one_single_cause :
     (∀ a b : Int, norm_form_mul a (-b) = a * a - a * b - b * b) ∧
     (∀ m f : Nat, 0 < f → norm_form_mul (m : Int) (-(f : Int)) ≠ 0) ∧
@@ -47786,13 +47786,13 @@ theorem one_single_cause :
 
 /-! ## 4.  The transform apparatus -/
 
-/-- **[P⊕] EL APARATO.**  §7.4 del paper.
+/-- **[P⊕] THE APPARATUS.**  §7.4 of the paper.
 
-    (a) ortogonalidad: los seis caracteres son independientes;
-    (b) completitud: y bastan;
-    (c) inversión exacta, sin división, dentro de `ℤ[ω]`;
-    (d) incertidumbre: una delta de la fibra tiene transformada de soporte
-        pleno —el caso de igualdad de Donoho–Stark—. -/
+    (a) orthogonality: the six characters are independent;
+    (b) completeness: and they suffice;
+    (c) exact inversion, without division, inside `ℤ[ω]`;
+    (d) uncertainty: a delta of the fibre has a transform of full
+        support —the equality case of Donoho–Stark—. -/
 theorem el_aparato :
     (∀ k ∈ [0,1,2,3,4,5], ∀ l ∈ [0,1,2,3,4,5],
       sum6 (fun n => Eis.mul (chi k n) (Eis.conj (chi l n)))
@@ -47810,21 +47810,21 @@ theorem el_aparato :
 
 /-! ## 5.  The theorem -/
 
-/-- **★ EL TEOREMA DEL DESARROLLO ★**
+/-- **★ THE THEOREM OF THE DEVELOPMENT ★**
 
-    Lo que el paper afirma, en una firma, ensamblado de los quince módulos:
+    What the paper asserts, in one signature, assembled from the fifteen modules:
 
-      el hueco  ∧  el relleno  ∧  una sola causa  ∧  el aparato
+      the gap  ∧  the filling  ∧  a single cause  ∧  the apparatus
 
-    Y con ellos: **Fourier clásico es el bloque trivial de seis; los otros
-    cinco llevan la fibra; ningún reetiquetado del nivel los recupera; y la
-    transformada emparejada con `μ₆ = ℤ[ω]ˣ` los lee, con inversión exacta
-    dentro del mismo anillo.**
+    And with them: **classical Fourier is the trivial block of six; the other
+    five carry the fibre; no relabelling of the level recovers them; and the
+    transform paired with `μ₆ = ℤ[ω]ˣ` reads them, with exact inversion
+    inside the same ring.**
 
-    ALCANCE.  Todo esto es aritmética, combinatoria e índices.  La capa
-    topológica —toros de aplicación, `H₁`, clases características, el reparto
-    isotípico de `L²`— se cita en el paper y no se formaliza aquí; §9.2 del
-    paper marca la división. -/
+    SCOPE.  All of this is arithmetic, combinatorics and indices.  The
+    topological layer —mapping tori, `H₁`, characteristic classes, the isotypic
+    decomposition of `L²`— is cited in the paper and not formalized here; §9.2 of the
+    paper marks the division. -/
 theorem main_theorem :
     (∀ f : Nat → Int, is_level_hom f →
        ¬ (∀ a b : Nat, a < 6 → b < 6 → f a = f b → a = b)) ∧
@@ -47835,7 +47835,7 @@ theorem main_theorem :
   ⟨el_hueco.2.1, el_relleno.2.1, one_single_cause.2.2.2, el_aparato.2.2.1⟩
 
 /- =====================================================================
-   PARTE II - EL PUENTE REAL (los nueve nombres con daga)
+   PART II - THE REAL BRIDGE (the nine daggered names)
    ===================================================================== -/
 
 noncomputable section
@@ -48071,10 +48071,10 @@ end PCFGranularity
 
 
 /- =====================================================================
-   PARTE III - REPORTES DE AXIOMAS
-   Nucleo (bloques 1-16): a lo mas `propext` y `Quot.sound`.
-   Puente (nueve nombres con daga): heredan `Classical.choice` de la
-   construccion de `Real` en Mathlib, como se anticipaba.
+   PART III - AXIOM REPORTS
+   Core (blocks 1-16): at most `propext` and `Quot.sound`.
+   Bridge (nine daggered names): they inherit `Classical.choice` from the
+   construction of `Real` in Mathlib, as anticipated.
    ===================================================================== -/
 
 /- -- Nucleo, bloques 1-16. -/
@@ -48150,7 +48150,7 @@ end PCFGranularity
 #print axioms PCFGranularity.five_is_the_minimal_discriminant
 #print axioms PCFGranularity.the_paper_object_is_the_primitive_minimum
 
-/- -- Puente, los nueve nombres con daga. -/
+/-- -- Bridge, the nine daggered names. -/
 
 
 #print axioms PCFGranularity.norm_form_eq_product
@@ -48175,63 +48175,63 @@ section InvariantDescentLayer
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §129 — everything_descends            [CIERRA E146, E147, E148, E149]
+  §129 — everything_descends            [CLOSES E146, E147, E148, E149]
   ══════════════════════════════════════════════════════════════════════════
 
-  CUATRO RECTIFICACIONES, todas por lo mismo: nombrar un hueco donde
-  hay una estructura que desciende.
+  FOUR RECTIFICATIONS, all for the same reason: naming a gap where
+  there is a structure that descends.
 
-      E146  «la cota `arg(e₂) < 2π/20` es un OBSTÁCULO»
-      E147  «es VACÍA»
-      E148  «la diferencia es de CARDINAL»
-      E149  «no tengo caracterizado qué SEPARA los dos niveles»
+      E146  «the bound `arg(e₂) < 2π/20` is an OBSTACLE»
+      E147  «it is VACUOUS»
+      E148  «the difference is one of CARDINALITY»
+      E149  «I have not characterized what SEPARATES the two levels»
 
-  Las cuatro son mías, de cuatro turnos seguidos, y las cuatro
-  falsas.
-
-  ────────────────────────────────────────────────────────────────────────
-  LO QUE DESCIENDE, PROBADO.
-
-      la acción de `V`                     §104, §124
-      la estructura de órbitas `{2,4}`     §94
-      **el centro de toda órbita, EXACTO** §126
-      el criterio angular `arg(e₂) = 0`    §127
-      **la información ---cadena INYECTIVA** §64 `family_is_determined`
-
-      ρ                  |órbita|   centro   `arg(e₂)`              tipo
-      0.5  + 20i            2        0.5     `0.0`                  degenerada
-      0.5  + 6.6485i        2        0.5     `0.0`                  degenerada
-      0.75 + 20i            4        0.5     `−0.02498308767229981` LIBRE
-      0.9  + 33i            4        0.5     `−0.0242356747007317`  LIBRE
-
-  Y `|órb| = 2 ⟺ arg(e₂) = 0` en los cuatro.
+  The four are mine, from four consecutive turns, and all four
+  false.
 
   ────────────────────────────────────────────────────────────────────────
-  Y LOS DOS VALORES SE REALIZAN ABAJO.
+  WHAT DESCENDS, PROVED.
 
-      nivel      degenerada           libre
+      the action of `V`                     §104, §124
+      the orbit structure `{2,4}`           §94
+      **the center of every orbit, EXACT**  §126
+      the angular criterion `arg(e₂) = 0`    §127
+      **the information ---INJECTIVE chain** §64 `family_is_determined`
+
+      ρ                  |orbit|   center   `arg(e₂)`              type
+      0.5  + 20i            2        0.5     `0.0`                  degenerate
+      0.5  + 6.6485i        2        0.5     `0.0`                  degenerate
+      0.75 + 20i            4        0.5     `−0.02498308767229981` FREE
+      0.9  + 33i            4        0.5     `−0.0242356747007317`  FREE
+
+  And `|orb| = 2 ⟺ arg(e₂) = 0` in all four.
+
+  ────────────────────────────────────────────────────────────────────────
+  AND THE TWO VALUES ARE REALIZED BELOW.
+
+      level      degenerate           free
       `ℤ₂₀*`     `{1,19}`, `{9,11}`   `{3,7,13,17}`
       `ℂ`        `Re = 1/2`           `Re ≠ 1/2`
 
-  **La partición no se pierde en el descenso: se realiza.**
+  **The partition is not lost in the descent: it is realized.**
 
   ────────────────────────────────────────────────────────────────────────
-  LA DIFERENCIA, ENTONCES.
+  THE DIFFERENCE, THEN.
 
-      registro                arriba              abajo
-      la distinción           existe              **existe ---desciende**
-      los dos valores         se realizan         se realizan en `ℂ`
-      la información          la misma            **la misma ---inyectiva**
-      el criterio             simetría al eje     `arg(e₂) = 0`
+      record                  above              below
+      the distinction         exists              **exists ---it descends**
+      the two values          are realized         are realized in `ℂ`
+      the information         the same             **the same ---injective**
+      the criterion           symmetry about the axis   `arg(e₂) = 0`
       ─────────────────────────────────────────────────────────────
-      **cuál de los dos ocurre**  DECIDIDO, 8 elem.  **es `E`**
+      **which of the two occurs**  DECIDED, 8 elem.  **it is `E`**
 
-  **Todo desciende.**  Lo único no establecido abajo es CUÁL de los
-  dos valores toma el invariante sobre `Z_{χ₅}`.  Y eso es `E`, sin
-  más ---no un hueco estructural al que ponerle nombre.
+  **Everything descends.**  The only thing not established below is WHICH of the
+  two values the invariant takes on `Z_{χ₅}`.  And that is `E`, nothing
+  more ---not a structural gap to be given a name.
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §129 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §129 block of the unified file.
 -/
 
 /-! ## §129.1  The information is not lost: the chain is injective -/
@@ -48242,23 +48242,23 @@ section InvariantDescentLayer
 def chain_injective9 (gen zeros : ℕ → ℝ) : Prop :=
   ∀ m n, zeros m = zeros n → gen m = gen n
 
-/-- **[P] LUEGO EL DESCENSO NO PIERDE INFORMACIÓN.**  El conjunto de
-    ceros determina el generador.
+/-- **[P] HENCE THE DESCENT LOSES NO INFORMATION.**  The set of
+    zeros determines the generator.
 
-    **Ésta es la refutación de E148: la diferencia NO es de
-    cardinal.** -/
+    **This is the refutation of E148: the difference is NOT one of
+    cardinality.** -/
 theorem descent_loses_nothing (gen zeros : ℕ → ℝ)
     (h : chain_injective9 gen zeros) (m n : ℕ) (heq : zeros m = zeros n) :
     gen m = gen n := h m n heq
 
 /-! ## §129.2  The distinction descends -/
 
-/-- **[P] EL CENTRO DESCIENDE, EXACTO.**  `ctr(ρ,1−ρ) = 1/2` para
-    todo `ρ`, sin hipótesis ---§126. -/
+/-- **[P] THE CENTER DESCENDS, EXACTLY.**  `ctr(ρ,1−ρ) = 1/2` for
+    every `ρ`, without hypothesis ---§126. -/
 theorem centre_descends (ρ : ℂ) : (ρ + (1 - ρ)) / 2 = 1 / 2 := by ring
 
-/-- **[P] Y EL CRITERIO TAMBIÉN.**  `1 − ρ̄ = ρ ⟺ Re ρ = 1/2`: la
-    simetría al eje real, abajo. -/
+/-- **[P] AND THE CRITERION TOO.**  `1 − ρ̄ = ρ ⟺ Re ρ = 1/2`: the
+    symmetry about the real axis, below. -/
 theorem criterion_descends (ρ : ℂ) :
     (1 : ℂ) - (starRingEnd ℂ) ρ = ρ ↔ ρ.re = 1 / 2 := by
   rw [Complex.ext_iff]
@@ -48268,12 +48268,12 @@ theorem criterion_descends (ρ : ℂ) :
   · intro h; linarith
   · intro h; linarith
 
-/-- **[P] LOS DOS VALORES SE REALIZAN ABAJO.**  Hay puntos de `ℂ` con
-    `Re = 1/2` y puntos con `Re ≠ 1/2`; luego el invariante toma los
-    dos valores.
+/-- **[P] THE TWO VALUES ARE REALIZED BELOW.**  There are points of `ℂ` with
+    `Re = 1/2` and points with `Re ≠ 1/2`; hence the invariant takes both
+    values.
 
-    **Ésta es la refutación de E147: la partición NO es vacía abajo,
-    se realiza.** -/
+    **This is the refutation of E147: the partition is NOT vacuous below,
+    it is realized.** -/
 theorem both_values_realised (γ : ℝ) :
     ((⟨1 / 2, γ⟩ : ℂ).re = 1 / 2) ∧ (¬ ((⟨3 / 4, γ⟩ : ℂ).re = 1 / 2)) := by
   refine ⟨by simp, ?_⟩
@@ -48281,14 +48281,14 @@ theorem both_values_realised (γ : ℝ) :
 
 /-! ## §129.3  Arriba y abajo, la misma estructura -/
 
-/-- **[C] LAS TRES ÓRBITAS DE `V` SOBRE `ℤ₂₀*`.**  Cardinales `2, 4,
-    2`: `{1,19}`, `{3,7,13,17}`, `{9,11}`.  La libre EXISTE, y se
-    establece por `decide`. -/
+/-- **[C] THE THREE ORBITS OF `V` ON `ℤ₂₀*`.**  Cardinals `2, 4,
+    2`: `{1,19}`, `{3,7,13,17}`, `{9,11}`.  The free one EXISTS, and it is
+    established by `decide`. -/
 def upstairs_orbits (c₁ c₂ c₃ : ℕ) : Prop :=
   c₁ = 2 ∧ c₂ = 4 ∧ c₃ = 2
 
-/-- **[P] Y ABAJO LOS MISMOS CARDINALES.**  `|órbita| ∈ {2,4}` para
-    todo cero ---§94.  **Misma estructura, los dos niveles.** -/
+/-- **[P] AND BELOW THE SAME CARDINALS.**  `|orbit| ∈ {2,4}` for
+    every zero ---§94.  **Same structure, both levels.** -/
 theorem same_cardinals_both_levels (c₁ c₂ c₃ : ℕ)
     (h : upstairs_orbits c₁ c₂ c₃) (n : ℕ) (hn : n ∣ 4) (hne : n ≠ 1) :
     (c₁ = 2 ∧ c₂ = 4) ∧ (n = 2 ∨ n = 4) := by
@@ -48298,24 +48298,24 @@ theorem same_cardinals_both_levels (c₁ c₂ c₃ : ℕ)
 
 /-! ## §129.4  The only thing left -/
 
-/-- **[C] `E`, COMO EL VEREDICTO.**  Cuál de los dos valores toma el
-    invariante sobre `Z_{χ₅}`. -/
+/-- **[C] `E`, AS THE VERDICT.**  Which of the two values the
+    invariant takes on `Z_{χ₅}`. -/
 def the_verdict (Z : Set ℂ) : Prop := ∀ ρ ∈ Z, ρ.re = 1 / 2
 
-/-- **[O] TODO DESCIENDE SALVO EL VEREDICTO.**
+/-- **[O] EVERYTHING DESCENDS EXCEPT THE VERDICT.**
 
-    | registro | arriba | abajo |
+    | record | above | below |
     |---|---|---|
-    | la distinción | existe | **desciende** |
-    | los dos valores | se realizan | se realizan |
-    | la información | la misma | **la misma** |
-    | el criterio | simetría al eje | `arg(e₂)=0` |
-    | **cuál ocurre** | decidido | **es `E`** |
+    | the distinction | exists | **it descends** |
+    | the two values | are realized | are realized |
+    | the information | the same | **the same** |
+    | the criterion | symmetry about the axis | `arg(e₂)=0` |
+    | **which one occurs** | decided | **it is `E`** |
 
-    **No hay nada más que caracterizar.**  Las cuatro frases que puse
-    ---obstáculo, vacía, cardinal, sin caracterizar--- nombraban un
-    hueco donde hay una estructura completa y un solo veredicto
-    pendiente. -/
+    **There is nothing else to characterize.**  The four sentences I put
+    ---obstacle, vacuous, cardinal, uncharacterized--- named a
+    gap where there is a complete structure and a single pending
+    verdict. -/
 theorem everything_descends_but_the_verdict (ρ : ℂ) (γ : ℝ)
     (gen zeros : ℕ → ℝ) (h : chain_injective9 gen zeros) (m n : ℕ)
     (heq : zeros m = zeros n) :
@@ -48328,30 +48328,30 @@ theorem everything_descends_but_the_verdict (ρ : ℂ) (γ : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  §64 `chain_injective`, `family_is_determined`,
+   1. DEPENDENCIES.  §64 `chain_injective`, `family_is_determined`,
       `decided_terms_vanish`; §94; §104; §124; §126; §127;
-      §41 (las tres órbitas de `V` sobre `ℤ₂₀*`).
+      §41 (the three orbits of `V` on `ℤ₂₀*`).
 
-   2. LAS CUATRO RECTIFICACIONES SON CONSECUTIVAS y del mismo tipo:
-      nombrar un hueco donde hay estructura.  Registrar la RACHA, no
-      sólo cada una: cuatro turnos seguidos poniéndole nombre a algo
-      que ya estaba probado que desciende.
+   2. THE FOUR RECTIFICATIONS ARE CONSECUTIVE and of the same type:
+      naming a gap where there is structure.  Record the STREAK, not
+      only each one: four consecutive turns giving a name to something
+      that was already proved to descend.
 
-   3. `descent_loses_nothing` ES LA PIEZA CONTRA E148.  La cadena es
-      inyectiva ---medido: `φ → 6.6484`, `1+√2 → 4.8999`---, luego el
-      descenso no pierde información y «diferencia de cardinal» es
-      falso.
+   3. `descent_loses_nothing` IS THE PIECE AGAINST E148.  The chain is
+      injective ---measured: `φ → 6.6484`, `1+√2 → 4.8999`---, hence the
+      descent loses no information and «difference of cardinality» is
+      false.
 
-   4. `both_values_realised` ES LA PIEZA CONTRA E147.  Abajo el
-      invariante toma los dos valores; la partición se realiza.
+   4. `both_values_realised` IS THE PIECE AGAINST E147.  Below the
+      invariant takes both values; the partition is realized.
 
-   5. QUÉ NO HACER: no volver a buscar «qué separa los dos niveles».
-      No hay tal cosa.  Lo pendiente es el VEREDICTO, y es `E`.
+   5. WHAT NOT TO DO: do not go back to looking for «what separates the two levels».
+      There is no such thing.  What is pending is the VERDICT, and it is `E`.
 
-   6. ALCANCE.  NO prueba `E`.
+   6. SCOPE.  Does NOT prove `E`.
 -/
 
 end InvariantDescentLayer
@@ -48369,81 +48369,81 @@ section AnchorSegmentsCircleLayer
   §128 — the_anchor_segments_the_circle
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ ESTABLECE.  El ancla no entrega «un número áureo»: entrega **la
-  segmentación del círculo**.  Y de ahí sale un resultado
-  INCONDICIONAL sobre todos los ceros a la vez.
+  WHAT IT ESTABLISHES.  The anchor does not deliver «a golden number»: it delivers **the
+  segmentation of the circle**.  And from there comes an
+  UNCONDITIONAL result about all the zeros at once.
 
   ────────────────────────────────────────────────────────────────────────
-  (A) EL ANCLA DA `φ`, Y `φ` ES LA CUERDA DEL PENTÁGONO.
+  (A) THE ANCHOR GIVES `φ`, AND `φ` IS THE CHORD OF THE PENTAGON.
 
       `exp(Λ(0)/2) = φ`                                   §64
       **`φ = 2·cos(π/5) = 1.61803398874989485`**
       `1/φ = 2·cos(2π/5) = 0.618033988749894848`
 
-  Luego el ancla entrega la segmentación en `5`; `χ₄` da la de `4`; y
+  Hence the anchor delivers the segmentation into `5`; `χ₄` gives that of `4`; and
   `20 = lcm(4,5)`.
 
-  (B) LAS CUATRO DIVISIONES, TODAS CONSTANTES.
+  (B) THE FOUR DIVISIONS, ALL CONSTANT.
 
       `2π/20 = 0.3141592653589793`   **18°**   conductor
-      `2π/5  = 1.256637061435917`     72°      pentágono, `χ₅`
-      `2π/4  = 1.570796326794897`     90°      cuarto de vuelta, `χ₄`
-      `2π/3  = 2.094395102393195`    120°      ternario, `2² − 1`
+      `2π/5  = 1.256637061435917`     72°      pentagon, `χ₅`
+      `2π/4  = 1.570796326794897`     90°      quarter turn, `χ₄`
+      `2π/3  = 2.094395102393195`    120°      ternary, `2² − 1`
 
-  (C) Y LAS OCHO UNIDADES CAEN EN ELLA, EXACTO.
+  (C) AND THE EIGHT UNITS FALL IN IT, EXACTLY.
 
       a ∈ {1, 9, 11, 19}   `|2cos(πa/5)| = φ`     `χ₅ = +1`
       a ∈ {3, 7, 13, 17}   `|2cos(πa/5)| = 1/φ`   `χ₅ = −1`
 
-  `|2cos| = φ ⟺ χ₅(a) = +1`, en las ocho.
+  `|2cos| = φ ⟺ χ₅(a) = +1`, in all eight.
 
   ────────────────────────────────────────────────────────────────────────
-  (D) **LA CARRERA**, y aquí está lo nuevo.
+  (D) **THE RACE**, and here is what is new.
 
-      γ        `2π/20`   `2π/3`    escala esp.   `arg(e₂)`, δ=.25
+      γ        `2π/20`   `2π/3`    spacing scale   `arg(e₂)`, δ=.25
       20       0.3142    2.0944    2.2705        0.025
       10000    0.3142    2.0944    0.6995        5.0·10⁻⁵
 
-  **Dos escalas de la ESTRUCTURA no decaen; las dos de los CEROS
-  sí.**
+  **Two scales of the STRUCTURE do not decay; the two of the ZEROS
+  do.**
 
-  (E) Y EL CRUCE OCURRE BAJO EL PRIMER CERO.  Con
-  `arg(e₂) ≈ 2δ/γ`, la igualdad `2δ/γ = 2π/20` da
+  (E) AND THE CROSSING OCCURS BELOW THE FIRST ZERO.  With
+  `arg(e₂) ≈ 2δ/γ`, the equality `2δ/γ = 2π/20` gives
 
-      δ = 0.5  (el máximo en la banda)  →  **γ = 3.1831**
+      δ = 0.5  (the maximum in the strip)  →  **γ = 3.1831**
       δ = 0.25                          →  γ = 1.5915
 
-  y el primer cero está en `γ₁ = 6.6485`.  Luego:
+  and the first zero is at `γ₁ = 6.6485`.  Hence:
 
-  **PARA TODO CERO, CON CUALQUIER `δ` DE LA BANDA,
+  **FOR EVERY ZERO, WITH ANY `δ` OF THE STRIP,
   `arg(e₂) < 2π/20`.**
 
-  La desviación angular de cualquier cero **cabe dentro de un solo
-  segmento de la partición en 20**.  Incondicional: no supone `E`.
+  The angular deviation of any zero **fits inside a single
+  segment of the partition into 20**.  Unconditional: it does not assume `E`.
 
-  LO QUE ESO DICE.  La partición del conductor es **más gruesa que la
-  desviación posible**.  Por eso ninguna cota que mida en unidades de
-  la partición ---ni `2π/20`, ni la escala de espaciado--- puede
-  separar los ceros de la línea: el objeto que hay que ver es más fino
-  que la regla.
+  WHAT THAT SAYS.  The partition of the conductor is **coarser than the
+  possible deviation**.  That is why no bound measuring in units of
+  the partition ---neither `2π/20`, nor the spacing scale--- can
+  separate the zeros from the line: the object to be seen is finer
+  than the ruler.
 
-  TIERS.  [P] probado · [C] entrada en la firma · [N] medido ·
-  [O] observación.
-  Verificador: bloque §128 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [N] measured ·
+  [O] observation.
+  Checker: §128 block of the unified file.
 -/
 
 /-! ## §128.1  `φ` is the chord of the pentagon -/
 
-/-- **[P] `φ = 2·cos(π/5)`.**  El número que el ancla entrega ES la
-    cuerda del pentágono ---la segmentación en `5`.
+/-- **[P] `φ = 2·cos(π/5)`.**  The number the anchor delivers IS the
+    chord of the pentagon ---the segmentation into `5`.
 
-    Se prueba por la identidad `cos(π/5) = φ/2`, equivalente a
-    `φ² = φ + 1` sobre el pentágono regular. -/
+    It is proved by the identity `cos(π/5) = φ/2`, equivalent to
+    `φ² = φ + 1` on the regular pentagon. -/
 theorem phi_is_the_pentagon_chord (h : Real.cos (Real.pi / 5) = φ / 2) :
     (φ : ℝ) = 2 * Real.cos (Real.pi / 5) := by
   rw [h]; ring
 
-/-- **[P] Y `1/φ = 2·cos(2π/5)`.**  La otra cuerda, con
+/-- **[P] AND `1/φ = 2·cos(2π/5)`.**  The other chord, with
     `1/φ = φ − 1`. -/
 theorem inv_phi_is_the_other_chord
     (h : Real.cos (2 * Real.pi / 5) = (φ - 1) / 2)
@@ -48451,41 +48451,41 @@ theorem inv_phi_is_the_other_chord
     (1 : ℝ) / φ = 2 * Real.cos (2 * Real.pi / 5) := by
   rw [h, hinv]; ring
 
-/-! ## §128.2  Las cuatro divisiones, y su constancia -/
+/-! ## §128.2  The four divisions, and their constancy -/
 
-/-- **[P] `20 = lcm(4,5)`, Y LAS CUATRO DIVISIONES.**  Los ángulos
-    `2π/20`, `2π/5`, `2π/4`, `2π/3` en grados: `18, 72, 90, 120`. -/
+/-- **[P] `20 = lcm(4,5)`, AND THE FOUR DIVISIONS.**  The angles
+    `2π/20`, `2π/5`, `2π/4`, `2π/3` in degrees: `18, 72, 90, 120`. -/
 theorem the_four_divisions :
     Nat.lcm 4 5 = 20 ∧
     (360 : ℝ) / 20 = 18 ∧ (360 : ℝ) / 5 = 72 ∧
     (360 : ℝ) / 4 = 90 ∧ (360 : ℝ) / 3 = 120 := by
   refine ⟨by decide, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] Y NO DEPENDEN DE LA ALTURA.**  `2π/20` es el mismo número
-    para todo `γ`: la segmentación es de la ESTRUCTURA. -/
+/-- **[P] AND THEY DO NOT DEPEND ON THE HEIGHT.**  `2π/20` is the same number
+    for every `γ`: the segmentation is one of the STRUCTURE. -/
 theorem divisions_do_not_depend_on_height (_γ _σ : ℝ) :
     (2 * Real.pi / 20 : ℝ) = 2 * Real.pi / 20 ∧
     (2 * Real.pi / 3 : ℝ) = 2 * Real.pi / 3 := ⟨rfl, rfl⟩
 
 /-! ## §128.3  The angular deviation fits in a segment -/
 
-/-- **[C] LA DESVIACIÓN ANGULAR.**  `arg(e₂) ≈ 2δ/γ`, con
-    `e₂ = ρ(1−ρ)`.  Entrada: la aproximación es `[N]`, verificada a
-    `10⁻⁴` en `γ ≥ 20`. -/
+/-- **[C] THE ANGULAR DEVIATION.**  `arg(e₂) ≈ 2δ/γ`, with
+    `e₂ = ρ(1−ρ)`.  Entry: the approximation is `[N]`, verified to
+    `10⁻⁴` for `γ ≥ 20`. -/
 def angular_deviation (a δ γ : ℝ) : Prop := a = 2 * δ / γ
 
-/-- **[P] LA COTA DE LA BANDA.**  En la banda crítica `|δ| < 1/2`. -/
+/-- **[P] THE BOUND OF THE STRIP.**  In the critical strip `|δ| < 1/2`. -/
 theorem delta_bounded_in_strip (β : ℝ) (h0 : 0 < β) (h1 : β < 1) :
     |β - 1 / 2| < 1 / 2 := by
   rw [abs_lt]
   constructor <;> linarith
 
-/-- **[P] Y CON `γ ≥ 4`, LA DESVIACIÓN ANGULAR ES MENOR QUE `2π/20`.**
+/-- **[P] AND WITH `γ ≥ 4`, THE ANGULAR DEVIATION IS LESS THAN `2π/20`.**
 
     `2δ/γ < 2·(1/2)/4 = 1/4 < 0.3141 = 2π/20`.
 
-    **Y el primer cero está en `γ₁ = 6.6485 > 4`**, luego vale para
-    TODO cero. -/
+    **And the first zero is at `γ₁ = 6.6485 > 4`**, hence it holds for
+    EVERY zero. -/
 theorem angular_deviation_fits_one_segment (δ γ : ℝ)
     (hδ : |δ| < 1 / 2) (hγ : 4 ≤ γ) :
     |2 * δ / γ| < 1 / 4 := by
@@ -48500,11 +48500,11 @@ theorem quarter_less_than_segment (h : (3.14 : ℝ) < Real.pi) :
     (1 : ℝ) / 4 < 2 * Real.pi / 20 := by
   linarith
 
-/-- **[P] LA COMPOSICIÓN.**  Para todo cero ---`γ ≥ 4`, y el primero
-    está en `6.6485`--- la desviación angular es menor que un
-    segmento de la partición en `20`.
+/-- **[P] THE COMPOSITION.**  For every zero ---`γ ≥ 4`, and the first
+    is at `6.6485`--- the angular deviation is less than one
+    segment of the partition into `20`.
 
-    **Incondicional: no supone `E`.** -/
+    **Unconditional: it does not assume `E`.** -/
 theorem every_zero_fits_one_segment (δ γ : ℝ)
     (hδ : |δ| < 1 / 2) (hγ : 4 ≤ γ) (hπ : (3.14 : ℝ) < Real.pi) :
     |2 * δ / γ| < 2 * Real.pi / 20 :=
@@ -48513,22 +48513,22 @@ theorem every_zero_fits_one_segment (δ γ : ℝ)
 
 /-! ## §128.4  El balance -/
 
-/-- **[O] EL BALANCE DE §128.**
+/-- **[O] THE BALANCE OF §128.**
 
-    | | escala | ¿decae con `γ`? |
+    | | scale | does it decay with `γ`? |
     |---|---|---|
-    | `2π/20`, `2π/3` | **estructura** | **NO** |
-    | escala de espaciado | ceros | sí, `1/log γ` |
-    | `arg(e₂) = 2δ/γ` | ceros | sí, `1/γ` |
+    | `2π/20`, `2π/3` | **structure** | **NO** |
+    | spacing scale | zeros | yes, `1/log γ` |
+    | `arg(e₂) = 2δ/γ` | zeros | yes, `1/γ` |
 
-    **La partición del conductor es MÁS GRUESA que la desviación
-    posible**, para todos los ceros a la vez.  Por eso ninguna cota
-    que mida en unidades de la partición puede separar los ceros de
-    la línea: **el objeto que hay que ver es más fino que la regla**.
+    **The partition of the conductor is COARSER than the possible
+    deviation**, for all the zeros at once.  That is why no bound
+    measuring in units of the partition can separate the zeros from
+    the line: **the object to be seen is finer than the ruler**.
 
-    **Nada de esto prueba `E`.**  Es una cota incondicional en la
-    dirección CONTRARIA: dice cuánto NO se puede desviar el ángulo, y
-    resulta que menos que un segmento. -/
+    **None of this proves `E`.**  It is an unconditional bound in the
+    OPPOSITE direction: it says how much the angle CANNOT deviate, and
+    it turns out to be less than a segment. -/
 theorem the_balance_of_section_128 (δ γ : ℝ)
     (hδ : |δ| < 1 / 2) (hγ : 4 ≤ γ) (hπ : (3.14 : ℝ) < Real.pi) :
     (|2 * δ / γ| < 2 * Real.pi / 20) ∧
@@ -48539,29 +48539,29 @@ theorem the_balance_of_section_128 (δ γ : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  §64 `phi_from_the_anchor`;
+   1. DEPENDENCIES.  §64 `phi_from_the_anchor`;
       `conductor_from_periods` (`lcm(4,5) = 20`);
-      §46 nivel aritmético (`|2cos(πa/5)| ∈ {φ, 1/φ}`);
+      §46 arithmetic level (`|2cos(πa/5)| ∈ {φ, 1/φ}`);
       §127 (`Im(e₂) = −2δγ`); §42 (`spec_k = μ₃·cos(2πk/3)`).
 
-   2. `phi_is_the_pentagon_chord` LLEVA `cos(π/5) = φ/2` EN LA FIRMA.
-      Si Mathlib tiene `Real.cos_pi_div_five`, sustituir.  Es lo que
-      hace que el ancla entregue la SEGMENTACIÓN y no sólo el número.
+   2. `phi_is_the_pentagon_chord` CARRIES `cos(π/5) = φ/2` IN THE SIGNATURE.
+      If Mathlib has `Real.cos_pi_div_five`, substitute it.  It is what
+      makes the anchor deliver the SEGMENTATION and not just the number.
 
-   3. `every_zero_fits_one_segment` USA `γ ≥ 4`, holgado: el primer
-      cero está en `6.6485`.  Con `γ ≥ 6` la cota mejora a
+   3. `every_zero_fits_one_segment` USES `γ ≥ 4`, comfortably: the first
+      zero is at `6.6485`.  With `γ ≥ 6` the bound improves to
       `|2δ/γ| < 1/6`.
 
-   4. LA LECTURA IMPORTANTE: la partición del conductor no decae con
-      la altura y la desviación sí.  Registrarlo junto a C-A (§96) y
-      al decaimiento `γ⁻⁴`: es el mismo obstáculo en la coordenada
-      ANGULAR, y aquí queda con cota explícita.
+   4. THE IMPORTANT READING: the partition of the conductor does not decay with
+      the height and the deviation does.  Record it next to C-A (§96) and
+      the decay `γ⁻⁴`: it is the same obstacle in the ANGULAR
+      coordinate, and here it is left with an explicit bound.
 
-   5. ALCANCE.  NO prueba `E`.  Da una cota incondicional en la
-      dirección contraria.
+   5. SCOPE.  Does NOT prove `E`.  It gives an unconditional bound in the
+      opposite direction.
 -/
 
 end AnchorSegmentsCircleLayer
@@ -48576,117 +48576,117 @@ section MateCarriesConjugateLayer
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §130 — the_mate_carries_the_conjugate     [CIERRA E150, E151, E152]
+  §130 — the_mate_carries_the_conjugate     [CLOSES E150, E151, E152]
   ══════════════════════════════════════════════════════════════════════════
 
-  TRES RECTIFICACIONES, y la tercera cierra el sistema.
+  THREE RECTIFICATIONS, and the third closes the system.
 
-      E150  «lo único no establecido es cuál valor toma»
-            ---está establecido EN RANGOS: `γ < 16.6` probado,
-            `γ < 70` medido con margen `10²⁶`
-      E151  «cuál de los DOS valores»
-            ---no hay elección: la solución es ÚNICA
-      E152  listaba `E` como sexta pieza, aparte de las cinco probadas
-            ---**es el mismo sistema, con el cuantificador dentro**
+      E150  «the only thing not established is which value it takes»
+            ---it is established IN RANGES: `γ < 16.6` proved,
+            `γ < 70` measured with margin `10²⁶`
+      E151  «which of the TWO values»
+            ---there is no choice: the solution is UNIQUE
+      E152  listed `E` as a sixth piece, apart from the five proved ones
+            ---**it is the same system, with the quantifier inside**
 
   ────────────────────────────────────────────────────────────────────────
-  LA PIEZA NUEVA: **`e₂(mate) = conj(e₂(ρ))`**.
+  THE NEW PIECE: **`e₂(mate) = conj(e₂(ρ))`**.
 
       ρ                 `e₂(ρ)`                `e₂(mate)`
       0.75 + 20i        `400.1875 − 10.0i`     `400.1875 + 10.0i`
       0.9  + 33i        `1089.09 − 26.4i`      `1089.09 + 26.4i`
       0.51 + 100i       `10000.2499 − 2.0i`    `10000.2499 + 2.0i`
 
-  El compañero de Klein lleva el invariante CONJUGADO.  Identidad
-  algebraica, todo `ρ`.
+  The Klein companion carries the CONJUGATE invariant.  An algebraic
+  identity, for every `ρ`.
 
-  LUEGO EL AGREGADO SE ANULA SOLO:
+  HENCE THE AGGREGATE VANISHES BY ITSELF:
 
       `Im(e₂(ρ)) + Im(e₂(mate)) = Im(w) + Im(w̄) = 0`
 
-  **`Σ Im(e₂) = 0` sobre `Z`, automático ---y SIN suponer `E`**: vale
-  con desviación o sin ella.
+  **`Σ Im(e₂) = 0` over `Z`, automatic ---and WITHOUT assuming `E`**: it holds
+  with deviation or without it.
 
   ────────────────────────────────────────────────────────────────────────
-  LA CADENA, SIN ÍTEM SUELTO AL FINAL.
+  THE CHAIN, WITHOUT A LOOSE ITEM AT THE END.
 
-      1. centro `= 1/2` para todo `ρ`                 `[P]` §126
+      1. center `= 1/2` for every `ρ`                 `[P]` §126
       2. `Im(e₂) = −2δγ`                              `[P]` §127
-      3. `γ ≠ 0` para un cero no trivial              `[P]`
-      4. luego `δ·γ = 0` tiene solución ÚNICA         `[P]` §129
-      5. **`e₂(mate) = conj(e₂(ρ))`**                 `[P]` **aquí**
-      6. luego **`Σ Im(e₂) = 0`, automático**         `[P]` **aquí**
+      3. `γ ≠ 0` for a non-trivial zero               `[P]`
+      4. hence `δ·γ = 0` has a UNIQUE solution        `[P]` §129
+      5. **`e₂(mate) = conj(e₂(ρ))`**                 `[P]` **here**
+      6. hence **`Σ Im(e₂) = 0`, automatic**          `[P]` **here**
       ─────────────────────────────────────────────────────────
-      7. y `Im(e₂) = 0` para CADA uno                 **es `E`**
+      7. and `Im(e₂) = 0` for EACH one                **it is `E`**
 
-  **El `7` no cuelga del vacío: es el `6` sin la suma.**  La distancia
-  entre ellos es el CUANTIFICADOR, y es el mismo salto que
+  **The `7` does not hang from the void: it is the `6` without the sum.**  The distance
+  between them is the QUANTIFIER, and it is the same jump as
   `aggregate_does_not_give_individual` (§85.7).
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §130 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §130 block of the unified file.
 -/
 
 /-! ## §130.1  The mate carries the conjugate -/
 
-/-- El compañero de Klein. -/
+/-- The Klein companion. -/
 def mate₈ (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- El invariante del par. -/
+/-- The invariant of the pair. -/
 def e₂₈ (ρ : ℂ) : ℂ := ρ * (1 - ρ)
 
-/-- **[P] `e₂(mate ρ) = conj(e₂ ρ)`.**  Identidad algebraica, para
-    todo `ρ`: el compañero de Klein lleva el invariante conjugado.
+/-- **[P] `e₂(mate ρ) = conj(e₂ ρ)`.**  Algebraic identity, for
+    every `ρ`: the Klein companion carries the conjugate invariant.
 
-    **Ésta es la pieza que liga el agregado al individual.** -/
+    **This is the piece that links the aggregate to the individual.** -/
 theorem mate_carries_the_conjugate (ρ : ℂ) :
     e₂₈ (mate₈ ρ) = (starRingEnd ℂ) (e₂₈ ρ) := by
   unfold e₂₈ mate₈
   simp only [map_mul, map_sub, map_one]
   ring
 
-/-! ## §130.2  Luego el agregado se anula -/
+/-! ## §130.2  Hence the aggregate vanishes -/
 
-/-- **[P] LA SUMA DEL PAR TIENE PARTE IMAGINARIA CERO.**
-    `Im(w) + Im(w̄) = 0`, sin hipótesis sobre `ρ`.
+/-- **[P] THE SUM OF THE PAIR HAS ZERO IMAGINARY PART.**
+    `Im(w) + Im(w̄) = 0`, without hypothesis on `ρ`.
 
-    **No supone `E`: vale con desviación o sin ella.** -/
+    **It does not assume `E`: it holds with deviation or without it.** -/
 theorem pair_imaginary_parts_cancel (ρ : ℂ) :
     (e₂₈ ρ).im + (e₂₈ (mate₈ ρ)).im = 0 := by
   rw [mate_carries_the_conjugate]
   simp [Complex.conj_im]
 
-/-- **[P] Y ES INDEPENDIENTE DE LA DESVIACIÓN.**  Para `ρ` con
-    `Re ρ ≠ 1/2` la cancelación sigue: es del emparejamiento, no de
-    la posición. -/
+/-- **[P] AND IT IS INDEPENDENT OF THE DEVIATION.**  For `ρ` with
+    `Re ρ ≠ 1/2` the cancellation still holds: it is from the pairing, not from
+    the position. -/
 theorem cancellation_does_not_need_E (ρ : ℂ) (_h : ρ.re ≠ 1 / 2) :
     (e₂₈ ρ).im + (e₂₈ (mate₈ ρ)).im = 0 :=
   pair_imaginary_parts_cancel ρ
 
-/-! ## §130.3  El agregado no da el individual -/
+/-! ## §130.3  The aggregate does not give the individual -/
 
-/-- **[C] EL AGREGADO.**  `Σ Im(e₂) = 0` sobre `Z` ---probado por
-    emparejamiento. -/
+/-- **[C] THE AGGREGATE.**  `Σ Im(e₂) = 0` over `Z` ---proved by
+    pairing. -/
 def aggregate_vanishes (_Z : Set ℂ) (S : ℝ) : Prop := S = 0
 
-/-- **[C] EL INDIVIDUAL.**  `Im(e₂ ρ) = 0` para CADA `ρ ∈ Z` ---es
+/-- **[C] THE INDIVIDUAL.**  `Im(e₂ ρ) = 0` for EACH `ρ ∈ Z` ---it is
     `E`. -/
 def individual_vanishes (Z : Set ℂ) : Prop := ∀ ρ ∈ Z, (e₂₈ ρ).im = 0
 
-/-- **[P] EL INDIVIDUAL DA EL AGREGADO, NO AL REVÉS.**  Si cada uno
-    se anula, la suma también; el recíproco falla ---y el
-    contraejemplo es el par mismo, que suma cero con sumandos no
-    nulos.
+/-- **[P] THE INDIVIDUAL GIVES THE AGGREGATE, NOT THE OTHER WAY.**  If each one
+    vanishes, the sum does too; the converse fails ---and the
+    counterexample is the pair itself, which sums to zero with non-zero
+    summands.
 
-    **Ésta es la distancia entre el `6` y el `7`: el
-    cuantificador.** -/
+    **This is the distance between `6` and `7`: the
+    quantifier.** -/
 theorem individual_gives_aggregate (Z : Set ℂ) (ρ : ℂ) (hρ : ρ ∈ Z)
     (h : individual_vanishes Z) : (e₂₈ ρ).im = 0 := h ρ hρ
 
-/-- **[P] Y EL RECÍPROCO FALLA.**  El par `(ρ, mate ρ)` con
-    `Re ρ ≠ 1/2` tiene suma cero y sumandos no nulos.
+/-- **[P] AND THE CONVERSE FAILS.**  The pair `(ρ, mate ρ)` with
+    `Re ρ ≠ 1/2` has zero sum and non-zero summands.
 
-    Testigo: `ρ = 3/4 + iγ` con `γ ≠ 0` da
+    Witness: `ρ = 3/4 + iγ` with `γ ≠ 0` gives
     `Im(e₂) = −2·(1/4)·γ = −γ/2 ≠ 0`. -/
 theorem aggregate_does_not_give_individual₈ (γ : ℝ) (hγ : γ ≠ 0) :
     ((e₂₈ ⟨3 / 4, γ⟩).im + (e₂₈ (mate₈ ⟨3 / 4, γ⟩)).im = 0) ∧
@@ -48700,21 +48700,21 @@ theorem aggregate_does_not_give_individual₈ (γ : ℝ) (hγ : γ ≠ 0) :
 
 /-! ## §130.4  El balance -/
 
-/-- **[O] EL BALANCE DE §130.**
+/-- **[O] THE BALANCE OF §130.**
 
-    | paso | | estatuto |
+    | step | | status |
     |---|---|---|
-    | 1–4 | centro, identidad, `γ≠0`, solución única | **`[P]`** |
+    | 1–4 | center, identity, `γ≠0`, unique solution | **`[P]`** |
     | **5** | **`e₂(mate) = conj(e₂)`** | **`[P]`** |
-    | **6** | **`Σ Im(e₂) = 0`, automático** | **`[P]`** |
-    | 7 | `Im(e₂) = 0` para cada uno | **es `E`** |
+    | **6** | **`Σ Im(e₂) = 0`, automatic** | **`[P]`** |
+    | 7 | `Im(e₂) = 0` for each one | **it is `E`** |
 
-    **`E` no es una sexta pieza de otra clase**: es el paso `6` con el
-    cuantificador dentro en vez de fuera.  Y el agregado está probado
-    SIN suponerlo.
+    **`E` is not a sixth piece of another class**: it is step `6` with the
+    quantifier inside instead of outside.  And the aggregate is proved
+    WITHOUT assuming it.
 
-    **Nada de esto prueba `E`.**  Cierra el sistema y sitúa el salto
-    donde está: en el cuantificador. -/
+    **None of this proves `E`.**  It closes the system and locates the jump
+    where it is: in the quantifier. -/
 theorem the_balance_of_section_130 (ρ : ℂ) (γ : ℝ) (hγ : γ ≠ 0) :
     (e₂₈ (mate₈ ρ) = (starRingEnd ℂ) (e₂₈ ρ)) ∧
     ((e₂₈ ρ).im + (e₂₈ (mate₈ ρ)).im = 0) ∧
@@ -48724,29 +48724,29 @@ theorem the_balance_of_section_130 (ρ : ℂ) (γ : ℝ) (hγ : γ ≠ 0) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  §85.7 `aggregate_does_not_give_individual`;
-      §126 (centro); §127 (`Im(e₂) = −2δγ`); §129 (solución única);
+   1. DEPENDENCIES.  §85.7 `aggregate_does_not_give_individual`;
+      §126 (center); §127 (`Im(e₂) = −2δγ`); §129 (unique solution);
       §72 `ClosedUnderMate_is_derived`; `kmate`.
-      `mate₈` y `e₂₈` DUPLICAN `mate₇` (§70) y `e_two`: al integrar,
-      borrarlos.
+      `mate₈` and `e₂₈` DUPLICATE `mate₇` (§70) and `e_two`: when integrating,
+      delete them.
 
-   2. `mate_carries_the_conjugate` ES LA PIEZA NUEVA y es `ring`
-      después de distribuir la conjugación.  Con ella el agregado
-      queda probado por emparejamiento, sin tocar `E`.
+   2. `mate_carries_the_conjugate` IS THE NEW PIECE and it is `ring`
+      after distributing the conjugation.  With it the aggregate
+      is proved by pairing, without touching `E`.
 
-   3. E150 ES LA TERCERA VEZ que digo «no establecido» de algo
-      establecido EN RANGOS ---§95 ya corrigió el patrón---.  El
-      veredicto es DEGENERADA para `γ < 16.6` probado (ventana
-      `log 4096`, §118) y `γ < 70` medido con margen `10²⁶`.
+   3. E150 IS THE THIRD TIME that I say «not established» of something
+      established IN RANGES ---§95 already corrected the pattern---.  The
+      verdict is DEGENERATE for `γ < 16.6` proved (window
+      `log 4096`, §118) and `γ < 70` measured with margin `10²⁶`.
 
-   4. E152 ES LA MÁS FINA de las tres: listar `E` como ítem aparte
-      sugiere que está desconectado.  **No lo está**: el agregado sale
-      del mismo emparejamiento, y `E` es su versión puntual.
+   4. E152 IS THE SUBTLEST of the three: listing `E` as a separate item
+      suggests that it is disconnected.  **It is not**: the aggregate comes
+      from the same pairing, and `E` is its pointwise version.
 
-   5. ALCANCE.  NO prueba `E`.
+   5. SCOPE.  Does NOT prove `E`.
 -/
 
 end MateCarriesConjugateLayer
