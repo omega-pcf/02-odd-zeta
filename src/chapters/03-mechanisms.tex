@@ -1373,7 +1373,7 @@ $1.0038$, $1.0018$, $1.0008$ and $1.0006$ at $N=100$, $500$, $1000$ and $2000$
 (\testref{test\_retro69\_clock\_mass\_over\_its\_main\_term\_matches\_the\_manuscript}).
 \par}
 
-\witness[w4\_isometry.clock\_cyclotomic\_split, w4\_isometry.CyclotomicClock.clock\_iff\_cyclotomic\_root, w4\_isometry.CyclotomicClock.mate\_pow, w4\_isometry.totient\_is\_primitive\_roots, w4\_isometry.tower\_weight\_splits\_by\_clock, w4\_isometry.CyclotomicClock.prod\_ncyc, w4\_isometry.CyclotomicClock.err\_moebius, w4\_isometry.CyclotomicClock.log\_npow\_bound, w4\_isometry.CyclotomicClock.log\_ncyc\_bound, w4\_isometry.CyclotomicClock.clock\_sum\_mertens, w4\_isometry.CyclotomicClock.clock\_sum\_le\_of\_mertens]{P}
+\witness[W4Isometry.clock\_cyclotomic\_split, W4Isometry.CyclotomicClock.clock\_iff\_cyclotomic\_root, W4Isometry.CyclotomicClock.mate\_pow, W4Isometry.totient\_is\_primitive\_roots, W4Isometry.tower\_weight\_splits\_by\_clock, W4Isometry.CyclotomicClock.prod\_ncyc, W4Isometry.CyclotomicClock.err\_moebius, W4Isometry.CyclotomicClock.log\_npow\_bound, W4Isometry.CyclotomicClock.log\_ncyc\_bound, W4Isometry.CyclotomicClock.clock\_sum\_mertens, W4Isometry.CyclotomicClock.clock\_sum\_le\_of\_mertens]{P}
 
 \begin{proof}
 (i) Evaluate $X^n-1=\prod_{d\mid n}\Phi_d(X)$ at $\golden$.
@@ -1412,7 +1412,7 @@ the clock to the order by size.
 The angular parts of \cref{prop:polar} are read by \cref{prop:clock-cyclotomic} on integers,
 without the completion.  For $x$ with $x^2=x+1$ and its conjugate $1-x$, the norms of
 $\Phi_3$, $\Phi_4$, $\Phi_8$, $\Phi_{12}$ and $\Phi_5$ at $x$ are $4$, $5$, $9$, $4$ and $11$
-(\witness[w4\_isometry.conductor\_cyclotomic\_norms]{P}).  So $2$, inert, has clock $3$,
+(\witness[W4Isometry.conductor\_cyclotomic\_norms]{P}).  So $2$, inert, has clock $3$,
 the angular part $\zeta_3$ of \cref{prop:polar}(i); $3$, inert, has clock $8$, the order of
 \cref{prop:polar}(ii); the ramified prime $\sqrt5$ has clock $4$, since $\golden\equiv3$ modulo
 $\sqrt5$; $N(\Phi_{12}(\golden))=4$ is the prime $2$ again, at the level $12=3\cdot2^2$ of
@@ -1562,7 +1562,7 @@ So each layer of the index is read by a
 power-residue symbol of $\golden$: the quadratic for
 $d=2$, the cubic for $d=3$, the quintic for $d=5$.
 \end{proposition}
-\witnessblock[w4\_isometry.split\_layer\_law, w4\_isometry.inert\_layer\_law, w4\_isometry.even\_index\_iff\_squares, w4\_isometry.even\_index\_indicator]{P}{(iii), stated as \code{w4\_isometry.KernelLaw}, open, follows from (ii) since $p\equiv1\pmod4$ there: $x^4-x^2-1$ generates the ring class field of $\Z[\sqrt{-20}]$, and $p=a^2+20b^2$ exactly when $p$ splits completely in it \cite[Thm.~9.2, Thm.~9.4]{cox13}; checked on the $555$ primes below $20000$ in those classes.}
+\witnessblock[W4Isometry.split\_layer\_law, W4Isometry.inert\_layer\_law, W4Isometry.even\_index\_iff\_squares, W4Isometry.even\_index\_indicator]{P}{(iii), stated as \code{W4Isometry.KernelLaw}, open, follows from (ii) since $p\equiv1\pmod4$ there: $x^4-x^2-1$ generates the ring class field of $\Z[\sqrt{-20}]$, and $p=a^2+20b^2$ exactly when $p$ splits completely in it \cite[Thm.~9.2, Thm.~9.4]{cox13}; checked on the $555$ primes below $20000$ in those classes.}
 
 \begin{proposition}[The golden ratio names the fifth roots of unity]\label{prop:phi-names-mu5}
 Let $p\equiv1\pmod5$ and let $\mathfrak p=(p,\golden-r)$ be a prime of $\Zphi$ above $p$.
@@ -1605,22 +1605,22 @@ Let $p\neq2,3,5$.
     satisfy $\sum\log p\leq(m+1)\log\golden+4\golden^{-(m+1)}$; so the primes $p\leq X$ with
     $e_p\leq y+1$ weigh at most $\tfrac{y(y+3)}2\log\golden+4\golden^2$.
 
-\witness[w4\_isometry.HyperbolaClockSize.sum\_log\_le\_log\_phi, w4\_isometry.HyperbolaClockSize.tail\_bound\_phi\_explicit]{P}
+\witness[W4Isometry.HyperbolaClockSize.sum\_log\_le\_log\_phi, W4Isometry.HyperbolaClockSize.tail\_bound\_phi\_explicit]{P}
   \item \emph{The hyperbola.}  If $p\leq X$ and $i_p>j$, then $e_p\,j<2(X+1)$: a large index
     forces a small clock (with $N_p\leq2(p+1)$).  With $j=X^{3/4}$ and \textup{(i)}, the primes $p\leq X$ of index
     above $X^{3/4}$ weigh $O(\sqrt X)$, with no hypothesis.
 
-\witness[w4\_isometry.HyperbolaClockSize.large\_index\_clock]{P}
+\witness[W4Isometry.HyperbolaClockSize.large\_index\_clock]{P}
   \item \emph{The $n$-gon.}  In a cyclic group of order $N$ the elements of index above $j$
     number $\sum_{c\mid N,\ jc<N}\phi(c)$, a fraction at most $\tau(N)/j$, with $\tau(N)$ the
     number of divisors of $N$; and for $i\mid N$ the elements whose index is a multiple of $i$
     are those with $x^{N/i}=1$, exactly $N/i$ of them, the fraction $1/i$.
 
-\witness[w4\_isometry.PolygonGeometry.card\_large\_index, w4\_isometry.PolygonGeometry.card\_large\_index\_le, w4\_isometry.PolygonLayers.card\_layer, w4\_isometry.PolygonLayers.layer\_iff]{P}
+\witness[W4Isometry.PolygonGeometry.card\_large\_index, W4Isometry.PolygonGeometry.card\_large\_index\_le, W4Isometry.PolygonLayers.card\_layer, W4Isometry.PolygonLayers.layer\_iff]{P}
   \item \emph{The quadratic layer as a sum.}  At a split prime $p\equiv1\pmod4$, the sum
     $a_p=(\tfrac rp)+(\tfrac{1-r}p)$ is $2$ if $2\mid i_p$ and $-2$ otherwise: $a_p=4\bigl([2\mid i_p]-\tfrac12\bigr)$.
 
-\witness[w4\_isometry.ReductionToTheClock.phi\_pow\_one\_split, w4\_isometry.ReductionToTheClock.level80\_coeff\_in, w4\_isometry.ReductionToTheClock.level80\_coeff\_out]{P}
+\witness[W4Isometry.ReductionToTheClock.phi\_pow\_one\_split, W4Isometry.ReductionToTheClock.level80\_coeff\_in, W4Isometry.ReductionToTheClock.level80\_coeff\_out]{P}
 \end{enumerate}
 \end{proposition}
 

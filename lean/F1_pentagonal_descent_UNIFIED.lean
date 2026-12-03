@@ -79703,7 +79703,7 @@ end PhiCelda
 
 end PhiCellLayer
 
-/- F1Paper/w4_isometry.lean — W4 as an isometry of the circle; the law of the indices and the p-adic layers of φ (session of 13–16 October) [P*] -/
+/- F1Paper/W4Isometry.lean — W4 as an isometry of the circle; the law of the indices and the p-adic layers of φ (session of 13–16 October) [P*] -/
 section W4IsometryLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
@@ -79798,7 +79798,7 @@ section W4IsometryLayer
 -/
 
 /-!
-  INTEGRATION (F1Paper/w4_isometry.lean, 16 October 2026).  Module of the package;
+  INTEGRATION (F1Paper/W4Isometry.lean, 16 October 2026).  Module of the package;
   it only imports Mathlib.  It is Part III of M12_F1_SESION_COMPLETA.lean, identical to
   W4IsometriaCirculo.lean.  The header of Part I of that file states that the
   whole file compiled with Lean 4.35.0 and Mathlib 8678dc2; the header above says
@@ -79825,10 +79825,10 @@ section W4IsometryLayer
   verifications v18–v33 in w4isometria/verificaciones/.  Ontology: pass 21.
   Clock: in §18 the clock is the order of φ in ℤ[φ]/(p) (`gpow_p`); the text defines it by
   ideal.  At 101 the orders by ideal are 25 and 50, and in ℤ[φ]/(101) it is 50.
-  The names of §52–§59 are in sections, not in namespaces: `w4_isometry.sum_by_parts`.
+  The names of §52–§59 are in sections, not in namespaces: `W4Isometry.sum_by_parts`.
 -/
 
-namespace w4_isometry
+namespace W4Isometry
 
 set_option maxRecDepth 100000
 
@@ -85678,7 +85678,7 @@ end CyclotomicClockAux
 
 end
 
-end w4_isometry
+end W4Isometry
 
 end W4IsometryLayer
 
@@ -85693,27 +85693,27 @@ section ClosureClockLayer
 
   The form of the law that `conj:closure` asks for, in two steps:
   1. By levels of the clock, a theorem.  φⁿ − 1 = Π_{d|n} Φ_d(φ)
-     (`w4_isometry.clock_cyclotomic_split`).  A prime has clock n if and only
-     if the image of φ in it is a root of Φ_n (`w4_isometry.clock_iff_cyclotomic_root`).
+     (`W4Isometry.clock_cyclotomic_split`).  A prime has clock n if and only
+     if the image of φ in it is a root of Φ_n (`W4Isometry.clock_iff_cyclotomic_root`).
      The product formula over N(Φ_n(φ)) glues the Archimedean weight
      φ(n)·log φ to the p-adic weights of the primes of clock n [C].
   2. From the clock to the size, what is open.  The layers of the index are read with the
      power symbols of φ, with values in roots of unity
-     (`w4_isometry.split_layer_indicator`).  The energy of their phases is of the size of X
-     (`w4_isometry.sym_energy_le`).  What is open is that they do not accumulate at scale ½:
-     `w4_isometry.UnifiedLaw60` for the family.
+     (`W4Isometry.split_layer_indicator`).  The energy of their phases is of the size of X
+     (`W4Isometry.sym_energy_le`).  What is open is that they do not accumulate at scale ½:
+     `W4Isometry.UnifiedLaw60` for the family.
   `ExactClosureThroughClock` joins the form with limit of the conjecture
   (`F1PaperClosure.ExactClosureAssembledLim`) with step 2.  It implies
   `ExactClosureAssembledLim`, and is stronger when the family is nonempty
   (with the empty family it coincides with it).  Step 1 is not inside the
   Prop: it consists of the theorems cited above.
-  Step 2, made precise (§69–§74 of w4_isometry): in each column of the clock the size of a
+  Step 2, made precise (§69–§74 of W4Isometry): in each column of the clock the size of a
   prime is its index; those of index > X^{3/4} weigh O(√X) without hypotheses; the rest is the
   distribution of φ among the vertices of the n-gon of each prime, and what is open is
   `ClockLayerEnergyBounded` (H1 in clock form).
   The family of symbols is a parameter: the power symbols of φ are not
   defined in Lean as characters with values in ℂ; their pointwise identity in layer 2 is
-  (`w4_isometry.even_index_indicator`).
+  (`W4Isometry.even_index_indicator`).
 ═══════════════════════════════════════════════════════════════════════════════
 -/
 
@@ -85726,7 +85726,7 @@ open F1PaperClosure F1PaperHypotheses
     step from the clock to the size. -/
 def ExactClosureThroughClock (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E : envelope_inv)
     {ι : Type} (s : Finset ι) (ψ : ι → ℕ → ℂ) : Prop :=
-  ExactClosureAssembledLim Lf Z E ∧ w4_isometry.UnifiedLaw60 s ψ
+  ExactClosureAssembledLim Lf Z E ∧ W4Isometry.UnifiedLaw60 s ψ
 
 /-- **[P*] The form through the clock implies the form with limit.** -/
 theorem assembled_lim_of_through_clock {Lf : ℂ → ℂ} {Z : l_zero_enumeration Lf}
@@ -85743,9 +85743,9 @@ theorem exact_closure_of_through_clock {Lf : ℂ → ℂ} {Z : l_zero_enumeratio
 
 /-- **[P*] Step 1 is a theorem:** the clock splits into cyclotomic polynomials. -/
 theorem clock_step (n : ℕ) (hn : 0 < n) :
-    w4_isometry.phi ^ n - 1 =
-      ∏ d ∈ n.divisors, (Polynomial.cyclotomic d ℝ).eval w4_isometry.phi :=
-  w4_isometry.clock_cyclotomic_split n hn
+    W4Isometry.phi ^ n - 1 =
+      ∏ d ∈ n.divisors, (Polynomial.cyclotomic d ℝ).eval W4Isometry.phi :=
+  W4Isometry.clock_cyclotomic_split n hn
 
 /-- **[P*] W3 in the angular part, through the clock.**  The angles of φ at the primes
     are roots of unity (their order is the clock).  With directions μ_i roots of
@@ -85757,13 +85757,13 @@ theorem clock_step (n : ℕ) (hn : 0 < n) :
 theorem clock_angles_W3_W4 {n m : ℕ} (d : Fin n → ℝ) (μ : Fin n → ℂ) (N : Fin n → ℕ)
     (hN : ∀ i, 0 < N i) (hμ : ∀ i, μ i ^ N i = 1) (hd : ∀ i, 0 ≤ d i)
     (x : Fin m → ℂ) (k : ℕ) :
-    ((w4_isometry.toeplitz_form d μ x).im = 0 ∧ 0 ≤ (w4_isometry.toeplitz_form d μ x).re) ∧
-      ‖w4_isometry.orbit d μ k‖ ≤ ∑ i, d i :=
-  ⟨w4_isometry.structural_W3 d μ x hd,
-   w4_isometry.structural_W4 d μ hd
-     (fun i => w4_isometry.root_of_unity_on_circle (μ i) (N i) (hN i) (hμ i)) k⟩
+    ((W4Isometry.toeplitz_form d μ x).im = 0 ∧ 0 ≤ (W4Isometry.toeplitz_form d μ x).re) ∧
+      ‖W4Isometry.orbit d μ k‖ ≤ ∑ i, d i :=
+  ⟨W4Isometry.structural_W3 d μ x hd,
+   W4Isometry.structural_W4 d μ hd
+     (fun i => W4Isometry.root_of_unity_on_circle (μ i) (N i) (hN i) (hμ i)) k⟩
 
-/-- **[O] H1 in clock form** (`w4_isometry` §74).  For each layer i of a finite
+/-- **[O] H1 in clock form** (`W4Isometry` §74).  For each layer i of a finite
     family, the deviation D_i of the random-vertex model —φ distributed as a uniform
     vertex of the n-gon of each prime—, written in the variable u = log X, has bounded mean
     energy, with the same bound, on every window of length ≥ 1.  The deviations are given
@@ -85786,7 +85786,7 @@ theorem family_energy_of_clock_layers {ι : Type*} (s : Finset ι) (D : ι → �
       (1 / (b - a)) * ∫ u in a..b, (∑ k ∈ s, c k * D k u) ^ 2 ≤ C := by
   obtain ⟨B, hB⟩ := h
   refine ⟨s.card * ∑ k ∈ s, c k ^ 2 * B ^ 2, fun a b hab => ?_⟩
-  exact w4_isometry.ReductionToTheClock.energy_of_combination s D c (fun _ => B) a b
+  exact W4Isometry.ReductionToTheClock.energy_of_combination s D c (fun _ => B) a b
     (by linarith) (fun k hk => hint a b k hk) (hE a b) (fun k hk => hB k hk a b hab)
 
 end F1PaperClosureClock
