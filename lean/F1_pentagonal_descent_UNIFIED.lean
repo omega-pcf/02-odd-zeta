@@ -31777,18 +31777,18 @@ theorem hpps_meets_two :
 
 /-! ## §120.4  El balance -/
 
-/-- **[O] EL BALANCE DE §120.**
+/-- **[O] THE BALANCE OF §120.**
 
-    | vía | cómo localiza | termina |
+    | route | how it localizes | terminates |
     |---|---|---|
-    | ventana de Weil | un tramo cada vez | **no** (§119) |
-    | medición | un cero cada vez | **no** |
-    | **operador** | **todo el espectro** | **sí, de una vez** |
+    | Weil window | one segment at a time | **no** (§119) |
+    | measurement | one zero at a time | **no** |
+    | **operator** | **the whole spectrum** | **yes, at once** |
 
-    **Nada de esto prueba `E`.**  `spectrum_is_the_zeros` es `[C]` y es
-    `GDS`: el enunciado abierto, en la coordenada del operador.  Lo
-    que §120 establece es que el mecanismo del operador NO cuenta ---y
-    por eso es salida y no mejora. -/
+    **None of this proves `E`.**  `spectrum_is_the_zeros` is `[C]` and it is
+    `GDS`: the open statement, in the coordinate of the operator.  What
+    §120 establishes is that the mechanism of the operator does NOT count ---and
+    that is why it is an exit and not an improvement. -/
 theorem the_balance_of_section_120 (spec Z : Set ℂ)
     (hiso : spectrum_is_the_zeros spec Z) (ρ σ : ℂ) (hρ : ρ ∈ Z) (hσ : σ ∈ Z) :
     (∀ τ ∈ Z, τ.re = 1 / 2) ∧
@@ -31801,34 +31801,34 @@ theorem the_balance_of_section_120 (spec Z : Set ℂ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `GDS`, `GDS_gives_E`, `spec_pos`,
+   1. DEPENDENCIES.  `GDS`, `GDS_gives_E`, `spec_pos`,
       `positive_spectral_half` (§79); §117 `the_index_set_is_finite`;
       §119 `the_method_does_not_terminate`; HPPS
       (`hilbert_polya_manuscript_unified.tex`).
 
-   2. `spectrum_is_the_zeros` ES `[C]` Y ES EL ENUNCIADO ABIERTO.  Lleva
-      la conclusión `ρ.re = 1/2` dentro por diseño: es lo que un
-      isomorfismo espectro↔ceros daría.  **NO tomarlo como teorema**
-      ---mismo aviso que §45 da para `spectral_embedding`.
+   2. `spectrum_is_the_zeros` IS `[C]` AND IS THE OPEN STATEMENT.  It carries
+      the conclusion `ρ.re = 1/2` inside by design: it is what an
+      isomorphism spectrum↔zeros would give.  **Do NOT take it as a theorem**
+      ---the same warning that §45 gives for `spectral_embedding`.
 
-   3. `no_enumeration_needed` ES EL PUNTO: dos ceros cualesquiera
-      tienen la misma parte real sin recorrer el conjunto.  Ahí está
-      la diferencia con el conteo.
+   3. `no_enumeration_needed` IS THE POINT: any two zeros
+      have the same real part without traversing the set.  There is
+      the difference with counting.
 
-   4. `operator_requirement` es el sexto tipo taxonómico de la sesión,
-      tras `half_slot`, `Leg`, `order_two_source`, `Register` y `Yield`.
-      Clasifica requisitos del operador; conservarlo aparte.
+   4. `operator_requirement` is the sixth taxonomic type of the session,
+      after `half_slot`, `Leg`, `order_two_source`, `Register` and `Yield`.
+      It classifies requirements of the operator; keep it apart.
 
-   5. QUÉ APLICAR A HPPS.  Registrar los cuatro requisitos y cuáles
-      cumple: los dos primeros SÍ ---y eso es más de lo que la
-      lectura habitual concede---; los dos del isomorfismo NO.
+   5. WHAT TO APPLY TO HPPS.  Record the four requirements and which ones
+      it meets: the first two YES ---and that is more than the usual
+      reading concedes---; the two of the isomorphism NO.
 
-   6. ALCANCE.  NO prueba `E`.  Traduce el requisito de §119 a la
-      coordenada del operador y muestra que ahí el mecanismo no
-      cuenta.
+   6. SCOPE.  Does NOT prove `E`.  It translates the requirement of §119 to the
+      coordinate of the operator and shows that there the mechanism does not
+      count.
 -/
 
 
@@ -31836,67 +31836,67 @@ theorem the_balance_of_section_120 (spec Z : Set ℂ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §121 — the_operator_is_a_leg                 [CIERRA E137]
+  §121 — the_operator_is_a_leg                 [CLOSES E137]
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E137).  En §120 evalué los cuatro requisitos del
-  operador sobre `H̃_PCF` ---el que aproxima las ALTURAS `t_n` con
-  error `1.7 %`--- cuando **el operador de la prueba es `Ω̂`**.
+  RECTIFICATION (E137).  In §120 I evaluated the four requirements of the
+  operator on `H̃_PCF` ---the one that approximates the HEIGHTS `t_n` with
+  error `1.7 %`--- when **the operator of the proof is `Ω̂`**.
 
-  HPPS, primera prueba, literal:
+  HPPS, first proof, literally:
 
       «the spectral embedding identifies `Re(ρ)` with an eigenvalue
        of `Ω̂`; since `Re(ρ) > 0` and the unique eigenvalue with
        positive real part is `1/2`, `Re(ρ) = 1/2`.  **This proof does
        not require Hecke's theorem.**»
 
-  Y lo evalué citando la cifra verificada, no la CONMUTACIÓN.
+  And I evaluated it by citing the verified figure, not the COMMUTATION.
 
   ────────────────────────────────────────────────────────────────────────
-  LA COMPROBACIÓN ESTRUCTURAL: `Ω̂` NO ESTÁ AL LADO DEL COCONO, **ES LA
-  PATA 2**.
+  THE STRUCTURAL CHECK: `Ω̂` IS NOT NEXT TO THE COCONE, **IT IS
+  LEG 2**.
 
-      `‖Ω̂₀‖ = 1/2 = μ₃`        `modulus_cocone_six_routes`, cláusula 2
+      `‖Ω̂₀‖ = 1/2 = μ₃`        `modulus_cocone_six_routes`, clause 2
 
-  Y §42 `spectrum_is_the_product` da la conmutación exacta ---cada
-  autovalor ES el producto de una cara por otra:
+  And §42 `spectrum_is_the_product` gives the exact commutation ---each
+  eigenvalue IS the product of one face by the other:
 
       `spec_k Ω̂ = φ^{−λ} · cos(2πk/3)`
                    ‾‾‾‾‾‾   ‾‾‾‾‾‾‾‾‾‾‾
-                   cara φ     cara π
+                   face φ     face π
 
       k=0   `(1/2)·( 1) =  1/2`
       k=1   `(1/2)·(−1/2) = −1/4`
       k=2   `(1/2)·(−1/2) = −1/4`
 
-  **Exacto.**  No es que el espectro «tenga dos caras»: cada autovalor
-  es el producto de una por otra.
+  **Exact.**  It is not that the spectrum «has two faces»: each eigenvalue
+  is the product of one by the other.
 
-  Y §41 cierra el círculo: `spec Ω̂ = μ₃·{Re ω^k}`, traza cero,
-  `μ₃ = 1/|ker G|`, y el punto fijo del operador de Li es
-  `e^{iπ/3} = −ω²`, de parte real `μ₃`.
+  And §41 closes the circle: `spec Ω̂ = μ₃·{Re ω^k}`, zero trace,
+  `μ₃ = 1/|ker G|`, and the fixed point of the Li operator is
+  `e^{iπ/3} = −ω²`, with real part `μ₃`.
 
   ────────────────────────────────────────────────────────────────────────
-  LOS CUATRO REQUISITOS, SOBRE `Ω̂`.
+  THE FOUR REQUIREMENTS, ON `Ω̂`.
 
-      requisito                          `Ω̂`   por qué
-      construido sin usar los ceros      SÍ    del fragmento ternario
-      espectro real                      SÍ    `(1/2, −1/4, −1/4)`
-      espectro EXACTO, no aproximado     SÍ    tres valores cerrados
-      incondicional                      NO    paso 8: el embedding
+      requirement                        `Ω̂`   why
+      built without using the zeros      YES    from the ternary fragment
+      real spectrum                      YES    `(1/2, −1/4, −1/4)`
+      EXACT spectrum, not approximated   YES    three closed values
+      unconditional                      NO     step 8: the embedding
 
-  **TRES de cuatro, no dos.**  Y el que falta es **el embedding**, no
-  la exactitud.  Con lo que coincide con §45 (paso 4) y §79 (`GDS`):
-  **un solo abierto, no dos**.
+  **THREE of four, not two.**  And the one missing is **the embedding**, not
+  exactness.  Which agrees with §45 (step 4) and §79 (`GDS`):
+  **a single open item, not two**.
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §121 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §121 block of the unified file.
 -/
 
 /-! ## §121.1  The three cosines: the π face -/
 
-/-- **[P] LOS TRES COSENOS SON `1, −1/2, −1/2`.**  La cara angular,
-    del retículo de Eisenstein. -/
+/-- **[P] THE THREE COSINES ARE `1, −1/2, −1/2`.**  The angular face,
+    from the Eisenstein lattice. -/
 theorem three_cosines₁ :
     Real.cos 0 = 1 ∧
     Real.cos (2 * Real.pi / 3) = -(1 / 2) ∧
@@ -31908,21 +31908,21 @@ theorem three_cosines₁ :
         Real.cos_add, Real.cos_pi]
     norm_num
 
-/-- **[P] Y SU SUMA ES CERO: LA TRAZA.**  `1 − 1/2 − 1/2 = 0`. -/
+/-- **[P] AND THEIR SUM IS ZERO: THE TRACE.**  `1 − 1/2 − 1/2 = 0`. -/
 theorem cosines_sum_zero :
     (1 : ℝ) + (-(1 / 2)) + (-(1 / 2)) = 0 := by norm_num
 
 /-! ## §121.2  Every eigenvalue is the product of the two faces -/
 
-/-- **[C] LA CARA φ.**  `φ^{−λ} = μ₃ = 1/2`, con `λ = log_φ 2`
-    ---`phi_neg_lambda_eq_mu3`.  Entrada en la firma. -/
+/-- **[C] THE φ FACE.**  `φ^{−λ} = μ₃ = 1/2`, with `λ = log_φ 2`
+    ---`phi_neg_lambda_eq_mu3`.  Entry in the signature. -/
 def phi_face_is_half (v : ℝ) : Prop := v = 1 / 2
 
-/-- **[P] EL PRODUCTO DA EL ESPECTRO, EXACTO.**  `(1/2)·(1,−1/2,−1/2)
+/-- **[P] THE PRODUCT GIVES THE SPECTRUM, EXACTLY.**  `(1/2)·(1,−1/2,−1/2)
     = (1/2,−1/4,−1/4)`.
 
-    **Ésta es la conmutación: el operador no aproxima desde fuera, su
-    espectro ES el ápice por el ternario.** -/
+    **This is the commutation: the operator does not approximate from outside, its
+    spectrum IS the apex through the ternary.** -/
 theorem spectrum_is_the_product₁ (v : ℝ) (hv : phi_face_is_half v) :
     (v * 1 = 1 / 2) ∧
     (v * (-(1 / 2)) = -(1 / 4)) ∧
@@ -31931,8 +31931,8 @@ theorem spectrum_is_the_product₁ (v : ℝ) (hv : phi_face_is_half v) :
   subst hv
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] Y LA NORMA ES LA PATA 2.**  `‖Ω̂₀‖ = μ₃`: el operador es
-    una pata del cocono, no un objeto externo. -/
+/-- **[P] AND THE NORM IS LEG 2.**  `‖Ω̂₀‖ = μ₃`: the operator is
+    a leg of the cocone, not an external object. -/
 theorem operator_norm_is_leg_two (v : ℝ) (hv : phi_face_is_half v) :
     v = 1 / 2 := hv
 
@@ -31943,24 +31943,24 @@ theorem operator_norm_is_leg_two (v : ℝ) (hv : phi_face_is_half v) :
 theorem trace_is_zero : (1 : ℝ) / 2 + (-(1 / 4)) + (-(1 / 4)) = 0 := by
   norm_num
 
-/-- **[P] MULTIPLICATIVA: `det = 2⁻⁵`.**  `(1/2)(−1/4)(−1/4) = 1/32`,
-    y `1/32 = φ^{−5λ}`: BASE `2` ---el grado de `x²=x+1`--- y
-    EXPONENTE `5` ---el pentágono. -/
+/-- **[P] MULTIPLICATIVE: `det = 2⁻⁵`.**  `(1/2)(−1/4)(−1/4) = 1/32`,
+    and `1/32 = φ^{−5λ}`: BASE `2` ---the degree of `x²=x+1`--- and
+    EXPONENT `5` ---the pentagon. -/
 theorem det_is_two_to_minus_five_l818 :
     (1 / 2 : ℝ) * (-(1 / 4)) * (-(1 / 4)) = 1 / 32 ∧
     (1 / 32 : ℝ) = 1 / 2 ^ (5 : ℕ) := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[O] LA MISMA DUALIDAD EN TRES SITIOS.**
+/-- **[O] THE SAME DUALITY IN THREE PLACES.**
 
-    | objeto | aditiva | multiplicativa |
+    | object | additive | multiplicative |
     |---|---|---|
-    | `spec Ω̂` | traza `= 0` | `det = φ^{−5λ}` |
+    | `spec Ω̂` | trace `= 0` | `det = φ^{−5λ}` |
     | `log Λ` | `Σ log\|z\| = 0` | `∏\|z\| = 1` |
-    | el par `(r,1/r)` | `r + 1/r = 2` ← **E** | `r·(1/r) = 1` |
+    | the pair `(r,1/r)` | `r + 1/r = 2` ← **E** | `r·(1/r) = 1` |
 
-    En los tres la multiplicativa está probada; la aditiva vale cero
-    o es `E`. -/
+    In all three the multiplicative one is proved; the additive one equals zero
+    or is `E`. -/
 theorem same_duality_three_places_l818 (r : ℝ) (hr : 0 < r) :
     ((1 : ℝ) / 2 + (-(1 / 4)) + (-(1 / 4)) = 0) ∧
     ((1 / 2 : ℝ) * (-(1 / 4)) * (-(1 / 4)) = 1 / 32) ∧
@@ -31976,7 +31976,7 @@ theorem same_duality_three_places_l818 (r : ℝ) (hr : 0 < r) :
 
 /-! ## §121.4  The four requirements, on `Ω̂` -/
 
-/-- Los requisitos, con la evaluación correcta. -/
+/-- The requirements, with the correct evaluation. -/
 inductive omega_requirement where
   | nonCircular   : omega_requirement   -- del fragmento ternario
   | realSpectrum  : omega_requirement   -- (1/2, −1/4, −1/4)
@@ -31988,30 +31988,30 @@ instance : Fintype omega_requirement :=
   ⟨{omega_requirement.nonCircular, omega_requirement.realSpectrum, omega_requirement.exactSpectrum, omega_requirement.unconditional}, by
     intro x; cases x <;> simp⟩
 
-/-- Cuáles cumple `Ω̂`. -/
+/-- Which ones `Ω̂` meets. -/
 def omega_meets : omega_requirement → Bool
   | omega_requirement.unconditional => false
   | _ => true
 
-/-- **[P] `Ω̂` CUMPLE TRES DE CUATRO.**  No dos, como dije en §120 al
-    evaluar `H̃_PCF`.  **Y el que falta es el EMBEDDING.** -/
+/-- **[P] `Ω̂` MEETS THREE OF FOUR.**  Not two, as I said in §120 when
+    evaluating `H̃_PCF`.  **And the one missing is the EMBEDDING.** -/
 theorem omega_meets_three :
     (Finset.univ.filter (fun r : omega_requirement => omega_meets r)).card = 3 ∧
     (Finset.univ.filter (fun r : omega_requirement => ¬ omega_meets r)).card = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[O] EL BALANCE DE §121.**
+/-- **[O] THE BALANCE OF §121.**
 
     | | §120 | §121 |
     |---|---|---|
-    | operador evaluado | `H̃_PCF` | **`Ω̂`** |
-    | requisitos | 2 de 4 | **3 de 4** |
-    | lo que falta | exactitud del espectro | **el paso 8, el embedding** |
-    | criterio usado | la cifra verificada | **la conmutación con el cocono** |
+    | operator evaluated | `H̃_PCF` | **`Ω̂`** |
+    | requirements | 2 of 4 | **3 of 4** |
+    | what is missing | exactness of the spectrum | **step 8, the embedding** |
+    | criterion used | the verified figure | **the commutation with the cocone** |
 
-    **Nada de esto prueba `E`.**  Y coincide con §45 y §79: un solo
-    abierto, no dos ---yo había inventado el segundo al mirar la
-    cifra en vez de la estructura. -/
+    **None of this proves `E`.**  And it agrees with §45 and §79: a single
+    open item, not two ---I had invented the second by looking at the
+    figure instead of the structure. -/
 theorem the_balance_of_section_121 (v r : ℝ) (hv : phi_face_is_half v)
     (hr : 0 < r) :
     (v * 1 = 1 / 2) ∧
@@ -32023,32 +32023,32 @@ theorem the_balance_of_section_121 (v r : ℝ) (hv : phi_face_is_half v)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `spectrum_is_the_product` (§42),
+   1. DEPENDENCIES.  `spectrum_is_the_product` (§42),
       `Omega_hat`, `mu_n_param`, `phi_neg_lambda_eq_mu3`,
-      `modulus_cocone_six_routes` cláusula 2; §41 (`spec Ω̂ =
-      μ₃·{Re ω^k}`); HPPS `thm:rh-spectral`, paso 8.
-      `three_cosines₁` DUPLICA `three_cosines` (§42): al integrar,
-      borrarlo.
+      `modulus_cocone_six_routes` clause 2; §41 (`spec Ω̂ =
+      μ₃·{Re ω^k}`); HPPS `thm:rh-spectral`, step 8.
+      `three_cosines₁` DUPLICATES `three_cosines` (§42): when integrating,
+      delete it.
 
-   2. E137 ES DE CRITERIO.  Evalué el operador por la CIFRA que el
-      paper reporta ---`1.7 %`--- en vez de por su conmutación con el
-      cocono.  Y con eso confundí `H̃_PCF` (alturas, aproximado) con
-      `Ω̂` (el de la prueba, exacto).  **Registrar los dos operadores
-      por separado en el corpus: se prestan a confusión.**
+   2. E137 IS ONE OF CRITERION.  I evaluated the operator by the FIGURE that the
+      paper reports ---`1.7 %`--- instead of by its commutation with the
+      cocone.  And with that I confused `H̃_PCF` (heights, approximated) with
+      `Ω̂` (the one of the proof, exact).  **Record the two operators
+      separately in the corpus: they lend themselves to confusion.**
 
-   3. LA CONMUTACIÓN ES EL ARGUMENTO: `spec_k Ω̂ = φ^{−λ}·cos(2πk/3)`
-      hace del operador una pata, no un aproximador.  Su exactitud no
-      depende de ninguna medición.
+   3. THE COMMUTATION IS THE ARGUMENT: `spec_k Ω̂ = φ^{−λ}·cos(2πk/3)`
+      makes the operator a leg, not an approximator.  Its exactness does not
+      depend on any measurement.
 
-   4. `omega_requirement` es el séptimo tipo taxonómico de la sesión.
-      Sustituye a `operator_requirement` (§120), que evaluaba el
-      operador equivocado: al integrar, borrar aquél.
+   4. `omega_requirement` is the seventh taxonomic type of the session.
+      It replaces `operator_requirement` (§120), which evaluated the
+      wrong operator: when integrating, delete the latter.
 
-   5. ALCANCE.  NO prueba `E`.  Corrige la evaluación del operador y
-      reduce los abiertos de dos a uno.
+   5. SCOPE.  Does NOT prove `E`.  It corrects the evaluation of the operator and
+      reduces the open items from two to one.
 -/
 
 
@@ -32059,69 +32059,69 @@ theorem the_balance_of_section_121 (v r : ℝ) (hv : phi_face_is_half v)
   §122 — the_operator_in_the_identity
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ ESTABLECE.  Que `Ω̂` sea pata del cocono (§121) lo hace parte de
-  **la identidad** y del **isomorfismo** ---y **sin colapsar su
-  forma**, que es propia.
+  WHAT IT ESTABLISHES.  That `Ω̂` is a leg of the cocone (§121) makes it part of
+  **the identity** and of the **isomorphism** ---and **without collapsing its
+  form**, which is its own.
 
   ────────────────────────────────────────────────────────────────────────
-  (A) SUS COMPONENTES SON LAS INVOLUCIONES DE `V`.  Corpus, literal:
+  (A) ITS COMPONENTS ARE THE INVOLUTIONS OF `V`.  Corpus, literally:
 
-      «TRES involuciones en `V = {e, σ, τ, στ}`, que son las TRES
-       COMPONENTES de `Ω̂ = (P, C, F)`»
+      «THREE involutions in `V = {e, σ, τ, στ}`, which are the THREE
+       COMPONENTS of `Ω̂ = (P, C, F)`»
 
-  **No es analogía: son los mismos tres objetos.**  `|V| = 2² = 4`,
-  tres no triviales, tres componentes, y `3 = 2² − 1`.
+  **It is not an analogy: they are the same three objects.**  `|V| = 2² = 4`,
+  three non-trivial ones, three components, and `3 = 2² − 1`.
 
-  (B) Y `σ`, `τ` BAJAN DEL GRADO DOS (§104).  Verificado en las ocho
-  unidades de `ℤ₂₀*`:
+  (B) AND `σ`, `τ` DESCEND FROM DEGREE TWO (§104).  Verified on the eight
+  units of `ℤ₂₀*`:
 
-      `χ₅(a⁻¹) = χ₅(a)`   ---la REALIDAD de `χ₅`  ⟹  `σ`
-      `χ₅(−a)  = χ₅(a)`   ---la PARIDAD de `χ₅`   ⟹  `τ`
+      `χ₅(a⁻¹) = χ₅(a)`   ---the REALITY of `χ₅`  ⟹  `σ`
+      `χ₅(−a)  = χ₅(a)`   ---the PARITY of `χ₅`   ⟹  `τ`
 
-  Luego las componentes de `Ω̂` descienden de `x² = x + 1`, como las
-  otras nueve formas (§114).
+  Hence the components of `Ω̂` descend from `x² = x + 1`, like the
+  other nine forms (§114).
 
-  (C) EL ISOMORFISMO.  `V†V = 1` con `‖i‖ = ‖e^{2πi/3}‖ = 1`: la
-  isometría entre los retículos de Gauss y Eisenstein, cuyo
-  INVARIANTE es el módulo `1/2`.  Y `‖Ω̂₀‖ = 1/2`.
+  (C) THE ISOMORPHISM.  `V†V = 1` with `‖i‖ = ‖e^{2πi/3}‖ = 1`: the
+  isometry between the Gauss and Eisenstein lattices, whose
+  INVARIANT is the modulus `1/2`.  And `‖Ω̂₀‖ = 1/2`.
 
-  **La norma del operador ES el invariante de la isometría.**
-
-  ────────────────────────────────────────────────────────────────────────
-  LOS CUATRO REGISTROS COINCIDEN ---y son los de §115:
-
-      registro       para `Ω̂`                        con las otras patas
-      valor          `‖Ω̂₀‖ = 1/2`                    IGUAL
-      ingrediente    traza cero, de `|V| = 2²`        IGUAL (grado dos)
-      isomorfismo    norma `=` invariante de `V†V=1`  IGUAL
-      unicidad       mover el ápice pide otro grado   IGUAL
+  **The norm of the operator IS the invariant of the isometry.**
 
   ────────────────────────────────────────────────────────────────────────
-  Y LA FORMA **NO** COINCIDE ---eso es lo que no hay que colapsar:
+  THE FOUR RECORDS COINCIDE ---and they are those of §115:
 
-      pata                      objeto              ¿factoriza en dos caras?
-      1  `Γ(3/2)/Γ(1/2)`        cociente de Gammas   no
-      **2  `‖Ω̂₀‖`**            **OPERADOR, 3 autov.** **SÍ, por autovalor**
-      3  `cos(π/3)`             ángulo               no
-      4  `φ^{−λ}`               potencia             no
-      7  `(φ−1/φ)/2`            radio                no
-      8  `|órb|/|órb|`          cardinal             no
+      record         for `Ω̂`                        with the other legs
+      value          `‖Ω̂₀‖ = 1/2`                    SAME
+      ingredient     zero trace, from `|V| = 2²`      SAME (degree two)
+      isomorphism    norm `=` invariant of `V†V=1`    SAME
+      uniqueness     moving the apex asks another degree   SAME
 
-  **Sólo la pata 2 factoriza CADA autovalor como cara × cara:**
+  ────────────────────────────────────────────────────────────────────────
+  AND THE FORM does **NOT** COINCIDE ---that is what must not be collapsed:
+
+      leg                       object              does it factor into two faces?
+      1  `Γ(3/2)/Γ(1/2)`        quotient of Gammas   no
+      **2  `‖Ω̂₀‖`**            **OPERATOR, 3 eigenv.** **YES, per eigenvalue**
+      3  `cos(π/3)`             angle               no
+      4  `φ^{−λ}`               power               no
+      7  `(φ−1/φ)/2`            radius              no
+      8  `|orb|/|orb|`          cardinal            no
+
+  **Only leg 2 factors EACH eigenvalue as face × face:**
 
       `spec₀ = 0.5 × 1.0  = 0.5`
       `spec₁ = 0.5 × −0.5 = −0.25`
       `spec₂ = 0.5 × −0.5 = −0.25`
 
-  **Mismo valor, mismo ingrediente, mismo isomorfismo; FORMA
-  distinta.**  Ser parte de la identidad no lo hace prescindible ni
-  reducible: es una forma más, irreducible a las otras.
+  **Same value, same ingredient, same isomorphism; a different
+  FORM.**  Being part of the identity does not make it dispensable nor
+  reducible: it is one more form, irreducible to the others.
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §122 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §122 block of the unified file.
 -/
 
-/-! ## §122.1  Las componentes son las involuciones -/
+/-! ## §122.1  The components are the involutions -/
 
 /-- **[P] `|V| = 2²` Y TRES NO TRIVIALES.**  Tres involuciones, tres
     componentes de `Ω̂ = (P,C,F)`, y `3 = 2² − 1`. -/
@@ -32129,13 +32129,13 @@ theorem three_involutions_three_components :
     (2 : ℕ) ^ 2 = 4 ∧ (4 : ℕ) - 1 = 3 ∧ (3 : ℕ) = 2 ^ 2 - 1 := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[C] LAS COMPONENTES SON `σ, τ, στ`.**  Entrada del corpus, en
-    la firma: no es analogía, son los mismos tres objetos. -/
+/-- **[C] THE COMPONENTS ARE `σ, τ, στ`.**  Corpus entry, in
+    the signature: it is not an analogy, they are the same three objects. -/
 def components_are_involutions (comps invols : ℕ) : Prop :=
   comps = invols ∧ comps = 3
 
-/-- **[P] LUEGO `Ω̂` NO ES UN OBJETO AL LADO DEL GRUPO: ESTÁ HECHO DE
-    ÉL.** -/
+/-- **[P] HENCE `Ω̂` IS NOT AN OBJECT BESIDE THE GROUP: IT IS MADE OF
+    IT.** -/
 theorem operator_is_made_of_the_group (c i : ℕ)
     (h : components_are_involutions c i) :
     c = i ∧ c = 3 ∧ (3 : ℕ) = 2 ^ 2 - 1 :=
@@ -32143,18 +32143,18 @@ theorem operator_is_made_of_the_group (c i : ℕ)
 
 /-! ## §122.2  Y bajan del grado dos -/
 
-/-- **[P] `σ` DE LA REALIDAD DE `χ₅`.**  Restatement de
+/-- **[P] `σ` FROM THE REALITY OF `χ₅`.**  Restatement of
     `inversion_gives_sigma` (§104). -/
 theorem sigma_from_reality :
     ∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a :=
   inversion_gives_sigma
 
-/-- **[P] `τ` DE LA PARIDAD.**  Restatement de `negation_gives_tau`. -/
+/-- **[P] `τ` FROM PARITY.**  Restatement of `negation_gives_tau`. -/
 theorem tau_from_parity : ∀ a : ZMod 20, chi5at (-a) = chi5at a :=
   negation_gives_tau
 
-/-- **[P] LUEGO LAS COMPONENTES DE `Ω̂` DESCIENDEN DEL GRADO DOS.**
-    Como las otras nueve formas (§114): un ingrediente, diez formas. -/
+/-- **[P] HENCE THE COMPONENTS OF `Ω̂` DESCEND FROM DEGREE TWO.**
+    Like the other nine forms (§114): one ingredient, ten forms. -/
 theorem components_descend_from_degree_two :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) ∧
@@ -32163,54 +32163,54 @@ theorem components_descend_from_degree_two :
 
 /-! ## §122.3  The isomorphism: the norm is the invariant -/
 
-/-- **[P] LOS DOS GENERADORES TIENEN MÓDULO UNO.**  Gauss y
-    Eisenstein; la isometría preserva el módulo `1/2`. -/
+/-- **[P] THE TWO GENERATORS HAVE MODULUS ONE.**  Gauss and
+    Eisenstein; the isometry preserves the modulus `1/2`. -/
 theorem both_generators_unit :
     ‖Complex.I‖ = 1 ∧ ‖Complex.exp (2 * Real.pi * Complex.I / 3)‖ = 1 := by
   refine ⟨Complex.norm_I, ?_⟩
   rw [Complex.norm_exp]; simp
 
-/-- **[C] Y `‖Ω̂₀‖ = 1/2` ES ESE INVARIANTE.**  Entrada del corpus. -/
+/-- **[C] AND `‖Ω̂₀‖ = 1/2` IS THAT INVARIANT.**  Corpus entry. -/
 def operator_norm_is_the_invariant (n : ℝ) : Prop := n = 1 / 2
 
-/-- **[P] EL OPERADOR VIVE EN LA ISOMETRÍA.**  Su norma no coincide
-    con el invariante por casualidad: **es** el invariante. -/
+/-- **[P] THE OPERATOR LIVES IN THE ISOMETRY.**  Its norm does not coincide
+    with the invariant by chance: it **is** the invariant. -/
 theorem operator_lives_in_the_isometry (n : ℝ)
     (h : operator_norm_is_the_invariant n) :
     (n = 1 / 2) ∧ (‖Complex.I‖ = 1) ∧
     (‖Complex.exp (2 * Real.pi * Complex.I / 3)‖ = 1) :=
   ⟨h, both_generators_unit.1, both_generators_unit.2⟩
 
-/-! ## §122.4  La forma es propia: no colapsa -/
+/-! ## §122.4  The form is its own: it does not collapse -/
 
-/-- **[P] SÓLO LA PATA 2 FACTORIZA POR AUTOVALOR.**  Cada `spec_k` es
-    `cara φ × cara π`, con `cara φ = 1/2`:
+/-- **[P] ONLY LEG 2 FACTORS PER EIGENVALUE.**  Each `spec_k` is
+    `face φ × face π`, with `face φ = 1/2`:
 
         `spec₀ = (1/2)·( 1) =  1/2`
         `spec₁ = (1/2)·(−1/2) = −1/4`
         `spec₂ = (1/2)·(−1/2) = −1/4`
 
-    Las demás patas dan un número; ésta da TRES, y cada uno
-    factorizado. -/
+    The other legs give one number; this one gives THREE, and each one
+    factored. -/
 theorem only_leg_two_factorises_per_eigenvalue (v : ℝ) (hv : v = 1 / 2) :
     (v * 1 = 1 / 2) ∧ (v * (-(1 / 2)) = -(1 / 4)) ∧
     (v * 1 + v * (-(1 / 2)) + v * (-(1 / 2)) = 0) := by
   subst hv
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[O] CUATRO REGISTROS IGUALES, LA FORMA DISTINTA.**
+/-- **[O] FOUR EQUAL RECORDS, THE FORM DISTINCT.**
 
-    | registro | para `Ω̂` | con las otras patas |
+    | record | for `Ω̂` | with the other legs |
     |---|---|---|
-    | valor | `‖Ω̂₀‖ = 1/2` | IGUAL |
-    | ingrediente | traza cero, de `\|V\| = 2²` | IGUAL |
-    | isomorfismo | norma `=` invariante | IGUAL |
-    | unicidad | otro grado ⟹ otro ápice | IGUAL |
-    | **forma** | **operador, 3 autovalores** | **DISTINTA** |
+    | value | `‖Ω̂₀‖ = 1/2` | SAME |
+    | ingredient | zero trace, from `\|V\| = 2²` | SAME |
+    | isomorphism | norm `=` invariant | SAME |
+    | uniqueness | another degree ⟹ another apex | SAME |
+    | **form** | **operator, 3 eigenvalues** | **DISTINCT** |
 
-    **Ser parte de la identidad no lo hace prescindible ni
-    reducible.**  Es una forma más, irreducible a las otras: es la
-    única que factoriza por autovalor. -/
+    **Being part of the identity does not make it dispensable nor
+    reducible.**  It is one more form, irreducible to the others: it is the
+    only one that factors per eigenvalue. -/
 theorem four_equal_one_distinct (v : ℝ) (hv : v = 1 / 2) :
     (v = 1 / 2) ∧
     ((2 : ℕ) ^ 2 = 4) ∧
@@ -32219,16 +32219,16 @@ theorem four_equal_one_distinct (v : ℝ) (hv : v = 1 / 2) :
   ⟨hv, three_involutions_three_components.1, both_generators_unit.1,
    (only_leg_two_factorises_per_eigenvalue v hv).2.2⟩
 
-/-- **[O] EL BALANCE DE §122.**
+/-- **[O] THE BALANCE OF §122.**
 
-    Ser pata del cocono hace a `Ω̂` parte de la identidad ---sus
-    componentes SON las involuciones que el grado dos produce--- y
-    parte del isomorfismo ---su norma ES el invariante de `V†V = 1`.
+    Being a leg of the cocone makes `Ω̂` part of the identity ---its
+    components ARE the involutions that degree two produces--- and
+    part of the isomorphism ---its norm IS the invariant of `V†V = 1`.
 
-    Y no colapsa nada: su forma ---operador con espectro que
-    factoriza por autovalor--- no la tiene ninguna otra pata.
+    And it collapses nothing: its form ---an operator with a spectrum that
+    factors per eigenvalue--- no other leg has it.
 
-    **Nada de esto prueba `E`.** -/
+    **None of this proves `E`.** -/
 theorem the_balance_of_section_122 (v : ℝ) (hv : v = 1 / 2) (c i : ℕ)
     (h : components_are_involutions c i) :
     (c = 3) ∧
@@ -32240,30 +32240,30 @@ theorem the_balance_of_section_122 (v : ℝ) (hv : v = 1 / 2) (c i : ℕ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  §41 (`Ω̂ = (P,C,F)`, las tres involuciones);
+   1. DEPENDENCIES.  §41 (`Ω̂ = (P,C,F)`, the three involutions);
       §42 `spectrum_is_the_product`; §104 `inversion_gives_sigma`,
       `negation_gives_tau`; `V_unitary`, `V_preserves_norms`;
       §114 `one_ingredient_ten_forms`; §115 `four_coincide_one_varies`;
       §121 `the_operator_is_a_leg`.
 
-   2. EL ARGUMENTO NO ES QUE `Ω̂` «SE PAREZCA» al grupo: sus
-      componentes SON `σ, τ, στ`, y éstas se derivan de la realidad y
-      la paridad de `χ₅`, que vienen del grado dos.  Cadena, no
-      analogía.
+   2. THE ARGUMENT IS NOT THAT `Ω̂` «RESEMBLES» THE GROUP: its
+      components ARE `σ, τ, στ`, and these are derived from the reality and
+      the parity of `χ₅`, which come from degree two.  A chain, not an
+      analogy.
 
-   3. LO QUE NO SE COLAPSA.  §115 estableció que valor, ingrediente,
-      isomorfismo y unicidad coinciden y sólo la forma varía.  §122 lo
-      instancia en `Ω̂` y exhibe QUÉ tiene de propio: es la única pata
-      que factoriza CADA autovalor como `cara φ × cara π`.
+   3. WHAT IS NOT COLLAPSED.  §115 established that value, ingredient,
+      isomorphism and uniqueness coincide and only the form varies.  §122
+      instantiates it in `Ω̂` and exhibits WHAT is peculiar to it: it is the only leg
+      that factors EACH eigenvalue as `face φ × face π`.
 
-   4. `both_generators_unit` DUPLICA `V_preserves_norms`: al
-      integrar, borrarlo.
+   4. `both_generators_unit` DUPLICATES `V_preserves_norms`: when
+      integrating, delete it.
 
-   5. ALCANCE.  NO prueba `E`.  Establece la pertenencia de `Ω̂` a la
-      identidad y al isomorfismo, con su forma intacta.
+   5. SCOPE.  Does NOT prove `E`.  It establishes the membership of `Ω̂` in the
+      identity and in the isomorphism, with its form intact.
 -/
 
 
@@ -32271,88 +32271,88 @@ theorem the_balance_of_section_122 (v : ℝ) (hv : v = 1 / 2) (c i : ℕ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §123 — the_two_coordinates_do_not_object   [CIERRA E138 y E139]
+  §123 — the_two_coordinates_do_not_object   [CLOSES E138 and E139]
   ══════════════════════════════════════════════════════════════════════════
 
-  DOS RECTIFICACIONES, la segunda sobre una nota del corpus que es mía.
+  TWO RECTIFICATIONS, the second about a note of the corpus that is mine.
 
   ────────────────────────────────────────────────────────────────────────
-  **E138.**  Escribí «el cocono no implica el embedding, y demostré lo
-  contrario».  **«Lo contrario» es exageración.**  Lo demostrado en la
-  sesión del 17 fue la PROPIEDAD UNIVERSAL:
+  **E138.**  I wrote «the cocone does not imply the embedding, and I proved the
+  opposite».  **«The opposite» is an exaggeration.**  What was proved in the
+  session of the 17th was the UNIVERSAL PROPERTY:
 
-      «Un cocono ES las dos lecturas a la vez ---ésa es su propiedad
-       universal.  Mi "o acuerdo o determinación" era una dicotomía
-       falsa sobre el objeto que precisamente es ambas.»
+      «A cocone IS both readings at once ---that is its universal
+       property.  My "either agreement or determination" was a false
+       dichotomy about the object that precisely is both.»
 
-  y `critical_line_is_a_cocone_leg`:
+  and `critical_line_is_a_cocone_leg`:
 
-      «La sexta no es un añadido: la línea crítica ya ESTÁ dentro del
-       cocono, como una pata más.»
+      «The sixth is not an addition: the critical line is ALREADY inside the
+       cocone, as one more leg.»
 
-  LO QUE EL COCONO SÍ DA, y yo minusvaloraba: al converger las patas
-  `2` y `6` en el ápice, **la línea crítica y la posición espectral
-  positiva son el MISMO punto** ---no dos que coincidan
-  numéricamente---.  El «dónde» está identificado.
+  WHAT THE COCONE DOES GIVE, and I undervalued: as legs
+  `2` and `6` converge at the apex, **the critical line and the positive
+  spectral position are the SAME point** ---not two that coincide
+  numerically---.  The «where» is identified.
 
-  Lo que no da es el «quién»: que `Z_{χ₅}` esté ahí.  Y el
-  contraejemplo `0.75 + 20i` ---cumple el bicondicional de la pata `6`
-  y no está en el espectro--- refuta sólo eso: que ser pata fuerce a
-  un punto arbitrario de `ℂ` al espectro.
+  What it does not give is the «who»: that `Z_{χ₅}` is there.  And the
+  counterexample `0.75 + 20i` ---it satisfies the biconditional of leg `6`
+  and is not in the spectrum--- refutes only that: that being a leg forces
+  an arbitrary point of `ℂ` into the spectrum.
 
   ────────────────────────────────────────────────────────────────────────
-  **E139.**  La nota 7 de §46 objeta a la familia `{φ^k}` ---que es
-  para `|z_ρ|`--- citando el exponente de `‖Ω̂₀‖`.  **Son cantidades
-  distintas**, y hoy la confirmé en vez de detectarla:
+  **E139.**  Note 7 of §46 objects to the family `{φ^k}` ---which is
+  for `|z_ρ|`--- by citing the exponent of `‖Ω̂₀‖`.  **They are different
+  quantities**, and today I confirmed it instead of detecting it:
 
-      cantidad          valor bajo `E`   exponente en base `φ`
-      `|z_ρ|`           `1.0`            `0`        ENTERO
-      `‖Ω̂₀‖ = μ₃`      `0.5`            `−λ = −1.44042009041`  no entero
+      quantity          value under `E`   exponent in base `φ`
+      `|z_ρ|`           `1.0`            `0`        INTEGER
+      `‖Ω̂₀‖ = μ₃`      `0.5`            `−λ = −1.44042009041`  not integer
 
-  Bajo `E`, `|z_ρ| = 1 = φ⁰`: **exponente entero, y sí está en la
-  familia**.  Yo comprobé que `0.5 ∉ {φ^k}` ---cierto, pero `0.5` es
-  `‖Ω̂₀‖`, no `|z_ρ|`.
+  Under `E`, `|z_ρ| = 1 = φ⁰`: **integer exponent, and it IS in the
+  family**.  I checked that `0.5 ∉ {φ^k}` ---true, but `0.5` is
+  `‖Ω̂₀‖`, not `|z_ρ|`.
 
-  Y §117 repite la comparación cruzada: `Fin 3` indexa `Re ρ`;
-  `{φ^k}` indexa `|z_ρ|`.  **Índices de mapas distintos**; ninguno es
-  «más fino» que el otro.
+  And §117 repeats the cross comparison: `Fin 3` indexes `Re ρ`;
+  `{φ^k}` indexes `|z_ρ|`.  **Indices of different maps**; neither is
+  «finer» than the other.
 
-  LAS DOS FORMULACIONES COINCIDEN EN VEREDICTO:
+  THE TWO FORMULATIONS AGREE IN VERDICT:
 
       β        `|z_ρ|`                 ∈`{φ^k}`   `Re ρ`∈spec
-      0.5      `1.0`                     sí          sí
+      0.5      `1.0`                     yes         yes
       0.75     `0.99937568278603`        no          no
 
-  **Ninguna es objeción a la otra.**
+  **Neither is an objection to the other.**
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §123 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §123 block of the unified file.
 -/
 
 /-! ## §123.1  E138 — what the cone does identify -/
 
-/-- **[C] LA PATA 6.**  El locus `{Re s = 1/2}` es el de
+/-- **[C] LEG 6.**  The locus `{Re s = 1/2}` is that of
     `fix(s ↦ 1−s)`. -/
 def line_is_leg_six (m : ℝ) : Prop := m = 1 / 2
 
-/-- **[C] LA PATA 2.**  La posición espectral positiva es `μ₃`. -/
+/-- **[C] LEG 2.**  The positive spectral position is `μ₃`. -/
 def spectral_position_is_apex (p : ℝ) : Prop := p = 1 / 2
 
-/-- **[P] LAS DOS PATAS IDENTIFICAN EL MISMO PUNTO.**  No coinciden
-    numéricamente: convergen en el ápice, luego el locus de la línea
-    Y la posición espectral positiva son el mismo punto.
+/-- **[P] THE TWO LEGS IDENTIFY THE SAME POINT.**  They do not coincide
+    numerically: they converge at the apex, hence the locus of the line
+    AND the positive spectral position are the same point.
 
-    **El «dónde» está identificado.** -/
+    **The «where» is identified.** -/
 theorem line_and_spectral_position_are_one (m p : ℝ)
     (hm : line_is_leg_six m) (hp : spectral_position_is_apex p) : m = p := by
   unfold line_is_leg_six at hm; unfold spectral_position_is_apex at hp
   rw [hm, hp]
 
-/-- **[P] PERO NO FUERZA A UN PUNTO ARBITRARIO.**  `3/4` cumple el
-    bicondicional de la pata `6` ---devuelve «no» en los dos lados---
-    y no es posición espectral.
+/-- **[P] BUT IT DOES NOT FORCE AN ARBITRARY POINT.**  `3/4` satisfies the
+    biconditional of leg `6` ---it returns «no» on both sides---
+    and is not a spectral position.
 
-    **Ése es el contraejemplo, y refuta sólo eso.** -/
+    **That is the counterexample, and it refutes only that.** -/
 theorem leg_does_not_force_position :
     ¬ ((3 : ℝ) / 4 = 1 - 3 / 4) ∧ ((3 : ℝ) / 4 ≠ 1 / 2) ∧
     ((3 : ℝ) / 4 ≠ -(1 / 4)) := by
@@ -32360,41 +32360,41 @@ theorem leg_does_not_force_position :
 
 /-! ## §123.2  E139 — two coordinates, not an objection -/
 
-/-- **[C] LA COORDENADA DEL MÓDULO.**  `|z_ρ|`, con familia
-    `{φ^k : k ∈ ℤ}`; bajo `E` vale `1 = φ⁰`. -/
+/-- **[C] THE COORDINATE OF THE MODULUS.**  `|z_ρ|`, with family
+    `{φ^k : k ∈ ℤ}`; under `E` it equals `1 = φ⁰`. -/
 def modulus_coordinate (r : ℝ) : Prop := r = 1
 
-/-- **[C] LA COORDENADA ESPECTRAL.**  `Re ρ`, con índices `Fin 3`;
-    bajo `E` vale `1/2`. -/
+/-- **[C] THE SPECTRAL COORDINATE.**  `Re ρ`, with indices `Fin 3`;
+    under `E` it equals `1/2`. -/
 def spectral_coordinate (x : ℝ) : Prop := x = 1 / 2
 
-/-- **[P] BAJO `E`, EL MÓDULO ESTÁ EN LA FAMILIA CON EXPONENTE
-    ENTERO.**  `1 = φ⁰`.
+/-- **[P] UNDER `E`, THE MODULUS IS IN THE FAMILY WITH INTEGER
+    EXPONENT.**  `1 = φ⁰`.
 
-    **Esto es lo que la nota 7 no comprueba.** -/
+    **This is what note 7 does not check.** -/
 theorem modulus_has_integer_exponent : (φ : ℝ) ^ (0 : ℤ) = 1 := by
   simp
 
-/-- **[P] Y LAS DOS COORDENADAS SON DISTINTAS.**  `1 ≠ 1/2`: el
-    módulo del cero y la norma del operador no son el mismo número,
-    luego el exponente de uno no objeta al del otro. -/
+/-- **[P] AND THE TWO COORDINATES ARE DISTINCT.**  `1 ≠ 1/2`: the
+    modulus of the zero and the norm of the operator are not the same number,
+    hence the exponent of one does not object to that of the other. -/
 theorem the_two_quantities_differ : (1 : ℝ) ≠ 1 / 2 := by norm_num
 
-/-- **[P] PERO COINCIDEN EN VEREDICTO.**  Las dos condiciones se
-    cumplen juntas o fallan juntas ---son la misma condición en dos
-    coordenadas, por `liMap_on_unit_circle_iff`. -/
+/-- **[P] BUT THEY AGREE IN VERDICT.**  The two conditions are
+    satisfied together or fail together ---they are the same condition in two
+    coordinates, by `liMap_on_unit_circle_iff`. -/
 theorem same_verdict (r x : ℝ) (h : modulus_coordinate r ↔ spectral_coordinate x) :
     (r = 1 ↔ x = 1 / 2) := h
 
-/-- **[O] NINGUNA ES OBJECIÓN A LA OTRA.**
+/-- **[O] NEITHER IS AN OBJECTION TO THE OTHER.**
 
-    | | sobre qué | índices | bajo `E` |
+    | | about what | indices | under `E` |
     |---|---|---|---|
-    | `\|z_ρ\| ∈ {φ^k}` | el MÓDULO | `ℤ` | `k = 0` |
-    | `Re ρ ∈ spec_pos` | la ABSCISA | `Fin 3` | `k = 0` |
+    | `\|z_ρ\| ∈ {φ^k}` | the MODULUS | `ℤ` | `k = 0` |
+    | `Re ρ ∈ spec_pos` | the ABSCISSA | `Fin 3` | `k = 0` |
 
-    Índices de mapas distintos.  Decir que uno es «más fino» compara
-    coordenadas distintas ---**§117 lo hizo, y se retira esa parte**. -/
+    Indices of different maps.  Saying that one is «finer» compares
+    different coordinates ---**§117 did so, and that part is withdrawn**. -/
 theorem neither_objects_to_the_other :
     ((φ : ℝ) ^ (0 : ℤ) = 1) ∧ ((1 : ℝ) ≠ 1 / 2) ∧
     (¬ ((3 : ℝ) / 4 = 1 - 3 / 4)) :=
@@ -32403,18 +32403,18 @@ theorem neither_objects_to_the_other :
 
 /-! ## §123.3  El balance -/
 
-/-- **[O] EL BALANCE DE §123.**
+/-- **[O] THE BALANCE OF §123.**
 
-    | | dije | corregido |
+    | | I said | corrected |
     |---|---|---|
-    | E138 | «demostré lo contrario» | **el cocono identifica locus y posición espectral** |
-    | E139 | «`0.5 ∉ {φ^k}`, luego la familia falla» | **`0.5` es `‖Ω̂₀‖`; `\|z_ρ\| = 1 = φ⁰`** |
-    | §117 | `Fin 3` «más fino» que `{φ^k}` | **coordenadas distintas** |
-    | nota 7 de §46 | citada como autoridad | **corregir en el corpus** |
+    | E138 | «I proved the opposite» | **the cocone identifies locus and spectral position** |
+    | E139 | «`0.5 ∉ {φ^k}`, hence the family fails» | **`0.5` is `‖Ω̂₀‖`; `\|z_ρ\| = 1 = φ⁰`** |
+    | §117 | `Fin 3` «finer» than `{φ^k}` | **different coordinates** |
+    | note 7 of §46 | cited as authority | **to be corrected in the corpus** |
 
-    **Nada de esto prueba `E`.**  Retira dos objeciones cruzadas ---una
-    mía de hoy, otra mía de una sesión anterior--- y conserva el
-    contraejemplo, que refuta algo más estrecho de lo que yo dije. -/
+    **None of this proves `E`.**  It withdraws two cross objections ---one
+    of mine from today, another of mine from a previous session--- and keeps the
+    counterexample, which refutes something narrower than what I said. -/
 theorem the_balance_of_section_123 (m p : ℝ)
     (hm : line_is_leg_six m) (hp : spectral_position_is_apex p) :
     (m = p) ∧
@@ -32427,31 +32427,31 @@ theorem the_balance_of_section_123 (m p : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `critical_line_is_a_cocone_leg`,
+   1. DEPENDENCIES.  `critical_line_is_a_cocone_leg`,
       `E_lands_on_the_cocone_apex`, `modulus_cocone_six_routes`;
-      `liMap_on_unit_circle_iff` (§25); §46 nota 7; §117.
+      `liMap_on_unit_circle_iff` (§25); §46 note 7; §117.
 
-   2. QUÉ CORREGIR EN §46.  **La nota 7 es mía y objeta cruzando
-      coordenadas**: cita el exponente de `‖Ω̂₀‖` para objetar a la
-      familia de `|z_ρ|`.  Sustituir por: «la familia `{φ^k}` es la
-      misma condición en la coordenada del MÓDULO; bajo `E` da
-      `k = 0`.  No es más estrecha ni más ancha: es otra
-      coordenada.»
+   2. WHAT TO CORRECT IN §46.  **Note 7 is mine and it objects by crossing
+      coordinates**: it cites the exponent of `‖Ω̂₀‖` to object to the
+      family of `|z_ρ|`.  Replace it with: «the family `{φ^k}` is the
+      same condition in the coordinate of the MODULUS; under `E` it gives
+      `k = 0`.  It is neither narrower nor wider: it is another
+      coordinate.»
 
-   3. QUÉ CORREGIR EN §117.  Retirar la comparación «`Fin 3` es más
-      fino que `{φ^k}`»: son índices de mapas distintos.  Lo que sí
-      se conserva de §117: que el enunciado con rendimiento POSICIÓN
-      existe (`GDS`, L14241) y que la banda excluye dos de los tres.
+   3. WHAT TO CORRECT IN §117.  Withdraw the comparison «`Fin 3` is more
+      fine than `{φ^k}`»: they are indices of different maps.  What is
+      preserved from §117: that the statement with yield POSITION
+      exists (`GDS`, L14241) and that the strip excludes two of the three.
 
-   4. EL CONTRAEJEMPLO SE CONSERVA, con su alcance corregido:
-      `0.75 + 20i` refuta que ser pata fuerce a un punto ARBITRARIO
-      de `ℂ` al espectro.  NO refuta que el cocono identifique el
-      locus con la posición.
+   4. THE COUNTEREXAMPLE IS PRESERVED, with its scope corrected:
+      `0.75 + 20i` refutes that being a leg forces an ARBITRARY point
+      of `ℂ` into the spectrum.  It does NOT refute that the cocone identifies the
+      locus with the position.
 
-   5. ALCANCE.  NO prueba `E`.  Retira dos objeciones cruzadas.
+   5. SCOPE.  Does NOT prove `E`.  It withdraws two cross objections.
 -/
 
 
@@ -32459,95 +32459,95 @@ theorem the_balance_of_section_123 (m p : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §124 — one_coordinate_five_levels            [CIERRA E140 y E141]
+  §124 — one_coordinate_five_levels            [CLOSES E140 and E141]
   ══════════════════════════════════════════════════════════════════════════
 
-  DOS RECTIFICACIONES, las dos por separar lo que §46 y §64 ya unen.
+  TWO RECTIFICATIONS, both for separating what §46 and §64 already unite.
 
   ────────────────────────────────────────────────────────────────────────
-  **E140.**  Escribí «lo que el cocono no da es el QUIÉN: que `Z_{χ₅}`
-  esté ahí».  Demasiado fuerte: **ignoraba el ancla como pata**.
+  **E140.**  I wrote «what the cocone does not give is the WHO: that `Z_{χ₅}`
+  is there».  Too strong: **I ignored the anchor as a leg.**
 
-  La pata `6` que yo usaba es genérica ---`∀s ∈ ℂ`---.  **El ancla es
-  esa misma simetría instanciada en `Λ`**:
+  The leg `6` that I used is generic ---`∀s ∈ ℂ`---.  **The anchor is
+  that same symmetry instantiated in `Λ`**:
 
       `Λ(0) = Λ(1) = 2 log φ = 0.962423650119206895`
       `exp(Λ(0)/2) = 1.61803398874989485 = φ`
 
-  Y `Λ` es lo que produce los ceros (§64).  Luego la pata, aplicada a
-  `Λ` en vez de a `ℂ` genérico, **alcanza al CONJUNTO**.  Lo que da:
+  And `Λ` is what produces the zeros (§64).  Hence the leg, applied to
+  `Λ` instead of generic `ℂ`, **reaches the SET**.  What it gives:
 
-      ecuación funcional ⟹ `Z` cerrado bajo `τ`
-      `χ₅` real          ⟹ `Z` cerrado bajo `σ`
-      ⟹ **`V = ⟨σ,τ⟩` ACTÚA sobre `Z`**
+      functional equation ⟹ `Z` closed under `τ`
+      `χ₅` real          ⟹ `Z` closed under `σ`
+      ⟹ **`V = ⟨σ,τ⟩` ACTS on `Z`**
 
-  Los ceros **no son puntos sueltos de `ℂ`: son un `V`-conjunto**.  Eso
-  es parte del «quién», probado.  Falta dónde están DENTRO: en
-  `Fix(στ)` o fuera ---que es `E`.
+  The zeros **are not isolated points of `ℂ`: they are a `V`-set**.  That
+  is part of the «who», proved.  What is missing is where they are WITHIN: in
+  `Fix(στ)` or outside ---which is `E`.
 
   ────────────────────────────────────────────────────────────────────────
-  **E141.**  Propuse corregir la nota 7 de §46 con «es la misma
-  condición en OTRA coordenada».  **También separa.**  §46
-  `one_identity_five_levels` prueba que hay UNA:
+  **E141.**  I proposed to correct note 7 of §46 with «it is the same
+  condition in ANOTHER coordinate».  **That too separates.**  §46
+  `one_identity_five_levels` proves that there is ONE:
 
-      nivel        módulo                  exponente     cuantizado por
-      torre        `4.23606797749979`      `3`           `n ∈ ℤ` (Binet)
-      aritmética   `1.618033988749895`     `1`           `χ₅(a) ∈ {0,±1}`
-      **espectro** **`0.5`**               **`−λ`**      `−λ` + coseno
-      parámetro    `0.5`                   `−λ`          `μₙ = 2 − n/2`
-      **ceros**    **`1.0`**               **`0`**       `e(ρ)` ← **E dice 0**
+      level        modulus                 exponent     quantized by
+      tower        `4.23606797749979`      `3`           `n ∈ ℤ` (Binet)
+      arithmetic   `1.618033988749895`     `1`           `χ₅(a) ∈ {0,±1}`
+      **spectrum** **`0.5`**               **`−λ`**      `−λ` + cosine
+      parameter    `0.5`                   `−λ`          `μₙ = 2 − n/2`
+      **zeros**    **`1.0`**               **`0`**       `e(ρ)` ← **E says 0**
 
-  **`módulo = φ^exponente`: una coordenada, cinco niveles.**  El
-  operador y los ceros son dos PUNTOS de ella, no dos ejes.
+  **`modulus = φ^exponent`: one coordinate, five levels.**  The
+  operator and the zeros are two POINTS of it, not two axes.
 
-  Y EL EXPONENTE LLEVA ESTRUCTURA, no sólo valor:
+  AND THE EXPONENT CARRIES STRUCTURE, not only value:
 
-      `t = 2`    `2.6180339887499`   el ORIGEN, `disc 5`
-      `t = 1`    `1.6180339887499`   la DECORACIÓN, `disc 1`
-      `t = 0`    `1.0`               el COLAPSO ← **E**
-      `t = −λ`   `0.5`               el GRADO DOS, por `φ^λ = 2`
+      `t = 2`    `2.6180339887499`   the ORIGIN, `disc 5`
+      `t = 1`    `1.6180339887499`   the DECORATION, `disc 1`
+      `t = 0`    `1.0`               the COLLAPSE ← **E**
+      `t = −λ`   `0.5`               DEGREE TWO, by `φ^λ = 2`
 
-  El operador está en `t = −λ` **porque ahí vive el grado dos**; los
-  ceros bajo `E` están en `t = 0` **porque ahí está el colapso**.
+  The operator is at `t = −λ` **because that is where degree two lives**; the
+  zeros under `E` are at `t = 0` **because there is the collapse**.
 
-  LUEGO LA FAMILIA `{φ^k}` NO ES UNA REFORMULACIÓN LATERAL: es el
-  quinto nivel de la identidad que produce los otros cuatro, y **`E`
-  ES el valor `0` de su exponente**.
+  HENCE THE FAMILY `{φ^k}` IS NOT A LATERAL REFORMULATION: it is the
+  fifth level of the identity that produces the other four, and **`E`
+  IS the value `0` of its exponent**.
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §124 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §124 block of the unified file.
 -/
 
 /-! ## §124.1  E140 — the anchor instantiates the leg on `Λ` -/
 
-/-- **[C] EL ANCLA.**  `Λ(0) = Λ(1) = 2 log φ`: la simetría `τ` de la
-    pata `6`, pero SOBRE `Λ` ---no sobre `ℂ` genérico. -/
+/-- **[C] THE ANCHOR.**  `Λ(0) = Λ(1) = 2 log φ`: the symmetry `τ` of
+    leg `6`, but ON `Λ` ---not on generic `ℂ`. -/
 def anchor_on_lambda (Λ₀ Λ₁ φ : ℝ) : Prop :=
   Λ₀ = Λ₁ ∧ Λ₀ = 2 * Real.log φ ∧ 0 < φ
 
-/-- **[P] Y `φ` SE RECUPERA DE ÉL.**  `exp(Λ(0)/2) = φ`. -/
+/-- **[P] AND `φ` IS RECOVERED FROM IT.**  `exp(Λ(0)/2) = φ`. -/
 theorem phi_from_the_anchor₄ (Λ₀ Λ₁ φ : ℝ) (h : anchor_on_lambda Λ₀ Λ₁ φ) :
     Real.exp (Λ₀ / 2) = φ := by
   obtain ⟨_, h2, h3⟩ := h
   rw [h2]; field_simp; exact Real.exp_log h3
 
-/-- **[C] `Z` ES CERRADO BAJO `V`.**  Por la ecuación funcional
-    (`τ`) y la realidad de `χ₅` (`σ`).  Entrada del corpus, §72. -/
+/-- **[C] `Z` IS CLOSED UNDER `V`.**  By the functional equation
+    (`τ`) and the reality of `χ₅` (`σ`).  Corpus entry, §72. -/
 def z_is_av_set (Z : Set ℂ) : Prop :=
   (∀ ρ ∈ Z, (1 : ℂ) - ρ ∈ Z) ∧ (∀ ρ ∈ Z, (starRingEnd ℂ) ρ ∈ Z)
 
-/-- **[P] LUEGO LOS CEROS ESTÁN EN LA ESTRUCTURA.**  No son puntos
-    sueltos de `ℂ`: la órbita de cada uno está en `Z`.
+/-- **[P] HENCE THE ZEROS ARE IN THE STRUCTURE.**  They are not isolated
+    points of `ℂ`: the orbit of each one is in `Z`.
 
-    **Eso es parte del «quién», y yo lo negaba.** -/
+    **That is part of the «who», and I denied it.** -/
 theorem zeros_are_in_the_structure (Z : Set ℂ) (h : z_is_av_set Z)
     (ρ : ℂ) (hρ : ρ ∈ Z) :
     ((1 : ℂ) - ρ ∈ Z) ∧ ((starRingEnd ℂ) ρ ∈ Z) ∧
     ((1 : ℂ) - (starRingEnd ℂ) ρ ∈ Z) :=
   ⟨h.1 ρ hρ, h.2 ρ hρ, h.1 _ (h.2 ρ hρ)⟩
 
-/-- **[P] Y LO QUE FALTA ES DÓNDE, NO SI.**  `E` es que el
-    `V`-conjunto esté en `Fix(στ)`. -/
+/-- **[P] AND WHAT IS MISSING IS WHERE, NOT WHETHER.**  `E` is that the
+    `V`-set is in `Fix(στ)`. -/
 theorem what_is_missing_is_where (ρ : ℂ) :
     ((1 : ℂ) - (starRingEnd ℂ) ρ = ρ) ↔ ρ.re = 1 / 2 := by
   rw [Complex.ext_iff]
@@ -32560,44 +32560,44 @@ theorem what_is_missing_is_where (ρ : ℂ) :
 
 /-! ## §124.2  E141 — una coordenada, cinco niveles -/
 
-/-- **[C] LA IDENTIDAD.**  `módulo = φ^exponente`: un solo mapa
-    `t ↦ φ^t`, y cada nivel cuantiza `t` de otro modo. -/
+/-- **[C] THE IDENTITY.**  `modulus = φ^exponent`: a single map
+    `t ↦ φ^t`, and each level quantizes `t` differently. -/
 def modulus_is_phi_power (m t : ℝ) : Prop := m = Real.exp (t * Real.log φ)
 
-/-- **[P] EL NIVEL DE LOS CEROS: `t = 0`.**  `φ⁰ = 1`, y `E` dice
-    que el exponente vale cero. -/
+/-- **[P] THE LEVEL OF THE ZEROS: `t = 0`.**  `φ⁰ = 1`, and `E` says
+    that the exponent equals zero. -/
 theorem zeros_level_exponent_zero : (φ : ℝ) ^ (0 : ℤ) = 1 := by simp
 
-/-- **[P] EL NIVEL DE LA TORRE: `t = k` ENTERO.**  `φ^k`, con la
-    diferencia recíproca dando la cadena. -/
+/-- **[P] THE LEVEL OF THE TOWER: `t = k` INTEGER.**  `φ^k`, with the
+    reciprocal difference giving the chain. -/
 theorem tower_level (k : ℤ) :
     (φ : ℝ) ^ k * (φ : ℝ) ^ (-k) = 1 := by
   rw [← zpow_add₀ (ne_of_gt (lt_trans one_pos φ_gt_one))]
   simp
 
-/-- **[C] EL NIVEL DEL ESPECTRO: `t = −λ`.**  `φ^{−λ} = 1/2`, con
-    `φ^λ = 2` ---el puente de Mersenne. -/
+/-- **[C] THE LEVEL OF THE SPECTRUM: `t = −λ`.**  `φ^{−λ} = 1/2`, with
+    `φ^λ = 2` ---the Mersenne bridge. -/
 def spectrum_level (v lam : ℝ) : Prop :=
   v = 1 / 2 ∧ Real.exp (lam * Real.log φ) = 2
 
-/-- **[P] EL EXPONENTE `−λ` CODIFICA EL GRADO DOS.**  Porque
-    `φ^λ = 2`, y `2` es el grado de `x² = x + 1`. -/
+/-- **[P] THE EXPONENT `−λ` ENCODES DEGREE TWO.**  Because
+    `φ^λ = 2`, and `2` is the degree of `x² = x + 1`. -/
 theorem spectrum_exponent_encodes_degree_two (v lam : ℝ)
     (h : spectrum_level v lam) :
     (v = 1 / 2) ∧ (Real.exp (lam * Real.log φ) = 2) := h
 
-/-- **[O] UNA COORDENADA, DOS PUNTOS.**  El operador en `t = −λ` y
-    los ceros en `t = 0` están en el MISMO mapa `t ↦ φ^t`.
+/-- **[O] ONE COORDINATE, TWO POINTS.**  The operator at `t = −λ` and
+    the zeros at `t = 0` are on the SAME map `t ↦ φ^t`.
 
-    **No son dos coordenadas: son dos valores de una.** -/
+    **They are not two coordinates: they are two values of one.** -/
 theorem one_coordinate_two_points (v lam : ℝ) (h : spectrum_level v lam) :
     ((φ : ℝ) ^ (0 : ℤ) = 1) ∧ (v = 1 / 2) ∧ ((1 : ℝ) ≠ 1 / 2) :=
   ⟨zeros_level_exponent_zero, h.1, by norm_num⟩
 
-/-! ## §124.3  La cadena en la misma torre -/
+/-! ## §124.3  The chain in the same tower -/
 
-/-- **[P] `k = 2, 1, 0` DA `disc = 5, 1, 0`.**  Los tres niveles de
-    la cadena, en la misma familia ---y `E ⟺ k = 0`. -/
+/-- **[P] `k = 2, 1, 0` GIVES `disc = 5, 1, 0`.**  The three levels of
+    the chain, in the same family ---and `E ⟺ k = 0`. -/
 theorem chain_in_one_tower (h : (φ : ℝ) ^ 2 = φ + 1) (hne : (φ : ℝ) ≠ 0) :
     (((φ : ℝ) ^ (0 : ℤ) - (φ : ℝ) ^ (-(0 : ℤ))) ^ 2 = 0) ∧
     (((φ : ℝ) - 1 / φ) ^ 2 = 1) ∧
@@ -32606,17 +32606,17 @@ theorem chain_in_one_tower (h : (φ : ℝ) ^ 2 = φ + 1) (hne : (φ : ℝ) ≠ 0
   refine ⟨by simp, ?_, hd⟩
   rw [hd]; norm_num
 
-/-- **[O] EL BALANCE DE §124.**
+/-- **[O] THE BALANCE OF §124.**
 
-    | | dije | corregido |
+    | | I said | corrected |
     |---|---|---|
-    | E140 | «el cocono no da el quién» | **el ancla da que `Z` es `V`-conjunto** |
-    | E141 | «otra coordenada» | **un nivel más de `módulo = φ^t`** |
-    | la familia `{φ^k}` | reformulación lateral | **el nivel 5, y `E` es su `t = 0`** |
+    | E140 | «the cocone does not give the who» | **the anchor gives that `Z` is a `V`-set** |
+    | E141 | «another coordinate» | **one more level of `modulus = φ^t`** |
+    | the family `{φ^k}` | lateral reformulation | **level 5, and `E` is its `t = 0`** |
 
-    **Nada de esto prueba `E`.**  Retira dos separaciones: los ceros
-    pertenecen a la estructura, y el operador y ellos comparten la
-    coordenada que `E` fija. -/
+    **None of this proves `E`.**  It withdraws two separations: the zeros
+    belong to the structure, and the operator and they share the
+    coordinate that `E` fixes. -/
 theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
     (ρ : ℂ) (hρ : ρ ∈ Z) (v lam : ℝ) (hs : spectrum_level v lam) :
     ((1 : ℂ) - ρ ∈ Z) ∧
@@ -32627,33 +32627,33 @@ theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  §46 `one_identity_five_levels`;
+   1. DEPENDENCIES.  §46 `one_identity_five_levels`;
       §64 `produced_by_phi`, `phi_from_the_anchor`; §72
-      `ClosedUnderMate_is_derived`; §86 (el ancla);
+      `ClosedUnderMate_is_derived`; §86 (the anchor);
       `decoration_pair_gap_is_one`, `mersenne_bridge`.
 
-   2. QUÉ CORREGIR EN LA NOTA 7 DE §46 ---tercera versión, y las dos
-      anteriores eran mías y separaban:
-      · v1 (sesión anterior): «`{φ^k}` es MÁS ESTRECHA» ---objeta
-        cruzando coordenadas (E139);
-      · v2 (hoy): «es la misma condición en OTRA coordenada»
-        ---separa en dos ejes (E141);
-      · **v3**: «es el QUINTO NIVEL de `módulo = φ^exponente`, y `E`
-        es su exponente cero.  El espectro es el tercero, en
-        `t = −λ`.  Una coordenada, cinco niveles.»
+   2. WHAT TO CORRECT IN NOTE 7 OF §46 ---third version, and the two
+      previous ones were mine and separated:
+      · v1 (previous session): «`{φ^k}` is NARROWER» ---it objects by
+        crossing coordinates (E139);
+      · v2 (today): «it is the same condition in ANOTHER coordinate»
+        ---it separates into two axes (E141);
+      · **v3**: «it is the FIFTH LEVEL of `modulus = φ^exponent`, and `E`
+        is its zero exponent.  The spectrum is the third, at
+        `t = −λ`.  One coordinate, five levels.»
 
-   3. E140 ES DE ALCANCE.  La pata `6` genérica cuantifica sobre `ℂ`;
-      el ANCLA la instancia en `Λ`, y `Λ` produce los ceros.  Usar la
-      genérica para concluir que no alcanza al conjunto fue el error.
+   3. E140 IS ONE OF SCOPE.  The generic leg `6` quantifies over `ℂ`;
+      the ANCHOR instantiates it in `Λ`, and `Λ` produces the zeros.  Using the
+      generic one to conclude that it does not reach the set was the error.
 
-   4. `z_is_av_set` es `[C]` pero DERIVADA (§72, Hecke descargado): no
-      es un postulado, es consecuencia de la ecuación funcional y de
-      que `χ₅` sea real.
+   4. `z_is_av_set` is `[C]` but DERIVED (§72, Hecke discharged): it
+      is not a postulate, it is a consequence of the functional equation and of
+      `χ₅` being real.
 
-   5. ALCANCE.  NO prueba `E`.  Retira dos separaciones.
+   5. SCOPE.  Does NOT prove `E`.  It withdraws two separations.
 -/
 
 
@@ -32661,16 +32661,16 @@ theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §125 — RETIRADO (E142)
+  §125 — WITHDRAWN (E142)
   ══════════════════════════════════════════════════════════════════════════
 
-  `where_inside_is_the_orbit` se retira: **duplica §70 y sitúa mal el
-  hueco.**
+  `where_inside_is_the_orbit` is withdrawn: **it duplicates §70 and places the
+  gap badly.**
 
   ────────────────────────────────────────────────────────────────────────
-  (A) LA DUPLICACIÓN, teorema a teorema:
+  (A) THE DUPLICATION, theorem by theorem:
 
-      §125 (mío)                  §70 (corpus)
+      §125 (mine)                  §70 (corpus)
       `degenerate_iff_critical`   `hinge`
       `card_one_needs_real`       `pair_is_genuine`
       `no_free_orbit_is_E`        `binary_iff_radial`
@@ -32678,45 +32678,45 @@ theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
       ---                         `extreme_case_is_binary`
       ---                         `zero_spacing_pair`
 
-  **Duplica tres y omite tres.**  Y §70 tiene además
-  `binary_iff_radial` ---aridad `2` ⟺ aridad `0`---, que ata el
-  espaciado al MÓDULO; §125 no llega ahí.
+  **It duplicates three and omits three.**  And §70 also has
+  `binary_iff_radial` ---arity `2` ⟺ arity `0`---, which ties the
+  spacing to the MODULUS; §125 does not get there.
 
-  La cabecera de §70 dice lo que yo presenté como hallazgo:
-  «El caso extremo de GUE ---espaciado `0`--- es de ARIDAD 2 y está
-   probado.  `E` se reduce al espaciado mínimo, no a la densidad.»
+  The header of §70 says what I presented as a finding:
+  «The extreme case of GUE ---spacing `0`--- is of ARITY 2 and is
+   proved.  `E` reduces to the minimum spacing, not to the density.»
 
-  (B) Y SITÚA MAL EL HUECO.  Puse «ninguna órbita libre» como el
-  enunciado abierto.  **§66 lo tiene montado como implicación
-  PROBADA:**
+  (B) AND IT PLACES THE GAP BADLY.  I put «no free orbit» as the
+  open statement.  **§66 has it set up as a PROVED
+  implication:**
 
       `step_one_orbit_is_free`     `Re ρ ≠ 1/2 ⟹ 1−ρ̄ ≠ ρ`        `[P]`
-      `step_two_same_ordinate`     `Im(1−ρ̄) = Im ρ`, siempre      `[P]`
-      `step_three_zero_spacing`    ⟹ dos ceros distan `0`         `[P]`
-      `three_steps_chained`        los tres encadenados           `[P]`
-      `contradiction_closes`       `repulsion_on ⟹ contradicción`  `[P]`
-      `argument_shape`             con `0 < m` explícito          `[P]`
+      `step_two_same_ordinate`     `Im(1−ρ̄) = Im ρ`, always      `[P]`
+      `step_three_zero_spacing`    ⟹ two zeros are `0` apart     `[P]`
+      `three_steps_chained`        the three chained              `[P]`
+      `contradiction_closes`       `repulsion_on ⟹ contradiction`  `[P]`
+      `argument_shape`             with `0 < m` explicit          `[P]`
 
-  Verificado en `β = 0.75, 0.9, 0.51`: los tres pasos se cumplen y el
-  espaciado es `0.0` en los tres.
+  Verified at `β = 0.75, 0.9, 0.51`: the three steps hold and the
+  spacing is `0.0` in all three.
 
-  **LO ABIERTO ES `repulsion_on`**, no «ninguna órbita libre»:
+  **THE OPEN ONE IS `repulsion_on`**, not «no free orbit»:
 
-      mínimo de espaciados `≥ m > 0` para `γ ≥ 70`
-      medido `m = 0.2307` sobre 238 ordenadas, `γ ≤ 329.30`
-      media `1.0073`; bajo `0.10`: cero (independencia daría `~23`)
+      minimum of spacings `≥ m > 0` for `γ ≥ 70`
+      measured `m = 0.2307` over 238 ordinates, `γ ≤ 329.30`
+      mean `1.0073`; below `0.10`: zero (independence would give `~23`)
 
-  (C) Y §66 PRUEBA QUE LA HIPÓTESIS CONTRARIA NO ROMPE NINGÚN
-  TEOREMA.  Con `β = 0.75`: `e₂ = 1.0`, `Σ log = 1.49·10⁻²⁶`,
-  `exc = 3.900·10⁻⁷ ≥ 0`.  Cabecera: «Nada probado se viola: lo que
-  contradice es lo MEDIDO.»
+  (C) AND §66 PROVES THAT THE OPPOSITE HYPOTHESIS BREAKS NO
+  THEOREM.  With `β = 0.75`: `e₂ = 1.0`, `Σ log = 1.49·10⁻²⁶`,
+  `exc = 3.900·10⁻⁷ ≥ 0`.  Header: «Nothing proved is violated: what it
+  contradicts is what is MEASURED.»
 
   ────────────────────────────────────────────────────────────────────────
-  QUÉ CONSERVAR DE §125: nada que no esté en §65, §66, §67 y §70.
+  WHAT TO KEEP FROM §125: nothing that is not in §65, §66, §67 and §70.
 
-  QUÉ REGISTRAR: que llegué a la descomposición en órbitas y la
-  presenté como resultado, teniendo el corpus la misma cosa con
-  `binary_iff_radial` de más y el hueco mejor situado.
+  WHAT TO RECORD: that I arrived at the decomposition into orbits and
+  presented it as a result, when the corpus had the same thing with
+  `binary_iff_radial` extra and the gap better placed.
 -/
 
 
@@ -32725,15 +32725,15 @@ theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §126 — the_cocone_generates_the_orbit_embedding   [CIERRA E144]
+  §126 — the_cocone_generates_the_orbit_embedding   [CLOSES E144]
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E144).  Repetí varias veces «el cocono no pone a los
-  ceros en el espectro».  **Miraba el nivel equivocado.**
+  RETRACTION (E144).  I repeated several times «the cocone does not put the
+  zeros in the spectrum».  **I was looking at the wrong level.**
 
-  A nivel de PUNTO ---`Re ρ ∈ spec`--- eso es `E`.
-  A nivel de ÓRBITA ya está **probado**: el CENTRO de la órbita de
-  todo cero ES la posición espectral.
+  At the level of POINT ---`Re ρ ∈ spec`--- that is `E`.
+  At the level of ORBIT it is already **proved**: the CENTER of the orbit of
+  every zero IS the spectral position.
 
       ρ                  `ctr(ρ,1−ρ)`   `spec_pos 0`
       0.5  + 20i         `0.5`          `0.5`
@@ -32742,49 +32742,49 @@ theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
       0.51 + 100i        `0.5`          `0.5`
       0.3  + 7i          `0.5`          `0.5`
 
-  **Para todo `ρ`, sin hipótesis** ---`center_is_half_always`, por
+  **For every `ρ`, without hypothesis** ---`center_is_half_always`, by
   `simp`.
 
   ────────────────────────────────────────────────────────────────────────
-  LA CADENA, SIN HUECO EN EL MEDIO.
+  THE CHAIN, WITH NO GAP IN THE MIDDLE.
 
-      1.  el ancla `Λ(0) = Λ(1)`  ⟹  `Z` cerrado bajo `τ`        `[P]` §72
-      2.  cada cero tiene su `V`-órbita en `Z`                     `[P]`
-      3.  `ctr(ρ, 1−ρ) = 1/2` para todo `ρ`                        `[P]` §77
-      4.  `spec_pos 0 = 1/2` ---pata 2 del cocono                   `[P]` §79
-      5.  ⟹ **el CENTRO de toda órbita ES la posición espectral**  `[P]`
+      1.  the anchor `Λ(0) = Λ(1)`  ⟹  `Z` closed under `τ`        `[P]` §72
+      2.  every zero has its `V`-orbit in `Z`                     `[P]`
+      3.  `ctr(ρ, 1−ρ) = 1/2` for every `ρ`                        `[P]` §77
+      4.  `spec_pos 0 = 1/2` ---leg 2 of the cocone                   `[P]` §79
+      5.  ⟹ **the CENTER of every orbit IS the spectral position**  `[P]`
       ─────────────────────────────────────────────────────────────
-      6.  y `Re ρ = ctr` ⟺ `Re(radio) = 0` ⟺ **`E`**
+      6.  and `Re ρ = ctr` ⟺ `Re(radius) = 0` ⟺ **`E`**
 
-  **Cinco pasos probados.**  El embedding de la ÓRBITA está generado
-  por el cocono, vía el ancla.
+  **Five proved steps.**  The embedding of the ORBIT is generated
+  by the cocone, via the anchor.
 
   ────────────────────────────────────────────────────────────────────────
-  Y ENTONCES `E` TIENE FORMA GEOMÉTRICA EXACTA.
+  AND THEN `E` HAS AN EXACT GEOMETRIC FORM.
 
-      `radio = ρ − 1/2 = δ + iγ`
+      `radius = ρ − 1/2 = δ + iγ`
 
-      centro en el espectro                 **PROBADO**
-      `Re(radio) = 0`                       **es `E`**
+      center in the spectrum                 **PROVED**
+      `Re(radius) = 0`                       **it is `E`**
 
-  No «los ceros no están en el espectro»: **sus órbitas están
-  centradas exactamente ahí, todas**, y falta que el radio tenga
-  parte real nula.  `E` es que la órbita se contraiga a su centro.
+  Not «the zeros are not in the spectrum»: **their orbits are
+  centered exactly there, all of them**, and what is missing is that the radius have
+  zero real part.  `E` is that the orbit contracts to its center.
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §126 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §126 block of the unified file.
 -/
 
 /-! ## §126.1  The centre of every orbit -/
 
-/-- El centro del par de reflexión. -/
+/-- The center of the reflection pair. -/
 def ctr₉ (a b : ℂ) : ℂ := (a + b) / 2
 
-/-- El radio del par de reflexión. -/
+/-- The radius of the reflection pair. -/
 def rad₉ (a b : ℂ) : ℂ := (a - b) / 2
 
-/-- **[P] EL CENTRO ES `1/2`, PARA TODO `ρ`.**  Sin hipótesis: es la
-    simetría `τ`.  Restatement de `center_is_half_always` (§77). -/
+/-- **[P] THE CENTER IS `1/2`, FOR EVERY `ρ`.**  Without hypothesis: it is the
+    symmetry `τ`.  Restatement of `center_is_half_always` (§77). -/
 theorem centre_is_half_always (ρ : ℂ) : ctr₉ ρ (1 - ρ) = 1 / 2 := by
   unfold ctr₉; ring
 
