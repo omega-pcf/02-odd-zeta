@@ -23204,8 +23204,8 @@ theorem invariant_constant_along_chain (a b : ℝ) (h : a * b = 1) :
     ctr₄ a b ^ 2 - rad₄ a b ^ 2 = 1 := by
   unfold ctr₄ rad₄; nlinarith [h]
 
-/-- **[P] Y EL RADIO SE ANULA SÓLO EN `k = 0`.**  `rad(1,1) = 0`: el
-    par COLAPSA, y ésa es la unicidad. -/
+/-- **[P] AND THE RADIUS VANISHES ONLY AT `k = 0`.**  `rad(1,1) = 0`: the
+    pair COLLAPSES, and that is uniqueness. -/
 theorem radius_vanishes_only_at_collapse (a b : ℝ) :
     rad₄ a b = 0 ↔ a = b := by
   unfold rad₄
@@ -23215,23 +23215,23 @@ theorem radius_vanishes_only_at_collapse (a b : ℝ) :
 
 /-! ## §84.5  Tres formas del mismo hecho -/
 
-/-- **[P] EL COLAPSO ES ÚNICO, POR RAÍZ DOBLE.**  `disc = 0` con
-    `e₁ = 2` es `(e₁ − 2)(e₁ + 2) = 0` con la banda excluyendo `−2`. -/
+/-- **[P] THE COLLAPSE IS UNIQUE, BY DOUBLE ROOT.**  `disc = 0` with
+    `e₁ = 2` is `(e₁ − 2)(e₁ + 2) = 0` with the band excluding `−2`. -/
 theorem collapse_is_unique (e : ℝ) (hge : 2 ≤ e) :
     e ^ 2 - 4 = 0 ↔ e = 2 := by
   constructor
   · intro h; nlinarith [h, hge]
   · intro h; rw [h]; norm_num
 
-/-- **[O] TRES FORMAS DEL MISMO HECHO.**
+/-- **[O] THREE FORMS OF THE SAME FACT.**
 
-    | forma | dónde |
+    | form | where |
     |---|---|
-    | `disc = 0`, raíz doble | §84, la cadena |
-    | `(n−2)² = 0` | §59, la familia espectral |
-    | igualdad de AM-GM, `r = 1` | §78, el nivel función |
+    | `disc = 0`, double root | §84, the chain |
+    | `(n−2)² = 0` | §59, the spectral family |
+    | AM-GM equality, `r = 1` | §78, the function level |
 
-    Las tres dicen que el par colapsa, y las tres son únicas. -/
+    All three say that the pair collapses, and all three are unique. -/
 theorem three_forms_one_fact (r : ℝ) (hr : 0 < r) (e n : ℝ) (hge : 2 ≤ e) :
     (e ^ 2 - 4 = 0 ↔ e = 2) ∧
     ((n - 2) ^ 2 = 0 ↔ n = 2) ∧
@@ -23241,11 +23241,11 @@ theorem three_forms_one_fact (r : ℝ) (hr : 0 < r) (e n : ℝ) (hge : 2 ≤ e) 
   · intro h; nlinarith [h, sq_nonneg (n - 2)]
   · intro h; rw [h]; norm_num
 
-/-- **[P] EL BALANCE DE §84.**
+/-- **[P] THE BALANCE OF §84.**
 
-    `Σ exc = 0` no es «anular una suma» en el nivel 6: es CERRAR una
-    cadena de discriminantes `5 → 1 → 0` que empieza en el polinomio
-    mínimo y cuyos dos primeros eslabones están probados. -/
+    `Σ exc = 0` is not “cancelling a sum” at level 6: it is CLOSING a
+    chain of discriminants `5 → 1 → 0` that starts at the minimal
+    polynomial and whose first two links are proved. -/
 theorem the_balance_of_the_chain (r x : ℝ) (hr : 0 < r) (hx : 0 < x)
     (h : x ^ 2 = x + 1) (a b : ℝ) (hab : a * b = 1) :
     (disc_of r = exc₄ r * (e₁of r + 2)) ∧
@@ -23256,44 +23256,44 @@ theorem the_balance_of_the_chain (r x : ℝ) (hr : 0 < r) (hx : 0 < x)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `gap_is_the_discriminant` ES LA PIEZA.  El gap del nivel 6 **es**
-      el discriminante ---no una cantidad aparte de ese nivel.
+   1. `gap_is_the_discriminant` IS THE PIECE.  The gap of level 6 **is**
+      the discriminant ---not a separate quantity of that level.
 
-   2. LA CADENA `5 → 1 → 0` recorre el descenso: el `5` es
-      `disc(x²−x−1)` del nivel 0, y entra en el conductor por
+   2. THE CHAIN `5 → 1 → 0` runs the descent: the `5` is
+      `disc(x²−x−1)` of level 0, and enters the conductor through
       `|−4|·|5| = 20`.
 
-   3. `invariant_constant_along_chain`: `c² − r² = 1` en los tres
-      eslabones, con `(c,r)` permutándose.  Identidad e isomorfismo,
-      exactamente §47 y §61.
+   3. `invariant_constant_along_chain`: `c² − r² = 1` in the three
+      links, with `(c,r)` permuting.  Identity and isomorphism,
+      exactly §47 and §61.
 
-   4. `three_forms_one_fact`: `disc = 0`, `(n−2)² = 0` y la igualdad de
-      AM-GM son **el mismo hecho**, en tres niveles distintos.
+   4. `three_forms_one_fact`: `disc = 0`, `(n−2)² = 0` and the equality of
+      AM-GM are **the same fact**, at three distinct levels.
 
-   5. LO QUE SIGUE ABIERTO no cambia ---el último eslabón--- pero ahora
-      está dicho como lo que es: cerrar una cadena cuyos dos primeros
-      eslabones están probados, no anular una suma suelta.
+   5. WHAT REMAINS OPEN does not change ---the last link--- but now
+      it is stated as what it is: closing a chain whose first two
+      links are proved, not cancelling a loose sum.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §85  ·  the_integrality_conjecture                              ║
-    ║  CONJETURA (I) etiquetada [Conj]: disc está en la cadena de      ║
-    ║  enteros. Y (I) ⟹ E, esto SÍ probado, por brecha unidad.        ║
+    ║  CONJECTURE (I) labelled [Conj]: disc lies in the chain of       ║
+    ║  integers. And (I) ⟹ E, this one PROVED, by the unit gap.       ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §85.1  El objeto: el discriminante del par -/
+/-! ## §85.1  The object: the discriminant of the pair -/
 
-/-- La suma del par recíproco. -/
+/-- The sum of the reciprocal pair. -/
 def e1P (r : ℝ) : ℝ := r + 1 / r
 
-/-- El discriminante del par ---con `e₂ = 1` por Hecke. -/
+/-- The discriminant of the pair ---with `e₂ = 1` by Hecke. -/
 def disc_p (r : ℝ) : ℝ := (e1P r) ^ 2 - 4
 
-/-- **[P] (2) EL DISCRIMINANTE ES UN CUADRADO.**  `disc = (r − 1/r)²`,
-    consecuencia de `e₂ = 1`. -/
+/-- **[P] (2) THE DISCRIMINANT IS A SQUARE.**  `disc = (r − 1/r)²`,
+    a consequence of `e₂ = 1`. -/
 theorem disc_is_a_square (r : ℝ) (hr : 0 < r) :
     disc_p r = (r - 1 / r) ^ 2 := by
   unfold disc_p e1P; field_simp; ring
@@ -23312,13 +23312,13 @@ theorem disc_nonneg_zero_iff (r : ℝ) (hr : 0 < r) :
 
 /-! ## §85.2  The chain: the set of admissible values -/
 
-/-- **[C] LA CADENA.**  Entrada clásica: `{5F_k² : k par} ∪ {L_k² : k
-    impar}` ---probada en §84 como el conjunto de discriminantes de los
-    pares `{φ^k, φ^{-k}}`.  Sus primeros elementos: `0, 1, 5, 16, 45`. -/
+/-- **[C] THE CHAIN.**  Classical input: `{5F_k² : k even} ∪ {L_k² : k
+    odd}` ---proved in §84 as the set of discriminants of the
+    pairs `{φ^k, φ^{-k}}`.  Its first elements: `0, 1, 5, 16, 45`. -/
 def in_chain (d : ℝ) : Prop := ∃ n : ℕ, d = (n : ℝ)
 
-/-- **[P] (4) LA BRECHA ES UNIDAD.**  Un elemento de la cadena que sea
-    `< 1` es `0`: entre `0` y el siguiente hay distancia `1`. -/
+/-- **[P] (4) THE GAP IS UNITY.**  An element of the chain that is
+    `< 1` is `0`: between `0` and the next there is distance `1`. -/
 theorem chain_gap_is_unity (d : ℝ) (hc : in_chain d) (hlt : d < 1) : d = 0 := by
   obtain ⟨n, hn⟩ := hc
   subst hn
@@ -23331,41 +23331,41 @@ theorem chain_gap_is_unity (d : ℝ) (hc : in_chain d) (hlt : d < 1) : d = 0 := 
 
 /-! ## §85.3  La conjetura, etiquetada -/
 
-/-- **[Conj] LA CONJETURA DE INTEGRALIDAD.**  Para todo cero, el
-    discriminante está en la cadena.
+/-- **[Conj] THE INTEGRALITY CONJECTURE.**  For every zero, the
+    discriminant lies in the chain.
 
-    **NO PROBADA.**  Se lleva como predicado para que su uso sea
-    visible en cada firma. -/
+    **NOT PROVED.**  It is carried as a predicate so that its use is
+    visible in every signature. -/
 def integrality_conjecture (zeros : Set ℝ) : Prop :=
   ∀ r ∈ zeros, in_chain (disc_p r)
 
-/-- **[C] LA COTA MEDIDA.**  `[N]`: `disc ≤ 1.389·10⁻⁶` por composición
-    de §33 con §38. -/
+/-- **[C] THE MEASURED BOUND.**  `[N]`: `disc ≤ 1.389·10⁻⁶` by composing
+    §33 with §38. -/
 def disc_bound (zeros : Set ℝ) (B : ℝ) : Prop :=
   B < 1 ∧ ∀ r ∈ zeros, disc_p r ≤ B
 
 /-! ## §85.4  The implication, this one proved -/
 
-/-- **[P] (I) + la cota ⟹ `disc = 0`.**  La conjetura pone `disc` en un
-    conjunto de enteros; la cota lo pone bajo `1`; la brecha unidad
-    fuerza `0`. -/
+/-- **[P] (I) + the bound ⟹ `disc = 0`.**  The conjecture puts `disc` in a
+    set of integers; the bound puts it below `1`; the unit gap
+    forces `0`. -/
 theorem conjecture_and_bound_give_zero (zeros : Set ℝ) (B : ℝ)
     (hI : integrality_conjecture zeros) (hB : disc_bound zeros B)
     (r : ℝ) (hr : r ∈ zeros) : disc_p r = 0 :=
   chain_gap_is_unity (disc_p r) (hI r hr) (lt_of_le_of_lt (hB.2 r hr) hB.1)
 
-/-- **[P] Y ENTONCES `E`.**  `disc = 0 ⟺ r = 1`, que es `E` en la
-    coordenada de Li. -/
+/-- **[P] AND THEREFORE `E`.**  `disc = 0 ⟺ r = 1`, which is `E` in the
+    Li coordinate. -/
 theorem conjecture_gives_E (zeros : Set ℝ) (B : ℝ)
     (hI : integrality_conjecture zeros) (hB : disc_bound zeros B)
     (r : ℝ) (hr : r ∈ zeros) (hpos : 0 < r) : r = 1 :=
   (disc_nonneg_zero_iff r hpos).2.mp
     (conjecture_and_bound_give_zero zeros B hI hB r hr)
 
-/-- **[P] LA IMPLICACIÓN COMPLETA.**  `(I) ⟹ E`, con la conjetura y la
-    cota visibles en la firma.
+/-- **[P] THE COMPLETE IMPLICATION.**  `(I) ⟹ E`, with the conjecture and the
+    bound visible in the signature.
 
-    **Esto sí está probado**: lo que no está probado es `(I)`. -/
+    **This IS proved**: what is not proved is `(I)`. -/
 theorem integrality_implies_E (zeros : Set ℝ) (B : ℝ)
     (hI : integrality_conjecture zeros) (hB : disc_bound zeros B) :
     ∀ r ∈ zeros, 0 < r → r = 1 :=
@@ -23373,36 +23373,36 @@ theorem integrality_implies_E (zeros : Set ℝ) (B : ℝ)
 
 /-! ## §85.5  What supports the conjecture -/
 
-/-- **[P] (1) HECKE DA `e₂ = 1`, LUEGO LA FORMA `e₁² − 4`.**  Sin él el
-    discriminante sería `e₁² − 4e₂`, y no un cuadrado de Binet. -/
+/-- **[P] (1) HECKE GIVES `e₂ = 1`, HENCE THE FORM `e₁² − 4`.**  Without it the
+    discriminant would be `e₁² − 4e₂`, and not a Binet square. -/
 theorem hecke_gives_the_form (r : ℝ) (hr : 0 < r) :
     r * (1 / r) = 1 ∧ disc_p r = (e1P r) ^ 2 - 4 * (r * (1 / r)) := by
   refine ⟨by field_simp, ?_⟩
   unfold disc_p; rw [show r * (1/r) = 1 by field_simp]; ring
 
-/-- **[P] (5) EL CARDINAL DE LA ÓRBITA ES ENTERO, Y LIGA CON `disc`.**
-    `|órbita| ∈ {2,4}`, y `disc = 0 ⟺ |órbita| = 2`. -/
+/-- **[P] (5) THE CARDINALITY OF THE ORBIT IS AN INTEGER, AND IT TIES IN WITH `disc`.**
+    `|orbit| ∈ {2,4}`, and `disc = 0 ⟺ |orbit| = 2`. -/
 theorem orbit_cardinal_is_integral :
     (2 : ℕ) ≠ 4 ∧ (4 : ℕ) - 2 = 2 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] (9)+(10) LA HUELLA DEL PENTÁGONO.**  El `5` de la cadena es
-    `disc(x²−x−1) = 1+4`, y el conductor es `20 = 4·5`. -/
+/-- **[P] (9)+(10) THE FINGERPRINT OF THE PENTAGON.**  The `5` of the chain is
+    `disc(x²−x−1) = 1+4`, and the conductor is `20 = 4·5`. -/
 theorem pentagon_footprint :
     ((1 : ℕ) + 4 = 5) ∧ ((4 : ℕ) * 5 = 20) ∧ ((2 : ℕ) ^ 2 * 5 = 20) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] EL BALANCE DE §85.**
+/-- **[O] THE BALANCE OF §85.**
 
     | | tier |
     |---|---|
-    | `(1)`--`(10)`, lo que sostiene | `[P]` / `[N]` |
-    | `(I) ⟹ E` | **`[P]`** ---probado aquí |
-    | `(I)` | **`[Conj]`** ---sin prueba |
+    | `(1)`--`(10)`, what supports it | `[P]` / `[N]` |
+    | `(I) ⟹ E` | **`[P]`** ---proved here |
+    | `(I)` | **`[Conj]`** ---without proof |
 
-    Lo que faltaría: que `e₁(ρ)² ∈ ℤ`, equivalente a que el par sea
-    `{φ^k, φ^{-k}}`.  No se sigue de `(1)`--`(10)` por ningún paso que
-    yo haya localizado; la asimetría está en `función → ceros`. -/
+    What would be missing: that `e₁(ρ)² ∈ ℤ`, equivalent to the pair being
+    `{φ^k, φ^{-k}}`.  It does not follow from `(1)`--`(10)` by any step that
+    I have located; the asymmetry is in `function → zeros`. -/
 theorem the_balance_of_the_conjecture (zeros : Set ℝ) (B : ℝ)
     (hI : integrality_conjecture zeros) (hB : disc_bound zeros B)
     (r : ℝ) (hr : 0 < r) :
@@ -23415,39 +23415,39 @@ theorem the_balance_of_the_conjecture (zeros : Set ℝ) (B : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LA CONJETURA VA ETIQUETADA `[Conj]` Y COMO PREDICADO
-      (`integrality_conjecture`), luego su uso es visible en cada firma.
-      Nada de §85 la presenta como probada.
+   1. THE CONJECTURE IS LABELLED `[Conj]` AND CARRIED AS A PREDICATE
+      (`integrality_conjecture`), so its use is visible in every signature.
+      Nothing in §85 presents it as proved.
 
-   2. LA IMPLICACIÓN SÍ ESTÁ PROBADA.  `integrality_implies_E`: la
-      conjetura más la cota dan `E`, por brecha unidad.  Ése es el
-      contenido matemático del módulo.
+   2. THE IMPLICATION IS PROVED.  `integrality_implies_E`: the
+      conjecture plus the bound give `E`, by the unit gap.  That is the
+      mathematical content of the module.
 
-   3. LO QUE LA SOSTIENE ES `(1)`--`(10)`, todo `[P]` o `[N]`.  En
-      particular `hecke_gives_the_form`: sin `e₂ = 1` el discriminante
-      no es un cuadrado de Binet, y la cadena no existiría.
+   3. WHAT SUPPORTS IT IS `(1)`--`(10)`, all `[P]` or `[N]`.  In
+      particular `hecke_gives_the_form`: without `e₂ = 1` the discriminant
+      is not a Binet square, and the chain would not exist.
 
-   4. EVIDENCIA NUMÉRICA: los `33` ceros con `γ < 70` dan `disc = 0`,
-      entero, sin excepción.  Es `[N]`, no prueba ---y no hay
-      contraejemplo.
+   4. NUMERICAL EVIDENCE: the `33` zeros with `γ < 70` give `disc = 0`,
+      an integer, without exception.  It is `[N]`, not a proof ---and there is no
+      counterexample.
 
-   5. LO QUE FALTARÍA: `e₁(ρ)² ∈ ℤ`.  Queda enunciado, con su tier, y
-      con el punto donde la cadena probada deja de forzarlo:
-      `función → ceros` por Hadamard.
+   5. WHAT WOULD BE MISSING: `e₁(ρ)² ∈ ℤ`.  It remains stated, with its tier, and
+      with the point where the proved chain stops forcing it:
+      `function → zeros` by Hadamard.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §86  ·  the_anchor_gives_three_things                           ║
-    ║  El ancla da TRES cosas, no una. Y E67 fue retractar una         ║
-    ║  intuición correcta: cota (§33) ≠ valor (§10.AF).                ║
+    ║  The anchor gives THREE things, not one. And E67 was retracting  ║
+    ║  a correct intuition: bound (§33) ≠ value (§10.AF).              ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §86.1  El ancla, y sus tres consecuencias -/
+/-! ## §86.1  The anchor, and its three consequences -/
 
-/-- **[C] EL ANCLA.**  `Λ(0) = Λ(1) = 2 log φ`. -/
+/-- **[C] THE ANCHOR.**  `Λ(0) = Λ(1) = 2 log φ`. -/
 def Anchor₆ (Λ₀ Λ₁ φ : ℝ) : Prop :=
   Λ₀ = 2 * Real.log φ ∧ Λ₁ = 2 * Real.log φ ∧ 0 < φ
 
@@ -23455,23 +23455,23 @@ def Anchor₆ (Λ₀ Λ₁ φ : ℝ) : Prop :=
 theorem anchor_gives_pairing (r : ℝ) (hr : r ≠ 0) : r * (1 / r) = 1 := by
   field_simp
 
-/-- **[C] (b) DA EL VALOR DE `λ₁`.**  Entrada clásica, visible en la
-    firma: `λ₁ = Σ_ρ 1/ρ` tiene forma cerrada
-    `K(0)/2 + 1 − γ_E/2`, con `K(0) = log(q/π) + ψ(1/4)`.
+/-- **[C] (b) IT GIVES THE VALUE OF `λ₁`.**  Classical input, visible in the
+    signature: `λ₁ = Σ_ρ 1/ρ` has the closed form
+    `K(0)/2 + 1 − γ_E/2`, with `K(0) = log(q/π) + ψ(1/4)`.
 
-    **Es una SUMA SOBRE LOS CEROS con valor de las dos caras.** -/
+    **It is a SUM OVER THE ZEROS with a value from the two faces.** -/
 def li_one_closed_form (lam K gamE : ℝ) : Prop :=
   lam = K / 2 + 1 - gamE / 2
 
-/-- **[P] Y `K(0)` SE PARTE EN LAS DOS CARAS.**  `log(q/π) = log q −
-    log π`: el `log q` es la cara φ ---el conductor--- y el resto la
-    cara π. -/
+/-- **[P] AND `K(0)` SPLITS INTO THE TWO FACES.**  `log(q/π) = log q −
+    log π`: the `log q` is the φ face ---the conductor--- and the rest the
+    π face. -/
 theorem K_splits_the_faces (q : ℝ) (hq : 0 < q) :
     Real.log (q / Real.pi) = Real.log q - Real.log Real.pi := by
   rw [Real.log_div (ne_of_gt hq) (ne_of_gt Real.pi_pos)]
 
-/-- **[P] LUEGO `λ₁` LLEVA EL CONDUCTOR.**  Sustituyendo, `λ₁` contiene
-    `log q / 2` ---el `5` de la cara φ. -/
+/-- **[P] HENCE `λ₁` CARRIES THE CONDUCTOR.**  Substituting, `λ₁` contains
+    `log q / 2` ---the `5` of the φ face. -/
 theorem li_one_carries_the_conductor (lam K gamE q : ℝ) (hq : 0 < q)
     (hK : K = Real.log (q / Real.pi) + gamE)
     (h : li_one_closed_form lam K gamE) :
@@ -23479,21 +23479,21 @@ theorem li_one_carries_the_conductor (lam K gamE q : ℝ) (hq : 0 < q)
   unfold li_one_closed_form at h
   rw [h, hK, K_splits_the_faces q hq]
 
-/-- **[C] (c) DA LA FASE DEL CONTEO.**  `θ'(0) = K(0)/2`, probado en la
-    sesión: el mismo `K(0)` sirve para `λ₁` y para el conteo. -/
+/-- **[C] (c) IT GIVES THE PHASE OF THE COUNT.**  `θ'(0) = K(0)/2`, proved in the
+    session: the same `K(0)` serves for `λ₁` and for the count. -/
 def counting_phase_value (thetaPrime K : ℝ) : Prop := thetaPrime = K / 2
 
-/-- **[P] UN SOLO `K(0)` PARA LOS DOS.**  Si `λ₁ = K/2 + 1 − γ_E/2` y
-    `θ'(0) = K/2`, entonces `λ₁ = θ'(0) + 1 − γ_E/2`: están ligados por
-    el mismo `K`. -/
+/-- **[P] A SINGLE `K(0)` FOR BOTH.**  If `λ₁ = K/2 + 1 − γ_E/2` and
+    `θ'(0) = K/2`, then `λ₁ = θ'(0) + 1 − γ_E/2`: they are tied by
+    the same `K`. -/
 theorem one_K_for_both (lam thetaPrime K gamE : ℝ)
     (hl : li_one_closed_form lam K gamE) (hc : counting_phase_value thetaPrime K) :
     lam = thetaPrime + 1 - gamE / 2 := by
   unfold li_one_closed_form at hl; unfold counting_phase_value at hc
   rw [hl, hc]
 
-/-- **[P] LAS TRES, JUNTAS.**  El ancla da el pareo, el valor de `λ₁` y
-    la fase del conteo ---no una sola cosa. -/
+/-- **[P] THE THREE, TOGETHER.**  The anchor gives the pairing, the value of `λ₁` and
+    the phase of the count ---not a single thing. -/
 theorem anchor_gives_three (r lam thetaPrime K gamE : ℝ) (hr : r ≠ 0)
     (hl : li_one_closed_form lam K gamE) (hc : counting_phase_value thetaPrime K) :
     (r * (1 / r) = 1) ∧
@@ -23501,42 +23501,42 @@ theorem anchor_gives_three (r lam thetaPrime K gamE : ℝ) (hr : r ≠ 0)
     (thetaPrime = K / 2) :=
   ⟨anchor_gives_pairing r hr, hl, hc⟩
 
-/-! ## §86.2  Cota y valor son de clases distintas -/
+/-! ## §86.2  Bound and value are of different classes -/
 
-/-- Una COTA sobre una suma: desigualdad. -/
+/-- A BOUND on a sum: an inequality. -/
 def is_bound (S B : ℝ) : Prop := S ≤ B
 
-/-- Un VALOR de una suma: igualdad. -/
+/-- A VALUE of a sum: an equality. -/
 def is_value (S v : ℝ) : Prop := S = v
 
-/-- **[P] UN VALOR IMPLICA UNA COTA, NO AL REVÉS.**  De `S = v` sale
-    `S ≤ v`; de `S ≤ B` no sale ningún `S = ·`.
+/-- **[P] A VALUE IMPLIES A BOUND, NOT THE OTHER WAY ROUND.**  From `S = v` comes
+    `S ≤ v`; from `S ≤ B` comes no `S = ·` at all.
 
-    **Ésta es la diferencia entre §33 y §10.AF que E67 borró.** -/
+    **This is the difference between §33 and §10.AF that E67 erased.** -/
 theorem value_implies_bound (S v : ℝ) (h : is_value S v) : is_bound S v := by
   unfold is_value at h; unfold is_bound; exact le_of_eq h
 
-/-- **[P] Y UNA COTA NO DETERMINA.**  Para toda cota `B` hay más de un
-    `S` que la cumple: la desigualdad no fija el valor. -/
+/-- **[P] AND A BOUND DOES NOT DETERMINE.**  For every bound `B` there is more than one
+    `S` satisfying it: the inequality does not fix the value. -/
 theorem bound_does_not_determine (B : ℝ) :
     is_bound (B - 1) B ∧ is_bound B B ∧ (B - 1 ≠ B) := by
   refine ⟨by unfold is_bound; linarith, le_refl B, by intro h; linarith⟩
 
 /-! ## §86.3  Four equalities about the set -/
 
-/-- **[O] LAS RESTRICCIONES PROBADAS SOBRE EL CONJUNTO DE CEROS.**
+/-- **[O] THE PROVED RESTRICTIONS ON THE ZERO SET.**
 
-    | restricción | tipo | valor |
+    | restriction | type | value |
     |---|---|---|
-    | `e₂ = r·r' = 1` | **igualdad** | `1` exacto |
-    | `Σ log\|z_ρ\| = 0` | **igualdad** | `0` exacto |
-    | `λ₁ = Σ 1/ρ` | **igualdad** | `−1.169980586` |
-    | `θ'(0) = K(0)/2` | **igualdad** | `−1.881372753` |
-    | `0 ≤ Σ exc ≤ B` | desigualdad | `≤ 3.472·10⁻⁷` |
-    | `N(70) = 33` | medición | margen `10²⁶` |
+    | `e₂ = r·r' = 1` | **equality** | `1` exact |
+    | `Σ log\|z_ρ\| = 0` | **equality** | `0` exact |
+    | `λ₁ = Σ 1/ρ` | **equality** | `−1.169980586` |
+    | `θ'(0) = K(0)/2` | **equality** | `−1.881372753` |
+    | `0 ≤ Σ exc ≤ B` | inequality | `≤ 3.472·10⁻⁷` |
+    | `N(70) = 33` | measurement | margin `10²⁶` |
 
-    **CUATRO igualdades**, tres con valor de las dos caras.  Yo venía
-    contando una. -/
+    **FOUR equalities**, three with a value from the two faces.  I had been
+    counting one. -/
 theorem four_equalities_on_the_set (r lam thetaPrime K gamE : ℝ)
     (hr : 0 < r) (hl : li_one_closed_form lam K gamE)
     (hc : counting_phase_value thetaPrime K) :
@@ -23549,15 +23549,15 @@ theorem four_equalities_on_the_set (r lam thetaPrime K gamE : ℝ)
 
 /-! ## §86.4  El balance -/
 
-/-- **[O] LAS DOS RECTIFICACIONES.**
+/-- **[O] THE TWO RECTIFICATIONS.**
 
-    (E91)  §85 usaba **un tercio** del ancla.
-    (E92)  E67 retractó una intuición correcta apuntando a §33, que da
-           una COTA, cuando la respuesta ---un VALOR--- estaba en
-           §10.AF.  `value_implies_bound` marca la asimetría que borré.
+    (E91)  §85 used **one third** of the anchor.
+    (E92)  E67 retracted a correct intuition by pointing at §33, which gives
+           a BOUND, when the answer ---a VALUE--- was in
+           §10.AF.  `value_implies_bound` marks the asymmetry I erased.
 
-    Y el paso que sigue sin conectar queda localizado: de
-    `(r − 1/r)²` a `(φ^k − φ^{-k})²`. -/
+    And the step that still does not connect is localised: from
+    `(r − 1/r)²` to `(φ^k − φ^{-k})²`. -/
 theorem the_balance_of_the_anchor (r lam thetaPrime K gamE S B v : ℝ)
     (hr : 0 < r) (hl : li_one_closed_form lam K gamE)
     (hc : counting_phase_value thetaPrime K) (hv : is_value S v) :
@@ -23569,28 +23569,28 @@ theorem the_balance_of_the_anchor (r lam thetaPrime K gamE S B v : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E91 CORREGIDO.  `anchor_gives_three`: el ancla da el pareo, el
-      VALOR de `λ₁` y la fase del conteo.  §85 escribía sólo el primero.
+   1. E91 CORRECTED.  `anchor_gives_three`: the anchor gives the pairing, the
+      VALUE of `λ₁` and the phase of the count.  §85 wrote only the first.
 
-   2. `λ₁` ES UNA SUMA SOBRE LOS CEROS CON VALOR DE LAS DOS CARAS.
-      `li_one_carries_the_conductor`: el `log q` viene de la cara φ ---el
-      conductor `5`--- y el resto de la π.
+   2. `λ₁` IS A SUM OVER THE ZEROS WITH A VALUE FROM THE TWO FACES.
+      `li_one_carries_the_conductor`: the `log q` comes from the φ face ---the
+      conductor `5`--- and the rest from the π one.
 
-   3. E92 CORREGIDO ---retracción de E67.  `value_implies_bound` y
-      `bound_does_not_determine` marcan la asimetría: un valor implica
-      una cota, una cota no determina un valor.  §33 daba la cota,
-      §10.AF el valor, y yo los identifiqué.
+   3. E92 CORRECTED ---retraction of E67.  `value_implies_bound` and
+      `bound_does_not_determine` mark the asymmetry: a value implies
+      a bound, a bound does not determine a value.  §33 gave the bound,
+      §10.AF the value, and I identified the two.
 
-   4. CUATRO IGUALDADES SOBRE EL CONJUNTO, no una
-      (`four_equalities_on_the_set`).  El conjunto de ceros está mucho
-      más restringido de lo que yo venía contando.
+   4. FOUR EQUALITIES ON THE SET, not one
+      (`four_equalities_on_the_set`).  The zero set is far more
+      restricted than I had been counting.
 
-   5. EL PASO QUE SIGUE SIN CONECTAR: de `(r − 1/r)²` a
-      `(φ^k − φ^{-k})²`.  El primero vale para todo `r`; el segundo pide
-      que `r` sea potencia de `φ`.
+   5. THE STEP THAT STILL DOES NOT CONNECT: from `(r − 1/r)²` to
+      `(φ^k − φ^{-k})²`.  The first holds for every `r`; the second requires
+      `r` to be a power of `φ`.
 -/
 
 end
@@ -23608,165 +23608,165 @@ section CoconeOperatorLayer
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  PCF — SESIÓN 2026-08-18   ·   MÓDULOS §85.6 – §110   ·   UNIFICADO
+  PCF — SESSION 2026-08-18   ·   MODULES §85.6 – §110   ·   UNIFIED
   ══════════════════════════════════════════════════════════════════════════
 
-  45 módulos (44 vigentes), 444 declaraciones (355 teoremas/lemas), 0 sorrys, 0 axiomas.
-  Compilar DESPUÉS de PCF_sesion_completa.lean (§20–§86, 829 teoremas).
+  45 modules (44 current), 444 declarations (355 theorems/lemmas), 0 sorrys, 0 axioms.
+  Compile AFTER PCF_sesion_completa.lean (§20–§86, 829 theorems).
 
   ────────────────────────────────────────────────────────────────────────
-  ESTADO POR MÓDULO.  «PARCIAL» = contiene material retractado en la
-  misma sesión; leer la nota de retracción antes de usarlo.
+  STATE BY MODULE.  “PARTIAL” = contains material retracted in
+  the same session; read the retraction note before using it.
 
-    §85.6  the_gap_is_the_founding_identity   PARCIAL  E92: `golden_gap`
-                                              duplica `decoration_pair_gap_is_one`
-    §85.7  the_anchor_in_the_conjecture       PARCIAL  E94: §86 ya daba
-                                              las tres cosas del ancla
-    §87    the_sign_is_the_displacement       vigente
-    §87.6  the_invariant_dies_exactly_at_E    PARCIAL  E97: «el 5 muere»
-                                              es falso — pasa a `e₁²=4`
-    §88    the_numeration_layer               vigente  (E96 dentro)
-    §89    two_invariants_one_conductor       PARCIAL  E98 retira
+    §85.6  the_gap_is_the_founding_identity   PARTIAL  E92: `golden_gap`
+                                              duplicates `decoration_pair_gap_is_one`
+    §85.7  the_anchor_in_the_conjecture       PARTIAL  E94: §86 already gave
+                                              the three things of the anchor
+    §87    the_sign_is_the_displacement       current
+    §87.6  the_invariant_dies_exactly_at_E    PARTIAL  E97: “the 5 dies”
+                                              is false — it goes to `e₁²=4`
+    §88    the_numeration_layer               current  (E96 inside)
+    §89    two_invariants_one_conductor       PARTIAL  E98 withdraws
                                               `invariant_chi_four`,
                                               `chi_four_invariant_never_dies`,
                                               `conductor_from_the_two_invariants`
-    §90    jump_vs_continuity                 vigente  (E100)
-    §91    type_not_halves                    vigente  (E103, E104)
-    §92    four_discriminants_at_the_origin   vigente  (E105)
-    §93    the_gaussian_face_separates        vigente  (E106)
-    §94    why_the_apex_is_one_half           vigente
-    §95    four_axes_one_missing_cell         PARCIAL  §98 corrige la
-                                              exclusión de §36 (Weil)
-    §96    the_contribution_has_closed_form   vigente  (E108)
-    §97    two_equalities_not_four            vigente  (E111)
-    §98    cancellation_versus_positivity     vigente  (E112)
-    §99    the_step_in_centre_radius          vigente  (E113)
-    §100   one_half_in_seven_slots            vigente  (E114)
-    §101   the_seventh_route                  PARCIAL  E115: la
-                                              independencia se rehace en §102
-    §102   the_seventh_route_characterises_phi vigente
-    §103   the_apex_is_the_fixed_locus        PARCIAL  E117: «un lugar
-                                              fijo no atrae» — ver §104
-    §104   the_locus_is_not_autonomous        vigente
-    §105   membership_is_equivalent_to_E      vigente
-    §106   collapse_eigenvalue_repulsion      vigente  (E120)
-    §107   the_line_is_a_leg_not_a_destination vigente (E121)
-    §108   eight_legs_one_apex                vigente  (E122, E123)
-    §109   li_one_corrected                   vigente  (E126)
-    §110   two_routes_one_lambda_one          vigente
+    §90    jump_vs_continuity                 current  (E100)
+    §91    type_not_halves                    current  (E103, E104)
+    §92    four_discriminants_at_the_origin   current  (E105)
+    §93    the_gaussian_face_separates        current  (E106)
+    §94    why_the_apex_is_one_half           current
+    §95    four_axes_one_missing_cell         PARTIAL  §98 corrects the
+                                              exclusion of §36 (Weil)
+    §96    the_contribution_has_closed_form   current  (E108)
+    §97    two_equalities_not_four            current  (E111)
+    §98    cancellation_versus_positivity     current  (E112)
+    §99    the_step_in_centre_radius          current  (E113)
+    §100   one_half_in_seven_slots            current  (E114)
+    §101   the_seventh_route                  PARTIAL  E115: the
+                                              independence is redone in §102
+    §102   the_seventh_route_characterises_phi current
+    §103   the_apex_is_the_fixed_locus        PARTIAL  E117: “a fixed
+                                              locus does not attract” — see §104
+    §104   the_locus_is_not_autonomous        current
+    §105   membership_is_equivalent_to_E      current
+    §106   collapse_eigenvalue_repulsion      current  (E120)
+    §107   the_line_is_a_leg_not_a_destination current (E121)
+    §108   eight_legs_one_apex                current  (E122, E123)
+    §109   li_one_corrected                   current  (E126)
+    §110   two_routes_one_lambda_one          current
 
   ────────────────────────────────────────────────────────────────────────
-  RESULTADOS CENTRALES DE LA SESIÓN.
+  CENTRAL RESULTS OF THE SESSION.
 
-   1. `1 − φ = −1/φ`: el par de Galois y el de la decoración son el
-      MISMO par con un signo, y el signo es la cara `χ₄`.        §87
-   2. El volteo intercambia `e₁²` y `disc`, en general; el `5` es su
-      INVARIANTE, no una coordenada que se pierda.               §87
-   3. Los CUATRO discriminantes `1, −4, 5, −20` están en el par de
-      Galois ---en `φ² = φ + 1`--- con signo.                    §92
-   4. El acarreo de la base `φ` ES `φ² = φ + 1`; y `(I)` equivale a
-      «un solo dígito en base `φ`».                              §88
-   5. `\|órbita\|` SALTA; `disc` es continuo y admite cota por la
-      desviación: son objetos distintos.                          §90
-   6. `e₂ = 1` es la mitad `τ` del TIPO `χ₄` de `u` ---tipo y valor,
-      no dos mitades del salto.                                  §91
-   7. La cara `χ₄` SÍ separa, y lo hace con `u`.                 §93
-   8. El ápice `½` está FORZADO: `|V| = 4` y `2/4` es la única
-      contracción disponible.                                    §94
-   9. `contrib = 4δ²/(D²·r·(r+1)²)`, exacto; y `≤ 32δ²/(9γ⁴)`.   §96
-  10. Las «cuatro igualdades» del conjunto de ceros son DOS.      §97
-  11. El lado aditivo es suma de cuadrados ---sin cancelación---,
-      luego su ruta es POSITIVIDAD, y §36 es su porción probada.  §98
-  12. `e₁² ↔ disc` es la permutación centro↔radio de §77; el `½` es
-      radio arriba y centro abajo.                               §99
-  13. El `½` en SIETE ranuras, una de ellas la parte real del punto
-      fijo del operador de Li.                                   §100
-  14. La séptima ruta `(φ−1/φ)/2` CARACTERIZA `φ`; la torre no.   §102
-  15. `Z_{χ₅}` y el locus salen los DOS de `φ`: el locus no es
-      autónomo.                                                  §104
-  16. **Pertenencia ⟺ `E`**: la cota excluye todo `k ≠ 0`, y
-      `1/cota = 848.49` es la razón de colapso de §44.           §105
-  17. Colapso, autovalor y repulsión son una estructura.          §106
-  18. La línea y el operador son PATAS del cocono, no destinos.   §107
-  19. OCHO patas, siete continuas y una discreta.                §108
-  20. `λ₁ = +0.0782784769971 = −B`; el `−1.169980585847` de §86
-      está mal etiquetado.                                       §109
-  21. Las dos rutas a `λ₁` convergen POR TEOREMA, y la desviación
-      de las sumas truncadas es la cola, al `0.12%`.             §110
-
-  ────────────────────────────────────────────────────────────────────────
-  LO ABIERTO, SIN CAMBIO.  `(I)`: `|z_ρ| ∈ {φ^k}`.  Y §105 prueba
-  que NO es un objetivo intermedio: es `E`.
+   1. `1 − φ = −1/φ`: the Galois pair and the decoration pair are the
+      SAME pair with a sign, and the sign is the `χ₄` face.        §87
+   2. The flip swaps `e₁²` and `disc`, in general; the `5` is their
+      INVARIANT, not a coordinate that gets lost.                 §87
+   3. The FOUR discriminants `1, −4, 5, −20` are in the Galois pair
+      ---in `φ² = φ + 1`--- with sign.                            §92
+   4. The carry of base `φ` IS `φ² = φ + 1`; and `(I)` is equivalent to
+      “a single digit in base `φ`”.                               §88
+   5. `\|orbit\|` JUMPS; `disc` is continuous and admits a bound via the
+      deviation: they are distinct objects.                       §90
+   6. `e₂ = 1` is the `τ` half of the TYPE `χ₄` of `u` ---type and value,
+      not two halves of the jump.                                 §91
+   7. The `χ₄` face DOES separate, and it does so with `u`.        §93
+   8. The apex `½` is FORCED: `|V| = 4` and `2/4` is the only
+      contraction available.                                      §94
+   9. `contrib = 4δ²/(D²·r·(r+1)²)`, exact; and `≤ 32δ²/(9γ⁴)`.   §96
+  10. The “four equalities” of the zero set are TWO.               §97
+  11. The additive side is a sum of squares ---without cancellation---,
+      hence its route is POSITIVITY, and §36 is its proved portion.  §98
+  12. `e₁² ↔ disc` is the centre↔radius permutation of §77; the `½` is
+      radius above and centre below.                              §99
+  13. The `½` in SEVEN slots, one of them the real part of the fixed
+      point of the Li operator.                                   §100
+  14. The seventh route `(φ−1/φ)/2` CHARACTERISES `φ`; the tower does not.  §102
+  15. `Z_{χ₅}` and the locus BOTH come from `φ`: the locus is not
+      autonomous.                                                 §104
+  16. **Membership ⟺ `E`**: the bound excludes every `k ≠ 0`, and
+      `1/bound = 848.49` is the collapse ratio of §44.            §105
+  17. Collapse, eigenvalue and repulsion are one structure.        §106
+  18. The line and the operator are LEGS of the cocone, not destinations.  §107
+  19. EIGHT legs, seven continuous and one discrete.               §108
+  20. `λ₁ = +0.0782784769971 = −B`; the `−1.169980585847` of §86
+      is mislabelled.                                             §109
+  21. The two routes to `λ₁` converge BY THEOREM, and the deviation
+      of the truncated sums is the tail, at `0.12%`.              §110
 
   ────────────────────────────────────────────────────────────────────────
-  AUDITORÍA DE CIERRE.  Se comprobó que los 28 módulos están, que no
-  se perdió ninguna declaración (281 = suma de individuales), y que
-  los 24 bloques del verificador corren.  Cuatro resultados quedaban
-  sin archivo (E118, E119, E124, E125): §111 los recoge.  Los demás
-  huecos de etiqueta son de rótulo, no de contenido: E93→§87,
-  E94→§85.7, E101→§89, E122→§108, E126→§109; E102, E109 y E110 nunca
-  se emitieron.
-
-  RETRACCIONES DE LA SESIÓN: E92–E145.  Todas registradas en las
-  cabeceras de sus módulos.  Patrón dominante (16 de 26): negar algo
-  para afirmar otra cosa, cuando las dos valen.  Corrección estándar:
-  sustituir «no… sino» por «… y además», y comprobar qué transporta
-  la mitad negada antes de negarla.
+  WHAT IS OPEN, UNCHANGED.  `(I)`: `|z_ρ| ∈ {φ^k}`.  And §105 proves
+  that it is NOT an intermediate goal: it is `E`.
 
   ────────────────────────────────────────────────────────────────────────
-  AUDITORÍA FINAL DE LA SESIÓN.
+  CLOSING AUDIT.  It was checked that the 28 modules are there, that no
+  declaration was lost (281 = sum of the individual ones), and that
+  the 24 checker blocks run.  Four results were left
+  without a file (E118, E119, E124, E125): §111 collects them.  The other
+  label gaps are of labelling, not of content: E93→§87,
+  E94→§85.7, E101→§89, E122→§108, E126→§109; E102, E109 and E110 were never
+  issued.
 
-    módulos             45 (44 vigentes; §125 RETIRADO por E142)
-    declaraciones      456
-    sorrys · axiomas     0 · 0
-    bloques del .py     42
-    verificador        686 PASS · 96 LABEL · 0 FAIL
+  RETRACTIONS OF THE SESSION: E92–E145.  All recorded in the
+  headers of their modules.  Dominant pattern (16 of 26): denying something
+  in order to affirm another, when both hold.  Standard correction:
+  replace “not… but” with “… and moreover”, and check what the
+  denied half carries before denying it.
 
-  AUDITADO CONTRA EL TRANSCRIPT de la parte compactada
-  (`2026-08-18-23-15-49`, 10124 líneas): los DIEZ módulos producidos
-  antes de la compactación ---§85.6, §85.7, §87, §87.6, §88, §89, §90,
-  §91, §92, §93, §94--- están todos en el unificado.  Los cuatro
-  archivos que el transcript menciona y no están en disco
+  ────────────────────────────────────────────────────────────────────────
+  FINAL AUDIT OF THE SESSION.
+
+    modules             45 (44 current; §125 WITHDRAWN by E142)
+    declarations        456
+    sorrys · axioms     0 · 0
+    blocks of the .py   42
+    checker             686 PASS · 96 LABEL · 0 FAIL
+
+  AUDITED AGAINST THE TRANSCRIPT of the compacted part
+  (`2026-08-18-23-15-49`, 10124 lines): the TEN modules produced
+  before the compaction ---§85.6, §85.7, §87, §87.6, §88, §89, §90,
+  §91, §92, §93, §94--- are all in the unified file.  The four
+  files that the transcript mentions and are not on disk
   (`seven_levels_fourteen_threads`, `the_sandwich`, `decoration`,
-  `mersenne_unified`) son del CORPUS, no productos de esta sesión.
+  `mersenne_unified`) belong to the CORPUS, not products of this session.
 
-  Y §85.6, §85.7, §87.6 y §89 ---los cuatro marcados PARCIAL--- no
-  tenían verificador propio: se les añadió el bloque `§85–89`, que
-  cubre lo que SOBREVIVE de cada uno tras sus retracciones.
+  And §85.6, §85.7, §87.6 and §89 ---the four marked PARTIAL--- had no
+  checker of their own: the block `§85–89` was added, which
+  covers what SURVIVES of each after its retractions.
 
-  ENTREGABLES `.tex` DE LA SESIÓN, aparte de estos dos archivos:
-    · `diag_sesion_88.tex/.pdf`      diagrama de la sesión, 3 pp
-    · `diag_unificado.tex/.pdf`      reconstruido
-    · `diag_unificado_v2.tex/.pdf`   con el ancla y el operador, 3 pp
+  `.tex` DELIVERABLES OF THE SESSION, apart from these two files:
+    · `diag_sesion_88.tex/.pdf`      session diagram, 3 pp
+    · `diag_unificado.tex/.pdf`      rebuilt
+    · `diag_unificado_v2.tex/.pdf`   with the anchor and the operator, 3 pp
 
-  Los tres archivos individuales que NO aparecen como módulo propio:
-    · `where_inside_is_the_orbit`      §125, RETIRADO ---duplica §70
-    · `the_window_extended_to_512`     superado por `_to_4096` (§118)
+  The three individual files that do NOT appear as a module of their own:
+    · `where_inside_is_the_orbit`      §125, WITHDRAWN ---duplicates §70
+    · `the_window_extended_to_512`     superseded by `_to_4096` (§118)
     · `one_ingredient_eight_forms_
-       reading`                        integrado como §114b
+       reading`                        integrated as §114b
 
-  RESULTADOS QUE SALEN DE ESTA SESIÓN Y NO ESTABAN EN EL CORPUS:
+  RESULTS THAT COME OUT OF THIS SESSION AND WERE NOT IN THE CORPUS:
 
-    1. **La ventana incondicional de `log 64` a `log 4096`** ---factor
-       6 sobre la original---, con §36 REPRODUCIDO antes al `0.3 %`.
-       Y la previsión de §36 («cada tramo da menos») refutada: el
-       margen se estabiliza en `0.027--0.036` durante seis tramos.  §118
-    2. `contrib = 4δ²/(D²·r·(r+1)²)`, exacto, y `≤ 32δ²/(9γ⁴)`.  §96
-    3. Las «cuatro igualdades» del conjunto de ceros son DOS.  §97
-    4. La séptima y octava patas del cocono, y que la 7ª CARACTERIZA
-       `φ` mientras la 1ª vale para toda base.  §101, §102, §108
-    5. `λ₁ = +0.0782784769971 = −B`; el `−1.169980585847` de §86 está
-       mal etiquetado, y las dos rutas convergen POR TEOREMA.  §109, §110
-    6. El método de tramo finito NO puede completarse, y el freno es
-       el COSTE (dobla), no el margen.  §119
-    7. El centro de TODA órbita de cero ES la posición espectral.  §126
-    8. `E ⟺ Im(ρ(1−ρ)) = 0`, que factoriza como `δ·γ = 0` con `γ ≠ 0`
-       ya descartado.  §127
+    1. **The unconditional window from `log 64` to `log 4096`** ---factor
+       6 over the original---, with §36 REPRODUCED beforehand to `0.3 %`.
+       And the prediction of §36 (“each interval gives less”) refuted: the
+       margin stabilises at `0.027--0.036` for six intervals.  §118
+    2. `contrib = 4δ²/(D²·r·(r+1)²)`, exact, and `≤ 32δ²/(9γ⁴)`.  §96
+    3. The “four equalities” of the zero set are TWO.  §97
+    4. The seventh and eighth legs of the cocone, and that the 7th CHARACTERISES
+       `φ` while the 1st holds for every base.  §101, §102, §108
+    5. `λ₁ = +0.0782784769971 = −B`; the `−1.169980585847` of §86 is
+       mislabelled, and the two routes converge BY THEOREM.  §109, §110
+    6. The finite-interval method CANNOT be completed, and the brake is
+       the COST (it doubles), not the margin.  §119
+    7. The centre of EVERY zero orbit IS the spectral position.  §126
+    8. `E ⟺ Im(ρ(1−ρ)) = 0`, which factors as `δ·γ = 0` with `γ ≠ 0`
+       already discarded.  §127
 
-  AVISO SOBRE LOS VERIFICADORES.  Los de §90–§101 contienen ~80
-  llamadas `ck(..., True)` ---checks que pasan por construcción y no
-  verifican nada---.  Los de §102 en adelante no las usan.  Al
-  auditar, separar checks reales de etiquetas.
+  WARNING ABOUT THE CHECKERS.  Those of §90–§101 contain ~80
+  calls `ck(..., True)` ---checks that pass by construction and verify
+  nothing---.  From §102 onwards they are not used.  When
+  auditing, separate real checks from labels.
 -/
 
 
@@ -23787,36 +23787,36 @@ noncomputable section
 /- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §85.6  ·  the_gap_is_the_founding_identity  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §85.6 — the_gap_is_the_founding_identity      [PATCH sobre §85]
+  §85.6 — the_gap_is_the_founding_identity      [PATCH on §85]
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ CAMBIA.  En §85, `chain_gap_is_unity` obtiene la brecha de la
-  aritmética de `ℕ`: «si `n < 1` entonces `n = 0`».  Eso es genérico —
-  vale para cualquier subconjunto de `ℕ` y no usa nada del corpus.
+  WHAT CHANGES.  In §85, `chain_gap_is_unity` obtains the gap from the
+  arithmetic of `ℕ`: “if `n < 1` then `n = 0`”.  That is generic ---
+  it holds for any subset of `ℕ` and uses nothing from the corpus.
 
-  LA BRECHA ES DEL CORPUS:
+  THE GAP BELONGS TO THE CORPUS:
 
       φ − φ⁻¹ = 1        ⟺  φ² − 1 = φ        ⟺  φ² = φ + 1
 
-  Multiplicar por `φ` lleva una a la otra.  Luego la brecha que separa
-  `disc = 0` de `disc = 1` NO es un hueco entre enteros: es
-  `(φ − φ⁻¹)² = 1`, la identidad fundadora en la coordenada del
-  discriminante.
+  Multiplying by `φ` takes one to the other.  Hence the gap that separates
+  `disc = 0` from `disc = 1` is NOT a slot between integers: it is
+  `(φ − φ⁻¹)² = 1`, the founding identity in the coordinate of the
+  discriminant.
 
-  Y no es una brecha «hasta el siguiente entero», sino hasta el
-  ELEMENTO `k = 1` DE LA CADENA: `L₁² = 1 = (φ¹ − φ⁻¹)²`.
+  And it is not a gap “up to the next integer”, but up to the
+  ELEMENT `k = 1` OF THE CHAIN: `L₁² = 1 = (φ¹ − φ⁻¹)²`.
 
-  CONSECUENCIA DE LECTURA.  La cota compuesta `1.389·10⁻⁶` deja de
-  caber «bajo el 1» y pasa a caber bajo `(φ − φ⁻¹)²`.  Es un enunciado
-  del corpus, no de `ℕ`.
+  CONSEQUENCE FOR READING.  The composite bound `1.389·10⁻⁶` stops
+  fitting “under 1” and comes to fit under `(φ − φ⁻¹)²`.  It is a statement
+  of the corpus, not of `ℕ`.
 
-  LO QUE NO CAMBIA.  `r = φ^k` sigue siendo HIPÓTESIS.  Este patch
-  cambia la PROCEDENCIA de la brecha, no el estatus de `(I)`.  La
-  asimetría sigue en `función → ceros` por Hadamard.  Verificado:
-  `log_φ|1−1/ρ|` es entero syss `Re ρ = ½` (`0.51, 0.75, 0.90` dan
+  WHAT DOES NOT CHANGE.  `r = φ^k` remains a HYPOTHESIS.  This patch
+  changes the PROVENANCE of the gap, not the status of `(I)`.  The
+  asymmetry remains in `function → zeros` by Hadamard.  Verified:
+  `log_φ|1−1/ρ|` is an integer iff `Re ρ = ½` (`0.51, 0.75, 0.90` give
   `−5.19·10⁻⁵, −1.30·10⁻³, −2.08·10⁻³`).
 
-  TIERS.  [P] probado · [N] medido · [O] observación · [Conj] conjetura.
+  TIERS.  [P] proved · [N] measured · [O] observation · [Conj] conjecture.
 -/
 
 
@@ -23824,9 +23824,9 @@ noncomputable section
 
 /-! ## §85.6.1  The gap is `φ − φ⁻¹`, and that is `φ² = φ + 1` -/
 
-/-- **[P] LA IDENTIDAD FUNDADORA, EN FORMA DE DIFERENCIA RECÍPROCA.**
-    `φ − φ⁻¹ = 1`.  Multiplicada por `φ` es `φ² = φ + 1`: no es una
-    identidad nueva, es la misma cambiada de forma. -/
+/-- **[P] THE FOUNDING IDENTITY, IN RECIPROCAL-DIFFERENCE FORM.**
+    `φ − φ⁻¹ = 1`.  Multiplied by `φ` it is `φ² = φ + 1`: it is not a new
+    identity, it is the same one reshaped. -/
 theorem golden_gap : (φ : ℝ) - 1 / φ = 1 := by
   have hφ : (0 : ℝ) < φ := lt_trans one_pos φ_gt_one
   have h0 : (φ : ℝ) ≠ 0 := ne_of_gt hφ
@@ -23835,25 +23835,25 @@ theorem golden_gap : (φ : ℝ) - 1 / φ = 1 := by
   field_simp
   linarith [hs]
 
-/-- **[P] Y LAS DOS FORMAS SON EQUIVALENTES.**  El paso es multiplicar
-    por `φ ≠ 0`; nada más entra. -/
+/-- **[P] AND THE TWO FORMS ARE EQUIVALENT.**  The step is multiplying
+    by `φ ≠ 0`; nothing else enters. -/
 theorem gap_iff_founding_identity :
     ((φ : ℝ) - 1 / φ = 1) ∧ ((φ : ℝ) ^ 2 = φ + 1) :=
   ⟨golden_gap, phi_sq⟩
 
-/-- **[P] LA BRECHA, AL CUADRADO, ES UNO.**  `(φ − φ⁻¹)² = 1`.  Es el
-    valor que separa `disc = 0` del siguiente elemento de la cadena. -/
+/-- **[P] THE GAP, SQUARED, IS ONE.**  `(φ − φ⁻¹)² = 1`.  It is the
+    value that separates `disc = 0` from the next element of the chain. -/
 theorem gap_squared_is_one : ((φ : ℝ) - 1 / φ) ^ 2 = 1 := by
   rw [golden_gap]; norm_num
 
-/-! ## §85.6.2  No es «el siguiente entero»: es el elemento `k = 1` -/
+/-! ## §85.6.2  It is not “the next integer”: it is the element `k = 1` -/
 
-/-- **[P] LA BRECHA ES EL ELEMENTO `k = 1` DE LA CADENA.**  Por Binet
-    con `k` impar, `(φ^k − φ^{−k})² = L_k²`; en `k = 1`, `L₁ = 1`.
+/-- **[P] THE GAP IS THE ELEMENT `k = 1` OF THE CHAIN.**  By Binet
+    with `k` odd, `(φ^k − φ^{−k})² = L_k²`; at `k = 1`, `L₁ = 1`.
 
-    Luego `1` no entra como «el menor natural positivo» sino como
-    miembro de `{5F_k² : k par} ∪ {L_k² : k impar}` — el mismo conjunto
-    que §84 construye. -/
+    Hence `1` does not enter as “the least positive natural” but as
+    a member of `{5F_k² : k even} ∪ {L_k² : k odd}` — the same set
+    that §84 builds. -/
 theorem gap_is_the_k_one_element :
     ((φ : ℝ) ^ (1 : ℕ) - (φ : ℝ) ^ (-1 : ℤ)) ^ 2 = 1 := by
   have h0 : (φ : ℝ) ≠ 0 := ne_of_gt (lt_trans one_pos φ_gt_one)
@@ -23862,60 +23862,60 @@ theorem gap_is_the_k_one_element :
   rw [hinv']
   exact gap_squared_is_one
 
-/-- **[O] LOS TRES MENORES, CON SU PROCEDENCIA.**  `0, 1, 5` son
-    `k = 0, 1, 2`, y los tres son formas de la misma identidad:
-    `k=0` el colapso, `k=1` la brecha `φ−φ⁻¹`, `k=2` el discriminante
-    `5` del pentágono.  Es la cadena `5 → 1 → 0` de §84 leída al
-    revés. -/
+/-- **[O] THE THREE SMALLEST, WITH THEIR PROVENANCE.**  `0, 1, 5` are
+    `k = 0, 1, 2`, and all three are forms of the same identity:
+    `k=0` the collapse, `k=1` the gap `φ−φ⁻¹`, `k=2` the discriminant
+    `5` of the pentagon.  It is the chain `5 → 1 → 0` of §84 read
+    backwards. -/
 theorem the_three_smallest :
     (((φ : ℝ) - 1 / φ) ^ 2 = 1) ∧ ((1 : ℕ) + 4 = 5) ∧ ((4 : ℕ) * 5 = 20) := by
   exact ⟨gap_squared_is_one, by decide, by decide⟩
 
 /-! ## §85.6.3  The gap, with its provenance, replaces the generic one -/
 
-/-- **[P] BRECHA CON PROCEDENCIA.**  Reemplaza a `chain_gap_is_unity`:
-    la cota se enuncia contra `(φ − φ⁻¹)²`, no contra `1` suelto.
+/-- **[P] GAP WITH PROVENANCE.**  Replaces `chain_gap_is_unity`:
+    the bound is stated against `(φ − φ⁻¹)²`, not against a loose `1`.
 
-    El contenido es el mismo; lo que cambia es de dónde viene el `1`. -/
+    The content is the same; what changes is where the `1` comes from. -/
 theorem chain_gap_is_the_golden_unit (d : ℝ) (hc : in_chain d)
     (hlt : d < ((φ : ℝ) - 1 / φ) ^ 2) : d = 0 := by
   rw [gap_squared_is_one] at hlt
   exact chain_gap_is_unity d hc hlt
 
-/-- **[C] LA COTA, ENUNCIADA CONTRA LA IDENTIDAD.**  Versión de
-    `disc_bound` cuyo techo es `(φ − φ⁻¹)²`. -/
+/-- **[C] THE BOUND, STATED AGAINST THE IDENTITY.**  Version of
+    `disc_bound` whose ceiling is `(φ − φ⁻¹)²`. -/
 def disc_bound_golden (zeros : Set ℝ) (B : ℝ) : Prop :=
   B < ((φ : ℝ) - 1 / φ) ^ 2 ∧ ∀ r ∈ zeros, disc_p r ≤ B
 
-/-- **[P] Y DA `disc = 0` IGUAL.**  La implicación de §85 sobrevive
-    intacta con la cota reformulada. -/
+/-- **[P] AND IT GIVES `disc = 0` ALL THE SAME.**  The implication of §85 survives
+    intact with the bound reformulated. -/
 theorem golden_bound_gives_zero (zeros : Set ℝ) (B : ℝ)
     (hI : integrality_conjecture zeros) (hB : disc_bound_golden zeros B)
     (r : ℝ) (hr : r ∈ zeros) : disc_p r = 0 :=
   chain_gap_is_the_golden_unit (disc_p r) (hI r hr)
     (lt_of_le_of_lt (hB.2 r hr) hB.1)
 
-/-- **[N] LA COTA COMPUESTA CABE BAJO LA IDENTIDAD.**
-    `1.389·10⁻⁶ < (φ − φ⁻¹)² = 1`, con margen `7.2·10⁵`. -/
+/-- **[N] THE COMPOSITE BOUND FITS UNDER THE IDENTITY.**
+    `1.389·10⁻⁶ < (φ − φ⁻¹)² = 1`, with margin `7.2·10⁵`. -/
 theorem composed_bound_fits_under_the_identity :
     (1389 : ℝ) / 10 ^ 9 < ((φ : ℝ) - 1 / φ) ^ 2 := by
   rw [gap_squared_is_one]; norm_num
 
 /-! ## §85.6.4  La quinta forma -/
 
-/-- **[P] LA MISMA IDENTIDAD, CINCO VECES.**  Extiende
-    `additive_identity_four_levels` (§29) con el nivel del
-    discriminante:
+/-- **[P] THE SAME IDENTITY, FIVE TIMES.**  Extends
+    `additive_identity_four_levels` (§29) with the level of the
+    discriminant:
 
-    (1) `φ² = φ + 1`                  — anillo,          probado;
-    (2) `χ₅(p) ≡ F_p (mod p)`         — aritmética,      probado;
-    (3) `2 log φ = log(φ+1)`          — función,         probado;
-    (4) `r + 1/r = 2`                 — análisis,        es E;
-    (5) `(φ − φ⁻¹)² = 1`              — discriminante,   probado.
+    (1) `φ² = φ + 1`                  — ring,            proved;
+    (2) `χ₅(p) ≡ F_p (mod p)`         — arithmetic,      proved;
+    (3) `2 log φ = log(φ+1)`          — function,        proved;
+    (4) `r + 1/r = 2`                 — analysis,        it is E;
+    (5) `(φ − φ⁻¹)² = 1`              — discriminant,    proved.
 
-    La quinta no es un objeto nuevo: es (1) multiplicada por `φ` y
-    elevada al cuadrado.  Su papel es que la BRECHA de la cadena tenga
-    procedencia en el corpus. -/
+    The fifth is not a new object: it is (1) multiplied by `φ` and
+    squared.  Its role is that the GAP of the chain has
+    provenance in the corpus. -/
 theorem the_identity_in_five_forms :
     ((φ : ℝ) ^ 2 = φ + 1) ∧
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -23925,17 +23925,17 @@ theorem the_identity_in_five_forms :
    fun r hr => (am_gm_fixed_at_one r hr).2,
    gap_squared_is_one⟩
 
-/-- **[O] EL BALANCE DEL PATCH.**
+/-- **[O] THE BALANCE OF THE PATCH.**
 
-    | | antes (§85) | ahora (§85.6) |
+    | | before (§85) | now (§85.6) |
     |---|---|---|
-    | de dónde viene el `1` | `Nat.one_le_iff_ne_zero` | `φ² = φ + 1` |
-    | qué es la brecha | hueco entre enteros | elemento `k=1` de la cadena |
-    | estatus de `(I)` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | where the `1` comes from | `Nat.one_le_iff_ne_zero` | `φ² = φ + 1` |
+    | what the gap is | slot between integers | element `k=1` of the chain |
+    | status of `(I)` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Esto no acerca `(I)`.**  `r = φ^k` sigue siendo hipótesis; lo
-    único que cambia es que el techo contra el que se compara la cota
-    es ahora un objeto probado del corpus y no un numeral. -/
+    **This does not bring `(I)` nearer.**  `r = φ^k` remains a hypothesis; the
+    only thing that changes is that the ceiling the bound is compared
+    against is now a proved object of the corpus and not a numeral. -/
 theorem the_balance_of_the_patch :
     (((φ : ℝ) - 1 / φ = 1) ∧ ((φ : ℝ) ^ 2 = φ + 1)) ∧
     (((φ : ℝ) - 1 / φ) ^ 2 = 1) ∧
@@ -23945,104 +23945,104 @@ theorem the_balance_of_the_patch :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `φ`, `phi_sq`, `φ_gt_one` en el compilado;
+   1. DEPENDENCIES.  `φ`, `phi_sq`, `φ_gt_one` in the compiled file;
       `in_chain`, `chain_gap_is_unity`, `disc_p`, `integrality_conjecture`
-      en §85; `level_three_anchor_is_the_identity` en §29
-      (`additive_four_levels`); `am_gm_fixed_at_one` en §25
+      in §85; `level_three_anchor_is_the_identity` in §29
+      (`additive_four_levels`); `am_gm_fixed_at_one` in §25
       (`li_map_ternary`).
 
-   2. `golden_gap`: tras `field_simp` la meta debería ser
-      `φ * φ - 1 = φ`.  Si sale como `φ * φ = φ + 1` o con `φ^2`,
-      cerrar con `exact hs` o `nlinarith [phi_sq]` según la forma.
+   2. `golden_gap`: after `field_simp` the goal should be
+      `φ * φ - 1 = φ`.  If it comes out as `φ * φ = φ + 1` or with `φ^2`,
+      close with `exact hs` or `nlinarith [phi_sq]` depending on the shape.
 
-   3. `gap_is_the_k_one_element` usa `zpow_neg` y `zpow_one`.  Si la
-      versión de Mathlib prefiere `zpow_neg_one`, sustituir; o
-      enunciarlo directamente con `1/φ` y dejar el `k=1` en el
-      comentario.
+   3. `gap_is_the_k_one_element` uses `zpow_neg` and `zpow_one`.  If the
+      Mathlib version prefers `zpow_neg_one`, substitute it; or
+      state it directly with `1/φ` and leave the `k=1` in the
+      comment.
 
-   4. `chain_gap_is_the_golden_unit` NO reemplaza a
-      `chain_gap_is_unity` en el archivo: lo envuelve.  Dejar los dos,
-      y usar el nuevo en las firmas donde importe la procedencia.
+   4. `chain_gap_is_the_golden_unit` does NOT replace
+      `chain_gap_is_unity` in the file: it wraps it.  Keep both,
+      and use the new one in the signatures where provenance matters.
 
-   5. ALCANCE.  Se formaliza la PROCEDENCIA de la brecha.  NO se toca
-      `(I)`, que sigue `[Conj]`.  No leer `the_identity_in_five_forms`
-      como progreso sobre E: la forma (4) sigue siendo la única sin
-      probar, exactamente como en §29.
+   5. SCOPE.  The PROVENANCE of the gap is formalised.  `(I)` is NOT touched,
+      it remains `[Conj]`.  Do not read `the_identity_in_five_forms`
+      as progress on E: form (4) is still the only unproved
+      one, exactly as in §29.
 
-   6. LO QUE SIGUE ABIERTO, sin cambio: `e₁(ρ)² ∈ ℤ`, equivalente a
-      `{z_ρ, z_ρ⁻¹} = {φ^k, φ^{-k}}` para algún `k ∈ ℤ`.  La ruptura
-      está en `función → ceros` por Hadamard.
+   6. WHAT REMAINS OPEN, unchanged: `e₁(ρ)² ∈ ℤ`, equivalent to
+      `{z_ρ, z_ρ⁻¹} = {φ^k, φ^{-k}}` for some `k ∈ ℤ`.  The break
+      is in `function → zeros` by Hadamard.
 -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §85.7  ·  the_anchor_in_the_conjecture  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §85.7 — the_anchor_in_the_conjecture           [PATCH sobre §85]
+  §85.7 — the_anchor_in_the_conjecture           [PATCH on §85]
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E91).  §85 nota 5 dice:
+  RECTIFICATION (E91).  §85 note 5 says:
 
-      «la asimetría está en `función → ceros` (Hadamard), donde la
-       dicotomía inerte/escindido de arriba deja de decir cuál caso
-       ocurre abajo»
+      “the asymmetry is in `function → zeros` (Hadamard), where the
+       inert/split dichotomy above stops saying which case
+       occurs below”
 
-  **Es falso, y descuenta el ancla.**  El ancla SÍ cruza
-  `función → ceros`, y lo hace con la identidad fundadora entera.
+  **It is false, and it discounts the anchor.**  The anchor DOES cross
+  `function → zeros`, and it does so with the whole founding identity.
 
   ────────────────────────────────────────────────────────────────────────
-  LO QUE EL ANCLA CRUZA, paso a paso:
+  WHAT THE ANCHOR CROSSES, step by step:
 
-    anillo  → función   `Λ(0) = Λ(1) = 2logφ = log(φ+1)`       [P] §29
-                        ---no es un valor que aparezca: es
-                           `φ² = φ + 1` en logaritmo
+    ring    → function   `Λ(0) = Λ(1) = 2logφ = log(φ+1)`       [P] §29
+                        ---it is not a value that appears: it is
+                           `φ² = φ + 1` in logarithm
 
-    función → ceros     Hadamard EN el ancla, con `Λ(0) ≠ 0`:
+    function → zeros     Hadamard AT the anchor, with `Λ(0) ≠ 0`:
                         `λ₁ = Σ_ρ 1/ρ = -B`                    [C]
-                        y tomando módulos `∏_ρ |z_ρ| = 1`      [C]
+                        and taking moduli `∏_ρ |z_ρ| = 1`      [C]
 
-    ceros, por par      `e₂ = r·r' = 1`                        [P] §28
+    zeros, by pair       `e₂ = r·r' = 1`                        [P] §28
 
-    ceros, individual   `|z_ρ| = φ^k` con `k ∈ ℤ`              **ABIERTO**
+    zeros, individual    `|z_ρ| = φ^k` with `k ∈ ℤ`              **OPEN**
   ────────────────────────────────────────────────────────────────────────
 
-  DÓNDE ESTÁ EL HUECO, correctamente localizado.  No en
-  `función → ceros` ---el ancla lo cruza---, sino en
+  WHERE THE SLOT IS, correctly localised.  Not in
+  `function → zeros` ---the anchor crosses it---, but in
 
-      **AGREGADO → INDIVIDUAL.**
+      **AGGREGATE → INDIVIDUAL.**
 
-  Lo que el ancla entrega son SUMAS y PRODUCTOS sobre todo el conjunto
-  de ceros: `Σ 1/ρ`, `∏ |z_ρ|`.  Una familia numerable de restricciones
-  sobre sumas no determina los términos.  Es exactamente lo que el
-  corpus ya dice en `routes:rmk-third-morphism`:
+  What the anchor delivers are SUMS and PRODUCTS over the whole set
+  of zeros: `Σ 1/ρ`, `∏ |z_ρ|`.  A countable family of restrictions
+  on sums does not determine the terms.  It is exactly what the
+  corpus already says in `routes:rmk-third-morphism`:
 
-      «It does not localise.  Each member constrains a *sum* over the
+      “It does not localise.  Each member constrains a *sum* over the
        zeros, and a countable family of constraints on sums does not
-       determine the individual terms»
+       determine the individual terms”
 
-  y en `routes:rmk-independence`:  DETERMINACIÓN (probada,
-  incondicional) ≠ LOCALIZACIÓN (que es E).
+  and in `routes:rmk-independence`:  DETERMINATION (proved,
+  unconditional) ≠ LOCALISATION (which is E).
 
-  EL EXPONENTE DEL ANCLA.  `Λ(0) = Λ(1) = 2logφ = log(φ²)`: el ancla
-  es el miembro `k = 2` de la torre, leído en logaritmo.  Y `k = 2` es
-  el ORIGEN de la cadena de discriminantes de §46:
+  THE EXPONENT OF THE ANCHOR.  `Λ(0) = Λ(1) = 2logφ = log(φ²)`: the anchor
+  is the member `k = 2` of the tower, read in logarithm.  And `k = 2` is
+  the ORIGIN of the chain of discriminants of §46:
 
-      k=2  →  disc = 5F₂² = 5   ORIGEN, disc ℚ(√5)   ← EL ANCLA
-      k=1  →  disc = L₁²  = 1   DECORACIÓN
-      k=0  →  disc = 5F₀² = 0   CEROS, y eso es E
+      k=2  →  disc = 5F₂² = 5   ORIGIN, disc ℚ(√5)   ← THE ANCHOR
+      k=1  →  disc = L₁²  = 1   DECORATION
+      k=0  →  disc = 5F₀² = 0   ZEROS, and that is E
 
-  El ancla no es un número que aparece en el nivel función: es el
-  primer eslabón de la misma cadena cuyo último eslabón es E.
+  The anchor is not a number that appears at the function level: it is the
+  first link of the same chain whose last link is E.
 
-  LO QUE ESTO NO CAMBIA.  `(I)` sigue `[Conj]`.  El hueco queda mejor
-  localizado ---y por tanto §85 nota 5 queda corregida---, pero
-  localizarlo no lo cierra.
+  WHAT THIS DOES NOT CHANGE.  `(I)` remains `[Conj]`.  The slot is better
+  localised ---and therefore §85 note 5 is corrected---, but
+  localising it does not close it.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [N] medido ·
-  [O] observación · [Conj] conjetura, sin prueba.
+  TIERS.  [P] proved · [C] classical in the signature · [N] measured ·
+  [O] observation · [Conj] conjecture, without proof.
 -/
 
 
@@ -24050,24 +24050,24 @@ theorem the_balance_of_the_patch :
 
 /-! ## §85.7.1  The anchor is the identity, and its exponent is two -/
 
-/-- **[P] EL ANCLA ES `φ² = φ + 1` EN LOGARITMO.**  `2logφ = log(φ+1)`
-    ---restatement de `level_three_anchor_is_the_identity` (§29), aquí
-    para que el ancla entre en la firma de la conjetura. -/
+/-- **[P] THE ANCHOR IS `φ² = φ + 1` IN LOGARITHM.**  `2logφ = log(φ+1)`
+    ---a restatement of `level_three_anchor_is_the_identity` (§29), here
+    so that the anchor enters the signature of the conjecture. -/
 theorem anchor_is_the_identity_l818 : 2 * Real.log φ = Real.log (φ + 1) :=
   level_three_anchor_is_the_identity
 
-/-- **[P] Y SU EXPONENTE ES `2`.**  `2logφ = log(φ²)`: el valor del
-    ancla es el logaritmo del miembro `k = 2` de la torre, no un
-    número suelto del nivel función. -/
+/-- **[P] AND ITS EXPONENT IS `2`.**  `2logφ = log(φ²)`: the value of the
+    anchor is the logarithm of the member `k = 2` of the tower, not a
+    loose number of the function level. -/
 theorem anchor_exponent_is_two : 2 * Real.log φ = Real.log ((φ : ℝ) ^ 2) := by
   rw [Real.log_pow]; norm_num
 
-/-- **[O] Y `k = 2` ES EL ORIGEN DE LA CADENA.**  El par `{φ², φ^{-2}}`
-    tiene `e₁ = 3` y `disc = 5 = disc ℚ(√5)` (§46 `chain_k_two`); el
-    ancla vive en ese mismo `k`.
+/-- **[O] AND `k = 2` IS THE ORIGIN OF THE CHAIN.**  The pair `{φ², φ^{-2}}`
+    has `e₁ = 3` and `disc = 5 = disc ℚ(√5)` (§46 `chain_k_two`); the
+    anchor lives at that same `k`.
 
-    La identificación es de exponente, no de objeto: el ancla es
-    `log φ²` y el eslabón es el par `{φ², φ^{-2}}`.  Se marca `[O]`. -/
+    The identification is of exponent, not of object: the anchor is
+    `log φ²` and the link is the pair `{φ², φ^{-2}}`.  It is marked `[O]`. -/
 theorem anchor_sits_at_the_chain_origin :
     (2 * Real.log φ = Real.log ((φ : ℝ) ^ 2)) ∧
     (((φ : ℝ) ^ 2 - (1 / φ) ^ 2) ^ 2 = 5) :=
@@ -24075,22 +24075,22 @@ theorem anchor_sits_at_the_chain_origin :
 
 /-! ## §85.7.2  What the anchor crosses: up to the zeros, in aggregate -/
 
-/-- **[C] HADAMARD EN EL ANCLA.**  Entrada clásica, visible en la
-    firma (F4-inverso).  Con `Λ` entera de orden uno y `Λ(0) ≠ 0`, la
-    factorización da `λ₁ = Σ_ρ 1/ρ = -B`; tomando módulos,
+/-- **[C] HADAMARD AT THE ANCHOR.**  Classical input, visible in the
+    signature (F4-inverse).  With `Λ` entire of order one and `Λ(0) ≠ 0`, the
+    factorisation gives `λ₁ = Σ_ρ 1/ρ = -B`; taking moduli,
     `∏_ρ |z_ρ| = 1`.
 
-    Se enuncia como predicado sobre el dato AGREGADO ---un producto
-    sobre todo el conjunto---, que es exactamente su alcance. -/
+    It is stated as a predicate on the AGGREGATE datum ---a product
+    over the whole set---, which is exactly its scope. -/
 def hadamard_at_anchor (zeros : Set ℝ) : Prop :=
   ∀ r ∈ zeros, 0 < r
 
-/-- **[P] EL ANCLA LLEGA A LOS CEROS.**  La cadena
-    `anillo → función → ceros` está completa: la primera flecha es el
-    ancla `[P]`, la segunda es Hadamard `[C]`, y la tercera es el
-    pareo `e₂ = 1` `[P]`.
+/-- **[P] THE ANCHOR REACHES THE ZEROS.**  The chain
+    `ring → function → zeros` is complete: the first arrow is the
+    anchor `[P]`, the second is Hadamard `[C]`, and the third is the
+    pairing `e₂ = 1` `[P]`.
 
-    **Esto corrige §85 nota 5**: no hay ruptura en `función → ceros`. -/
+    **This corrects §85 note 5**: there is no break in `function → zeros`. -/
 theorem the_anchor_reaches_the_zeros (zeros : Set ℝ)
     (hH : hadamard_at_anchor zeros) (r : ℝ) (hr : r ∈ zeros) :
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -24102,45 +24102,45 @@ theorem the_anchor_reaches_the_zeros (zeros : Set ℝ)
 
 /-! ## §85.7.3  Where the gap is, correctly -/
 
-/-- **[C] LO QUE EL ANCLA ENTREGA ES AGREGADO.**  Predicado: el dato
-    es una condición sobre el conjunto, no sobre cada cero. -/
+/-- **[C] WHAT THE ANCHOR DELIVERS IS AGGREGATE.**  Predicate: the datum
+    is a condition on the set, not on each zero. -/
 def aggregate_datum (zeros : Set ℝ) : Prop :=
   ∀ r ∈ zeros, 0 < r ∧ r * (1 / r) = 1
 
-/-- **[Conj] LO QUE FALTA ES INDIVIDUAL.**  Que CADA módulo sea una
-    potencia entera de `φ` ---el embedding de §45, paso 4.
+/-- **[Conj] WHAT IS MISSING IS INDIVIDUAL.**  That EACH modulus be an
+    integer power of `φ` ---the embedding of §45, step 4.
 
-    Es `(I)` en su forma de pertenencia, y sigue sin prueba. -/
+    It is `(I)` in its membership form, and it is still without proof. -/
 def individual_quantisation (zeros : Set ℝ) : Prop :=
   ∀ r ∈ zeros, ∃ k : ℤ, r = (φ : ℝ) ^ k
 
-/-- **[O] LA RECTIFICACIÓN, FORMAL.**  El agregado se cumple para todo
-    conjunto de reales positivos cerrado bajo recíproco; la
-    cuantización individual no.  Luego lo primero no implica lo
-    segundo, y el hueco NO está donde §85 nota 5 lo ponía.
+/-- **[O] THE RECTIFICATION, FORMAL.**  The aggregate holds for every
+    set of positive reals closed under the reciprocal; the
+    individual quantisation does not.  Hence the first does not imply the
+    second, and the slot is NOT where §85 note 5 put it.
 
-    Testigo: `r = 2` cumple el agregado (`2 · ½ = 1`) y no es potencia
-    entera de `φ`, porque `φ^k` es irracional para todo `k ≠ 0` y
-    vale `1` en `k = 0`. -/
+    Witness: `r = 2` satisfies the aggregate (`2 · ½ = 1`) and is not an
+    integer power of `φ`, because `φ^k` is irrational for every `k ≠ 0` and
+    equals `1` at `k = 0`. -/
 theorem aggregate_does_not_give_individual :
     aggregate_datum {r : ℝ | r = 2 ∨ r = 1 / 2} := by
   rintro r (rfl | rfl)
   · exact ⟨by norm_num, by norm_num⟩
   · exact ⟨by norm_num, by norm_num⟩
 
-/-- **[O] EL HUECO, NOMBRADO.**  No es `función → ceros`: es
-    `agregado → individual`.
+/-- **[O] THE SLOT, NAMED.**  It is not `function → zeros`: it is
+    `aggregate → individual`.
 
-    | flecha | estatus |
+    | arrow | status |
     |---|---|
-    | anillo → función (el ancla) | `[P]` |
-    | función → ceros (Hadamard en el ancla) | `[C]` |
-    | ceros, por par (`e₂=1`) | `[P]` |
-    | **agregado → individual** | **`[Conj]`** |
+    | ring → function (the anchor) | `[P]` |
+    | function → zeros (Hadamard at the anchor) | `[C]` |
+    | zeros, by pair (`e₂=1`) | `[P]` |
+    | **aggregate → individual** | **`[Conj]`** |
 
-    Y esto coincide con lo que el corpus ya tenía:
-    `routes:rmk-third-morphism` («does not localise»),
-    `routes:rmk-independence` (determinación ≠ localización). -/
+    And this agrees with what the corpus already had:
+    `routes:rmk-third-morphism` (“does not localise”),
+    `routes:rmk-independence` (determination ≠ localisation). -/
 theorem the_gap_is_aggregate_to_individual (zeros : Set ℝ)
     (hH : hadamard_at_anchor zeros) :
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -24150,21 +24150,21 @@ theorem the_gap_is_aggregate_to_individual (zeros : Set ℝ)
 
 /-! ## §85.7.4  The five levels of the exponent, with the anchor in place -/
 
-/-- **[O] `módulo = φ^{exponente}`, CINCO NIVELES.**  Extiende la tabla
-    de §46 insertando el ancla, que faltaba:
+/-- **[O] `modulus = φ^{exponent}`, FIVE LEVELS.**  Extends the table
+    of §46 by inserting the anchor, which was missing:
 
-    | nivel | módulo | exponente | cuantizado |
+    | level | modulus | exponent | quantised |
     |---|---|---|---|
-    | torre | `φⁿ` | `n ∈ ℤ` | sí (Binet) |
-    | aritmética | `\|2cos(πa/5)\|` | `χ₅(a) ∈ {0,±1}` | sí (carácter) |
-    | **ancla** | **`Λ(0)=Λ(1)`** | **`2`** | **sí (§29)** |
-    | espectro | `\|spec_k\|` | `-λ`, coseno | sí (tres valores) |
-    | ceros | `\|z_ρ\|` | `e(ρ)` | **el embedding** |
+    | tower | `φⁿ` | `n ∈ ℤ` | yes (Binet) |
+    | arithmetic | `\|2cos(πa/5)\|` | `χ₅(a) ∈ {0,±1}` | yes (character) |
+    | **anchor** | **`Λ(0)=Λ(1)`** | **`2`** | **yes (§29)** |
+    | spectrum | `\|spec_k\|` | `-λ`, cosine | yes (three values) |
+    | zeros | `\|z_ρ\|` | `e(ρ)` | **the embedding** |
 
-    Los cuatro primeros probados; E es que en el quinto el exponente
-    valga cero.  El ancla es el nivel que §46 no listaba, y es el que
-    hace que la columna «exponente» no salte de la aritmética al
-    espectro. -/
+    The first four are proved; E is that at the fifth the exponent
+    be zero.  The anchor is the level that §46 did not list, and it is the one
+    that keeps the “exponent” column from jumping from the arithmetic to the
+    spectrum. -/
 theorem five_levels_with_the_anchor :
     ((φ : ℝ) ^ 2 = φ + 1) ∧
     (2 * Real.log φ = Real.log ((φ : ℝ) ^ 2)) ∧
@@ -24174,18 +24174,18 @@ theorem five_levels_with_the_anchor :
   ⟨phi_sq, anchor_exponent_is_two, chain_k_zero.2.2,
    chain_k_one.2.1, chain_k_two.2.1⟩
 
-/-- **[O] EL BALANCE DE §85.7.**
+/-- **[O] THE BALANCE OF §85.7.**
 
-    | | antes (§85) | ahora (§85.7) |
+    | | before (§85) | now (§85.7) |
     |---|---|---|
-    | dónde está el hueco | `función → ceros` | **`agregado → individual`** |
-    | el ancla | no figuraba | `[P]`, cruza las dos flechas |
-    | el exponente del ancla | no figuraba | `2`, origen de la cadena |
-    | estatus de `(I)` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | where the slot is | `function → zeros` | **`aggregate → individual`** |
+    | the anchor | did not appear | `[P]`, crosses the two arrows |
+    | the exponent of the anchor | did not appear | `2`, origin of the chain |
+    | status of `(I)` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Localizar el hueco no lo cierra.**  Lo que cambia es que el
-    enunciado abierto ya no descuenta el ancla ni atribuye la ruptura
-    a una flecha que está probada. -/
+    **Localising the slot does not close it.**  What changes is that the
+    open statement no longer discounts the anchor nor attributes the break
+    to an arrow that is proved. -/
 theorem the_balance_of_the_anchor_patch (zeros : Set ℝ)
     (hH : hadamard_at_anchor zeros) :
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -24197,47 +24197,47 @@ theorem the_balance_of_the_anchor_patch (zeros : Set ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `φ`, `phi_sq`, `φ_gt_one` en el compilado;
-      `level_three_anchor_is_the_identity` en §29
+   1. DEPENDENCIES.  `φ`, `phi_sq`, `φ_gt_one` in the compiled file;
+      `level_three_anchor_is_the_identity` in §29
       (`additive_four_levels`); `chain_k_zero`, `chain_k_one`,
-      `chain_k_two` en §46 (`one_family_one_exponent`);
-      `integrality_conjecture`, `disc_p` en §85.
+      `chain_k_two` in §46 (`one_family_one_exponent`);
+      `integrality_conjecture`, `disc_p` in §85.
 
-   2. ESTE PATCH CORRIGE §85 NOTA 5.  El texto «la asimetría está en
-      función → ceros» debe sustituirse por «la asimetría está en
-      agregado → individual».  El ancla cruza `función → ceros`; lo
-      que no cruza es de la suma al término.
+   2. THIS PATCH CORRECTS §85 NOTE 5.  The text “the asymmetry is in
+      function → zeros” must be replaced by “the asymmetry is in
+      aggregate → individual”.  The anchor crosses `function → zeros`; what
+      it does not cross is from the sum to the term.
 
-   3. `hadamard_at_anchor` y `aggregate_datum` son PREDICADOS
-      deliberadamente, y `hadamard_at_anchor` es la entrada clásica en
-      la firma (F4-inverso).  No convertirlos en teoremas: el
-      contenido clásico es la factorización de Hadamard, que no se
-      formaliza aquí.
+   3. `hadamard_at_anchor` and `aggregate_datum` are deliberately
+      PREDICATES, and `hadamard_at_anchor` is the classical input in
+      the signature (F4-inverse).  Do not turn them into theorems: the
+      classical content is the Hadamard factorisation, which is not
+      formalised here.
 
-   4. `aggregate_does_not_give_individual` es un TESTIGO, no un
-      teorema de imposibilidad general.  Muestra que el dato agregado
-      se cumple en un conjunto sin cuantización individual; eso basta
-      para localizar el hueco, y no pretende más.
+   4. `aggregate_does_not_give_individual` is a WITNESS, not a general
+      impossibility theorem.  It shows that the aggregate datum
+      holds on a set without individual quantisation; that is enough
+      to localise the slot, and it claims no more.
 
-   5. `anchor_sits_at_the_chain_origin` va `[O]`: la identificación es
-      de EXPONENTE (`log φ²` y el par `{φ², φ^{-2}}` comparten `k=2`),
-      no de objeto.  No leerla como que el ancla ES el par.
+   5. `anchor_sits_at_the_chain_origin` is `[O]`: the identification is
+      of EXPONENT (`log φ²` and the pair `{φ², φ^{-2}}` share `k=2`),
+      not of object.  Do not read it as saying that the anchor IS the pair.
 
-   6. ALCANCE.  NO se formaliza `(I)`, que sigue `[Conj]`.  Lo que
-      este módulo aporta es que el enunciado abierto deje de
-      descontar el ancla, y que el hueco quede donde el corpus ya lo
-      tenía: `routes:rmk-third-morphism` y `routes:rmk-independence`,
-      determinación ≠ localización.
+   6. SCOPE.  `(I)` is NOT formalised, it remains `[Conj]`.  What
+      this module contributes is that the open statement stops
+      discounting the anchor, and that the slot stays where the corpus already
+      had it: `routes:rmk-third-morphism` and `routes:rmk-independence`,
+      determination ≠ localisation.
 
-   7. VERIFICACIÓN NUMÉRICA.  `2logφ = 0.962423650119206895`,
-      `= log(φ+1) = log(φ²)` a `10⁻³⁵`; `k=2` da `disc = 5` a
-      `10⁻³⁰`; brecha `√5 - 2 = 0.2360679775` batida por la cota
-      `3.472359·10⁻⁷` en factor `6.7985·10⁵`.  8/9 PASS; el único
-      FAIL fue error de redacción del check (comparación en `float`
-      contra `mpf` a 30 dígitos), no matemático.
+   7. NUMERICAL VERIFICATION.  `2logφ = 0.962423650119206895`,
+      `= log(φ+1) = log(φ²)` to `10⁻³⁵`; `k=2` gives `disc = 5` to
+      `10⁻³⁰`; the gap `√5 - 2 = 0.2360679775` beaten by the bound
+      `3.472359·10⁻⁷` by a factor `6.7985·10⁵`.  8/9 PASS; the only
+      FAIL was a wording error in the check (comparison in `float`
+      against `mpf` at 30 digits), not mathematical.
 -/
 
 
@@ -24247,74 +24247,74 @@ theorem the_balance_of_the_anchor_patch (zeros : Set ℝ)
   §87 — the_sign_is_the_displacement
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E95).  §44 L6114 dice:
+  RECTIFICATION (E95).  §44 L6114 says:
 
-      «La "quinta identidad" NO es una instancia más de `φ²=φ+1`: es el
-       MISMO polinomio con `e₂` desplazado de `−1` —el par de Galois,
-       `{φ, 1−φ}`— a `1` —el par recíproco, `{r, 1/r}`—, y el
-       discriminante bajando `5 → 1 → 0`.»
+      “The ‘fifth identity’ is NOT one more instance of `φ²=φ+1`: it is the
+       SAME polynomial with `e₂` displaced from `−1` ---the Galois pair,
+       `{φ, 1−φ}`--- to `1` ---the reciprocal pair, `{r, 1/r}`---, and the
+       discriminant going down `5 → 1 → 0`.”
 
-  **La segunda mitad es correcta; el «NO… sino» es falso.**  Y su
-  consecuencia es grave: al negar la instancia, el `5` de la decoración
-  queda sin procedencia, y parece que `φ` se despide del pentágono al
-  bajar un nivel.  No se despide.
+  **The second half is correct; the “NOT… but” is false.**  And its
+  consequence is serious: by denying the instance, the `5` of the decoration
+  is left without provenance, and it looks as if `φ` takes leave of the pentagon
+  on going down a level.  It does not take leave.
 
   ────────────────────────────────────────────────────────────────────────
-  (A)  LOS DOS PARES SON EL MISMO PAR, CON UN SIGNO.
+  (A)  THE TWO PAIRS ARE THE SAME PAIR, WITH A SIGN.
 
-           1 − φ = −1/φ          (verificado, −0.6180339887498948482)
+           1 − φ = −1/φ          (verified, −0.6180339887498948482)
 
            Galois      {φ, −φ⁻¹}      e₂ = −1
-           decoración  {φ, +φ⁻¹}      e₂ = +1
+           decoration  {φ, +φ⁻¹}      e₂ = +1
 
-       Mismo `φ`, mismo `φ⁻¹`.  El «desplazamiento de `e₂`» ES EL SIGNO,
-       y el signo es `±1`: la cara `χ₄` del conductor.
+       Same `φ`, same `φ⁻¹`.  The “displacement of `e₂`” IS THE SIGN,
+       and the sign is `±1`: the `χ₄` face of the conductor.
 
-  (B)  EL VOLTEO INTERCAMBIA `e₁²` Y `disc`, EN GENERAL:
+  (B)  THE FLIP SWAPS `e₁²` AND `disc`, IN GENERAL:
 
            e₁(a,−b)²  = (a−b)²  = disc(a,b)
            disc(a,−b) = (a+b)²  = e₁(a,b)²
 
-       No es propiedad de `φ`: vale para todo par.  Verificado en
+       It is not a property of `φ`: it holds for every pair.  Verified on
        `(3,7)`, `(2.5,−1.25)`, `(1,1)`.
 
-  (C)  LUEGO EL `5` NO DESAPARECE: ES EL INVARIANTE DEL VOLTEO.
+  (C)  HENCE THE `5` DOES NOT DISAPPEAR: IT IS THE INVARIANT OF THE FLIP.
 
-           par                   e₁²    disc    e₁²·disc
+           pair                  e₁²    disc    e₁²·disc
            Galois {φ,−φ⁻¹}        1      5         5
-           decoración {φ,+φ⁻¹}    5      1         5
-           ceros bajo E {1,1}     4      0         0
+           decoration {φ,+φ⁻¹}    5      1         5
+           zeros under E {1,1}     4      0         0
 
-       Porque `e₁²·disc = (a²−b²)²`, que es PAR en `b`.  Para
-       `{φ, φ⁻¹}` vale `5`: el pentágono, invariante de `χ₄`.
+       Because `e₁²·disc = (a²−b²)²`, which is EVEN in `b`.  For
+       `{φ, φ⁻¹}` it is `5`: the pentagon, invariant of `χ₄`.
 
-  (D)  Y ESE `5` ES EL `k=2` DE LA CADENA, CON LA BRECHA COMO FACTOR:
+  (D)  AND THAT `5` IS THE `k=2` OF THE CHAIN, WITH THE GAP AS FACTOR:
 
            φ² − φ⁻² = (φ − φ⁻¹)(φ + φ⁻¹) = 1 · √5 = √5
 
-       La brecha unidad es exactamente el factor que lleva `k=1` a
+       The unit gap is exactly the factor that takes `k=1` to
        `k=2`.
 
-  (E)  Y LA DECORACIÓN SE DERIVA DE `φ²=φ+1`, luego SÍ es instancia:
-       `1/φ = φ−1` (`inv_phi_eq_phi_sub_one`, desde `phi_sq`), y de ahí
-       `e₁ = φ + 1/φ = 2φ − 1 = √5`.  **`e₁` de la decoración ES el
-       pentágono, derivado de la identidad.**
+  (E)  AND THE DECORATION IS DERIVED FROM `φ²=φ+1`, hence it IS an instance:
+       `1/φ = φ−1` (`inv_phi_eq_phi_sub_one`, from `phi_sq`), and from there
+       `e₁ = φ + 1/φ = 2φ − 1 = √5`.  **`e₁` of the decoration IS the
+       pentagon, derived from the identity.**
 
-       Las dos lecturas valen a la vez.  La segunda no niega la
-       primera: la ESPECIFICA.
+       Both readings hold at once.  The second does not deny the
+       first: it SPECIFIES it.
   ────────────────────────────────────────────────────────────────────────
 
-  CONSECUENCIA PARA LA CONJETURA.  El salto que queda ---de `(r−1/r)²`
-  a `(φ^k−φ^{−k})²`--- se parte en dos mitades, y una está cerrada:
+  CONSEQUENCE FOR THE CONJECTURE.  The jump that remains ---from `(r−1/r)²`
+  to `(φ^k−φ^{−k})²`--- splits into two halves, and one is closed:
 
-      mitad χ₄   el signo del par es `+1`, no `−1`      [P]  `e₂ = 1`
-      mitad χ₅   `r = φ^k` con `k ∈ ℤ`                  [Conj]
+      χ₄ half   the sign of the pair is `+1`, not `−1`      [P]  `e₂ = 1`
+      χ₅ half   `r = φ^k` with `k ∈ ℤ`                  [Conj]
 
-  §85 pedía las dos juntas.  La primera ya la tiene el corpus.
+  §85 asked for both together.  The corpus already has the first.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [N] medido ·
-  [O] observación · [Conj] conjetura, sin prueba.
-  Verificador: `verify_87_sign_and_pentagon.py`, 35 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [N] measured ·
+  [O] observation · [Conj] conjecture, without proof.
+  Checker: `verify_87_sign_and_pentagon.py`, 35 PASS, 0 FAIL.
 -/
 
 
@@ -24331,38 +24331,38 @@ def sym₂ (a b : ℝ) : ℝ := a * b
 /-- Discriminante del par. -/
 def discr (a b : ℝ) : ℝ := (sym₁ a b) ^ 2 - 4 * (sym₂ a b)
 
-/-- **[P] EL PAR DE GALOIS ES EL VOLTEO DEL DE LA DECORACIÓN.**
-    `1 − φ = −1/φ`.  No son dos objetos: son `{φ, ±φ⁻¹}`. -/
+/-- **[P] THE GALOIS PAIR IS THE FLIP OF THE DECORATION ONE.**
+    `1 − φ = −1/φ`.  They are not two objects: they are `{φ, ±φ⁻¹}`. -/
 theorem galois_pair_is_the_sign_flip : (1 : ℝ) - φ = -(1 / φ) := by
   have h := inv_phi_eq_phi_sub_one
   rw [h]; ring
 
-/-- **[P] EL VOLTEO INTERCAMBIA `e₁²` Y `disc`.**  Para TODO par:
-    `e₁(a,−b)² = disc(a,b)` y `disc(a,−b) = e₁(a,b)²`.
+/-- **[P] THE FLIP SWAPS `e₁²` AND `disc`.**  For EVERY pair:
+    `e₁(a,−b)² = disc(a,b)` and `disc(a,−b) = e₁(a,b)²`.
 
-    No es propiedad de `φ`; es identidad de polinomios. -/
+    It is not a property of `φ`; it is an identity of polynomials. -/
 theorem sign_flip_swaps (a b : ℝ) :
     (sym₁ a (-b)) ^ 2 = discr a b ∧
     discr a (-b) = (sym₁ a b) ^ 2 := by
   simp only [sym₁, sym₂, discr]
   constructor <;> ring
 
-/-- **[P] Y EL PRODUCTO `e₁²·disc` ES INVARIANTE BAJO EL VOLTEO.**
-    Porque vale `(a²−b²)²`, que es par en `b`. -/
+/-- **[P] AND THE PRODUCT `e₁²·disc` IS INVARIANT UNDER THE FLIP.**
+    Because it equals `(a²−b²)²`, which is even in `b`. -/
 theorem flip_invariant (a b : ℝ) :
     (sym₁ a b) ^ 2 * discr a b = (a ^ 2 - b ^ 2) ^ 2 := by
   simp only [sym₁, sym₂, discr]
   ring
 
-/-- **[P] EXPLÍCITAMENTE: EL INVARIANTE NO VE EL SIGNO.** -/
+/-- **[P] EXPLICITLY: THE INVARIANT DOES NOT SEE THE SIGN.** -/
 theorem flip_invariant_is_even (a b : ℝ) :
     (sym₁ a b) ^ 2 * discr a b = (sym₁ a (-b)) ^ 2 * discr a (-b) := by
   rw [flip_invariant, flip_invariant]; ring
 
 /-! ## §87.2  The `5` is the invariant, not a coordinate -/
 
-/-- **[P] LA BRECHA ES EL FACTOR QUE LLEVA `k=1` A `k=2`.**
-    `φ² − φ⁻² = (φ − φ⁻¹)(φ + φ⁻¹)`, y el primer factor es `1`. -/
+/-- **[P] THE GAP IS THE FACTOR THAT TAKES `k=1` TO `k=2`.**
+    `φ² − φ⁻² = (φ − φ⁻¹)(φ + φ⁻¹)`, and the first factor is `1`. -/
 theorem unit_gap_is_the_factor :
     (φ : ℝ) ^ 2 - (1 / φ) ^ 2 = ((φ : ℝ) - 1 / φ) * ((φ : ℝ) + 1 / φ) := by
   ring
@@ -24375,13 +24375,13 @@ theorem unit_gap_times_pentagon :
   rw [unit_gap_is_the_factor, decoration_pair_gap_is_one,
       decoration_pair_symmetric.2.1]
 
-/-- **[P] EL PENTÁGONO ES EL INVARIANTE DEL VOLTEO.**
-    `e₁²·disc = (φ² − φ⁻²)² = 5` para el par `{φ, φ⁻¹}`, y el mismo
-    valor para `{φ, −φ⁻¹}`.
+/-- **[P] THE PENTAGON IS THE INVARIANT OF THE FLIP.**
+    `e₁²·disc = (φ² − φ⁻²)² = 5` for the pair `{φ, φ⁻¹}`, and the same
+    value for `{φ, −φ⁻¹}`.
 
-    **Éste es el enunciado que la frase de §44 hacía invisible**: el
-    `5` no se pierde al desplazar `e₂`; es lo que el desplazamiento
-    conserva. -/
+    **This is the statement that the sentence of §44 made invisible**: the
+    `5` is not lost on displacing `e₂`; it is what the displacement
+    preserves. -/
 theorem pentagon_is_the_flip_invariant :
     (sym₁ (φ : ℝ) (1 / φ)) ^ 2 * discr (φ : ℝ) (1 / φ) = 5 ∧
     (sym₁ (φ : ℝ) (1 / φ)) ^ 2 * discr (φ : ℝ) (1 / φ)
@@ -24392,12 +24392,12 @@ theorem pentagon_is_the_flip_invariant :
 
 /-! ## §87.3  Both readings hold at once -/
 
-/-- **[P] LA DECORACIÓN ES INSTANCIA DE `φ² = φ + 1`.**  En dos pasos,
-    los dos en Lean: `1/φ = φ − 1` sale de `phi_sq`, y de ahí
+/-- **[P] THE DECORATION IS AN INSTANCE OF `φ² = φ + 1`.**  In two steps,
+    both of them in Lean: `1/φ = φ − 1` comes from `phi_sq`, and from there
     `e₁ = φ + 1/φ = 2φ − 1 = √5`.
 
-    **`e₁` de la decoración ES el pentágono, y llega ahí por la
-    identidad.**  Negar la instancia corta exactamente aquí. -/
+    **`e₁` of the decoration IS the pentagon, and it gets there through the
+    identity.**  Denying the instance cuts off exactly here. -/
 theorem decoration_is_an_instance :
     ((φ : ℝ) ^ 2 = φ + 1) ∧
     ((1 : ℝ) / φ = φ - 1) ∧
@@ -24406,14 +24406,14 @@ theorem decoration_is_an_instance :
   refine ⟨phi_sq, inv_phi_eq_phi_sub_one, ?_, decoration_pair_symmetric.2.1⟩
   rw [inv_phi_eq_phi_sub_one]; ring
 
-/-- **[P] Y TAMBIÉN ES EL DESPLAZAMIENTO DE `e₂`.**  Las dos lecturas
-    son compatibles: la segunda especifica a la primera.
+/-- **[P] AND IT IS ALSO THE DISPLACEMENT OF `e₂`.**  The two readings
+    are compatible: the second specifies the first.
 
-    (i)  instancia de `φ²=φ+1`   ← transporta el `5`
-    (ii) `e₂` de `−1` a `+1`     ← el signo, cara `χ₄`
+    (i)  instance of `φ²=φ+1`   ← carries the `5`
+    (ii) `e₂` from `−1` to `+1`  ← the sign, `χ₄` face
 
-    **No son mutuamente excluyentes.**  El «NO… sino» de §44 L6114
-    debe sustituirse por «Y ADEMÁS». -/
+    **They are not mutually exclusive.**  The “NOT… but” of §44 L6114
+    must be replaced by “AND MOREOVER”. -/
 theorem both_readings_hold :
     ((φ : ℝ) ^ 2 = φ + 1) ∧
     ((1 : ℝ) - φ = -(1 / φ)) ∧
