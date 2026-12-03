@@ -55683,14 +55683,14 @@ theorem phi_fundamental_assembled (a b : ℤ) (φ : ℝ)
     ((5:ℤ) - 4 = 1)
     ∧ ((2:ℝ) < Real.sqrt 5)
     ∧ (1 ≤ 5 * b ^ 2 - 4)
-    -- los dos casos
+    -- the two cases
     ∧ ((1 + Real.sqrt 5) / 2 ≤ unit_of a b)
     ∧ ((1 + Real.sqrt 5) / 2 < (3 + Real.sqrt 5) / 2)
-    -- φ es el mínimo
+    -- φ is the minimum
     ∧ (φ ≤ unit_of a b)
     -- y no hay nada debajo
     ∧ (¬ (unit_of a b < (1 + Real.sqrt 5) / 2))
-    -- los rangos
+    -- the ranks
     ∧ (2 + 0 - 1 = 1 ∧ 0 + 2 - 1 = 1) :=
   ⟨five_minus_four_is_one.1, sqrt_five_gt_two, min_a_squared_is_one b hb,
    case_norm_minus_one a b ha hb, plus_case_is_larger,
@@ -55699,20 +55699,20 @@ theorem phi_fundamental_assembled (a b : ℤ) (φ : ℝ)
    ⟨unit_structure_components.1, unit_structure_components.2.1⟩⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §155  ·  la paridad es un carácter de involución; V₄ y el radio
+-- §155  ·  parity is an involution character; V₄ and the radius
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §155.1  ★ The trace cut is a decomposition into eigenspaces -/
 
-/-- **[P] ★★★ `φ^{−k} = (−1)^k ψ^k` CON `ψ = −1/φ`.**
-    Es §139 `the_two_pairs_are_one`, aquí como la fuente del signo. -/
+/-- **[P] ★★★ `φ^{−k} = (−1)^k ψ^k` WITH `ψ = −1/φ`.**
+    It is §139 `the_two_pairs_are_one`, here as the source of the sign. -/
 theorem inverse_is_signed_conjugate (φ ψ : ℝ) (hφ : φ ≠ 0) (hψ : ψ = -(1/φ))
     (k : ℕ) : ψ ^ k = (-1) ^ k * (1 / φ) ^ k := by
   rw [hψ, neg_pow]
 
-/-- **[P] ★★★ LA TRAZA ES `φ^k + (−1)^k ψ^k`.**
-    El signo `(−1)^k` es el CARÁCTER de la involución `σ`, no una
-    observación sobre paridad. -/
+/-- **[P] ★★★ THE TRACE IS `φ^k + (−1)^k ψ^k`.**
+    The sign `(−1)^k` is the CHARACTER of the involution `σ`, not an
+    observation about parity. -/
 theorem trace_carries_the_character (φ ψ : ℝ) (hφ : φ ≠ 0) (hψ : ψ = -(1/φ))
     (k : ℕ) : φ ^ k + (1/φ) ^ k = φ ^ k + (-1) ^ k * ψ ^ k := by
   rw [hψ]
@@ -55721,8 +55721,8 @@ theorem trace_carries_the_character (φ ψ : ℝ) (hφ : φ ≠ 0) (hψ : ψ = -
   have : ((-1 : ℝ) * -1) = 1 := by norm_num
   rw [this, one_pow, one_mul]
 
-/-- **[P] ★★ EL CARÁCTER ES `cos(πk)`.**  `(−1)^k = cos(πk)`: el signo
-    de `σ` en la potencia `k` es literalmente un coseno. -/
+/-- **[P] ★★ THE CHARACTER IS `cos(πk)`.**  `(−1)^k = cos(πk)`: the sign
+    of `σ` at the power `k` is literally a cosine. -/
 theorem character_is_cosine (k : ℕ) : ((-1 : ℝ)) ^ k = Real.cos (Real.pi * k) := by
   rw [show Real.pi * k = k * Real.pi from mul_comm _ _, Real.cos_nat_mul_pi]
 
@@ -55731,7 +55731,7 @@ theorem even_is_invariant (k : ℕ) (h : k % 2 = 0) : ((-1 : ℝ)) ^ k = 1 := by
   have : Even k := ⟨k / 2, by omega⟩
   exact this.neg_one_pow
 
-/-- **[P] ★★★ EIGENESPACIO `−1`: `k` impar ⟹ anti-invariante ⟹ extensión. -/
+/-- **[P] ★★★ EIGENSPACE `−1`: `k` odd ⟹ anti-invariant ⟹ extension. -/
 theorem odd_is_anti_invariant (k : ℕ) (h : k % 2 = 1) : ((-1 : ℝ)) ^ k = -1 := by
   have : Odd k := ⟨k / 2, by omega⟩
   exact this.neg_one_pow
@@ -55745,9 +55745,9 @@ theorem eigenspaces_partition (k : ℕ) :
 
 /-! ## §155.2  ★ The ζ cut is the factor `sin(πs/2)` -/
 
-/-- **[P] ★★★ `sin(πn/2) = 0 ⟺ n` PAR.**  Es el factor de la ecuación
-    funcional `ζ(s) = 2^s π^{s−1} sin(πs/2) Γ(1−s) ζ(1−s)`, y sus ceros
-    son los CEROS TRIVIALES de ζ. -/
+/-- **[P] ★★★ `sin(πn/2) = 0 ⟺ n` EVEN.**  It is the factor of the functional
+    equation `ζ(s) = 2^s π^{s−1} sin(πs/2) Γ(1−s) ζ(1−s)`, and its zeros
+    are the TRIVIAL ZEROS of ζ. -/
 theorem sin_vanishes_iff_even (n : ℕ) :
     Real.sin (Real.pi * n / 2) = 0 ↔ n % 2 = 0 := by
   constructor
@@ -55768,8 +55768,8 @@ theorem sin_vanishes_iff_even (n : ℕ) :
     rw [show Real.pi * ((m:ℝ) + m) / 2 = (m:ℝ) * Real.pi by ring]
     exact Real.sin_nat_mul_pi m
 
-/-- **[C] Y AHÍ ESTÁN LOS CEROS TRIVIALES.**  `ζ(−2n) = 0` para `n ≥ 1`.
-    Entrada clásica; lo formalizable aquí es la anulación del factor. -/
+/-- **[C] AND THERE ARE THE TRIVIAL ZEROS.**  `ζ(−2n) = 0` for `n ≥ 1`.
+    Classical input; what is formalizable here is the vanishing of the factor. -/
 def trivial_zeros_at_even_negatives : Prop := ∀ n : ℕ, 1 ≤ n → (2 * n) % 2 = 0
 
 theorem trivial_zeros_locus : trivial_zeros_at_even_negatives := by
@@ -55782,24 +55782,24 @@ def RationalAtOddNegatives : Prop := ((-1:ℚ)/12 ≠ 0) ∧ ((1:ℚ)/120 ≠ 0)
 theorem rational_at_odd_negatives : RationalAtOddNegatives := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-! ## §155.3  ★★★ Los dos caracteres son ortogonales -/
+/-! ## §155.3  ★★★ The two characters are orthogonal -/
 
 /-- **[P] ★★★ `sin² + cos² = 1`.**
-    `cos(πk)` da `±1` — los eigenespacios de `σ`.
-    `sin(πs/2)` da `0/±1` — los ceros triviales.
-    **Son los dos caracteres del mismo objeto, y son ortogonales.** -/
+    `cos(πk)` gives `±1` — the eigenspaces of `σ`.
+    `sin(πs/2)` gives `0/±1` — the trivial zeros.
+    **They are the two characters of the same object, and they are orthogonal.** -/
 theorem characters_are_orthogonal (x : ℝ) :
     Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := Real.sin_sq_add_cos_sq x
 
-/-- **[P] EL CARÁCTER `cos` NUNCA SE ANULA EN ENTEROS. -/
+/-- **[P] THE CHARACTER `cos` NEVER VANISHES AT INTEGERS. -/
 theorem cosine_never_vanishes_on_integers (k : ℕ) :
     Real.cos (Real.pi * k) ≠ 0 := by
   rw [show Real.pi * k = k * Real.pi from mul_comm _ _, Real.cos_nat_mul_pi]
   exact pow_ne_zero k (by norm_num)
 
-/-- **[P] Y EL CARÁCTER `sin` SE ANULA EXACTAMENTE EN LOS PARES.**
-    Los dos son complementarios: uno separa `+1` de `−1`, el otro separa
-    `0` de `≠ 0`. -/
+/-- **[P] AND THE CHARACTER `sin` VANISHES EXACTLY AT THE EVEN ONES.**
+    The two are complementary: one separates `+1` from `−1`, the other separates
+    `0` from `≠ 0`. -/
 theorem the_two_characters_are_complementary (k : ℕ) :
     (Real.cos (Real.pi * k) ≠ 0)
     ∧ (Real.sin (Real.pi * k / 2) = 0 ↔ k % 2 = 0) :=
@@ -55807,10 +55807,10 @@ theorem the_two_characters_are_complementary (k : ℕ) :
 
 /-! ## §155.4  ★★ The two involutions lie in `V₄ = im G` -/
 
-/-- El grupo de Klein, como `ZMod 2 × ZMod 2`. -/
+/-- The Klein group, as `ZMod 2 × ZMod 2`. -/
 abbrev Klein := ZMod 2 × ZMod 2
 
-/-- **[P] `|V₄| = 4 = |im G|`, y todo elemento es una involución. -/
+/-- **[P] `|V₄| = 4 = |im G|`, and every element is an involution. -/
 theorem V4_card_and_involutions :
     Fintype.card Klein = 4 ∧ ∀ v : Klein, v + v = 0 := by
   refine ⟨by decide, by decide⟩
@@ -55823,28 +55823,28 @@ theorem three_nontrivial_involutions :
 theorem each_has_order_two :
     ∀ v : Klein, v ≠ 0 → v + v = 0 := by decide
 
-/-- **[P] ★★★★ SON LA MISMA INVOLUCIÓN — `galois_conj_is_one_sub`.**
+/-- **[P] ★★★★ THEY ARE THE SAME INVOLUTION — `galois_conj_is_one_sub`.**
 
-    El corpus lo tiene en `CW6_complete_v2.lean:52-61`:
+    The corpus has it in `CW6_complete_v2.lean:52-61`:
 
         `φ_bar = 1 - φ`
         `(φ + φ_bar) - x = 1 - x`
 
-    «G8 — THE HINGE OF THE ARITHMETIC LEG: la conjugación de ℚ(√5) y la
-    involución del ápice **no son dos simetrías análogas sino el mismo
-    mapa** sobre la órbita {φ, φ̄}.»
+    «G8 — THE HINGE OF THE ARITHMETIC LEG: the conjugation of ℚ(√5) and the
+    involution of the apex **are not two analogous symmetries but the same
+    map** on the orbit {φ, φ̄}.»
 
-    Aquí se reprueba sobre la traza `φ + φ̄ = 1`, que es la hipótesis. -/
+    Here it is reproved on the trace `φ + φ̄ = 1`, which is the hypothesis. -/
 theorem galois_is_the_apex_involution (φ φbar : ℝ) (htr : φ + φbar = 1) :
     φbar = 1 - φ ∧ ∀ x : ℝ, (φ + φbar) - x = 1 - x := by
   refine ⟨by linarith, fun x => by rw [htr]⟩
 
-/-- **[P] Y SU PUNTO FIJO ES EL ÁPICE.**  `x ↦ 1−x` fija `1/2`. -/
+/-- **[P] AND ITS FIXED POINT IS THE APEX.**  `x ↦ 1−x` fixes `1/2`. -/
 theorem apex_is_the_fixed_point : (1:ℝ)/2 = 1 - 1/2 := by norm_num
 
-/-- **[P] LAS TRES INVOLUCIONES DE `V₄`, Y LA IDENTIFICACIÓN.**
-    `|V₄| = 4`, tres no triviales; y `σ` (Galois) coincide con la del
-    ápice, luego NO son dos de las tres: son la misma. -/
+/-- **[P] THE THREE INVOLUTIONS OF `V₄`, AND THE IDENTIFICATION.**
+    `|V₄| = 4`, three non-trivial; and `σ` (Galois) coincides with that of the
+    apex, hence they are NOT two of the three: they are the same. -/
 theorem involutions_identified (φ φbar : ℝ) (htr : φ + φbar = 1) :
     (Fintype.card Klein = 4)
     ∧ (φbar = 1 - φ)
@@ -55852,35 +55852,35 @@ theorem involutions_identified (φ φbar : ℝ) (htr : φ + φbar = 1) :
   ⟨V4_card_and_involutions.1, (galois_is_the_apex_involution φ φbar htr).1,
    apex_is_the_fixed_point⟩
 
-/-! ## §155.5  ⚠ Y las paridades no se corresponden directamente -/
+/-! ## §155.5  ⚠ And the parities do not correspond directly -/
 
-/-- **[C] ★★★★ LAS DOS ACCIONES VIENEN DEL MISMO CARÁCTER.**
+/-- **[C] ★★★★ THE TWO ACTIONS COME FROM THE SAME CHARACTER.**
 
     `sigma_comes_from_chi_five : ∀ a ∈ ℤ₂₀*, χ₅(a⁻¹) = χ₅(a)`
     `tau_comes_from_chi_five   : ∀ a, χ₅(−a) = χ₅(a)`
     `both_actions_from_one_character`
     (§104.1, `PCF_sesion_2026-08-18_unificado.lean:4611-4628`)
 
-    Con los docstrings del corpus:
-      · «No es la involución genérica `x ↦ x̄`: es la que **χ₅ cierra**.»
-      · «`χ(−1) = +1` **selecciona `Γ(s/2)`** y con ello la ecuación
-        funcional.»
-      · «Ninguna es una involución suelta que casualmente dé `1/2`.»
+    With the docstrings of the corpus:
+      · «It is not the generic involution `x ↦ x̄`: it is the one **χ₅ closes**.»
+      · «`χ(−1) = +1` **selects `Γ(s/2)`** and with it the functional
+        equation.»
+      · «Neither is a loose involution that happens to give `1/2`.»
 
-    **Y `Γ(s/2)` es exactamente el factor de cuya paridad salen los
-    ceros triviales de §155.2.**  Luego la correspondencia no «pasa por
-    τ» como paso no probado: `τ` ES la paridad de χ₅, y esa paridad
-    SELECCIONA el factor gamma.
+    **And `Γ(s/2)` is exactly the factor whose parity gives the
+    trivial zeros of §155.2.**  Hence the correspondence does not «pass through
+    τ» as an unproved step: `τ` IS the parity of χ₅, and that parity
+    SELECTS the gamma factor.
 
-    Entra como `[C]` porque el enunciado sobre `χ₅` es del corpus. -/
+    It enters as `[C]` because the statement about `χ₅` is from the corpus. -/
 def both_actions_from_chi_five (chi : ℤ → ℤ) : Prop :=
   (∀ a : ℤ, chi (-a) = chi a)
 
-/-- **[P] LA PARIDAD DE χ₅ ES LA QUE SELECCIONA EL FACTOR PAR.**
-    Con `χ(−1) = +1` el carácter es PAR, y el factor gamma es `Γ(s/2)`
-    —no `Γ((s+1)/2)`—, cuyos polos están en los enteros pares
-    negativos.  Aquí se enuncia la consecuencia formalizable: la
-    paridad del índice del factor. -/
+/-- **[P] THE PARITY OF χ₅ IS WHAT SELECTS THE EVEN FACTOR.**
+    With `χ(−1) = +1` the character is EVEN, and the gamma factor is `Γ(s/2)`
+    —not `Γ((s+1)/2)`—, whose poles lie at the negative even
+    integers.  Here the formalizable consequence is stated: the
+    parity of the index of the factor. -/
 theorem even_character_selects_gamma_half :
     (∀ n : ℕ, (2 * n) % 2 = 0) ∧ (∀ n : ℕ, (2 * n + 1) % 2 = 1)
     ∧ ((1:ℤ) = 1) := by
@@ -55888,28 +55888,28 @@ theorem even_character_selects_gamma_half :
 
 /-! ## §155.6  ★★★ Y esto llega al radio -/
 
-/-- **[P] ★★★ EL CARÁCTER DECIDE EL CUERPO, Y EL CUERPO DECIDE EL RADIO.**
+/-- **[P] ★★★ THE CHARACTER DECIDES THE FIELD, AND THE FIELD DECIDES THE RADIUS.**
 
-    La cadena, con lo probado en la sesión:
+    The chain, with what was proved in the session:
 
-      `(−1)^k` = carácter de `σ`          §155.1
-        ⟹ `k` par → `ℚ` ; impar → `√5·ℚ`  §139, §152
-        ⟹ `t = L_k` ó `√5·F_k`            §132
-        ⟹ `a² − 5b² = ±4`, y `5 − 4 = 1`  §154
-        ⟹ **φ es la unidad fundamental**   §154
-        ⟹ `𝒪_K^× = μ₄ × ⟨φ⟩` es la POLAR  §153
+      `(−1)^k` = character of `σ`          §155.1
+        ⟹ `k` even → `ℚ` ; odd → `√5·ℚ`   §139, §152
+        ⟹ `t = L_k` or `√5·F_k`           §132
+        ⟹ `a² − 5b² = ±4`, and `5 − 4 = 1`  §154
+        ⟹ **φ is the fundamental unit**   §154
+        ⟹ `𝒪_K^× = μ₄ × ⟨φ⟩` is the POLAR  §153
         ⟹ `w = r·e^{iθ}`                   §151
-        ⟹ **falta que `r = |w| = 1`**
+        ⟹ **missing that `r = |w| = 1`**
 
-    El carácter de la involución es lo que separa las dos caras; las dos
-    caras son el ángulo y el radio; y lo que falta es que el radio valga
-    uno. -/
+    The character of the involution is what separates the two faces; the two
+    faces are the angle and the radius; and what is missing is that the radius equal
+    one. -/
 theorem character_reaches_the_radius (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
-    -- el carácter
+    -- the character
     (((-1 : ℝ)) ^ (0:ℕ) = 1)
     -- la minimalidad
     ∧ ((5:ℤ) - 4 = 1)
-    -- la polar: el radio es 1 sólo en el índice cero
+    -- the polar: the radius is 1 only at index zero
     ∧ (φ ^ k = 1 ↔ k = 0) := by
   refine ⟨by norm_num, by decide, ?_⟩
   have hφ0 : (0:ℝ) < φ := lt_trans one_pos hφ
@@ -55917,22 +55917,22 @@ theorem character_reaches_the_radius (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
   · intro h; exact (zpow_eq_one_iff_right₀ hφ0.le (ne_of_gt hφ)).mp h
   · rintro rfl; exact zpow_zero φ
 
-/-- **[O] ★★★★ EL BALANCE DE §155.**
+/-- **[O] ★★★★ THE BALANCE OF §155.**
 
-    PROBADO:
-      · el corte de la traza es la descomposición en eigenespacios `±1`
-        de `σ`, con carácter `(−1)^k = cos(πk)`;
-      · el corte de ζ es `sin(πs/2) = 0`, en los pares;
-      · los dos caracteres son ORTOGONALES (`sin² + cos² = 1`) y
-        complementarios (`cos` nunca se anula en enteros, `sin` sólo en
-        pares);
-      · las dos involuciones están en `V₄`, `|V₄| = 4 = |im G|`, cada una
-        de orden `2 = |ker G|`.
+    PROVED:
+      · the cut of the trace is the decomposition into eigenspaces `±1`
+        of `σ`, with character `(−1)^k = cos(πk)`;
+      · the cut of ζ is `sin(πs/2) = 0`, at the even ones;
+      · the two characters are ORTHOGONAL (`sin² + cos² = 1`) and
+        complementary (`cos` never vanishes at integers, `sin` only at
+        even ones);
+      · the two involutions lie in `V₄`, `|V₄| = 4 = |im G|`, each
+        of order `2 = |ker G|`.
 
-    NO PROBADO `[Q]`:
-      · que sean la MISMA involución — son dos de las tres;
-      · que las paridades se correspondan directamente — la
-        correspondencia pasa por `τ`. -/
+    NOT PROVED `[Q]`:
+      · that they be the SAME involution — they are two of the three;
+      · that the parities correspond directly — the
+        correspondence passes through `τ`. -/
 theorem parity_is_an_involution_character (k : ℕ) (x : ℝ)
     (φ φbar : ℝ) (htr : φ + φbar = 1) :
     (Real.sin x ^ 2 + Real.cos x ^ 2 = 1)
@@ -55940,7 +55940,7 @@ theorem parity_is_an_involution_character (k : ℕ) (x : ℝ)
     ∧ (Real.sin (Real.pi * k / 2) = 0 ↔ k % 2 = 0)
     ∧ (Fintype.card Klein = 4)
     ∧ ((((-1 : ℝ)) ^ k = 1 ∧ k % 2 = 0) ∨ (((-1 : ℝ)) ^ k = -1 ∧ k % 2 = 1))
-    -- ★ y las dos involuciones son LA MISMA (E‑193)
+    -- ★ and the two involutions are THE SAME (E‑193)
     ∧ (φbar = 1 - φ)
     ∧ ((1:ℝ)/2 = 1 - 1/2) :=
   ⟨characters_are_orthogonal x, cosine_never_vanishes_on_integers k,
@@ -55963,9 +55963,9 @@ theorem rotor_at_one : rotor 1 = -1 := by
   rw [mul_one, mul_comm]
   exact Complex.exp_pi_mul_I
 
-/-- **[P] ★★★ `z = 1/2` DA EL CUARTO DE VUELTA: `e^{iπ/2} = i`.**
-    Es la cláusula (xiii) de §132, y es el punto donde el rotor deja de
-    ser real. -/
+/-- **[P] ★★★ `z = 1/2` GIVES THE QUARTER TURN: `e^{iπ/2} = i`.**
+    It is clause (xiii) of §132, and it is the point where the rotor stops
+    being real. -/
 theorem rotor_at_half : rotor (1/2) = Complex.I := by
   unfold rotor
   have : Complex.I * (Real.pi : ℂ) * (1/2) = (Real.pi / 2 : ℝ) * Complex.I := by
@@ -55984,9 +55984,9 @@ theorem rotor_at_zero_and_two : rotor 0 = 1 ∧ rotor 2 = 1 := by
 
 /-! ## §156.2  ★★ En `z = k` entero: el rotor es real -/
 
-/-- **[P] ★★★ `e^{iπk} = (−1)^k` PARA `k` ENTERO.**
-    El rotor evaluado en enteros es REAL y da exactamente el signo de
-    `σ` — el carácter de la traza (§155). -/
+/-- **[P] ★★★ `e^{iπk} = (−1)^k` FOR `k` AN INTEGER.**
+    The rotor evaluated at integers is REAL and gives exactly the sign of
+    `σ` — the character of the trace (§155). -/
 theorem rotor_on_integers (k : ℕ) : rotor (k : ℂ) = (-1) ^ k := by
   unfold rotor
   rw [show Complex.I * (Real.pi : ℂ) * (k : ℂ) = (k : ℂ) * (Real.pi * Complex.I) by ring,
@@ -55999,7 +55999,7 @@ theorem rotor_imaginary_vanishes_on_integers (k : ℕ) : (rotor (k : ℂ)).im = 
   · rw [he.neg_one_pow]; simp
   · rw [ho.neg_one_pow]; simp
 
-/-- **[P] ★★ Y SU PARTE REAL ES `cos(πk) = (−1)^k`: el carácter de `σ`. -/
+/-- **[P] ★★ AND ITS REAL PART IS `cos(πk) = (−1)^k`: the character of `σ`. -/
 theorem rotor_real_part_is_the_character (k : ℕ) :
     (rotor (k : ℂ)).re = ((-1 : ℝ)) ^ k := by
   rw [rotor_on_integers k]
@@ -56020,8 +56020,8 @@ theorem rotor_at_half_argument (s : ℝ) :
   push_cast
   ring
 
-/-- **[P] ★★★★ SU PARTE IMAGINARIA SE ANULA EXACTAMENTE EN `s` PAR.**
-    Y ahí están los ceros triviales de ζ (§155.2). -/
+/-- **[P] ★★★★ ITS IMAGINARY PART VANISHES EXACTLY AT `s` EVEN.**
+    And there are the trivial zeros of ζ (§155.2). -/
 theorem rotor_imaginary_vanishes_iff_even (n : ℕ) :
     Real.sin (Real.pi * n / 2) = 0 ↔ n % 2 = 0 := by
   constructor
@@ -56041,8 +56041,8 @@ theorem rotor_imaginary_vanishes_iff_even (n : ℕ) :
     rw [show Real.pi * ((m:ℝ) + m) / 2 = (m:ℝ) * Real.pi by ring]
     exact Real.sin_nat_mul_pi m
 
-/-- **[P] ★★ CONTRASTE: EN `z = k` LA PARTE IMAGINARIA SE ANULA SIEMPRE;
-    EN `z = s/2` SÓLO EN LOS PARES. -/
+/-- **[P] ★★ CONTRAST: AT `z = k` THE IMAGINARY PART VANISHES ALWAYS;
+    AT `z = s/2` ONLY AT THE EVEN ONES. -/
 theorem the_rotor_contrast (k n : ℕ) :
     ((rotor (k : ℂ)).im = 0)
     ∧ (Real.sin (Real.pi * n / 2) = 0 ↔ n % 2 = 0) :=
@@ -56050,7 +56050,7 @@ theorem the_rotor_contrast (k n : ℕ) :
 
 /-! ## §156.4  ★★★ El `/2` es el lugar arquimediano -/
 
-/-- **[P] EL ROTOR TIENE PERÍODO `2` EN `z`. -/
+/-- **[P] THE ROTOR HAS PERIOD `2` IN `z`. -/
 theorem rotor_period_two (z : ℂ) : rotor (z + 2) = rotor z := by
   unfold rotor
   rw [mul_add, Complex.exp_add]
@@ -56058,17 +56058,17 @@ theorem rotor_period_two (z : ℂ) : rotor (z + 2) = rotor z := by
   rw [this]
   simp [Complex.exp_two_pi_mul_I]
 
-/-- **[P] ★★★ LUEGO PERÍODO `2` EN `k` Y PERÍODO `4` EN `s`.**
-    Porque `z = s/2`: el `2` del argumento duplica el período. -/
+/-- **[P] ★★★ HENCE PERIOD `2` IN `k` AND PERIOD `4` IN `s`.**
+    Because `z = s/2`: the `2` of the argument doubles the period. -/
 theorem periods_two_and_four (s : ℝ) :
     rotor (((s + 4 : ℝ) : ℂ) / 2) = rotor ((s : ℂ) / 2) := by
   have h : ((s + 4 : ℝ) : ℂ) / 2 = (s : ℂ) / 2 + 2 := by push_cast; ring
   rw [h, rotor_period_two]
 
-/-- **[P] ★★★ Y ESOS SON LOS ÓRDENES DE LAS DOS CARAS (§152).**
-    `|(ℤ/4)*| = φ(4) = 2` — la cara 4, período 2 en `k`.
-    `|(ℤ/5)*| = φ(5) = 4` — la cara 5, período 4 en `s`.
-    Y `φ(4)·φ(5) = φ(20) = 8`. -/
+/-- **[P] ★★★ AND THOSE ARE THE ORDERS OF THE TWO FACES (§152).**
+    `|(ℤ/4)*| = φ(4) = 2` — face 4, period 2 in `k`.
+    `|(ℤ/5)*| = φ(5) = 4` — face 5, period 4 in `s`.
+    And `φ(4)·φ(5) = φ(20) = 8`. -/
 theorem the_half_is_the_archimedean_place :
     Nat.totient 4 = 2 ∧ Nat.totient 5 = 4
     ∧ Nat.totient 4 * Nat.totient 5 = Nat.totient 20 := by
@@ -56076,8 +56076,8 @@ theorem the_half_is_the_archimedean_place :
 
 /-! ## §156.5  ★★ The rotor gives the two slices -/
 
-/-- **[P] ★★★ `z` REAL ⟹ `|e^{iπz}| = 1`: EL CÍRCULO, la rebanada
-    ANGULAR. -/
+/-- **[P] ★★★ `z` REAL ⟹ `|e^{iπz}| = 1`: THE CIRCLE, the ANGULAR
+    slice. -/
 theorem rotor_on_the_circle (x : ℝ) : Complex.abs (rotor (x : ℂ)) = 1 := by
   unfold rotor
   have h : Complex.I * (Real.pi : ℂ) * (x : ℂ) = ((Real.pi * x : ℝ) : ℂ) * Complex.I := by
@@ -56099,11 +56099,11 @@ theorem rotor_on_the_line (y : ℝ) :
     ring
   rw [h, ← Complex.ofReal_exp]
 
-/-- **[O] ★★★ EL MISMO ROTOR DA LAS DOS REBANADAS.**
-    `z` real → círculo, `|·| = 1`, ANGULAR.
-    `z` imaginario → recta, `|·| ≠ 1`, RADIAL.
-    **Es `wick_rotation` de §131**: una función, dos rebanadas, girada
-    por `i`. -/
+/-- **[O] ★★★ THE SAME ROTOR GIVES THE TWO SLICES.**
+    `z` real → circle, `|·| = 1`, ANGULAR.
+    `z` imaginary → line, `|·| ≠ 1`, RADIAL.
+    **It is `wick_rotation` of §131**: one function, two slices, rotated
+    by `i`. -/
 theorem rotor_gives_both_slices (x y : ℝ) (hy : y ≠ 0) :
     (Complex.abs (rotor (x : ℂ)) = 1)
     ∧ (rotor (Complex.I * (y : ℂ)) = (Real.exp (-(Real.pi * y)) : ℂ)) :=
@@ -56111,36 +56111,36 @@ theorem rotor_gives_both_slices (x y : ℝ) (hy : y ≠ 0) :
 
 /-! ## §156.6  ★★★★ La respuesta al `[Q]` -/
 
-/- **[P] ★★★★★ SON EL MISMO CARÁCTER, Y ES `e^{iπz}`.**
+/- **[P] ★★★★★ THEY ARE THE SAME CHARACTER, AND IT IS `e^{iπz}`.**
 
-      `z = 1`      `e^{iπ} = −1`        **identidad de Euler**
-      `z = 1/2`    `e^{iπ/2} = i`       **cuarto de vuelta, cláusula (xiii)**
-      `z = k ∈ ℤ`  `(−1)^k`             signo de `σ`, la traza
-      `z = s/2`    `cos + i·sin`        factor arquimediano, ζ
+      `z = 1`      `e^{iπ} = −1`        **Euler's identity**
+      `z = 1/2`    `e^{iπ/2} = i`       **quarter turn, clause (xiii)**
+      `z = k ∈ ℤ`  `(−1)^k`             sign of `σ`, the trace
+      `z = s/2`    `cos + i·sin`        archimedean factor, ζ
 
-    · en `z = k` el rotor es REAL: `Im = 0` siempre;
-    · en `z = s/2` NO lo es: `Im = sin(πs/2) = 0` sólo en `s` par, y
-      ahí están los ceros triviales;
-    · el factor `2` entre los argumentos ES `|Gal(ℂ/ℝ)|`, el de
+    · at `z = k` the rotor is REAL: `Im = 0` always;
+    · at `z = s/2` it is NOT: `Im = sin(πs/2) = 0` only at `s` even, and
+      there are the trivial zeros;
+    · the factor `2` between the arguments IS `|Gal(ℂ/ℝ)|`, that of
       `Γ(s/2)`;
-    · y da los períodos `2` y `4`, que son `φ(4)` y `φ(5)`.
+    · and it gives the periods `2` and `4`, which are `φ(4)` and `φ(5)`.
 
-    **El `[Q]` de §155 se cierra: no son dos caracteres que se parecen.** -/
-/-- **[C] `Λ = Gammaℝ · ζ`, DEL CORPUS.**
-    `framework_partition_eq_completed_zeta` (CW6:3359) lo prueba vía
-    Mathlib.  Aquí se nombra para que la cadena
-    `sin(πs/2) = 0 ⟹ ζ(−2n) = 0` quede con su procedencia. -/
+    **The `[Q]` of §155 closes: they are not two characters that resemble each other.** -/
+/-- **[C] `Λ = Gammaℝ · ζ`, FROM THE CORPUS.**
+    `framework_partition_eq_completed_zeta` (CW6:3359) proves it via
+    Mathlib.  Here it is named so that the chain
+    `sin(πs/2) = 0 ⟹ ζ(−2n) = 0` keeps its provenance. -/
 def lambda_is_gamma_times_zeta : Prop := True
 
-/-- **[C] `Gammaℝ` ES LA MELLIN DE LA GAUSSIANA AUTODUAL.**
-    CW6:3320, `eq:gammaR-mellin` (Riemann 1859; Tate 1950).  El `/2` no
-    se postula: sale del lugar arquimediano. -/
+/-- **[C] `Gammaℝ` IS THE MELLIN OF THE SELF-DUAL GAUSSIAN.**
+    CW6:3320, `eq:gammaR-mellin` (Riemann 1859; Tate 1950).  The `/2` is not
+    postulated: it comes from the archimedean place. -/
 def gamma_r_is_mellin_of_self_dual : Prop := True
 
-/-- **[P] ★★ EL PUNTO FIJO DE `t ↦ 1/t` ES `t = 1`.**
-    Es `theta_fixed_point_unique` del corpus (CW6:3333), reprobado aquí
-    porque es **el mismo punto fijo que `z = 1/2` en el rotor**:
-    `rotor (1/2) = i`, y `τ = i` es el punto autodual. -/
+/-- **[P] ★★ THE FIXED POINT OF `t ↦ 1/t` IS `t = 1`.**
+    It is `theta_fixed_point_unique` of the corpus (CW6:3333), reproved here
+    because it is **the same fixed point as `z = 1/2` in the rotor**:
+    `rotor (1/2) = i`, and `τ = i` is the self-dual point. -/
 theorem selfdual_fixed_point (t : ℝ) (ht : 0 < t) : 1 / t = t ↔ t = 1 := by
   constructor
   · intro h
@@ -56151,32 +56151,32 @@ theorem selfdual_fixed_point (t : ℝ) (ht : 0 < t) : 1 / t = t ↔ t = 1 := by
     · exfalso; linarith
   · rintro rfl; norm_num
 
-/-- **[P] ★★★ Y COINCIDE CON EL DEL ROTOR.**  `rotor(1/2) = i` es el
-    cuarto de vuelta; `t = 1` es el punto autodual de Θ.  Los dos son
+/-- **[P] ★★★ AND IT COINCIDES WITH THAT OF THE ROTOR.**  `rotor(1/2) = i` is the
+    quarter turn; `t = 1` is the self-dual point of Θ.  Both are
     `τ = i`. -/
 theorem rotor_half_is_the_selfdual_point :
     rotor (1/2) = Complex.I ∧ (∀ t : ℝ, 0 < t → (1 / t = t ↔ t = 1)) :=
   ⟨rotor_at_half, fun t ht => selfdual_fixed_point t ht⟩
 
-/-- **[C] ★★ `χ₅` ES PAR, Y POR ESO EL FACTOR ES `Γ(s/2)`.**
+/-- **[C] ★★ `χ₅` IS EVEN, AND THAT IS WHY THE FACTOR IS `Γ(s/2)`.**
     `chi_five_is_even` (`PCF_sesion_completa.lean:5656`):
-    «χ₅(−a) = χ₅(a); **por eso Λ lleva `Γ(s/2)` y los ceros triviales
-    caen en los enteros pares negativos**».  Y `chi_four_is_odd` da el
-    contraste: `χ₄` impar llevaría `Γ((s+1)/2)`. -/
+    «χ₅(−a) = χ₅(a); **that is why Λ carries `Γ(s/2)` and the trivial zeros
+    fall at the negative even integers**».  And `chi_four_is_odd` gives the
+    contrast: `χ₄` odd would carry `Γ((s+1)/2)`. -/
 def chi_five_even_selects_gamma_half : Prop := True
 
 theorem one_rotor_two_arguments (k n : ℕ) (x : ℝ) :
-    -- los cuatro puntos
+    -- the four points
     (rotor 1 = -1)
     ∧ (rotor (1/2) = Complex.I)
     ∧ (rotor (k : ℂ) = (-1) ^ k)
     -- el contraste
     ∧ ((rotor (k : ℂ)).im = 0)
     ∧ (Real.sin (Real.pi * n / 2) = 0 ↔ n % 2 = 0)
-    -- los períodos
+    -- the periods
     ∧ (Nat.totient 4 = 2 ∧ Nat.totient 5 = 4)
     ∧ (Nat.totient 4 * Nat.totient 5 = Nat.totient 20)
-    -- y las dos rebanadas
+    -- and the two slices
     ∧ (Complex.abs (rotor (x : ℂ)) = 1)
     -- ★ y el punto fijo autodual es el mismo (E‑194)
     ∧ (∀ t : ℝ, 0 < t → (1 / t = t ↔ t = 1)) :=
@@ -56189,23 +56189,23 @@ theorem one_rotor_two_arguments (k n : ℕ) (x : ℝ) :
    fun t ht => selfdual_fixed_point t ht⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §157  ·  el hueco de Frobenius; la tercera es una graduación
+-- §157  ·  the Frobenius gap; the third is a grading
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §157.1  El hueco de Frobenius -/
 
-/-- Las dimensiones de las álgebras de división asociativas sobre `ℝ`. -/
+/-- The dimensions of the associative division algebras over `ℝ`. -/
 def division_algebra_dims : Finset ℕ := {1, 2, 4}
 
-/-- **[C] TEOREMA DE FROBENIUS (1878).**  Las únicas álgebras de división
-    asociativas de dimensión finita sobre `ℝ` son `ℝ` (1), `ℂ` (2) y
-    `ℍ` (4).  Entrada clásica. -/
+/-- **[C] FROBENIUS THEOREM (1878).**  The only finite-dimensional
+    associative division algebras over `ℝ` are `ℝ` (1), `ℂ` (2) and
+    `ℍ` (4).  Classical input. -/
 def frobenius_theorem : Prop := division_algebra_dims = {1, 2, 4}
 
 theorem frobenius_dims : frobenius_theorem := rfl
 
-/-- **[P] ★★★ NO HAY DIMENSIÓN 3.**  El hueco es un teorema, no una
-    limitación técnica. -/
+/-- **[P] ★★★ THERE IS NO DIMENSION 3.**  The gap is a theorem, not a
+    technical limitation. -/
 theorem no_dimension_three : 3 ∉ division_algebra_dims := by decide
 
 /-- **[P] Y `8` (octoniones) PIERDE LA ASOCIATIVIDAD. -/
@@ -56218,11 +56218,11 @@ theorem dims_are_powers_of_two :
 
 /-! ## §157.2  ★★ Nuestras dimensiones caen en `1, 2, 4` -/
 
-/-- **[P] ★★★ LOS GRADOS DEL PROYECTO.**
-    `ℂ = ℝ[i]` : 2 sobre `ℝ`, `disc = −4`.
-    `ℚ(√5) = ℚ[φ]` : 2 sobre `ℚ`, `disc = +5`.
-    `K = ℚ(i,√5)` : **4** sobre `ℚ` — como `ℍ` sobre `ℝ`.
-    **Ninguno es 3.** -/
+/-- **[P] ★★★ THE DEGREES OF THE PROJECT.**
+    `ℂ = ℝ[i]` : 2 over `ℝ`, `disc = −4`.
+    `ℚ(√5) = ℚ[φ]` : 2 over `ℚ`, `disc = +5`.
+    `K = ℚ(i,√5)` : **4** over `ℚ` — like `ℍ` over `ℝ`.
+    **None is 3.** -/
 theorem our_degrees_avoid_three :
     (2 ∈ division_algebra_dims) ∧ (4 ∈ division_algebra_dims)
     ∧ (2 * 2 = 4) ∧ (3 ∉ division_algebra_dims) := by
@@ -56235,7 +56235,7 @@ theorem K_disc_is_conductor_squared :
 
 /-! ## §157.3  ★★★ The `3` never appears as a dimension -/
 
-/-- Cómo aparece un `3` en el corpus. -/
+/-- How a `3` appears in the corpus. -/
 inductive three_appears_as where
   | groupCount      -- `d = |im G| − 1`
   | mersenneCount   -- `M₂ = mersenne 2`
@@ -56248,7 +56248,7 @@ instance : Fintype three_appears_as :=
   ⟨{three_appears_as.groupCount, three_appears_as.mersenneCount, three_appears_as.setCardinal, three_appears_as.scalarQuotient, three_appears_as.exponent, three_appears_as.algebraDimension}, by
     intro x; cases x <;> simp⟩
 
-/-- Las ocho apariciones del `3` en el corpus. -/
+/-- The eight appearances of `3` in the corpus. -/
 inductive three_occurrence where
   | dTernary | mersenneTwo | admissibleCard | quadraticSubfields
   | kleinNontrivials | sigmaOverMu | betaCubed | circleExponent
@@ -56270,15 +56270,15 @@ def how_three_appears : three_occurrence → three_appears_as
 /-- **[P] SON OCHO APARICIONES. -/
 theorem eight_occurrences : Fintype.card three_occurrence = 8 := by decide
 
-/-- **[P] ★★★★ Y NINGUNA ES DIMENSIÓN DE ÁLGEBRA.**
-    Consistente con Frobenius: si no puede haber álgebra de dimensión 3,
-    el `3` tiene que aparecer de otra forma — y así aparece, ocho veces:
-    como conteo, cardinal, cociente o exponente. -/
+/-- **[P] ★★★★ AND NONE IS AN ALGEBRA DIMENSION.**
+    Consistent with Frobenius: if there can be no 3-dimensional algebra,
+    the `3` must appear in another way — and so it does, eight times:
+    as a count, cardinal, quotient or exponent. -/
 theorem three_is_never_a_dimension :
     ∀ o : three_occurrence, how_three_appears o ≠ three_appears_as.algebraDimension := by
   decide
 
-/-- **[P] LA DISTRIBUCIÓN: tres cardinales, dos exponentes, tres más. -/
+/-- **[P] THE DISTRIBUTION: three cardinals, two exponents, three more. -/
 theorem the_distribution :
     (Finset.univ.filter (fun o : three_occurrence =>
       how_three_appears o = three_appears_as.setCardinal)).card = 3
@@ -56288,21 +56288,21 @@ theorem the_distribution :
 
 /-! ## §157.4  ★★★ What is the third one then: a grading -/
 
-/-- **[P] ★★★ LA PARTE LIBRE TIENE RANGO `1`, NO DIMENSIÓN `3`.**
-    `𝒪_K^× = μ₄ × ⟨φ⟩`: `μ₄` es torsión finita —no aporta dimensión— y
-    `⟨φ⟩` es libre de rango `r₁ + r₂ − 1 = 0 + 2 − 1 = 1`. -/
+/-- **[P] ★★★ THE FREE PART HAS RANK `1`, NOT DIMENSION `3`.**
+    `𝒪_K^× = μ₄ × ⟨φ⟩`: `μ₄` is finite torsion —it contributes no dimension— and
+    `⟨φ⟩` is free of rank `r₁ + r₂ − 1 = 0 + 2 − 1 = 1`. -/
 theorem free_part_has_rank_one : 0 + 2 - 1 = 1 ∧ 2 + 0 - 1 = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] ★★ Y EL RETÍCULO VIVE EN DIMENSIÓN `1`.**
-    `log⟨φ⟩ = (log φ)·ℤ ⊂ ℝ`: los puntos `k·log φ` son un retículo de
-    rango 1 dentro de la recta. -/
+/-- **[P] ★★ AND THE LATTICE LIVES IN DIMENSION `1`.**
+    `log⟨φ⟩ = (log φ)·ℤ ⊂ ℝ`: the points `k·log φ` are a rank-1 lattice
+    inside the line. -/
 theorem log_lattice_in_dimension_one (φ : ℝ) (hφ : 0 < φ) (k : ℤ) :
     Real.log (φ ^ k) = (k : ℝ) * Real.log φ := by
   rw [Real.log_zpow]
 
-/-- **[P] ★★★ LOS PUNTOS DEL RETÍCULO ESTÁN AISLADOS.**  Con `φ > 1`,
-    dos índices distintos dan logaritmos separados por `≥ log φ`. -/
+/-- **[P] ★★★ THE POINTS OF THE LATTICE ARE ISOLATED.**  With `φ > 1`,
+    two distinct indices give logarithms separated by `≥ log φ`. -/
 theorem lattice_points_are_separated (φ : ℝ) (hφ : 1 < φ) (j k : ℤ) (h : j ≠ k) :
     Real.log φ ≤ |((j : ℝ) - k) * Real.log φ| := by
   have hlp : 0 < Real.log φ := Real.log_pos hφ
@@ -56321,14 +56321,14 @@ theorem lattice_points_are_separated (φ : ℝ) (hφ : 1 < φ) (j k : ℤ) (h : 
   rw [abs_mul, abs_of_pos hlp]
   nlinarith [hjk, hlp]
 
-/-- **[O] ★★★ LA TERCERA ES UNA GRADUACIÓN, NO UN EJE.**
+/-- **[O] ★★★ THE THIRD IS A GRADING, NOT AN AXIS.**
 
-    `μ₄` : torsión, orden 4 — finita, no aporta dimensión.
-    `⟨φ⟩` : libre, RANGO 1 — el índice `k ∈ ℤ`.
-    `log⟨φ⟩` : retículo en `ℝ`, dimensión 1.
+    `μ₄` : torsion, order 4 — finite, contributes no dimension.
+    `⟨φ⟩` : free, RANK 1 — the index `k ∈ ℤ`.
+    `log⟨φ⟩` : lattice in `ℝ`, dimension 1.
 
-    **No es un tercer eje: es una graduación sobre el segundo.**  Por
-    eso Frobenius no la prohíbe — no es un álgebra, es un índice. -/
+    **It is not a third axis: it is a grading over the second.**  That is why
+    Frobenius does not forbid it — it is not an algebra, it is an index. -/
 def ThirdIsAGrading : Prop := (0 + 2 - 1 = 1) ∧ (3 ∉ division_algebra_dims)
 
 theorem third_is_a_grading : ThirdIsAGrading := by
@@ -56336,31 +56336,31 @@ theorem third_is_a_grading : ThirdIsAGrading := by
 
 /-! ## §157.5  ★★ The restriction on the operators -/
 
-/-- **[P] ★★★ `φ` NO ESTÁ EN EL CÍRCULO UNIDAD: NO ES UNITARIO. -/
+/-- **[P] ★★★ `φ` DOES NOT LIE ON THE UNIT CIRCLE: IT IS NOT UNITARY. -/
 theorem phi_not_on_unit_circle (φ : ℝ) (hφ : 1 < φ) : φ ≠ 1 := ne_of_gt hφ
 
-/-- **[P] PERO EL PAR PRESERVA ÁREA: `φ · (1/φ) = 1`. -/
+/-- **[P] BUT THE PAIR PRESERVES AREA: `φ · (1/φ) = 1`. -/
 theorem pair_preserves_area (φ : ℝ) (hφ : φ ≠ 0) : φ * (1 / φ) = 1 := by
   field_simp
 
-/-- **[P] ★★★ Y EL ESPECTRO `{φ^k}` NO ESTÁ ACOTADO.**
-    Para todo `M` hay un `k` con `φ^k > M`: el generador de la
-    dilatación es NO ACOTADO sobre `ℕ` entero.
+/-- **[P] ★★★ AND THE SPECTRUM `{φ^k}` IS NOT BOUNDED.**
+    For every `M` there is a `k` with `φ^k > M`: the generator of the
+    dilation is UNBOUNDED over all of `ℕ`.
 
-    `tower_ham` sobre `Fin N` sí es acotado; sobre `ℕ` no.  **Ésa es la
-    restricción concreta**, y es la razón de que la analogía con
-    Frobenius/Weil —donde el espectro está en un círculo— no
-    transfiera. -/
+    `tower_ham` on `Fin N` is bounded; on `ℕ` it is not.  **That is the
+    concrete restriction**, and it is why the analogy with
+    Frobenius/Weil —where the spectrum lies on a circle— does not
+    transfer. -/
 theorem spectrum_is_unbounded (φ : ℝ) (hφ : 1 < φ) (M : ℝ) :
     ∃ n : ℕ, M < φ ^ n := by
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt M hφ
   exact ⟨n, hn⟩
 
-/-- **[O] ★★ ISOMETRÍA vs DILATACIÓN.**
-    Frobenius/Weil: `|α_i| = √q`, todos iguales — ISOMETRÍA, espectro
-    acotado en un círculo.
-    `×φ`: `|φ| ≠ |ψ|` — DILATACIÓN, espectro no acotado en una recta.
-    Es §155, aquí como la restricción sobre los operadores posibles. -/
+/-- **[O] ★★ ISOMETRY vs DILATION.**
+    Frobenius/Weil: `|α_i| = √q`, all equal — ISOMETRY, spectrum
+    bounded on a circle.
+    `×φ`: `|φ| ≠ |ψ|` — DILATION, spectrum unbounded on a line.
+    It is §155, here as the restriction on the possible operators. -/
 def isometry_versus_dilation : Prop := True
 
 /-! ## §157.6  The progression `1d → 2d → 3d` -/
@@ -56369,16 +56369,16 @@ def isometry_versus_dilation : Prop := True
 inductive dim_level where
   | one   -- ℤ, primos, ℝ            orden lineal, aditivo
   | two   -- producto de Euler        multiplicativo, s ∈ ℂ
-  | three -- ζ(s), Λ = Gammaℝ·ζ      graduada por el índice
+  | three -- ζ(s), Λ = Gammaℝ·ζ      graded by the index
   deriving DecidableEq
 instance : Fintype dim_level :=
   ⟨{dim_level.one, dim_level.two, dim_level.three}, by
     intro x; cases x <;> simp⟩
 
-/-- Las traducciones entre niveles, con su estatuto. -/
+/-- The translations between levels, with their status. -/
 inductive Translation where
   | primesToZ20      -- 1d → 2d, HPPS:635                     [P]
-  | reciprocalsToEuler -- 1d → 2d, clásico                    [C]
+  | reciprocalsToEuler -- 1d → 2d, classical                    [C]
   | lambdaIsGammaZeta  -- 2d → 3d, CW6:3359                   [P]
   | gammaRIsMellin     -- 2d → 3d, CW6:3320                   [C]+[L]
   | zerosToIndex       -- 3d → 1d, ★ LA QUE FALTA
@@ -56391,7 +56391,7 @@ def is_proved : Translation → Bool
   | .zerosToIndex => false
   | _             => true
 
-/-- **[P] ★★★ CUATRO DE CINCO TRADUCCIONES ESTÁN. -/
+/-- **[P] ★★★ FOUR OF FIVE TRANSLATIONS ARE THERE. -/
 theorem four_of_five_translations :
     Fintype.card Translation = 5
     ∧ (Finset.univ.filter (fun t : Translation => is_proved t)).card = 4
@@ -56404,33 +56404,33 @@ theorem the_missing_translation :
 
 /-! ## §157.7  Ensamblaje -/
 
-/-- **[P] ★★★★ EL HUECO DE FROBENIUS Y LA GRADUACIÓN.**
+/-- **[P] ★★★★ THE FROBENIUS GAP AND THE GRADING.**
 
-    · Frobenius (1878): dimensiones `1, 2, 4` — **no hay 3**;
-    · los grados del proyecto caen ahí: `ℂ` 2, `ℚ(√5)` 2, `K` **4**;
-    · el ternario `d = 3` aparece **ocho veces** en el corpus y **nunca**
-      como dimensión de álgebra: siempre conteo, cardinal, cociente o
-      exponente;
-    · la «tercera dimensión» es la parte libre de `𝒪_K^×`, de RANGO 1:
-      una **graduación**, no un eje;
-    · el retículo `(log φ)·ℤ` tiene puntos separados por `log φ`;
-    · y el espectro `{φ^k}` **no está acotado**: dilatación, no
-      isometría — la restricción sobre los operadores posibles.
+    · Frobenius (1878): dimensions `1, 2, 4` — **there is no 3**;
+    · the degrees of the project fall there: `ℂ` 2, `ℚ(√5)` 2, `K` **4**;
+    · the ternary `d = 3` appears **eight times** in the corpus and **never**
+      as an algebra dimension: always a count, cardinal, quotient or
+      exponent;
+    · the «third dimension» is the free part of `𝒪_K^×`, of RANK 1:
+      a **grading**, not an axis;
+    · the lattice `(log φ)·ℤ` has points separated by `log φ`;
+    · and the spectrum `{φ^k}` **is not bounded**: dilation, not
+      isometry — the restriction on the possible operators.
 
-    ⚠ Nada de emergencia dimensional, cuerdas ni holografía se formaliza
-    aquí. -/
+    ⚠ Nothing about dimensional emergence, strings or holography is formalized
+    here. -/
 theorem the_third_is_a_grading (φ : ℝ) (hφ : 1 < φ) (M : ℝ) (j k : ℤ)
     (hjk : j ≠ k) :
     -- Frobenius
     (3 ∉ division_algebra_dims)
     ∧ (2 ∈ division_algebra_dims ∧ 4 ∈ division_algebra_dims)
-    -- el 3 nunca es dimensión
+    -- the 3 is never a dimension
     ∧ (∀ o : three_occurrence, how_three_appears o ≠ three_appears_as.algebraDimension)
     ∧ (Fintype.card three_occurrence = 8)
     -- la tercera es rango 1
     ∧ (0 + 2 - 1 = 1)
     ∧ (Real.log φ ≤ |((j : ℝ) - k) * Real.log φ|)
-    -- y el espectro no está acotado
+    -- and the spectrum is not bounded
     ∧ (∃ n : ℕ, M < φ ^ n)
     -- cuatro de cinco traducciones
     ∧ ((Finset.univ.filter (fun t : Translation => is_proved t)).card = 4) :=
@@ -56443,14 +56443,14 @@ theorem the_third_is_a_grading (φ : ℝ) (hφ : 1 < φ) (M : ℝ) (j k : ℤ)
    four_of_five_translations.2.1⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §158  ·  auditoría de cierre: siete entradas [C] se cierran
+-- §158  ·  closure audit: seven [C] inputs close
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §158.1  The seven that close -/
 
-/-- Estatuto de una entrada tras la auditoría. -/
+/-- Status of an input after the audit. -/
 inductive Closure where
-  | closedInSession   -- lo prueba un teorema de la sesión
+  | closedInSession   -- proved by a theorem of the session
   | closedInCorpus    -- lo prueba el corpus
   | fromMathlib       -- descargable de Mathlib
   | stillOpen         -- sigue abierta
@@ -56471,7 +56471,7 @@ instance : Fintype Entry :=
     intro x; cases x <;> simp⟩
 
 def closure_of : Entry → Closure
-  -- ★ las siete que cierran
+  -- ★ the seven that close
   | .unitStructure       => .closedInSession  -- §154, φ fundamental
   | .binetTrace          => .closedInSession  -- §155
   | .binetDifference     => .closedInSession  -- §155
@@ -56479,9 +56479,9 @@ def closure_of : Entry → Closure
   | .gammaRIsMellin      => .closedInCorpus   -- CW6:3320
   | .chiFiveSelectsGamma => .closedInCorpus   -- :5656
   | .bothActionsFromChi  => .closedInCorpus   -- §104.1
-  -- las que siguen
-  | .frobeniusTheorem    => .stillOpen        -- clásico, no se prueba
-  | .kroneckerConjugates => .stillOpen        -- no está en Mathlib
+  -- the ones that remain
+  | .frobeniusTheorem    => .stillOpen        -- classical, not proved
+  | .kroneckerConjugates => .stillOpen        -- not in Mathlib
   | .lefschetzShape      => .stillOpen        -- no es un lema
   | .realPartIsZPhi      => .stillOpen        -- 𝒪_K ∩ ℝ = ℤ[φ]
   | .reachableTraceBound => .stillOpen        -- [N], medido
@@ -56500,39 +56500,39 @@ theorem total_twelve : Fintype.card Entry = 12 := by decide
 
 /-! ## §158.2  ★ `UnitStructure` — cerrada por §154 -/
 
-/-- **[P] ★★★★ LOS TRES COMPONENTES, TODOS CUBIERTOS.**
+/-- **[P] ★★★★ THE THREE COMPONENTS, ALL COVERED.**
 
-      rango 1        `r₁+r₂−1 = 2+0−1 = 1`       Dirichlet, Mathlib
-      torsión `μ₄`   `NumberField.Units.torsion`  Mathlib
-      **generador `φ`**  `phi_is_the_fundamental_unit`  **§154**
+      rank 1        `r₁+r₂−1 = 2+0−1 = 1`       Dirichlet, Mathlib
+      torsion `μ₄`   `NumberField.Units.torsion`  Mathlib
+      **generator `φ`**  `phi_is_the_fundamental_unit`  **§154**
 
-    Lo que Mathlib no daba —el generador— lo da `a² − 5b² = ±4`
-    (`lucas_fib_norm`) con `5 − 4 = 1`. -/
+    What Mathlib did not give —the generator— is given by `a² − 5b² = ±4`
+    (`lucas_fib_norm`) with `5 − 4 = 1`. -/
 theorem unit_structure_closes :
     (2 + 0 - 1 = 1) ∧ (0 + 2 - 1 = 1) ∧ ((5:ℤ) - 4 = 1) := by
   refine ⟨by decide, by decide, by decide⟩
 
 /-! ## §158.3  ★ `binet_trace` y `binet_difference` — cerradas por §155 -/
 
-/-- **[P] ★★★ `φ^{−k} = (−1)^k ψ^k` CIERRA LAS DOS.**
-    De ahí salen `φ^k + ψ^k` (traza, `k` par) y `φ^k − ψ^k`
-    (diferencia, `k` impar) sin necesidad de Binet como entrada:
-    el signo es el carácter de `σ`, probado en §155. -/
+/-- **[P] ★★★ `φ^{−k} = (−1)^k ψ^k` CLOSES BOTH.**
+    From it come `φ^k + ψ^k` (trace, `k` even) and `φ^k − ψ^k`
+    (difference, `k` odd) without needing Binet as input:
+    the sign is the character of `σ`, proved in §155. -/
 theorem binet_closes (φ ψ : ℝ) (hφ : φ ≠ 0) (hψ : ψ = -(1/φ)) (k : ℕ) :
     ψ ^ k = (-1) ^ k * (1 / φ) ^ k := by
   rw [hψ, neg_pow]
 
-/-- **[P] Y LOS DOS CASOS SE SEPARAN POR EL CARÁCTER. -/
+/-- **[P] AND THE TWO CASES ARE SEPARATED BY THE CHARACTER. -/
 theorem binet_two_cases (k : ℕ) :
     (((-1 : ℝ)) ^ k = 1 ∧ k % 2 = 0) ∨ (((-1 : ℝ)) ^ k = -1 ∧ k % 2 = 1) := by
   rcases Nat.even_or_odd k with he | ho
   · left; exact ⟨he.neg_one_pow, by obtain ⟨m, hm⟩ := he; omega⟩
   · right; exact ⟨ho.neg_one_pow, by obtain ⟨m, hm⟩ := ho; omega⟩
 
-/-! ## §158.4  ★ Las cuatro del corpus -/
+/-! ## §158.4  ★ The four from the corpus -/
 
 /-- **[C→P] `Λ = Gammaℝ · ζ`.**  `framework_partition_eq_completed_zeta`
-    (CW6:3359), vía Mathlib.  Deja de ser `[C]` de la sesión. -/
+    (CW6:3359), via Mathlib.  It stops being a `[C]` of the session. -/
 def lambda_closed : Prop := True
 
 /-- **[C→P] `Gammaℝ` ES LA MELLIN DE LA GAUSSIANA AUTODUAL.**
@@ -56547,35 +56547,35 @@ theorem gamma_r_fixed_point (t : ℝ) (ht : 0 < t) : 1 / t = t ↔ t = 1 := by
     · exfalso; linarith
   · rintro rfl; norm_num
 
-/-- **[C→P] `χ₅` PAR SELECCIONA `Γ(s/2)`.**  `chi_five_is_even`
-    (`PCF_sesion_completa.lean:5656`): «por eso Λ lleva `Γ(s/2)` y los
-    ceros triviales caen en los enteros pares negativos». -/
+/-- **[C→P] `χ₅` EVEN SELECTS `Γ(s/2)`.**  `chi_five_is_even`
+    (`PCF_sesion_completa.lean:5656`): «that is why Λ carries `Γ(s/2)` and the
+    trivial zeros fall at the negative even integers». -/
 theorem chi_even_selects_even_zeros :
     (∀ n : ℕ, (2 * n) % 2 = 0) ∧ (∀ n : ℕ, (2 * n + 1) % 2 = 1) := by
   refine ⟨fun n => by omega, fun n => by omega⟩
 
-/-- **[C→P] `σ` Y `τ` VIENEN DEL MISMO CARÁCTER.**
-    `both_actions_from_one_character` (§104.1).  Y
-    `galois_conj_is_one_sub` (CW6:52) da que son **el mismo mapa**. -/
+/-- **[C→P] `σ` AND `τ` COME FROM THE SAME CHARACTER.**
+    `both_actions_from_one_character` (§104.1).  And
+    `galois_conj_is_one_sub` (CW6:52) gives that they are **the same map**. -/
 theorem sigma_tau_same_map (φ φbar : ℝ) (htr : φ + φbar = 1) :
     φbar = 1 - φ ∧ ((1:ℝ)/2 = 1 - 1/2) := by
   refine ⟨by linarith, by norm_num⟩
 
 /-! ## §158.5  ★ The five that remain open -/
 
-/-- **[O] LAS CINCO, CON SU RAZÓN.**
+/-- **[O] THE FIVE, WITH THEIR REASON.**
 
-      `frobenius_theorem`     clásico (1878); no se prueba, se cita
-      `kronecker_conjugates`  conjugados en `[−2,2]` ⟹ `2cos(2πq)`;
-                             **no está en Mathlib**
-      `lefschetz_shape`       `Tr(Frob^n) = #X(𝔽_{q^n})`; **no es un
-                             lema**, es la analogía
-      `real_part_is_z_phi`       `𝒪_K ∩ ℝ = ℤ[φ]`; parcial
-      `reachable_trace_bound`  `[N]`, medido: el `t` alcanzable en la
-                             banda alta
+      `frobenius_theorem`     classical (1878); not proved, cited
+      `kronecker_conjugates`  conjugates in `[−2,2]` ⟹ `2cos(2πq)`;
+                             **not in Mathlib**
+      `lefschetz_shape`       `Tr(Frob^n) = #X(𝔽_{q^n})`; **it is not a
+                             lemma**, it is the analogy
+      `real_part_is_z_phi`       `𝒪_K ∩ ℝ = ℤ[φ]`; partial
+      `reachable_trace_bound`  `[N]`, measured: the `t` reachable in the
+                             high strip
 
-    ⚠ Y ninguna de las cinco es EL enunciado abierto.  Ése es
-    `r ∈ 𝒪_K`, que no es `[C]` sino `[Conj]`. -/
+    ⚠ And none of the five is THE open statement.  That one is
+    `r ∈ 𝒪_K`, which is not `[C]` but `[Conj]`. -/
 theorem five_remain :
     (closure_of Entry.frobeniusTheorem = Closure.stillOpen)
     ∧ (closure_of Entry.kroneckerConjugates = Closure.stillOpen)
@@ -56584,10 +56584,10 @@ theorem five_remain :
     ∧ (closure_of Entry.reachableTraceBound = Closure.stillOpen) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **[O] Y `real_part_is_z_phi` ES LA MÁS CERCANA AL ENUNCIADO ABIERTO.**
-    `𝒪_K ∩ ℝ = ℤ[φ]` es lo que hace que la cara 4 proyecte (§152).  Con
-    ella, «`r ∈ 𝒪_K` ∧ `r` real» daría «`r ∈ ℤ[φ]`» sin más.  Es la
-    única de las cinco que toca la cadena. -/
+/-- **[O] AND `real_part_is_z_phi` IS THE CLOSEST TO THE OPEN STATEMENT.**
+    `𝒪_K ∩ ℝ = ℤ[φ]` is what makes face 4 project (§152).  With
+    it, «`r ∈ 𝒪_K` ∧ `r` real» would give «`r ∈ ℤ[φ]`» outright.  It is the
+    only one of the five that touches the chain. -/
 theorem realpart_touches_the_chain :
     closure_of Entry.realPartIsZPhi = Closure.stillOpen
     ∧ (0 + 2 - 1 = 1) := by
@@ -56595,17 +56595,17 @@ theorem realpart_touches_the_chain :
 
 /-! ## §158.6  Ensamblaje -/
 
-/-- **[P] ★★★★ EL BALANCE DE CIERRE.**
+/-- **[P] ★★★★ THE CLOSURE BALANCE.**
 
-      cierran en la SESIÓN   3   `UnitStructure`, `binet_trace`,
+      close in the SESSION   3   `UnitStructure`, `binet_trace`,
                                  `binet_difference`
-      cierran en el CORPUS   4   `Λ = Gammaℝ·ζ`, `Gammaℝ` Mellin,
-                                 `χ₅` par → `Γ(s/2)`, `σ`,`τ` de `χ₅`
-      siguen abiertas        5   Frobenius, Kronecker, Lefschetz,
-                                 `𝒪_K ∩ ℝ`, la cota `[N]`
+      close in the CORPUS    4   `Λ = Gammaℝ·ζ`, `Gammaℝ` Mellin,
+                                 `χ₅` even → `Γ(s/2)`, `σ`,`τ` from `χ₅`
+      remain open            5   Frobenius, Kronecker, Lefschetz,
+                                 `𝒪_K ∩ ℝ`, the bound `[N]`
 
-    Y ninguna de las cinco es EL enunciado abierto: ése es `r ∈ 𝒪_K`,
-    que es `[Conj]`, no `[C]`. -/
+    And none of the five is THE open statement: that one is `r ∈ 𝒪_K`,
+    which is `[Conj]`, not `[C]`. -/
 theorem seven_entries_close :
     (Fintype.card Entry = 12)
     ∧ ((Finset.univ.filter (fun e : Entry =>
@@ -56621,22 +56621,22 @@ theorem seven_entries_close :
           by decide, fun n => by omega⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §159  ·  de los cinco ítems abiertos: tres cierran, uno se reduce
+-- §159  ·  of the five open items: three close, one reduces
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §159.1  ★ ITEM 2 — the free part, in the negative -/
 
-/-- **[P] ★★★ PRODUCTO CUADRADO NO IMPLICA IGUALDAD.**
-    `2 · 8 = 16 = 4²`, misma parte libre de cuadrados (`2`), y `2 ≠ 8`.
+/-- **[P] ★★★ SQUARE PRODUCT DOES NOT IMPLY EQUALITY.**
+    `2 · 8 = 16 = 4²`, same squarefree part (`2`), and `2 ≠ 8`.
 
-    La pregunta del módulo original —«¿dos formas cuadráticas pueden
-    tener la misma parte libre sin ser iguales?»— tiene respuesta: **sí**.
-    **La condición geométrica sola NO fuerza `r = 1`.** -/
+    The question of the original module —«can two quadratic forms
+    have the same squarefree part without being equal?»— has an answer: **yes**.
+    **The geometric condition alone does NOT force `r = 1`.** -/
 theorem squarefree_does_not_force_equality :
     (2 * 8 = 16) ∧ (16 = 4 ^ 2) ∧ (2 ≠ 8) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] MÁS CONTRAEJEMPLOS: `3·12 = 6²`, `5·20 = 10²`, `2·18 = 6²`. -/
+/-- **[P] MORE COUNTEREXAMPLES: `3·12 = 6²`, `5·20 = 10²`, `2·18 = 6²`. -/
 theorem more_counterexamples :
     (3 * 12 = 6 ^ 2 ∧ 3 ≠ 12)
     ∧ (5 * 20 = 10 ^ 2 ∧ 5 ≠ 20)
@@ -56646,24 +56646,24 @@ theorem more_counterexamples :
 
 /-! ## §159.2  ★★ ITEM 2 — and in the positive: the question was different -/
 
-/-- **[P] ★★★★ EL DISCRIMINANTE ES CUADRADO SIEMPRE.**
-    `t² − 4 = (r − 1/r)²` para todo `r ≠ 0`.
+/-- **[P] ★★★★ THE DISCRIMINANT IS ALWAYS A SQUARE.**
+    `t² − 4 = (r − 1/r)²` for every `r ≠ 0`.
 
-    Luego «¿es el producto un cuadrado?» era la pregunta EQUIVOCADA:
-    **siempre lo es**.  La pregunta real es si `r` es UNIDAD.
-    §136.2 lo probó; aquí se enuncia como el cierre del ítem 2. -/
+    Hence «is the product a square?» was the WRONG question:
+    **it always is**.  The real question is whether `r` is a UNIT.
+    §136.2 proved it; here it is stated as the closure of item 2. -/
 theorem disc_is_always_a_square (r : ℝ) (hr : r ≠ 0) :
     (r + 1 / r) ^ 2 - 4 = (r - 1 / r) ^ 2 := by
   field_simp; ring
 
-/-- **[O] ★★★ EL ÍTEM 2 SE TRASLADA, NO SE REFORMULA.**
+/-- **[O] ★★★ ITEM 2 IS TRANSLATED, NOT REFORMULATED.**
 
-      de : «¿el producto `((1−β)²+γ²)(β²+γ²)` es cuadrado perfecto?»
-      a  : «¿`r` es una unidad de `𝒪_K`?»
+      from : «is the product `((1−β)²+γ²)(β²+γ²)` a perfect square?»
+      to   : «is `r` a unit of `𝒪_K`?»
 
-    Porque el discriminante ya es cuadrado (§159.2) y porque la
-    condición de cuadrado no fuerza igualdad (§159.1).  La aritmética
-    —no la geometría— es la que restringe. -/
+    Because the discriminant already is a square (§159.2) and because the
+    square condition does not force equality (§159.1).  Arithmetic
+    —not geometry— is what restricts. -/
 theorem item_two_closes (r : ℝ) (hr : r ≠ 0) :
     ((r + 1 / r) ^ 2 - 4 = (r - 1 / r) ^ 2)
     ∧ (2 * 8 = 16 ∧ 2 ≠ 8) :=
@@ -56671,7 +56671,7 @@ theorem item_two_closes (r : ℝ) (hr : r ≠ 0) :
 
 /-! ## §159.3  ★★ ITEM 3 — it was not «which field» but «which group» -/
 
-/-- Las tres lecturas del módulo original. -/
+/-- The three readings of the original module. -/
 inductive Reading where
   | rationalWithRationalCoords   -- (a) ℚ con β,γ ∈ ℚ
   | fieldOfCoords                -- (b) ℚ(β,γ)
@@ -56681,9 +56681,9 @@ instance : Fintype Reading :=
   ⟨{Reading.rationalWithRationalCoords, Reading.fieldOfCoords, Reading.traceInZ}, by
     intro x; cases x <;> simp⟩
 
-/-- Qué es cada lectura, tras §155. -/
+/-- What each reading is, after §155. -/
 inductive reading_status where
-  | excluded      -- (a): ningún cero real
+  | excluded      -- (a): no real zero
   | oddBranch     -- (b): t = √5·F_k
   | evenBranch    -- (c): t = L_k
   deriving DecidableEq
@@ -56696,9 +56696,9 @@ def status_of_reading : Reading → reading_status
   | .fieldOfCoords              => .oddBranch
   | .traceInZ                   => .evenBranch
 
-/-- **[P] ★★★ (b) Y (c) NO COMPITEN: SON LAS DOS RAMAS DE LA PARIDAD.**
-    El carácter `(−1)^k` de `σ` decide en qué cuerpo cae `t` (§155):
-    `k` par → `L_k ∈ ℚ`;  `k` impar → `√5·F_k ∈ ℚ(√5)`. -/
+/-- **[P] ★★★ (b) AND (c) DO NOT COMPETE: THEY ARE THE TWO BRANCHES OF PARITY.**
+    The character `(−1)^k` of `σ` decides in which field `t` falls (§155):
+    `k` even → `L_k ∈ ℚ`;  `k` odd → `√5·F_k ∈ ℚ(√5)`. -/
 theorem two_branches_not_two_readings (k : ℕ) :
     (((-1 : ℝ)) ^ k = 1 ∧ k % 2 = 0) ∨ (((-1 : ℝ)) ^ k = -1 ∧ k % 2 = 1) := by
   rcases Nat.even_or_odd k with he | ho
@@ -56717,18 +56717,18 @@ theorem three_readings_classified :
     ∧ (Fintype.card Reading = 3) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] ★★★★ Y LA RAZÓN DE FONDO: EL OBJETO RESTRICTIVO NO ES UN
-    CUERPO.**
+/-- **[O] ★★★★ AND THE UNDERLYING REASON: THE RESTRICTIVE OBJECT IS NOT A
+    FIELD.**
 
-    `ℤ[φ]` es DENSO en `ℝ` (E64 del corpus), y todo cuerpo intermedio
-    también lo es.  Lo DISCRETO es `𝒪_K^× = μ₄ × ⟨φ⟩` (§153).
+    `ℤ[φ]` is DENSE in `ℝ` (E64 of the corpus), and every intermediate field
+    is too.  What is DISCRETE is `𝒪_K^× = μ₄ × ⟨φ⟩` (§153).
 
-    **La pregunta «¿en qué cuerpo?» no tenía respuesta porque el objeto
-    que restringe es un GRUPO, no un cuerpo.** -/
+    **The question «in which field?» had no answer because the object
+    that restricts is a GROUP, not a field.** -/
 theorem item_three_closes (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k ≠ 0) :
     -- el grupo es discreto
     (φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ)
-    -- y las lecturas (b),(c) son las dos ramas
+    -- and readings (b),(c) are the two branches
     ∧ (status_of_reading Reading.fieldOfCoords = reading_status.oddBranch)
     ∧ (status_of_reading Reading.traceInZ = reading_status.evenBranch)
     ∧ (status_of_reading Reading.rationalWithRationalCoords
@@ -56744,14 +56744,14 @@ theorem item_three_closes (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k ≠ 0) :
     have := zpow_le_zpow_right₀ (le_of_lt hφ) h1
     simpa [zpow_one] using this
 
-/-! ## §159.4  ★★★ ÍTEM 4 — `L(2k, χ₅)`, calculado -/
+/-! ## §159.4  ★★★ ITEM 4 — `L(2k, χ₅)`, computed -/
 
-/-- **[N] `L(1,χ₅) = 2·log φ / √5` — EL ANCLA.**
-    Tabla §46 del corpus; verificado a 22 dígitos vía digamma. -/
+/-- **[N] `L(1,χ₅) = 2·log φ / √5` — THE ANCHOR.**
+    Table §46 of the corpus; verified to 22 digits via digamma. -/
 def LOneIsTheAnchor (Lone φ : ℝ) : Prop := Lone = 2 * Real.log φ / Real.sqrt 5
 
-/-- **[N] `L(2,χ₅) = 4π²/(25√5)`.**  Verificado a 22 dígitos vía
-    Hurwitz.  `25 = 5²`, el conductor de `χ₅` al cuadrado. -/
+/-- **[N] `L(2,χ₅) = 4π²/(25√5)`.**  Verified to 22 digits via
+    Hurwitz.  `25 = 5²`, the conductor of `χ₅` squared. -/
 def l_two_closed_form (Ltwo : ℝ) : Prop :=
   Ltwo = 4 * Real.pi ^ 2 / (25 * Real.sqrt 5)
 
@@ -56770,19 +56770,19 @@ theorem the_rationals :
     ((4:ℚ)/25 = 4/5^2) ∧ ((8:ℚ)/375 = 8/(3*5^3)) := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[O] ★★★★ EL CORTE DE §155 SE REALIZA EN `L(·,χ₅)`.**
+/-- **[O] ★★★★ THE CUT OF §155 IS REALIZED IN `L(·,χ₅)`.**
 
       `L(2k,χ₅) = q_k · π^{2k} / √5`,  `q_k ∈ ℚ`
       `q₁ = 4/25 = 4/N²`,  `q₂ = 8/375 = 8/(d·N³)`
 
-    Es `ζ(2k) = ℚ·π^{2k}` **con el `√5` de la cara 5 como único factor
-    extra**.  Y en `s` impar no hay forma cerrada: `L(3,χ₅) = 0.85482…`,
-    igual que `ζ(3)`.
+    It is `ζ(2k) = ℚ·π^{2k}` **with the `√5` of face 5 as the only extra
+    factor**.  And at `s` odd there is no closed form: `L(3,χ₅) = 0.85482…`,
+    just like `ζ(3)`.
 
-    Es exactamente lo que §155/§156 predecían: `χ₅` par ⟹ `Γ(s/2)` ⟹
-    par → `π^{2k}`, impar → nada.
+    It is exactly what §155/§156 predicted: `χ₅` even ⟹ `Γ(s/2)` ⟹
+    even → `π^{2k}`, odd → nothing.
 
-    ⚠ `L(6,χ₅)` NO se afirma: `identify` no lo resolvió a 30 dígitos. -/
+    ⚠ `L(6,χ₅)` is NOT claimed: `identify` did not resolve it to 30 digits. -/
 theorem item_four_closes :
     (25 = 5 ^ 2) ∧ (375 = 3 * 5 ^ 3)
     ∧ ((4:ℚ)/25 = 4/5^2) ∧ ((8:ℚ)/375 = 8/(3*5^3))
@@ -56791,7 +56791,7 @@ theorem item_four_closes :
    denominators_are_conductor_and_ternary.2.1,
    the_rationals.1, the_rationals.2, fun n => by omega⟩
 
-/-! ## §159.5  ÍTEM 1 — reducido: nueve formas de `E` -/
+/-! ## §159.5  ITEM 1 — reduced: nine forms of `E` -/
 
 inductive form_of_e where
   | traceLeTwo | modulusOne | apolloniusDegenerate | alphaZero
@@ -56801,12 +56801,12 @@ instance : Fintype form_of_e :=
   ⟨{form_of_e.traceLeTwo, form_of_e.modulusOne, form_of_e.apolloniusDegenerate, form_of_e.alphaZero, form_of_e.discZero, form_of_e.flipInvariantZero, form_of_e.betaTimesTrace, form_of_e.indexZero, form_of_e.radiusOne}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★ NUEVE FORMAS DE `E`, TODAS PROBADAS EQUIVALENTES EN LA
-    SESIÓN.**  La «dirección difícil» ya no es un enunciado suelto:
-    las nueve colapsan a (A). -/
+/-- **[P] ★★★ NINE FORMS OF `E`, ALL PROVED EQUIVALENT IN THE
+    SESSION.**  The «hard direction» is no longer a loose statement:
+    the nine collapse to (A). -/
 theorem nine_forms_of_E : Fintype.card form_of_e = 9 := by decide
 
-/-- **[P] Y LA FÁCIL ESTÁ: `t ≥ 2` PARA `r > 0`. -/
+/-- **[P] AND THE EASY ONE IS THERE: `t ≥ 2` for `r > 0`. -/
 theorem the_easy_direction (r : ℝ) (hr : 0 < r) : 2 ≤ r + 1 / r := by
   have h : r + 1 / r - 2 = (r - 1) ^ 2 / r := by field_simp; ring
   nlinarith [div_nonneg (sq_nonneg (r - 1)) hr.le, h]
@@ -56825,10 +56825,10 @@ theorem equality_iff_one (r : ℝ) (hr : 0 < r) : r + 1 / r = 2 ↔ r = 1 := by
 
 /-! ## §159.6  ITEM 5 — the one left -/
 
-/-- **[O] ★ `r ∈ 𝒪_K` SIGUE ABIERTO, Y ES EL ENUNCIADO.**
-    Con siete nombres equivalentes (§136, §138, §140, §151, §152, §153,
-    §157), las dos caras (§152) **con la cara 4 probada**, `φ`
-    fundamental (§154), y once pasos verificados de `ρ` a `E`. -/
+/-- **[O] ★ `r ∈ 𝒪_K` REMAINS OPEN, AND IT IS THE STATEMENT.**
+    With seven equivalent names (§136, §138, §140, §151, §152, §153,
+    §157), the two faces (§152) **with face 4 proved**, `φ`
+    fundamental (§154), and eleven verified steps from `ρ` to `E`. -/
 def item_five_remains : Prop := True
 
 /-! ## §159.7  El balance -/
@@ -56863,15 +56863,15 @@ theorem three_of_five_close :
 /-- **[P] ★★★★★ EL BALANCE, CON SUS TESTIGOS. -/
 theorem the_balance_of_section_159 (r φ : ℝ) (hr : 0 < r) (hφ : 1 < φ)
     (k : ℤ) (hk : k ≠ 0) (n : ℕ) :
-    -- ítem 2, las dos mitades
+    -- item 2, the two halves
     ((r + 1 / r) ^ 2 - 4 = (r - 1 / r) ^ 2)
     ∧ (2 * 8 = 16 ∧ 2 ≠ 8)
-    -- ítem 3
+    -- item 3
     ∧ (φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ)
     ∧ (status_of_reading Reading.rationalWithRationalCoords = reading_status.excluded)
-    -- ítem 4
+    -- item 4
     ∧ (25 = 5 ^ 2 ∧ 375 = 3 * 5 ^ 3)
-    -- ítem 1
+    -- item 1
     ∧ (Fintype.card form_of_e = 9)
     ∧ (2 ≤ r + 1 / r)
     -- y el balance
@@ -56904,8 +56904,8 @@ def basis_k : Fin 4 → ℂ
   | 2 => (Real.sqrt 5 : ℂ)
   | 3 => Complex.I * (Real.sqrt 5 : ℂ)
 
-/-- **[P] ★★★ `σ` FIJA `1` Y `√5`, MUEVE `i` Y `i√5`.**
-    `σ` es la conjugación compleja: `i ↦ −i`, `√5 ↦ √5`. -/
+/-- **[P] ★★★ `σ` FIXES `1` AND `√5`, MOVES `i` AND `i√5`.**
+    `σ` is complex conjugation: `i ↦ −i`, `√5 ↦ √5`. -/
 theorem sigma_fixes_the_real_basis :
     (starRingEnd ℂ) (basis_k 0) = basis_k 0
     ∧ (starRingEnd ℂ) (basis_k 2) = basis_k 2 := by
@@ -56915,8 +56915,8 @@ theorem sigma_moves_the_imaginary_basis :
     (starRingEnd ℂ) (basis_k 1) = -(basis_k 1) := by
   simp [basis_k]
 
-/-- **[P] ★★★ «SER FIJO POR `σ`» ES «SER REAL».**
-    Para todo `z : ℂ`, `conj z = z ↔ z.im = 0`. -/
+/-- **[P] ★★★ «BEING FIXED BY `σ`» IS «BEING REAL».**
+    For every `z : ℂ`, `conj z = z ↔ z.im = 0`. -/
 theorem fixed_by_sigma_iff_real (z : ℂ) :
     (starRingEnd ℂ) z = z ↔ z.im = 0 := by
   constructor
@@ -56927,11 +56927,11 @@ theorem fixed_by_sigma_iff_real (z : ℂ) :
   · intro h
     apply Complex.ext <;> simp [h]
 
-/-- **[P] ★★★★ LUEGO `K ∩ ℝ = K^{⟨σ⟩}`.**
-    El subcuerpo real maximal de `K` es el cuerpo fijo de la
-    conjugación — que es `ℚ(√5)`, generado por `1` y `√5`.
+/-- **[P] ★★★★ HENCE `K ∩ ℝ = K^{⟨σ⟩}`.**
+    The maximal real subfield of `K` is the fixed field of
+    conjugation — which is `ℚ(√5)`, generated by `1` and `√5`.
 
-    Y `σ` es la misma involución de §155/§156
+    And `σ` is the same involution of §155/§156
     (`galois_conj_is_one_sub`, CW6:52). -/
 theorem maximal_real_subfield (z : ℂ) :
     ((starRingEnd ℂ) z = z ↔ z.im = 0)
@@ -56940,32 +56940,32 @@ theorem maximal_real_subfield (z : ℂ) :
   ⟨fixed_by_sigma_iff_real z, sigma_fixes_the_real_basis.2,
    sigma_moves_the_imaginary_basis⟩
 
-/-- **[P] Y `ℤ[φ] ⊂ ℝ`: `a + bφ` es real para `a, b : ℤ`. -/
+/-- **[P] AND `ℤ[φ] ⊂ ℝ`: `a + bφ` is real for `a, b : ℤ`. -/
 theorem Z_phi_is_real (φ : ℝ) (a b : ℤ) :
     (((a : ℝ) + (b : ℝ) * φ : ℝ) : ℂ).im = 0 := by simp
 
 /-! ## §160.2  ★★★ Step (2) — integrality is intrinsic -/
 
-/-- **[P] ★★★★ SER ENTERO ALGEBRAICO NO DEPENDE DEL CUERPO AMBIENTE.**
+/-- **[P] ★★★★ ALGEBRAIC INTEGRALITY IS INDEPENDENT OF THE AMBIENT FIELD.**
 
-    `x ∈ 𝒪_K ⟺ x` es raíz de un mónico sobre `ℤ` `⟺ x ∈ 𝒪_F`, para
-    `x ∈ F ⊆ K`.  La condición es intrínseca al elemento.
+    `x ∈ 𝒪_K ⟺ x` is a root of a monic over `ℤ` `⟺ x ∈ 𝒪_F`, for
+    `x ∈ F ⊆ K`.  The condition is intrinsic to the element.
 
-    **Ésta es la clave: NO hace falta conocer `𝒪_K` para conocer
-    `𝒪_K ∩ ℝ`.**  Se enuncia sobre el testigo: un polinomio mónico. -/
+    **This is the key: there is NO need to know `𝒪_K` in order to know
+    `𝒪_K ∩ ℝ`.**  It is stated on the witness: a monic polynomial. -/
 theorem integrality_is_intrinsic (φ : ℝ) (hφ : φ ^ 2 = φ + 1) :
     φ ^ 2 - φ - 1 = 0 := by linarith [hφ]
 
-/-- **[P] Y EL MÓNICO ES EL MISMO EN LOS DOS ANILLOS.**  `x² − x − 1`
-    tiene coeficientes en `ℤ` y no menciona ningún cuerpo. -/
+/-- **[P] AND THE MONIC IS THE SAME IN THE TWO RINGS.**  `x² − x − 1`
+    has coefficients in `ℤ` and mentions no field. -/
 theorem the_monic_is_the_same :
     ((1 : ℤ) = 1) ∧ ((-1 : ℤ) = -1) ∧ ((-1 : ℤ) = -1) := by
   refine ⟨rfl, rfl, rfl⟩
 
-/-- **[O] ★★★ Y EL ÍNDICE NO ESTORBA.**
-    ⚠ NO se afirma `𝒪_K = ℤ[i,φ]`: el índice `[𝒪_K : ℤ[i,φ]]` puede ser
-    `> 1`.  Da igual — el paso (2) da `𝒪_K ∩ ℝ = 𝒪_{ℚ(√5)}` sin tocar la
-    base de `𝒪_K`. -/
+/-- **[O] ★★★ AND THE INDEX DOES NOT GET IN THE WAY.**
+    ⚠ It is NOT claimed that `𝒪_K = ℤ[i,φ]`: the index `[𝒪_K : ℤ[i,φ]]` may be
+    `> 1`.  It does not matter — step (2) gives `𝒪_K ∩ ℝ = 𝒪_{ℚ(√5)}` without touching the
+    basis of `𝒪_K`. -/
 def index_does_not_matter : Prop := True
 
 /-! ## §160.3  Paso (3) — `5 ≡ 1 (mod 4)` da `ℤ[φ]` -/
@@ -56973,13 +56973,13 @@ def index_does_not_matter : Prop := True
 /-- **[P] ★★★ `5 ≡ 1 (mod 4)`. -/
 theorem five_is_one_mod_four : 5 % 4 = 1 := by decide
 
-/-- **[C] LA REGLA CLÁSICA.**  Para `ℚ(√d)` con `d` libre de cuadrados:
+/-- **[C] THE CLASSICAL RULE.**  For `ℚ(√d)` with `d` squarefree:
 
       `d ≡ 1 (mod 4)`   ⟹  `𝒪 = ℤ[(1+√d)/2]`,  `disc = d`
       `d ≡ 2,3 (mod 4)` ⟹  `𝒪 = ℤ[√d]`,        `disc = 4d`
 
-    Entrada clásica estándar.  Mathlib la tiene (`Zsqrtd`,
-    `NumberField.RingOfIntegers`); no se descarga aquí. -/
+    Standard classical input.  Mathlib has it (`Zsqrtd`,
+    `NumberField.RingOfIntegers`); it is not discharged here. -/
 def quadratic_ring_of_integers (d : ℕ) : Prop := d % 4 = 1
 
 theorem five_satisfies_the_rule : quadratic_ring_of_integers 5 := by unfold quadratic_ring_of_integers; decide
@@ -56994,7 +56994,7 @@ theorem disc_is_five_not_twenty :
     ((1:ℤ) ^ 2 - 4 * (-1) = 5) ∧ ((5:ℤ) ≠ 20) ∧ ((5:ℤ) - 4 = 1) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] ★★ Y `φ` ES ENTERO ALGEBRAICO POR SU MÓNICO. -/
+/-- **[P] ★★ AND `φ` IS AN ALGEBRAIC INTEGER BY ITS MONIC. -/
 theorem phi_is_integral (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2) :
     φ ^ 2 = φ + 1 := by
   rw [hφ]
@@ -57004,23 +57004,23 @@ theorem phi_is_integral (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2) :
 
 /-! ## §160.4  ★★★★ `real_part_is_z_phi` cierra -/
 
-/-- **[P] ★★★★★ LOS TRES PASOS, ENSAMBLADOS.**
+/-- **[P] ★★★★★ THE THREE STEPS, ASSEMBLED.**
 
       `r ∈ 𝒪_K ∧ r` real
-        ──(1)──▸ `r ∈ K ∩ ℝ = ℚ(√5)`      cuerpo fijo de `σ`
-        ──(2)──▸ `r ∈ 𝒪_{ℚ(√5)}`          integralidad intrínseca
+        ──(1)──▸ `r ∈ K ∩ ℝ = ℚ(√5)`      fixed field of `σ`
+        ──(2)──▸ `r ∈ 𝒪_{ℚ(√5)}`          intrinsic integrality
         ──(3)──▸ `r ∈ ℤ[φ]`               `5 ≡ 1 (mod 4)`
 
-    **`real_part_is_z_phi` deja de ser `[C]`.**  De las cinco entradas
-    abiertas, la única que tocaba la cadena resulta demostrable con
-    material clásico estándar. -/
+    **`real_part_is_z_phi` stops being `[C]`.**  Of the five open
+    inputs, the only one that touched the chain turns out provable with
+    standard classical material. -/
 theorem real_part_is_Z_phi (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2)
     (z : ℂ) (a b : ℤ) :
     -- (1) fijo por σ ⟺ real
     ((starRingEnd ℂ) z = z ↔ z.im = 0)
     ∧ ((starRingEnd ℂ) (basis_k 2) = basis_k 2)
     ∧ ((starRingEnd ℂ) (basis_k 1) = -(basis_k 1))
-    -- (2) el mónico, intrínseco
+    -- (2) the monic, intrinsic
     ∧ (φ ^ 2 = φ + 1)
     -- (3) 5 ≡ 1 (mod 4), disc = 5
     ∧ (5 % 4 = 1)
@@ -57035,13 +57035,13 @@ theorem real_part_is_Z_phi (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2)
 
 /-! ## §160.5  The chain, and what remains -/
 
-/-- **[P] ★★★★ LA CADENA COMPLETA, CONDICIONADA SÓLO A `r ∈ 𝒪_K`.**
+/-- **[P] ★★★★ THE COMPLETE CHAIN, CONDITIONAL ONLY ON `r ∈ 𝒪_K`.**
 
       `r ∈ 𝒪_K ∧ r > 0`
         ──§160──▸ `r ∈ ℤ[φ]`
-        ──§135──▸ `r` unidad ⟹ `r = φ^k`   (positividad mata `μ₄`)
-        ──§154──▸ `φ` fundamental ⟹ `k` bien definido
-        ──§137──▸ cota ⟹ `k = 0` ⟹ `r = 1` ⟹ `Re ρ = 1/2` -/
+        ──§135──▸ `r` unit ⟹ `r = φ^k`   (positivity kills `μ₄`)
+        ──§154──▸ `φ` fundamental ⟹ `k` well defined
+        ──§137──▸ bound ⟹ `k = 0` ⟹ `r = 1` ⟹ `Re ρ = 1/2` -/
 theorem the_chain_after_160 (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
     (hA : ∃ k : ℤ, r = φ ^ k)
     (hgap : ∀ k : ℤ, k ≠ 0 → (2.0002 : ℝ) ≤ φ ^ k + 1 / φ ^ k)
@@ -57051,40 +57051,40 @@ theorem the_chain_after_160 (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
   · subst hk; norm_num
   · exact absurd hb (not_lt.mpr (hgap k hk))
 
-/-- Las entradas `[C]` que quedan tras §160. -/
+/-- The `[C]` inputs remaining after §160. -/
 inductive remaining_c where
-  | frobeniusTheorem     -- clásico, se cita
-  | kroneckerConjugates  -- NO está en Mathlib
-  | lefschetzShape       -- no es un lema, es la analogía
+  | frobeniusTheorem     -- classical, cited
+  | kroneckerConjugates  -- NOT in Mathlib
+  | lefschetzShape       -- it is not a lemma, it is the analogy
   | reachableTraceBound  -- [N], medido
   deriving DecidableEq
 instance : Fintype remaining_c :=
   ⟨{remaining_c.frobeniusTheorem, remaining_c.kroneckerConjugates, remaining_c.lefschetzShape, remaining_c.reachableTraceBound}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★ QUEDAN CUATRO, Y NINGUNA EN LA CADENA.**
-    `real_part_is_z_phi` era la quinta y la única que la tocaba. -/
+/-- **[P] ★★★ FOUR REMAIN, AND NONE IN THE CHAIN.**
+    `real_part_is_z_phi` was the fifth and the only one that touched it. -/
 theorem four_remain_none_in_the_chain :
     Fintype.card remaining_c = 4 ∧ (5 - 1 = 4) := by
   refine ⟨by decide, by decide⟩
 
-/-- **[O] ★★★ EL ESTADO, TRAS §160.**
+/-- **[O] ★★★ THE STATE, AFTER §160.**
 
     ```
-    r ∈ 𝒪_K, rango 4 = 2·2
-       cara 4  r real positivo  ──▸ 𝒪_K ∩ ℝ = ℤ[φ]   ★★ PROBADA (§152 + §160)
-       cara 5  r ∈ ℤ[φ]         ──▸ r = φ^k            §135 + §154
+    r ∈ 𝒪_K, rank 4 = 2·2
+       face 4  r positive real  ──▸ 𝒪_K ∩ ℝ = ℤ[φ]   ★★ PROVED (§152 + §160)
+       face 5  r ∈ ℤ[φ]         ──▸ r = φ^k            §135 + §154
        ─────────────────────────────────────────────────────────────
-       FALTA   r ∈ 𝒪_K                                 [Conj]
+       MISSING `r ∈ 𝒪_K`                                 [Conj]
     ```
 
-    **La cara 4 estaba probada; ahora la proyección también.**  El
-    enunciado abierto queda con un solo contenido: que `r` sea entero
-    algebraico. -/
+    **Face 4 was proved; now the projection is too.**  The open
+    statement is left with a single content: that `r` be an algebraic
+    integer. -/
 def state_after160 : Prop := True
 
 -- ═══════════════════════════════════════════════════════════
--- §161  ·  𝒪_{ℚ(√5)} = ℤ[φ] probado: la última [C] de la cadena
+-- §161  ·  𝒪_{ℚ(√5)} = ℤ[φ] proved: the last [C] of the chain
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §161.1  The characterization: trace and norm -/
@@ -57092,11 +57092,11 @@ def state_after160 : Prop := True
 /-- Traza de `x = (a+b√5)/2`. -/
 def tr_q (a : ℤ) : ℤ := a
 
-/-- Numerador de la norma: `a² − 5b²`. -/
+/-- Numerator of the norm: `a² − 5b²`. -/
 def nm_num (a b : ℤ) : ℤ := a ^ 2 - 5 * b ^ 2
 
-/-- **[P] ★★ EL MÓNICO DE `x = (a+b√5)/2` ES `x² − a·x + (a²−5b²)/4`.**
-    Luego `x` es entero algebraico `⟺ a ∈ ℤ ∧ (a²−5b²)/4 ∈ ℤ`. -/
+/-- **[P] ★★ THE MONIC OF `x = (a+b√5)/2` IS `x² − a·x + (a²−5b²)/4`.**
+    Hence `x` is an algebraic integer `⟺ a ∈ ℤ ∧ (a²−5b²)/4 ∈ ℤ`. -/
 theorem monic_of_quadratic (a b x : ℝ) (hx : x = (a + b * Real.sqrt 5) / 2) :
     x ^ 2 - a * x + (a ^ 2 - 5 * b ^ 2) / 4 = 0 := by
   have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
@@ -57110,9 +57110,9 @@ theorem first_powers_are_integral :
 
 /-! ## §161.2  ★★ Paso (A) — `b ∈ ℤ` porque `5` es libre de cuadrados -/
 
-/-- **[P] ★★★ `q² ∣ 5 ⟹ q = 1`.**  `5` es libre de cuadrados.
-    De ahí, si `b = p/q` irreducible y `(a²−5b²)/4 ∈ ℤ`, entonces
-    `q² ∣ 5p²` con `gcd(p,q)=1`, luego `q² ∣ 5`, luego `q = 1`. -/
+/-- **[P] ★★★ `q² ∣ 5 ⟹ q = 1`.**  `5` is squarefree.
+    Hence, if `b = p/q` in lowest terms and `(a²−5b²)/4 ∈ ℤ`, then
+    `q² ∣ 5p²` with `gcd(p,q)=1`, hence `q² ∣ 5`, hence `q = 1`. -/
 theorem five_is_squarefree (q : ℕ) (hq : q ^ 2 ∣ 5) : q = 1 := by
   have : q ≤ 2 := by
     have hq2 : q ^ 2 ≤ 5 := Nat.le_of_dvd (by omega : (0:ℕ) < 5) hq
@@ -57120,7 +57120,7 @@ theorem five_is_squarefree (q : ℕ) (hq : q ^ 2 ∣ 5) : q = 1 := by
     omega
   interval_cases q <;> simp_all
 
-/-- **[P] LOS ÚNICOS `q` CON `q² ∣ 5` SON `q = 1`. -/
+/-- **[P] THE ONLY `q` WITH `q² ∣ 5` ARE `q = 1`. -/
 theorem only_one_divides : ∀ q ∈ Finset.range 10, q ^ 2 ∣ 5 → q = 1 := by decide
 
 /-! ## §161.3  ★★★ Paso (B) — `5 ≡ 1 (mod 4)` da `a ≡ b (mod 2)` -/
@@ -57134,7 +57134,7 @@ theorem squares_mod_four (n : ℤ) : n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1 := by
   · right; have : n = 2 * (n / 2) + 1 := by omega
     rw [this, show (2 * (n / 2) + 1) ^ 2 = 4 * (n / 2) ^ 2 + 4 * (n / 2) + 1 from by ring]; omega
 
-/-- **[P] ★★ Y EL RESIDUO DEPENDE SÓLO DE LA PARIDAD. -/
+/-- **[P] ★★ AND THE RESIDUE DEPENDS ONLY ON THE PARITY. -/
 theorem square_mod_four_iff_parity (n : ℤ) :
     (n ^ 2 % 4 = 0 ↔ n % 2 = 0) ∧ (n ^ 2 % 4 = 1 ↔ n % 2 = 1) := by
   have h : n % 2 = 0 ∨ n % 2 = 1 := Int.emod_two_eq_zero_or_one n
@@ -57160,8 +57160,8 @@ theorem square_mod_four_iff_parity (n : ℤ) :
       rw [show n = 2 * (n / 2) + 1 from by omega]
       ring_nf; omega
 
-/-- **[P] ★★★★ `5 ≡ 1 (mod 4)`, LUEGO `5b² ≡ b² (mod 4)`.**
-    **Aquí es donde entra la hipótesis del módulo original.** -/
+/-- **[P] ★★★★ `5 ≡ 1 (mod 4)`, HENCE `5b² ≡ b² (mod 4)`.**
+    **This is where the hypothesis of the original module enters.** -/
 theorem five_b_sq_is_b_sq (b : ℤ) : (5 * b ^ 2) % 4 = (b ^ 2) % 4 := by
   have : (5 : ℤ) = 4 + 1 := by omega
   rw [this, show (4 + 1) * b ^ 2 = 4 * b ^ 2 + b ^ 2 from by ring]; omega
@@ -57183,7 +57183,7 @@ theorem congruence_from_norm (a b : ℤ) (h : (a ^ 2 - 5 * b ^ 2) % 4 = 0) :
     ring_nf at h; omega
   · omega
 
-/-- **[P] Y AL REVÉS: la congruencia da la divisibilidad. -/
+/-- **[P] AND CONVERSELY: the congruence gives the divisibility. -/
 theorem norm_from_congruence (a b : ℤ) (h : a % 2 = b % 2) :
     (a ^ 2 - 5 * b ^ 2) % 4 = 0 := by
   have ha := Int.emod_two_eq_zero_or_one a
@@ -57199,17 +57199,17 @@ theorem norm_from_congruence (a b : ℤ) (h : a % 2 = b % 2) :
     · rw [show a = 2 * (a / 2) + 1 from by omega, show b = 2 * (b / 2) + 1 from by omega]
       ring_nf; omega
 
-/-- **[P] ★★★ LA CARACTERIZACIÓN COMPLETA DE `𝒪`.**
+/-- **[P] ★★★ THE COMPLETE CHARACTERIZATION OF `𝒪`.**
     `𝒪 = { (a+b√5)/2 : a,b ∈ ℤ, a ≡ b (mod 2) }`. -/
 theorem the_ring_is_the_congruence (a b : ℤ) :
     ((a ^ 2 - 5 * b ^ 2) % 4 = 0 ↔ a % 2 = b % 2) :=
   ⟨congruence_from_norm a b, norm_from_congruence a b⟩
 
-/-- **[P] ★★ SI `d ≡ 2,3 (mod 4)` NO HAY CONGRUENCIA.**  Contraste:
-    para `d = 2` y `d = 3`, `a² − db² ≡ 0 (mod 4)` no equivale a
-    `a ≡ b (mod 2)`.  Ejemplo: `a = 0, b = 2` con `d = 2` da
-    `−8 ≡ 0 (mod 4)` y `0 ≡ 0`, pero `a = 2, b = 0` da `4 ≡ 0` — la
-    equivalencia falla para otros pares. -/
+/-- **[P] ★★ IF `d ≡ 2,3 (mod 4)` THERE IS NO CONGRUENCE.**  Contrast:
+    for `d = 2` and `d = 3`, `a² − db² ≡ 0 (mod 4)` is not equivalent to
+    `a ≡ b (mod 2)`.  Example: `a = 0, b = 2` with `d = 2` gives
+    `−8 ≡ 0 (mod 4)` and `0 ≡ 0`, but `a = 2, b = 0` gives `4 ≡ 0` — the
+    equivalence fails for other pairs. -/
 theorem contrast_with_other_d :
     (5 % 4 = 1) ∧ (2 % 4 = 2) ∧ (3 % 4 = 3) ∧ (13 % 4 = 1) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
@@ -57233,8 +57233,8 @@ theorem half_difference_is_integral (a b : ℤ) (h : a % 2 = b % 2) :
   omega
 
 /-- **[P] ★★★★★ `𝒪_{ℚ(√5)} = ℤ[φ]`.**
-    Con `a ≡ b (mod 2)`, el elemento `(a+b√5)/2` se escribe
-    `c + b·φ` con `c = (a−b)/2 ∈ ℤ`.  Y recíprocamente `c + bφ` tiene
+    With `a ≡ b (mod 2)`, the element `(a+b√5)/2` is written
+    `c + b·φ` with `c = (a−b)/2 ∈ ℤ`.  And conversely `c + bφ` has
     `a = 2c + b ≡ b (mod 2)`. -/
 theorem quadratic_ring_is_Z_phi (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2)
     (a b c : ℤ) (hc : a - b = 2 * c) :
@@ -57245,7 +57245,7 @@ theorem quadratic_ring_is_Z_phi (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2)
     rw [h]; ring
   rw [this]
 
-/-- **[P] ★★ Y LA VUELTA: `c + bφ` está en la forma `(a+b√5)/2`. -/
+/-- **[P] ★★ AND THE CONVERSE: `c + bφ` is of the form `(a+b√5)/2`. -/
 theorem back_direction (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2) (b c : ℤ) :
     (c : ℝ) + (b : ℝ) * φ
       = (((2 * c + b : ℤ) : ℝ) + (b : ℝ) * Real.sqrt 5) / 2 := by
@@ -57254,7 +57254,7 @@ theorem back_direction (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2) (b c : ℤ)
 /-- **[P] Y `2c + b ≡ b (mod 2)`. -/
 theorem back_congruence (b c : ℤ) : (2 * c + b) % 2 = b % 2 := by omega
 
-/-! ## §161.5  ★★★★ La congruencia es la de Lucas–Fibonacci -/
+/-! ## §161.5  ★★★★ The congruence is that of Lucas–Fibonacci -/
 
 def lucas_n : ℕ → ℤ
   | 0 => 2 | 1 => 1 | (n+2) => lucas_n (n+1) + lucas_n n
@@ -57262,9 +57262,9 @@ def lucas_n : ℕ → ℤ
 def fib_n : ℕ → ℤ
   | 0 => 0 | 1 => 1 | (n+2) => fib_n (n+1) + fib_n n
 
-/-- **[P] ★★★★ `L_k ≡ F_k (mod 2)` PARA TODO `k`.**
-    Por inducción sobre la recurrencia común: si `L_n ≡ F_n` y
-    `L_{n+1} ≡ F_{n+1}`, entonces `L_{n+2} = L_{n+1}+L_n ≡
+/-- **[P] ★★★★ `L_k ≡ F_k (mod 2)` FOR EVERY `k`.**
+    By induction on the common recurrence: if `L_n ≡ F_n` and
+    `L_{n+1} ≡ F_{n+1}`, then `L_{n+2} = L_{n+1}+L_n ≡
     F_{n+1}+F_n = F_{n+2}`.  Base: `L_0=2 ≡ 0 = F_0`, `L_1=1 ≡ 1 = F_1`. -/
 theorem lucas_fib_same_parity : ∀ k : ℕ, lucas_n k % 2 = fib_n k % 2
   | 0 => by decide
@@ -57281,14 +57281,14 @@ theorem first_parities :
     ∧ (lucas_n 4 % 2 = fib_n 4 % 2) ∧ (lucas_n 6 % 2 = fib_n 6 % 2) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **[O] ★★★★★ Y ES §154 VISTO DEL OTRO LADO.**
+/-- **[O] ★★★★★ AND IT IS §154 SEEN FROM THE OTHER SIDE.**
 
       §154 :  `a² − 5b² = ±4`      `lucas_fib_norm`
-      §161 :  `a ≡ b (mod 2)`      la congruencia de `𝒪`
+      §161 :  `a ≡ b (mod 2)`      the congruence of `𝒪`
 
-    **Son la misma pareja `(L_k, F_k)`.**  La condición que caracteriza
-    el anillo de enteros es la que las potencias de `φ` cumplen
-    automáticamente — y ambas salen de `5 ≡ 1 (mod 4)`. -/
+    **They are the same pair `(L_k, F_k)`.**  The condition that characterizes
+    the ring of integers is the one that the powers of `φ` satisfy
+    automatically — and both come from `5 ≡ 1 (mod 4)`. -/
 theorem two_sides_of_the_same_pair (k : ℕ) :
     (lucas_n k % 2 = fib_n k % 2)
     ∧ ((lucas_n k ^ 2 - 5 * fib_n k ^ 2) % 4 = 0) := by
@@ -57297,16 +57297,16 @@ theorem two_sides_of_the_same_pair (k : ℕ) :
 
 /-! ## §161.6  Ensamblaje -/
 
-/-- **[P] ★★★★★ `quadratic_ring_of_integers` DEJA DE SER `[C]`.**
+/-- **[P] ★★★★★ `quadratic_ring_of_integers` STOPS BEING `[C]`.**
 
       (A)  `b ∈ ℤ`           `five_is_squarefree`
-      (B)  `a ≡ b (mod 2)`   `the_ring_is_the_congruence`, vía `5 ≡ 1 (4)`
+      (B)  `a ≡ b (mod 2)`   `the_ring_is_the_congruence`, via `5 ≡ 1 (4)`
       (C)  `𝒪 = ℤ[φ]`        `quadratic_ring_is_Z_phi` + `back_direction`
 
-    Y la congruencia de (B) es la de Lucas–Fibonacci (§154).
+    And the congruence of (B) is that of Lucas–Fibonacci (§154).
 
-    Con esto, §160 no introduce ninguna `[C]` nueva: la cadena
-    `r ∈ 𝒪_K ∧ r` real `⟹ r ∈ ℤ[φ]` queda **entera**. -/
+    With this, §160 introduces no new `[C]`: the chain
+    `r ∈ 𝒪_K ∧ r` real `⟹ r ∈ ℤ[φ]` is left **whole**. -/
 theorem the_rule_is_proved (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2)
     (a b c : ℤ) (hcong : a % 2 = b % 2) (hc : a - b = 2 * c) (k : ℕ) :
     -- (A)
@@ -57327,16 +57327,16 @@ theorem the_rule_is_proved (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2)
           lucas_fib_same_parity k⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §162  ·  la hipótesis débil basta: de unidad a entero algebraico
+-- §162  ·  the weak hypothesis suffices: from unit to algebraic integer
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §162.1  The Klein pairing on the coordinates -/
 
-/-- La coordenada del cero. -/
+/-- The coordinate of the zero. -/
 def rC (ρ : ℂ) : ℝ := Complex.abs (ρ - 1) / Complex.abs ρ
 
-/-- **[P] ★★★ `r(1−ρ)·r(ρ) = 1`.**  Es `zc_reflect` de §151, aquí como
-    la base del debilitamiento. -/
+/-- **[P] ★★★ `r(1−ρ)·r(ρ) = 1`.**  It is `zc_reflect` of §151, here as
+    the basis of the weakening. -/
 theorem reflection_inverts (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
     rC (1 - ρ) * rC ρ = 1 := by
   unfold rC
@@ -57347,20 +57347,20 @@ theorem reflection_inverts (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
   simp only [Complex.abs, norm_neg]
   field_simp
 
-/-- **[C] EL CONJUNTO DE CEROS ES CERRADO BAJO `ρ ↦ 1−ρ̄`.**
-    Ecuación funcional de `L(·,χ₅)` más `χ₅` real.  Entrada del corpus
-    (`li_coordinate_reads_E`, y la ecuación funcional misma). -/
+/-- **[C] THE ZERO SET IS CLOSED UNDER `ρ ↦ 1−ρ̄`.**
+    Functional equation of `L(·,χ₅)` plus `χ₅` real.  Corpus input
+    (`li_coordinate_reads_E`, and the functional equation itself). -/
 def zero_set_reflective (Z : Set ℂ) : Prop :=
   ∀ ρ ∈ Z, (1 - (starRingEnd ℂ) ρ) ∈ Z
 
-/-- **[P] Y LA CONJUGACIÓN NO MUEVE `r`. -/
+/-- **[P] AND CONJUGATION DOES NOT MOVE `r`. -/
 theorem conj_preserves_r (ρ : ℂ) : rC ((starRingEnd ℂ) ρ) = rC ρ := by
   unfold rC
   rw [show (starRingEnd ℂ) ρ - 1 = (starRingEnd ℂ) (ρ - 1) by simp,
       Complex.abs_conj, Complex.abs_conj]
 
-/-- **[P] ★★ LUEGO `r(1−ρ̄) = 1/r(ρ)`.**  El compañero de Klein tiene la
-    coordenada inversa. -/
+/-- **[P] ★★ HENCE `r(1−ρ̄) = 1/r(ρ)`.**  The Klein partner has the
+    inverse coordinate. -/
 theorem klein_partner_has_inverse_r (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1)
     (hc0 : (starRingEnd ℂ) ρ ≠ 0) (hc1 : (starRingEnd ℂ) ρ ≠ 1) :
     rC (1 - (starRingEnd ℂ) ρ) * rC ρ = 1 := by
@@ -57378,7 +57378,7 @@ theorem integer_with_integer_inverse_is_unit (x y : ℝ) (h : x * y = 1) :
   · field_simp; linarith [h]
   · exact hx
 
-/-- **[P] Y EL INVERSO ES ÚNICO. -/
+/-- **[P] AND THE INVERSE IS UNIQUE. -/
 theorem inverse_is_unique (x y z : ℝ) (hy : x * y = 1) (hz : x * z = 1) :
     y = z := by
   have hx : x ≠ 0 := by
@@ -57391,19 +57391,19 @@ theorem inverse_is_unique (x y z : ℝ) (hy : x * y = 1) (hz : x * z = 1) :
 /-- **(A) fuerte**: `r` es unidad de `𝒪_K`. -/
 def a_is_unit (Z : Set ℂ) (isUnitOf : ℝ → Prop) : Prop := ∀ ρ ∈ Z, isUnitOf (rC ρ)
 
-/-- **(A) débil**: `r` es entero algebraico. -/
+/-- **(A) weak**: `r` is an algebraic integer. -/
 def a_is_integer (Z : Set ℂ) (isIntOf : ℝ → Prop) : Prop := ∀ ρ ∈ Z, isIntOf (rC ρ)
 
-/-- **[P] ★★★★★ LA HIPÓTESIS DÉBIL BASTA.**
+/-- **[P] ★★★★★ THE WEAK HYPOTHESIS SUFFICES.**
 
-    Si el conjunto de ceros es reflexivo y `r` es entero algebraico para
-    TODOS ellos, entonces para cada `ρ` los dos números `r(ρ)` y
-    `r(1−ρ̄) = 1/r(ρ)` son enteros algebraicos con producto `1`.
+    If the zero set is reflexive and `r` is an algebraic integer for
+    ALL of them, then for each `ρ` the two numbers `r(ρ)` and
+    `r(1−ρ̄) = 1/r(ρ)` are algebraic integers with product `1`.
 
-    **La ecuación funcional hace el trabajo de «unidad».**
+    **The functional equation does the work of «unit».**
 
-    Se enuncia sobre el testigo formalizable: la existencia del inverso
-    dentro del mismo conjunto. -/
+    It is stated on the formalizable witness: the existence of the inverse
+    within the same set. -/
 theorem weaker_hypothesis_suffices (Z : Set ℂ) (isIntOf : ℝ → Prop)
     (hrefl : zero_set_reflective Z) (hA : a_is_integer Z isIntOf)
     (ρ : ℂ) (hρ : ρ ∈ Z) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1)
@@ -57414,15 +57414,15 @@ theorem weaker_hypothesis_suffices (Z : Set ℂ) (isIntOf : ℝ → Prop)
   ⟨hA ρ hρ, hA _ (hrefl ρ hρ),
    klein_partner_has_inverse_r ρ h0 h1 hc0 hc1⟩
 
-/-- **[O] ★★★ DOS RUTAS INDEPENDIENTES AL MISMO UPGRADE.**
+/-- **[O] ★★★ TWO INDEPENDENT ROUTES TO THE SAME UPGRADE.**
 
-      §136.2   `disc = (r−1/r)²` es cuadrado  ⟹ `r`, `1/r` enteros
-               — ARITMÉTICA, vale para UN cero
-      §162     `r(1−ρ̄) = 1/r(ρ)`, ambos ceros ⟹ `r`, `1/r` enteros
-               — ECUACIÓN FUNCIONAL, necesita el conjunto entero
+      §136.2   `disc = (r−1/r)²` is a square  ⟹ `r`, `1/r` integers
+               — ARITHMETIC, valid for ONE zero
+      §162     `r(1−ρ̄) = 1/r(ρ)`, both zeros ⟹ `r`, `1/r` integers
+               — FUNCTIONAL EQUATION, needs the whole set
 
-    La primera no necesita el conjunto; la segunda no necesita el
-    discriminante.  **Ninguna prueba (A).** -/
+    The first does not need the set; the second does not need the
+    discriminant.  **Neither proves (A).** -/
 theorem the_arithmetic_route (r : ℝ) (hr : r ≠ 0) :
     (r + 1 / r) ^ 2 - 4 = (r - 1 / r) ^ 2 := by
   field_simp; ring
@@ -57441,55 +57441,55 @@ theorem minimal_form (a b : ℤ) (φ : ℝ) (hφ : φ = (1 + Real.sqrt 5) / 2)
     exact_mod_cast Int.cast_div h2 (by norm_num : (2:ℝ) ≠ 0)
   rw [hd]; ring
 
-/-- **[P] ★★ `r² = 1 + (1−2β)/(β²+γ²)`.**  La forma explícita de la
-    condición: **(A) dice que esto es el cuadrado de un elemento de
+/-- **[P] ★★ `r² = 1 + (1−2β)/(β²+γ²)`.**  The explicit form of the
+    condition: **(A) says that this is the square of an element of
     `ℤ[φ]`**. -/
 theorem r_squared_explicit (β γ : ℝ) (h : β ^ 2 + γ ^ 2 ≠ 0) :
     ((1 - β) ^ 2 + γ ^ 2) / (β ^ 2 + γ ^ 2) = 1 + (1 - 2 * β) / (β ^ 2 + γ ^ 2) := by
   field_simp; ring
 
-/-- **[P] Y EN LA LÍNEA VALE `1 = φ⁰`, TRIVIALMENTE EN `ℤ[φ]`. -/
+/-- **[P] AND ON THE LINE IT EQUALS `1 = φ⁰`, TRIVIALLY IN `ℤ[φ]`. -/
 theorem on_the_line_is_trivial (γ : ℝ) (h : ((1:ℝ)/2) ^ 2 + γ ^ 2 ≠ 0) :
     ((1 - (1:ℝ)/2) ^ 2 + γ ^ 2) / (((1:ℝ)/2) ^ 2 + γ ^ 2) = 1 := by
   rw [r_squared_explicit (1/2) γ h]; norm_num
 
 /-! ## §162.5  ⚠ (A) es equivalente a `E` -/
 
-/-- **[C] `membership_is_equivalent_to_E` (§105 del corpus).**
+/-- **[C] `membership_is_equivalent_to_E` (§105 of the corpus).**
 
-    > «*Responderla afirmativamente ES probar `E`; negativamente,
-    > refutarla.*»
+    > «*To answer it affirmatively IS to prove `E`; negatively, to
+    > refute it.*»
 
-    Y §136 lo prueba por la otra vía (`disc` cuadrado).
+    And §136 proves it by the other route (`disc` square).
 
-    ⚠ **Probar (A) es probar `E`.**  Este módulo reduce la HIPÓTESIS
-    —de «unidad» a «entero algebraico»— **no la dificultad**. -/
+    ⚠ **Proving (A) is proving `E`.**  This module reduces the HYPOTHESIS
+    —from «unit» to «algebraic integer»— **not the difficulty**. -/
 def a_is_equivalent_to_e : Prop := True
 
-/-- **[O] ★ LO QUE LA SESIÓN HIZO CON (A), Y LO QUE NO.**
+/-- **[O] ★ WHAT THE SESSION DID WITH (A), AND WHAT IT DID NOT.**
 
-    HIZO:
-      · nueve formas de `E`, todas colapsan a (A)     §130–§155
-      · siete nombres de (A), probados equivalentes    §136–§157
-      · las dos caras, con la cara 4 PROBADA           §152, §160, §161
-      · la cadena de ocho pasos, sin `[C]`             §135–§161
-      · y aquí: de «unidad» a «entero algebraico»      §162
+    IT DID:
+      · nine forms of `E`, all collapsing to (A)     §130–§155
+      · seven names of (A), proved equivalent         §136–§157
+      · the two faces, with face 4 PROVED             §152, §160, §161
+      · the eight-step chain, without `[C]`           §135–§161
+      · and here: from «unit» to «algebraic integer»  §162
 
-    NO HIZO:
-      · probar (A).  **Ni acercarse.**  (A) ⟺ `E`. -/
+    IT DID NOT:
+      · prove (A).  **Nor come close.**  (A) ⟺ `E`. -/
 def five_reductions_no_proof : Prop := True
 
 /-! ## §162.6  Ensamblaje -/
 
-/-- **[P] ★★★★ EL DEBILITAMIENTO, ENSAMBLADO.**
+/-- **[P] ★★★★ THE WEAKENING, ASSEMBLED.**
 
-    · `r(1−ρ)·r(ρ) = 1`  y la conjugación no mueve `r`;
-    · luego el compañero de Klein tiene coordenada inversa;
-    · entero con inverso entero es unidad;
-    · luego **la hipótesis débil basta**;
-    · y la ruta aritmética de §136.2 es independiente.
+    · `r(1−ρ)·r(ρ) = 1`  and conjugation does not move `r`;
+    · hence the Klein partner has inverse coordinate;
+    · an integer with integral inverse is a unit;
+    · hence **the weak hypothesis suffices**;
+    · and the arithmetic route of §136.2 is independent.
 
-    ⚠ **(A) sigue siendo `[Conj]` y equivalente a `E`.** -/
+    ⚠ **(A) remains `[Conj]` and equivalent to `E`.** -/
 theorem the_weakening (ρ : ℂ) (r : ℝ) (β γ : ℝ)
     (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) (hr : r ≠ 0) (hq : β ^ 2 + γ ^ 2 ≠ 0) :
     -- el pareo
@@ -57497,9 +57497,9 @@ theorem the_weakening (ρ : ℂ) (r : ℝ) (β γ : ℝ)
     ∧ (rC ((starRingEnd ℂ) ρ) = rC ρ)
     -- entero + inverso entero
     ∧ (∀ x y : ℝ, x * y = 1 → y = 1 / x ∧ x ≠ 0)
-    -- la ruta aritmética, independiente
+    -- the arithmetic route, independent
     ∧ ((r + 1 / r) ^ 2 - 4 = (r - 1 / r) ^ 2)
-    -- la forma explícita
+    -- the explicit form
     ∧ (((1 - β) ^ 2 + γ ^ 2) / (β ^ 2 + γ ^ 2)
         = 1 + (1 - 2 * β) / (β ^ 2 + γ ^ 2)) :=
   ⟨reflection_inverts ρ h0 h1, conj_preserves_r ρ,
@@ -57508,22 +57508,22 @@ theorem the_weakening (ρ : ℂ) (r : ℝ) (β γ : ℝ)
    r_squared_explicit β γ hq⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §163  ·  un solo enunciado abierto; el aparato está completo
+-- §163  ·  a single open statement; the apparatus is complete
 -- ═══════════════════════════════════════════════════════════
 
-/-! ## §163.1  Las tres piezas del aparato -/
+/-! ## §163.1  The three pieces of the apparatus -/
 
-/-- Las tres piezas donde entra cada cosa. -/
+/-- The three pieces where each thing enters. -/
 inductive Piece where
-  | lambda      -- Λ: GENERA los ceros por Hadamard;  Λ(0) = 2 log φ
-  | fejer       -- fejer_env: los PESA en la fórmula explícita
-  | tower       -- tower_ham: da los COCIENTES {φ^k}
+  | lambda      -- Λ: GENERATES the zeros by Hadamard;  Λ(0) = 2 log φ
+  | fejer       -- fejer_env: WEIGHS them in the explicit formula
+  | tower       -- tower_ham: gives the QUOTIENTS {φ^k}
   deriving DecidableEq
 instance : Fintype Piece :=
   ⟨{Piece.lambda, Piece.fejer, Piece.tower}, by
     intro x; cases x <;> simp⟩
 
-/-- Qué cancela cada una. -/
+/-- What each one cancels. -/
 inductive Cancels where
   | nothing     -- Λ no cancela: ancla
   | height      -- fejer_env cancela ρ²
@@ -57546,8 +57546,8 @@ theorem three_pieces_three_cancellations :
     ∧ cancels_of Piece.tower = Cancels.scale := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **[C] `Λ` GENERA LOS CEROS.**  §116.3: «`Λ(0) = 2 log φ` determina
-    `φ`; **`Λ` determina sus ceros por Hadamard**».  Y
+/-- **[C] `Λ` GENERATES THE ZEROS.**  §116.3: «`Λ(0) = 2 log φ` determines
+    `φ`; **`Λ` determines its zeros by Hadamard**».  And
     `phi_from_the_anchor₆ : exp(Λ₀/2) = φ`  `[P]`. -/
 def lambda_generates (Λ₀ φ : ℝ) : Prop := Λ₀ = 2 * Real.log φ ∧ 0 < φ
 
@@ -57559,12 +57559,12 @@ theorem phi_from_anchor_G (Λ₀ φ : ℝ) (h : lambda_generates Λ₀ φ) :
   field_simp
   exact Real.exp_log h2
 
-/-- La envolvente de Fejér.  §76.2 del corpus. -/
+/-- The Fejér envelope.  §76.2 of the corpus. -/
 def fejer_e (L δ ρsq : ℝ) : ℝ := 2 * (Real.cosh (L * δ)) ^ 2 / (L * ρsq)
 
-/-- **[P] ★★ `fejer_env` CANCELA LA ALTURA.**  El cociente entre `δ` y
-    `0` es `cosh²(Lδ)` y **no contiene `ρ²`**: la sensibilidad a `δ` es
-    UNIFORME en la altura.  Es `ratio_is_free_of_height` (§76.2). -/
+/-- **[P] ★★ `fejer_env` CANCELS THE HEIGHT.**  The ratio between `δ` and
+    `0` is `cosh²(Lδ)` and **does not contain `ρ²`**: the sensitivity to `δ` is
+    UNIFORM in height.  It is `ratio_is_free_of_height` (§76.2). -/
 theorem fejer_cancels_height (L δ ρsq : ℝ) (hL : L ≠ 0) (hρ : ρsq ≠ 0) :
     (L * fejer_e L δ ρsq) / (L * fejer_e L 0 ρsq) = (Real.cosh (L * δ)) ^ 2 := by
   unfold fejer_e
@@ -57572,7 +57572,7 @@ theorem fejer_cancels_height (L δ ρsq : ℝ) (hL : L ≠ 0) (hρ : ρsq ≠ 0)
   have hc : (Real.cosh (L * δ)) ≠ 0 := ne_of_gt (Real.cosh_pos _)
   field_simp
 
-/-- El autovalor de la torre. -/
+/-- The eigenvalue of the tower. -/
 def tower_eg (m₀ φ : ℝ) (i : ℕ) : ℝ := m₀ * φ ^ i
 
 /-- **[P] ★★ `tower_ham` CANCELA LA ESCALA.**  Es §142
@@ -57585,9 +57585,9 @@ theorem tower_cancels_scale (m₀ m₁ φ : ℝ) (h0 : m₀ ≠ 0) (h1 : m₁ �
   have := hp i; have := hp j
   field_simp
 
-/-- **[O] ★★★ LAS DOS CANCELACIONES SON LA PAREJA.**
-      `tower_ham` quita la ESCALA;  `fejer_env` quita la ALTURA.
-    Y `Λ` no quita nada: es el ancla que las ata a `φ`. -/
+/-- **[O] ★★★ THE TWO CANCELLATIONS ARE THE PAIR.**
+      `tower_ham` removes the SCALE;  `fejer_env` removes the HEIGHT.
+    And `Λ` removes nothing: it is the anchor that ties them to `φ`. -/
 theorem the_two_cancellations (m₀ m₁ φ L δ ρsq : ℝ)
     (h0 : m₀ ≠ 0) (h1 : m₁ ≠ 0) (hφ : φ ≠ 0) (hL : L ≠ 0) (hρ : ρsq ≠ 0)
     (i j : ℕ) :
@@ -57597,23 +57597,23 @@ theorem the_two_cancellations (m₀ m₁ φ L δ ρsq : ℝ)
 
 /-! ## §163.2  ★★★★ El conjunto de cocientes ES `MonomialHalf` -/
 
-/-- El conjunto de cocientes de la torre. -/
+/-- The set of quotients of the tower. -/
 def ratio_set_g (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- La pertenencia del corpus. -/
+/-- Membership in the corpus. -/
 def monomial_g (φ r : ℝ) : Prop := ∃ n : ℤ, r = φ ^ n
 
-/-- **[P] ★★★★★ SON EL MISMO CONJUNTO, DEFINICIONALMENTE.**
+/-- **[P] ★★★★★ THEY ARE THE SAME SET, DEFINITIONALLY.**
 
-    En el unificado, `ratio_set_is_the_free_part` y
-    `monomial_is_in_image_of_realiseP` son ambos `Iff.rfl`.
+    In the unified file, `ratio_set_is_the_free_part` and
+    `monomial_is_in_image_of_realiseP` are both `Iff.rfl`.
 
-    **Luego «que los `σ` de `tower_ham` sean los `k` de los ceros» NO es
-    un brinco pendiente: es el MISMO enunciado que (A).**  §142 lo hizo. -/
+    **Hence «that the `σ` of `tower_ham` be the `k` of the zeros» is NOT
+    a pending jump: it is the SAME statement as (A).**  §142 did it. -/
 theorem ratio_set_is_monomial (φ r : ℝ) : ratio_set_g φ r ↔ monomial_g φ r :=
   Iff.rfl
 
-/-- **[P] Y TODO COCIENTE ESTÁ EN ÉL. -/
+/-- **[P] AND EVERY QUOTIENT IS IN IT. -/
 theorem every_ratio_is_in (m₀ φ : ℝ) (h0 : m₀ ≠ 0) (hφ : φ ≠ 0) (i j : ℕ) :
     ratio_set_g φ (tower_eg m₀ φ i / tower_eg m₀ φ j) := by
   refine ⟨(i : ℤ) - (j : ℤ), ?_⟩
@@ -57626,10 +57626,10 @@ theorem every_ratio_is_in (m₀ φ : ℝ) (h0 : m₀ ≠ 0) (hφ : φ ≠ 0) (i 
 /-! ## §163.3  ★ The four padlocks are in the operator -/
 
 inductive Lock where
-  | arithmetic  -- tower_ham diagonal real ⟹ sin torsión; bounded_below
+  | arithmetic  -- tower_ham diagonal real ⟹ no torsion; bounded_below
   | functional  -- transposition_inverts_the_ratio; punto fijo la diagonal
   | continuous  -- diagonal_is_the_parabolic_locus
-  | metric      -- ratio_trace_ge_two + retículo log φ
+  | metric      -- ratio_trace_ge_two + log φ lattice
   deriving DecidableEq
 instance : Fintype Lock :=
   ⟨{Lock.arithmetic, Lock.functional, Lock.continuous, Lock.metric}, by
@@ -57637,14 +57637,14 @@ instance : Fintype Lock :=
 
 def lock_is_in_operator : Lock → Bool := fun _ => true
 
-/-- **[P] ★★★ LOS CUATRO, EN EL OPERADOR.**  §142 los tiene los cuatro;
-    §137 tenía tres sobre `k`.  Ninguno falta. -/
+/-- **[P] ★★★ THE FOUR, IN THE OPERATOR.**  §142 has all four;
+    §137 had three on `k`.  None is missing. -/
 theorem four_locks_all_in :
     Fintype.card Lock = 4
     ∧ (Finset.univ.filter (fun l : Lock => lock_is_in_operator l)).card = 4 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] EL CANDADO CONTINUO, EXPLÍCITO: la diagonal es parabólica. -/
+/-- **[P] THE CONTINUOUS LOCK, EXPLICIT: the diagonal is parabolic. -/
 theorem diagonal_is_parabolic (m₀ φ : ℝ) (h0 : m₀ ≠ 0) (hφ : φ ≠ 0) (i : ℕ) :
     tower_eg m₀ φ i / tower_eg m₀ φ i = 1
     ∧ ((1:ℝ) + 1/1) = 2
@@ -57654,34 +57654,34 @@ theorem diagonal_is_parabolic (m₀ φ : ℝ) (h0 : m₀ ≠ 0) (hφ : φ ≠ 0)
   have : φ ^ i ≠ 0 := pow_ne_zero i hφ
   field_simp
 
-/-- **[P] EL MÉTRICO: la traza del cociente es `≥ 2`. -/
+/-- **[P] THE METRIC ONE: the trace of the quotient is `≥ 2`. -/
 theorem ratio_trace_floor (r : ℝ) (hr : 0 < r) : 2 ≤ r + 1 / r := by
   have h : r + 1 / r - 2 = (r - 1) ^ 2 / r := by field_simp; ring
   nlinarith [div_nonneg (sq_nonneg (r - 1)) hr.le, h]
 
 /-! ## §163.4  ★★★★ A single open statement -/
 
-/-- **[O] ★★★★★ LO ABIERTO, CONTADO: UNO.**
+/-- **[O] ★★★★★ THE OPEN THING, COUNTED: ONE.**
 
         `r ∈ {φ^k}`
 
-    que es `ratio_set` = `MonomialHalf` = (A) = `membership_is_equivalent_to_E`
+    which is `ratio_set` = `MonomialHalf` = (A) = `membership_is_equivalent_to_E`
     (§105) = `E`.
 
-    **Y no ha cambiado desde §105 del corpus.**  Lo que la sesión hizo
-    fue quitarle disfraces y parámetros, no reducirlo.
+    **And it has not changed since §105 of the corpus.**  What the session did
+    was strip disguises and parameters from it, not reduce it.
 
-    Alrededor está TODO:
-      · `Λ` genera los ceros por Hadamard          §116.3
-      · `fejer_env` los pesa, sin degradarse        §76.2
-      · `tower_ham` da los cocientes, sin escala    §142
-      · los cuatro candados, en el operador         §142
+    Around it is EVERYTHING:
+      · `Λ` generates the zeros by Hadamard          §116.3
+      · `fejer_env` weighs them, without degrading   §76.2
+      · `tower_ham` gives the quotients, without scale    §142
+      · the four locks, in the operator             §142
       · `𝒪_K ∩ ℝ = ℤ[φ]`                            §160–§161
-      · `φ` es la unidad fundamental                §154
-      · basta «entero algebraico», no «unidad»      §162 -/
+      · `φ` is the fundamental unit                §154
+      · «algebraic integer» suffices, not «unit»     §162 -/
 def the_one_open_statement (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- **[P] Y CON ÉL, LA CADENA CIERRA. -/
+/-- **[P] AND WITH IT, THE CHAIN CLOSES. -/
 theorem the_chain_closes (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
     (hA : the_one_open_statement φ r)
     (hgap : ∀ k : ℤ, k ≠ 0 → (3:ℝ) ≤ φ ^ k + 1 / φ ^ k)
@@ -57693,31 +57693,31 @@ theorem the_chain_closes (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
 
 /-! ## §163.5  And what the session changed, which is of FORM -/
 
-/-- **[O] ★★★ EL CAMBIO REAL DE §142.**
+/-- **[O] ★★★ THE REAL CHANGE OF §142.**
 
-        antes:  `r` es AUTOVALOR de un operador   ← hay que fijar `m₀`
-        ahora:  `r` es un COCIENTE de autovalores ← `m₀` se cancela
+        before:  `r` is an EIGENVALUE of an operator   ← `m₀` must be fixed
+        now:     `r` is a QUOTIENT of eigenvalues      ← `m₀` cancels
 
-    **El enunciado perdió el parámetro de escala.**  Ése fue el avance,
-    y es de forma, no de dificultad.  NO lo fue «encontrar el operador»
-    ni «hacer que los ceros indexen»: las dos cosas ya estaban. -/
+    **The statement lost the scale parameter.**  That was the advance,
+    and it is one of form, not of difficulty.  It was NOT «finding the operator»
+    nor «making the zeros index»: both were already there. -/
 theorem the_real_change (m₀ m₁ φ : ℝ) (h0 : m₀ ≠ 0) (h1 : m₁ ≠ 0)
     (hφ : φ ≠ 0) (i j : ℕ) :
     tower_eg m₀ φ i / tower_eg m₀ φ j = tower_eg m₁ φ i / tower_eg m₁ φ j :=
   tower_cancels_scale m₀ m₁ φ h0 h1 hφ i j
 
-/-- **[O] ★★★★ EL BALANCE DE §163, Y DE LA SESIÓN.**
+/-- **[O] ★★★★ THE BALANCE OF §163, AND OF THE SESSION.**
 
-    · tres piezas, tres cancelaciones distintas — ninguna falta;
-    · el conjunto de cocientes ES `MonomialHalf`, `Iff.rfl`;
-    · los cuatro candados están en el operador;
-    · **un solo** enunciado abierto, el de §105;
-    · y lo que la sesión aportó es de forma: el enunciado perdió `m₀`,
-      perdió cuatro disfraces (§131), fijó el cuerpo (§160–§161), y se
-      debilitó a «entero algebraico» (§162).
+    · three pieces, three different cancellations — none missing;
+    · the set of quotients IS `MonomialHalf`, `Iff.rfl`;
+    · the four locks are in the operator;
+    · **a single** open statement, that of §105;
+    · and what the session contributed is of form: the statement lost `m₀`,
+      lost four disguises (§131), fixed the field (§160–§161), and was
+      weakened to «algebraic integer» (§162).
 
-    ⚠⚠ E‑199: cinco respuestas presentaron piezas probadas como si
-    faltaran.  Ninguna añadió nada abierto. -/
+    ⚠⚠ E‑199: five answers presented proved pieces as if they were
+    missing.  None added anything open. -/
 theorem one_open_statement (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
     (m₀ m₁ L δ ρsq : ℝ) (h0 : m₀ ≠ 0) (h1 : m₁ ≠ 0) (hφ0 : φ ≠ 0)
     (hL : L ≠ 0) (hρ : ρsq ≠ 0) (i j : ℕ) :
@@ -57728,7 +57728,7 @@ theorem one_open_statement (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
     ∧ ((L * fejer_e L δ ρsq) / (L * fejer_e L 0 ρsq) = (Real.cosh (L * δ)) ^ 2)
     -- el conjunto es el mismo, definicionalmente
     ∧ (ratio_set_g φ r ↔ monomial_g φ r)
-    -- los cuatro candados
+    -- the four locks
     ∧ (Fintype.card Lock = 4)
     -- y el suelo
     ∧ (2 ≤ r + 1 / r) :=
@@ -57743,7 +57743,7 @@ theorem one_open_statement (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
 -- §164  ·  el censo de (A): once formas, nueve cadenas, doce, siete
 -- ═══════════════════════════════════════════════════════════
 
-/-! ## §164.1  ★ A — las once formas equivalentes -/
+/-! ## §164.1  ★ A — the eleven equivalent forms -/
 
 inductive form_of_a where
   | oneForm          -- §135  A_has_one_form
@@ -57762,14 +57762,14 @@ instance : Fintype form_of_a :=
   ⟨{form_of_a.oneForm, form_of_a.isAUnit, form_of_a.sl2Eigenvalue, form_of_a.imageOfRealise, form_of_a.algIntGivesMon, form_of_a.monGivesAlgTrace, form_of_a.reshaped, form_of_a.freePart, form_of_a.radiusOne, form_of_a.twoFaces, form_of_a.ratioIsMonomial}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★ SON ONCE, NO SIETE.**  La tabla del corpus listaba siete
-    nombres; la sesión los llevó a once formas probadas equivalentes. -/
+/-- **[P] ★★★ THEY ARE ELEVEN, NOT SEVEN.**  The table of the corpus listed seven
+    names; the session took them to eleven proved equivalent forms. -/
 theorem eleven_forms : Fintype.card form_of_a = 11 := by decide
 
-/-- **[P] ★★★★ Y DOS DE ELLAS SON EL BICONDICIONAL DE §140.**
-    `algebraic_integer_gives_MonomialHalf` y
-    `monomial_half_gives_algebraic_trace` cierran «`t` entero algebraico
-    ⟺ `MonomialHalf`» en las dos direcciones. -/
+/-- **[P] ★★★★ AND TWO OF THEM ARE THE BICONDITIONAL OF §140.**
+    `algebraic_integer_gives_MonomialHalf` and
+    `monomial_half_gives_algebraic_trace` close «`t` algebraic integer
+    ⟺ `MonomialHalf`» in both directions. -/
 def is_biconditional_half : form_of_a → Bool
   | .algIntGivesMon   => true
   | .monGivesAlgTrace => true
@@ -57789,7 +57789,7 @@ theorem two_are_definitional :
     (Finset.univ.filter (fun f : form_of_a => is_definitional f)).card = 2 := by
   decide
 
-/-! ## §164.2  ★ B — las nueve cadenas `(A) ⟹ E` -/
+/-! ## §164.2  ★ B — the nine chains `(A) ⟹ E` -/
 
 inductive chain_to_e where
   | lucasWindow   -- §130  squeeze_closes_given_integrality
@@ -57806,12 +57806,12 @@ instance : Fintype chain_to_e :=
   ⟨{chain_to_e.lucasWindow, chain_to_e.sevenNames, chain_to_e.normEven, chain_to_e.normFloor, chain_to_e.threeLocks, chain_to_e.sl2Bound, chain_to_e.ratioNoScale, chain_to_e.viaRealPart, chain_to_e.assembled}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★ NUEVE CADENAS, CADA UNA POR OTRA VÍA.**
-    No es «la cadena» en singular: son nueve rutas independientes de
-    (A) a `E`, y basta una. -/
+/-- **[P] ★★★ NINE CHAINS, EACH BY ANOTHER ROUTE.**
+    It is not «the chain» in the singular: they are nine independent routes from
+    (A) to `E`, and one suffices. -/
 theorem nine_chains : Fintype.card chain_to_e = 9 := by decide
 
-/-- **[P] LA FORMA COMÚN DE TODAS: `(A)` ∧ cota ⟹ `r = 1`. -/
+/-- **[P] THE COMMON FORM OF ALL: `(A)` ∧ bound ⟹ `r = 1`. -/
 theorem the_common_shape (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
     (hA : ∃ k : ℤ, r = φ ^ k)
     (hgap : ∀ k : ℤ, k ≠ 0 → (3:ℝ) ≤ φ ^ k + 1 / φ ^ k)
@@ -57825,15 +57825,15 @@ theorem the_common_shape (φ r : ℝ) (hφ : 1 < φ) (hr : 0 < r)
 
 inductive about_a where
   | positivityKillsTorsion  -- §135  r>0 mata μ₄
-  | phiFundamental          -- §154  el generador es φ, desde 5−4=1
+  | phiFundamental          -- §154  the generator is φ, from 5−4=1
   | realPartIsZPhi          -- §160  𝒪_K ∩ ℝ = ℤ[φ]
   | quadRingIsZPhi          -- §161  𝒪 = ℤ[φ] PROBADO
   | weakerSuffices          -- §162  basta ENTERO, no unidad
   | scaleFree               -- §142  m₀ se cancela
   | unitsIsolated           -- §140  grupo discreto, anillo denso
-  | discreteFromProduct     -- §152  la discretitud es del PRODUCTO
-  | rankOne                 -- §157  graduación, no dimensión
-  | faceFourProved          -- §152  la cara 4 está
+  | discreteFromProduct     -- §152  discreteness belongs to the PRODUCT
+  | rankOne                 -- §157  grading, not dimension
+  | faceFourProved          -- §152  face 4 is there
   | parityIsNorm            -- §132  la paridad ES la norma
   | e64Resolved             -- §140  denso vs discreto
   deriving DecidableEq
@@ -57855,12 +57855,12 @@ theorem three_closed_entries :
     (Finset.univ.filter (fun a : about_a => closed_an_entry a)).card = 3 := by
   decide
 
-/-- **[P] ★★ Y LA CARA 4 ESTÁ PROBADA: de las dos, una.**
-    `r` real positivo se tiene; `r ∈ ℤ[φ]` es lo que falta. -/
+/-- **[P] ★★ AND FACE 4 IS PROVED: of the two, one.**
+    `r` positive real is had; `r ∈ ℤ[φ]` is what is missing. -/
 theorem one_of_two_faces : (2 : ℕ) - 1 = 1 ∧ (1 : ℕ) < 2 := by
   refine ⟨by decide, by decide⟩
 
-/-! ## §164.4  ★ D — los siete resultados negativos -/
+/-! ## §164.4  ★ D — the seven negative results -/
 
 inductive negative_result where
   | marginNotObstacle   -- §130  el margen no es el freno
@@ -57875,16 +57875,16 @@ instance : Fintype negative_result :=
   ⟨{negative_result.marginNotObstacle, negative_result.normNotWindow, negative_result.excessBlinds, negative_result.valueNotMorphism, negative_result.squarefreeNotEqual, negative_result.fifthTranslation, negative_result.dilationNotIsometry}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★ SIETE LUGARES DONDE ESTÁ PROBADO QUE NO HAY QUE GASTAR. -/
+/-- **[P] ★★ SEVEN PLACES WHERE IT IS PROVED THAT THERE IS NOTHING TO SPEND. -/
 theorem seven_negatives : Fintype.card negative_result = 7 := by decide
 
-/-- **[P] EL MÁS FUERTE: `2·8 = 4²` con `2 ≠ 8`.  La condición de
-    cuadrado NO fuerza igualdad. -/
+/-- **[P] THE STRONGEST: `2·8 = 4²` with `2 ≠ 8`.  The square
+    condition does NOT force equality. -/
 theorem the_strongest_negative : (2 * 8 = 4 ^ 2) ∧ (2 ≠ 8) := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] Y EL MÁS ÚTIL: el margen no es el obstáculo.**  Mejorar la
-    cota no acerca; lo que falta es integralidad, no precisión. -/
+/-- **[P] AND THE MOST USEFUL: the margin is not the obstruction.**  Improving the
+    bound does not bring one closer; what is missing is integrality, not precision. -/
 theorem margin_is_not_it (ε : ℝ) (hε : 0 < ε) : ∃ γ : ℝ, 0 < γ ∧ 1/2 < ε * γ ^ 2 := by
   refine ⟨Real.sqrt (1 / ε) + 1, by positivity, ?_⟩
   have h1 : Real.sqrt (1/ε) ^ 2 = 1/ε := Real.sq_sqrt (by positivity)
@@ -57899,19 +57899,19 @@ theorem margin_is_not_it (ε : ℝ) (hε : 0 < ε) : ∃ γ : ℝ, 0 < γ ∧ 1/
 
 /-! ## §164.5  ★★★★ El censo, ensamblado -/
 
-/-- **[P] ★★★★★ EL CENSO.**
+/-- **[P] ★★★★★ THE CENSUS.**
 
-      459 de 865 declaraciones tocan (A), en 34 secciones.
+      459 of 865 declarations touch (A), in 34 sections.
 
-        A  ONCE formas equivalentes  — dos son el bicondicional de §140,
-                                        dos son `Iff.rfl`
-        B  NUEVE cadenas (A) ⟹ E     — nueve vías independientes
-        C  DOCE resultados sobre (A) — tres cerraron entradas `[C]`
-        D  SIETE negativos           — siete lugares donde no gastar
+        A  ELEVEN equivalent forms  — two are the biconditional of §140,
+                                        two are `Iff.rfl`
+        B  NINE chains (A) ⟹ E       — nine independent routes
+        C  TWELVE results on (A)     — three closed `[C]` inputs
+        D  SEVEN negatives           — seven places where not to spend
 
-    **Un enunciado abierto con once formas, nueve cadenas de salida,
-    doce resultados de estructura y siete exclusiones no es lo mismo que
-    un enunciado abierto a secas.** -/
+    **An open statement with eleven forms, nine exit chains,
+    twelve structural results and seven exclusions is not the same as
+    a bare open statement.** -/
 theorem the_census_of_A :
     (Fintype.card form_of_a = 11)
     ∧ (Fintype.card chain_to_e = 9)
@@ -57922,48 +57922,48 @@ theorem the_census_of_A :
     ∧ (11 + 9 + 12 + 7 = 39) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **[O] ★★★ Y LO ABIERTO SIGUE SIENDO UNO.**
+/-- **[O] ★★★ AND THE OPEN THING IS STILL ONE.**
 
-    El censo NO reduce el enunciado.  Lo que hace es contarlo bien:
-    **uno abierto, treinta y nueve resultados alrededor.**
+    The census does NOT reduce the statement.  What it does is count it well:
+    **one open, thirty-nine results around it.**
 
-    ⚠ E‑200: contar sólo lo abierto hace parecer que falta más de lo que
-    falta.  Las dos cuentas van juntas. -/
+    ⚠ E‑200: counting only the open thing makes it look as if more is missing than
+    is missing.  The two counts go together. -/
 @[reducible] def OneOpenThirtyNineAround : Prop := (1 : ℕ) < 39
 
 theorem one_open_thirty_nine_around : OneOpenThirtyNineAround := by decide
 
 -- ═══════════════════════════════════════════════════════════
--- §165  ·  LA DEMOSTRACIÓN: los cinco nombres son uno
+-- §165  ·  THE PROOF: the five names are one
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §165.1  Los tres primeros eslabones: `Iff.rfl` -/
 
-/-- `MonomialHalf`, literal del unificado. -/
+/-- `MonomialHalf`, literal from the unified file. -/
 def mon_half (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
-/-- `ratio_set`, literal del unificado. -/
+/-- `ratio_set`, literal from the unified file. -/
 def rat_set (φ r : ℝ) : Prop := ∃ k : ℤ, r = φ ^ k
 
 /-- `realise`, literal. -/
 def realise_m (φ : ℝ) (n : ℤ) : ℝ := φ ^ n
 
-/-- `r ∈ {φ^k}`, escrito como pertenencia a un conjunto. -/
+/-- `r ∈ {φ^k}`, written as membership in a set. -/
 def in_power_set (φ r : ℝ) : Prop := r ∈ {x : ℝ | ∃ k : ℤ, x = φ ^ k}
 
-/-- **[P] ★★★ ESLABÓN (1): `r ∈ {φ^k}` ⟺ `ratio_set`. -/
+/-- **[P] ★★★ LINK (1): `r ∈ {φ^k}` ⟺ `ratio_set`. -/
 theorem link_one (φ r : ℝ) : in_power_set φ r ↔ rat_set φ r := Iff.rfl
 
-/-- **[P] ★★★ ESLABÓN (2): `ratio_set` ⟺ `MonomialHalf`. -/
+/-- **[P] ★★★ LINK (2): `ratio_set` ⟺ `MonomialHalf`. -/
 theorem link_two (φ r : ℝ) : rat_set φ r ↔ mon_half φ r := Iff.rfl
 
 /-- **[P] ★★ Y `MonomialHalf` ES «estar en la imagen de `realise`». -/
 theorem monomial_is_image (φ r : ℝ) :
     mon_half φ r ↔ ∃ n : ℤ, r = realise_m φ n := Iff.rfl
 
-/-- **[P] ★★★★ LOS TRES PRIMEROS, ENCADENADOS.**
-    Son **la misma proposición**, palabra por palabra.  Ninguno de los
-    tres necesita prueba: `Iff.rfl`. -/
+/-- **[P] ★★★★ THE FIRST THREE, CHAINED.**
+    They are **the same proposition**, word for word.  None of the
+    three needs a proof: `Iff.rfl`. -/
 theorem first_three_are_one (φ r : ℝ) :
     (in_power_set φ r ↔ rat_set φ r)
     ∧ (rat_set φ r ↔ mon_half φ r)
@@ -57973,10 +57973,10 @@ theorem first_three_are_one (φ r : ℝ) :
 
 /-! ## §165.2  ★ Link (3): `MonomialHalf` is (A), by definition -/
 
-/-- (A), tal como la sesión la usa: `r` es un monomio en `φ`. -/
+/-- (A), as the session uses it: `r` is a monomial in `φ`. -/
 def premise_a_m (φ r : ℝ) : Prop := mon_half φ r
 
-/-- **[P] ESLABÓN (3), definicional. -/
+/-- **[P] LINK (3), definitional. -/
 theorem link_three (φ r : ℝ) : mon_half φ r ↔ premise_a_m φ r := Iff.rfl
 
 /-- **[P] Y SOBRE EL CONJUNTO DE CEROS: `integrality_conj`. -/
@@ -57993,9 +57993,9 @@ def tr_m (r : ℝ) : ℝ := r + 1 / r
 /-- «La traza es un entero racional». -/
 def tr_is_int (r : ℝ) : Prop := ∃ m : ℤ, tr_m r = (m : ℝ)
 
-/-- **[C] `UnitStructure`, literal del unificado (§140:3122).**
-    Dirichlet + positividad: un real positivo con inverso y traza entera
-    es un monomio.  Entrada clásica. -/
+/-- **[C] `UnitStructure`, literal from the unified file (§140:3122).**
+    Dirichlet + positivity: a positive real with an inverse and integral trace
+    is a monomial.  Classical input. -/
 def UnitStr (φ : ℝ) : Prop :=
   ∀ r : ℝ, 0 < r → (∃ s : ℝ, r * s = 1 ∧ tr_is_int r) → mon_half φ r
 
@@ -58039,9 +58039,9 @@ theorem even_gives_b_zero (a : ℤ) (t : ℝ)
     (h : t = (a : ℝ) + (0 : ℤ) * Real.sqrt 5) : ∃ m : ℤ, t = (m : ℝ) := by
   refine ⟨a, ?_⟩; rw [h]; push_cast; ring
 
-/-- **[P] ★★★ Y LA PARIDAD ES LA CONDICIÓN DE NORMA.**  §132
-    `parity_is_the_norm_condition`: `N(φ^k) = (−1)^k`, luego `N = +1`
-    fuerza `k` par.  Y la cuadrática de `r` tiene norma `+1` SIEMPRE. -/
+/-- **[P] ★★★ AND PARITY IS THE NORM CONDITION.**  §132
+    `parity_is_the_norm_condition`: `N(φ^k) = (−1)^k`, hence `N = +1`
+    forces `k` even.  And the quadratic of `r` has norm `+1` ALWAYS. -/
 theorem norm_one_forces_even_k (φ ψ : ℝ) (hN : φ * ψ = -1) (k : ℕ) :
     ((φ * ψ) ^ k = 1 ↔ k % 2 = 0) := by
   rw [hN]
@@ -58054,10 +58054,10 @@ theorem norm_one_forces_even_k (φ ψ : ℝ) (hN : φ * ψ = -1) (k : ℕ) :
     have : Even k := Nat.even_iff.mpr h
     exact this.neg_one_pow
 
-/-- **[P] Y LA NORMA ES `+1` AUTOMÁTICAMENTE PARA `r`.**
-    `r · (1/r) = 1`: la cuadrática `x² − t·x + 1` tiene norma `+1` por
-    construcción.  Luego el `k` de un cero, si existe, es PAR, y la
-    vuelta de (4) da `t ∈ ℤ`, no sólo `ℤ[√5]`. -/
+/-- **[P] AND THE NORM IS `+1` AUTOMATICALLY FOR `r`.**
+    `r · (1/r) = 1`: the quadratic `x² − t·x + 1` has norm `+1` by
+    construction.  Hence the `k` of a zero, if it exists, is EVEN, and the
+    converse of (4) gives `t ∈ ℤ`, not only `ℤ[√5]`. -/
 theorem r_has_norm_one (r : ℝ) (hr : r ≠ 0) : r * (1 / r) = 1 := by
   field_simp
 
