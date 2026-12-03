@@ -8206,18 +8206,18 @@ theorem sixth_form_is_the_open_statement :
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: decoration  (sección numeración) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
-  DECORACIÓN ESPECTRAL DE LA BASE DE NUMERACIÓN
+  SPECTRAL DECORATION OF THE NUMERATION BASE
   ════════════════════════════════════════════════════════════════════════════════
 
-  Extensión del framework F₁-pentagonal al estudio de cómo la base de
-  numeración interactúa con el conductor 20 y el functor de Galois G.
+  An extension of the F₁-pentagonal framework to the study of how the
+  numeration base interacts with the conductor 20 and the Galois functor G.
 
-  Importa F1_compilado_sin_axiomas para reutilizar:
+  It imports F1_compilado_sin_axiomas in order to reuse:
     ztwenty_star, G, G_surj, G_kernel, phi_sq, mersenne_bridge,
     chi5_Z, chi5_structural_eq_analytic, base10_units, base20_bijection
 
-  STATUS: 20 teoremas · 0 axioms · 0 sorry
-  Verificado con lake build en el proyecto odd_zeta.
+  STATUS: 20 theorems · 0 axioms · 0 sorry
+  Verified with lake build in the odd_zeta project.
 
   ════════════════════════════════════════════════════════════════════════════════
 -/
@@ -8230,22 +8230,22 @@ theorem sixth_form_is_the_open_statement :
 -- ║  §1  DECORATION: EVERY DIGIT CARRIES A TRACE OF G                          ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- La decoración de un dígito: su imagen en la fibra del conductor vía el
-    homomorfismo canónico de residuos, y la imagen de G sobre esa fibra. -/
+/-- The decoration of a digit: its image in the fibre of the conductor via the
+    canonical residue homomorphism, and the image of G on that fibre. -/
 structure DigitDecoration where
   fiber : ZMod 20
   gal_component : ZMod 2 × ZMod 2
 
-/-- El functor de decoración: cada dígito de la representación en base b
-    lleva consigo una traza de G, definida por la composición residuo → G. -/
+/-- The decoration functor: each digit of the base-b representation
+    carries a trace of G, defined by the composition residue → G. -/
 noncomputable def digit_decoration (b : ℕ) (a : ZMod b) : DigitDecoration where
   fiber := (a.val : ZMod 20)
   gal_component := G ((a.val : ZMod 20))
 
-/-- Los ocho dígitos de base 10 que son coprimos con 10. -/
+/-- The eight base-10 digits that are coprime to 10. -/
 def base10_units : Finset (ZMod 10) := {1, 3, 7, 9}
 
-/-- Cada dígito unitario de base 10 mapea a un elemento de Z₂₀*. -/
+/-- Every unit digit of base 10 maps to an element of Z₂₀*. -/
 theorem base10_units_in_Z20Star (a : ZMod 10) (ha : a ∈ base10_units) :
     (a.val : ZMod 20) ∈ ztwenty_star := by
   simp only [base10_units, Finset.mem_insert, Finset.mem_singleton] at ha
@@ -8255,7 +8255,7 @@ theorem base10_units_in_Z20Star (a : ZMod 10) (ha : a ∈ base10_units) :
 -- ║  §2  TEOREMAS PRINCIPALES                                                    ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- **COMPATIBILIDAD: la decoración reproduce G. -/
+/-- **COMPATIBILITY: the decoration reproduces G. -/
 theorem decoration_matches_G :
     ∀ a : ZMod 10, a ∈ base10_units →
       (digit_decoration 10 a).gal_component = G ((a.val : ZMod 20)) := by
@@ -8264,7 +8264,7 @@ theorem decoration_matches_G :
   simp only [base10_units, Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl | rfl | rfl | rfl <;> decide
 
-/-- **VISIBILIDAD: ambas componentes de G son reveladas. -/
+/-- **VISIBILITY: both components of G are revealed. -/
 theorem both_components_visible :
     (∃ a : ZMod 10, a ∈ base10_units ∧
       (digit_decoration 10 a).gal_component.1 = 0) ∧
@@ -8280,11 +8280,11 @@ theorem both_components_visible :
   · exact ⟨1, by decide, by unfold digit_decoration DigitDecoration.gal_component; decide⟩
   · exact ⟨3, by decide, by unfold digit_decoration DigitDecoration.gal_component; decide⟩
 
-/-- **IMAGEN DE LA DECORACIÓN.**
-    La imagen de la decoración en base 10 es exactamente la fibra diagonal
-    {(0,0), (1,1)} de Z₂×Z₂: las fibras donde χ₄ y χ₅ coinciden.
-    Las fibras {(1,0), (0,1)} no son alcanzables por ningún dígito de base 10.
-    En base 20, la decoración es biyectiva sobre las 4 fibras. -/
+/-- **IMAGE OF THE DECORATION.**
+    The image of the base-10 decoration is exactly the diagonal fibre
+    {(0,0), (1,1)} of Z₂×Z₂: the fibres where χ₄ and χ₅ coincide.
+    The fibres {(1,0), (0,1)} are not reachable by any base-10 digit.
+    In base 20, the decoration is bijective onto the 4 fibres. -/
 theorem decoration_image_is_diagonal :
     (∀ a ∈ base10_units,
       (digit_decoration 10 a).gal_component = (0, 0) ∨
@@ -8317,7 +8317,7 @@ theorem base20_bijection :
   simp only [ztwenty_star, Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
 
-/-- **BASE 20: LAS FIBRAS SE CUBREN EXACTAMENTE. -/
+/-- **BASE 20: THE FIBRES ARE COVERED EXACTLY. -/
 theorem base20_covers_all_fibers :
     (∀ g : ZMod 2 × ZMod 2, ∃ a : ZMod 20, a ∈ ztwenty_star ∧ G a = g) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star →
@@ -8328,8 +8328,8 @@ theorem base20_covers_all_fibers :
 -- ║  §4  THE OBSTRUCTION: WHY BASE 10 ONLY SEES THE DIAGONAL                  ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- **LA OBSTRUCCIÓN ES ESTRUCTURAL (parte 1):** los dígitos unitarios
-    de base 10 residen en la fibra {1,3,7,9} de Z₂₀*. -/
+/-- **THE OBSTRUCTION IS STRUCTURAL (part 1):** the unit digits
+    of base 10 reside in the fibre {1,3,7,9} of Z₂₀*. -/
 theorem base10_residue_class :
     ∀ a : ZMod 10, a ∈ base10_units →
       (a.val : ZMod 20) ∈ ({1, 3, 7, 9} : Finset (ZMod 20)) := by
@@ -8337,11 +8337,11 @@ theorem base10_residue_class :
   simp only [base10_units, Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl | rfl | rfl | rfl <;> decide
 
-/-- **LA OBSTRUCCIÓN ES ESTRUCTURAL (parte 2):** en la fibra 9 mod 20,
-    χ₄ y χ₅ siempre coinciden: χ₄(1)=χ₅(1)=0, χ₄(3)=χ₅(3)=1,
-    χ₄(7)=χ₅(7)=1, χ₄(9)=χ₅(9)=0.  Esto es porque 9 es cuadrado
-    perfecto mod 4 (9≡1) y mod 5 (9≡4), por lo que ambos caracteres
-    dan +1 (= 0 en Z₂). -/
+/-- **THE OBSTRUCTION IS STRUCTURAL (part 2):** in the fibre 9 mod 20,
+    χ₄ and χ₅ always coincide: χ₄(1)=χ₅(1)=0, χ₄(3)=χ₅(3)=1,
+    χ₄(7)=χ₅(7)=1, χ₄(9)=χ₅(9)=0.  This is because 9 is a perfect
+    square mod 4 (9≡1) and mod 5 (9≡4), so both characters
+    give +1 (= 0 in Z₂). -/
 theorem diagonal_from_residue :
     ∀ a : ZMod 20, a ∈ ({1, 3, 7, 9} : Finset (ZMod 20)) →
       (G a).1 = (G a).2 := by
@@ -8349,10 +8349,10 @@ theorem diagonal_from_residue :
   simp only [Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl | rfl | rfl | rfl <;> unfold G <;> decide
 
-/-- **LA OBSTRUCCIÓN ES ESTRUCTURAL (parte 3):** la fibra 9 mod 20
-    es exactamente la intersección de {a ∈ Z₂₀* : a ≡ 9 (mod 10)}
-    con Z₂₀*.  Los otros representantes (11,13,17,19) tienen
-    χ₄ ≠ χ₅, pero no son alcanzables desde base 10. -/
+/-- **THE OBSTRUCTION IS STRUCTURAL (part 3):** the fibre 9 mod 20
+    is exactly the intersection of {a ∈ Z₂₀* : a ≡ 9 (mod 10)}
+    with Z₂₀*.  The other representatives (11,13,17,19) have
+    χ₄ ≠ χ₅, but they are not reachable from base 10. -/
 theorem off_diagonal_inaccessible :
     ¬ ∃ a : ZMod 10, a ∈ base10_units ∧
       (digit_decoration 10 a).gal_component = (1, 0) := by
@@ -8361,7 +8361,7 @@ theorem off_diagonal_inaccessible :
   simp only [base10_units, Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl | rfl | rfl | rfl <;> revert hval <;> decide
 
-/-- **LA OBSTRUCCIÓN ES ESTRUCTURAL (parte 4):** análogo para (0,1). -/
+/-- **THE OBSTRUCTION IS STRUCTURAL (part 4):** the analogue for (0,1). -/
 theorem off_diagonal_inaccessible' :
     ¬ ∃ a : ZMod 10, a ∈ base10_units ∧
       (digit_decoration 10 a).gal_component = (0, 1) := by
@@ -8370,10 +8370,10 @@ theorem off_diagonal_inaccessible' :
   simp only [base10_units, Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl | rfl | rfl | rfl <;> revert hval <;> decide
 
-/-- **LA OBSTRUCCIÓN COMO TEOREMA:** la imagen de base 10 está
-    exactamente en la diagonal de Z₂×Z₂, y las dos fibras no
-    diagonales son inaccesibles.  Este es el resultado que Gemini
-    llama "principio de obstrucción geométrica". -/
+/-- **THE OBSTRUCTION AS A THEOREM:** the base-10 image lies
+    exactly on the diagonal of Z₂×Z₂, and the two non-
+    diagonal fibres are inaccessible.  This is the result that Gemini
+    calls the “geometric obstruction principle”. -/
 theorem obstruction_is_structural :
     (∀ a ∈ base10_units,
       (digit_decoration 10 a).gal_component = (0, 0) ∨
@@ -8390,7 +8390,7 @@ theorem obstruction_is_structural :
 -- ║  §5  INSCRIPCIÓN: φ COMO DÍGITO                                            ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- **LA INSCRIPCIÓN ES UN DÍGITO. -/
+/-- **THE INSCRIPTION IS A DIGIT. -/
 theorem inscription_is_digit (a : ZMod 10) (ha : a ∈ base10_units) :
     ∃ g : ZMod 2 × ZMod 2, g = (digit_decoration 10 a).gal_component ∧
       (g.1 = 0 ∨ g.1 = 1) ∧ (g.2 = 0 ∨ g.2 = 1) := by
@@ -8403,24 +8403,24 @@ theorem inscription_is_digit (a : ZMod 10) (ha : a ∈ base10_units) :
 -- ║  §6  BASE ÁUREA: FIBONACCI Y DECORACIÓN PENTAGONAL                         ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- Valores de Fibonacci para los primos de prueba. -/
+/-- Fibonacci values for the test primes. -/
 theorem fib_values_ext :
     fib 0 = 0 ∧ fib 1 = 1 ∧ fib 2 = 1 ∧ fib 3 = 2 ∧
     fib 4 = 3 ∧ fib 5 = 5 ∧ fib 6 = 8 ∧ fib 7 = 13 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **FIBONACCI Y EL CRITERIO DE ESCISIÓN.**  Para los primos de
-    prueba, χ₅(p) ≡ F_p (mod p).  La base áurea clasifica primos
-    sin residuo mod b: la clasificación viene del Criterio de
-    Fibonacci, no del Teorema del Resto Chino. -/
+/-- **FIBONACCI AND THE SPLITTING CRITERION.**  For the test
+    primes, χ₅(p) ≡ F_p (mod p).  The golden base classifies primes
+    without a residue mod b: the classification comes from the Fibonacci
+    criterion, not from the Chinese remainder theorem. -/
 theorem fib_chi5_connection :
     chi5_Z (3 : ZMod 5) = -1 ∧ fib 3 % 3 = 2 ∧
     chi5_Z (7 : ZMod 5) = -1 ∧ fib 7 % 7 = 6 ∧
     chi5_Z (11 : ZMod 5) = 1 ∧ fib 11 % 11 = 1 := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **LA BASE ÁUREA VE LAS CUATRO FIBRAS.**  Los primos split
-    e inert cubren ambas componentes de G. -/
+/-- **THE GOLDEN BASE SEES THE FOUR FIBRES.**  The split
+    and inert primes cover both components of G. -/
 theorem golden_base_covers_all_fibers :
     chi5_Z (11 : ZMod 5) = 1 ∧
     chi5_Z (19 : ZMod 5) = 1 ∧
@@ -8432,9 +8432,9 @@ theorem golden_base_covers_all_fibers :
 -- ║  §7  OBSTRUCCIÓN GENERAL: CONDUCTORES ARBITRARIOS                           ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- **OBSTRUCCIÓN BASE 10: gcd(10, 20) = 10 > 1.**  La obstrucción
-    diagonal es consecuencia de que la base comparte factores con
-    el conductor. -/
+/-- **BASE-10 OBSTRUCTION: gcd(10, 20) = 10 > 1.**  The
+    diagonal obstruction is a consequence of the base sharing factors with
+    the conductor. -/
 theorem base10_obstruction_concrete :
     Nat.gcd 10 20 = 10 ∧ (10 : ℕ) > 1 :=
   ⟨rfl, by norm_num⟩
@@ -8443,8 +8443,8 @@ theorem base10_obstruction_concrete :
 -- ║  §8  DESCENSO: BASE 10 COMO FUNCTOR DE OLVIDO                                ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- **DESCENSO: la proyección Z₂₀* → Z₁₀* colapsa sobre la fibra
-    diagonal.  Los 8 elementos de Z₂₀* se proyectan a residuos
+/-- **DESCENT: the projection Z₂₀* → Z₁₀* collapses onto the diagonal
+    fibre.  The 8 elements of Z₂₀* project to residues
     {1,3,7,9} mod 10. -/
 theorem descent_projection :
     ∀ a : ZMod 20, a ∈ ztwenty_star →
@@ -8454,7 +8454,7 @@ theorem descent_projection :
   simp only [ztwenty_star, Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
 
-/-- **DESCENSO: la fibra diagonal es la imagen de Z₁₀* en Z₂₀*. -/
+/-- **DESCENT: the diagonal fibre is the image of Z₁₀* in Z₂₀*. -/
 theorem descent_fiber_is_diagonal :
     ∀ a : ZMod 10, a ∈ ({1, 3, 7, 9} : Finset (ZMod 10)) →
       (a.val : ℕ) % 20 = 1 ∨ (a.val : ℕ) % 20 = 3 ∨
@@ -8463,8 +8463,8 @@ theorem descent_fiber_is_diagonal :
   simp only [Finset.mem_insert, Finset.mem_singleton] at ha
   rcases ha with rfl|rfl|rfl|rfl <;> decide
 
-/-- **DESCENSO: los 4 elementos de la fibra diagonal son
-    alcanzables desde base 10. -/
+/-- **DESCENT: the 4 elements of the diagonal fibre are
+    reachable from base 10. -/
 theorem descent_fiber_complete :
     ((1 : ZMod 20).val % 10 = 1) ∧
     ((3 : ZMod 20).val % 10 = 3) ∧
@@ -8476,7 +8476,7 @@ theorem descent_fiber_complete :
 -- ║  §9  SYNTHESIS: THE FUNDAMENTAL PENTAGONAL THEOREM OF THE NUMERATION            ║
 -- ╚══════════════════════════════════════════════════════════════════════════════╝
 
-/-- **TEOREMA FUNDAMENTAL PENTAGONAL DE LA NUMERACIÓN. -/
+/-- **FUNDAMENTAL PENTAGONAL THEOREM OF NUMERATION. -/
 theorem fundamental_pentagonal_numeration :
     -- (i) the decoration functor is well defined
     (∀ b a : _, digit_decoration b a = ⟨(a.val : ZMod 20), G ((a.val : ZMod 20))⟩) ∧
@@ -8492,7 +8492,7 @@ theorem fundamental_pentagonal_numeration :
     (∀ a ∈ base10_units,
       (digit_decoration 10 a).gal_component = (0, 0) ∨
       (digit_decoration 10 a).gal_component = (1, 1)) ∧
-    -- (v) Las fibras de G se cubren
+    -- (v) The fibres of G are covered
     (∀ g : ZMod 2 × ZMod 2, ∃ a : ZMod 20, a ∈ ztwenty_star ∧ G a = g) := by
   refine ⟨?_, base20_bijection, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro b a; rfl
@@ -8511,78 +8511,78 @@ theorem fundamental_pentagonal_numeration :
 /-
   §10.AF — THE SPECTRAL MEASUREMENT CARRIES NO FREE PARAMETER
   ===========================================================
-  Formaliza `routes:thm-no-free-parameter`, `routes:cor-not-a-fit`
-  y `routes:rmk-both-coordinates`.
+  It formalizes `routes:thm-no-free-parameter`, `routes:cor-not-a-fit`
+  and `routes:rmk-both-coordinates`.
 
-  QUÉ AFIRMA.  Todo constituyente de la variable normalizada
+  WHAT IT ASSERTS.  Every constituent of the normalized variable
 
       u_n = (γ_{n+1} − γ_n) · log(qT/2π) / 2π
 
-  está determinado por φ y π en sus dos coordenadas, sin cantidad
-  elegida.  Por tanto el acuerdo GUE de `routes:rmk-gue` es una
-  medición en una unidad que el marco DERIVA, no un ajuste: no hay
-  dónde alojar un ajuste.
+  is determined by φ and π in their two coordinates, with no chosen
+  quantity.  Therefore the GUE agreement of `routes:rmk-gue` is a
+  measurement in a unit that the frame DERIVES, not a fit: there is nowhere
+  to lodge a fit.
 
-  QUÉ ES NUEVO AQUÍ.  Las cláusulas (i)–(vi) ya están probadas en
-  módulos anteriores y aquí sólo se ensamblan.  Lo nuevo es la
-  cláusula (vii) y su contenido:
+  WHAT IS NEW HERE.  Clauses (i)–(vi) are already proved in
+  previous modules and here they are only assembled.  What is new is
+  clause (vii) and its content:
 
       x^ρ/ρ = (x^β/|ρ|) · e^{i(γ log x − arg ρ)}
 
-  el MÓDULO gobernado por Re ρ (cara φ, radial) y la FASE por Im ρ
-  (cara π, angular).  Se prueban tres cosas:
+  the MODULUS governed by Re ρ (φ face, radial) and the PHASE by Im ρ
+  (π face, angular).  Three things are proved:
 
-    · `pair_term_splits`  — la identidad exacta del par {ρ, ρ̄} que
-      da el sumando de la fórmula explícita;
-    · `modulus_is_radial` — el módulo no ve la parte imaginaria;
-    · `phase_is_angular`  — y la fase sí la ve, con testigo.
+    · `pair_term_splits`  — the exact identity of the pair {ρ, ρ̄} that
+      gives the summand of the explicit formula;
+    · `modulus_is_radial` — the modulus does not see the imaginary part;
+    · `phase_is_angular`  — and the phase does see it, with a witness.
 
-  MEDIDO (asintótico; la identidad es lo formalizable).
-  Reconstruir el lado primo desde las ordenadas, sumando
+  MEASURED (asymptotic; the identity is what is formalizable).
+  Reconstructing the prime side from the ordinates, summing
 
       −2√x · Σ_{γ>0} [½cos(γ log x) + γ sin(γ log x)] / (¼ + γ²)
 
-  sobre los ceros de ζ y de L(s,χ₅), reproduce ψ_K(x) − x con
-  correlación 0.9517 sobre 360 valores de x ∈ [20,200] (390
-  ordenadas, γ ≤ 320).  Suprimir la fase conservando el módulo
-  hunde la correlación a 0.2153: el factor √x solo no reconstruye
-  nada.  Ambas coordenadas son necesarias y ninguna basta.
+  over the zeros of ζ and of L(s,χ₅), reproduces ψ_K(x) − x with
+  correlation 0.9517 over 360 values of x ∈ [20,200] (390
+  ordinates, γ ≤ 320).  Removing the phase while keeping the modulus
+  sinks the correlation to 0.2153: the factor √x alone reconstructs
+  nothing.  Both coordinates are necessary and neither suffices.
   (`verify_no_free_parameter.py`.)
 
-  ALCANCE.  Lo formalizado es la SEPARACIÓN de coordenadas y el
-  ensamblaje de las siete cláusulas.  La reconstrucción numérica y
-  el control de conductor cruzado (0.9963 propio contra 0.8899
-  ajeno) son asintóticos y se reportan en la cabecera.
+  SCOPE.  What is formalized is the SEPARATION of coordinates and the
+  assembly of the seven clauses.  The numerical reconstruction and
+  the cross-conductor control (0.9963 proper against 0.8899
+  foreign) are asymptotic and are reported in the header.
 -/
 
 
 /-! ### (vii) — The separation of coordinates -/
 
-/-- El sumando de la fórmula explícita en la línea crítica, escrito
-    sin `cpow`: `x^{1/2+iγ} = √x · e^{iγ log x}`. -/
+/-- The summand of the explicit formula on the critical line, written
+    without `cpow`: `x^{1/2+iγ} = √x · e^{iγ log x}`. -/
 noncomputable def crit_term (x γ : ℝ) : ℂ :=
   (Real.sqrt x : ℂ) * Complex.exp ((γ * Real.log x : ℝ) * Complex.I)
 
 /-- El denominador `ρ = 1/2 + iγ`. -/
 noncomputable def crit_rho (γ : ℝ) : ℂ := (1/2 : ℂ) + (γ : ℝ) * Complex.I
 
-/-- `ρ ≠ 0`: la parte real es 1/2. -/
+/-- `ρ ≠ 0`: the real part is 1/2. -/
 theorem crit_rho_ne_zero (γ : ℝ) : crit_rho γ ≠ 0 := by
   intro h
   have : (crit_rho γ).re = 0 := by rw [h]; simp
   unfold crit_rho at this
   simp at this
 
-/-- **LA IDENTIDAD DEL PAR.**  La contribución del par conjugado
-    `{ρ, ρ̄}` al sumando `x^ρ/ρ` de la fórmula explícita es
+/-- **THE PAIR IDENTITY.**  The contribution of the conjugate pair
+    `{ρ, ρ̄}` to the summand `x^ρ/ρ` of the explicit formula is
 
         2·Re(x^{1/2+iγ}/(1/2+iγ))
           = 2√x·[½cos(γ log x) + γ sin(γ log x)] / (¼ + γ²).
 
-    Es exactamente el término que se suma en la reconstrucción.  El
-    factor `√x` viene de `Re ρ = 1/2`; los senos y cosenos, de
-    `Im ρ = γ`.  Las dos coordenadas están separadas EN EL MISMO
-    SUMANDO. -/
+    It is exactly the term that is summed in the reconstruction.  The
+    factor `√x` comes from `Re ρ = 1/2`; the sines and cosines, from
+    `Im ρ = γ`.  The two coordinates are separated IN THE SAME
+    SUMAND. -/
 theorem pair_term_splits (x γ : ℝ) :
     (crit_term x γ / crit_rho γ).re
       = Real.sqrt x *
@@ -8601,7 +8601,7 @@ theorem pair_term_splits (x γ : ℝ) :
         Complex.sin ((γ * Real.log x : ℝ)) * Complex.I)).re
       = Real.sqrt x * Real.cos (γ * Real.log x) := by
     -- (2026-09-05) Port of session_unified: atomic haves instead of
-    -- simp flexible con ← ofReal_cos/ofReal_sin.
+    -- flexible simp with ← ofReal_cos/ofReal_sin.
     have h1 : (Complex.cos ((γ * Real.log x : ℝ))).re = Real.cos (γ * Real.log x) :=
       Complex.cos_ofReal_re _
     have h2 : (Complex.cos ((γ * Real.log x : ℝ))).im = 0 :=
@@ -8636,33 +8636,33 @@ theorem pair_term_splits (x γ : ℝ) :
   simp [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
   ring
 
-/-- **EL MÓDULO ES RADIAL.**  `‖x^{1/2+iγ}‖ = √x` para todo `γ`: el
-    módulo del sumando no ve la parte imaginaria.  Es
-    `abs_cpow_eq_rpow_neg_re` en la forma que usa la fórmula
-    explícita. -/
+/-- **THE MODULUS IS RADIAL.**  `‖x^{1/2+iγ}‖ = √x` for every `γ`: the
+    modulus of the summand does not see the imaginary part.  It is
+    `abs_cpow_eq_rpow_neg_re` in the form the explicit formula
+    uses. -/
 theorem modulus_is_radial (x γ : ℝ) (hx : 0 ≤ x) :
     Complex.abs (crit_term x γ) = Real.sqrt x := by
-  -- (2026-09-05) Port de session_unified + unfold del shim: el abbrev no
-  -- es MapMul, `norm_mul` necesita la forma ‖·‖ desplegada.
+  -- (2026-09-05) Port of session_unified + unfold of the shim: the abbrev does not
+  -- unfold to MapMul; `norm_mul` needs the ‖·‖ form unfolded.
   unfold crit_term Complex.abs
   rw [norm_mul, Complex.norm_exp_ofReal_mul_I]
   simp [abs_of_nonneg (Real.sqrt_nonneg x)]
 
-/-- **Y NO DEPENDE DE γ EN ABSOLUTO.**  Dos ordenadas cualesquiera
-    dan el mismo módulo: la coordenada radial es ciega a la
-    angular. -/
+/-- **AND IT DOES NOT DEPEND ON γ AT ALL.**  Any two ordinates
+    give the same modulus: the radial coordinate is blind to the
+    angular one. -/
 theorem modulus_independent_of_ordinate (x γ₁ γ₂ : ℝ) (hx : 0 ≤ x) :
     Complex.abs (crit_term x γ₁) = Complex.abs (crit_term x γ₂) := by
   rw [modulus_is_radial x γ₁ hx, modulus_is_radial x γ₂ hx]
 
-/-- **LA FASE ES ANGULAR.**  Y sí distingue: hay ordenadas con el
-    mismo módulo y sumando distinto.  Testigo explícito en
-    `x = e` \textup{(}luego `log x = 1`\textup{)}, con `γ = 0` y
-    `γ = π`: los factores de fase son `1` y `−1`.
+/-- **THE PHASE IS ANGULAR.**  And it does distinguish: there are ordinates with the
+    same modulus and a different summand.  Explicit witness at
+    `x = e` \textup{(}hence `log x = 1`\textup{)}, with `γ = 0` and
+    `γ = π`: the phase factors are `1` and `−1`.
 
-    Consecuencia: el módulo solo NO determina el sumando, que es
-    la razón formal de que suprimir la fase hunda la reconstrucción
-    de 0.9517 a 0.2153. -/
+    Consequence: the modulus alone does NOT determine the summand, which is
+    the formal reason why removing the phase sinks the reconstruction
+    from 0.9517 to 0.2153. -/
 theorem phase_is_angular :
     Complex.exp ((0 : ℝ) * Complex.I) ≠
       Complex.exp ((Real.pi : ℝ) * Complex.I) := by
@@ -8673,10 +8673,10 @@ theorem phase_is_angular :
   rw [Complex.exp_pi_mul_I]
   norm_num
 
-/-- **LAS DOS COORDENADAS, REUNIDAS.**  Un mismo sumando lleva
-    módulo gobernado por `Re ρ` y fase gobernada por `Im ρ`; el
-    primero es ciego a `γ` y la segunda no.  No son dos objetos ni
-    una sola lectura: son dos coordenadas de un sumando. -/
+/-- **THE TWO COORDINATES, GATHERED.**  One same summand carries a
+    modulus governed by `Re ρ` and a phase governed by `Im ρ`; the
+    first is blind to `γ` and the second is not.  They are not two objects nor
+    a single reading: they are two coordinates of one summand. -/
 theorem term_has_two_coordinates (x : ℝ) (hx : 0 ≤ x) :
     (∀ γ₁ γ₂ : ℝ, Complex.abs (crit_term x γ₁)
         = Complex.abs (crit_term x γ₂)) ∧
@@ -8688,23 +8688,23 @@ theorem term_has_two_coordinates (x : ℝ) (hx : 0 ≤ x) :
 
 /-! ### The assembly: the seven clauses -/
 
-/-- **TEOREMA — LA MEDICIÓN NO LLEVA PARÁMETRO LIBRE.**
+/-- **THEOREM — THE MEASUREMENT CARRIES NO FREE PARAMETER.**
 
-    (ii)  el conductor está derivado:  lcm(4,5) = 20;
-    (iii) la escala es inyectiva en él, luego la unidad es única;
-    (iv)  la envolvente se parte en exactamente dos constantes;
-    (v)   y son las dos partes de 20 = 4·5:  log 2π (cara π) y
-          log q (cara φ), que sí distingue el cuerpo;
-    (vi)  el módulo de la clase es ½, alcanzado por el factorial y
-          por la torre sin ingrediente común;
-    (vii) y cada sumando de la fórmula explícita se parte en las
-          mismas dos coordenadas.
+    (ii)  the conductor is derived:  lcm(4,5) = 20;
+    (iii) the scale is injective in it, hence the unit is unique;
+    (iv)  the envelope splits into exactly two constants;
+    (v)   and they are the two parts of 20 = 4·5:  log 2π (π face) and
+          log q (φ face), which does distinguish the field;
+    (vi)  the modulus of the class is ½, attained by the factorial and
+          by the tower with no common ingredient;
+    (vii) and every summand of the explicit formula splits into the
+          same two coordinates.
 
-    Ninguna de las seis cantidades queda disponible para ajuste.
-    La cláusula (i) —que el conjunto de ceros es función de φ— es
-    `routes:prop-determination` y vive en la cadena
-    φ → χ₅ → {f_p} → L, formalizada en los módulos del producto de
-    Euler; aquí se usa su consecuencia y no se re-prueba. -/
+    None of the six quantities is left available for fitting.
+    Clause (i) — that the set of zeros is a function of φ — is
+    `routes:prop-determination` and lives in the chain
+    φ → χ₅ → {f_p} → L, formalized in the modules of the Euler
+    product; here its consequence is used and it is not re-proved. -/
 theorem no_free_parameter {q₁ q₂ : ℝ}
     (h₁ : 0 < q₁) (h₂ : 0 < q₂) (hne : q₁ ≠ q₂) :
     -- (ii) the conductor is derived
@@ -8721,7 +8721,7 @@ theorem no_free_parameter {q₁ q₂ : ℝ}
     -- (vi) the module, by the two faces
     (Real.Gamma (3/2) / Real.sqrt π
         = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
-    -- (vii) y el sumando, en sus dos coordenadas
+    -- (vii) and the summand, in its two coordinates
     (∀ x γ₁ γ₂ : ℝ, 0 ≤ x →
         Complex.abs (crit_term x γ₁) = Complex.abs (crit_term x γ₂)) :=
   ⟨conductor_from_periods,
@@ -8731,11 +8731,11 @@ theorem no_free_parameter {q₁ q₂ : ℝ}
    half_on_both_faces,
    fun x γ₁ γ₂ hx => modulus_independent_of_ordinate x γ₁ γ₂ hx⟩
 
-/-- **COROLARIO — EL ACUERDO NO ES UN AJUSTE.**  Reunido con el
-    módulo común de los dos retículos: la unidad está forzada, sus
-    dos constantes son las dos partes del conductor, y el módulo
-    está fijado dos veces.  El corolario es la lectura del teorema,
-    no un enunciado adicional: no queda constante disponible. -/
+/-- **COROLLARY — THE AGREEMENT IS NOT A FIT.**  Gathered with the
+    common modulus of the two lattices: the unit is forced, its
+    two constants are the two parts of the conductor, and the modulus
+    is fixed twice.  The corollary is the reading of the theorem,
+    not an additional statement: no constant is left available. -/
 theorem agreement_is_not_a_fit :
     (Nat.lcm 4 5 = 20) ∧
     (Complex.abs (Omega_hat 0) = mu_n_param 3 ∧
@@ -8745,54 +8745,54 @@ theorem agreement_is_not_a_fit :
   ⟨conductor_from_periods, one_modulus_two_lattices, half_on_both_faces⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  Este módulo va DESPUÉS de `derived_unit`
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  This module goes AFTER `derived_unit`
       (`spacing_scale`, `scale_injective_in_conductor`,
       `conductor_from_periods`), `transport_and_residual`
       (`envelope_splits`, `field_part_distinguishes`),
-      `half_two_faces` (`half_on_both_faces`) e `isometry_module`
+      `half_two_faces` (`half_on_both_faces`) and `isometry_module`
       (`one_modulus_two_lattices`, `Omega_hat`, `mu_n_param`).
-      Compilar ésos primero.
+      Compile those first.
 
-   2. `pair_term_splits` es el único con cálculo real.  La cadena es
-      z/w con z = √x(cos θ + i sin θ), w = ½ + iγ, y
-      `Complex.div_re`.  Si la firma de `Complex.div_re` difiere en
-      v4.30 (hay una forma con `normSq` distribuido y otra sin),
-      alternativa directa:
+   2. `pair_term_splits` is the only one with a real computation.  The chain is
+      z/w with z = √x(cos θ + i sin θ), w = ½ + iγ, and
+      `Complex.div_re`.  If the signature of `Complex.div_re` differs in
+      v4.30 (there is a form with `normSq` distributed and another without),
+      direct alternative:
         rw [Complex.div_eq_mul_inv, Complex.inv_def, ...]
-      o pasar por `Complex.ext_iff` y `field_simp`.
-      El `simp` intermedio con `← Complex.ofReal_cos` es para que
-      `Complex.cos ↑θ` se reduzca a `↑(Real.cos θ)`; si no dispara,
-      usar `Complex.ofReal_cos` en la dirección contraria y
+      or go through `Complex.ext_iff` and `field_simp`.
+      The intermediate `simp` with `← Complex.ofReal_cos` is so that
+      `Complex.cos ↑θ` reduces to `↑(Real.cos θ)`; if it does not fire,
+      use `Complex.ofReal_cos` in the opposite direction and
       `push_cast`.
 
-   3. `Complex.abs_exp_of_real_mul_i` : ‖exp(↑t * I)‖ = 1.  Si el
-      nombre cambió, probar `Complex.abs_exp_ofReal_mul_I'` o
-      derivarlo de `Complex.abs_exp` con parte real cero.
+   3. `Complex.abs_exp_of_real_mul_i` : ‖exp(↑t * I)‖ = 1.  If the
+      name changed, try `Complex.abs_exp_ofReal_mul_I'` or
+      derive it from `Complex.abs_exp` with real part zero.
 
-   4. `phase_is_angular` usa `Complex.exp_pi_mul_I` (= −1).  Si el
-      `rw [Complex.ofReal_mul_I_eq]` no encaja, sustituir el
-      enunciado por la forma equivalente
+   4. `phase_is_angular` uses `Complex.exp_pi_mul_I` (= −1).  If the
+      `rw [Complex.ofReal_mul_I_eq]` does not fit, replace the
+      statement by the equivalent form
         Complex.exp (Real.pi * Complex.I) ≠ 1
-      y cerrar con `Complex.exp_pi_mul_I` + `norm_num`.
+      and close with `Complex.exp_pi_mul_I` + `norm_num`.
 
-   5. ALCANCE.  Lo formalizado es (a) la separación módulo/fase en
-      el sumando de la fórmula explícita, y (b) el ensamblaje de las
-      cláusulas (ii)–(vii).  NO se formaliza la reconstrucción
-      numérica (correlación 0.9517 con fase, 0.2153 sin), que es
-      asintótica y va en la cabecera con su verificador.  NO se
-      re-prueba la cláusula (i), que es `routes:prop-determination`.
+   5. SCOPE.  What is formalized is (a) the modulus/phase separation in
+      the summand of the explicit formula, and (b) the assembly of
+      clauses (ii)–(vii).  The numerical reconstruction is NOT
+      formalized (correlation 0.9517 with phase, 0.2153 without), which is
+      asymptotic and goes in the header with its verifier.  Clause (i) is NOT
+      re-proved; it is `routes:prop-determination`.
 
-   6. Este módulo NO se pronuncia sobre la relación entre la
-      gaussiana autodual `e^{−πx²}` de `prop:selfdual-gaussian` y el
-      peso `e^{−tr H²/2}` del ensemble GUE.  No la afirma y no la
-      niega: no hace falta para el teorema, y ninguna de las dos
-      direcciones está probada.  Lo que sí está probado y sí se usa
-      es que ambas quedan fijadas por el mismo principio de punto
-      fijo de una involución (`rmk:pi-selfdual`) y comparten el
-      módulo ½ (cláusula vi).  Si en el futuro se establece la
-      relación en cualquiera de los dos sentidos, entra como
-      enunciado propio con su tier, no como glosa de éste. -/
+   6. This module does NOT pronounce on the relation between the
+      self-dual Gaussian `e^{−πx²}` of `prop:selfdual-gaussian` and the
+      weight `e^{−tr H²/2}` of the GUE ensemble.  It neither asserts nor
+      denies it: it is not needed for the theorem, and neither of the two
+      directions is proved.  What is proved and is used
+      is that both are fixed by the same fixed-point principle
+      of an involution (`rmk:pi-selfdual`) and share the
+      modulus ½ (clause vi).  If in the future the
+      relation is established in either direction, it enters as its
+      own statement with its tier, not as a gloss on this one. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: free_orbit_gap  (sección 21) ▓▓▓▓▓▓▓▓▓▓ -/
@@ -8801,101 +8801,101 @@ theorem agreement_is_not_a_fit :
 /-
   §10.AG — THE FREE QUADRUPLE IS A DOUBLED ORDINATE
   ==================================================
-  Puente entre `routes:thm-klein-form` (la novena forma, angular) y
-  `routes:rmk-gue` (la repulsión de nivel).  Formaliza que el
-  contraejemplo a E no es sólo un punto fuera de la línea: es un
-  punto del EJE ANGULAR con multiplicidad dos.
+  A bridge between `routes:thm-klein-form` (the ninth form, angular) and
+  `routes:rmk-gue` (the level repulsion).  It formalizes that the
+  counterexample to E is not only a point off the line: it is a
+  point of the ANGULAR AXIS with multiplicity two.
 
-  QUÉ AFIRMA.  Si `ρ = β + iγ` con `β ≠ 1/2` es un cero, entonces
-  `1 - ρ̄ = (1-β) + iγ` es otro cero DISTINTO con LA MISMA parte
-  imaginaria.  Luego la ordenada `γ` aparece dos veces en la
-  sucesión de ordenadas, y el espaciado entre esos dos ceros es
-  exactamente `0`.
+  WHAT IT ASSERTS.  If `ρ = β + iγ` with `β ≠ 1/2` is a zero, then
+  `1 - ρ̄ = (1-β) + iγ` is another DISTINCT zero with THE SAME imaginary
+  part.  Hence the ordinate `γ` appears twice in the
+  sequence of ordinates, and the spacing between those two zeros is
+  exactly `0`.
 
-  POR QUÉ IMPORTA.  `routes:thm-klein-form` da la cara angular de E
-  —ninguna órbita libre— y `routes:prop-error-form` la radial.  Este
-  módulo hace explícito qué objeto de la sucesión de ordenadas
-  corresponde a una órbita libre, de modo que la repulsión de nivel
-  medida en `routes:rmk-gue` sea evidencia sobre el mismo objeto y
-  no una observación colateral.
+  WHY IT MATTERS.  `routes:thm-klein-form` gives the angular face of E
+  — no free orbit — and `routes:prop-error-form` the radial one.  This
+  module makes explicit which object of the sequence of ordinates
+  corresponds to a free orbit, so that the level repulsion
+  measured in `routes:rmk-gue` is evidence about the same object and
+  not a collateral observation.
 
-  MEDIDO (asintótico; lo formalizable es la implicación).
-  Sobre 238 ordenadas de `L(s,χ₅)` en `γ ≤ 329.30`, normalizadas por
-  la escala derivada `2π/log(5T/2π)`:
+  MEASURED (asymptotic; what is formalizable is the implication).
+  Over 238 ordinates of `L(s,χ₅)` in `γ ≤ 329.30`, normalized by
+  the derived scale `2π/log(5T/2π)`:
 
-      media 1.0073        mínimo 0.2307
-      bajo 0.30:  1       (independencia ≈ 61)
-      bajo 0.10:  0       (independencia ≈ 23)
-      bajo 0.05:  0       (independencia ≈ 12)
+      mean 1.0073         minimum 0.2307
+      below 0.30:  1      (independence ≈ 61)
+      below 0.10:  0      (independence ≈ 23)
+      below 0.05:  0      (independence ≈ 12)
 
-  Una órbita libre daría espaciado `0`.  El margen observado es
-  `0.2307` en la unidad que `no_free_parameter` certifica derivada.
+  A free orbit would give spacing `0`.  The observed margin is
+  `0.2307` in the unit that `no_free_parameter` certifies as derived.
   (`verify_free_orbit_gap.py`.)
 
-  EL ENLACE CUANTITATIVO ENTRE LAS DOS COORDENADAS.  El par libre
-  colapsa en la fase y se separa en el módulo, y la segunda cantidad
-  gobierna a la primera: la contribución de la cuádruple al lado
-  cero de la fórmula explícita es `4·Re h_L(γ + iδ)`, cuya envolvente
-  crece como `e^{2Lδ}/(2L|ρ|²)`.  La tasa de ese crecimiento es
-  exactamente la separación radial `|1 - 2 Re ρ| = 2|δ|`.  Medido
-  entre `L = 200` y `L = 400`, corregido el prefactor `1/L`:
+  THE QUANTITATIVE LINK BETWEEN THE TWO COORDINATES.  The free pair
+  collapses in the phase and separates in the modulus, and the second quantity
+  governs the first: the contribution of the quadruple to the zero
+  side of the explicit formula is `4·Re h_L(γ + iδ)`, whose envelope
+  grows like `e^{2Lδ}/(2L|ρ|²)`.  The rate of that growth is
+  exactly the radial separation `|1 - 2 Re ρ| = 2|δ|`.  Measured
+  between `L = 200` and `L = 400`, with the prefactor `1/L` corrected:
 
-      separación radial   0.10     0.20     0.40     0.60
-      tasa medida         0.10001  0.20002  0.40003  0.60004
+      radial separation   0.10     0.20     0.40     0.60
+      measured rate       0.10001  0.20002  0.40003  0.60004
 
-  a `10⁻⁵`.  En la línea no hay crecimiento: la envolvente decae
-  como `1/L`, con `L·env = 0.01813` constante a cuatro cifras.
+  to `10⁻⁵`.  On the line there is no growth: the envelope decays
+  like `1/L`, with `L·env = 0.01813` constant to four digits.
 
-  Es decir: la brecha radial no es sólo el testigo del par libre —
-  es el exponente al que ese par destruye cualquier cota sobre el
-  lado primo.  Las dos caras del enunciado abierto quedan ligadas
-  por una cantidad, no sólo por una equivalencia.
+  That is: the radial gap is not only the witness of the free pair —
+  it is the exponent at which that pair destroys any bound on the
+  prime side.  The two faces of the open statement are tied
+  by a quantity, not only by an equivalence.
 
-  ALCANCE.  Se formaliza la implicación
-  «órbita libre ⟹ ordenada doblada ⟹ espaciado nulo» y su
-  contrarrecíproca.  NO se formaliza que la sucesión carezca de
-  espaciados nulos: eso es E y sigue abierto.  Las cifras van en la
-  cabecera con su verificador, como el resto de mediciones.
+  SCOPE.  The implication
+  “free orbit ⟹ doubled ordinate ⟹ zero spacing” is formalized, and its
+  contrapositive.  It is NOT formalized that the sequence lacks
+  zero spacings: that is E and remains open.  The figures go in the
+  header with their verifier, like the rest of the measurements.
 -/
 
 
 /-! ### The companion on the same ordinate -/
 
-/-- El compañero de Klein de `ρ` bajo `στ : s ↦ 1 - s̄`.  Es el punto
-    que la ecuación funcional derivada y la realidad de `χ₅`
-    producen conjuntamente. -/
+/-- The Klein partner of `ρ` under `στ : s ↦ 1 - s̄`.  It is the point
+    that the derived functional equation and the reality of `χ₅`
+    produce jointly. -/
 noncomputable def klein_partner (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- **LA PARTE IMAGINARIA SE CONSERVA.**  `Im(1 - ρ̄) = Im ρ`: el
-    compañero de Klein está a la MISMA altura.  Es el hecho angular
-    del que todo lo demás se sigue. -/
+/-- **THE IMAGINARY PART IS PRESERVED.**  `Im(1 - ρ̄) = Im ρ`: the
+    Klein partner is at the SAME height.  It is the angular fact
+    from which everything else follows. -/
 theorem klein_partner_im (ρ : ℂ) : (klein_partner ρ).im = ρ.im := by
   unfold klein_partner
   simp [Complex.sub_im, Complex.one_im, Complex.conj_im]
 
-/-- **Y LA PARTE REAL SE REFLEJA EN 1/2.**  `Re(1 - ρ̄) = 1 - Re ρ`. -/
+/-- **AND THE REAL PART IS REFLECTED AT 1/2.**  `Re(1 - ρ̄) = 1 - Re ρ`. -/
 theorem klein_partner_re (ρ : ℂ) : (klein_partner ρ).re = 1 - ρ.re := by
   unfold klein_partner
   simp [Complex.sub_re, Complex.one_re, Complex.conj_re]
 
-/-- **EL COMPAÑERO ES DISTINTO EXACTAMENTE FUERA DE LA LÍNEA.**
-    `1 - ρ̄ = ρ ↔ Re ρ = 1/2`.  Es `stau_fixed_iff_critical` en la
-    forma que hace falta aquí. -/
+/-- **THE PARTNER IS DISTINCT EXACTLY OFF THE LINE.**
+    `1 - ρ̄ = ρ ↔ Re ρ = 1/2`.  It is `stau_fixed_iff_critical` in the
+    form needed here. -/
 theorem klein_partner_ne_iff (ρ : ℂ) :
     klein_partner ρ ≠ ρ ↔ ρ.re ≠ 1/2 := by
   constructor
   · intro h hre; exact h ((stau_fixed_iff_critical ρ).mpr hre)
   · intro h hc; exact h ((stau_fixed_iff_critical ρ).mp hc)
 
-/-- **LA CUÁDRUPLE LIBRE ES UNA ORDENADA DOBLADA.**
+/-- **THE FREE QUADRUPLE IS A DOUBLED ORDINATE.**
 
-    Si `Re ρ ≠ 1/2`, entonces `ρ` y su compañero de Klein son dos
-    puntos DISTINTOS con LA MISMA parte imaginaria.  La ordenada
-    `Im ρ` soporta por tanto dos ceros, y la distancia entre sus
-    alturas es cero.
+    If `Re ρ ≠ 1/2`, then `ρ` and its Klein partner are two
+    DISTINCT points with THE SAME imaginary part.  The ordinate
+    `Im ρ` therefore carries two zeros, and the distance between their
+    heights is zero.
 
-    Éste es el objeto que `routes:rmk-gue` mide: un espaciado nulo
-    en la sucesión de ordenadas. -/
+    This is the object that `routes:rmk-gue` measures: a zero spacing
+    in the sequence of ordinates. -/
 theorem free_orbit_doubles_ordinate (ρ : ℂ) (h : ρ.re ≠ 1/2) :
     klein_partner ρ ≠ ρ ∧
     (klein_partner ρ).im = ρ.im ∧
@@ -8904,19 +8904,19 @@ theorem free_orbit_doubles_ordinate (ρ : ℂ) (h : ρ.re ≠ 1/2) :
    klein_partner_im ρ,
    by rw [klein_partner_im]; ring⟩
 
-/-- **CONTRARRECÍPROCA: SEPARACIÓN DE ORDENADAS ⟹ LÍNEA CRÍTICA.**
+/-- **CONTRAPOSITIVE: SEPARATION OF ORDINATES ⟹ CRITICAL LINE.**
 
-    Si dos ceros distintos tienen ordenadas separadas siempre que sus
-    partes reales difieren, entonces no hay compañero de Klein
-    distinto, y `Re ρ = 1/2`.  Formulado sobre un cero: si el
-    compañero coincide con `ρ`, la parte real es `1/2`. -/
+    If two distinct zeros have separated ordinates whenever their
+    real parts differ, then there is no distinct Klein
+    partner, and `Re ρ = 1/2`.  Formulated on one zero: if the
+    partner coincides with `ρ`, the real part is `1/2`. -/
 theorem ordinate_gap_forces_critical (ρ : ℂ)
     (h : klein_partner ρ = ρ) : ρ.re = 1/2 :=
   (stau_fixed_iff_critical ρ).mp h
 
-/-- **LAS DOS PARTES REALES SUMAN UNO.**  Fuera de la línea, la
-    ordenada `γ` soporta dos ceros cuyas partes reales son
-    `β` y `1-β`: simétricas respecto de `1/2`, nunca iguales a él. -/
+/-- **THE TWO REAL PARTS SUM TO ONE.**  Off the line, the
+    ordinate `γ` carries two zeros whose real parts are
+    `β` and `1-β`: symmetric about `1/2`, never equal to it. -/
 theorem doubled_ordinate_reflects (ρ : ℂ) :
     (klein_partner ρ).re + ρ.re = 1 := by
   rw [klein_partner_re]; ring
@@ -8924,12 +8924,12 @@ theorem doubled_ordinate_reflects (ρ : ℂ) :
 
 /-! ### The dual half: the radial separation -/
 
-/-- La separación del par en la coordenada RADIAL:
-    `|Re(1-ρ̄) - Re ρ| = |1 - 2 Re ρ|`.  Es la cantidad complementaria
-    del colapso angular. -/
+/-- The separation of the pair in the RADIAL coordinate:
+    `|Re(1-ρ̄) - Re ρ| = |1 - 2 Re ρ|`.  It is the complementary quantity
+    of the angular collapse. -/
 noncomputable def radial_separation (ρ : ℂ) : ℝ := |1 - 2 * ρ.re|
 
-/-- **LA FÓRMULA.**  La separación radial del par de Klein es
+/-- **THE FORMULA.**  The radial separation of the Klein pair is
     `|1 - 2 Re ρ|`. -/
 theorem radial_separation_eq (ρ : ℂ) :
     |(klein_partner ρ).re - ρ.re| = radial_separation ρ := by
@@ -8938,15 +8938,15 @@ theorem radial_separation_eq (ρ : ℂ) :
   congr 1
   ring
 
-/-- **EL PAR COLAPSA EN UNA COORDENADA Y SE SEPARA EN LA OTRA.**
+/-- **THE PAIR COLLAPSES IN ONE COORDINATE AND SEPARATES IN THE OTHER.**
 
-    Fuera de la línea, el par de Klein tiene separación angular
-    EXACTAMENTE cero y separación radial ESTRICTAMENTE positiva.
-    En la línea, ambas son cero porque el par degenera en un punto.
+    Off the line, the Klein pair has angular separation
+    EXACTLY zero and radial separation STRICTLY positive.
+    On the line, both are zero because the pair degenerates to a point.
 
-    Las dos coordenadas de `one_object_two_coordinates` se reparten
-    así el contraejemplo: lo que en la fase es una coincidencia, en
-    el módulo es una brecha. -/
+    The two coordinates of `one_object_two_coordinates` thus share out
+    the counterexample: what in the phase is a coincidence, in
+    the modulus is a gap. -/
 theorem free_pair_collapses_and_separates (ρ : ℂ) (h : ρ.re ≠ 1/2) :
     ((klein_partner ρ).im - ρ.im = 0) ∧ (0 < radial_separation ρ) := by
   refine ⟨by rw [klein_partner_im]; ring, ?_⟩
@@ -8956,17 +8956,17 @@ theorem free_pair_collapses_and_separates (ρ : ℂ) (h : ρ.re ≠ 1/2) :
   apply h
   linarith
 
-/-- **Y EN LA LÍNEA AMBAS SE ANULAN.**  El par degenera: no hay
-    colapso porque no hay par. -/
+/-- **AND ON THE LINE BOTH VANISH.**  The pair degenerates: there is no
+    collapse because there is no pair. -/
 theorem critical_pair_has_no_separation (ρ : ℂ) (h : ρ.re = 1/2) :
     radial_separation ρ = 0 := by
   unfold radial_separation
   rw [h]; norm_num
 
-/-- **LAS DOS SEPARACIONES SON COMPLEMENTARIAS.**  Para todo cero:
-    la angular es siempre cero, y la radial es positiva exactamente
-    cuando el par es libre.  Una sola condición —`Re ρ = 1/2`—
-    controla las dos. -/
+/-- **THE TWO SEPARATIONS ARE COMPLEMENTARY.**  For every zero:
+    the angular one is always zero, and the radial one is positive exactly
+    when the pair is free.  A single condition — `Re ρ = 1/2` —
+    controls both. -/
 theorem separations_are_complementary (ρ : ℂ) :
     ((klein_partner ρ).im - ρ.im = 0) ∧
     (0 < radial_separation ρ ↔ ρ.re ≠ 1/2) := by
@@ -8980,22 +8980,22 @@ theorem separations_are_complementary (ρ : ℂ) :
 
 /-! ### The π face: the same group over the integers -/
 
-/-- **EL MISMO GRUPO, DOS ACCIONES.**  La acción de Klein que sobre
-    `Z_{χ₅}` deja abierto si toda órbita es degenerate, sobre `ℤ₂₀*`
-    tiene su estructura de órbitas COMPLETAMENTE DECIDIDA:
+/-- **THE SAME GROUP, TWO ACTIONS.**  The Klein action which on
+    `Z_{χ₅}` leaves open whether every orbit is degenerate, on `ℤ₂₀*`
+    has its orbit structure COMPLETELY DECIDED:
 
-    · `ℤ₂₀*` tiene 8 elementos;
-    · 4 son de 2-torsión — las dos órbitas degeneradas `{1,19}`,
+    · `ℤ₂₀*` has 8 elements;
+    · 4 are of 2-torsion — the two degenerate orbits `{1,19}`,
       `{9,11}`;
-    · 4 forman la órbita libre `{3,7,13,17}`, y ésos son
-      exactamente los elementos de orden 4
-      (`free_orbit_eq_order_four`), es decir los portadores del
-      cuarto de vuelta.
+    · 4 form the free orbit `{3,7,13,17}`, and those are
+      exactly the elements of order 4
+      (`free_orbit_eq_order_four`), that is the carriers of the
+      quarter turn.
 
-    Libertad de órbita y generación de `ℤ₅*` son el mismo conjunto:
-    la órbita libre ES la cara φ del conductor.  Lo abierto no es la estructura de
-    la acción —está decidida— sino en qué punto de la otra acción
-    aterriza cada cero. -/
+    Orbit freedom and generation of `ℤ₅*` are the same set:
+    the free orbit IS the φ face of the conductor.  What is open is not the structure of
+    the action — that is decided — but at which point of the other action
+    each zero lands. -/
 theorem same_group_two_actions :
     -- over the integers: decided, exhaustive
     (ztwenty_star.card = 8) ∧
