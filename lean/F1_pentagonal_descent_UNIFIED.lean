@@ -48150,7 +48150,7 @@ end PCFGranularity
 #print axioms PCFGranularity.five_is_the_minimal_discriminant
 #print axioms PCFGranularity.the_paper_object_is_the_primitive_minimum
 
-/-- -- Bridge, the nine daggered names. -/
+/- -- Bridge, the nine daggered names. -/
 
 
 #print axioms PCFGranularity.norm_form_eq_product
@@ -49172,38 +49172,38 @@ section TraceSpectrumLayer
 /-
   PCF_sesion_M12_unificado.lean   ·   §129 – §205
   ────────────────────────────────────────────────────────────────────────
-  1661 declaraciones (1115 teoremas/lemas), 0 sorry, 0 axiom, 0 native_decide.
-  ~1.475 líneas de código efectivo.
-  Un solo `import Mathlib`.  Compilar con `lake build`.
+  1661 declarations (1115 theorems/lemmas), 0 sorry, 0 axiom, 0 native_decide.
+  ~1.475 lines of effective code.
+  A single `import Mathlib`.  Compile with `lake build`.
 
-  La exposición matemática, el mapa de caras y el log de retracciones
-  E‑153…E‑184 están en  PCF_sesion_M12_notas.md  —  fuera de este archivo.
+  The mathematical exposition, the face map and the retraction log
+  E‑153…E‑184 are in  PCF_sesion_M12_notas.md  —  outside this file.
 
   ────────────────────────────────────────────────────────────────────────
-  ENTRADAS CLÁSICAS [C].  NO son teoremas; van como hipótesis explícitas
-  en la firma:
-     cosine_window (§129)          antimonotonía del coseno en [0,π]
-     pentagon_traces (§129)        valores de cos(2π/5), cos(π/5)
-     dirichlet_ranks (§129)        signaturas de los tres subcuerpos
-     UnitStructure (§140)         𝒪_K^× = μ₄ × ⟨φ⟩ + positividad
+  CLASSICAL ENTRIES [C].  They are NOT theorems; they go as explicit hypotheses
+  in the signature:
+     cosine_window (§129)          antimonotonicity of cosine on [0,π]
+     pentagon_traces (§129)        values of cos(2π/5), cos(π/5)
+     dirichlet_ranks (§129)        signatures of the three subfields
+     UnitStructure (§140)         𝒪_K^× = μ₄ × ⟨φ⟩ + positivity
      binet_trace, binet_difference  φ^k + ψ^k ∈ ℤ[√5]
      TorsionIsMuFour (§137)       μ(ℚ(i,√5)) = μ₄
-     kronecker_conjugates (§133)   conjugados en [−2,2] ⟹ 2cos(2πq)
+     kronecker_conjugates (§133)   conjugates in [−2,2] ⟹ 2cos(2πq)
      lefschetz_shape (§138)        Tr(Frob^n) = #X(𝔽_{q^n})
 
-  ⚠ MARCADORES SIN CONTENIDO, deliberados.  NO citar como teoremas:
-     B_degree_two (§133)                 tautología, marcador de nombre
+  ⚠ MARKERS WITHOUT CONTENT, deliberate.  Do NOT cite as theorems:
+     B_degree_two (§133)                 tautology, name marker
      four_readings_one_determination      True
      equivalence_vs_circularity_note      True
      the_count_must_be_two (§138)         trivial
 
-  ESTE ARCHIVO ES STANDALONE.  Compila con solo `import Mathlib`.
+  THIS FILE IS STANDALONE.  It compiles with only `import Mathlib`.
 
-  CRITERIO APLICADO: una declaración se retira sólo si REPRODUCE algo del
-  corpus sin añadir ni conectar.  Si usa el corpus pero añade algo que no
-  tenía, o conecta algo existente con lo nuevo, se queda — marcada PUENTE.
+  CRITERION APPLIED: a declaration is withdrawn only if it REPRODUCES something from the
+  corpus without adding or connecting.  If it uses the corpus but adds something it did not
+  have, or connects something existing with the new, it stays — marked BRIDGE.
 
-  RETIRADAS (18), sustituidas por la del corpus:
+  WITHDRAWN (18), replaced by the corpus one:
      tr, dsc                    →  e1P, disc_p        PCF_sesion_completa
      sym1/sym2, discPair        →  sym₁, sym₂, discr           §87
      flip_swaps, flipInvariant  →  sign_flip_swaps, flip_invariant  §87
@@ -49215,25 +49215,25 @@ section TraceSpectrumLayer
                                    bound_becomes_vacuous       §76
      excess_is_square_over_r    →  excess_is_a_square
 
-  PUENTES, que se quedan porque conectan:
-     trace_excess + 4 lemas   el corpus prueba sobre la EXPRESIÓN
-                             `(r−1)+(1/r−1)`; su `def excess` es
-                             `(r−1)²/r`, otra forma.  Este `def` nombra
-                             la primera para poder cuantificar sobre ella
-                             (`sum_zero_forces_each` lo necesita).
-     MonomialHalfP, realiseP  el corpus los tiene con `φ` GLOBAL; aquí
-                             con `φ` parámetro, para cuantificar.
-     alpha_w, alpha_w_unique   de M12_Part3_Unified_v3, documento aparte
-     lucas, lucas_m           el corpus usa L_k en prosa, sin def
-     zc, zcoord              son |liMap ρ|, tipo ℂ→ℝ; liMap es ℂ→ℂ
-     integrality_conj         no existe con ese nombre
-     tr_k, det_k               matrices por entradas, propias de §138–§139
+  BRIDGES, which stay because they connect:
+     trace_excess + 4 lemmas   the corpus proves about the EXPRESSION
+                             `(r−1)+(1/r−1)`; its `def excess` is
+                             `(r−1)²/r`, another form.  This `def` names
+                             the first in order to quantify over it
+                             (`sum_zero_forces_each` needs it).
+     MonomialHalfP, realiseP  the corpus has them with `φ` GLOBAL; here
+                             with `φ` a parameter, in order to quantify.
+     alpha_w, alpha_w_unique   from M12_Part3_Unified_v3, a separate document
+     lucas, lucas_m           the corpus uses L_k in prose, without a def
+     zc, zcoord              they are |liMap ρ|, type ℂ→ℝ; liMap is ℂ→ℂ
+     integrality_conj         it does not exist under that name
+     tr_k, det_k               entrywise matrices, proper to §138–§139
 
-  ⚠ DEDUPLICACIÓN APLICADA.  §137 reprueba 40 nombres de §129–§136; se
-  conserva la primera aparición.  `A_has_one_form` de §137 difiere en el
-  orden de las conjunciones y entra como `A_has_one_form_137`.
+  ⚠ DEDUPLICATION APPLIED.  §137 reproves 40 names of §129–§136; the first
+  occurrence is kept.  `A_has_one_form` of §137 differs in the
+  order of the conjunctions and enters as `A_has_one_form_137`.
 
-  ⚠ POR FIAT, no probado:  trace_degree n := φ(n)/2 (§129, nota 7).
+  ⚠ BY FIAT, not proved:  trace_degree n := φ(n)/2 (§129, note 7).
 -/
 
 
@@ -49242,17 +49242,17 @@ set_option linter.unusedVariables false
 set_option linter.style.longLine false
 
 -- ═══════════════════════════════════════════════════════════
---  SHIMS DE COMPATIBILIDAD  (de PCF_sesion_completa.lean)
---  Definiciones que el archivo asume del corpus.
+--  COMPATIBILITY SHIMS  (from PCF_sesion_completa.lean)
+--  Definitions that the file assumes from the corpus.
 -- ═══════════════════════════════════════════════════════════
 
-/-- Traza de un real positivo: `r + 1/r`.  Corpus §129. -/
+/-- Trace of a positive real: `r + 1/r`.  Corpus §129. -/
 noncomputable def e1P (r : ℝ) : ℝ := r + 1 / r
 
 /-- Discriminante: `(r + 1/r)² − 4`.  Corpus §129. -/
 noncomputable def disc_p (r : ℝ) : ℝ := (e1P r) ^ 2 - 4
 
-/-- compat: `Complex.abs` fue eliminado en v4.29; hoy es la norma (ℝ-valued). -/
+/-- compat: `Complex.abs` was removed in v4.29; today it is the norm (ℝ-valued). -/
 noncomputable abbrev Complex.abs (z : ℂ) : ℝ := ‖z‖
 
 theorem Complex.abs_apply (z : ℂ) : Complex.abs z = ‖z‖ := rfl
@@ -49303,10 +49303,10 @@ theorem Complex.of_nat_re (n : ℕ) : (n : ℂ).re = n := natCast_re n
 /-- compat: `Complex.of_nat_im` — cast de nat ima -/
 theorem Complex.of_nat_im (n : ℕ) : (n : ℂ).im = 0 := natCast_im n
 
-/-- compat: `Real.digamma` = parte real de la digamma compleja. -/
+/-- compat: `Real.digamma` = real part of the complex digamma. -/
 noncomputable def Real.digamma (x : ℝ) : ℝ := (Complex.digamma x).re
 
-/-- **[P] UNA COTA SOBRE `|r−1|` NO ACOTA `δ`.**  Corpus §76. -/
+/-- **[P] A BOUND ON `|r−1|` DOES NOT BOUND `δ`.**  Corpus §76. -/
 theorem li_bound_does_not_bound_delta (δ γ ε : ℝ) (hγ : 0 < γ)
     (h : δ / γ ^ 2 ≤ ε) : δ ≤ ε * γ ^ 2 := by
   rw [div_le_iff₀ (by positivity)] at h; linarith
@@ -49342,22 +49342,22 @@ theorem div_le_div_iff_of_pos {a b c d : ℝ} (hb : 0 < b) (hd : 0 < d) :
 --  SHIMS ADDICIONALES (definiciones del corpus)
 -- ═══════════════════════════════════════════════════════════
 
-/-- Suma del par. Corpus §87. -/
+/-- Sum of the pair.  Corpus §87. -/
 noncomputable def sym₁ (a b : ℝ) : ℝ := a + b
 
-/-- Producto del par. Corpus §87. -/
+/-- Product of the pair.  Corpus §87. -/
 noncomputable def sym₂ (a b : ℝ) : ℝ := a * b
 
-/-- Discriminante del par. Corpus §87. -/
+/-- Discriminant of the pair.  Corpus §87. -/
 noncomputable def discr (a b : ℝ) : ℝ := (sym₁ a b) ^ 2 - 4 * (sym₂ a b)
 
-/-- **[P] EL PAR DE GALOIS ES EL VOLTEO DEL DE LA DECORACIÓN.** -/
+/-- **[P] THE GALOIS PAIR IS THE FLIP OF THE DECORATION ONE.** -/
 theorem flip_invariant (a b : ℝ) :
     (sym₁ a b) ^ 2 * discr a b = (a ^ 2 - b ^ 2) ^ 2 := by
   simp only [sym₁, sym₂, discr]
   ring
 
-/-- Lo que un embedding devuelve al aplicarse a un cero. Corpus §116. -/
+/-- What an embedding returns when applied to a zero.  Corpus §116. -/
 inductive Yield where
   | biconditional : Yield
   | constant      : Yield
@@ -49370,7 +49370,7 @@ instance : Fintype Yield :=
   ⟨{Yield.biconditional, Yield.constant, Yield.integer, Yield.counted, Yield.interval, Yield.position}, by
     intro x; cases x <;> simp⟩
 
-/-- Un rendimiento está REALIZADO si algún embedding del corpus lo produce. -/
+/-- A yield is REALIZED if some embedding of the corpus produces it. -/
 def realised : Yield → Bool
   | Yield.position => false
   | _              => true
@@ -49398,7 +49398,7 @@ theorem Complex.abs_mul_exp_arg_mul_I {z : ℂ} (hz : z ≠ 0) :
   rw [show Complex.abs z = ‖z‖ from rfl]
   exact (norm_mul_exp_arg_mul_I z).symm
 
-/-- compat: `Real.log_eq_zero_iff` con hipótesis de positividad -/
+/-- compat: `Real.log_eq_zero_iff` with positivity hypothesis -/
 theorem Real.log_eq_zero_iff {x : ℝ} (hx : 0 < x) : Real.log x = 0 ↔ x = 1 := by
   constructor
   · intro h
@@ -49428,30 +49428,30 @@ open Real Complex Finset
 
 
 -- ═══════════════════════════════════════════════════════════
--- §129  ·  dos rebanadas, una frontera
+-- §129  ·  two slices, one boundary
 -- ═══════════════════════════════════════════════════════════
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.1  ·  LA TRAZA Y SUS DOS REBANADAS                         ║
+    ║  §129.1  ·  THE TRACE AND ITS TWO SLICES                         ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] EL DISCRIMINANTE ES EL CUADRADO DE LA PARTE IMPAR.**
-    `(r + 1/r)² − 4 = (r − 1/r)²`.  Una identidad, dos lecturas: la
-    parte par es la traza, la parte impar es la raíz del discriminante. -/
+/-- **[P] THE DISCRIMINANT IS THE SQUARE OF THE ODD PART.**
+    `(r + 1/r)² − 4 = (r − 1/r)²`.  One identity, two readings: the
+    even part is the trace, the odd part is the root of the discriminant. -/
 theorem dsc_eq_odd_part_sq (r : ℝ) (hr : r ≠ 0) :
     disc_p r = (r - 1 / r) ^ 2 := by
   unfold disc_p e1P
   field_simp
   ring
 
-/-- **[P] LA TRAZA DE UN REAL POSITIVO ES ≥ 2**, con igualdad sólo en 1.
-    Es AM–GM; es también `2cosh(log r) ≥ 2`.  Ésta es la rama radial. -/
+/-- **[P] THE TRACE OF A POSITIVE REAL IS ≥ 2**, with equality only at 1.
+    It is AM–GM; it is also `2cosh(log r) ≥ 2`.  This is the radial branch. -/
 theorem tr_ge_two_of_pos (r : ℝ) (hr : 0 < r) : 2 ≤ e1P r := by
   unfold e1P
   have h : r + 1 / r - 2 = (r - 1) ^ 2 / r := by field_simp; ring
   nlinarith [sq_nonneg (r - 1), hr, div_nonneg (sq_nonneg (r - 1)) hr.le]
 
-/-- **[P] Y LA IGUALDAD FUERZA `r = 1`.**  El caso `C₁`. -/
+/-- **[P] AND EQUALITY FORCES `r = 1`.**  The case `C₁`. -/
 theorem tr_eq_two_iff (r : ℝ) (hr : 0 < r) : e1P r = 2 ↔ r = 1 := by
   unfold e1P
   constructor
@@ -49460,8 +49460,8 @@ theorem tr_eq_two_iff (r : ℝ) (hr : 0 < r) : e1P r = 2 ↔ r = 1 := by
     nlinarith [pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h1]
   · rintro rfl; norm_num
 
-/-- **[P] `disc_p r = 0 ⟺ e1P r = 2` para `r > 0`.**  El caso PARABÓLICO,
-    y es el enunciado que el corpus lista con siete nombres. -/
+/-- **[P] `disc_p r = 0 ⟺ e1P r = 2` for `r > 0`.**  The PARABOLIC case,
+    and it is the statement the corpus lists under seven names. -/
 theorem dsc_zero_iff_tr_two (r : ℝ) (hr : 0 < r) : disc_p r = 0 ↔ e1P r = 2 := by
   unfold disc_p
   constructor
@@ -49473,19 +49473,19 @@ theorem dsc_zero_iff_tr_two (r : ℝ) (hr : 0 < r) : disc_p r = 0 ↔ e1P r = 2 
   · intro h; rw [h]; norm_num
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.2  ·  LA RAMA ANGULAR: RESTRICCIÓN CRISTALOGRÁFICA         ║
+    ║  §129.2  ·  THE ANGULAR BRANCH: CRYSTALLOGRAPHIC RESTRICTION     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- La traza de la raíz n-ésima primitiva de la unidad, como real. -/
+/-- The trace of the primitive `n`-th root of unity, as a real. -/
 def trZeta (n : ℕ) : ℝ := 2 * Real.cos (2 * Real.pi / n)
 
-/-- Los cinco órdenes con traza entera.  Es el `periodic_allowed` de la
-    restricción cristalográfica clásica. -/
+/-- The five orders with integer trace.  It is the `periodic_allowed` of the
+    classical crystallographic restriction. -/
 def crystallographic : Finset ℕ := {1, 2, 3, 4, 6}
 
-/-- **[P] LOS CINCO VALORES ENTEROS**, tabulados.
-    `n = 1,2,3,4,6` dan `2, −2, −1, 0, 1`.
-    Entradas clásicas de coseno en la firma por F4‑inverso. -/
+/-- **[P] THE FIVE INTEGER VALUES**, tabulated.
+    `n = 1,2,3,4,6` give `2, −2, −1, 0, 1`.
+    Classical cosine entries in the signature by F4-inverse. -/
 theorem trZeta_crystallographic_values
     (h1 : Real.cos (2 * Real.pi / 1) = 1)
     (h2 : Real.cos (2 * Real.pi / 2) = -1)
@@ -49497,15 +49497,15 @@ theorem trZeta_crystallographic_values
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
     simp only [trZeta] <;> norm_num [h1, h2, h3, h4, h6]
 
-/-- **[C] EL PENTÁGONO NO DA UN ENTERO.**  `2cos(2π/5) = 1/φ` y
-    `2cos(2π/10) = φ`, ninguno racional.  Entrada clásica: la
-    irracionalidad de `√5`, que el corpus ya usa. -/
+/-- **[C] THE PENTAGON DOES NOT GIVE AN INTEGER.**  `2cos(2π/5) = 1/φ` and
+    `2cos(2π/10) = φ`, neither rational.  Classical entry: the
+    irrationality of `√5`, which the corpus already uses. -/
 def pentagon_traces (t₅ t₁₀ φ : ℝ) : Prop :=
   t₅ = φ - 1 ∧ t₁₀ = φ ∧ φ ^ 2 = φ + 1 ∧ Irrational (Real.sqrt 5)
 
-/-- **[P] Y ENTONCES NINGUNO DE LOS DOS ES ENTERO.**  Si `φ² = φ + 1`
-    con `φ > 1` entonces `φ = (1+√5)/2`, irracional; y `φ − 1 = 1/φ`
-    también.  Luego el pentágono queda FUERA de la lista. -/
+/-- **[P] AND THEN NEITHER OF THE TWO IS AN INTEGER.**  If `φ² = φ + 1`
+    with `φ > 1` then `φ = (1+√5)/2`, irrational; and `φ − 1 = 1/φ`
+    too.  Hence the pentagon is left OUTSIDE the list. -/
 theorem pentagon_traces_irrational (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (hpos : 1 < φ)
     (h5 : Irrational (Real.sqrt 5)) :
     Irrational φ ∧ Irrational (φ - 1) := by
@@ -49524,21 +49524,21 @@ theorem pentagon_traces_irrational (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (hpos : 1 
       have hsq5 : Real.sqrt 5 = (2 * q + 1 : ℝ) := by linarith
       exact h5 ⟨2 * q + 1, by push_cast; linarith⟩)
 
-/-- **[C] LA COTA DE MONOTONÍA.**  Para `n ≥ 7` se tiene
-    `0 < 2π/n < π/3`, luego `1/2 < cos(2π/n) < 1` por antimonotonía
-    estricta del coseno en `[0, π]`.  Entrada clásica; en Mathlib es
-    `Real.cos_lt_cos_of_nonneg_of_le_pi` (ver NOTA 2). -/
+/-- **[C] THE MONOTONICITY BOUND.**  For `n ≥ 7` one has
+    `0 < 2π/n < π/3`, hence `1/2 < cos(2π/n) < 1` by strict
+    antimonotonicity of cosine on `[0, π]`.  Classical entry; in Mathlib it is
+    `Real.cos_lt_cos_of_nonneg_of_le_pi` (see NOTE 2). -/
 def cosine_window : Prop :=
   ∀ n : ℕ, 7 ≤ n → 1/2 < Real.cos (2 * Real.pi / n) ∧ Real.cos (2 * Real.pi / n) < 1
 
-/-- **[P] PARA `n ≥ 7` LA TRAZA CAE ESTRICTAMENTE ENTRE 1 Y 2**, luego
-    no es entera.  Es el único paso analítico del apartado. -/
+/-- **[P] FOR `n ≥ 7` THE TRACE FALLS STRICTLY BETWEEN 1 AND 2**, hence
+    it is not an integer.  It is the only analytic step of the subsection. -/
 theorem tr_zeta_strictly_between (hw : cosine_window) (n : ℕ) (hn : 7 ≤ n) :
     1 < trZeta n ∧ trZeta n < 2 := by
   obtain ⟨hlo, hhi⟩ := hw n hn
   constructor <;> simp only [trZeta] <;> linarith
 
-/-- **[P] NO HAY ENTERO ESTRICTAMENTE ENTRE 1 Y 2.** -/
+/-- **[P] THERE IS NO INTEGER STRICTLY BETWEEN 1 AND 2.** -/
 theorem no_integer_between_one_and_two (x : ℝ) (h1 : 1 < x) (h2 : x < 2) :
     ¬ ∃ m : ℤ, (m : ℝ) = x := by
   rintro ⟨m, rfl⟩
@@ -49546,9 +49546,9 @@ theorem no_integer_between_one_and_two (x : ℝ) (h1 : 1 < x) (h2 : x < 2) :
   have hm2 : m < (2 : ℤ) := by exact_mod_cast h2
   omega
 
-/-- **[P] ★ LA RESTRICCIÓN CRISTALOGRÁFICA, DIRECCIÓN DE EXCLUSIÓN.**
-    Para `n ≥ 7` la traza de `ζₙ` no es un entero.  Junto con el
-    pentágono (n = 5, 10) y la tabulación de los cinco, esto cierra
+/-- **[P] ★ THE CRYSTALLOGRAPHIC RESTRICTION, EXCLUSION DIRECTION.**
+    For `n ≥ 7` the trace of `ζₙ` is not an integer.  Together with the
+    pentagon (n = 5, 10) and the tabulation of the five, this closes
     `2cos(2π/n) ∈ ℤ ⟺ n ∈ {1,2,3,4,6}`. -/
 theorem tr_zeta_not_integer_of_ge_seven (hw : cosine_window) (n : ℕ) (hn : 7 ≤ n) :
     ¬ ∃ m : ℤ, (m : ℝ) = trZeta n :=
@@ -49568,28 +49568,28 @@ theorem three_is_crystallographic : 3 ∈ crystallographic := by decide
 theorem four_is_crystallographic : 4 ∈ crystallographic := by decide
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.3  ·  LAS CUATRO PUERTAS SE PARTEN POR INTEGRALIDAD        ║
+    ║  §129.3  ·  THE FOUR DOORS SPLIT BY INTEGRALITY                  ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- Las cuatro puertas del corpus: `ω, i, ζ₅, ζ₁₀` de órdenes 3, 4, 5, 10. -/
+/-- The four doors of the corpus: `ω, i, ζ₅, ζ₁₀` of orders 3, 4, 5, 10. -/
 def four_gates : Finset ℕ := {3, 4, 5, 10}
 
-/-- **[P] ★ LAS CUATRO PUERTAS SE PARTEN EN DOS Y DOS, Y EL CORTE ES LA
-    RESTRICCIÓN CRISTALOGRÁFICA.**  `ω` y `i` tienen traza entera —`−1`
-    y `0`—; `ζ₅` y `ζ₁₀` no.
+/-- **[P] ★ THE FOUR DOORS SPLIT TWO AND TWO, AND THE CUT IS THE
+    CRYSTALLOGRAPHIC RESTRICTION.**  `ω` and `i` have integer trace —`−1`
+    and `0`—; `ζ₅` and `ζ₁₀` do not.
 
-    ESTO RESPONDE DÓNDE ESTÁ EL TERNARIO.  `3 ∤ 20` no porque el
-    ternario esté fuera de la estructura, sino porque **no aporta
-    conductor**: su traza ya vive en ℤ.  Está del lado de `i`. -/
+    THIS ANSWERS WHERE THE TERNARY IS.  `3 ∤ 20` not because the
+    ternary is outside the structure, but because **it does not contribute
+    a conductor**: its trace already lives in ℤ.  It is on the side of `i`. -/
 theorem four_gates_split_by_integrality :
     (four_gates ∩ crystallographic = {3, 4}) ∧
     (four_gates \ crystallographic = {5, 10}) := by
   refine ⟨by decide, by decide⟩
 
-/-- **[O] Y LA MITAD ENTERA ES EXACTAMENTE LA QUE NO NECESITA √5.**
-    `μ₃ = cos(π/3) = 1/2` es `trZeta 6 / 2`, y `n = 6` es el único
-    orden con traza `1`.  RECTIFICACIÓN: esto NO es una séptima pata
-    del cocono — es la TERCERA (`cos(π/3)`) con su índice a la vista. -/
+/-- **[O] AND THE INTEGER HALF IS EXACTLY THE ONE THAT DOES NOT NEED √5.**
+    `μ₃ = cos(π/3) = 1/2` is `trZeta 6 / 2`, and `n = 6` is the only
+    order with trace `1`.  RECTIFICATION: this is NOT a seventh leg
+    of the cocone — it is the THIRD (`cos(π/3)`) with its index in view. -/
 theorem apex_is_the_sixth_gate_half
     (h6 : Real.cos (2 * Real.pi / 6) = 1/2) :
     trZeta 6 / 2 = 1 / 2 ∧ Real.cos (Real.pi / 3) = 1 / 2 := by
@@ -49598,17 +49598,17 @@ theorem apex_is_the_sixth_gate_half
   · rw [show (Real.pi / 3) = 2 * Real.pi / 6 by ring, h6]
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.4  ·  C₁ ES EL ÚNICO PUNTO COMÚN A LAS DOS RAMAS           ║
+    ║  §129.4  ·  C₁ IS THE ONLY POINT COMMON TO THE TWO BRANCHES      ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★ `1` ESTÁ EN LAS DOS RAMAS.**  Es `ζ₁` —traza `2` por
-    `cos 0 = 1`— y es `φ⁰` —traza `2` por AM–GM con igualdad—.
+/-- **[P] ★ `1` IS IN BOTH BRANCHES.**  It is `ζ₁` —trace `2` by
+    `cos 0 = 1`— and it is `φ⁰` —trace `2` by AM–GM with equality—.
 
-    **ES EL ÚNICO.**  Toda otra raíz de la unidad tiene `|traza| < 2`
-    y todo otro monomio `φ^k` tiene `traza > 2`.  Luego la exclusión
-    de §XII («de 41 exponentes pasa exactamente `k = 0`») no es un
-    hecho sobre la torre: es que `k = 0` es donde la torre TOCA el
-    círculo, y el único orden con traza `2` es `n = 1`. -/
+    **IT IS THE ONLY ONE.**  Every other root of unity has `|trace| < 2`
+    and every other monomial `φ^k` has `trace > 2`.  Hence the exclusion
+    of §XII («of 41 exponents exactly `k = 0` passes») is not a
+    fact about the tower: it is that `k = 0` is where the tower TOUCHES the
+    circle, and the only order with trace `2` is `n = 1`. -/
 theorem one_is_the_common_unit (h1 : Real.cos (2 * Real.pi / 1) = 1) :
     trZeta 1 = 2 ∧ e1P 1 = 2 ∧ disc_p 1 = 0 := by
   refine ⟨?_, ?_, ?_⟩
@@ -49616,11 +49616,11 @@ theorem one_is_the_common_unit (h1 : Real.cos (2 * Real.pi / 1) = 1) :
   · unfold e1P; norm_num
   · unfold disc_p e1P; norm_num
 
-/-- **[P] LA FRONTERA ES LA ÚNICA INTERSECCIÓN, en forma de tricotomía.**
-    Para `r > 0`: o `disc_p r > 0` (hiperbólico, la torre), o `disc_p r = 0`
-    (parabólico, `C₁` y la línea), y NUNCA `disc_p r < 0`.  La rama
-    elíptica es VACÍA sobre los coordenadas de ceros: vive en la
-    estructura, no en los ceros.  Ésa es §128 leída en la traza. -/
+/-- **[P] THE BOUNDARY IS THE ONLY INTERSECTION, in the form of a trichotomy.**
+    For `r > 0`: either `disc_p r > 0` (hyperbolic, the tower), or `disc_p r = 0`
+    (parabolic, `C₁` and the line), and NEVER `disc_p r < 0`.  The elliptic
+    branch is EMPTY over the zero coordinates: it lives in the
+    structure, not in the zeros.  That is §128 read in the trace. -/
 theorem trichotomy_on_positives (r : ℝ) (hr : 0 < r) :
     (0 < disc_p r ∨ disc_p r = 0) ∧ ¬ (disc_p r < 0) := by
   have h2 := tr_ge_two_of_pos r hr
@@ -49632,41 +49632,41 @@ theorem trichotomy_on_positives (r : ℝ) (hr : 0 < r) :
   · intro hneg; nlinarith
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.5  ·  LOS DOS SPANS, Y EL PUSHOUT ES EL MISMO              ║
+    ║  §129.5  ·  THE TWO SPANS, AND THE PUSHOUT IS THE SAME           ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] EL SPAN DEL CORPUS**, degenerado: `gcd(4,5) = 1`.
-    Es `chain_iv` / `conductor_from_periods`, reproducido para
-    ponerlo junto al otro. -/
+/-- **[P] THE SPAN OF THE CORPUS**, degenerate: `gcd(4,5) = 1`.
+    It is `chain_iv` / `conductor_from_periods`, reproduced in order to
+    place it next to the other one. -/
 theorem corpus_span : Nat.lcm 4 5 = 20 ∧ Nat.gcd 4 5 = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] ★ EL SPAN NO DEGENERADO**, disponible porque `ζ₁₀` YA ESTÁ en
-    el corpus (`zeta10_pow_ten`, `φ = ζ₁₀ + ζ₁₀⁻¹`): `gcd(4,10) = 2`.
+/-- **[P] ★ THE NON-DEGENERATE SPAN**, available because `ζ₁₀` IS ALREADY in
+    the corpus (`zeta10_pow_ten`, `φ = ζ₁₀ + ζ₁₀⁻¹`): `gcd(4,10) = 2`.
 
-    MISMO PUSHOUT, ESQUINA DISTINTA.  El `C₂` compartido es la
-    involución de orden dos, que abajo es `τ : s ↦ 1 − s`, cuyo punto
-    fijo es `1/2`.  Con este span el cuadrado tiene la misma forma que
-    el de M₁₂ (`C₄ ← C₂ → C₆`), y transfiere. -/
+    SAME PUSHOUT, DIFFERENT CORNER.  The shared `C₂` is the
+    involution of order two, which below is `τ : s ↦ 1 − s`, whose fixed
+    point is `1/2`.  With this span the square has the same shape as
+    that of M₁₂ (`C₄ ← C₂ → C₆`), and it transfers. -/
 theorem nondegenerate_span : Nat.lcm 4 10 = 20 ∧ Nat.gcd 4 10 = 2 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] LOS DOS SPANS DAN EL MISMO CONDUCTOR.**  No hay que elegir:
-    son dos presentaciones del mismo pushout.  RECTIFICACIÓN E‑156: una
-    redacción anterior decía que el argumento «selecciona 5, no 20» y
-    que no se podían fundir.  Es falso — se funden por CRT, y el
-    conductor es el del bicuadrático (§129.6). -/
+/-- **[P] THE TWO SPANS GIVE THE SAME CONDUCTOR.**  There is no need to choose:
+    they are two presentations of the same pushout.  RECTIFICATION E‑156: a
+    previous wording said that the argument «selects 5, not 20» and
+    that they could not be merged.  It is false — they merge by CRT, and the
+    conductor is that of the biquadratic one (§129.6). -/
 theorem both_spans_same_pushout :
     Nat.lcm 4 5 = Nat.lcm 4 10 ∧ Nat.gcd 4 5 ≠ Nat.gcd 4 10 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] EL RETÍCULO DE DIVISORES DE 20 SE PARTE POR LA RESTRICCIÓN.**
-    `{1,2,4}` cristalográficos; `{5,10,20}` prohibidos.  Y `5` es
-    primo, luego `C₅` no tiene subgrupos propios: **el lado 5 es
-    RÍGIDO**.  En M₁₂, en cambio, 12 es altamente compuesto y la torre
-    de resoluciones es rica.  Ésa es la asimetría de fondo entre los
-    dos proyectos, y explica `admissible_locus_fibred`: constante en la
-    cara cristalográfica, variable en la cuasicristalina. -/
+/-- **[P] THE DIVISOR LATTICE OF 20 SPLITS BY THE RESTRICTION.**
+    `{1,2,4}` crystallographic; `{5,10,20}` forbidden.  And `5` is
+    prime, hence `C₅` has no proper subgroups: **the side 5 is
+    RIGID**.  In M₁₂, by contrast, 12 is highly composite and the tower
+    of resolutions is rich.  That is the underlying asymmetry between the
+    two projects, and it explains `admissible_locus_fibred`: constant on the
+    crystallographic face, variable on the quasicrystalline one. -/
 theorem twenty_divisor_lattice_splits :
     ((Nat.divisors 20).filter (· ∈ crystallographic) = {1, 2, 4}) ∧
     ((Nat.divisors 20).filter (¬ · ∈ crystallographic) = {5, 10, 20}) ∧
@@ -49674,36 +49674,36 @@ theorem twenty_divisor_lattice_splits :
   refine ⟨by decide, by decide, by decide⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.6  ·  EL BICUADRÁTICO: TRES SUBCUERPOS, TRES DISCS         ║
+    ║  §129.6  ·  THE BIQUADRATIC: THREE SUBFIELDS, THREE DISCS        ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- Las ocho unidades mod 20. -/
+/-- The eight units mod 20. -/
 def U20 : Finset (ZMod 20) := {1, 3, 7, 9, 11, 13, 17, 19}
 
-/-- `χ₄` como signo entero: `+1` en `1 mod 4`, `−1` en `3 mod 4`. -/
+/-- `χ₄` as an integer sign: `+1` on `1 mod 4`, `−1` on `3 mod 4`. -/
 def chi4Z (a : ZMod 20) : ℤ := if a.val % 4 = 1 then 1 else -1
 
-/-- `χ₅` como signo entero: `+1` en los residuos cuadráticos mod 5. -/
+/-- `χ₅` as an integer sign: `+1` on the quadratic residues mod 5. -/
 def chi5Z (a : ZMod 20) : ℤ := if a.val % 5 = 1 ∨ a.val % 5 = 4 then 1 else -1
 
-/-- **[P] `G` ES EL PAR `(χ₄, χ₅)`.**  El corpus prueba `G_pi1_is_chi4`
-    y `G_pi2_is_chi5` por separado; aquí el par, con valores enteros. -/
+/-- **[P] `G` IS THE PAIR `(χ₄, χ₅)`.**  The corpus proves `G_pi1_is_chi4`
+    and `G_pi2_is_chi5` separately; here the pair, with integer values. -/
 theorem G_is_the_character_pair :
     (∀ a ∈ U20, chi4Z a = 1 ↔ a.val % 4 = 1) ∧
     (∀ a ∈ U20, chi5Z a = 1 ↔ (a.val % 5 = 1 ∨ a.val % 5 = 4)) := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] ★ EL NÚCLEO ES `{1, 9}`: DONDE AMBOS CARACTERES VALEN `+1`.**
-    Es exactamente el subgrupo que fija ℚ(i,√5), y su cardinal `2` es
-    el `|ker G| = 2` del corpus —el que da la contracción `1/μ₃ = 2`. -/
+/-- **[P] ★ THE KERNEL IS `{1, 9}`: WHERE BOTH CHARACTERS EQUAL `+1`.**
+    It is exactly the subgroup that fixes ℚ(i,√5), and its cardinal `2` is
+    the `|ker G| = 2` of the corpus —the one that gives the contraction `1/μ₃ = 2`. -/
 theorem biquadratic_kernel :
     U20.filter (fun a => chi4Z a = 1 ∧ chi5Z a = 1) = {1, 9} := by decide
 
-/-- **[P] ★ LOS TRES SUBCUERPOS CUADRÁTICOS, POR SUS CARACTERES.**
-    `χ₄` fija los `a` con `χ₄ = +1`  →  ℚ(i),      disc `−4`
-    `χ₅` fija los `a` con `χ₅ = +1`  →  ℚ(√5),     disc `  5`
-    `χ₄χ₅` fija su producto `= +1`   →  ℚ(√−5),    disc `−20`
-    y `(−4)·5 = −20`, `|−4|·5 = 20`. -/
+/-- **[P] ★ THE THREE QUADRATIC SUBFIELDS, BY THEIR CHARACTERS.**
+    `χ₄` fixes the `a` with `χ₄ = +1`  →  ℚ(i),      disc `−4`
+    `χ₅` fixes the `a` with `χ₅ = +1`  →  ℚ(√5),     disc `  5`
+    `χ₄χ₅` fixes their product `= +1`   →  ℚ(√−5),    disc `−20`
+    and `(−4)·5 = −20`, `|−4|·5 = 20`. -/
 theorem three_quadratic_subfields :
     (U20.filter (fun a => chi4Z a = 1) = {1, 9, 13, 17}) ∧
     (U20.filter (fun a => chi5Z a = 1) = {1, 9, 11, 19}) ∧
@@ -49712,47 +49712,47 @@ theorem three_quadratic_subfields :
     ((4 : ℕ) * 5 = 20) := by
   refine ⟨by decide, by decide, by decide, by norm_num, by norm_num⟩
 
-/-- **[P] EL CONTEO SE PARTE POR CARAS.**  `φ(20) = φ(4)·φ(5) = 2·4 = 8`.
-    (Está en `no_outside` del corpus; se cita aquí para el ensamblaje.) -/
+/-- **[P] THE COUNT SPLITS BY FACES.**  `φ(20) = φ(4)·φ(5) = 2·4 = 8`.
+    (It is in `no_outside` of the corpus; cited here for the assembly.) -/
 theorem totient_splits : Nat.totient 20 = 8 ∧ Nat.totient 4 * Nat.totient 5 = 8 := by
   refine ⟨by decide, by decide⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.7  ·  RANGO DE UNIDADES: DIRICHLET PARTE LAS RAMAS         ║
+    ║  §129.7  ·  UNIT RANK: DIRICHLET SPLITS THE BRANCHES             ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[C] EL TEOREMA DE LAS UNIDADES DE DIRICHLET**, sobre los tres
-    subcuerpos, como entrada clásica en la firma.  `rango = r₁ + r₂ − 1`:
+/-- **[C] DIRICHLET'S UNIT THEOREM**, over the three
+    subfields, as a classical entry in the signature.  `rank = r₁ + r₂ − 1`:
 
-      ℚ(i)     r₁=0 r₂=1  →  rango 0
-      ℚ(√−5)   r₁=0 r₂=1  →  rango 0
-      ℚ(√5)    r₁=2 r₂=0  →  rango 1
+      ℚ(i)     r₁=0 r₂=1  →  rank 0
+      ℚ(√−5)   r₁=0 r₂=1  →  rank 0
+      ℚ(√5)    r₁=2 r₂=0  →  rank 1
 
-    Formalizar Dirichlet excede este módulo; entra como hipótesis
-    explícita, tier [C], igual que `hecke_1920` en el corpus. -/
+    Formalizing Dirichlet exceeds this module; it enters as an explicit
+    hypothesis, tier [C], just as `hecke_1920` in the corpus. -/
 structure dirichlet_ranks where
   /-- Signatura de ℚ(i): totalmente imaginario. -/
   imag_i     : (0 : ℕ) + 1 - 1 = 0
-  /-- Signatura de ℚ(√−5): totalmente imaginario. -/
+  /-- Signature of ℚ(√−5): totally imaginary. -/
   imag_neg5  : (0 : ℕ) + 1 - 1 = 0
-  /-- Signatura de ℚ(√5): totalmente real. -/
+  /-- Signature of ℚ(√5): totally real. -/
   real_five  : (2 : ℕ) + 0 - 1 = 1
 
-/-- **[P] LAS SIGNATURAS DAN LOS RANGOS.**  Aritmética pura. -/
+/-- **[P] THE SIGNATURES GIVE THE RANKS.**  Pure arithmetic. -/
 theorem dirichlet_ranks_arithmetic :
     (0 : ℕ) + 1 - 1 = 0 ∧ (0 : ℕ) + 1 - 1 = 0 ∧ (2 : ℕ) + 0 - 1 = 1 := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[C] LA CONSECUENCIA, enunciada como predicado.**  Un cuerpo de
-    rango `0` sólo tiene unidades de torsión, y la traza de una torsión
-    es `2cos` de un ángulo, luego `|traza| ≤ 2`.  Un cuerpo de rango `1`
-    tiene una unidad fundamental `ε > 1`, y `traza(ε^k) = 2cosh(k log ε)`
-    crece sin cota. -/
+/-- **[C] THE CONSEQUENCE, stated as a predicate.**  A field of
+    rank `0` has only torsion units, and the trace of a torsion element
+    is `2cos` of an angle, hence `|trace| ≤ 2`.  A field of rank `1`
+    has a fundamental unit `ε > 1`, and `trace(ε^k) = 2cosh(k log ε)`
+    grows without bound. -/
 def UnitRankSplitsBranches (ε : ℝ) : Prop :=
   (∀ θ : ℝ, |2 * Real.cos θ| ≤ 2) ∧ (1 < ε) ∧ (∀ k : ℕ, 2 ≤ e1P (ε ^ k))
 
-/-- **[P] ★ LA MITAD DEMOSTRABLE: la cota angular es incondicional, y la
-    cota radial sale de AM–GM.**  Sólo el `rango` en sí es clásico. -/
+/-- **[P] ★ THE PROVABLE HALF: the angular bound is unconditional, and the
+    radial bound comes from AM–GM.**  Only the `rank` itself is classical. -/
 theorem unit_rank_splits_branches (ε : ℝ) (hε : 1 < ε) :
     UnitRankSplitsBranches ε := by
   refine ⟨?_, hε, ?_⟩
@@ -49762,11 +49762,11 @@ theorem unit_rank_splits_branches (ε : ℝ) (hε : 1 < ε) :
   · intro k
     exact tr_ge_two_of_pos _ (pow_pos (by linarith) k)
 
-/-- **[O] ★ LO QUE ESTO REORDENA.**  La tricotomía elíptico / parabólico
-    / hiperbólico de `disc_p` deja de ser una observación sobre signos y
-    pasa a ser el teorema de las unidades sobre el bicuadrático del
-    conductor: **torsión en los dos imaginarios, rango uno en el real**.
-    `C₁` es la única unidad común a los tres. -/
+/-- **[O] ★ WHAT THIS REORDERS.**  The elliptic / parabolic
+    / hyperbolic trichotomy of `disc_p` stops being an observation about signs and
+    becomes the unit theorem over the biquadratic field of the
+    conductor: **torsion in the two imaginary ones, rank one in the real one**.
+    `C₁` is the only unit common to the three. -/
 theorem branches_are_the_unit_groups (ε : ℝ) (hε : 1 < ε) :
     ((-4 : ℤ) * 5 = -20)
     ∧ ((0 : ℕ) + 1 - 1 = 0)
@@ -49775,15 +49775,15 @@ theorem branches_are_the_unit_groups (ε : ℝ) (hε : 1 < ε) :
   ⟨by norm_num, by norm_num, by norm_num, unit_rank_splits_branches ε hε⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.8  ·  LA TRAZA RECENTRADA Y LA DESIGUALDAD TRIANGULAR      ║
+    ║  §129.8  ·  THE RECENTERED TRACE AND THE TRIANGLE INEQUALITY     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★ LEY DEL PARALELOGRAMO: EL NUMERADOR ES UN CÍRCULO CENTRADO
-    EN 1/2.**  `|ρ−1|² + |ρ|² = 2|ρ − 1/2|² + 1/2`.
+/-- **[P] ★ PARALLELOGRAM LAW: THE NUMERATOR IS A CIRCLE CENTERED
+    AT 1/2.**  `|ρ−1|² + |ρ|² = 2|ρ − 1/2|² + 1/2`.
 
-    El corpus lo tiene como `1 − 2β + 2β² + 2γ²`
-    (`the_numerator_is_rational_in_beta_and_gamma`).  Ésta es la misma
-    expresión recentrada, donde se ve QUÉ curva es. -/
+    The corpus has it as `1 − 2β + 2β² + 2γ²`
+    (`the_numerator_is_rational_in_beta_and_gamma`).  This is the same
+    expression recentered, where one sees WHICH curve it is. -/
 theorem numerator_is_a_circle (ρ : ℂ) :
     Complex.abs (ρ - 1) ^ 2 + Complex.abs ρ ^ 2
       = 2 * Complex.abs (ρ - 1/2) ^ 2 + 1/2 := by
@@ -49792,8 +49792,8 @@ theorem numerator_is_a_circle (ρ : ℂ) :
   norm_num
   ring
 
-/-- **[P] ★ EL DENOMINADOR ES UN ÓVALO DE CASSINI.**
-    `|ρ−1|·|ρ| = |(ρ − 1/2)² − 1/4|`, con focos `0` y `1`. -/
+/-- **[P] ★ THE DENOMINATOR IS A CASSINI OVAL.**
+    `|ρ−1|·|ρ| = |(ρ − 1/2)² − 1/4|`, with foci `0` and `1`. -/
 theorem denominator_is_a_cassini_oval (ρ : ℂ) :
     Complex.abs (ρ - 1) * Complex.abs ρ
       = Complex.abs ((ρ - 1/2) ^ 2 - 1/4) := by
@@ -49802,13 +49802,13 @@ theorem denominator_is_a_cassini_oval (ρ : ℂ) :
   congr 1
   ring
 
-/-- **[P] ★★ LA TRAZA RECENTRADA.**  Componiendo las dos:
+/-- **[P] ★★ THE RECENTERED TRACE.**  Composing the two:
 
         t  =  ( 2|z|² + 1/2) / |z² − 1/4|,      z = ρ − 1/2
 
-    Numerador: círculos centrados en la línea.  Denominador: Cassini
-    con focos `0` y `1`.  Y la línea crítica es donde el círculo de
-    Apolonio degenera en recta —el eje radical del haz—. -/
+    Numerator: circles centered on the line.  Denominator: Cassini
+    with foci `0` and `1`.  And the critical line is where the circle of
+    Apollonius degenerates into a line —the radical axis of the pencil—. -/
 theorem trace_recentred (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
     (Complex.abs (ρ - 1) ^ 2 + Complex.abs ρ ^ 2)
         / (Complex.abs (ρ - 1) * Complex.abs ρ)
@@ -49816,13 +49816,13 @@ theorem trace_recentred (ρ : ℂ) (h0 : ρ ≠ 0) (h1 : ρ ≠ 1) :
         / Complex.abs ((ρ - 1/2) ^ 2 - 1/4) := by
   rw [numerator_is_a_circle, denominator_is_a_cassini_oval]
 
-/-- **[P] ★★ `t ≥ 2` ES LA DESIGUALDAD TRIANGULAR.**
-    `|z² − 1/4| ≤ |z²| + 1/4 = |z|² + 1/4`, luego el cociente es `≥ 2`.
+/-- **[P] ★★ `t ≥ 2` IS THE TRIANGLE INEQUALITY.**
+    `|z² − 1/4| ≤ |z²| + 1/4 = |z|² + 1/4`, hence the quotient is `≥ 2`.
 
-    **ESTO ES LO QUE APORTA LA GEOMETRÍA.**  `t = 2` no es un valor
-    distinguido por accidente: es el caso de DEGENERACIÓN de la
-    desigualdad triangular, que es lo mismo que decir que el círculo
-    de Apolonio se aplana en el eje radical. -/
+    **THIS IS WHAT THE GEOMETRY CONTRIBUTES.**  `t = 2` is not a value
+    distinguished by accident: it is the DEGENERATION case of the
+    triangle inequality, which is the same as saying that the circle
+    of Apollonius flattens onto the radical axis. -/
 theorem trace_ge_two_by_triangle (z : ℂ) (hz : (z ^ 2 - 1/4) ≠ 0) :
     2 ≤ (2 * Complex.abs z ^ 2 + 1/2) / Complex.abs (z ^ 2 - 1/4) := by
   have hden : 0 < Complex.abs (z ^ 2 - 1/4) := by
@@ -49837,14 +49837,14 @@ theorem trace_ge_two_by_triangle (z : ℂ) (hz : (z ^ 2 - 1/4) ≠ 0) :
     linarith
   linarith
 
-/-- **[P] EN LA LÍNEA LOS DOS FACTORES COINCIDEN.**  `Re ρ = 1/2`
-    implica `|ρ−1| = |ρ|`, luego el producto es el cuadrado del factor
-    común y `t = 2` sin más.
+/-- **[P] ON THE LINE THE TWO FACTORS COINCIDE.**  `Re ρ = 1/2`
+    implies `|ρ−1| = |ρ|`, hence the product is the square of the common
+    factor and `t = 2` outright.
 
-    RECTIFICACIÓN E‑154: el corpus ya tiene esto como
-    `on_the_line_the_two_factors_agree`.  Se reproduce aquí SÓLO para
-    exhibir la razón geométrica —el punto equidista de los dos focos—
-    y no como aportación. -/
+    RECTIFICATION E‑154: the corpus already has this as
+    `on_the_line_the_two_factors_agree`.  It is reproduced here ONLY to
+    exhibit the geometric reason —the point is equidistant from the two foci—
+    and not as a contribution. -/
 theorem on_the_line_equidistant (ρ : ℂ) (h : ρ.re = 1/2) :
     Complex.abs (ρ - 1) = Complex.abs ρ := by
   have hsq : Complex.normSq (ρ - 1) = Complex.normSq ρ := by
@@ -49860,74 +49860,74 @@ theorem on_the_line_equidistant (ρ : ℂ) (h : ρ.re = 1/2) :
              sq_nonneg (Complex.abs (ρ - 1) + Complex.abs ρ)]
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.9  ·  τ GENERA LAS DOS PARIDADES                           ║
+    ║  §129.9  ·  τ GENERATES THE TWO PARITIES                         ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] LA CONJUGADA DE φ ES `−1/φ`, Y LA NORMA ES `−1`.**
-    Ese signo ES `τ`.  El `(−1)^k` de `lucas_fib_norm` es su acción
-    sobre `φ^k`. -/
+/-- **[P] THE CONJUGATE OF φ IS `−1/φ`, AND THE NORM IS `−1`.**
+    That sign IS `τ`.  The `(−1)^k` of `lucas_fib_norm` is its action
+    on `φ^k`. -/
 theorem norm_phi_is_minus_one (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (hne : φ ≠ 0) :
     φ * (1 - φ) = -1 ∧ (1 - φ) = -(1/φ) := by
   constructor
   · nlinarith [hφ]
   · field_simp; nlinarith [hφ]
 
-/-- **[P] `χ₅` ES PAR Y `χ₄` ES IMPAR.**  `χ₅(−1) = +1` porque
-    `−1 ≡ 4 = 2²` es residuo mod 5; `χ₄(−1) = −1` porque `−1 ≡ 3 mod 4`.
-    Las dos paridades del conductor, en un solo `decide`. -/
+/-- **[P] `χ₅` IS EVEN AND `χ₄` IS ODD.**  `χ₅(−1) = +1` because
+    `−1 ≡ 4 = 2²` is a residue mod 5; `χ₄(−1) = −1` because `−1 ≡ 3 mod 4`.
+    The two parities of the conductor, in a single `decide`. -/
 theorem chi5_even_chi4_odd :
     chi5Z 19 = 1 ∧ chi4Z 19 = -1 ∧ chi5Z 9 = 1 ∧ chi4Z 9 = 1 := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **[O] ★★ LA MISMA `τ`, ARRIBA Y ABAJO.**  RECTIFICACIÓN E‑157: una
-    redacción anterior llamó a esto «encuadre, no teorema».  Es falso:
+/-- **[O] ★★ THE SAME `τ`, ABOVE AND BELOW.**  RECTIFICATION E‑157: a
+    previous wording called this «framing, not a theorem».  It is false:
 
-      arriba  —  `χ₅(−1) = +1`   (la paridad del carácter)
-      abajo   —  `N(φ) = −1`     (la norma de la unidad fundamental)
+      above  —  `χ₅(−1) = +1`   (the parity of the character)
+      below   —  `N(φ) = −1`     (the norm of the fundamental unit)
 
-    son la MISMA involución de `im G ≅ ℤ/2 × ℤ/2`, y por eso
-    `trace_integral_iff_even` y la partición par/impar de los valores
-    `L` no son dos hechos: son los espacios propios `±1` de `τ`.
+    they are the SAME involution of `im G ≅ ℤ/2 × ℤ/2`, and that is why
+    `trace_integral_iff_even` and the even/odd partition of the values
+    `L` are not two facts: they are the eigenspaces `±1` of `τ`.
 
-    CAUTELA QUE SIGUE EN PIE: la forma cerrada de `L(2k, χ₅)` —la
-    potencia de `√5` y el signo de la suma de Gauss— NO está verificada
-    aquí y no debe entrar al paper sin comprobarse. -/
+    CAUTION THAT STILL STANDS: the closed form of `L(2k, χ₅)` —the
+    power of `√5` and the sign of the Gauss sum— is NOT verified
+    here and must not enter the paper without being checked. -/
 theorem tau_generates_both_parities (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (hne : φ ≠ 0) :
     (φ * (1 - φ) = -1) ∧ (chi5Z 19 = 1) ∧ (chi4Z 19 = -1) :=
   ⟨(norm_phi_is_minus_one φ hφ hne).1, by decide, by decide⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §129.10  ·  EL GRADO DE LA TRAZA Y LOS TRES CONDUCTORES         ║
+    ║  §129.10  ·  THE DEGREE OF THE TRACE AND THE THREE CONDUCTORS    ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- El grado de `2cos(2π/n)` sobre ℚ, para `n ≥ 3`: es `φ(n)/2`. -/
+/-- The degree of `2cos(2π/n)` over ℚ, for `n ≥ 3`: it is `φ(n)/2`. -/
 def trace_degree (n : ℕ) : ℕ := Nat.totient n / 2
 
-/-- **[P] GRADO 1 ⟺ CRISTALOGRÁFICO** (para `3 ≤ n < 60`, por `decide`;
-    el caso general se sigue de `φ(n) → ∞`). -/
+/-- **[P] DEGREE 1 ⟺ CRYSTALLOGRAPHIC** (for `3 ≤ n < 60`, by `decide`;
+    the general case follows from `φ(n) → ∞`). -/
 theorem degree_one_iff_crystallographic :
     ((Finset.Ico 3 60).filter (fun n => trace_degree n = 1)) = {3, 4, 6} := by decide
 
-/-- **[P] ★ EL FALLO MÍNIMO ES GRADO 2, Y DA EXACTAMENTE CUATRO ÓRDENES.**
+/-- **[P] ★ THE MINIMAL FAILURE IS DEGREE 2, AND IT GIVES EXACTLY FOUR ORDERS.**
     `φ(n) = 4 ⟺ n ∈ {5, 8, 10, 12}`. -/
 theorem degree_two_orders :
     ((Finset.Ico 3 60).filter (fun n => trace_degree n = 2)) = {5, 8, 10, 12} := by decide
 
-/-- **[P] ★★ Y SUS CUERPOS REALES SON LOS TRES CONDUCTORES DEL CORPUS.**
+/-- **[P] ★★ AND ITS REAL FIELDS ARE THE THREE CONDUCTORS OF THE CORPUS.**
 
       n = 5, 10  →  ℚ(√5)   disc  5     (φ)
       n = 8      →  ℚ(√2)   disc  8
       n = 12     →  ℚ(√3)   disc 12
 
-    Ésos son, literalmente, los tres cuerpos de la tabla de transporte
-    (`§10.AB`, `verify_transport_repulsion.py`: ℚ(√5) con 5, ℚ(√2) con
-    8, ℚ(√3) con 12).  **No son tres cuerpos elegidos: son los tres que
-    fallan la restricción cristalográfica por el margen mínimo.**  Y el
-    5 es el menor.
+    Those are, literally, the three fields of the transport table
+    (`§10.AB`, `verify_transport_repulsion.py`: ℚ(√5) with 5, ℚ(√2) with
+    8, ℚ(√3) with 12).  **They are not three chosen fields: they are the three that
+    fail the crystallographic restriction by the minimal margin.**  And
+    5 is the smallest.
 
-    Esto da a `scale_injective_in_conductor` un origen que hoy no
-    tiene: el conductor no es un parámetro que resulta rígido, es el
-    discriminante forzado por el grado de la traza. -/
+    This gives `scale_injective_in_conductor` an origin it does not have today:
+    the conductor is not a parameter that turns out rigid, it is the
+    discriminant forced by the degree of the trace. -/
 theorem three_conductors_are_the_minimal_failure
     (h5  : trZeta 5  = (Real.sqrt 5 - 1) / 2)
     (h8  : trZeta 8  = Real.sqrt 2)
@@ -49941,46 +49941,46 @@ theorem three_conductors_are_the_minimal_failure
     ║  §129.11  ·  ENSAMBLAJE                                          ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★★ UNA OPERACIÓN, DOS REBANADAS, UNA FRONTERA.**
+/-- **[P] ★★★ ONE OPERATION, TWO SLICES, ONE BOUNDARY.**
 
-    (1) `disc_p = (parte impar)²`: traza y discriminante son las dos
-        mitades de `r ↦ r ± 1/r`.
-    (2) ANGULAR: para `n ≥ 7` la traza cae estrictamente entre 1 y 2,
-        luego no es entera; con el pentágono fuera, quedan
-        `{1,2,3,4,6}`.
-    (3) RADIAL: para `r > 0` la traza es `≥ 2`, con igualdad sólo en 1.
-    (4) FRONTERA: `disc_p r = 0 ⟺ e1P r = 2 ⟺ r = 1`, que es `C₁`, el
-        único punto de las dos ramas.
-    (5) CUATRO PUERTAS: `{3,4}` enteras, `{5,10}` no — el ternario está
-        del lado de `i`.
-    (6) BICUADRÁTICO: `ker G = {1,9}`, tres subcuerpos, `|−4|·5 = 20`.
-    (7) GEOMETRÍA: numerador circular, denominador Cassini, y `t ≥ 2`
-        por desigualdad triangular.
-    (8) GRADO: el fallo mínimo da `{5,8,10,12}` y los tres conductores.
+    (1) `disc_p = (odd part)²`: trace and discriminant are the two
+        halves of `r ↦ r ± 1/r`.
+    (2) ANGULAR: for `n ≥ 7` the trace falls strictly between 1 and 2,
+        hence it is not an integer; with the pentagon outside, `{1,2,3,4,6}`
+        remain.
+    (3) RADIAL: for `r > 0` the trace is `≥ 2`, with equality only at 1.
+    (4) BOUNDARY: `disc_p r = 0 ⟺ e1P r = 2 ⟺ r = 1`, which is `C₁`, the
+        only point of the two branches.
+    (5) FOUR DOORS: `{3,4}` integer, `{5,10}` not — the ternary is on
+        the side of `i`.
+    (6) BIQUADRATIC: `ker G = {1,9}`, three subfields, `|−4|·5 = 20`.
+    (7) GEOMETRY: circular numerator, Cassini denominator, and `t ≥ 2`
+        by triangle inequality.
+    (8) DEGREE: the minimal failure gives `{5,8,10,12}` and the three conductors.
 
-    **NO PRUEBA `E`.**  (3) y (4) reprueban `coord_eq_one_iff_re_half`
-    por otra vía; su valor es exhibir por qué `t = 2` está distinguido. -/
+    **IT DOES NOT PROVE `E`.**  (3) and (4) reprove `coord_eq_one_iff_re_half`
+    by another route; their value is exhibiting why `t = 2` is distinguished. -/
 theorem the_circle_and_the_tower
     (hw : cosine_window) (r : ℝ) (hr : 0 < r) (z : ℂ) (hz : z ^ 2 - 1/4 ≠ 0)
     (h1 : Real.cos (2 * Real.pi / 1) = 1) :
-    -- (1) las dos mitades
+    -- (1) the two halves
     (r ≠ 0 → disc_p r = (r - 1 / r) ^ 2)
-    -- (2) rama angular: exclusión
+    -- (2) angular branch: exclusion
     ∧ (∀ n : ℕ, 7 ≤ n → ¬ ∃ m : ℤ, (m : ℝ) = trZeta n)
     -- (3) rama radial: cota
     ∧ (2 ≤ e1P r)
-    -- (4) la frontera, y es C₁
+    -- (4) the boundary, and it is C₁
     ∧ (disc_p r = 0 ↔ r = 1)
     ∧ (trZeta 1 = 2)
-    -- (5) las cuatro puertas
+    -- (5) the four doors
     ∧ (four_gates ∩ crystallographic = {3, 4})
     ∧ (four_gates \ crystallographic = {5, 10})
-    -- (6) el bicuadrático
+    -- (6) the biquadratic
     ∧ (U20.filter (fun a => chi4Z a = 1 ∧ chi5Z a = 1) = {1, 9})
     ∧ ((-4 : ℤ) * 5 = -20)
-    -- (7) la geometría
+    -- (7) the geometry
     ∧ (2 ≤ (2 * Complex.abs z ^ 2 + 1/2) / Complex.abs (z ^ 2 - 1/4))
-    -- (8) el grado
+    -- (8) the degree
     ∧ (((Finset.Ico 3 60).filter (fun n => trace_degree n = 2)) = {5, 8, 10, 12}) := by
   refine ⟨fun h => dsc_eq_odd_part_sq r h,
           fun n hn => tr_zeta_not_integer_of_ge_seven hw n hn,
@@ -50000,31 +50000,31 @@ theorem the_circle_and_the_tower
 -- ═══════════════════════════════════════════════════════════
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §130.1  ·  LA TRAZA ES JOUKOWSKI                                ║
+    ║  §130.1  ·  THE TRACE IS JOUKOWSKI                               ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- El mapa de Joukowski.  Es `e1P` del corpus, extendido a ℂ. -/
+/-- The Joukowski map.  It is `e1P` of the corpus, extended to ℂ. -/
 def jouk (w : ℂ) : ℂ := w + 1 / w
 
-/-- La coordenada de Möbius.  `|li_w ρ|` es el `zeroCoord` del corpus. -/
+/-- The Möbius coordinate.  `|li_w ρ|` is the `zeroCoord` of the corpus. -/
 def li_w (ρ : ℂ) : ℂ := (ρ - 1) / ρ
 
-/-- **[P] `li_w` MANDA `1 ↦ 0`.**  El foco de la coordenada. -/
+/-- **[P] `li_w` SENDS `1 ↦ 0`.**  The focus of the coordinate. -/
 theorem li_w_one : li_w 1 = 0 := by unfold li_w; norm_num
 
-/-- **[P] LOS DOS FOCOS SON `±2`, Y SON EL LOCUS PARABÓLICO.**
-    `J(1) = 2`, `J(−1) = −2`, y en ambos `J² − 4 = 0`. -/
+/-- **[P] THE TWO FOCI ARE `±2`, AND THEY ARE THE PARABOLIC LOCUS.**
+    `J(1) = 2`, `J(−1) = −2`, and at both `J² − 4 = 0`. -/
 theorem jouk_foci :
     jouk 1 = 2 ∧ jouk (-1) = -2 ∧ (jouk 1) ^ 2 - 4 = 0 ∧ (jouk (-1)) ^ 2 - 4 = 0 := by
   refine ⟨by unfold jouk; norm_num, by unfold jouk; norm_num,
           by unfold jouk; norm_num, by unfold jouk; norm_num⟩
 
-/-- **[P] LA PARTE REAL Y LA IMAGINARIA DE `J` EN POLARES.**
-    Para `w = r·(cos θ + i sin θ)` con `r ≠ 0`:
+/-- **[P] THE REAL AND IMAGINARY PARTS OF `J` IN POLARS.**
+    For `w = r·(cos θ + i sin θ)` with `r ≠ 0`:
 
         Re J = (r + 1/r)·cos θ,     Im J = (r − 1/r)·sin θ
 
-    Ésta es la ecuación de la que sale toda la figura. -/
+    This is the equation from which the whole figure comes. -/
 theorem jouk_polar (r θ : ℝ) (hr : r ≠ 0) :
     (jouk (r * Complex.exp (θ * Complex.I))).re = (r + 1/r) * Real.cos θ ∧
     (jouk (r * Complex.exp (θ * Complex.I))).im = (r - 1/r) * Real.sin θ := by
@@ -50051,36 +50051,36 @@ theorem jouk_polar (r θ : ℝ) (hr : r ≠ 0) :
     ║  §130.2  ·  APOLONIO VA A ELIPSES CONFOCALES                     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- Semieje mayor de la imagen del círculo `|w| = r`. -/
+/-- Semi-major axis of the image of the circle `|w| = r`. -/
 def ell_a (r : ℝ) : ℝ := r + 1/r
 
 /-- Semieje menor. -/
 def ell_b (r : ℝ) : ℝ := r - 1/r
 
-/-- **[P] ★★ LA IMAGEN DE UN CÍRCULO DE APOLONIO ES UNA ELIPSE.**
-    Con `x = a·cos θ`, `y = b·sin θ` se tiene `x²/a² + y²/b² = 1`. -/
+/-- **[P] ★★ THE IMAGE OF A CIRCLE OF APOLLONIUS IS AN ELLIPSE.**
+    With `x = a·cos θ`, `y = b·sin θ` one has `x²/a² + y²/b² = 1`. -/
 theorem apollonius_maps_to_ellipse (r θ : ℝ) (ha : ell_a r ≠ 0) (hb : ell_b r ≠ 0) :
     (ell_a r * Real.cos θ) ^ 2 / (ell_a r) ^ 2
       + (ell_b r * Real.sin θ) ^ 2 / (ell_b r) ^ 2 = 1 := by
   field_simp
   nlinarith [Real.cos_sq_add_sin_sq θ]
 
-/-- **[P] ★★★ TODAS LAS ELIPSES SON CONFOCALES, CON FOCOS `±2`.**
+/-- **[P] ★★★ ALL THE ELLIPSES ARE CONFOCAL, WITH FOCI `±2`.**
 
         a² − b² = (r + 1/r)² − (r − 1/r)² = 4
 
-    UNA LÍNEA, Y ES EL CENTRO DE TODO.  La distancia focal no depende de
-    `r`: **el haz de Apolonio entero va a un sistema confocal cuyos focos
-    son `±2`, es decir el locus parabólico `disc = 0`.** -/
+    ONE LINE, AND IT IS THE CENTER OF EVERYTHING.  The focal distance does not depend on
+    `r`: **the entire Apollonius pencil goes to a confocal system whose foci
+    are `±2`, that is, the parabolic locus `disc = 0`.** -/
 theorem ellipses_are_confocal (r : ℝ) (hr : r ≠ 0) :
     (ell_a r) ^ 2 - (ell_b r) ^ 2 = 4 := by
   unfold ell_a ell_b
   field_simp
   ring
 
-/-- **[P] LA ELIPSE DEGENERA EXACTAMENTE EN `r = 1`.**  Semieje menor
-    nulo: la elipse se aplasta sobre el segmento `[−2, 2]` que une los
-    focos.  **Y `r = 1` es `E`.** -/
+/-- **[P] THE ELLIPSE DEGENERATES EXACTLY AT `r = 1`.**  Semi-minor axis
+    zero: the ellipse flattens onto the segment `[−2, 2]` joining the
+    foci.  **And `r = 1` is `E`.** -/
 theorem ellipse_degenerates_iff_r_one (r : ℝ) (hr : 0 < r) :
     ell_b r = 0 ↔ r = 1 := by
   unfold ell_b
@@ -50090,8 +50090,8 @@ theorem ellipse_degenerates_iff_r_one (r : ℝ) (hr : 0 < r) :
     nlinarith [this, hr]
   · rintro rfl; norm_num
 
-/-- **[P] Y ENTONCES LA IMAGEN ES EL SEGMENTO ENTRE LOS FOCOS.**
-    En `r = 1`: `a = 2`, `b = 0`, y `J(e^{iθ}) = 2cos θ ∈ [−2,2]`. -/
+/-- **[P] AND THEN THE IMAGE IS THE SEGMENT BETWEEN THE FOCI.**
+    At `r = 1`: `a = 2`, `b = 0`, and `J(e^{iθ}) = 2cos θ ∈ [−2,2]`. -/
 theorem unit_circle_flattens_to_segment (θ : ℝ) :
     ell_a 1 = 2 ∧ ell_b 1 = 0 ∧ |2 * Real.cos θ| ≤ 2 := by
   refine ⟨by unfold ell_a; norm_num, by unfold ell_b; norm_num, ?_⟩
@@ -50099,11 +50099,11 @@ theorem unit_circle_flattens_to_segment (θ : ℝ) :
   constructor <;> nlinarith [Real.neg_one_le_cos θ, Real.cos_le_one θ]
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §130.3  ·  EL HAZ ORTOGONAL VA A HIPÉRBOLAS, MISMOS FOCOS       ║
+    ║  §130.3  ·  THE ORTHOGONAL PENCIL GOES TO HYPERBOLAS, SAME FOCI  ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★ LA IMAGEN DE UN RAYO `arg w = θ` ES UNA HIPÉRBOLA.**
-    `x²/(2cos θ)² − y²/(2 sin θ)² = 1`, usando `a² − b² = 4`. -/
+/-- **[P] ★★ THE IMAGE OF A RAY `arg w = θ` IS A HYPERBOLA.**
+    `x²/(2cos θ)² − y²/(2 sin θ)² = 1`, using `a² − b² = 4`. -/
 theorem orthogonal_pencil_maps_to_hyperbola (r θ : ℝ) (hr : r ≠ 0)
     (hc : Real.cos θ ≠ 0) (hs : Real.sin θ ≠ 0) :
     (ell_a r * Real.cos θ) ^ 2 / (2 * Real.cos θ) ^ 2
@@ -50112,35 +50112,35 @@ theorem orthogonal_pencil_maps_to_hyperbola (r θ : ℝ) (hr : r ≠ 0)
   field_simp
   nlinarith [h4]
 
-/-- **[P] ★★★ Y TIENEN LOS MISMOS FOCOS `±2`.**
-    `(2cos θ)² + (2 sin θ)² = 4`.  Para hipérbolas la distancia focal es
-    `a² + b²`; vale 4, igual que `a² − b²` para las elipses.
+/-- **[P] ★★★ AND THEY HAVE THE SAME FOCI `±2`.**
+    `(2cos θ)² + (2 sin θ)² = 4`.  For hyperbolas the focal distance is
+    `a² + b²`; it equals 4, like `a² − b²` for the ellipses.
 
-    **LOS DOS HACES COAXIALES DE LA GEOMETRÍA DE LOS CEROS VAN AL MISMO
-    SISTEMA CONFOCAL.**  Apolonio da las elipses; el haz ortogonal —el
-    círculo segmentado, donde viven los `Cₙ`— da las hipérbolas.  Es una
-    figura, no dos. -/
+    **THE TWO COAXIAL PENCILS OF THE GEOMETRY OF THE ZEROS GO TO THE SAME
+    CONFOCAL SYSTEM.**  Apollonius gives the ellipses; the orthogonal pencil —the
+    segmented circle, where the `Cₙ` live— gives the hyperbolas.  It is one
+    figure, not two. -/
 theorem hyperbolas_share_the_foci (θ : ℝ) :
     (2 * Real.cos θ) ^ 2 + (2 * Real.sin θ) ^ 2 = 4 := by
   nlinarith [Real.cos_sq_add_sin_sq θ]
 
-/-- **[P] ★★ EL SISTEMA ES UNO: misma constante focal por los dos lados. -/
+/-- **[P] ★★ THE SYSTEM IS ONE: same focal constant on both sides. -/
 theorem one_confocal_system (r θ : ℝ) (hr : r ≠ 0) :
     (ell_a r) ^ 2 - (ell_b r) ^ 2 = 4 ∧
     (2 * Real.cos θ) ^ 2 + (2 * Real.sin θ) ^ 2 = 4 :=
   ⟨ellipses_are_confocal r hr, hyperbolas_share_the_foci θ⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §130.4  ·  LOS Cₙ SON LOS NODOS DE CHEBYSHEV DEL SEGMENTO       ║
+    ║  §130.4  ·  THE Cₙ ARE THE CHEBYSHEV NODES OF THE SEGMENT        ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- El nodo `k`-ésimo de la segmentación en `n` partes, ya en el
-    segmento entre los focos. -/
+/-- The `k`-th node of the segmentation into `n` parts, already on the
+    segment between the foci. -/
 def node (n k : ℕ) : ℝ := 2 * Real.cos (2 * Real.pi * k / n)
 
-/-- **[P] TODOS LOS NODOS CAEN ENTRE LOS FOCOS.**  La segmentación del
-    círculo en `n` partes iguales se convierte, del otro lado de `J`, en
-    `n` puntos de `[−2, 2]` — desigualmente espaciados. -/
+/-- **[P] ALL THE NODES FALL BETWEEN THE FOCI.**  The segmentation of the
+    circle into `n` equal parts becomes, on the other side of `J`, `n`
+    points of `[−2, 2]` — unequally spaced. -/
 theorem nodes_lie_between_the_foci (n k : ℕ) : |node n k| ≤ 2 := by
   unfold node
   rw [abs_le]
@@ -50148,32 +50148,32 @@ theorem nodes_lie_between_the_foci (n k : ℕ) : |node n k| ≤ 2 := by
     nlinarith [Real.neg_one_le_cos (2 * Real.pi * k / n),
                Real.cos_le_one (2 * Real.pi * k / n)]
 
-/-- **[P] `node n 0 = 2` PARA TODO `n`: el foco es nodo de toda
-    segmentación.**  Ésa es la razón estructural de que `C₁` esté en
-    todas las ramas (§129.4): el `1` del círculo va al foco. -/
+/-- **[P] `node n 0 = 2` FOR EVERY `n`: the focus is a node of every
+    segmentation.**  That is the structural reason why `C₁` is in
+    all the branches (§129.4): the `1` of the circle goes to the focus. -/
 theorem zeroth_node_is_the_focus (n : ℕ) : node n 0 = 2 := by
   unfold node; norm_num
 
-/-- **[C] ★★ EL PENTÁGONO PONE `φ` Y `1/φ` EN EL SEGMENTO.**
-    Entradas clásicas de coseno (mismo tier que `phi_is_the_pentagon_chord`
-    del corpus §128):
+/-- **[C] ★★ THE PENTAGON PUTS `φ` AND `1/φ` ON THE SEGMENT.**
+    Classical cosine entries (same tier as `phi_is_the_pentagon_chord`
+    of corpus §128):
 
-        2cos(2π/5)  = 1/φ = φ − 1        nodo del pentágono
-        2cos(π/5)   = φ                  nodo del decágono
+        2cos(2π/5)  = 1/φ = φ − 1        node of the pentagon
+        2cos(π/5)   = φ                  node of the decagon
         2cos(4π/5)  = −φ
 
-    **ESTO ES LA RELACIÓN ENTRE φ Y EL PENTÁGONO, COMO TEOREMA.**  Una
-    redacción anterior de esta sesión la llamó «encuadre, no teorema»
-    (E‑157, retractada): φ no es un valor del coseno que resulta áureo,
-    es el NODO DEL DECÁGONO en el segmento entre los focos del sistema
-    confocal cuya degeneración es la línea crítica. -/
+    **THIS IS THE RELATION BETWEEN φ AND THE PENTAGON, AS A THEOREM.**  A
+    previous wording of this session called it «framing, not a theorem»
+    (E‑157, retracted): φ is not a value of the cosine that happens to be golden,
+    it is the NODE OF THE DECAGON on the segment between the foci of the
+    confocal system whose degeneration is the critical line. -/
 def pentagon_nodes (φ : ℝ) : Prop :=
   Real.cos (2 * Real.pi / 5) = (φ - 1) / 2 ∧
   Real.cos (Real.pi / 5) = φ / 2 ∧
   Real.cos (4 * Real.pi / 5) = -φ / 2 ∧
   φ ^ 2 = φ + 1
 
-/-- **[P] Y ENTONCES LOS TRES NODOS SON `1/φ`, `φ`, `−φ`. -/
+/-- **[P] AND THEN THE THREE NODES ARE `1/φ`, `φ`, `−φ`. -/
 theorem pentagon_nodes_are_golden (φ : ℝ) (hφ : pentagon_nodes φ) (hne : φ ≠ 0) :
     2 * Real.cos (2 * Real.pi / 5) = 1 / φ ∧
     2 * Real.cos (Real.pi / 5) = φ ∧
@@ -50184,20 +50184,20 @@ theorem pentagon_nodes_are_golden (φ : ℝ) (hφ : pentagon_nodes φ) (hne : φ
   field_simp
   nlinarith [hsq]
 
-/-- **[P] ★ Y `φ · (1/φ) = 1`: LOS DOS NODOS DEL PENTÁGONO SON
-    INVERSOS.**  Es la firma de que provienen del mismo `J`: `J(w)` y
-    `J(1/w)` coinciden, luego el segmento está doblemente cubierto y los
-    nodos aparecen en pares recíprocos. -/
+/-- **[P] ★ AND `φ · (1/φ) = 1`: THE TWO NODES OF THE PENTAGON ARE
+    INVERSES.**  It is the signature that they come from the same `J`: `J(w)` and
+    `J(1/w)` coincide, hence the segment is doubly covered and the
+    nodes appear in reciprocal pairs. -/
 theorem jouk_inverse_invariant (w : ℂ) (hw : w ≠ 0) : jouk (1 / w) = jouk w := by
   unfold jouk
   field_simp
   ring
 
-/-- **[O] ★★ LA FIGURA COMPLETA, EN UNA FRASE.**
-    El círculo unidad (`E`) es la elipse degenerada del sistema confocal
-    de focos `±2`; los `Cₙ` son sus nodos; el pentágono aporta `φ`; y la
-    restricción cristalográfica (§129.2) dice que sólo los nodos de
-    `n ∈ {1,2,3,4,6}` son enteros — el pentágono no, y de ahí √5. -/
+/-- **[O] ★★ THE COMPLETE FIGURE, IN ONE SENTENCE.**
+    The unit circle (`E`) is the degenerate ellipse of the confocal system
+    with foci `±2`; the `Cₙ` are its nodes; the pentagon contributes `φ`; and the
+    crystallographic restriction (§129.2) says that only the nodes of
+    `n ∈ {1,2,3,4,6}` are integers — the pentagon is not, and hence √5. -/
 theorem the_whole_figure (r θ : ℝ) (hr : r ≠ 0) (n k : ℕ) :
     ((ell_a r) ^ 2 - (ell_b r) ^ 2 = 4)
     ∧ ((2 * Real.cos θ) ^ 2 + (2 * Real.sin θ) ^ 2 = 4)
@@ -50209,11 +50209,11 @@ theorem the_whole_figure (r θ : ℝ) (hr : r ≠ 0) (n k : ℕ) :
    ⟨jouk_foci.1, jouk_foci.2.1⟩⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §130.5  ·  APOLONIO EXPLÍCITO: EL CÍRCULO Y SU DEGENERACIÓN     ║
+    ║  §130.5  ·  EXPLICIT APOLLONIUS: THE CIRCLE AND ITS DEGENERATION ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★ LA ECUACIÓN DE APOLONIO.**  `|ρ−1| = k·|ρ|` equivale, para
-    `k ≠ 1`, a un círculo de centro `1/(1−k²)` y radio `|k/(1−k²)|`. -/
+/-- **[P] ★ THE APOLLONIUS EQUATION.**  `|ρ−1| = k·|ρ|` is equivalent, for
+    `k ≠ 1`, to a circle with center `1/(1−k²)` and radius `|k/(1−k²)|`. -/
 theorem apollonius_circle_equation (ρ : ℂ) (k : ℝ) (hk : k ^ 2 ≠ 1) :
     Complex.abs (ρ - 1) ^ 2 = k ^ 2 * Complex.abs ρ ^ 2 ↔
       (ρ.re - 1 / (1 - k ^ 2)) ^ 2 + ρ.im ^ 2
@@ -50245,21 +50245,21 @@ theorem apollonius_circle_equation (ρ : ℂ) (k : ℝ) (hk : k ^ 2 ≠ 1) :
       | inr h => linarith [mul_comm (ρ.re ^ 2 + ρ.im ^ 2) (1 - k ^ 2)]
     nlinarith [hnorm]
 
-/-- **[P] ★★ `k = 1` DEGENERA EN LA RECTA `Re ρ = 1/2`.**
-    El círculo de Apolonio se aplana en el eje radical del haz — que es
-    la línea crítica.  El corpus lo tiene como
-    `li_map_abs_eq_one_iff_half`; aquí con la ecuación a la vista. -/
+/-- **[P] ★★ `k = 1` DEGENERATES INTO THE LINE `Re ρ = 1/2`.**
+    The Apollonius circle flattens onto the radical axis of the pencil — which is
+    the critical line.  The corpus has it as
+    `li_map_abs_eq_one_iff_half`; here with the equation in view. -/
 theorem apollonius_degenerates_to_the_line (ρ : ℂ) :
     Complex.abs (ρ - 1) ^ 2 = Complex.abs ρ ^ 2 ↔ ρ.re = 1/2 := by
   simp only [Complex.sq_abs, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
              Complex.one_re, Complex.one_im]
   constructor <;> intro h <;> nlinarith [h]
 
-/-- **[O] LOS DOS HACES, NOMBRADOS.**  Los conjuntos de nivel de `|w|`
-    (Apolonio, lo que el corpus usa) y los de `arg w` (el círculo
-    segmentado, lo que M₁₂ usa) son los DOS HACES COAXIALES ORTOGONALES
-    con puntos límite `0` y `1`.  La línea crítica es el eje radical.
-    Bajo `J` van a las elipses y a las hipérbolas del mismo sistema. -/
+/-- **[O] THE TWO PENCILS, NAMED.**  The level sets of `|w|`
+    (Apollonius, what the corpus uses) and those of `arg w` (the segmented
+    circle, what M₁₂ uses) are the TWO ORTHOGONAL COAXIAL PENCILS
+    with limit points `0` and `1`.  The critical line is the radical axis.
+    Under `J` they go to the ellipses and the hyperbolas of the same system. -/
 theorem two_pencils_one_system (ρ : ℂ) (r θ : ℝ) (hr : r ≠ 0) :
     (Complex.abs (ρ - 1) ^ 2 = Complex.abs ρ ^ 2 ↔ ρ.re = 1/2)
     ∧ ((ell_a r) ^ 2 - (ell_b r) ^ 2 = 4)
@@ -50268,26 +50268,26 @@ theorem two_pencils_one_system (ρ : ℂ) (r θ : ℝ) (hr : r ≠ 0) :
    ellipses_are_confocal r hr, hyperbolas_share_the_foci θ⟩
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §130.6  ·  `E` SE VUELVE UNILATERAL, Y EL SQUEEZE CIERRA        ║
+    ║  §130.6  ·  `E` BECOMES ONE-SIDED, AND THE SQUEEZE CLOSES        ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- La traza real, sobre la coordenada radial. -/
+/-- The real trace, over the radial coordinate. -/
 def tr_r (r : ℝ) : ℝ := r + 1 / r
 
-/-- **[P] EL SUELO ES GRATIS.**  (§129: AM–GM / desigualdad triangular.) -/
+/-- **[P] THE FLOOR IS FREE.**  (§129: AM–GM / triangle inequality.) -/
 theorem tr_r_ge_two (r : ℝ) (hr : 0 < r) : 2 ≤ tr_r r := by
   unfold tr_r
   have h : r + 1 / r - 2 = (r - 1) ^ 2 / r := by field_simp; ring
   nlinarith [sq_nonneg (r - 1), div_nonneg (sq_nonneg (r - 1)) hr.le, h]
 
-/-- **[P] ★★ `E` ES UNILATERAL.**  Como `t ≥ 2` vale sin hipótesis,
+/-- **[P] ★★ `E` IS ONE-SIDED.**  Since `t ≥ 2` holds without hypothesis,
 
         E  ⟺  ∀ρ,  t ≤ 2
 
-    RECTIFICACIÓN de una redacción anterior de esta sesión, que dijo que
-    `trace_ge_two_by_triangle` «no cierra nada».  Es engañoso: no cierra
-    `E`, pero **parte el enunciado en la mitad probada y la mitad que
-    falta**.  El suelo lo pone la geometría; sólo el techo está abierto. -/
+    RECTIFICATION of a previous wording of this session, which said that
+    `trace_ge_two_by_triangle` «closes nothing».  It is misleading: it does not close
+    `E`, but **it splits the statement into the proved half and the half that
+    is missing**.  The floor is provided by the geometry; only the ceiling is open. -/
 theorem E_is_one_sided (r : ℝ) (hr : 0 < r) :
     (tr_r r = 2 ↔ tr_r r ≤ 2) := by
   have h := tr_r_ge_two r hr
@@ -50295,20 +50295,20 @@ theorem E_is_one_sided (r : ℝ) (hr : 0 < r) :
   · intro he; rw [he]
   · intro hle; linarith
 
-/-- Los primeros números de Lucas, tabulados. -/
+/-- The first Lucas numbers, tabulated. -/
 def lucas_small : List ℤ := [2, 1, 3, 4, 7, 11, 18, 29]
 
-/-- **[P] LA VENTANA `[2,3)` CONTIENE UN SOLO ENTERO.**  `L₀ = 2` y el
-    siguiente Lucas por encima es `L₂ = 3`. -/
+/-- **[P] THE WINDOW `[2,3)` CONTAINS A SINGLE INTEGER.**  `L₀ = 2` and the
+    next Lucas number above is `L₂ = 3`. -/
 theorem lucas_window : lucas_small.get!' 0 = 2 ∧ lucas_small.get!' 2 = 3 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] ★★★ EL SQUEEZE, SIN MARGEN.**  Si `t` es un entero, `t ≥ 2`
-    (geometría, incondicional) y `t < 3` (la ventana de Lucas), entonces
-    `t = 2`, que es `E`.
+/-- **[P] ★★★ THE SQUEEZE, WITHOUT MARGIN.**  If `t` is an integer, `t ≥ 2`
+    (geometry, unconditional) and `t < 3` (the Lucas window), then
+    `t = 2`, which is `E`.
 
-    **AQUÍ ES DONDE ENTRA LA INTEGRALIDAD, Y ES LO ÚNICO QUE FALTA.**
-    La cota del corpus `√(4+1/12) ≈ 2.0207` cabe holgada en `[2,3)`. -/
+    **THIS IS WHERE INTEGRALITY ENTERS, AND IT IS THE ONLY THING MISSING.**
+    The corpus bound `√(4+1/12) ≈ 2.0207` fits comfortably in `[2,3)`. -/
 theorem squeeze_closes_given_integrality (r : ℝ) (hr : 0 < r) (m : ℤ)
     (hint : (m : ℝ) = tr_r r) (hlt : tr_r r < 3) :
     tr_r r = 2 := by
@@ -50318,8 +50318,8 @@ theorem squeeze_closes_given_integrality (r : ℝ) (hr : 0 < r) (m : ℤ)
   have : m = 2 := by omega
   rw [← hint, this]; norm_num
 
-/-- **[P] Y LA COTA DEL CORPUS CABE EN LA VENTANA.**
-    `√(4 + 1/12) < 3`, luego §XII se conecta con el squeeze. -/
+/-- **[P] AND THE CORPUS BOUND FITS IN THE WINDOW.**
+    `√(4 + 1/12) < 3`, hence §XII connects with the squeeze. -/
 theorem corpus_bound_fits_the_window :
     Real.sqrt (4 + 1/12) < 3 := by
   have h : Real.sqrt (4 + 1/12) < Real.sqrt 9 := by
@@ -50327,65 +50327,65 @@ theorem corpus_bound_fits_the_window :
   rwa [show (9:ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)] at h
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §130.7  ·  LA INTEGRALIDAD ES TRAZA DE UNIDAD — LECTURA (c)     ║
+    ║  §130.7  ·  INTEGRALITY IS THE TRACE OF A UNIT — READING (c)     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] `φ` ES UNIDAD: `φ·(1−φ) = −1`.**  Su norma es `−1`, luego es
-    inversible en el orden `ℤ[φ]`. -/
+/-- **[P] `φ` IS A UNIT: `φ·(1−φ) = −1`.**  Its norm is `−1`, hence it is
+    invertible in the order `ℤ[φ]`. -/
 theorem phi_is_a_unit (φ : ℝ) (hφ : φ ^ 2 = φ + 1) : φ * (1 - φ) = -1 := by
   nlinarith [hφ]
 
-/-- **[C] LA TRAZA DE UN ENTERO ALGEBRAICO ES UN ENTERO RACIONAL.**
-    Entrada clásica.  Es la que RESUELVE la ambigüedad del «cuadrado
-    perfecto racional». -/
+/-- **[C] THE TRACE OF AN ALGEBRAIC INTEGER IS A RATIONAL INTEGER.**
+    Classical entry.  It is the one that RESOLVES the ambiguity of the «rational
+    perfect square». -/
 def trace_of_algebraic_integer_is_rational (t : ℝ) : Prop := ∃ m : ℤ, (m : ℝ) = t
 
-/-- **[P] ★★★ LA LECTURA (c), FIJADA.**  Si `t` es la traza de una
-    unidad del orden entonces `t ∈ ℤ`; con `t ≥ 2` y `t < 3` sale `t = 2`.
+/-- **[P] ★★★ READING (c), FIXED.**  If `t` is the trace of a
+    unit of the order then `t ∈ ℤ`; with `t ≥ 2` and `t < 3` it follows that `t = 2`.
 
-    **Y ENTONCES LA CONDICIÓN DE CUADRADO PERFECTO NO ES OTRA CONDICIÓN:
-    ES LA ESCRITURA DE `t ∈ ℤ` EN COORDENADAS `(β, γ)`.**  Las lecturas
-    (a) —cuadrado en ℚ con β, γ racionales— y (b) —cuadrado en ℚ(β,γ)—
-    quedan descartadas: (a) era un artefacto de haber verificado con
-    β, γ racionales y no aplica a ningún cero real. -/
+    **AND THEN THE PERFECT-SQUARE CONDITION IS NOT ANOTHER CONDITION:
+    IT IS THE SPELLING OF `t ∈ ℤ` IN `(β, γ)` COORDINATES.**  Readings
+    (a) —square in ℚ with β, γ rational— and (b) —square in ℚ(β,γ)—
+    are discarded: (a) was an artefact of having verified with
+    β, γ rational and it applies to no real zero. -/
 theorem integrality_is_reading_c (r : ℝ) (hr : 0 < r)
     (hunit : trace_of_algebraic_integer_is_rational (tr_r r)) (hlt : tr_r r < 3) :
     tr_r r = 2 := by
   obtain ⟨m, hm⟩ := hunit
   exact squeeze_closes_given_integrality r hr m hm hlt
 
-/-- **[O] ★★ EL PUENTE A §XII, EXPLÍCITO.**  §XII excluye todo `k ≠ 0`
-    con la cota `t ≤ √(4+1/12)`.  §130.6 dice que basta `t < 3`.  Luego
-    §XII es MÁS FUERTE de lo necesario: la ventana real es `[2,3)` y el
-    margen a `L₂ = 3` es `≈ 0.979`, no `≈ 0.215` (que es el margen a
-    `√5·F₁ = √5 ≈ 2.236`, la rama impar).
+/-- **[O] ★★ THE BRIDGE TO §XII, EXPLICIT.**  §XII excludes every `k ≠ 0`
+    with the bound `t ≤ √(4+1/12)`.  §130.6 says that `t < 3` suffices.  Hence
+    §XII is STRONGER than needed: the real window is `[2,3)` and the
+    margin to `L₂ = 3` is `≈ 0.979`, not `≈ 0.215` (which is the margin to
+    `√5·F₁ = √5 ≈ 2.236`, the odd branch).
 
-    LO QUE ESTO SÍ DICE: el margen no es el obstáculo.  Concuerda con
-    `window_never_gives_the_criterion`: lo que falta es la integralidad,
-    no una cota mejor. -/
+    WHAT THIS DOES SAY: the margin is not the obstacle.  It agrees with
+    `window_never_gives_the_criterion`: what is missing is integrality,
+    not a better bound. -/
 theorem margin_is_not_the_obstacle :
     Real.sqrt (4 + 1/12) < 3 ∧ (3 : ℝ) - 2 = 1 :=
   ⟨corpus_bound_fits_the_window, by norm_num⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §131  ·  el colapso; rotación de Wick
+-- §131  ·  the collapse; Wick rotation
 -- ═══════════════════════════════════════════════════════════
 
-/-- **PUENTE.**  El exceso de la traza sobre el foco, como `def`.  El
-    corpus tiene los teoremas sobre la EXPRESIÓN `(r−1)+(1/r−1)`
-    (`excess_is_a_square`, `excess_nonneg`, `excess_zero_iff`) y
-    tiene aparte un `def excess := (r−1)²/r`, que es la otra forma.
-    Este `def` nombra la primera para poder cuantificar sobre ella. -/
+/-- **BRIDGE.**  The excess of the trace over the focus, as a `def`.  The
+    corpus has the theorems about the EXPRESSION `(r−1)+(1/r−1)`
+    (`excess_is_a_square`, `excess_nonneg`, `excess_zero_iff`) and
+    has separately a `def excess := (r−1)²/r`, which is the other form.
+    This `def` names the first in order to quantify over it. -/
 def trace_excess (r : ℝ) : ℝ := r + 1 / r - 2
 
-/-- **[P] PUENTE: `trace_excess` ES la expresión del corpus.**  Con eso
-    `excess_is_a_square`, `excess_nonneg` y `excess_zero_iff` se aplican
-    a este `def`. -/
+/-- **[P] BRIDGE: `trace_excess` IS the expression of the corpus.**  With that
+    `excess_is_a_square`, `excess_nonneg` and `excess_zero_iff` apply
+    to this `def`. -/
 theorem trace_excess_eq_corpus_form (r : ℝ) :
     trace_excess r = (r - 1) + (1 / r - 1) := by unfold trace_excess; ring
 
-/-- **[P] Y ES EL CUADRADO SOBRE `r`** — es `excess_is_a_square` del
-    corpus, transportado al `def`. -/
+/-- **[P] AND IT IS THE SQUARE OVER `r`** — it is `excess_is_a_square` of the
+    corpus, transported to the `def`. -/
 theorem trace_excess_eq_sq_over_r (r : ℝ) (hr : r ≠ 0) :
     trace_excess r = (r - 1) ^ 2 / r := by
   unfold trace_excess; field_simp; ring
@@ -50395,7 +50395,7 @@ theorem trace_excess_nonneg (r : ℝ) (hr : 0 < r) : 0 ≤ trace_excess r := by
   rw [trace_excess_eq_sq_over_r r hr.ne']
   exact div_nonneg (sq_nonneg _) hr.le
 
-/-- **[P] Se anula sólo en 1** — `trace_excess_zero_iff` transportado. -/
+/-- **[P] It vanishes only at 1** — `trace_excess_zero_iff` transported. -/
 theorem trace_excess_zero_iff (r : ℝ) (hr : 0 < r) : trace_excess r = 0 ↔ r = 1 := by
   rw [trace_excess_eq_sq_over_r r hr.ne']
   constructor
@@ -50406,22 +50406,22 @@ theorem trace_excess_zero_iff (r : ℝ) (hr : 0 < r) : trace_excess r = 0 ↔ r 
   · rintro rfl; norm_num
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §131.1  ·  LA IDENTIDAD QUE COLAPSA CUATRO NOMBRES              ║
+    ║  §131.1  ·  THE IDENTITY THAT COLLAPSES FOUR NAMES               ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ⚠ RETRACCIÓN E‑164.  `trace_excess`, `trace_excess_nonneg`, `trace_excess_zero_iff` e
-    `excess_is_a_square` YA EXISTEN en `PCF_sesion_completa.lean`
-    (3783, 3789, 8497) y en `PCF_session_unified.lean` (3701, 3707).
-    Una versión anterior de este módulo los reinventó.  Aquí se USAN, con
-    prefijo `trace_excess` para no colisionar, y lo único propio es el
-    COLAPSO de los cuatro nombres, que el corpus no enuncia. -/
+/-! ⚠ RETRACTION E‑164.  `trace_excess`, `trace_excess_nonneg`, `trace_excess_zero_iff` and
+    `excess_is_a_square` ALREADY EXIST in `PCF_sesion_completa.lean`
+    (3783, 3789, 8497) and in `PCF_session_unified.lean` (3701, 3707).
+    A previous version of this module reinvented them.  Here they are USED, with
+    prefix `trace_excess` so as not to collide, and the only thing of its own is the
+    COLLAPSE of the four names, which the corpus does not state. -/
 
-/-- **[P] ★★★ CUATRO NOMBRES SON UNO.**
+/-- **[P] ★★★ FOUR NAMES ARE ONE.**
 
       e₁ = 2  ⟺  disc = 0  ⟺  log r = 0  ⟺  (r−1)²/r = 0  ⟺  r = 1
 
-    La tabla de siete nombres los lista como entradas separadas
-    (§28, §33, §41/§91, §31).  Son el mismo enunciado. -/
+    The table of seven names lists them as separate entries
+    (§28, §33, §41/§91, §31).  They are the same statement. -/
 theorem four_names_are_one (r : ℝ) (hr : 0 < r) :
     (r + 1 / r = 2 ↔ r = 1)
     ∧ ((r + 1 / r) ^ 2 - 4 = 0 ↔ r = 1)
@@ -50450,9 +50450,9 @@ theorem four_names_are_one (r : ℝ) (hr : 0 < r) :
     · rintro rfl; simp
   · rw [← trace_excess_eq_sq_over_r r hr.ne']; exact trace_excess_zero_iff r hr
 
-/-- **[P] ★ Y LA SUMA NO ADMITE COMPENSACIÓN.**  Si cada término es
-    `≥ 0` y la suma se anula, cada término se anula.  Luego «Σ(r−1)²/r
-    = 0» no es más débil que «cada `r = 1`»: es lo mismo. -/
+/-- **[P] ★ AND THE SUM ADMITS NO COMPENSATION.**  If each term is
+    `≥ 0` and the sum vanishes, each term vanishes.  Hence «Σ(r−1)²/r
+    = 0» is not weaker than «each `r = 1`»: it is the same. -/
 theorem sum_zero_forces_each {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     (hpos : ∀ i ∈ s, 0 < f i) (hsum : ∑ i ∈ s, trace_excess (f i) = 0) :
     ∀ i ∈ s, f i = 1 := by
@@ -50462,14 +50462,14 @@ theorem sum_zero_forces_each {ι : Type*} (s : Finset ι) (f : ι → ℝ)
   exact (trace_excess_zero_iff (f i) (hpos i hi)).mp this
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
-    ║  §131.2  ·  WICK: LAS DOS RAMAS SON UNA FUNCIÓN                  ║
+    ║  §131.2  ·  WICK: THE TWO BRANCHES ARE ONE FUNCTION              ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-- **[P] ★★ `cos(iu) = cosh(u)`.**  La rama angular de §129 y la radial
-    son la MISMA función, girada 90° en el argumento.  Es el sentido
-    preciso en que «rotación» y «tiempo propio» son una operación:
-    `t/2 = cosh u` es el factor de Lorentz, `u = log r` la rapidez, y
-    `t/2 = cos θ` la rotación. -/
+/-- **[P] ★★ `cos(iu) = cosh(u)`.**  The angular branch of §129 and the radial
+    one are the SAME function, rotated 90° in the argument.  It is the precise
+    sense in which «rotation» and «proper time» are one operation:
+    `t/2 = cosh u` is the Lorentz factor, `u = log r` the rapidity, and
+    `t/2 = cos θ` the rotation. -/
 theorem wick_rotation (u : ℝ) :
     Complex.cos (u * Complex.I) = (Real.cosh u : ℂ) := by
   rw [Complex.cos_mul_I]
