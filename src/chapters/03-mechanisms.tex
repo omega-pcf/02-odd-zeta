@@ -276,7 +276,7 @@ $a=2c+b\equiv b\pmod2$.
 for the
 rewriting; the description of $\OK$ as $\{(a+b\sqrt5)/2 : a\equiv b\ (2)\}$ is classical
 .  For the elements the paper uses --- roots of $x^2-tx+1$ with $t\in\Z$ --- the
-inclusion in $\Zphi$ is proved directly (\code{F1v2.arrowB\_Q}).
+inclusion in $\Zphi$ is certified directly (\code{F1v2.arrowB\_Q}).
 
 \begin{theorem}[The tower is the unit group, without Dirichlet]\label{thm:units}
 There is no unit in the interval $(1,\golden)$; consequently every unit $u>0$ is
@@ -2191,7 +2191,7 @@ Hurwitz values at $a/5$, and says nothing about their arithmetic nature: that $\
 $\zeta(2k)\in\Q\,\pi^{2k}$ (\witness[F1CW.even\_zeta\_bernoulli]{P}), and so are
 the even values of $L(s,\chiv)$, which lie in $\sqrt5\,\pi^{2k}\Q$ with rational
 coefficients given by Bernoulli polynomials at the points $a/5$: the rationality of the
-Bernoulli values is proved (\witness[F1CW.bernoulli\_eval\_rational]{P}), and the
+Bernoulli values is certified (\witness[F1CW.bernoulli\_eval\_rational]{P}), and the
 formula expressing $L(2k,\chiv)$ through them is classical\ \cite[Ch.~4]{washington97}:
 \[
   L(2k,\chiv)=\frac{(-1)^{k+1}\sqrt5\,(2\pi)^{2k}\,B_{2k,\chiv}}{2\,(2k)!\,5^{2k}},\qquad
@@ -2845,10 +2845,10 @@ $\mathrm{Spec}\,\Z$.
 \end{remark}
 
 \begin{remark}[What remains analytic]\label{rmk:remains-analytic}
-What is proved and what is classical here, exactly.  For $L(s,\chiv)$ the
+What is certified and what is classical here, exactly.  For $L(s,\chiv)$ the
 continuation and the functional equation carry certificates of derivation from Mathlib's Dirichlet
 $L$-functions (\witness[functionalEquation\_chi5\_discharged, hecke\_chi5\_derived]{P}); for $\Re s>1$ the Euler products of $\zeta$
-and $L(s,\chiv)$ and the factorisation $\zeta_K=\zeta\cdot L(\cdot,\chiv)$ are proved
+and $L(s,\chiv)$ and the factorisation $\zeta_K=\zeta\cdot L(\cdot,\chiv)$ are certified
 (\witness[dedekind\_factorisation]{P}).  The meromorphic continuation of
 $\zeta_K$ to all of $\mathbb C$ is then the product of the two continuations; it is
 not stated separately in Lean, and the classical account is Hecke's
@@ -3141,7 +3141,7 @@ with the domain of $H$, is \emph{the operator}.
 
 The first group of statements holds on the eigenvalues; the operator statements
 \witness[all\_in\_lean.diagonal\_normal, all\_in\_lean.commute\_diag\_offdiag, all\_in\_lean.commute\_diag\_is\_function, all\_in\_lean.polar\_unique, all\_in\_lean.y\_diag\_order\_six, all\_in\_lean.spec\_deck, all\_in\_lean.function\_commutes\_with\_deck\_iff, all\_in\_lean.modulus\_deck\_invariant]{P}
-on the commutant at every finite set of levels, and entrywise on $\ell^2(\mathcal J)$, are proved below.
+on the commutant at every finite set of levels, and entrywise on $\ell^2(\mathcal J)$, are certified below.
 \end{theorem}
 
 \begin{proof}
