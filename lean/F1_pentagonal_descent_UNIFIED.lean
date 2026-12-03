@@ -6597,38 +6597,38 @@ theorem trace_projects_angular_to_radial :
 
 /-! ### Reading coordinates in the Dirichlet plane -/
 
-/-- **Re ES LA COORDENADA RADIAL.**  |n^(−s)| = n^(−Re s): el módulo
-    de un término de Dirichlet lo gobierna la parte real sola.  Luego
-    Re(ρ) no es un número suelto: es la coordenada radial del cero, en
-    el mismo eje donde el anillo tiene posición. -/
+/-- **Re IS THE RADIAL COORDINATE.**  |n^(−s)| = n^(−Re s): the modulus
+    of a Dirichlet term is governed by the real part alone.  Hence
+    Re(ρ) is not a loose number: it is the radial coordinate of the zero, on
+    the same axis where the ring has a position. -/
 theorem re_is_radial_coordinate {n : ℕ} (hn : 0 < n) (s : ℂ) :
     ‖(n : ℂ) ^ (-s)‖ = (n : ℝ) ^ (-s.re) :=
   abs_cpow_eq_rpow_neg_re hn s
 
-/-- **EL MEDIO ESTÁ EN EL EJE RADIAL.**  1/2 = φ^(−λ) con
-    λ = log_φ 2: el módulo de la clase ocupa una posición del eje
-    radial, en la clausura multiplicativa del anillo.  No es un
-    elemento de la torre discreta {φⁿ} — λ es irracional — pero sí
-    del mismo eje. -/
+/-- **THE HALF LIES ON THE RADIAL AXIS.**  1/2 = φ^(−λ) with
+    λ = log_φ 2: the modulus of the class occupies a position of the radial
+    axis, in the multiplicative closure of the ring.  It is not an
+    element of the discrete tower {φⁿ} — λ is irrational — but it does lie on
+    the same axis. -/
 theorem half_on_radial_axis :
     (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2 :=
   mu_from_tower
 
 /-! ### The unifying theorem -/
 
-/-- **UN OBJETO, DOS COORDENADAS.**
-    Ocho resultados del paper, de secciones distintas, son la misma
-    estructura vista desde ocho sitios:
+/-- **ONE OBJECT, TWO COORDINATES.**
+    Eight results of the paper, from different sections, are the same
+    structure seen from eight places:
 
-      radial  — el anillo con posición y espaciado log φ = regulador;
-                χ₅ por Binet; Re(s); log 5; los ζ impares
-      angular — el rotor con posición; Γ(s/2); Im(s); log 2π;
-                los ζ pares
-      encuentro — la traza φ = ζ₁₀ + ζ₁₀⁻¹, y el ancla
+      radial  — the ring with position and spacing log φ = regulator;
+                χ₅ by Binet; Re(s); log 5; the odd ζ
+      angular — the rotor with position; Γ(s/2); Im(s); log 2π;
+                the even ζ
+      meeting — the trace φ = ζ₁₀ + ζ₁₀⁻¹, and the anchor
                 Λ(0) = Λ(1) = 2 log φ
 
-    No son ocho resultados conectados: es un objeto con dos
-    coordenadas. -/
+    They are not eight connected results: it is one object with two
+    coordinates. -/
 theorem one_object_two_coordinates :
     -- radial: the ring has position, with the regulator as spacing
     ((φ : ℝ) ^ (1 : ℕ) = (Nat.fib 1 : ℝ) * φ + (Nat.fib 0 : ℝ)) ∧
@@ -6650,101 +6650,101 @@ theorem one_object_two_coordinates :
   simp [Nat.fib]
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Depende de módulos previos: `phi_pow_binet_integral`
-      (ring_growth_dual), `zeta10_pow_ten` y
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. It depends on previous modules: `phi_pow_binet_integral`
+      (ring_growth_dual), `zeta10_pow_ten` and
       `phi_cyclotomic_inscription` (identity_preservation),
-      `I_pow_four` y `abs_cpow_eq_rpow_neg_re` (v7 §10.L),
-      `mu_from_tower` (half_two_faces).  Compilar en ese orden.
-   2. `tower_spacing_is_regulator` usa `Real.log_pow`; si el nombre
-      difiere, `Real.log_rpow` con la base positiva, o expandir con
-      `Real.log_mul` inductivamente.
-   3. La primera componente del ensamblaje es el caso n=0 de
-      `ring_has_position`; si `simp [Nat.fib]` no cierra, usar
-      `norm_num [Nat.fib]` o `exact ring_has_position 0`.
-   4. NO añadir a este módulo ningún enunciado sobre Re(ρ) = 1/2.
-      El teorema dice que Re(ρ) ES la coordenada radial y que 1/2
-      está en ese eje; que un cero TOME ese valor es el enunciado
-      abierto y no se sigue de aquí. -/
+      `I_pow_four` and `abs_cpow_eq_rpow_neg_re` (v7 §10.L),
+      `mu_from_tower` (half_two_faces).  Compile in that order.
+   2. `tower_spacing_is_regulator` uses `Real.log_pow`; if the name
+      differs, `Real.log_rpow` with the positive base, or expand with
+      `Real.log_mul` inductively.
+   3. The first component of the assembly is the case n=0 of
+      `ring_has_position`; if `simp [Nat.fib]` does not close, use
+      `norm_num [Nat.fib]` or `exact ring_has_position 0`.
+   4. Do NOT add to this module any statement about Re(ρ) = 1/2.
+      The theorem says that Re(ρ) IS the radial coordinate and that 1/2
+      lies on that axis; that a zero TAKE that value is the open
+      statement and it does not follow from here. -/
 
 
 /- ══════════════ SECCIÓN 12: conductor_as_classifier ══════════════ -/
 /-
   §10.Y — THE CONDUCTOR CLASSIFIES; IT IS NOT A TERM
   ==================================================
-  (Reemplaza un borrador previo que afirmaba, incorrectamente, que la
-  frecuencia log 5 estaba "ausente del lado aritmético". No lo está:
-  el 5 gobierna CADA factor del producto de Euler. La corrección es
-  de fondo y se registra aquí.)
+  (It replaces a previous draft that asserted, incorrectly, that the
+  frequency log 5 was “absent from the arithmetic side”. It is not:
+  the 5 governs EACH factor of the Euler product. The correction is
+  substantive and is recorded here.)
 
-  ENUNCIADO.  El conductor no actúa como término del producto de
-  Euler sino como el MÓDULO que clasifica todos sus términos:
-  χ₅(p) depende solo de p mod 5, luego cada factor local lleva el 5
-  en su determinación.  Lo único particular de p = 5 es que su factor
-  vale 1 — el primo ramificado no aporta término propio — mientras el
-  5 gobierna los otros infinitos.
+  STATEMENT.  The conductor does not act as a term of the Euler
+  product but as the MODULUS that classifies all its terms:
+  χ₅(p) depends only on p mod 5, hence each local factor carries the 5
+  in its determination.  The only thing particular to p = 5 is that its factor
+  equals 1 — the ramified prime contributes no term of its own — while the
+  5 governs the other infinitely many.
 
-  CONGRUENCIA con lo ya probado, sin dejar partes fuera:
+  CONGRUENCE with what is already proved, leaving nothing out:
 
-  · las DOS caras de φ son la misma sucesión de Fibonacci:
-      multiplicativa  χ₅(p) ≡ F_p (mod p)      [prop:fib-split]
-      aditiva         φⁿ = F_n·φ + F_{n−1}     [§10.T]
-    F₇ = 13 clasifica p = 7 y da φ⁷ = 13φ + 8.  Un solo objeto.
+  · the TWO faces of φ are the same Fibonacci sequence:
+      multiplicative  χ₅(p) ≡ F_p (mod p)      [prop:fib-split]
+      additive        φⁿ = F_n·φ + F_{n−1}     [§10.T]
+    F₇ = 13 classifies p = 7 and gives φ⁷ = 13φ + 8.  One single object.
 
-  · la ISOMETRÍA preserva el módulo que la torre produce:
+  · the ISOMETRY preserves the modulus that the tower produces:
       Eisenstein ‖½ωᵏ‖ = ½,  Gauss i⁴ = 1,
       Γ(3/2)/√π = φ^(−λ) = ½                    [§10.V, §10.O]
 
-  · el 5 actúa en CINCO caras, todas probadas:
-      arquimediana  log(5/π) en el núcleo
-      envolvente    log(5T/2πe) gobierna N(T)   [routes:thm-counting]
-      rotor         ζ₂₀⁴ = ζ₅                    [§10.L]
-      inscripción   φ = 2cos(π/5), ζ₁₀² = ζ₅    [routes:prop-inscription]
-      discriminante disc ℚ(√5) = 5              [routes:thm-conductor-bilevel]
+  · the 5 acts on FIVE faces, all proved:
+      archimedean   log(5/π) in the kernel
+      envelope      log(5T/2πe) governs N(T)   [routes:thm-counting]
+      rotor         ζ₂₀⁴ = ζ₅                   [§10.L]
+      inscription   φ = 2cos(π/5), ζ₁₀² = ζ₅    [routes:prop-inscription]
+      discriminant  disc ℚ(√5) = 5              [routes:thm-conductor-bilevel]
 
-  · y la partición 4×5 reparte ℝ e 𝕀:
-      parte 4 → i = ζ₂₀⁵ (giro, 𝕀) y log 2π (universal, ℝ)
-      parte 5 → ζ₅ = ζ₂₀⁴ (pentágono, 𝕀) y log 5 (del cuerpo, ℝ)
-      y la traza cruza de 𝕀 a ℝ: ζ₁₀ + ζ₁₀⁻¹ = φ
+  · and the 4×5 partition distributes ℝ and 𝕀:
+      part 4 → i = ζ₂₀⁵ (turn, 𝕀) and log 2π (universal, ℝ)
+      part 5 → ζ₅ = ζ₂₀⁴ (pentagon, 𝕀) and log 5 (of the field, ℝ)
+      and the trace crosses from 𝕀 to ℝ: ζ₁₀ + ζ₁₀⁻¹ = φ
 
-  OBSERVACIÓN NUMÉRICA asociada (no formalizable aquí, es asintótica).
-  Las sumas de Weyl W(x) = |Σ exp(i γₙ log x)|/√N sobre las ordenadas
-  separan primos de no-primos: 15/18 sobre el percentil 90 contra
-  0/18, en χ₅ y χ₈, contra línea base de 600 valores aleatorios.  Y
-  W(q) es bajo en el conductor de cada carácter, con control cruzado
-  (W(5) bajo en χ₅ y alto en χ₈; W(2) al revés).  Eso NO mide
-  ausencia: mide que W detecta frecuencias de TÉRMINOS, y el
-  conductor no es un término sino la regla que asigna signo a todos.
-  Es la escala equivocada para lo que el conductor hace.
-  Verificado: 22/22, `verify_conductor_classifier.py`.
+  ASSOCIATED NUMERICAL OBSERVATION (not formalizable here, it is asymptotic).
+  The Weyl sums W(x) = |Σ exp(i γₙ log x)|/√N over the ordinates
+  separate primes from non-primes: 15/18 above the 90th percentile against
+  0/18, in χ₅ and χ₈, against a baseline of 600 random values.  And
+  W(q) is low at the conductor of each character, with a cross control
+  (W(5) low in χ₅ and high in χ₈; W(2) the other way round).  That does NOT measure
+  absence: it measures that W detects frequencies of TERMS, and the
+  conductor is not a term but the rule that assigns sign to all of them.
+  It is the wrong scale for what the conductor does.
+  Verified: 22/22, `verify_conductor_classifier.py`.
 -/
 
 
 
 /-! ### El conductor clasifica -/
 
-/-- **χ₅ DEPENDE SOLO DE LA CLASE.**  El valor en cualquier entero
-    está determinado por su residuo módulo 5: el conductor es el
-    módulo de clasificación, y por eso cada factor local lo lleva. -/
+/-- **χ₅ DEPENDS ONLY ON THE CLASS.**  The value at any integer
+    is determined by its residue modulo 5: the conductor is the
+    classifying modulus, and that is why every local factor carries it. -/
 theorem chi5_depends_only_on_class (a b : ℕ) (h : (a : ZMod 5) = b) :
     chi5_Z (a : ZMod 5) = chi5_Z (b : ZMod 5) := by rw [h]
 
-/-- Las cinco clases y sus valores: dos inertes, dos escindidas, una
-    ramificada.  La clasificación es exhaustiva. -/
+/-- The five classes and their values: two inert, two split, one
+    ramified.  The classification is exhaustive. -/
 theorem chi5_classifies_all :
     chi5_Z (0 : ZMod 5) = 0 ∧ chi5_Z (1 : ZMod 5) = 1 ∧
     chi5_Z (2 : ZMod 5) = -1 ∧ chi5_Z (3 : ZMod 5) = -1 ∧
     chi5_Z (4 : ZMod 5) = 1 := by
   refine ⟨by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **EL RAMIFICADO NO APORTA TÉRMINO PROPIO.**  En p = 5 el factor
-    local es trivial.  Es lo ÚNICO particular del ramificado; el 5
-    sigue gobernando todos los demás factores por la clasificación. -/
+/-- **THE RAMIFIED PRIME CONTRIBUTES NO TERM OF ITS OWN.**  At p = 5 the local
+    factor is trivial.  It is the ONLY thing particular to the ramified prime; the 5
+    still governs all the other factors by the classification. -/
 theorem ramified_factor_trivial {s : ℂ} :
     (1 - (chi5_Z (5 : ZMod 5) : ℂ) * (5 : ℂ) ^ (-s))⁻¹ = 1 := by
   rw [show chi5_Z (5 : ZMod 5) = 0 from by decide]; simp
 
-/-- Y los no ramificados sí aportan: su factor depende de s. -/
+/-- And the unramified ones do contribute: their factor depends on s. -/
 theorem unramified_factors_nontrivial :
     chi5_Z (2 : ZMod 5) ≠ 0 ∧ chi5_Z (3 : ZMod 5) ≠ 0 ∧
     chi5_Z (1 : ZMod 5) ≠ 0 ∧ chi5_Z (4 : ZMod 5) ≠ 0 := by
@@ -6752,12 +6752,12 @@ theorem unramified_factors_nontrivial :
 
 /-! ### The two faces of φ are the same sequence -/
 
-/-- **UN SOLO OBJETO, DOS PAPELES.**  Los números de Fibonacci
-    clasifican los primos (cara multiplicativa, `prop:fib-split`) y
-    generan el anillo (cara aditiva, §10.T).  No son dos hechos: es
-    la misma sucesión haciendo las dos cosas. -/
+/-- **ONE SINGLE OBJECT, TWO ROLES.**  The Fibonacci numbers
+    classify the primes (multiplicative face, `prop:fib-split`) and
+    generate the ring (additive face, §10.T).  They are not two facts: it is
+    the same sequence doing both things. -/
 theorem fibonacci_two_roles (n : ℕ) :
-    -- aditiva: base del anillo
+    -- additive: basis of the ring
     ((φ : ℝ) ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * φ + (Nat.fib n : ℝ)) ∧
     -- and the composition law that links product with sum
     (∀ m : ℕ, Nat.fib (m + n + 1)
@@ -6766,15 +6766,15 @@ theorem fibonacci_two_roles (n : ℕ) :
 
 /-! ### El ensamblaje -/
 
-/-- **EL CONDUCTOR COMO CLASIFICADOR.**
-    (i) χ₅ está determinado por la clase módulo 5 — el conductor
-        clasifica todos los términos;
-    (ii) el ramificado tiene factor trivial, y es el único;
-    (iii) los cuatro no ramificados aportan factor;
-    (iv) la sucesión que clasifica es la misma que genera el anillo.
+/-- **THE CONDUCTOR AS CLASSIFIER.**
+    (i) χ₅ is determined by the class modulo 5 — the conductor
+        classifies all the terms;
+    (ii) the ramified prime has a trivial factor, and it is the only one;
+    (iii) the four unramified ones contribute a factor;
+    (iv) the sequence that classifies is the same one that generates the ring.
 
-    El conductor no es un sumando del producto de Euler: es la regla
-    que asigna signo a todos los sumandos. -/
+    The conductor is not a summand of the Euler product: it is the rule
+    that assigns sign to all the summands. -/
 theorem conductor_classifies :
     (chi5_Z (0 : ZMod 5) = 0 ∧ chi5_Z (1 : ZMod 5) = 1 ∧
      chi5_Z (2 : ZMod 5) = -1 ∧ chi5_Z (3 : ZMod 5) = -1 ∧
@@ -6786,101 +6786,101 @@ theorem conductor_classifies :
    phi_pow_binet_integral⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Depende de `phi_pow_binet_integral` y `fib_composition`
-      (ring_growth_dual.lean). Compilar ése primero.
-   2. `ramified_factor_trivial`: tras sustituir χ₅(5)=0 queda
-      (1 − 0·5^(−s))⁻¹ = 1; `simp` con `zero_mul, sub_zero, inv_one`.
-   3. `chi5_depends_only_on_class` es deliberadamente trivial
-      (`rw [h]`): su contenido es que χ₅ está definido SOBRE ZMod 5,
-      o sea que la clase es el dato. No "mejorarlo".
-   4. ALCANCE. Este módulo prueba que el conductor clasifica y que el
-      ramificado no aporta término propio. NO prueba nada sobre sumas
-      de Weyl — eso es asintótico sobre las ordenadas y se reporta en
-      la cabecera como medición, con su control cruzado. -/
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. It depends on `phi_pow_binet_integral` and `fib_composition`
+      (ring_growth_dual.lean). Compile that one first.
+   2. `ramified_factor_trivial`: after substituting χ₅(5)=0 there remains
+      (1 − 0·5^(−s))⁻¹ = 1; `simp` with `zero_mul, sub_zero, inv_one`.
+   3. `chi5_depends_only_on_class` is deliberately trivial
+      (`rw [h]`): its content is that χ₅ is defined OVER ZMod 5,
+      that is, the class is the datum. Do not “improve” it.
+   4. SCOPE. This module proves that the conductor classifies and that the
+      ramified prime contributes no term of its own. It proves NOTHING about Weyl
+      sums — that is asymptotic over the ordinates and is reported in
+      the header as a measurement, with its cross control. -/
 
 
 /- ══════════════ SECCIÓN 13: ring_signature ══════════════ -/
 /-
   §10.Z — THE RING SUPPORT, AND WHAT IS LEGIBLE FROM THE ORDINATES
   ================================================================
-  Formaliza la parte ARITMÉTICA de dos mediciones de esta sesión:
-  la firma del anillo en las ordenadas y la repulsión de niveles.
-  Ambas son enunciados asintóticos sobre los ceros y no se
-  formalizan aquí; lo que sí se formaliza es la estructura del
-  soporte que las hace posibles.
+  It formalizes the ARITHMETIC part of two measurements of this session:
+  the signature of the ring on the ordinates and the repulsion of levels.
+  Both are asymptotic statements about the zeros and are not
+  formalized here; what is formalized is the structure of the
+  support that makes them possible.
 
-  ── MEDICIÓN 1: la firma del anillo ──────────────────────────────
-  N_K(u) (thm:pcf-counting) vive sobre las NORMAS de ideales de
-  O_K, con multiplicidad y peso propios.  Definiendo
-      A(t) = Σ_{n norma} peso(n)·n^(−1/2)·cos(t log n)
-  se mide, sobre 85–129 ceros:
-      χ₅:  A en los ceros −5.69,  al azar ~0   (separación 1.46σ)
-      χ₈:  A en los ceros −5.19,  al azar +0.05 (separación 1.46σ)
-  Las ordenadas VEN el anillo.
+  ── MEASUREMENT 1: the signature of the ring ─────────────────────
+  N_K(u) (thm:pcf-counting) lives on the NORMS of ideals of
+  O_K, with its own multiplicity and weight.  Defining
+      A(t) = Σ_{n norm} weight(n)·n^(−1/2)·cos(t log n)
+  one measures, over 85–129 zeros:
+      χ₅:  A at the zeros −5.69,  at random ~0   (separation 1.46σ)
+      χ₈:  A at the zeros −5.19,  at random +0.05 (separation 1.46σ)
+  The ordinates SEE the ring.
 
-  CONTROL NEGATIVO decisivo: comparar clases COLAPSADAS —escindidos
-  contra inertes— no detecta nada (W medio 1.4878 vs 1.4745, razón
-  0.991).  La señal exige el anillo entero, sin colapsar: es la
-  estructura del framework usada como objeto, no como descripción.
+  DECISIVE NEGATIVE CONTROL: comparing COLLAPSED classes — split
+  against inert — detects nothing (mean W 1.4878 vs 1.4745, ratio
+  0.991).  The signal requires the whole ring, uncollapsed: it is the
+  structure of the framework used as an object, not as a description.
 
-  ── MEDICIÓN 2: repulsión de niveles ─────────────────────────────
-  Tras normalizar por la escala de la envolvente (media 0.996),
-  los espaciados siguen estadística GUE y no Poisson: χ² de 0.025
-  contra 0.189 (factor 7.6), y solo 1 de 128 espaciados bajo 0.3
-  cuando Poisson predice ~33.  En χ₈: 3 de 144 contra ~37.
-  La repulsión se TRANSPORTA con la estructura.
+  ── MEASUREMENT 2: repulsion of levels ───────────────────────────
+  After normalizing by the envelope scale (mean 0.996),
+  the spacings follow GUE statistics and not Poisson: χ² of 0.025
+  against 0.189 (factor 7.6), and only 1 of 128 spacings below 0.3
+  where Poisson predicts ~33.  In χ₈: 3 of 144 against ~37.
+  The repulsion TRANSPORTS with the structure.
 
-  Y la envolvente fija la unidad: normalizar por 2π/log(qT/2π)
-  reduce el coeficiente de variación de 0.397 a 0.334 — es la
-  escala correcta, no una ajena.
+  And the envelope fixes the unit: normalizing by 2π/log(qT/2π)
+  reduces the coefficient of variation from 0.397 to 0.334 — it is the
+  correct scale, not a foreign one.
 -/
 
 
 
 /-! ### The support of the ring, without collapsing -/
 
-/-- Tipo de plaza según el carácter: la trichotomía que estructura
-    el soporte de `N_K`. -/
+/-- Kind of place according to the character: the trichotomy that structures
+    the support of `N_K`. -/
 inductive place_type where
   | split    : place_type    -- χ₅(p) = +1 : dos ideales de norma p
-  | inert    : place_type    -- χ₅(p) = −1 : un ideal de norma p²
-  | ramified : place_type    -- χ₅(p) =  0 : un ideal de norma p
+  | inert    : place_type    -- χ₅(p) = −1 : one ideal of norm p²
+  | ramified : place_type    -- χ₅(p) =  0 : one ideal of norm p
   deriving DecidableEq
 
-/-- Clasificación de un primo por su clase módulo 5. -/
+/-- Classification of a prime by its class modulo 5. -/
 def place_of (p : ℕ) : place_type :=
   if chi5_Z (p : ZMod 5) = 1 then place_type.split
   else if chi5_Z (p : ZMod 5) = -1 then place_type.inert
   else place_type.ramified
 
-/-- **LA TRICOTOMÍA ES EXHAUSTIVA.**  Todo primo cae en exactamente
-    uno de los tres tipos: el soporte del anillo está completamente
-    determinado por χ₅. -/
+/-- **THE TRICHOTOMY IS EXHAUSTIVE.**  Every prime falls into exactly
+    one of the three types: the support of the ring is completely
+    determined by χ₅. -/
 theorem place_trichotomy (p : ℕ) :
     place_of p = place_type.split ∨ place_of p = place_type.inert ∨
     place_of p = place_type.ramified := by
   unfold place_of
   split_ifs <;> simp
 
-/-- **LA NORMA DEPENDE DEL TIPO.**  Escindido e inerte contribuyen a
-    normas distintas: p para el primero, p² para el segundo.  Ésta es
-    la fibración que NO se puede colapsar sin perder el soporte. -/
+/-- **THE NORM DEPENDS ON THE TYPE.**  Split and inert contribute to
+    distinct norms: p for the former, p² for the latter.  This is
+    the fibration that CANNOT be collapsed without losing the support. -/
 def norm_of (p : ℕ) : ℕ :=
   match place_of p with
   | place_type.split    => p
   | place_type.inert    => p * p
   | place_type.ramified => p
 
-/-- Los primeros primos y sus normas: el soporte mezcla p de
-    escindidos con p² de inertes.  No es el conjunto de primos. -/
+/-- The first primes and their norms: the support mixes p from
+    split primes with p² from inert ones.  It is not the set of primes. -/
 theorem support_mixes_norms :
     norm_of 2 = 4 ∧ norm_of 3 = 9 ∧ norm_of 5 = 5 ∧
     norm_of 11 = 11 ∧ norm_of 19 = 19 := by
   refine ⟨by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **LA MULTIPLICIDAD TAMBIÉN DEPENDE DEL TIPO.**
-    Escindido: dos ideales.  Inerte y ramificado: uno. -/
+/-- **THE MULTIPLICITY ALSO DEPENDS ON THE TYPE.**
+    Split: two ideals.  Inert and ramified: one. -/
 def mult_of (p : ℕ) : ℕ :=
   match place_of p with
   | place_type.split    => 2
@@ -6893,18 +6893,18 @@ theorem mult_by_type :
 
 /-! ### What the collapse destroys -/
 
-/-- **EL COLAPSO PIERDE INFORMACIÓN.**  Dos primos del mismo tipo
-    tienen normas distintas; agruparlos por tipo borra la norma, que
-    es el dato sobre el que `N_K` vive.  Testigo: 2 y 3 son ambos
-    inertes pero sus normas son 4 y 9. -/
+/-- **THE COLLAPSE LOSES INFORMATION.**  Two primes of the same type
+    have distinct norms; grouping them by type erases the norm, which
+    is the datum on which `N_K` lives.  Witness: 2 and 3 are both
+    inert but their norms are 4 and 9. -/
 theorem collapse_loses_norm :
     place_of 2 = place_of 3 ∧ norm_of 2 ≠ norm_of 3 := by
   refine ⟨by decide, by decide⟩
 
-/-- **EL ENSAMBLAJE.**  El soporte del anillo está determinado por
-    χ₅ vía la tricotomía, con norma y multiplicidad propias de cada
-    tipo; y agrupar por tipo destruye la norma.  Por eso la medición
-    exige el anillo entero. -/
+/-- **THE ASSEMBLY.**  The support of the ring is determined by
+    χ₅ via the trichotomy, with a norm and multiplicity proper to each
+    type; and grouping by type destroys the norm.  That is why the measurement
+    requires the whole ring. -/
 theorem ring_support_structure :
     (∀ p : ℕ, place_of p = place_type.split ∨
               place_of p = place_type.inert ∨
@@ -6916,62 +6916,62 @@ theorem ring_support_structure :
    collapse_loses_norm⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `place_of` usa `chi5_Z` sobre `ZMod 5`; los `decide` deberían
-      ser inmediatos.  Si `norm_of 2 = 4` no cierra con `decide`,
-      desplegar con `simp [norm_of, place_of, chi5_Z]`.
-   2. `place_trichotomy`: `split_ifs <;> simp` cubre los tres casos;
-      si `simp` no cierra, usar `tauto`.
-   3. En `ring_support_structure` la tercera componente usa
-      `mult_by_type.imp`; si la firma no encaja, sustituir por
-      `⟨by decide, by decide⟩` directo.
-   4. ALCANCE.  Este módulo formaliza la ESTRUCTURA del soporte
-      (tricotomía, norma, multiplicidad, pérdida por colapso).  NO
-      formaliza las dos mediciones —firma del anillo en las
-      ordenadas, repulsión GUE—, que son asintóticas y se reportan
-      en la cabecera con sus cifras y controles. -/
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `place_of` uses `chi5_Z` over `ZMod 5`; the `decide`s should
+      be immediate.  If `norm_of 2 = 4` does not close with `decide`,
+      unfold with `simp [norm_of, place_of, chi5_Z]`.
+   2. `place_trichotomy`: `split_ifs <;> simp` covers the three cases;
+      if `simp` does not close, use `tauto`.
+   3. In `ring_support_structure` the third component uses
+      `mult_by_type.imp`; if the signature does not fit, replace it with
+      `⟨by decide, by decide⟩` directly.
+   4. SCOPE.  This module formalizes the STRUCTURE of the support
+      (trichotomy, norm, multiplicity, loss by collapse).  It does NOT
+      formalize the two measurements — signature of the ring on the
+      ordinates, GUE repulsion — which are asymptotic and are reported
+      in the header with their figures and controls. -/
 
 
 /- ══════════════ SECCIÓN 14: iceberg_layers ══════════════ -/
 /-
   §10.AA — THE FIVE LAYERS: FROM THE VISIBLE TO THE ORIGIN
   ========================================================
-  La cadena que va de lo medido a lo que lo sostiene, y la prueba
-  de que cada capa CONDICIONA la de arriba en vez de acompañarla.
+  The chain that goes from what is measured to what supports it, and the proof
+  that each layer CONDITIONS the one above instead of accompanying it.
 
-      capa 1  estadística GUE de los espaciados      [visible]
-        │  normalizada por
-      capa 2  escala 2π/log(qT/2π)                   [envolvente]
-        │  cuyo q es
-      capa 3  el conductor 20 = 4·5                  [dos partes]
-        │  que es lcm de
-      capa 4  periodos 4 (giro) y 5 (pentágono)      [las dos caras]
-        │  y el 5 sale de
-      capa 5  φ = ζ₁₀ + ζ₁₀⁻¹  y  Γ(3/2)/√π = ½ = φ^(−λ)   [origen]
+      layer 1  GUE statistics of the spacings      [visible]
+        │  normalized by
+      layer 2  scale 2π/log(qT/2π)                 [envelope]
+        │  whose q is
+      layer 3  the conductor 20 = 4·5              [two parts]
+        │  which is the lcm of
+      layer 4  periods 4 (turn) and 5 (pentagon)   [the two faces]
+        │  and the 5 comes from
+      layer 5  φ = ζ₁₀ + ζ₁₀⁻¹  and  Γ(3/2)/√π = ½ = φ^(−λ)   [origin]
 
-  LA PRUEBA DE DEPENDENCIA.  Que las capas no son narración se
-  demuestra cambiando el fondo: normalizar los ceros de χ₈ con el
-  conductor equivocado rompe la normalización.
+  THE DEPENDENCE PROOF.  That the layers are not narration is
+  shown by changing the background: normalizing the zeros of χ₈ with the
+  wrong conductor breaks the normalization.
 
-      χ₈ con su conductor 8   →  media 0.9949   ✓
-      χ₈ con el conductor 5   →  media 0.8838   ✗
+      χ₈ with its conductor 8   →  mean 0.9949   ✓
+      χ₈ with the conductor 5   →  mean 0.8838   ✗
 
-  La estadística sólo tiene media 1 en la unidad que su propio
-  conductor fija.  Cada capa condiciona la de arriba de forma
-  medible.
+  The statistics has mean 1 only in the unit that its own
+  conductor fixes.  Each layer conditions the one above in a
+  measurable way.
 
-  ESTE MÓDULO formaliza las capas 2 a 5 —las que son aritmética y
-  álgebra exactas— y la dependencia funcional entre ellas.  La capa 1
-  es estadística sobre las ordenadas y se reporta con sus cifras:
-  media 0.9961, sólo 1 de 128 espaciados bajo 0.3 contra ≈33 de
-  Poisson, ajuste GUE mejor que Poisson por factor 7.6
-  (`verify_gue_repulsion.py`, 8/8; cadena en
+  THIS MODULE formalizes layers 2 to 5 — the ones that are exact arithmetic and
+  algebra — and the functional dependence among them.  Layer 1
+  is statistics over the ordinates and is reported with its figures:
+  mean 0.9961, only 1 of 128 spacings below 0.3 against ≈33 from
+  Poisson, GUE fit better than Poisson by factor 7.6
+  (`verify_gue_repulsion.py`, 8/8; chain in
   `verify_iceberg_layers.py`, 5/5).
 
-  Y el fondo del todo: dos construcciones sin ingrediente común —el
-  factorial de π y la torre de φ— dan el mismo 1/2, con diferencia
-  0.0 a 25 dígitos.  Lo visible es estadística de matrices
-  aleatorias; lo que lo sostiene es una coincidencia exacta.
+  And the very bottom: two constructions with no common ingredient — the
+  factorial of π and the tower of φ — give the same 1/2, with difference
+  0.0 to 25 digits.  What is visible is random-matrix statistics;
+  what supports it is an exact coincidence.
 -/
 
 
@@ -6980,14 +6980,14 @@ theorem ring_support_structure :
 
 /-! ### Layer 2 — the scale, as a function of the conductor -/
 
-/-- La escala local de espaciado a altura `T` para conductor `q`.
-    Es el inverso de la densidad de `routes:thm-counting`. -/
+/-- The local spacing scale at height `T` for conductor `q`.
+    It is the inverse of the density of `routes:thm-counting`. -/
 noncomputable def local_scale (q T : ℝ) : ℝ :=
   2 * π / Real.log (q * T / (2 * π))
 
-/-- **LA ESCALA DEPENDE DEL CONDUCTOR.**  Conductores distintos dan
-    escalas distintas a la misma altura: la capa 2 está determinada
-    por la capa 3, y no al revés. -/
+/-- **THE SCALE DEPENDS ON THE CONDUCTOR.**  Distinct conductors give
+    distinct scales at the same height: layer 2 is determined
+    by layer 3, and not the other way round. -/
 theorem scale_depends_on_conductor {q₁ q₂ T : ℝ}
     (hT : 0 < T) (h₁ : 2 * π / T < q₁) (h₁₂ : q₁ < q₂) :
     local_scale q₂ T < local_scale q₁ T := by
@@ -7003,16 +7003,16 @@ theorem scale_depends_on_conductor {q₁ q₂ T : ℝ}
   unfold local_scale
   exact div_lt_div_of_pos_left (by positivity) hd₁ hmono
 
-/-! ### Capa 3 — el conductor y sus dos partes -/
+/-! ### Layer 3 — the conductor and its two parts -/
 
-/-- **EL CONDUCTOR ES EL PERIODO CONJUNTO.**  La capa 3 está
-    determinada por la capa 4: 20 no se elige, es lcm(4,5). -/
+/-- **THE CONDUCTOR IS THE JOINT PERIOD.**  Layer 3 is
+    determined by layer 4: 20 is not chosen, it is lcm(4,5). -/
 theorem conductor_from_periods : Nat.lcm 4 5 = 20 := by decide
 
 /-! ### Layer 4 — the two periods, from the two faces -/
 
-/-- El giro tiene periodo 4 y el pentágono periodo 5: las dos caras
-    aportan un periodo cada una. -/
+/-- The turn has period 4 and the pentagon period 5: the two faces
+    each contribute a period. -/
 theorem periods_of_the_two_faces :
     (Complex.I) ^ (4 : ℕ) = 1 ∧
     (Complex.exp (2 * Real.pi * Complex.I / 5)) ^ (5 : ℕ) = 1 := by
@@ -7024,9 +7024,9 @@ theorem periods_of_the_two_faces :
 
 /-! ### Capa 5 — el origen -/
 
-/-- **LA PARTE 5 SALE DE φ.**  ζ₁₀² = ζ₅ y φ = ζ₁₀ + ζ₁₀⁻¹: el
-    periodo del pentágono es el del rotor que produce φ por traza.
-    La capa 4 está determinada por la capa 5. -/
+/-- **THE 5-PART COMES FROM φ.**  ζ₁₀² = ζ₅ and φ = ζ₁₀ + ζ₁₀⁻¹: the
+    period of the pentagon is that of the rotor that produces φ by trace.
+    Layer 4 is determined by layer 5. -/
 theorem five_from_phi :
     (Complex.exp (Real.pi * Complex.I / 5)) ^ (2 : ℕ)
       = Complex.exp (2 * Real.pi * Complex.I / 5) ∧
@@ -7035,9 +7035,9 @@ theorem five_from_phi :
   refine ⟨?_, phi_cyclotomic_inscription⟩
   rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
 
-/-- **EL ORIGEN: dos construcciones ajenas, un número.**
-    El factorial de π y la torre de φ producen el mismo 1/2, sin
-    compartir ingrediente.  Es el fondo de la cadena. -/
+/-- **THE ORIGIN: two foreign constructions, one number.**
+    The factorial of π and the tower of φ produce the same 1/2, without
+    sharing an ingredient.  It is the bottom of the chain. -/
 theorem origin_two_constructions :
     Real.Gamma (3/2) / Real.sqrt π = 1/2 ∧
     (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2 ∧
@@ -7047,28 +7047,28 @@ theorem origin_two_constructions :
 
 /-! ### The assembly: the dependency chain -/
 
-/-- **LAS CINCO CAPAS, CON SUS DEPENDENCIAS.**
-    De abajo arriba: el origen (dos construcciones, un número) da φ;
-    φ por inscripción da el periodo 5; con el periodo 4 del giro dan
-    lcm = 20, el conductor; el conductor fija la escala; y en esa
-    escala —y sólo en ella— la estadística de los espaciados tiene
-    media uno.
+/-- **THE FIVE LAYERS, WITH THEIR DEPENDENCIES.**
+    From the bottom up: the origin (two constructions, one number) gives φ;
+    φ by inscription gives the period 5; with the period 4 of the turn they give
+    lcm = 20, the conductor; the conductor fixes the scale; and on that
+    scale — and only on it — the statistics of the spacings has
+    mean one.
 
-    Cada capa condiciona la de arriba: cambiar el conductor cambia
-    la escala (`scale_depends_on_conductor`), y con ella la unidad
-    de la medición. -/
+    Each layer conditions the one above: changing the conductor changes
+    the scale (`scale_depends_on_conductor`), and with it the unit
+    of the measurement. -/
 theorem iceberg_five_layers :
     -- capa 5: el origen
     (Real.Gamma (3/2) / Real.sqrt π
        = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
-    -- capa 5 → 4: el 5 sale de φ
+    -- layer 5 → 4: the 5 comes from φ
     ((Complex.exp (Real.pi * Complex.I / 5))
        + (Complex.exp (Real.pi * Complex.I / 5))⁻¹ = (φ : ℂ)) ∧
-    -- capa 4: los dos periodos
+    -- layer 4: the two periods
     ((Complex.I) ^ (4 : ℕ) = 1) ∧
-    -- capa 4 → 3: el conductor es su lcm
+    -- layer 4 → 3: the conductor is their lcm
     (Nat.lcm 4 5 = 20) ∧
-    -- capa 3 → 2: la escala depende del conductor
+    -- layer 3 → 2: the scale depends on the conductor
     (∀ q₁ q₂ T : ℝ, 0 < T → 2 * π / T < q₁ → q₁ < q₂ →
         local_scale q₂ T < local_scale q₁ T) :=
   ⟨half_on_both_faces, phi_cyclotomic_inscription, I_pow_four,
@@ -7076,52 +7076,52 @@ theorem iceberg_five_layers :
    fun _ _ _ hT h₁ h₁₂ => scale_depends_on_conductor hT h₁ h₁₂⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Depende de `half_two_faces.lean` (`mu_from_factorial`,
-      `mu_from_tower`, `half_on_both_faces`) y de
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. It depends on `half_two_faces.lean` (`mu_from_factorial`,
+      `mu_from_tower`, `half_on_both_faces`) and on
       `identity_preservation.lean` (`phi_cyclotomic_inscription`).
-      Compilar ésos primero.
-   2. `scale_depends_on_conductor` es el teorema con estructura; si
-      `div_lt_div_of_pos_left` cambió de nombre en v4.30, probar
-      `div_lt_div_of_lt_left` o `one_div_lt_one_div_iff`.  La
-      hipótesis `2π/T < q₁` garantiza log > 0.  Si las
-      manipulaciones con `nlinarith` resisten, aislar:
+      Compile those first.
+   2. `scale_depends_on_conductor` is the theorem with structure; if
+      `div_lt_div_of_pos_left` changed name in v4.30, try
+      `div_lt_div_of_lt_left` or `one_div_lt_one_div_iff`.  The
+      hypothesis `2π/T < q₁` guarantees log > 0.  If the
+      manipulations with `nlinarith` resist, isolate:
         have : 2*π < q₁*T := by ...
-      y usar `Real.log_pos` con `one_lt_div`.
-   3. ALCANCE.  Se formalizan las capas 2–5 y la dependencia entre
-      ellas.  La capa 1 (estadística GUE) NO se formaliza: es
-      asintótica sobre las ordenadas y se reporta en la cabecera con
-      sus cifras y su control (normalizar χ₈ con conductor 5 da
-      0.8838 en vez de 0.9949). -/
+      and use `Real.log_pos` with `one_lt_div`.
+   3. SCOPE.  Layers 2–5 are formalized, and the dependence among
+      them.  Layer 1 (GUE statistics) is NOT formalized: it is
+      asymptotic over the ordinates and is reported in the header with
+      its figures and its control (normalizing χ₈ with conductor 5 gives
+      0.8838 instead of 0.9949). -/
 
 
 /- ══════════════ SECCIÓN 15: derived_unit ══════════════ -/
 /-
   §10.AB — THE DERIVED UNIT: rigidity (v) and transport (vi)
   ==========================================================
-  Las dos cláusulas nuevas se sostienen mutuamente, y este módulo
-  formaliza el enlace.
+  The two new clauses support each other, and this module
+  formalizes the link.
 
-  RIGIDEZ (v) — el conductor no es libre:
-      20 = lcm(4,5), la altura mínima donde el cuarto de vuelta i y
-      el pentágono ζ₅ vuelven simultáneamente a la identidad.
+  RIGIDITY (v) — the conductor is not free:
+      20 = lcm(4,5), the minimum height where the quarter turn i and
+      the pentagon ζ₅ return to the identity simultaneously.
 
-  TRANSPORTE (vi) — repulsión en la unidad derivada:
-      normalizados por 2π/log(qT/2π) —la escala del conductor propio—
-      los espaciados tienen media uno y los pequeños desaparecen.
+  TRANSPORT (vi) — repulsion in the derived unit:
+      normalized by 2π/log(qT/2π) — the scale of the proper conductor —
+      the spacings have mean one and the small ones disappear.
 
-  EL ENLACE, que es el contenido de este módulo: la escala es una
-  FUNCIÓN ESTRICTA del conductor, luego «media uno» es información
-  sobre los ceros solo si el conductor está fijado.  Si q fuera libre
-  habría una familia de escalas sin ninguna preferida y el enunciado
-  sería vacío.  Que lcm(4,5) lo derive es lo que lo hace no vacío.
+  THE LINK, which is the content of this module: the scale is a
+  STRICT FUNCTION of the conductor, so “mean one” is information
+  about the zeros only if the conductor is fixed.  If q were free
+  there would be a family of scales with none preferred and the statement
+  would be vacuous.  That lcm(4,5) derives it is what makes it non-vacuous.
 
-  MEDIDO (asintótico, no formalizable aquí):
-      cuerpo    q   media_norm   <0.3   Poisson
+  MEASURED (asymptotic, not formalizable here):
+      field    q   mean_norm    <0.3   Poisson
       ℚ(√5)     5    0.9884        0      11.7
       ℚ(√2)     8    0.9928        0      13.5
       ℚ(√3)    12    0.9954        0      15.0
-  y con conductor ajeno se rompe: ℚ(√3) da 0.7900 normalizado por 5.
+  and with a foreign conductor it breaks: ℚ(√3) gives 0.7900 normalized by 5.
   (`verify_transport_repulsion.py`, 6/6.)
 -/
 
@@ -7131,14 +7131,14 @@ theorem iceberg_five_layers :
 
 /-! ### The scale as a strict function of the conductor -/
 
-/-- La escala local de espaciado a altura `T` para conductor `q`. -/
+/-- The local spacing scale at height `T` for conductor `q`. -/
 noncomputable def spacing_scale (q T : ℝ) : ℝ :=
   2 * π / Real.log (q * T / (2 * π))
 
-/-- **LA ESCALA ES INYECTIVA EN EL CONDUCTOR.**  Conductores
-    distintos dan escalas distintas a la misma altura.  Por tanto
-    «los espaciados normalizados tienen media uno» selecciona un
-    único conductor: no es una afirmación sobre unidades libres. -/
+/-- **THE SCALE IS INJECTIVE IN THE CONDUCTOR.**  Distinct
+    conductors give distinct scales at the same height.  Therefore
+    “the normalized spacings have mean one” selects a
+    single conductor: it is not a statement about free units. -/
 theorem scale_injective_in_conductor {q₁ q₂ T : ℝ}
     (hT : 0 < T) (h₁ : 2 * π < q₁ * T) (hne : q₁ ≠ q₂)
     (h₂ : 2 * π < q₂ * T) :
@@ -7168,8 +7168,8 @@ theorem scale_injective_in_conductor {q₁ q₂ T : ℝ}
 
 /-! ### The conductor is derived -/
 
-/-- **RIGIDEZ (v).**  El conductor es el mínimo común múltiplo de los
-    dos periodos: no se elige. -/
+/-- **RIGIDITY (v).**  The conductor is the least common multiple of the
+    two periods: it is not chosen. -/
 theorem conductor_is_derived :
     Nat.lcm 4 5 = 20 ∧
     (Complex.I) ^ (4 : ℕ) = 1 ∧
@@ -7180,22 +7180,22 @@ theorem conductor_is_derived :
   have : (5:ℂ) * (2 * Real.pi * Complex.I / 5) = 2 * Real.pi * Complex.I := by ring
   rw [this, Complex.exp_two_pi_mul_I]
 
-/-- Y los periodos son los de las dos caras: 4 el del giro, 5 el del
-    pentágono, y son coprimos — por eso su lcm es el producto. -/
+/-- And the periods are those of the two faces: 4 for the turn, 5 for the
+    pentagon, and they are coprime — that is why their lcm is the product. -/
 theorem periods_coprime : Nat.gcd 4 5 = 1 ∧ 4 * 5 = 20 := by
   refine ⟨by decide, by norm_num⟩
 
 /-! ### The link between the two clauses -/
 
-/-- **EL ENLACE.**  La escala es inyectiva en el conductor, y el
-    conductor está derivado de los dos periodos.  Por tanto la unidad
-    de normalización está fijada por la estructura, y un enunciado
-    sobre espaciados normalizados es un enunciado sobre los ceros —
-    no sobre una elección de unidades.
+/-- **THE LINK.**  The scale is injective in the conductor, and the
+    conductor is derived from the two periods.  Therefore the normalization
+    unit is fixed by the structure, and a statement
+    about normalized spacings is a statement about the zeros —
+    not about a choice of units.
 
-    Sin la cláusula (v) de la rigidez, la (vi) del transporte sería
-    vacua: habría una familia de escalas y «media uno» se podría
-    obtener eligiendo q. -/
+    Without clause (v) of rigidity, clause (vi) of transport would be
+    vacuous: there would be a family of scales and “mean one” could
+    be obtained by choosing q. -/
 theorem derived_unit_makes_measurement_meaningful :
     -- the conductor is derived
     (Nat.lcm 4 5 = 20) ∧
@@ -7205,10 +7205,10 @@ theorem derived_unit_makes_measurement_meaningful :
   ⟨conductor_is_derived.1,
    fun _ _ _ hT h₁ h₂ hne => scale_injective_in_conductor hT h₁ hne h₂⟩
 
-/-- Corolario de lectura: como la escala determina el conductor y el
-    conductor está derivado de los periodos, la cadena
-    periodos → conductor → escala → normalización
-    no tiene ningún eslabón elegido. -/
+/-- Reading corollary: since the scale determines the conductor and the
+    conductor is derived from the periods, the chain
+    periods → conductor → scale → normalization
+    has no chosen link. -/
 theorem no_chosen_link_in_the_chain :
     (Nat.gcd 4 5 = 1) ∧ (Nat.lcm 4 5 = 20) ∧
     (∀ q₁ q₂ T : ℝ, 0 < T → 2 * π < q₁ * T → 2 * π < q₂ * T →
@@ -7217,55 +7217,55 @@ theorem no_chosen_link_in_the_chain :
    fun _ _ _ hT h₁ h₂ hne => scale_injective_in_conductor hT h₁ hne h₂⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `scale_injective_in_conductor` es el único con estructura.  Si
-      `field_simp at hc` deja una forma que `linarith` no cierra,
-      alternativa: de `2π/L₁ = 2π/L₂` con L₁,L₂ > 0 se sigue L₁ = L₂
-      por `div_left_injective₀` o por
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `scale_injective_in_conductor` is the only one with structure.  If
+      `field_simp at hc` leaves a form that `linarith` does not close,
+      alternative: from `2π/L₁ = 2π/L₂` with L₁,L₂ > 0 there follows L₁ = L₂
+      by `div_left_injective₀` or by
         have := congrArg (fun x => 2*π/x) hc
-      y luego `one_div_eq_one_div_iff`.
-   2. `Real.log_injOn_pos` puede llamarse distinto en v4.30; probar
-      `Real.log_injective` sobre positivos, o `Real.exp_log` en ambos
-      lados con inyectividad de `exp`.
-   3. `mul_right_cancel₀` requiere T ≠ 0, que da `ne_of_gt hT`.
-   4. ALCANCE.  Se formaliza el ENLACE —escala inyectiva en el
-      conductor, conductor derivado— que es lo que hace no vacía la
-      medición.  La medición misma (media 0.9884/0.9928/0.9954, cero
-      espaciados bajo 0.3) es asintótica y se reporta en la cabecera
-      con su control de conductor cruzado. -/
+      and then `one_div_eq_one_div_iff`.
+   2. `Real.log_injOn_pos` may be named differently in v4.30; try
+      `Real.log_injective` on positives, or `Real.exp_log` on both
+      sides with injectivity of `exp`.
+   3. `mul_right_cancel₀` requires T ≠ 0, which `ne_of_gt hT` gives.
+   4. SCOPE.  The LINK is formalized — scale injective in the
+      conductor, derived conductor — which is what makes the
+      measurement non-vacuous.  The measurement itself (mean 0.9884/0.9928/0.9954, zero
+      spacings below 0.3) is asymptotic and is reported in the header
+      with its cross-conductor control. -/
 
 
 /- ══════════════ SECCIÓN 16: statistics_transport ══════════════ -/
 /-
   §10.AC — WHEN A STATISTICAL PROPERTY TRANSPORTS
   ===============================================
-  La cláusula (vi) del transporte afirma que la repulsión de niveles
-  es del nivel del valor.  Ese enunciado necesita TRES condiciones, y
-  este módulo formaliza el criterio que las distingue — porque
-  cumplir solo la primera no basta y es el error que se corrigió.
+  Clause (vi) of transport asserts that the repulsion of levels
+  is at the level of the value.  That statement needs THREE conditions, and
+  this module formalizes the criterion that distinguishes them — because
+  satisfying only the first is not enough and it is the error that was corrected.
 
-      (a) el fenómeno aparece en varios cuerpos
-      (b) la DISTRIBUCIÓN es la misma, no solo el fenómeno
-      (c) no depende del cuerpo más allá de la normalización
+      (a) the phenomenon appears in several fields
+      (b) the DISTRIBUTION is the same, not only the phenomenon
+      (c) it does not depend on the field beyond the normalization
 
-  Con (a) sola, dos cuerpos podrían tener repulsión con
-  distribuciones distintas; entonces transportaría el fenómeno
-  cualitativo pero NO la propiedad, y la implicación sobre E sería
-  inválida.
+  With (a) alone, two fields could have repulsion with
+  different distributions; then the qualitative phenomenon would transport
+  but NOT the property, and the implication for E would be
+  invalid.
 
-  MEDIDO (asintótico; el criterio es lo formalizable):
-    distancia total de variación entre χ₅ y χ₈ = 0.0670,
-    con fluctuación binomial esperada por caja 0.0486 (n≈100).
-    Todas las diferencias por intervalo caen dentro del ruido:
+  MEASURED (asymptotic; the criterion is what is formalizable):
+    total variation distance between χ₅ and χ₈ = 0.0670,
+    with expected binomial fluctuation per box 0.0486 (n≈100).
+    All per-interval differences fall within the noise:
       [0,.3) 0.001 · [.3,.6) 0.044 · [.6,.9) 0.037
       [.9,1.2) 0.018 · [1.2,1.5) 0.002 · [1.5,1.8) 0.020
-    Las distribuciones son estadísticamente indistinguibles.
+    The distributions are statistically indistinguishable.
     (`verify_statistics_transport.py`.)
 
-  CONSECUENCIA.  Con (b) establecida, una ruta a
-  `routes:cor-criterion` por la estadística de espaciados probaría lo
-  mismo para toda la familia — porque la estadística es LA MISMA, no
-  solo del mismo tipo.
+  CONSEQUENCE.  With (b) established, a route to
+  `routes:cor-criterion` through the spacing statistics would prove the
+  same for the whole family — because the statistics is THE SAME, not
+  merely of the same type.
 -/
 
 
@@ -7274,30 +7274,30 @@ theorem no_chosen_link_in_the_chain :
 
 /-! ### The statistical transport criterion -/
 
-/-- Una distribución empírica sobre `n` intervalos: la proporción de
-    observaciones en cada uno. -/
+/-- An empirical distribution over `n` intervals: the proportion of
+    observations in each. -/
 abbrev Distribution (n : ℕ) := Fin n → ℝ
 
-/-- Distancia total de variación entre dos distribuciones. -/
+/-- Total variation distance between two distributions. -/
 noncomputable def total_variation {n : ℕ} (P Q : Distribution n) : ℝ :=
   (Finset.univ.sum fun i => |P i - Q i|) / 2
 
-/-- **CRITERIO DE INDISTINGUIBILIDAD.**  Dos distribuciones son
-    indistinguibles a resolución `ε` si su distancia total de
-    variación no supera `ε`.  Con `ε` la fluctuación binomial de la
-    muestra, «indistinguible» significa que la diferencia observada
-    es compatible con el ruido. -/
+/-- **INDISTINGUISHABILITY CRITERION.**  Two distributions are
+    indistinguishable at resolution `ε` if their total variation
+    distance does not exceed `ε`.  With `ε` the binomial fluctuation of the
+    sample, “indistinguishable” means that the observed difference
+    is compatible with the noise. -/
 def indistinguishable {n : ℕ} (P Q : Distribution n) (ε : ℝ) : Prop :=
   total_variation P Q ≤ ε
 
-/-- La distancia total de variación es simétrica. -/
+/-- The total variation distance is symmetric. -/
 theorem total_variation_comm {n : ℕ} (P Q : Distribution n) :
     total_variation P Q = total_variation Q P := by
   unfold total_variation
   congr 1
   exact Finset.sum_congr rfl (fun i _ => abs_sub_comm (P i) (Q i))
 
-/-- Y es cero exactamente cuando las distribuciones coinciden. -/
+/-- And it is zero exactly when the distributions coincide. -/
 theorem total_variation_eq_zero {n : ℕ} (P Q : Distribution n) :
     total_variation P Q = 0 ↔ ∀ i, P i = Q i := by
   unfold total_variation
@@ -7313,28 +7313,28 @@ theorem total_variation_eq_zero {n : ℕ} (P Q : Distribution n) :
 
 /-! ### Las tres condiciones -/
 
-/-- **EL CRITERIO COMPLETO.**  Una propiedad estadística transporta
-    a la familia cuando se cumplen las tres condiciones: el fenómeno
-    aparece en varios miembros, sus distribuciones son
-    indistinguibles a la resolución de la muestra, y por tanto no
-    depende del miembro más allá de la normalización.
+/-- **THE COMPLETE CRITERION.**  A statistical property transports
+    to the family when the three conditions hold: the phenomenon
+    appears in several members, their distributions are
+    indistinguishable at the resolution of the sample, and therefore it does
+    not depend on the member beyond the normalization.
 
-    La tercera se sigue de la segunda: si las distribuciones
-    coinciden dentro del ruido, no queda dependencia del cuerpo que
-    medir. -/
+    The third follows from the second: if the distributions
+    coincide within the noise, no dependence on the field remains to
+    be measured. -/
 structure statistical_transport {n : ℕ} (P Q : Distribution n) (ε : ℝ) : Prop where
-  /-- (a) el fenómeno aparece en ambos -/
+  /-- (a) the phenomenon appears in both -/
   appears : (∃ i, P i ≠ 0) ∧ (∃ i, Q i ≠ 0)
-  /-- (b) las distribuciones son indistinguibles -/
+  /-- (b) the distributions are indistinguishable -/
   same_law : indistinguishable P Q ε
-  /-- (c) la resolución es la de la muestra, no arbitraria -/
+  /-- (c) the resolution is that of the sample, not arbitrary -/
   resolution_is_noise : 0 < ε
 
-/-- **(b) IMPLICA (c).**  Si dos distribuciones son indistinguibles
-    a resolución `ε`, entonces ninguna comparación por intervalos las
-    separa por más de `ε`: no queda dependencia medible del cuerpo.
-    Es la razón de que la condición (a) sola no baste — y de que con
-    (b) el transporte sea legítimo. -/
+/-- **(b) IMPLIES (c).**  If two distributions are indistinguishable
+    at resolution `ε`, then no comparison by intervals separates them
+    by more than `ε`: no measurable dependence on the field remains.
+    That is the reason condition (a) alone is not enough — and why with
+    (b) the transport is legitimate. -/
 theorem same_law_implies_no_residual_dependence {n : ℕ}
     (P Q : Distribution n) (ε : ℝ) (h : indistinguishable P Q ε) :
     ∀ i, |P i - Q i| ≤ 2 * ε := by
@@ -7345,11 +7345,11 @@ theorem same_law_implies_no_residual_dependence {n : ℕ}
   unfold indistinguishable total_variation at h
   linarith [hs, h]
 
-/-- **POR QUÉ (a) SOLA NO BASTA.**  Dos distribuciones pueden ambas
-    exhibir el fenómeno y sin embargo estar arbitrariamente
-    separadas: `appears` no acota `total_variation`.  Testigo: sobre
-    dos intervalos, P concentrada en el primero y Q en el segundo
-    tienen ambas masa no nula y distancia total de variación 1. -/
+/-- **WHY (a) ALONE IS NOT ENOUGH.**  Two distributions can both
+    exhibit the phenomenon and nevertheless be arbitrarily
+    separated: `appears` does not bound `total_variation`.  Witness: over
+    two intervals, P concentrated on the first and Q on the second
+    both have nonzero mass and total variation distance 1. -/
 theorem appearance_does_not_imply_same_law :
     ∃ (P Q : Distribution 2),
       ((∃ i, P i ≠ 0) ∧ (∃ i, Q i ≠ 0)) ∧ total_variation P Q = 1 := by
@@ -7359,23 +7359,23 @@ theorem appearance_does_not_imply_same_law :
 
 /-! ### The implication about proofs: transport of a proof -/
 
-/-- Una propiedad de distribuciones es ESTABLE a resolución `ε` si
-    la preservan las perturbaciones de ese tamaño.  Es la condición
-    que faltaba: sin ella, `Φ(D₅)` no implica `Φ(D₈)` aunque las
-    distribuciones sean indistinguibles. -/
+/-- A property of distributions is STABLE at resolution `ε` if
+    perturbations of that size preserve it.  It is the condition
+    that was missing: without it, `Φ(D₅)` does not imply `Φ(D₈)` even though the
+    distributions are indistinguishable. -/
 def stable_property {n : ℕ} (Φ : Distribution n → Prop) (ε : ℝ) : Prop :=
   ∀ P Q : Distribution n, total_variation P Q ≤ ε → Φ P → Φ Q
 
-/-- **TRANSPORTE DE UNA PRUEBA.**  Si una demostración de un
-    enunciado usa solo una propiedad `Φ` de la distribución de
-    espaciados, si `Φ` es estable a resolución `ε`, y si las
-    distribuciones de dos miembros de la familia distan menos de `ε`,
-    entonces la demostración transporta del uno al otro.
+/-- **TRANSPORT OF A PROOF.**  If a proof of a
+    statement uses only a property `Φ` of the spacing
+    distribution, if `Φ` is stable at resolution `ε`, and if the
+    distributions of two members of the family are less than `ε` apart,
+    then the proof transports from one to the other.
 
-    Las tres hipótesis son necesarias: la tercera se midió
-    \textup{(}TV = 0.0670 contra ruido 0.0486\textup{)}, la segunda
-    es la que faltaba en el enunciado informal, y sin ella el
-    transporte falla. -/
+    The three hypotheses are necessary: the third was measured
+    (TV = 0.0670 against noise 0.0486), the second
+    is the one that was missing in the informal statement, and without it the
+    transport fails. -/
 theorem proof_transports {n : ℕ} {Φ : Distribution n → Prop}
     {D₁ D₂ : Distribution n} {ε : ℝ} {E₁ E₂ : Prop}
     (hstable : stable_property Φ ε)
@@ -7386,10 +7386,10 @@ theorem proof_transports {n : ℕ} {Φ : Distribution n → Prop}
     E₂ :=
   hproof₂ (hstable D₁ D₂ hclose hΦ₁)
 
-/-- **POR QUÉ LA ESTABILIDAD ES NECESARIA.**  Sin ella el transporte
-    falla: hay propiedades que separan distribuciones arbitrariamente
-    próximas.  Testigo: `Φ P := P 0 = 1`, cierta para `(1,0)` y falsa
-    para `(1-δ, δ)` por pequeño que sea `δ`. -/
+/-- **WHY STABILITY IS NECESSARY.**  Without it the transport
+    fails: there are properties that separate arbitrarily
+    close distributions.  Witness: `Φ P := P 0 = 1`, true for `(1,0)` and false
+    for `(1-δ, δ)` however small `δ` is. -/
 theorem stability_is_necessary :
     ∃ (Φ : Distribution 2 → Prop) (P Q : Distribution 2),
       Φ P ∧ ¬ Φ Q ∧ total_variation P Q ≤ (1:ℝ)/10 := by
