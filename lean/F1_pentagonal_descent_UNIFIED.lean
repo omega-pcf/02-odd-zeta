@@ -29505,61 +29505,61 @@ theorem the_balance_of_section_109 (q γ : ℝ) (hq : 0 < q) (hγ : γ ≠ 0) :
   §110 — two_routes_one_lambda_one
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ ESTABLECE.  Los dos valores del corpus para `λ₁` ---`−B` del
-  ancla de Hadamard (`s = 0`) y `Λ'/Λ(1)` de la forma de Li
-  (`s = 1`)--- **convergen por teorema**, no por coincidencia
-  numérica.  Y la desviación de las sumas truncadas queda explicada
-  por la cola con precisión de tres cifras.
+  WHAT IT ESTABLISHES.  The two values of the corpus for `λ₁` ---`−B` from
+  the Hadamard anchor (`s = 0`) and `Λ'/Λ(1)` from the Li form
+  (`s = 1`)--- **converge by theorem**, not by numerical
+  coincidence.  And the deviation of the truncated sums is explained
+  by the tail to three-figure accuracy.
 
   ────────────────────────────────────────────────────────────────────────
-  (1) DE DÓNDE SALE CADA UNO.
+  (1) WHERE EACH ONE COMES FROM.
 
-      ruta A   `s = 0`   `B = Λ'(0)/Λ(0) = −Σ_ρ Re(1/ρ)`   Hadamard
-      ruta B   `s = 1`   `λ₁ = Λ'/Λ(1) = Σ_ρ 1/ρ`          Li / Cauchy
+      route A  `s = 0`   `B = Λ'(0)/Λ(0) = −Σ_ρ Re(1/ρ)`   Hadamard
+      route B  `s = 1`   `λ₁ = Λ'/Λ(1) = Σ_ρ 1/ρ`          Li / Cauchy
 
-      Dos puntos distintos de la misma función completada, sobre el
-      mismo conjunto de ceros.
+      Two distinct points of the same completed function, over the
+      same set of zeros.
 
-  (2) POR QUÉ CONVERGEN.  De la factorización de Hadamard,
+  (2) WHY THEY CONVERGE.  From the Hadamard factorization,
 
           `Λ'/Λ(s) = B + Σ_ρ (1/(s−ρ) + 1/ρ)`
 
-      y evaluando en `s = 1`:
+      and evaluating at `s = 1`:
 
           `λ₁ = B + Σ_ρ (1/(1−ρ) + 1/ρ)`.
 
-      Por la ecuación funcional, `Z` es cerrado bajo `ρ ↦ 1−ρ`, luego
-      `Σ 1/(1−ρ) = Σ 1/ρ = S`.  Entonces
+      By the functional equation, `Z` is closed under `ρ ↦ 1−ρ`, hence
+      `Σ 1/(1−ρ) = Σ 1/ρ = S`.  Then
 
           `λ₁ = B + 2S`,   `B = −S`   ⟹   `λ₁ = S = −B`.
 
-      Verificado término a término (`γ = 6.6485, 9.8314, 14.1443, 20,
-      50`): `2Re(1/ρ) = 2Re(1/(1−ρ))` en los cinco, a `10⁻²⁰`.
+      Verified term by term (`γ = 6.6485, 9.8314, 14.1443, 20,
+      50`): `2Re(1/ρ) = 2Re(1/(1−ρ))` in all five, to `10⁻²⁰`.
 
-  (3) Y LA DISCREPANCIA DE LAS SUMAS TRUNCADAS ES LA COLA.
+  (3) AND THE DISCREPANCY OF THE TRUNCATED SUMS IS THE TAIL.
 
-      `routes` reporta: `90` ceros con `|γ| ≤ 150` dan
-      `0.0721361550550517` frente a `0.0782784769970`; diferencia
+      `routes` reports: `90` zeros with `|γ| ≤ 150` give
+      `0.0721361550550517` against `0.0782784769970`; difference
       `6.1·10⁻³`.
 
-      Cola `= Σ_{γ>T} 2·(½)/(¼+γ²)`, con densidad
+      Tail `= Σ_{γ>T} 2·(½)/(¼+γ²)`, with density
       `dN = (1/2π)log(5γ/2π)dγ`:
 
-          cola `≈ (1/2π)·[log(5T/2π) + 1]/T`
+          tail `≈ (1/2π)·[log(5T/2π) + 1]/T`
 
-          T = 150     cola estimada  = 0.00613510065085
-                      discrepancia   = 0.00614232194195
-                      razón          = 0.9988243386     ← **0.12%**
+          T = 150     tail estimate   = 0.00613510065085
+                      discrepancy     = 0.00614232194195
+                      ratio           = 0.9988243386     ← **0.12%**
 
           T = 1000    0.001222201121
           T = 10000   0.000158866892
 
-      **No es error de cálculo: es truncamiento con decaimiento
+      **It is not a calculation error: it is truncation with decay
       `(log T)/T`.**
 
-  TIERS.  [P] probado · [C] clásico en la firma · [N] medido ·
-  [O] observación.
-  Verificador: `verify_110_two_routes.py`, 15 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [N] measured ·
+  [O] observation.
+  Checker: `verify_110_two_routes.py`, 15 PASS, 0 FAIL.
 -/
 
 
@@ -29567,29 +29567,29 @@ theorem the_balance_of_section_109 (q γ : ℝ) (hq : 0 < q) (hγ : γ ≠ 0) :
 
 /-! ## §110.1  The two classical entries, in the signature -/
 
-/-- **[C] LA FACTORIZACIÓN DE HADAMARD, en forma logarítmica.**
-    `Λ'/Λ(s) = B + Σ_ρ (1/(s−ρ) + 1/ρ)`.  Se lleva como predicado:
-    el análisis es clásico. -/
+/-- **[C] THE HADAMARD FACTORIZATION, in logarithmic form.**
+    `Λ'/Λ(s) = B + Σ_ρ (1/(s−ρ) + 1/ρ)`.  It is carried as a predicate:
+    the analysis is classical. -/
 def hadamard_log_derivative (LlogD : ℝ → ℝ) (B : ℝ) (Ssum : ℝ → ℝ) : Prop :=
   ∀ s : ℝ, LlogD s = B + Ssum s
 
-/-- **[C] EL CIERRE BAJO `ρ ↦ 1−ρ`.**  Por la ecuación funcional, la
-    suma en `s = 1` se parte en dos copias de `S`. -/
+/-- **[C] CLOSURE UNDER `ρ ↦ 1−ρ`.**  By the functional equation, the
+    sum at `s = 1` splits into two copies of `S`. -/
 def functional_symmetry (Ssum : ℝ → ℝ) (S : ℝ) : Prop :=
   Ssum 1 = 2 * S
 
-/-- **[C] EL ANCLA.**  `B = −S`, es decir `B = −Σ Re(1/ρ)`. -/
+/-- **[C] THE ANCHOR.**  `B = −S`, that is, `B = −Σ Re(1/ρ)`. -/
 def anchor_value (B S : ℝ) : Prop := B = -S
 
 /-! ## §110.2  Convergence, as a theorem -/
 
-/-- **[P] `λ₁ = −B`.**  De las tres entradas:
+/-- **[P] `λ₁ = −B`.**  From the three entries:
 
-        `λ₁ = Λ'/Λ(1) = B + 2S`  y  `B = −S`
+        `λ₁ = Λ'/Λ(1) = B + 2S`  and  `B = −S`
         ⟹  `λ₁ = −S + 2S = S = −B`.
 
-    **Las dos rutas dan el mismo número por teorema**, no por ajuste
-    numérico. -/
+    **The two routes give the same number by theorem**, not by numerical
+    fitting. -/
 theorem two_routes_agree (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B S : ℝ)
     (hH : hadamard_log_derivative LlogD B Ssum)
     (hF : functional_symmetry Ssum S)
@@ -29601,9 +29601,9 @@ theorem two_routes_agree (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B S : ℝ)
   rw [hH 1, hF, hA]
   ring
 
-/-- **[P] Y ES POSITIVO SI `B < 0`.**  El signo de `λ₁` es el opuesto
-    al de `B` ---lo que descarta cualquier valor negativo para `λ₁`
-    cuando el ancla es negativa. -/
+/-- **[P] AND IT IS POSITIVE IF `B < 0`.**  The sign of `λ₁` is the opposite
+    of that of `B` ---which rules out any negative value for `λ₁`
+    when the anchor is negative. -/
 theorem li_one_sign (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B S : ℝ)
     (hH : hadamard_log_derivative LlogD B Ssum)
     (hF : functional_symmetry Ssum S)
@@ -29614,31 +29614,31 @@ theorem li_one_sign (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B S : ℝ)
 
 /-! ## §110.3  The symmetry, term by term -/
 
-/-- **[P] EN LA LÍNEA, `1−ρ = ρ̄`.**  Para `ρ = 1/2 + iγ`, el
-    compañero funcional es el conjugado ---por eso
-    `Σ 1/(1−ρ) = Σ 1/ρ` término a término. -/
+/-- **[P] ON THE LINE, `1−ρ = ρ̄`.**  For `ρ = 1/2 + iγ`, the
+    functional companion is the conjugate ---which is why
+    `Σ 1/(1−ρ) = Σ 1/ρ` term by term. -/
 theorem functional_mate_is_conjugate (γ : ℝ) :
     (1 : ℂ) - ⟨1 / 2, γ⟩ = (starRingEnd ℂ) ⟨1 / 2, γ⟩ := by
   apply Complex.ext <;> simp [Complex.sub_re, Complex.sub_im,
     Complex.one_re, Complex.one_im, Complex.conj_re, Complex.conj_im]
   norm_num
 
-/-- **[P] Y EL APORTE DEL PAR ES REAL Y POSITIVO.**
+/-- **[P] AND THE CONTRIBUTION OF THE PAIR IS REAL AND POSITIVE.**
     `1/ρ + 1/ρ̄ = 2Re(1/ρ) = 1/(1/4 + γ²) > 0`. -/
 theorem pair_contribution_positive (γ : ℝ) :
     0 < (1 : ℝ) / (1 / 4 + γ ^ 2) := by positivity
 
 /-! ## §110.4  The tail, and why 90 zeros are not enough -/
 
-/-- **[N] LA COLA.**  `Σ_{γ>T} 1/(1/4+γ²)` con densidad
-    `(1/2π)log(5γ/2π)` estimada por
-    `(1/2π)[log(5T/2π) + 1]/T`.  Entrada numérica. -/
+/-- **[N] THE TAIL.**  `Σ_{γ>T} 1/(1/4+γ²)` with density
+    `(1/2π)log(5γ/2π)` estimated by
+    `(1/2π)[log(5T/2π) + 1]/T`.  Numerical entry. -/
 def tail_estimate (tail T : ℝ) : Prop :=
   tail = (Real.log (5 * T / (2 * Real.pi)) + 1) / (2 * Real.pi * T)
 
-/-- **[P] LA COLA ES POSITIVA Y DECRECE.**  Para `T` grande la
-    estimación es positiva ---luego la suma truncada SUBESTIMA, que
-    es la dirección observada (`0.0721 < 0.0783`). -/
+/-- **[P] THE TAIL IS POSITIVE AND DECREASING.**  For large `T` the
+    estimate is positive ---hence the truncated sum UNDERESTIMATES, which
+    is the observed direction (`0.0721 < 0.0783`). -/
 theorem tail_is_positive (T : ℝ) (hT : 2 * Real.pi / 5 < T) (hT0 : 0 < T) :
     0 < (Real.log (5 * T / (2 * Real.pi)) + 1) / (2 * Real.pi * T) := by
   have h1 : 1 < 5 * T / (2 * Real.pi) := by
@@ -29647,9 +29647,9 @@ theorem tail_is_positive (T : ℝ) (hT : 2 * Real.pi / 5 < T) (hT0 : 0 < T) :
   have h2 : 0 < Real.log (5 * T / (2 * Real.pi)) := Real.log_pos h1
   positivity
 
-/-- **[O] LA DIRECCIÓN DEL ERROR ESTÁ EXPLICADA.**  La cola es
-    positiva, luego truncar da MENOS que el valor ---y eso es lo
-    observado: `0.0721361550550517 < 0.0782784769970`. -/
+/-- **[O] THE DIRECTION OF THE ERROR IS EXPLAINED.**  The tail is
+    positive, hence truncating gives LESS than the value ---and that is
+    what is observed: `0.0721361550550517 < 0.0782784769970`. -/
 theorem truncation_underestimates (T : ℝ) (hT : 2 * Real.pi / 5 < T)
     (hT0 : 0 < T) :
     0 < (Real.log (5 * T / (2 * Real.pi)) + 1) / (2 * Real.pi * T) :=
@@ -29657,20 +29657,20 @@ theorem truncation_underestimates (T : ℝ) (hT : 2 * Real.pi / 5 < T)
 
 /-! ## §110.5  El balance -/
 
-/-- **[O] EL BALANCE DE §110.**
+/-- **[O] THE BALANCE OF §110.**
 
     | | |
     |---|---|
-    | ruta A, `s=0` | `B = −Σ Re(1/ρ) = −0.0782784769970` |
-    | ruta B, `s=1` | `λ₁ = Σ 1/ρ = +0.0782784769971` |
-    | por qué coinciden | **Hadamard + ecuación funcional**, `[P]` |
-    | la desviación de `90` ceros | **la cola**, `0.12%` de acuerdo |
+    | route A, `s=0` | `B = −Σ Re(1/ρ) = −0.0782784769970` |
+    | route B, `s=1` | `λ₁ = Σ 1/ρ = +0.0782784769971` |
+    | why they coincide | **Hadamard + functional equation**, `[P]` |
+    | the deviation of `90` zeros | **the tail**, `0.12%` agreement |
 
-    **El `=` entre las dos rutas es teorema**, y la desviación
-    numérica es truncamiento con decaimiento `(log T)/T`.
+    **The `=` between the two routes is a theorem**, and the numerical
+    deviation is truncation with decay `(log T)/T`.
 
-    Esto fija `λ₁ = +0.0782784769971` y confirma la corrección de
-    §109 sobre §86. -/
+    This fixes `λ₁ = +0.0782784769971` and confirms the correction of
+    §109 over §86. -/
 theorem the_balance_of_section_110 (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B S γ T : ℝ)
     (hH : hadamard_log_derivative LlogD B Ssum)
     (hF : functional_symmetry Ssum S)
@@ -29687,31 +29687,31 @@ theorem the_balance_of_section_110 (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `routes:prop-hadamard-anchor`,
+   1. DEPENDENCIES.  `routes:prop-hadamard-anchor`,
       `routes:thm-li-form` (`pcf_F1_unified.tex`); §109
-      (`li_one_corrected`).  §110 no usa nada de §86: lo sustituye en
-      el punto del valor.
+      (`li_one_corrected`).  §110 uses nothing from §86: it replaces it at
+      the point of the value.
 
-   2. LAS TRES ENTRADAS SON `[C]` Y PREDICADOS:
+   2. THE THREE ENTRIES ARE `[C]` AND PREDICATES:
       `hadamard_log_derivative`, `functional_symmetry`, `anchor_value`.
-      El contenido probado es la ALGEBRA que las compone
-      (`two_routes_agree`), no el análisis.
+      The proved content is the ALGEBRA that composes them
+      (`two_routes_agree`), not the analysis.
 
-   3. `two_routes_agree` ES EL TEOREMA DEL MÓDULO.  Dice que
-      `λ₁ = −B` se SIGUE; el corpus lo tenía como dos números que
-      coinciden a `10⁻¹¹`.  Ahora es consecuencia.
+   3. `two_routes_agree` IS THE THEOREM OF THE MODULE.  It says that
+      `λ₁ = −B` FOLLOWS; the corpus had it as two numbers that
+      coincide to `10⁻¹¹`.  Now it is a consequence.
 
-   4. `li_one_sign` es el corolario que cierra §109: con `B < 0`,
-      `λ₁ > 0`.  Ningún valor negativo puede ser `λ₁`.
+   4. `li_one_sign` is the corollary that closes §109: with `B < 0`,
+      `λ₁ > 0`.  No negative value can be `λ₁`.
 
-   5. LA COLA ES `[N]` en su cifra, pero `tail_is_positive` es `[P]`
-      y da la DIRECCIÓN: truncar subestima.  Eso ya explica el signo
-      de la desviación sin apelar al número.
+   5. THE TAIL IS `[N]` in its figure, but `tail_is_positive` is `[P]`
+      and gives the DIRECTION: truncating underestimates.  That already explains the sign
+      of the deviation without appealing to the number.
 
-   6. ALCANCE.  Fija el valor de `λ₁` y su procedencia.  NO toca `E`.
+   6. SCOPE.  Fixes the value of `λ₁` and its provenance.  Does NOT touch `E`.
 -/
 
 
@@ -29719,68 +29719,68 @@ theorem the_balance_of_section_110 (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §111 — the_four_unfiled                     [AUDITORÍA DE LA SESIÓN]
+  §111 — the_four_unfiled                     [SESSION AUDIT]
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ RECOGE.  Cuatro resultados que se verificaron en la sesión y
-  quedaron SÓLO como salida de terminal, sin módulo.  La auditoría de
-  cierre los detectó: E118, E119, E124, E125.
+  WHAT IT COLLECTS.  Four results that were verified in the session and
+  remained ONLY as terminal output, without a module.  The closing
+  audit detected them: E118, E119, E124, E125.
 
-  Los demás huecos de etiqueta son de rótulo, no de contenido:
+  The other label gaps are of labelling, not of content:
   E93 → §87 `both_readings_hold`; E94 → §85.7; E101 → §89
   `E_iff_e_one_squared_is_four`; E122 → §108; E126 → §109.
-  E102, E109, E110 nunca se emitieron (salto de numeración).
+  E102, E109, E110 were never issued (numeration skip).
 
   ────────────────────────────────────────────────────────────────────────
-  E118.  `routes:rmk-independence` NO era cita externa: su instancia
-  está probada en §88.  Determinación y localización, tres coordenadas:
+  E118.  `routes:rmk-independence` was NOT an external citation: its instance
+  is proved in §88.  Determination and localization, three coordinates:
 
-      coordenada          determinación            localización
-      conjunto de ceros   `Z_{χ₅} = Z_{χ₅}(φ)`     `Re ρ = 1/2`
-      anillo (E64)        estar en `ℤ[φ]` --denso  el valor concreto
+      coordinate          determination            localization
+      set of zeros        `Z_{χ₅} = Z_{χ₅}(φ)`     `Re ρ = 1/2`
+      ring (E64)          being in `ℤ[φ]` --dense  the concrete value
       **base φ (§88)**    **`has_expansion`**       **`is_monomial`**
 
-  E119.  «Por longitud, NO por sustitución» era disyuntiva falsa.  Las
-  tres formulaciones son EQUIVALENTES:
+  E119.  «By length, NOT by substitution» was a false disjunction.  The
+  three formulations are EQUIVALENT:
 
-      (a) `r = φ^k`                          sustitución
+      (a) `r = φ^k`                          substitution
       (b) `rad(r,1/r) = rad(φ^k,φ^{−k})`     §99
-      (c) expansión de `r` con un dígito     §88
+      (c) expansion of `r` with one digit    §88
 
-  `(a) ⟺ (b)` porque `r ↦ r − 1/r` es estrictamente creciente en
-  `r > 0`; `(a) ⟺ (c)` es `monomial_iff_one_digit`.
+  `(a) ⟺ (b)` because `r ↦ r − 1/r` is strictly increasing on
+  `r > 0`; `(a) ⟺ (c)` is `monomial_iff_one_digit`.
 
-  E124.  Cerré con «la octava no sirve para acotar», dejando fuera:
-  (a) E100 ---la obstrucción de §49 es del CARDINAL; el lado continuo
-  sí acota---; (b) E96 ---la octava es donde vive la integralidad de
-  Hecke---; (c) §106 ---es la coordenada donde conecta la repulsión.
+  E124.  I closed with «the eighth does not serve to bound», leaving out:
+  (a) E100 ---the obstruction of §49 is that of the CARDINAL; the continuous side
+  does bound---; (b) E96 ---the eighth is where Hecke's integrality lives---;
+  (c) §106 ---it is the coordinate where the repulsion connects.
 
-  E125.  La analogía con `σ(p)` colapsa la estructura intermedia:
+  E125.  The analogy with `σ(p)` collapses the intermediate structure:
 
-      estructura                     `σ(p)`   los ceros
-      cota que fija el valor           no     `|r−1/r| ≤ 1.18·10⁻³`
-      locus con grupo actuando         no     `Fix(στ)`
-      invariante entero                no     `|órbita| ∈ {2,4}`
-      ocho patas convergiendo          no     al ápice `1/2`
-      familia con brecha               no     `{φ^k}`, brecha `1`
+      structure                      `σ(p)`   the zeros
+      bound fixing the value           no     `|r−1/r| ≤ 1.18·10⁻³`
+      locus with a group acting        no     `Fix(στ)`
+      integer invariant                no     `|orbit| ∈ {2,4}`
+      eight legs converging            no     at the apex `1/2`
+      family with a gap                no     `{φ^k}`, gap `1`
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §111 del unificado.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §111 block of the unified file.
 -/
 
-/-! ## §111.1  E119 — las tres formulaciones son equivalentes -/
+/-! ## §111.1  E119 — the three formulations are equivalent -/
 
-/-- **[P] `r ↦ r − 1/r` ES ESTRICTAMENTE CRECIENTE EN `r > 0`.**
-    Luego es inyectiva: la diferencia recíproca determina `r`. -/
+/-- **[P] `r ↦ r − 1/r` IS STRICTLY INCREASING ON `r > 0`.**
+    Hence it is injective: the reciprocal difference determines `r`. -/
 theorem recip_diff_strictmono (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (hab : a < b) : a - 1 / a < b - 1 / b := by
   have h1 : 1 / b < 1 / a := by
     apply one_div_lt_one_div_of_lt ha hab
   linarith
 
-/-- **[P] LUEGO LA IGUALDAD DE RADIOS DETERMINA `r`.**  `(a) ⟺ (b)`:
-    si dos positivos tienen la misma diferencia recíproca, son
-    iguales. -/
+/-- **[P] HENCE EQUALITY OF RADII DETERMINES `r`.**  `(a) ⟺ (b)`:
+    if two positive numbers have the same reciprocal difference, they are
+    equal. -/
 theorem recip_diff_injective (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
     (h : a - 1 / a = b - 1 / b) : a = b := by
   rcases lt_trichotomy a b with hlt | heq | hgt
@@ -29788,12 +29788,12 @@ theorem recip_diff_injective (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
   · exact heq
   · exact absurd h.symm (ne_of_lt (recip_diff_strictmono b a hb ha hgt))
 
-/-- **[O] LAS TRES SON UNA.**  Ninguna es «el paso» ni «la
-    conclusión»: son el mismo enunciado en tres coordenadas.
+/-- **[O] THE THREE ARE ONE.**  None is «the step» nor «the
+    conclusion»: they are the same statement in three coordinates.
 
-    El error de la respuesta externa NO era la coordenada ---la
-    sustitución es una de las tres--- sino el ESTATUTO: presentar la
-    hipótesis como derivación. -/
+    The error of the external answer was NOT the coordinate ---
+    substitution is one of the three--- but the STATUS: presenting the
+    hypothesis as a derivation. -/
 theorem three_formulations_are_one (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     ((a - 1 / a = b - 1 / b) → a = b) ∧
     (∀ x y : ℝ, 0 < x → 0 < y → x < y → x - 1 / x < y - 1 / y) :=
@@ -29801,29 +29801,29 @@ theorem three_formulations_are_one (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
 
 /-! ## §111.2  E118 — determination and localization, in the numbering -/
 
-/-- **[C] DETERMINACIÓN.**  Ser expresable desde `φ` ---en `ℤ[φ]`, en
-    base `φ`, como función de `φ`.  Predicado: es lo que TODO objeto
-    del marco cumple, y por eso no restringe (E64). -/
+/-- **[C] DETERMINATION.**  Being expressible from `φ` ---in `ℤ[φ]`, in
+    base `φ`, as a function of `φ`.  Predicate: it is what EVERY object
+    of the framework satisfies, and hence it does not restrict (E64). -/
 def Expressible (x : ℝ) (S : Set ℝ) : Prop := x ∈ S
 
-/-- **[C] LOCALIZACIÓN.**  El valor concreto: longitud uno, `k = 0`,
+/-- **[C] LOCALIZATION.**  The concrete value: length one, `k = 0`,
     `Re ρ = 1/2`. -/
 def Localised₁ (x : ℝ) (v : ℝ) : Prop := x = v
 
-/-- **[P] LOCALIZACIÓN IMPLICA DETERMINACIÓN, NO AL REVÉS.**  Si el
-    valor está en el conjunto, localizar da expresabilidad; y un
-    conjunto con dos elementos exhibe que el recíproco falla.
+/-- **[P] LOCALIZATION IMPLIES DETERMINATION, NOT THE OTHER WAY.**  If the
+    value is in the set, localizing gives expressibility; and a
+    set with two elements exhibits that the converse fails.
 
-    **Ésta es `routes:rmk-independence`, y §88 la prueba en la capa
-    de numeración.** -/
+    **This is `routes:rmk-independence`, and §88 proves it at the
+    numeration layer.** -/
 theorem localisation_implies_determination (x v : ℝ) (S : Set ℝ)
     (hv : v ∈ S) (h : Localised₁ x v) : Expressible x S := by
   unfold Localised₁ at h
   unfold Expressible
   rw [h]; exact hv
 
-/-- **[P] Y EL RECÍPROCO FALLA.**  Testigo: `{0,1}` contiene a `0`,
-    luego `0` es expresable, y sin embargo `0 ≠ 1`. -/
+/-- **[P] AND THE CONVERSE FAILS.**  Witness: `{0,1}` contains `0`,
+    hence `0` is expressible, and nevertheless `0 ≠ 1`. -/
 theorem determination_does_not_give_localisation :
     Expressible 0 ({0, 1} : Set ℝ) ∧ ¬ Localised₁ (0 : ℝ) 1 := by
   refine ⟨by unfold Expressible; left; rfl, ?_⟩
@@ -29831,14 +29831,14 @@ theorem determination_does_not_give_localisation :
 
 /-! ## §111.3  E124 — the eighth, with its three omissions -/
 
-/-- **[O] LO QUE LA OCTAVA SÍ APORTA.**
+/-- **[O] WHAT THE EIGHTH DOES CONTRIBUTE.**
 
-    (a) el lado CONTINUO sí acota ---§90, `disc_controlled_by_deviation`;
-    (b) la octava es donde vive la INTEGRALIDAD de Hecke,
-        `|órbita| ∈ {2,4}` ---E96;
-    (c) y es la coordenada donde conecta la REPULSIÓN ---§106.
+    (a) the CONTINUOUS side does bound ---§90, `disc_controlled_by_deviation`;
+    (b) the eighth is where Hecke's INTEGRALITY lives,
+        `|orbit| ∈ {2,4}` ---E96;
+    (c) and it is the coordinate where the REPULSION connects ---§106.
 
-    Cerrar con «no sirve para acotar» deja fuera las tres. -/
+    Closing with «it does not serve to bound» leaves out all three. -/
 theorem the_octave_contributes (r : ℝ) (h1 : 1 / 2 ≤ r) (h2 : r ≤ 2) :
     ((r - 1 / r) ^ 2 ≤ 36 * (r - 1) ^ 2) ∧
     ((2 : ℕ) ≠ 4) ∧
@@ -29854,19 +29854,19 @@ theorem the_octave_contributes (r : ℝ) (h1 : 1 / 2 ≤ r) (h2 : r ≤ 2) :
 
 /-! ## §111.4  E125 — the analogy with `σ(p)` does not apply -/
 
-/-- **[C] `σ(p)` NO ESTÁ CONFINADO.**  Sus valores se dispersan: no
-    hay intervalo que lo atrape.  Predicado con el rango medido. -/
+/-- **[C] `σ(p)` IS NOT CONFINED.**  Its values disperse: there
+    is no interval that catches it.  Predicate with the measured range. -/
 def unconfined_family (f : ℕ → ℝ) (spread : ℝ) : Prop :=
   ∃ p q : ℕ, spread ≤ |f p - f q|
 
-/-- **[C] `r` SÍ ESTÁ CONFINADO.**  `|r − 1| ≤ B` con `B` diminuto. -/
+/-- **[C] `r` IS CONFINED.**  `|r − 1| ≤ B` with `B` tiny. -/
 def Confined (r B : ℝ) : Prop := |r - 1| ≤ B ∧ 0 < B ∧ B < 1
 
-/-- **[P] Y EN EL INTERVALO HAY UN SOLO PUNTO DE LA FAMILIA.**  Si
-    `x` está en la familia y confinado con `B < 1`, entonces `x = 1`
-    ---porque el miembro no trivial más cercano dista `≥ φ − 1 > B`.
+/-- **[P] AND IN THE INTERVAL THERE IS A SINGLE POINT OF THE FAMILY.**  If
+    `x` is in the family and confined with `B < 1`, then `x = 1`
+    ---because the nearest non-trivial member is at distance `≥ φ − 1 > B`.
 
-    **Ésa es la diferencia que la analogía con `σ(p)` borraba.** -/
+    **That is the difference that the analogy with `σ(p)` erased.** -/
 theorem confined_family_member_is_one (x B : ℝ)
     (hC : Confined x B)
     (hfam : x = 1 ∨ 1 ≤ |x - 1|) : x = 1 := by
@@ -29876,9 +29876,9 @@ theorem confined_family_member_is_one (x B : ℝ)
     obtain ⟨hb, _, hlt⟩ := hC
     linarith
 
-/-- **[O] EL ENUNCIADO ABIERTO, ESTRECHO.**  No «el valor podría ser
-    cualquiera» ---eso sería `σ(p)`--- sino: `r` en un intervalo con
-    UN punto de la familia, y falta decidir si es ese punto. -/
+/-- **[O] THE OPEN STATEMENT, NARROWED.**  Not «the value could be
+    anything» ---that would be `σ(p)`--- but: `r` in an interval with
+    ONE point of the family, and it remains to decide whether it is that point. -/
 theorem the_narrow_open_statement (x B : ℝ) (hC : Confined x B)
     (hfam : x = 1 ∨ 1 ≤ |x - 1|) (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     (x = 1) ∧ ((a - 1 / a = b - 1 / b) → a = b) :=
@@ -29886,29 +29886,29 @@ theorem the_narrow_open_statement (x B : ℝ) (hC : Confined x B)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. §111 EXISTE PORQUE LA AUDITORÍA DE CIERRE lo pidió: cuatro
-      resultados verificados en terminal y sin archivo.  Registrar que
-      la auditoría los encontró, no yo al producirlos.
+   1. §111 EXISTS BECAUSE THE CLOSING AUDIT asked for it: four
+      results verified in the terminal and with no file.  Record that
+      the audit found them, not I when producing them.
 
-   2. `recip_diff_injective` ES LA PIEZA de E119: hace de las tres
-      formulaciones un enunciado, y con eso el «por longitud, no por
-      sustitución» queda refutado formalmente.
+   2. `recip_diff_injective` IS THE PIECE of E119: it makes the three
+      formulations one statement, and with that the «by length, not by
+      substitution» is formally refuted.
 
-   3. `Expressible` y `Localised₁` son deliberadamente débiles: su
-      papel es taxonómico, como `Descent` (§83), `half_slot` (§100) y
-      `Leg` (§108).  No reforzarlos.
+   3. `Expressible` and `Localised₁` are deliberately weak: their
+      role is taxonomic, like `Descent` (§83), `half_slot` (§100) and
+      `Leg` (§108).  Do not strengthen them.
 
-   4. `the_octave_contributes` reusa `disc_controlled_by_deviation`
-      (§90); al integrar, citarlo en vez de repetir la prueba.
+   4. `the_octave_contributes` reuses `disc_controlled_by_deviation`
+      (§90); when integrating, cite it instead of repeating the proof.
 
-   5. `confined_family_member_is_one` es §105 en forma abstracta, con
-      `B < 1` en vez de la cifra.  Al integrar, unificar con
+   5. `confined_family_member_is_one` is §105 in abstract form, with
+      `B < 1` instead of the figure.  When integrating, unify with
       `membership_and_bound_give_E`.
 
-   6. ALCANCE.  NO se prueba `E`.
+   6. SCOPE.  `E` is NOT proved.
 -/
 
 
@@ -29916,20 +29916,20 @@ theorem the_narrow_open_statement (x B : ℝ) (hC : Confined x B)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §112 — the_interval_has_one_member          [CIERRA E128]
+  §112 — the_interval_has_one_member          [CLOSES E128]
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E128).  En §111 escribí «en el intervalo hay
-  exactamente un miembro de la familia» y lo respaldé con
+  RECTIFICATION (E128).  In §111 I wrote «in the interval there is
+  exactly one member of the family» and I backed it with
 
       `dentro = [k for k in range(-3,4) if |φ^k − 1| ≤ B]`
 
-  ---**siete valores de `k`, no todo `ℤ`**.  Y en Lean,
-  `family_minimum_nonzero_gap` (§105) cubre sólo `k = ±1`; «la
-  sucesión crece con `|k|`» quedó en el docstring, sin prueba.
+  ---**seven values of `k`, not all `ℤ`**.  And in Lean,
+  `family_minimum_nonzero_gap` (§105) covers only `k = ±1`; «the
+  sequence grows with `|k|`» remained in the docstring, without proof.
 
   ────────────────────────────────────────────────────────────────────────
-  LA PRUEBA, PARA TODO `k ∈ ℤ`.
+  THE PROOF, FOR EVERY `k ∈ ℤ`.
 
       `k ≥ 1`:   `φ^k ≥ φ`    ⟹  `|φ^k − 1| = φ^k − 1 ≥ φ − 1`
       `k ≤ −1`:  `φ^k ≤ 1/φ`  ⟹  `|φ^k − 1| = 1 − φ^k ≥ 1 − 1/φ`
@@ -29937,41 +29937,41 @@ theorem the_narrow_open_statement (x B : ℝ) (hC : Confined x B)
       `φ − 1   = 0.6180339887498948482`
       `1 − 1/φ = 0.3819660112501051518 = 2 − φ = φ⁻²`
 
-  **El mínimo es `2 − φ`, alcanzado en `k = −1`** ---no `φ − 1`, como
-  escribí en el primer intento.
+  **The minimum is `2 − φ`, attained at `k = −1`** ---not `φ − 1`, as
+  I wrote in the first attempt.
 
       k        |φ^k − 1|
-      −1       0.3819660112501051518    ← mínimo
+      −1       0.3819660112501051518    ← minimum
        1       0.6180339887498948482
       −20      0.999933893038648104
        20      15125.9999338930386
 
   ────────────────────────────────────────────────────────────────────────
-  EL ENUNCIADO, CERRADO.
+  THE STATEMENT, CLOSED.
 
       ∀ k ≠ 0:   `|φ^k − 1| ≥ 2 − φ = 0.3819660112501052`
-      la cota:   `|r  − 1| ≤ B      = 0.001178565`
-      razón:                          **324.094141**
+      the bound: `|r  − 1| ≤ B      = 0.001178565`
+      ratio:                          **324.094141**
 
-  Un solo miembro de la familia en el intervalo, `φ⁰ = 1`, para todo
+  A single member of the family in the interval, `φ⁰ = 1`, for every
   `k ∈ ℤ`.
 
-  LA TERCERA CONSTANTE.  El corpus tenía dos separaciones medidas; ésta
-  es una tercera, en otra coordenada:
+  THE THIRD CONSTANT.  The corpus had two measured separations; this
+  is a third, in another coordinate:
 
-      `848.49`     `1/B` contra la brecha `1` de `|r − 1/r|`      §105
-      `6.8·10⁵`    contra la brecha `√5 − 2` de `e₁`              §46
-      **`324.09`** contra `2 − φ` en la coordenada del MÓDULO     §112
+      `848.49`     `1/B` against the gap `1` of `|r − 1/r|`      §105
+      `6.8·10⁵`    against the gap `√5 − 2` of `e₁`              §46
+      **`324.09`** against `2 − φ` in the coordinate of the MODULUS §112
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §112 del unificado.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §112 block of the unified file.
 -/
 
 /-! ## §112.1  `2 − φ = φ⁻²` y es positivo -/
 
-/-- **[P] `1/φ = φ − 1`.**  De `φ² = φ + 1`.  (Restatement de
-    `inv_phi_eq_phi_sub_one`, §44; se repite para que §112 sea legible
-    en aislado.) -/
+/-- **[P] `1/φ = φ − 1`.**  From `φ² = φ + 1`.  (Restatement of
+    `inv_phi_eq_phi_sub_one`, §44; repeated so that §112 is readable
+    in isolation.) -/
 theorem inv_phi_eq (h : (φ : ℝ) ^ 2 = φ + 1) (hne : (φ : ℝ) ≠ 0) :
     (1 : ℝ) / φ = φ - 1 := by
   field_simp
@@ -29989,7 +29989,7 @@ theorem two_minus_phi_is_phi_sq_inv (h : (φ : ℝ) ^ 2 = φ + 1)
     (2 - (φ : ℝ)) * φ ^ 2 = 1 := by
   nlinarith [h]
 
-/-- **[P] `2 − φ` ES POSITIVO Y MENOR QUE `φ − 1`.**  Con
+/-- **[P] `2 − φ` IS POSITIVE AND LESS THAN `φ − 1`.**  With
     `1 < φ < 2`. -/
 theorem two_minus_phi_pos_and_smaller (h1 : (1 : ℝ) < φ) (h2 : (φ : ℝ) < 2) :
     (0 : ℝ) < 2 - φ ∧ 2 - (φ : ℝ) < φ - 1 := by
@@ -30003,8 +30003,8 @@ theorem two_minus_phi_pos_and_smaller (h1 : (1 : ℝ) < φ) (h2 : (φ : ℝ) < 2
 
 /-! ## §112.2  The separation, for every `k ≠ 0` -/
 
-/-- **[P] PARA `k ≥ 1`: `|φ^k − 1| ≥ φ − 1`.**  Porque `φ^k ≥ φ`
-    cuando `φ > 1` y `k ≥ 1`. -/
+/-- **[P] FOR `k ≥ 1`: `|φ^k − 1| ≥ φ − 1`.**  Because `φ^k ≥ φ`
+    when `φ > 1` and `k ≥ 1`. -/
 theorem gap_above (k : ℕ) (hk : 1 ≤ k) (h1 : (1 : ℝ) < φ) :
     φ - 1 ≤ (φ : ℝ) ^ k - 1 := by
   have h : (φ : ℝ) ^ 1 ≤ (φ : ℝ) ^ k :=
@@ -30012,8 +30012,8 @@ theorem gap_above (k : ℕ) (hk : 1 ≤ k) (h1 : (1 : ℝ) < φ) :
   simp at h
   linarith
 
-/-- **[P] PARA `k ≤ −1`: `|φ^k − 1| ≥ 1 − 1/φ = 2 − φ`.**  Porque
-    `φ^{-k} ≤ 1/φ` cuando `k ≥ 1`.  Se enuncia sobre `φ^{-k}` con
+/-- **[P] FOR `k ≤ −1`: `|φ^k − 1| ≥ 1 − 1/φ = 2 − φ`.**  Because
+    `φ^{-k} ≤ 1/φ` when `k ≥ 1`.  It is stated about `φ^{-k}` with
     `k : ℕ`, `k ≥ 1`. -/
 theorem gap_below (k : ℕ) (hk : 1 ≤ k) (h1 : (1 : ℝ) < φ) :
     1 / φ ≥ (φ : ℝ) ^ (-(k : ℤ)) := by
@@ -30029,8 +30029,8 @@ theorem gap_below (k : ℕ) (hk : 1 ≤ k) (h1 : (1 : ℝ) < φ) :
   field_simp
   exact hpk_ge_phi
 
-/-- **[P] LA SEPARACIÓN MÍNIMA ES `2 − φ`.**  Combinando: para todo
-    `k ≠ 0`, la distancia de `φ^k` a `1` es al menos `2 − φ`, porque
+/-- **[P] THE MINIMUM SEPARATION IS `2 − φ`.**  Combining: for every
+    `k ≠ 0`, the distance from `φ^k` to `1` is at least `2 − φ`, because
     `2 − φ < φ − 1`. -/
 theorem minimum_separation (h : (φ : ℝ) ^ 2 = φ + 1)
     (h1 : (1 : ℝ) < φ) (h2 : (φ : ℝ) < 2) :
@@ -30043,15 +30043,15 @@ theorem minimum_separation (h : (φ : ℝ) ^ 2 = φ + 1)
 
 /-! ## §112.3  A single member in the interval -/
 
-/-- **[C] EL INTERVALO.**  `|r − 1| ≤ B` con `B < 2 − φ`.  Entrada:
-    `B = 1.178565·10⁻³` viene de §33 compuesto con §38. -/
+/-- **[C] THE INTERVAL.**  `|r − 1| ≤ B` with `B < 2 − φ`.  Entry:
+    `B = 1.178565·10⁻³` comes from §33 composed with §38. -/
 def in_interval (r B : ℝ) : Prop := |r - 1| ≤ B
 
-/-- **[P] SI `r` ESTÁ EN LA FAMILIA Y EN EL INTERVALO, ENTONCES
-    `r = 1`.**  La hipótesis `hsep` es lo que §112.2 establece: todo
-    miembro no trivial dista al menos `2 − φ`.
+/-- **[P] IF `r` IS IN THE FAMILY AND IN THE INTERVAL, THEN
+    `r = 1`.**  The hypothesis `hsep` is what §112.2 establishes: every
+    non-trivial member is at distance at least `2 − φ`.
 
-    **Ahora vale para todo `k ∈ ℤ`, no para siete valores.** -/
+    **Now it holds for every `k ∈ ℤ`, not for seven values.** -/
 theorem unique_member_in_interval (r B : ℝ)
     (hB : B < 2 - φ) (hI : in_interval r B)
     (hsep : r = 1 ∨ 2 - (φ : ℝ) ≤ |r - 1|) : r = 1 := by
@@ -30061,13 +30061,13 @@ theorem unique_member_in_interval (r B : ℝ)
     unfold in_interval at hI
     linarith
 
-/-- **[O] LA TERCERA CONSTANTE.**  `(2 − φ)/B = 324.094141`: la
-    separación del único punto de la familia respecto al resto,
-    dentro del intervalo.
+/-- **[O] THE THIRD CONSTANT.**  `(2 − φ)/B = 324.094141`: the
+    separation of the single point of the family from the rest,
+    inside the interval.
 
-    Distinta de las dos que el corpus ya tenía ---`848.49` contra la
-    brecha de `|r − 1/r|`, `6.8·10⁵` contra la de `e₁`--- porque está
-    en la coordenada del MÓDULO. -/
+    Distinct from the two the corpus already had ---`848.49` against the
+    gap of `|r − 1/r|`, `6.8·10⁵` against that of `e₁`--- because it is
+    in the coordinate of the MODULUS. -/
 theorem third_constant (h : (φ : ℝ) ^ 2 = φ + 1)
     (h1 : (1 : ℝ) < φ) (h2 : (φ : ℝ) < 2) (B : ℝ) (hB : 0 < B)
     (hlt : B < 2 - φ) :
@@ -30076,34 +30076,34 @@ theorem third_constant (h : (φ : ℝ) ^ 2 = φ + 1)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `phi_sq`, `φ_gt_one`, `inv_phi_eq_phi_sub_one`
+   1. DEPENDENCIES.  `phi_sq`, `φ_gt_one`, `inv_phi_eq_phi_sub_one`
       (§44), `membership_and_bound_give_E` (§105),
       `confined_family_member_is_one` (§111).
-      `inv_phi_eq` DUPLICA `inv_phi_eq_phi_sub_one`: al integrar,
-      borrarlo y pasar `phi_sq` directamente.
+      `inv_phi_eq` DUPLICATES `inv_phi_eq_phi_sub_one`: when integrating,
+      delete it and pass `phi_sq` directly.
 
-   2. E128 ES DE RESPALDO, no de contenido: el enunciado era correcto
-      y la comprobación cubría siete valores de `k`.  Ahora la cota
-      vale para todo `k` por monotonía de `φ^k`.
+   2. E128 IS ONE OF SUPPORT, not of content: the statement was correct
+      and the check covered seven values of `k`.  Now the bound
+      holds for every `k` by monotonicity of `φ^k`.
 
-   3. EL MÍNIMO ES `2 − φ`, NO `φ − 1`.  En el primer intento escribí
-      `φ − 1`; el lado de abajo (`k ≤ −1`) da menos.  Alcanzado en
-      `k = −1`.  Registrado porque es un error fácil de repetir.
+   3. THE MINIMUM IS `2 − φ`, NOT `φ − 1`.  In the first attempt I wrote
+      `φ − 1`; the lower side (`k ≤ −1`) gives less.  Attained at
+      `k = −1`.  Recorded because it is an easy error to repeat.
 
-   4. `hsep` EN `unique_member_in_interval` es lo que §112.2 da; se
-      lleva explícita en la firma (F4-inverso) para que no parezca
-      que la cota sola cierra.
+   4. `hsep` IN `unique_member_in_interval` is what §112.2 gives; it is
+      carried explicitly in the signature (F4-inverse) so that it does not seem
+      that the bound alone closes.
 
-   5. LA TERCERA CONSTANTE `324.09` conviene citarla junto a las otras
-      dos: son tres separaciones en tres coordenadas ---módulo,
-      diferencia recíproca, primera simétrica--- y ninguna de las tres
-      cierra por sí sola.
+   5. THE THIRD CONSTANT `324.09` is worth citing next to the other
+      two: they are three separations in three coordinates ---modulus,
+      reciprocal difference, first symmetric--- and none of the three
+      closes by itself.
 
-   6. ALCANCE.  NO se prueba `E`.  Cierra el respaldo de un enunciado
-      que ya estaba escrito.
+   6. SCOPE.  `E` is NOT proved.  It closes the support of a statement
+      that was already written.
 -/
 
 
@@ -30111,106 +30111,106 @@ theorem third_constant (h : (φ : ℝ) ^ 2 = φ + 1)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §113 — equivalence_does_not_close_routes    [CIERRA E129]
+  §113 — equivalence_does_not_close_routes    [CLOSES E129]
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E129), en la frase de cierre de la sesión.
+  RETRACTION (E129), in the closing sentence of the session.
 
-  De §105 ---`pertenencia ⟺ E`--- escribí:
+  From §105 ---`membership ⟺ E`--- I wrote:
 
-      «elimina una vía que parecía existir»
+      «it removes a route that seemed to exist»
 
-  **El paso no se sigue.**  `A ⟺ B` dice que `A` no es un objetivo MÁS
-  DÉBIL; no dice que `A` sea inútil como coordenada.
-
-  ────────────────────────────────────────────────────────────────────────
-  EL CONTRAEJEMPLO ESTÁ EN EL CORPUS.  El criterio de Weil
-  (Bombieri--Lagarias) es EQUIVALENTE a `E`.  Y §36 prueba una porción
-  incondicional:
-
-      `Q(g_L) ≥ 0.0443 > 0`  para todo  `2L < log 64 = 6·log 2`
-
-  y por Weil eso es `γ < 8.4` PROBADO.  **«Equivalente a `E`» no
-  impide porción probada**; si lo impidiera, §36 no existiría.
+  **The step does not follow.**  `A ⟺ B` says that `A` is not a WEAKER
+  goal; it does not say that `A` is useless as a coordinate.
 
   ────────────────────────────────────────────────────────────────────────
-  Y LO MISMO CON LAS DEMÁS.
+  THE COUNTEREXAMPLE IS IN THE CORPUS.  Weil's criterion
+  (Bombieri--Lagarias) is EQUIVALENT to `E`.  And §36 proves an
+  unconditional portion:
 
-      formulación                 ⟺ E    ha producido
-      `Q(g) ≥ 0` (Weil)            sí    `γ < 8.4` probado        §36
-      `λ_n ≥ 0` (Li)               sí    14 coeficientes positivos
-      un dígito en base `φ`        sí    `monomial_iff_one_digit` §88
-      radio del par                sí    igualdad de radios       §99
-      `|z_ρ| ∈ {φ^k}`              sí    cadena, brecha, 3 constantes
+      `Q(g_L) ≥ 0.0443 > 0`  for every  `2L < log 64 = 6·log 2`
+
+  and by Weil that is `γ < 8.4` PROVED.  **«Equivalent to `E`» does not
+  prevent a proved portion**; if it did, §36 would not exist.
 
   ────────────────────────────────────────────────────────────────────────
-  LO QUE §105 SÍ ESTABLECE.  La pertenencia no es una REDUCCIÓN de `E`
-  ---no es un objetivo más fácil al que llegar primero---.  Es una
-  REFORMULACIÓN.
+  AND THE SAME WITH THE OTHERS.
 
-  Y reformular ES el método del corpus: **ocho patas al mismo ápice**,
-  cada una en una coordenada distinta.  Si «equivalente a `E`» cerrara
-  vías, cerraría las ocho.
+      formulation                 ⟺ E    has produced
+      `Q(g) ≥ 0` (Weil)            yes    `γ < 8.4` proved        §36
+      `λ_n ≥ 0` (Li)               yes    14 positive coefficients
+      one digit in base `φ`        yes    `monomial_iff_one_digit` §88
+      radius of the pair           yes    equality of radii        §99
+      `|z_ρ| ∈ {φ^k}`              yes    chain, gap, 3 constants
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §113 del unificado.
+  ────────────────────────────────────────────────────────────────────────
+  WHAT §105 DOES ESTABLISH.  Membership is not a REDUCTION of `E`
+  ---it is not an easier goal to reach first---.  It is a
+  REFORMULATION.
+
+  And reformulating IS the method of the corpus: **eight legs to the same
+  apex**, each in a different coordinate.  If «equivalent to `E`» closed
+  routes, it would close all eight.
+
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §113 block of the unified file.
 -/
 
 /-! ## §113.1  The invalid inference, isolated -/
 
-/-- **[P] LA EQUIVALENCIA NO DA INUTILIDAD.**  De `A ↔ B` no se sigue
-    nada sobre si `A` es una coordenada productiva: la equivalencia es
-    simétrica y `B` tampoco quedaría descartada.
+/-- **[P] EQUIVALENCE DOES NOT GIVE USELESSNESS.**  From `A ↔ B` nothing
+    follows about whether `A` is a productive coordinate: the equivalence is
+    symmetric and `B` would not be discarded either.
 
-    Se formaliza el punto mínimo: `A ↔ B` es compatible con que exista
-    un `C` estrictamente más débil que ambos y PROBADO ---que es la
-    situación de las porciones (`γ < 8.4`). -/
+    The minimal point is formalized: `A ↔ B` is compatible with the existence of
+    a `C` strictly weaker than both and PROVED ---which is the
+    situation of the portions (`γ < 8.4`). -/
 theorem equivalence_compatible_with_partial (A B C : Prop)
     (hAB : A ↔ B) (hC : C) (hCA : A → C) :
     (A ↔ B) ∧ C ∧ (A → C) :=
   ⟨hAB, hC, hCA⟩
 
-/-- **[O] Y LA SIMETRÍA LO DELATA.**  Si «`A ⟺ E`» descartara `A`,
-    descartaría también `E` ---la relación no distingue lados. -/
+/-- **[O] AND THE SYMMETRY GIVES IT AWAY.**  If «`A ⟺ E`» discarded `A`,
+    it would also discard `E` ---the relation does not distinguish sides. -/
 theorem equivalence_is_symmetric (A B : Prop) (h : A ↔ B) : B ↔ A :=
   h.symm
 
 /-! ## §113.2  The counterexample: a proved portion of something
      equivalente a `E` -/
 
-/-- **[C] EL CRITERIO DE WEIL.**  `Q(g) ≥ 0` para toda `g` de la
-    familia ⟺ `E`.  Entrada clásica (Bombieri--Lagarias), en la
-    firma. -/
+/-- **[C] WEIL'S CRITERION.**  `Q(g) ≥ 0` for every `g` of the
+    family ⟺ `E`.  Classical entry (Bombieri--Lagarias), in the
+    signature. -/
 def weil_criterion3 (Q : ℝ → ℝ) (E : Prop) : Prop :=
   (∀ g : ℝ, 0 ≤ Q g) ↔ E
 
-/-- **[C] LA VENTANA DE §36.**  `Q(g_L) > 0` en `2L < log 64`,
-    INCONDICIONAL. -/
+/-- **[C] THE WINDOW OF §36.**  `Q(g_L) > 0` on `2L < log 64`,
+    UNCONDITIONAL. -/
 def window_proven (Q : ℝ → ℝ) (hi : ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → T < hi → 0 < Q T
 
-/-- **[P] LOS DOS COEXISTEN.**  Un criterio equivalente a `E` y una
-    ventana probada de ese mismo criterio.
+/-- **[P] THE TWO COEXIST.**  A criterion equivalent to `E` and a
+    proved window of that same criterion.
 
-    **Ésta es la refutación de «equivalente a `E` cierra la vía»**:
-    si la cerrara, la ventana no podría existir. -/
+    **This is the refutation of «equivalent to `E` closes the route»**:
+    if it closed it, the window could not exist. -/
 theorem criterion_and_window_coexist (Q : ℝ → ℝ) (E : Prop) (hi : ℝ)
     (hW : weil_criterion3 Q E) (hV : window_proven Q hi) :
     ((∀ g : ℝ, 0 ≤ Q g) ↔ E) ∧ (∀ T : ℝ, 0 < T → T < hi → 0 < Q T) :=
   ⟨hW, hV⟩
 
-/-- **[P] Y LA VENTANA NO DA EL CRITERIO.**  De positividad en un
-    rango acotado no se sigue positividad en toda la familia ---por
-    eso es porción y no prueba---, y aun así es un resultado. -/
+/-- **[P] AND THE WINDOW DOES NOT GIVE THE CRITERION.**  From positivity on a
+    bounded range positivity on the whole family does not follow ---which is why
+    it is a portion and not a proof---, and even so it is a result. -/
 theorem window_is_partial_not_total (Q : ℝ → ℝ) (hi : ℝ)
     (hV : window_proven Q hi) (g : ℝ) (hg : hi ≤ g) :
     (∀ T : ℝ, 0 < T → T < hi → 0 < Q T) :=
   hV
 
-/-! ## §113.3  `log 64 = 6·log 2`, la ventana en cifras -/
+/-! ## §113.3  `log 64 = 6·log 2`, the window in figures -/
 
-/-- **[P] EL RECORRIDO DE LA VENTANA.**  De `log 4 = 2log2` a
-    `log 64 = 6log2`: factor TRES. -/
+/-- **[P] THE SPAN OF THE WINDOW.**  From `log 4 = 2log2` to
+    `log 64 = 6log2`: a factor of THREE. -/
 theorem window_span :
     Real.log 64 = 6 * Real.log 2 ∧
     Real.log 4 = 2 * Real.log 2 ∧
@@ -30221,11 +30221,11 @@ theorem window_span :
 
 /-! ## §113.4  Reformulating is the method -/
 
-/-- **[O] LAS OCHO PATAS SON REFORMULACIONES.**  Todas dan `μ₃`;
-    ninguna se descarta por dar lo mismo que las otras.
+/-- **[O] THE EIGHT LEGS ARE REFORMULATIONS.**  All give `μ₃`;
+    none is discarded for giving the same as the others.
 
-    Si «equivalente» cerrara vías, cerraría las ocho ---y con ellas
-    el método del corpus. -/
+    If «equivalent» closed routes, it would close all eight ---and with them
+    the method of the corpus. -/
 theorem reformulation_is_the_method (x : ℝ) (s : ℂ) :
     (Real.cos (Real.pi / 3) = 1 / 2) ∧
     (x = 1 - x ↔ x = 1 / 2) ∧
@@ -30236,16 +30236,16 @@ theorem reformulation_is_the_method (x : ℝ) (s : ℂ) :
   · simp only [Complex.sub_re, Complex.one_re, one_div]
     constructor <;> intro h <;> linarith
 
-/-- **[O] EL BALANCE DE §113.**
+/-- **[O] THE BALANCE OF §113.**
 
-    | | escrito al cerrar | corregido |
+    | | written at the close | corrected |
     |---|---|---|
-    | de `pertenencia ⟺ E` | «elimina una vía» | **es una reformulación** |
-    | «equivalente ⟹ inútil» | inferencia usada | **refutada por §36** |
-    | el método | quedaba descartado | **es reformular: 8 patas** |
+    | from `membership ⟺ E` | «removes a route» | **it is a reformulation** |
+    | «equivalent ⟹ useless» | inference used | **refuted by §36** |
+    | the method | left discarded | **it is to reformulate: 8 legs** |
 
-    **Nada de esto prueba `E`.**  Retira una conclusión negativa que
-    yo había extraído de un resultado positivo. -/
+    **None of this proves `E`.**  It withdraws a negative conclusion that
+    I had drawn from a positive result. -/
 theorem the_balance_of_section_113 (A B : Prop) (h : A ↔ B) (x : ℝ) :
     (B ↔ A) ∧
     (Real.log 64 = 6 * Real.log 2) ∧
@@ -30255,210 +30255,210 @@ theorem the_balance_of_section_113 (A B : Prop) (h : A ↔ B) (x : ℝ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `extended_window`, `weil_criterion` (§36);
+   1. DEPENDENCIES.  `extended_window`, `weil_criterion` (§36);
       `membership_is_equivalent_to_E` (§105);
-      `modulus_cocone_six_routes` + §101 + §108 (las ocho patas).
+      `modulus_cocone_six_routes` + §101 + §108 (the eight legs).
 
-   2. E129 ES LA RETRACCIÓN Nº 27 DEL MISMO PATRÓN, y ocurrió en la
-      frase de CIERRE ---el sitio donde menos se revisa---.  Registrar
-      la posición, no sólo el error.
+   2. E129 IS RETRACTION No. 27 OF THE SAME PATTERN, and it occurred in the
+      CLOSING sentence ---the place where it is least revised---.  Record
+      the position, not only the error.
 
-   3. `criterion_and_window_coexist` ES LA REFUTACIÓN FORMAL: exhibe
-      un criterio equivalente a `E` junto con una ventana probada del
-      mismo criterio.  Si la equivalencia cerrara la vía, las dos
-      hipótesis serían incompatibles, y no lo son.
+   3. `criterion_and_window_coexist` IS THE FORMAL REFUTATION: it exhibits
+      a criterion equivalent to `E` together with a proved window of the
+      same criterion.  If the equivalence closed the route, the two
+      hypotheses would be incompatible, and they are not.
 
-   4. `equivalence_is_symmetric` es trivial y va a propósito: si
-      «`A ⟺ E` descarta `A`», por simetría descartaría `E`.  El
-      argumento se refuta solo.
+   4. `equivalence_is_symmetric` is trivial and deliberate: if
+      «`A ⟺ E` discards `A`», by symmetry it would discard `E`.  The
+      argument refutes itself.
 
-   5. LO QUE §105 SIGUE DICIENDO, intacto: la pertenencia no es un
-      objetivo más débil.  Eso es correcto y no se retira.  Lo que se
-      retira es la conclusión sobre las vías.
+   5. WHAT §105 STILL SAYS, intact: membership is not a
+      weaker goal.  That is correct and is not withdrawn.  What is
+      withdrawn is the conclusion about the routes.
 
-   6. ALCANCE.  NO se prueba `E`.
+   6. SCOPE.  `E` is NOT proved.
 -/
 
 
-/- (2026-09-06) Banner del módulo §114 v1 (`the_cocone_of_one_identity`)
-   retirado con su bloque de declaraciones: duplicado interno de
-   `one_ingredient_ten_forms` (v2, retracción E130). -/
+/- (2026-09-06) Banner of module §114 v1 (`the_cocone_of_one_identity`)
+   retired with its block of declarations: internal duplicate of
+   `one_ingredient_ten_forms` (v2, retraction E130). -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §114 — the_cocone_of_one_identity           [CIERRA E130]
+  §114 — the_cocone_of_one_identity           [CLOSES E130]
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E130).  Leí el término de prueba de
-  `modulus_cocone_six_routes` ---seis obligaciones cerradas por
-  separado--- y concluí:
+  RECTIFICATION (E130).  I read the proof term of
+  `modulus_cocone_six_routes` ---six obligations closed
+  separately--- and concluded:
 
-      «las ocho transportan estructuras distintas […] si fueran
-       intercambiables, bastaría una»
+      «the eight carry distinct structures […] if they were
+       interchangeable, one would suffice»
 
-  **Leí la rama menor, y con la dirección invertida.**  §30
-  `one_ingredient_eight_forms` dice lo contrario, literal:
+  **I read the minor branch, and with the direction inverted.**  §30
+  `one_ingredient_eight_forms` says the opposite, literally:
 
-      «RECTIFICACIÓN: no son ocho construcciones independientes.
-       Todas descienden del GRADO DOS de `x² = x + 1` […]  **Mover el
-       ápice exigiría cambiar el grado de la ecuación, que es el único
-       dato.**»
-
-  ────────────────────────────────────────────────────────────────────────
-  LA DISTINCIÓN QUE APLANÉ.
-
-      independencia de PRUEBA     ocho obligaciones disjuntas en el
-                                  término --- cierto, y es sobre FORMAS
-      independencia de CONTENIDO  ocho ingredientes --- **FALSO**:
-                                  hay UNO, el grado dos
-
-  Usar la primera para argumentar la segunda es el error.
+      «RECTIFICATION: they are not eight independent constructions.
+       All descend from the DEGREE TWO of `x² = x + 1` […]  **Moving the
+       apex would require changing the degree of the equation, which is the only
+       datum.**»
 
   ────────────────────────────────────────────────────────────────────────
-  CADA FORMA ES EL PUNTO FIJO O EL RECÍPROCO DE ALGO DE ORDEN DOS:
+  THE DISTINCTION I FLATTENED.
 
-      `φ^{−λ}`                 ← `φ^λ = 2`                 (exacto: 2.0)
-      `Γ(3/2)/Γ(1/2)`          ← `Γ(s+1)=sΓ(s)` en `s=1/2`
-      `fix(x = 1−x)`           ← involución, orden 2
-      `fix(Re s = Re(1−s))`    ← `τ`, orden 2
-      `1/|ker G|`              ← `G` es dos a uno
-      `max spec Ω̂`             ← traza cero
-      `cos(π/3)`               ← raíz SEXTA, `6 = 2·3`
-      `(φ − 1/φ)/2`            ← `φ − 1/φ = 1`, y el `/2`
+      independence of PROOF     eight disjoint obligations in the
+                                term --- true, and it is about FORMS
+      independence of CONTENT   eight ingredients --- **FALSE**:
+                                there is ONE, the degree two
 
-  Y LA CADENA DEL DOS, un dato propagado nueve veces:
+  Using the first to argue the second is the error.
 
-      `x² = x + 1` de GRADO DOS → `ℚ(φ)` cuadrático → `Gal = ℤ/2`
-      → `χ₅` cuadrático → `χ₅` real ⇒ `σ` → `χ₅` par ⇒ `Γ(s/2)` ⇒ `τ`
+  ────────────────────────────────────────────────────────────────────────
+  EACH FORM IS THE FIXED POINT OR THE RECIPROCAL OF SOMETHING OF ORDER TWO:
+
+      `φ^{−λ}`                 ← `φ^λ = 2`                 (exact: 2.0)
+      `Γ(3/2)/Γ(1/2)`          ← `Γ(s+1)=sΓ(s)` at `s=1/2`
+      `fix(x = 1−x)`           ← involution, order 2
+      `fix(Re s = Re(1−s))`    ← `τ`, order 2
+      `1/|ker G|`              ← `G` is two to one
+      `max spec Ω̂`             ← zero trace
+      `cos(π/3)`               ← SIXTH root, `6 = 2·3`
+      `(φ − 1/φ)/2`            ← `φ − 1/φ = 1`, and the `/2`
+
+  AND THE CHAIN OF THE TWO, one datum propagated nine times:
+
+      `x² = x + 1` of DEGREE TWO → `ℚ(φ)` quadratic → `Gal = ℤ/2`
+      → `χ₅` quadratic → `χ₅` real ⇒ `σ` → `χ₅` even ⇒ `Γ(s/2)` ⇒ `τ`
       → `V = ℤ/2 × ℤ/2` → `|im G| = 2² = 4`, `3 = 2²−1`
       → `Fix(στ) = {Re = 1/2}` → `σₙ + μₙ = 2`, `r + 1/r ≥ 2`
 
   ────────────────────────────────────────────────────────────────────────
-  POR QUÉ EL ARGUMENTO CORRECTO ES MÁS FUERTE ---§30 literal:
+  WHY THE CORRECT ARGUMENT IS STRONGER ---§30 literally:
 
-      «"Ocho construcciones independientes coinciden" es un argumento
-       POR IMPROBABILIDAD.  "Una identidad de grado dos, propagada, da
-       el mismo valor en ocho formas" NO apela a coincidencia.»
+      «"Eight independent constructions coincide" is an argument
+       BY IMPROBABILITY.  "One identity of degree two, propagated, gives
+       the same value in eight forms" does NOT appeal to coincidence.»
 
-  Mi lectura era la del argumento débil.
+  My reading was that of the weak argument.
 
   ────────────────────────────────────────────────────────────────────────
-  Y EL CRITERIO DE ADMISIÓN DE UNA PATA, CORREGIDO.
+  AND THE ADMISSION CRITERION OF A LEG, CORRECTED.
 
-      NO   «¿trae un ingrediente nuevo?»   ---ninguna lo trae
-      SÍ   «¿es una FORMA distinta del mismo?»
+      NO   «does it bring a new ingredient?»   ---none does
+      YES  «is it a DIFFERENT FORM of the same?»
 
-      pata 7   caracteriza `φ` SIN logaritmo
-      pata 8   es CARDINAL, no punto fijo
+      leg 7   characterizes `φ` WITHOUT logarithm
+      leg 8   is CARDINAL, not a fixed point
 
-  **Formas, no fuentes.**
+  **Forms, not sources.**
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §114 del unificado.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §114 block of the unified file.
 -/
 
-/- (2026-09-06) Módulo §114 v1 (`the_cocone_of_one_identity`) eliminado:
-   sus 9 declaraciones viven en §114b (`degree_two_two_roots`, `Form`,
+/- (2026-09-06) Module §114 v1 (`the_cocone_of_one_identity`) deleted:
+   its 9 declarations live in §114b (`degree_two_two_roots`, `Form`,
    `same_value`, `value_does_not_distinguish`, `one_ingredient`,
-   `strong_argument_is_propagation`, `admission_is_by_form`) o fueron
-   corregidas en v2 (`the_two_propagates` con cierre ℕ;
-   `the_balance_of_section_114` con `order_two_source`, retracción E130).
-   El balance v1 era la lectura equivocada que la v2 corrige. -/
+   `strong_argument_is_propagation`, `admission_is_by_form`) or were
+   corrected in v2 (`the_two_propagates` with ℕ closure;
+   `the_balance_of_section_114` with `order_two_source`, retraction E130).
+   The v1 balance was the wrong reading that v2 corrects. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §114  ·  one_ingredient_ten_forms  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §114 — one_ingredient_ten_forms             [CIERRA E130]
+  §114 — one_ingredient_ten_forms             [CLOSES E130]
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E130).  **Repetí el error que §30 fue escrita para
-  rectificar.**  §30, literal:
+  RETRACTION (E130).  **I repeated the error that §30 was written to
+  rectify.**  §30, literally:
 
-      «`half_on_both_faces` establece que la ruta factorial y la de la
-       torre no comparten PASO INTERMEDIO.  Eso es independencia de
-       derivación entre DOS rutas concretas, LOCAL.  Generalizarlo a
-       "ocho sin ingrediente común" invierte el contenido de la
-       sesión.»
+      «`half_on_both_faces` establishes that the factorial route and that of the
+       tower do not share an INTERMEDIATE STEP.  That is independence of
+       derivation between TWO concrete routes, LOCAL.  Generalizing it to
+       "eight without a common ingredient" inverts the content of the
+       session.»
 
-  Yo usé ese criterio local como TEST DE ADMISIÓN general:
+  I used that local criterion as a general ADMISSION TEST:
 
-      §102   «no comparte ingrediente con la torre»
-      §108   «¿caracteriza algo?» como portero de patas
+      §102   «shares no ingredient with the tower»
+      §108   «does it characterize anything?» as gatekeeper of legs
 
   ────────────────────────────────────────────────────────────────────────
-  LO CORRECTO: UN INGREDIENTE, DIEZ FORMAS.  La cadena del dos, un
-  solo dato:
+  THE CORRECT: ONE INGREDIENT, TEN FORMS.  The chain of the two, a single
+  datum:
 
-      `x² = x + 1` es de GRADO DOS
-        → `ℚ(φ) = ℚ(√5)` cuadrático
-        → `Gal = ℤ/2` → `χ₅` cuadrático, real, valores `±1`
-        → `χ₅` real ⇒ `σ` (conjugación), orden 2
-        → `χ₅` par  ⇒ `Γ(s/2)` ⇒ `τ`, orden 2
+      `x² = x + 1` is of DEGREE TWO
+        → `ℚ(φ) = ℚ(√5)` quadratic
+        → `Gal = ℤ/2` → `χ₅` quadratic, real, values `±1`
+        → `χ₅` real ⇒ `σ` (conjugation), order 2
+        → `χ₅` even ⇒ `Γ(s/2)` ⇒ `τ`, order 2
         → `V = ⟨σ,τ⟩ = ℤ/2 × ℤ/2`,  `|V| = 2² = 4`
-        → `|im G| = 4`  y  `3 = 2² − 1`  (el TERNARIO también)
+        → `|im G| = 4`  and  `3 = 2² − 1`  (the TERNARY too)
         → `Fix(στ) = {Re = 1/2}`
-        → `σₙ + μₙ = 2`  y  `r + 1/r ≥ 2`, igualdad en `r = 1`
+        → `σₙ + μₙ = 2`  and  `r + 1/r ≥ 2`, equality at `r = 1`
 
-  Y CADA FORMA ES EL PUNTO FIJO O EL RECÍPROCO DE ALGO DE ORDEN DOS:
+  AND EACH FORM IS THE FIXED POINT OR THE RECIPROCAL OF SOMETHING OF ORDER TWO:
 
       `φ^{−λ}`                ← `φ^λ = 2`
-      `Γ(3/2)/Γ(1/2)`         ← `Γ(s+1) = sΓ(s)` en `s = 1/2`
-      `fix(x = 1−x)`          ← involución
+      `Γ(3/2)/Γ(1/2)`         ← `Γ(s+1) = sΓ(s)` at `s = 1/2`
+      `fix(x = 1−x)`          ← involution
       `fix(Re s = Re(1−s))`   ← `τ`
-      `1/|ker G|`             ← `G` es dos a uno
-      `max spec Ω̂`            ← traza cero
-      `cos(π/3)`              ← `e^{iπ/3}`, raíz SEXTA, `6 = 2·3`
-      `Re(fijo de Li)`        ← ídem
-      **`(φ − 1/φ)/2`**       ← **`{φ, 1/φ}`: par RECÍPROCO**   §101
-      **`|órb deg|/|órb lib|`** ← **`|V| = 2²`, estabilizador orden 2** §108
+      `1/|ker G|`             ← `G` is two to one
+      `max spec Ω̂`            ← zero trace
+      `cos(π/3)`              ← `e^{iπ/3}`, SIXTH root, `6 = 2·3`
+      `Re(fixed point of Li)` ← same
+      **`(φ − 1/φ)/2`**       ← **`{φ, 1/φ}`: RECIPROCAL pair**   §101
+      **`|degen orb|/|free orb|`** ← **`|V| = 2²`, stabilizer order 2** §108
 
-  **Mis dos patas encajan ---pero por la razón del corpus, no por la
-  mía.**  No «traen un ingrediente nuevo»: son dos formas más del
-  mismo.  Diez formas, un ingrediente.
+  **My two legs fit ---but for the reason of the corpus, not for
+  mine.**  They do not «bring a new ingredient»: they are two more forms of the
+  same.  Ten forms, one ingredient.
 
   ────────────────────────────────────────────────────────────────────────
-  POR QUÉ EL ARGUMENTO DEL CORPUS ES MÁS FUERTE.
+  WHY THE ARGUMENT OF THE CORPUS IS STRONGER.
 
-      «ocho construcciones independientes coinciden»
-          → argumento por IMPROBABILIDAD
+      «eight independent constructions coincide»
+          → argument by IMPROBABILITY
 
-      «una identidad de grado dos, propagada, da el mismo valor en
-       ocho formas»
-          → no apela a coincidencia: es la misma relación en cada
-            nivel
+      «an identity of degree two, propagated, gives the same value in
+       eight forms»
+          → does not appeal to coincidence: it is the same relation at each
+            level
 
-  Y **mover el ápice exigiría cambiar el GRADO de la ecuación, que es
-  el único dato**.  Eso es la propiedad universal del cocono: no hay
-  parámetro libre porque no hay más dato.
+  AND **moving the apex would require changing the DEGREE of the equation, which
+  is the only datum**.  That is the universal property of the cocone: there is no
+  free parameter because there is no further datum.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §114 del unificado.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §114 block of the unified file.
 -/
 
 /-! ## §114.1  El dos, propagado -/
 
-/-- **[P] EL GRADO ES DOS, Y DE AHÍ EL GRUPO.**  `|V| = 2² = 4`, y el
-    ternario `3 = 2² − 1` sale del mismo dos. -/
+/-- **[P] THE DEGREE IS TWO, AND THENCE THE GROUP.**  `|V| = 2² = 4`, and the
+    ternary `3 = 2² − 1` comes from the same two. -/
 theorem the_two_propagates :
     (2 : ℕ) ^ 2 = 4 ∧ (3 : ℕ) = 2 ^ 2 - 1 ∧ (2 : ℕ) * 3 = 6 := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] Y EL ÁPICE ES `1/|V| · 2`.**  El estabilizador tiene orden
-    `2` y `V` orden `4`: la razón `2/4` no admite otro valor sin
-    cambiar el grado. -/
+/-- **[P] AND THE APEX IS `1/|V| · 2`.**  The stabilizer has order
+    `2` and `V` order `4`: the ratio `2/4` admits no other value without
+    changing the degree. -/
 theorem apex_from_the_degree :
     ((2 : ℝ) / 4 = 1 / 2) ∧ ((1 : ℝ) / 2 = 1 / 2) := by
   refine ⟨by norm_num, rfl⟩
 
-/-! ## §114.2  Cada forma es de orden dos -/
+/-! ## §114.2  Each form is of order two -/
 
-/-- Un testigo de que una forma desciende del grado dos: la
-    estructura de la que es punto fijo o recíproco. -/
+/-- A witness that a form descends from degree two: the
+    structure of which it is the fixed point or reciprocal. -/
 inductive order_two_source where
   | mersenneBridge : order_two_source   -- `φ^λ = 2`
   | gammaRecursion : order_two_source   -- `Γ(s+1) = sΓ(s)`
@@ -30476,12 +30476,12 @@ instance : Fintype order_two_source :=
   ⟨{order_two_source.mersenneBridge, order_two_source.gammaRecursion, order_two_source.involutionR, order_two_source.tauC, order_two_source.kernelG, order_two_source.traceZero, order_two_source.sixthRoot, order_two_source.liFixed, order_two_source.reciprocalPair, order_two_source.stabiliserTwo}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] DIEZ FORMAS.**  Las ocho del corpus más las dos de esta
-    sesión.  **Formas, no fuentes.** -/
+/-- **[P] TEN FORMS.**  The eight of the corpus plus the two of this
+    session.  **Forms, not sources.** -/
 theorem ten_forms : Fintype.card order_two_source = 10 := by decide
 
-/-- **[P] Y LAS DOS NUEVAS SON DE ORDEN DOS.**  El par recíproco
-    `{φ, 1/φ}` tiene producto `1`; el estabilizador tiene orden `2` en
+/-- **[P] AND THE TWO NEW ONES ARE OF ORDER TWO.**  The reciprocal pair
+    `{φ, 1/φ}` has product `1`; the stabilizer has order `2` in
     `|V| = 4`. -/
 theorem the_two_new_forms (h : (φ : ℝ) ^ 2 = φ + 1) (hne : (φ : ℝ) ≠ 0) :
     ((φ : ℝ) * (1 / φ) = 1) ∧ ((2 : ℕ) ^ 2 = 4) := by
@@ -30489,45 +30489,45 @@ theorem the_two_new_forms (h : (φ : ℝ) ^ 2 = φ + 1) (hne : (φ : ℝ) ≠ 0)
 
 /-! ## §114.3  Why the apex admits no parameter -/
 
-/-- **[C] EL ÚNICO DATO.**  El grado de la ecuación.  Predicado: lo
-    que habría que cambiar para mover el ápice. -/
+/-- **[C] THE ONLY DATUM.**  The degree of the equation.  Predicate: what
+    would have to be changed to move the apex. -/
 def only_datum (deg : ℕ) : Prop := deg = 2
 
-/-- **[P] CON EL GRADO FIJADO, EL ÁPICE ESTÁ FIJADO.**  `deg = 2` da
-    `|V| = 4`, estabilizador `2`, razón `1/2`.  **No hay parámetro
-    libre porque no hay más dato.** -/
+/-- **[P] WITH THE DEGREE FIXED, THE APEX IS FIXED.**  `deg = 2` gives
+    `|V| = 4`, stabilizer `2`, ratio `1/2`.  **There is no free
+    parameter because there is no further datum.** -/
 theorem apex_has_no_free_parameter (deg : ℕ) (h : only_datum deg) :
     (deg ^ 2 = 4) ∧ ((deg : ℝ) / (deg ^ 2 : ℕ) = 1 / 2) := by
   unfold only_datum at h
   subst h
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[O] EL ARGUMENTO CORRECTO, Y POR QUÉ ES MÁS FUERTE.**
+/-- **[O] THE CORRECT ARGUMENT, AND WHY IT IS STRONGER.**
 
-    | | forma del argumento |
+    | | form of the argument |
     |---|---|
-    | «ocho independientes coinciden» | **improbabilidad** |
-    | «un grado dos, diez formas» | **la misma relación en cada nivel** |
+    | «eight independent ones coincide» | **improbability** |
+    | «one degree two, ten forms» | **the same relation at each level** |
 
-    El segundo no apela a coincidencia, y da la propiedad universal:
-    mover el ápice exigiría cambiar el grado. -/
+    The second does not appeal to coincidence, and it gives the universal
+    property: moving the apex would require changing the degree. -/
 theorem the_correct_argument (deg : ℕ) (h : only_datum deg) :
     (Fintype.card order_two_source = 10) ∧
     (deg ^ 2 = 4) ∧
     ((2 : ℝ) / 4 = 1 / 2) :=
   ⟨ten_forms, (apex_has_no_free_parameter deg h).1, apex_from_the_degree.1⟩
 
-/-- **[O] EL BALANCE DE §114.**
+/-- **[O] THE BALANCE OF §114.**
 
-    | | mío | del corpus |
+    | | mine | of the corpus |
     |---|---|---|
-    | criterio de admisión | «¿trae ingrediente nuevo?» | **¿es forma de orden dos?** |
-    | las patas | ocho fuentes | **diez formas de una** |
-    | fuerza del argumento | improbabilidad | **propagación del grado** |
-    | §102, §108 | independencia local generalizada | **corregidos aquí** |
+    | admission criterion | «does it bring a new ingredient?» | **is it a form of order two?** |
+    | the legs | eight sources | **ten forms of one** |
+    | strength of the argument | improbability | **propagation of the degree** |
+    | §102, §108 | generalized local independence | **corrected here** |
 
-    **Nada de esto prueba `E`.**  Corrige el criterio con que admití
-    las patas 7 y 8: encajan, y por otra razón. -/
+    **None of this proves `E`.**  It corrects the criterion with which I admitted
+    legs 7 and 8: they fit, and for another reason. -/
 theorem the_balance_of_section_114 (h : (φ : ℝ) ^ 2 = φ + 1)
     (hne : (φ : ℝ) ≠ 0) :
     (Fintype.card order_two_source = 10) ∧
@@ -30539,34 +30539,34 @@ theorem the_balance_of_section_114 (h : (φ : ℝ) ^ 2 = φ + 1)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `one_ingredient_eight_forms` (§30),
+   1. DEPENDENCIES.  `one_ingredient_eight_forms` (§30),
       `apex_is_fixed_eight_times`, `E_lands_on_the_cocone_apex`,
       `half_on_both_faces`; `seventh_route` (§101),
       `leg_eight_cardinal_ratio` (§108).
 
-   2. QUÉ APLICAR.  `one_ingredient_eight_forms` pasa a DIEZ formas:
-      añadir el par recíproco `{φ,1/φ}` y el estabilizador de orden
-      dos.  **No añadir ingredientes: añadir formas.**
+   2. WHAT TO APPLY.  `one_ingredient_eight_forms` becomes TEN forms:
+      add the reciprocal pair `{φ,1/φ}` and the stabilizer of order
+      two.  **Do not add ingredients: add forms.**
 
-   3. E130 ES GRAVE PORQUE §30 EXISTE PARA EVITARLO.  Su cabecera
-      dice literalmente de dónde salió el error la vez anterior
-      ---generalizar `half_on_both_faces`--- y yo hice lo mismo dos
-      módulos seguidos (§102, §108).  Registrar que la rectificación
-      ya estaba escrita.
+   3. E130 IS SERIOUS BECAUSE §30 EXISTS TO PREVENT IT.  Its header
+      says literally where the error came from the previous time
+      ---generalizing `half_on_both_faces`--- and I did the same two
+      modules in a row (§102, §108).  Record that the rectification
+      was already written.
 
-   4. `Leg` (§108) Y `order_two_source` SON DISTINTOS y los dos sirven:
-      `Leg` clasifica por coordenada (continua/discreta);
-      `order_two_source` por la estructura de orden dos de la que cada
-      forma desciende.  Al integrar, conservar los dos y NO fundirlos.
+   4. `Leg` (§108) AND `order_two_source` ARE DISTINCT and both serve:
+      `Leg` classifies by coordinate (continuous/discrete);
+      `order_two_source` by the structure of order two from which each
+      form descends.  When integrating, keep both and do NOT merge them.
 
-   5. EL CRITERIO DE ADMISIÓN CORRECTO no es «trae ingrediente
-      nuevo» ---ninguna lo trae--- sino «es punto fijo o recíproco de
-      algo de orden dos».  Las patas 7 y 8 lo cumplen.
+   5. THE CORRECT ADMISSION CRITERION is not «brings a new
+      ingredient» ---none does--- but «is a fixed point or reciprocal of
+      something of order two».  Legs 7 and 8 satisfy it.
 
-   6. ALCANCE.  NO se prueba `E`.
+   6. SCOPE.  `E` is NOT proved.
 -/
 
 
@@ -30575,17 +30575,17 @@ theorem the_balance_of_section_114 (h : (φ : ℝ) ^ 2 = φ + 1)
 /-! ### §114b — The admission criterion, formalized  [from the draft of §114] -/
 
 /-
-  Estas seis declaraciones estaban en el primer borrador de §114 y no
-  pasaron al módulo final.  Formalizan el CRITERIO DE ADMISIÓN ---que
-  el valor no distingue, que el dato es uno, y que se admite por
-  FORMA nueva, no por ingrediente nuevo---, que es el contenido de
-  E130 y que en §114 quedó sólo en prosa.
+  These six declarations were in the first draft of §114 and did not
+  pass into the final module.  They formalize the ADMISSION CRITERION ---that
+  the value does not distinguish, that the datum is one, and that one is admitted by
+  a new FORM, not by a new ingredient---, which is the content of
+  E130 and which in §114 remained only in prose.
 -/
 
 /-! ## §114b.1  The single datum: degree two -/
 
-/-- **[P] LA ECUACIÓN ES DE GRADO DOS, con dos raíces distintas.**
-    Restatement de `the_equation_has_degree_two` (§30). -/
+/-- **[P] THE EQUATION IS OF DEGREE TWO, with two distinct roots.**
+    Restatement of `the_equation_has_degree_two` (§30). -/
 theorem degree_two_two_roots (h : (φ : ℝ) ^ 2 = φ + 1) (h1 : (1 : ℝ) < φ) :
     ((φ : ℝ) ^ 2 = φ + 1) ∧
     (((1 : ℝ) - φ) ^ 2 = (1 - φ) + 1) ∧
@@ -30593,13 +30593,13 @@ theorem degree_two_two_roots (h : (φ : ℝ) ^ 2 = φ + 1) (h1 : (1 : ℝ) < φ)
   refine ⟨h, by nlinarith [h], ?_⟩
   intro hc; linarith
 
-/- (2026-09-06) Copia v3 de `the_two_propagates` retirada: choca con la
-   de `one_ingredient_ten_forms` (v2, cierre ℕ correcto). -/
+/- (2026-09-06) Copy v3 of `the_two_propagates` withdrawn: it clashes with the
+   one in `one_ingredient_ten_forms` (v2, correct ℕ closure). -/
 
 /-! ## §114b.2  Prueba disjunta ≠ contenido disjunto -/
 
-/-- Una FORMA: el valor del ápice más la estructura de orden dos de
-    la que sale. -/
+/-- A FORM: the value of the apex plus the structure of order two from
+    which it comes. -/
 structure Form where
   value : ℝ
   ofTwo : Prop
@@ -30607,17 +30607,17 @@ structure Form where
 /-- Dos formas tienen el mismo valor. -/
 def same_value (a b : Form) : Prop := a.value = b.value
 
-/-- **[P] TENER EL MISMO VALOR NO DISTINGUE.**  Las ocho formas están
-    todas relacionadas por `same_value`.
+/-- **[P] HAVING THE SAME VALUE DOES NOT DISTINGUISH.**  The eight forms are
+    all related by `same_value`.
 
-    **Luego el valor no puede ser el criterio**, ni para admitir ni
-    para descartar una pata. -/
+    **Hence the value cannot be the criterion**, neither to admit nor
+    to discard a leg. -/
 theorem value_does_not_distinguish (a b : Form) (h : a.value = b.value) :
     same_value a b := h
 
-/-- **[O] Y EL DATO ES UNO.**  Todas las formas dependen de la misma
-    base ---el grado dos---; lo que difiere es la estructura concreta
-    de orden dos que cada una exhibe. -/
+/-- **[O] AND THE DATUM IS ONE.**  All the forms depend on the same
+    base ---degree two---; what differs is the concrete structure
+    of order two that each exhibits. -/
 theorem one_ingredient (base : Prop) (forms : List Form)
     (hall : ∀ f ∈ forms, base) : ∀ f ∈ forms, base :=
   hall
