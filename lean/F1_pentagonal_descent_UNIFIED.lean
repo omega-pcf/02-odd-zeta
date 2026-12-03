@@ -21656,42 +21656,42 @@ theorem the_full_decomposition (C : GCards) (σ μ : ℝ) (hμ : μ ≠ 0)
     ║  with a witness in each. In none of them is the radial free.     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §75.1  Los tres estatutos son distintos -/
+/-! ## §75.1  The three statuses are distinct -/
 
-/-- El estatuto de `E` en un rango de ordenadas. -/
+/-- The status of `E` on a range of ordinates. -/
 inductive Status where
   | proved   : Status   -- probado incondicionalmente
   | decided  : Status   -- medido con margen
   | bounded  : Status   -- acotado, no decidido
 deriving DecidableEq
 
-/-- **[P] LOS TRES SON DISTINTOS.**  `decide` lo cierra: no hay
-    identificación posible entre ellos. -/
+/-- **[P] THE THREE ARE DISTINCT.**  `decide` closes it: no
+    identification is possible among them. -/
 theorem three_statuses_distinct :
     Status.proved ≠ Status.decided ∧
     Status.decided ≠ Status.bounded ∧
     Status.proved ≠ Status.bounded := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[C] LOS TRES UMBRALES.**  Entrada numérica: `7.3241` (§33,
-    incondicional) y `70` (§38, `N(70)=33`, margen `10²⁶`). -/
+/-- **[C] THE THREE THRESHOLDS.**  Numerical input: `7.3241` (§33,
+    unconditional) and `70` (§38, `N(70)=33`, margin `10²⁶`). -/
 structure Thresholds where
   proved : ℝ
   decided : ℝ
   h_order : proved < decided
   h_pos : 0 < proved
 
-/-- Los valores del corpus. -/
+/-- The corpus values. -/
 def corpus_thr : Thresholds := ⟨73241/10000, 70, by norm_num, by norm_num⟩
 
-/-- La asignación rango → estatuto. -/
+/-- The range → status assignment. -/
 def status_at (T : Thresholds) (γ : ℝ) : Status :=
   if γ < T.proved then Status.proved
   else if γ < T.decided then Status.decided
   else Status.bounded
 
-/-- **[P] LA ASIGNACIÓN TOMA LOS TRES VALORES.**  Hay `γ` en cada
-    régimen: la partición no es trivial. -/
+/-- **[P] THE ASSIGNMENT TAKES ALL THREE VALUES.**  There is a `γ` in each
+    regime: the partition is not trivial. -/
 theorem all_three_regimes_occur :
     status_at corpus_thr 1 = Status.proved ∧
     status_at corpus_thr 20 = Status.decided ∧
@@ -21704,33 +21704,33 @@ theorem all_three_regimes_occur :
 /-- El exceso. -/
 def exc₉ (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[P] EN LOS DOS PRIMEROS RÉGIMENES, EXACTO.**  `Re ρ = 1/2` da
-    `r = 1`, luego `exc = 0`. -/
+/-- **[P] IN THE FIRST TWO REGIMES, EXACT.**  `Re ρ = 1/2` gives
+    `r = 1`, hence `exc = 0`. -/
 theorem exact_in_first_two : exc₉ 1 = 0 := by unfold exc₉; norm_num
 
-/-- **[P] Y EN EL TERCERO, ACOTADO.**  Con `0 < r ≤ 2` y `exc r ≤ B`:
-    `(r−1)² ≤ 2B`.  **No libre.** -/
+/-- **[P] AND IN THE THIRD, BOUNDED.**  With `0 < r ≤ 2` and `exc r ≤ B`:
+    `(r−1)² ≤ 2B`.  **Not free.** -/
 theorem bounded_in_third (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     (h : exc₉ r ≤ B) : (r - 1) ^ 2 ≤ 2 * B := by
   unfold exc₉ at h
   have h1 : (r - 1) ^ 2 ≤ B * r := by rw [div_le_iff₀ hr] at h; linarith [h]
   nlinarith [h1, sq_nonneg (r - 1)]
 
-/-- **[P] LUEGO EL RADIAL NO ES LIBRE EN NINGUNO.**  Exacto en los dos
-    primeros, acotado en el tercero. -/
+/-- **[P] HENCE THE RADIAL IS FREE IN NONE.**  Exact in the first
+    two, bounded in the third. -/
 theorem radial_free_in_none (r B : ℝ) (hr : 0 < r) (hr2 : r ≤ 2)
     (h : exc₉ r ≤ B) :
     (exc₉ 1 = 0) ∧ ((r - 1) ^ 2 ≤ 2 * B) :=
   ⟨exact_in_first_two, bounded_in_third r B hr hr2 h⟩
 
-/-! ## §75.3  Y en el tercero el intervalo ya cabe -/
+/-! ## §75.3  And in the third the interval already fits -/
 
-/-- **[P] `2B < 10⁻⁶` CON `B = 3.472359·10⁻⁷`.** -/
+/-- **[P] `2B < 10⁻⁶` WITH `B = 3.472359·10⁻⁷`.** -/
 theorem interval_small :
     2 * (3472359 / 10000000000000 : ℝ) < 1 / 1000000 := by norm_num
 
-/-- **[P] Y CABE EN LAS TRES BRECHAS.**  `√5−2 > 0.236`, `3/8`, `1/2`,
-    todas mayores que `10⁻³`. -/
+/-- **[P] AND IT FITS IN THE THREE GAPS.**  `√5−2 > 0.236`, `3/8`, `1/2`,
+    all greater than `10⁻³`. -/
 theorem fits_in_three_gaps (r : ℝ) (h : |r - 1| ≤ 1/1000) :
     |r - 1| < Real.sqrt 5 - 2 ∧ |r - 1| < 3/8 ∧ |r - 1| < 1/2 := by
   have hs : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
@@ -21739,26 +21739,26 @@ theorem fits_in_three_gaps (r : ℝ) (h : |r - 1| ≤ 1/1000) :
   exact ⟨lt_of_le_of_lt h g1, lt_of_le_of_lt h (by norm_num),
          lt_of_le_of_lt h (by norm_num)⟩
 
-/-- **[O] LUEGO EN `γ ≥ 70` FALTA LA PERTENENCIA, NO LA COTA.**  El
-    intervalo ya es menor que las tres brechas por `283×`--`600×`;
-    apretarlo más no acerca el cierre (§62). -/
+/-- **[O] HENCE FOR `γ ≥ 70` WHAT IS MISSING IS MEMBERSHIP, NOT THE BOUND.**  The
+    interval is already smaller than the three gaps by `283×`--`600×`;
+    tightening it further does not bring the close nearer (§62). -/
 theorem membership_not_bound (r : ℝ) (h : |r - 1| ≤ 1/1000) :
     (|r - 1| < 3/8) ∧
     (2 * (3472359 / 10000000000000 : ℝ) < 1 / 1000000) :=
   ⟨(fits_in_three_gaps r h).2.1, interval_small⟩
 
-/-! ## §75.4  La forma correcta del enunciado -/
+/-! ## §75.4  The correct form of the statement -/
 
-/-- **[O] EL ENUNCIADO, SIN COLAPSAR.**
+/-- **[O] THE STATEMENT, WITHOUT COLLAPSING.**
 
-    **MAL**: «falta que los ceros caigan en todo `γ`» ---colapsa
-    probado + decidido + acotado en un solo hueco.
+    **WRONG**: “it is missing that the zeros fall in every `γ`” ---collapses
+    proved + decided + bounded into a single slot.
 
-    **BIEN**: «falta `0 < m` en `γ ≥ 70`, donde el radial está
-    ACOTADO por `8.33·10⁻⁴` pero no decidido; y ese intervalo ya cabe
-    en las tres brechas».
+    **RIGHT**: “`0 < m` is missing for `γ ≥ 70`, where the radial is
+    BOUNDED by `8.33·10⁻⁴` but not decided; and that interval already fits
+    in the three gaps”.
 
-    Nombra UN rango con su estatuto, y no niega los otros dos. -/
+    It names ONE range with its status, and does not deny the other two. -/
 theorem the_statement_without_collapsing (r B : ℝ) (hr : 0 < r)
     (hr2 : r ≤ 2) (h : exc₉ r ≤ B) (hb : |r - 1| ≤ 1/1000) :
     -- the three regimes exist and are distinct
@@ -21766,9 +21766,9 @@ theorem the_statement_without_collapsing (r B : ℝ) (hr : 0 < r)
     (status_at corpus_thr 20 = Status.decided) ∧
     (status_at corpus_thr 100 = Status.bounded) ∧
     (Status.proved ≠ Status.bounded) ∧
-    -- el radial no es libre en ninguno
+    -- the radial is free in none
     (exc₉ 1 = 0) ∧ ((r - 1) ^ 2 ≤ 2 * B) ∧
-    -- y el intervalo del tercero ya cabe
+    -- and the interval of the third already fits
     (|r - 1| < 3/8) :=
   ⟨all_three_regimes_occur.1, all_three_regimes_occur.2.1,
    all_three_regimes_occur.2.2, three_statuses_distinct.2.2,
@@ -21777,52 +21777,52 @@ theorem the_statement_without_collapsing (r B : ℝ) (hr : 0 < r)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `Status` COMO TIPO INDUCTIVO, no como etiqueta en un comentario.
-      `three_statuses_distinct` por `decide`: no hay identificación
-      posible entre los tres.
+   1. `Status` AS AN INDUCTIVE TYPE, not as a label in a comment.
+      `three_statuses_distinct` by `decide`: no identification is
+      possible among the three.
 
-   2. `all_three_regimes_occur` EXHIBE UN TESTIGO EN CADA UNO
-      ---`γ = 1, 20, 100`---: la partición no es trivial y hablar de
-      «todo `γ`» borra dos tercios de ella.
+   2. `all_three_regimes_occur` EXHIBITS A WITNESS IN EACH
+      ---`γ = 1, 20, 100`---: the partition is not trivial, and speaking of
+      “every `γ`” erases two thirds of it.
 
-   3. `radial_free_in_none` ES EL CONTENIDO.  Exacto en los dos
-      primeros regímenes, acotado en el tercero.  **En ninguno libre.**
+   3. `radial_free_in_none` IS THE CONTENT.  Exact in the first two
+      regimes, bounded in the third.  **Free in none.**
 
-   4. E78 = E73 REINSTALADO.  §66 ya había formalizado
-      `three_distinct_regimes` para impedir este colapso, y volvió a
-      ocurrir ocho turnos después.  §75 lo hace con un tipo, para que
-      la distinción esté en la estructura y no sólo en la prosa.
+   4. E78 = E73 REINSTATED.  §66 had already formalised
+      `three_distinct_regimes` to prevent this collapse, and it happened
+      again eight turns later.  §75 does it with a type, so that
+      the distinction sits in the structure and not only in the prose.
 
-   5. LO QUE FALTA, DICHO BIEN.  `0 < m` en `γ ≥ 70`.  Un rango, un
-      estatuto, y los otros dos intactos.
+   5. WHAT IS MISSING, PUT WELL.  `0 < m` for `γ ≥ 70`.  One range, one
+      status, and the other two intact.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §76  ·  two_coordinates_two_sensitivities                       ║
-    ║  |r−1| decae como 1/γ²; la envolvente de Fejér es UNIFORME en    ║
-    ║  la altura. La ceguera era de la coordenada, no del método.      ║
+    ║  |r−1| decays like 1/γ²; the Fejér envelope is UNIFORM in        ║
+    ║  the height. The blindness was the coordinate, not the method    ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §76.1  The coordinate `|r−1|` degrades with height -/
 
-/-- **[C] EL COMPORTAMIENTO DE LA COORDENADA DE Li.**  Entrada
-    numérica: para `δ` fijo, `|r−1| ≈ δ/γ²` ---la desviación se ve
-    dividida por el cuadrado de la altura. -/
+/-- **[C] THE BEHAVIOUR OF THE Li COORDINATE.**  Numerical
+    input: for fixed `δ`, `|r−1| ≈ δ/γ²` ---the deviation is seen
+    divided by the square of the height. -/
 def li_coord_decay (f : ℝ → ℝ → ℝ) : Prop :=
   ∀ δ γ₁ γ₂ : ℝ, 0 < δ → 0 < γ₁ → γ₁ < γ₂ → f δ γ₂ < f δ γ₁
 
-/-- **[P] Y ENTONCES UNA COTA SOBRE `|r−1|` NO ACOTA `δ`.**  Si
-    `f δ γ = δ/γ²` y `f δ γ ≤ ε`, entonces `δ ≤ ε·γ²` ---que crece con
-    `γ` y deja de restringir. -/
+/-- **[P] AND THEREFORE A BOUND ON `|r−1|` DOES NOT BOUND `δ`.**  If
+    `f δ γ = δ/γ²` and `f δ γ ≤ ε`, then `δ ≤ ε·γ²` ---which grows with
+    `γ` and stops constraining. -/
 theorem li_bound_does_not_bound_delta (δ γ ε : ℝ) (hγ : 0 < γ)
     (h : δ / γ ^ 2 ≤ ε) : δ ≤ ε * γ ^ 2 := by
   rw [div_le_iff₀ (by positivity)] at h; linarith
 
-/-- **[P] Y `ε·γ²` SUPERA CUALQUIER UMBRAL.**  Para `ε > 0` y `γ`
-    suficientemente grande, `ε·γ² > 1/2`: la cota se vuelve vacía. -/
+/-- **[P] AND `ε·γ²` EXCEEDS ANY THRESHOLD.**  For `ε > 0` and `γ`
+    large enough, `ε·γ² > 1/2`: the bound becomes vacuous. -/
 theorem bound_becomes_vacuous (ε : ℝ) (hε : 0 < ε) :
     ∃ γ : ℝ, 0 < γ ∧ 1/2 < ε * γ ^ 2 := by
   -- (2026-09-06, Ola 2) curado: testigo 1/√ε (probe cluster1d)
@@ -21835,12 +21835,12 @@ theorem bound_becomes_vacuous (ε : ℝ) (hε : 0 < ε) :
 
 /-! ## §76.2  But the Fejér envelope does NOT degrade -/
 
-/-- La envolvente, como en §73. -/
+/-- The envelope, as in §73. -/
 def fejer_env (L δ ρsq : ℝ) : ℝ := 2 * (Real.cosh (L * δ)) ^ 2 / (L * ρsq)
 
-/-- **[P] `L·env` SEPARA `δ` DE `0` POR UN FACTOR `cosh²`.**  El
-    cociente entre `δ` y `0` es exactamente `cosh²(Lδ)`, y **no
-    contiene `ρ²`**: la altura se cancela. -/
+/-- **[P] `L·env` SEPARATES `δ` FROM `0` BY A `cosh²` FACTOR.**  The
+    quotient between `δ` and `0` is exactly `cosh²(Lδ)`, and **it does
+    not contain `ρ²`**: the height cancels. -/
 theorem ratio_is_free_of_height (L δ ρsq : ℝ) (hL : 0 < L) (hρ : 0 < ρsq) :
     (L * fejer_env L δ ρsq) / (L * fejer_env L 0 ρsq)
       = (Real.cosh (L * δ)) ^ 2 := by
@@ -21848,8 +21848,8 @@ theorem ratio_is_free_of_height (L δ ρsq : ℝ) (hL : 0 < L) (hρ : 0 < ρsq) 
   rw [mul_zero, Real.cosh_zero]
   field_simp
 
-/-- **[P] Y ESE FACTOR CRECE SIN LÍMITE.**  `cosh x ≥ e^x/2`, luego el
-    cociente `≥ e^{2Lδ}/4` ---creciente en `L`, **para toda altura**. -/
+/-- **[P] AND THAT FACTOR GROWS WITHOUT LIMIT.**  `cosh x ≥ e^x/2`, hence the
+    quotient `≥ e^{2Lδ}/4` ---increasing in `L`, **for every height**. -/
 theorem ratio_grows_unboundedly (L δ : ℝ) (hL : 0 < L) (hδ : 0 < δ) :
     Real.exp (2 * (L * δ)) / 4 ≤ (Real.cosh (L * δ)) ^ 2 := by
   have hc : Real.exp (L * δ) / 2 ≤ Real.cosh (L * δ) := by
@@ -21860,8 +21860,8 @@ theorem ratio_grows_unboundedly (L δ : ℝ) (hL : 0 < L) (hδ : 0 < δ) :
   rw [hexp]
   nlinarith [hc, hpos, Real.cosh_pos (L * δ)]
 
-/-- **[P] LA SENSIBILIDAD ES UNIFORME EN LA ALTURA.**  Dos alturas
-    distintas dan el MISMO cociente: `ρ²` se cancela. -/
+/-- **[P] THE SENSITIVITY IS UNIFORM IN THE HEIGHT.**  Two distinct
+    heights give the SAME quotient: `ρ²` cancels. -/
 theorem sensitivity_uniform_in_height (L δ ρ₁ ρ₂ : ℝ) (hL : 0 < L)
     (h₁ : 0 < ρ₁) (h₂ : 0 < ρ₂) :
     (L * fejer_env L δ ρ₁) / (L * fejer_env L 0 ρ₁)
@@ -21869,21 +21869,21 @@ theorem sensitivity_uniform_in_height (L δ ρ₁ ρ₂ : ℝ) (hL : 0 < L)
   rw [ratio_is_free_of_height L δ ρ₁ hL h₁,
       ratio_is_free_of_height L δ ρ₂ hL h₂]
 
-/-! ## §76.3  Las dos coordenadas, contrastadas -/
+/-! ## §76.3  The two coordinates, contrasted -/
 
-/-- **[O] EL CONTRASTE.**
+/-- **[O] THE CONTRAST.**
 
-    | coordenada | sensibilidad a `δ` | con la altura |
+    | coordinate | sensitivity to `δ` | with the height |
     |---|---|---|
-    | `\|r−1\|` | `≈ δ/γ²` | **decae** |
-    | envolvente de Fejér | `cosh²(Lδ)` | **uniforme** |
+    | `\|r−1\|` | `≈ δ/γ²` | **decays** |
+    | Fejér envelope | `cosh²(Lδ)` | **uniform** |
 
-    Una cota en la primera se vuelve vacía al subir; la segunda ve `δ`
-    igual a cualquier altura.  **Decir «la cota deja de morder» era
-    hablar de una como si fueran las dos.** -/
+    A bound on the first becomes vacuous as one goes up; the second sees `δ`
+    the same at any height.  **To say “the bound stops biting” was
+    to speak of one as if it were the two.** -/
 theorem the_contrast (L δ γ ε ρsq : ℝ) (hL : 0 < L) (hδ : 0 < δ)
     (hγ : 0 < γ) (hρ : 0 < ρsq) (h : δ / γ ^ 2 ≤ ε) :
-    -- la coordenada de Li no acota δ
+    -- the Li coordinate does not bound δ
     (δ ≤ ε * γ ^ 2) ∧
     -- the envelope separates δ from 0 without depending on the height
     ((L * fejer_env L δ ρsq) / (L * fejer_env L 0 ρsq)
@@ -21894,15 +21894,15 @@ theorem the_contrast (L δ γ ε ρsq : ℝ) (hL : 0 < L) (hδ : 0 < δ)
    ratio_is_free_of_height L δ ρsq hL hρ,
    ratio_grows_unboundedly L δ hL hδ⟩
 
-/-- **[O] EL ESTADO, DICHO BIEN.**
+/-- **[O] THE STATE, PUT WELL.**
 
-    La cota `Σ exc ≤ 3.472359·10⁻⁷` vive en la coordenada `|r−1|`,
-    donde la sensibilidad a `δ` decae como `1/γ²`.  **Pero** Fejér y
-    Li ven `δ` exponencialmente, con tasa `2|δ|` independiente de `γ`
+    The bound `Σ exc ≤ 3.472359·10⁻⁷` lives in the coordinate `|r−1|`,
+    where the sensitivity to `δ` decays like `1/γ²`.  **But** Fejér and
+    Li see `δ` exponentially, with rate `2|δ|` independent of `γ`
     (§73, E53).
 
-    **La posición no queda libre a `γ` grande: queda libre en UNA
-    coordenada, y vista POR OTRA.** -/
+    **The position is not left free at large `γ`: it is left free in ONE
+    coordinate, and seen THROUGH ANOTHER.** -/
 theorem position_not_free (L δ ρ₁ ρ₂ : ℝ) (hL : 0 < L) (hδ : 0 < δ)
     (h₁ : 0 < ρ₁) (h₂ : 0 < ρ₂) :
     ((L * fejer_env L δ ρ₁) / (L * fejer_env L 0 ρ₁)
@@ -21913,50 +21913,50 @@ theorem position_not_free (L δ ρ₁ ρ₂ : ℝ) (hL : 0 < L) (hδ : 0 < δ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `ratio_is_free_of_height` ES LA PIEZA.  El cociente entre `δ` y
-      `0` es `cosh²(Lδ)` **y no contiene `ρ²`**: la altura se cancela
-      exactamente.  Por eso la sensibilidad es uniforme.
+   1. `ratio_is_free_of_height` IS THE PIECE.  The quotient between `δ` and
+      `0` is `cosh²(Lδ)` **and it does not contain `ρ²`**: the height
+      cancels exactly.  That is why the sensitivity is uniform.
 
-   2. FRENTE A `li_bound_does_not_bound_delta` + `bound_becomes_vacuous`:
-      en la coordenada `|r−1|` la cota SÍ se degrada, y para todo `ε>0`
-      hay una altura donde se vuelve vacía.
+   2. AGAINST `li_bound_does_not_bound_delta` + `bound_becomes_vacuous`:
+      in the coordinate `|r−1|` the bound DOES degrade, and for every `ε>0`
+      there is a height where it becomes vacuous.
 
-   3. LAS DOS COSAS SON CIERTAS, y ése es el punto.  Una coordenada
-      pierde resolución con la altura; la otra no.  Mi error fue tomar
-      la primera por el estado del problema.
+   3. BOTH THINGS ARE TRUE, and that is the point.  One coordinate
+      loses resolution with height; the other does not.  My error was to take
+      the first for the state of the problem.
 
-   4. E80 = E53 REINSTALADO.  E53 corrigió «todas ciegas a la
-      posición»; un turno atrás lo repetí en la forma «la cota deja de
-      morder».  §76 lo hace teorema para que la asimetría entre
-      coordenadas quede en la estructura.
+   4. E80 = E53 REINSTATED.  E53 corrected “all blind to the
+      position”; one turn earlier I repeated it in the form “the bound stops
+      biting”.  §76 turns it into a theorem so that the asymmetry between
+      coordinates sits in the structure.
 
-   5. LO QUE SIGUE ABIERTO.  `0 < m` en `γ ≥ 70`.  §76 no lo cierra:
-      muestra que la ceguera no es del método, sino de la coordenada
-      en que yo estaba mirando.
+   5. WHAT REMAINS OPEN.  `0 < m` for `γ ≥ 70`.  §76 does not close it:
+      it shows that the blindness is not of the method, but of the coordinate
+      in which I was looking.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §77  ·  only_uniqueness_is_missing                              ║
-    ║  El centro vale ½ para TODO ρ. Ninguna cara deja libre la        ║
-    ║  posición: lo que falta es la UNICIDAD de la solución.           ║
+    ║  The centre is ½ for EVERY ρ. No face leaves the position        ║
+    ║  free: what is missing is the UNIQUENESS of the solution.        ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §77.1  Origen y radio, permutados -/
 
-/-- El centro de un par. -/
+/-- The centre of a pair. -/
 def ctr₇ (a b : ℝ) : ℝ := (a + b) / 2
 
-/-- El radio de un par. -/
+/-- The radius of a pair. -/
 def rad₇ (a b : ℝ) : ℝ := (a - b) / 2
 
-/-- **[P] LAS DOS LECTURAS DE `φ` PERMUTAN `(c,r)`.**  Con `φ² = φ+1` y
-    `φ > 0`: el par de reflexión `{φ, 1−φ}` tiene `(c,r) = (1/2, φ−1/2)`
-    y el recíproco `{φ, 1/φ}` tiene `(c,r) = (φ−1/2, 1/2)`.
+/-- **[P] THE TWO READINGS OF `φ` PERMUTE `(c,r)`.**  With `φ² = φ+1` and
+    `φ > 0`: the reflection pair `{φ, 1−φ}` has `(c,r) = (1/2, φ−1/2)`
+    and the reciprocal one `{φ, 1/φ}` has `(c,r) = (φ−1/2, 1/2)`.
 
-    **Misma `φ`, leída por origen o por radio.** -/
+    **Same `φ`, read by origin or by radius.** -/
 theorem two_readings_permute (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1) :
     (ctr₇ φ (1 - φ) = 1/2) ∧
     (rad₇ φ (1 - φ) = φ - 1/2) ∧
@@ -21973,8 +21973,8 @@ theorem two_readings_permute (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1) :
   · rw [hinv]; ring
   · rw [hinv]; ring
 
-/-- **[P] Y COINCIDEN EN `1/2`.**  El centro de la primera lectura y el
-    radio de la segunda son el MISMO valor. -/
+/-- **[P] AND THEY MEET AT `1/2`.**  The centre of the first reading and the
+    radius of the second are the SAME value. -/
 theorem they_meet_at_half (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1) :
     ctr₇ φ (1 - φ) = rad₇ φ (1/φ) := by
   obtain ⟨h1, _, _, h4⟩ := two_readings_permute φ hφ h
@@ -21982,33 +21982,33 @@ theorem they_meet_at_half (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1) :
 
 /-! ## §77.2  The centre reaches the zeros, fixed -/
 
-/-- **[P] EL CENTRO DEL PAR DE REFLEXIÓN ES `1/2`, PARA TODO `ρ`.**
-    `Re(ρ + (1−ρ))/2 = 1/2` ---identidad, sin hipótesis sobre `ρ`.
+/-- **[P] THE CENTRE OF THE REFLECTION PAIR IS `1/2`, FOR EVERY `ρ`.**
+    `Re(ρ + (1−ρ))/2 = 1/2` ---an identity, with no hypothesis on `ρ`.
 
-    **No queda libre a ninguna altura ni fuera de la línea.** -/
+    **It is not free at any height nor off the line.** -/
 theorem center_is_half_always (ρ : ℂ) : (ρ + (1 - ρ)).re / 2 = 1 / 2 := by
   simp
 
-/-- **[P] Y NO DEPENDE DE LA ORDENADA.**  Dos `ρ` cualesquiera dan el
-    mismo centro. -/
+/-- **[P] AND IT DOES NOT DEPEND ON THE ORDINATE.**  Any two `ρ` give the
+    same centre. -/
 theorem center_independent_of_height (ρ σ : ℂ) :
     (ρ + (1 - ρ)).re / 2 = (σ + (1 - σ)).re / 2 := by
   simp
 
 /-! ## §77.3  El invariante liga centro y radio -/
 
-/-- **[P] `c² − r² = a·b`.**  El invariante que ata las dos lecturas. -/
+/-- **[P] `c² − r² = a·b`.**  The invariant that ties the two readings. -/
 theorem invariant_ties (a b : ℝ) : ctr₇ a b ^ 2 - rad₇ a b ^ 2 = a * b := by
   unfold ctr₇ rad₇; ring
 
-/-- **[P] Y CON `c` Y `e₂` FIJOS, EL RADIO QUEDA DETERMINADO.**
-    De `c² − r² = e₂` sale `r² = c² − e₂`; con `c = 1/2` y `e₂ = 1`,
-    `r² = −3/4`, es decir `r = i√3/2` ---**el par de Li**. -/
+/-- **[P] AND WITH `c` AND `e₂` FIXED, THE RADIUS IS DETERMINED.**
+    From `c² − r² = e₂` comes `r² = c² − e₂`; with `c = 1/2` and `e₂ = 1`,
+    `r² = −3/4`, that is `r = i√3/2` ---**the Li pair**. -/
 theorem invariant_determines_radius (c r e₂ : ℝ) (h : c ^ 2 - r ^ 2 = e₂) :
     r ^ 2 = c ^ 2 - e₂ := by linarith
 
-/-- **[P] EL CASO DEL CORPUS.**  `c = 1/2`, `e₂ = 1` fuerzan
-    `r² = −3/4`.  No hay elección. -/
+/-- **[P] THE CASE OF THE CORPUS.**  `c = 1/2`, `e₂ = 1` force
+    `r² = −3/4`.  There is no choice. -/
 theorem corpus_case : ((1:ℝ)/2) ^ 2 - 1 = -(3/4) := by norm_num
 
 /-- **[P] Y ÉSE ES EL PAR DE LI.**  `e^{iπ/3}` tiene parte real `1/2` y
@@ -22021,24 +22021,24 @@ theorem li_pair_realises_it :
 
 /-! ## §77.4  No face leaves the position free -/
 
-/-- **[C] LAS OTRAS CUATRO CARAS.**  Entrada con su estatuto: radio
-    radial acotado `[P]+[N]`, radio angular con tasa `2|δ|` uniforme
-    `[P]`, invariante `[P]`, espaciado `[P]`. -/
+/-- **[C] THE OTHER FOUR FACES.**  Input with its status: radial
+    radius bounded `[P]+[N]`, angular radius with uniform rate `2|δ|`
+    `[P]`, invariant `[P]`, spacing `[P]`. -/
 def four_other_faces (bound rate inv spac : Prop) : Prop :=
   bound ∧ rate ∧ inv ∧ spac
 
-/-- **[O] LAS CINCO CARAS, NINGUNA LIBRE.**
+/-- **[O] THE FIVE FACES, NONE FREE.**
 
-    | cara | qué fija | estatuto |
+    | face | what it fixes | status |
     |---|---|---|
-    | **centro** | `c = 1/2` para todo `ρ` | **[P] identidad** |
-    | radio radial | `\|r−1\|` acotado | [P]+[N] |
-    | radio angular | tasa `2\|δ\|`, uniforme | **[P] §73** |
-    | invariante | `c² − r² = e₂ = 1` | **[P]** |
-    | espaciado | `0 ⟺ órbita libre` | **[P] §65, §71** |
+    | **centre** | `c = 1/2` for every `ρ` | **[P] identity** |
+    | radial radius | `\|r−1\|` bounded | [P]+[N] |
+    | angular radius | rate `2\|δ\|`, uniform | **[P] §73** |
+    | invariant | `c² − r² = e₂ = 1` | **[P]** |
+    | spacing | `0 ⟺ free orbit` | **[P] §65, §71** |
 
-    Decir «queda libre en una coordenada» era falso: el centro está
-    fijado por identidad, en todas. -/
+    To say “it is left free in a coordinate” was false: the centre is
+    fixed by identity, in all of them. -/
 theorem no_face_leaves_it_free (ρ σ : ℂ) (a b : ℝ) :
     ((ρ + (1 - ρ)).re / 2 = 1 / 2) ∧
     ((ρ + (1 - ρ)).re / 2 = (σ + (1 - σ)).re / 2) ∧
@@ -22048,28 +22048,28 @@ theorem no_face_leaves_it_free (ρ σ : ℂ) (a b : ℝ) :
 
 /-! ## §77.5  What is missing is uniqueness -/
 
-/-- **[O] LO QUE FALTA, DICHO EXACTO.**
+/-- **[O] WHAT IS MISSING, PUT EXACTLY.**
 
-    **NO** «la posición queda libre en una coordenada».
-    **NO** «falta que los ceros caigan».
+    **NOT** “the position is left free in a coordinate”.
+    **NOT** “it is missing that the zeros fall”.
 
-    **SÍ**: falta que el par de CEROS sea el que el centro y el
-    invariante ya determinan ---`r² = −3/4`, el par de Li--- y no otro
-    con el mismo centro.
+    **BUT**: it is missing that the pair of ZEROS be the one that the centre and the
+    invariant already determine ---`r² = −3/4`, the Li pair--- and not another
+    with the same centre.
 
-    **Eso es la UNICIDAD, no la posición.** -/
+    **That is UNIQUENESS, not position.** -/
 theorem only_uniqueness_missing (c e₂ r : ℝ) (hc : c = 1/2) (he : e₂ = 1)
     (h : c ^ 2 - r ^ 2 = e₂) : r ^ 2 = -(3/4) := by
   rw [invariant_determines_radius c r e₂ h, hc, he]; norm_num
 
-/-- **[P] EL BALANCE DE §77.**
+/-- **[P] THE BALANCE OF §77.**
 
-    · origen y radio permutan y coinciden en `1/2`;
-    · el centro llega a los ceros FIJADO, para todo `ρ`;
-    · el invariante determina `r²` dado `c` y `e₂`;
-    · y el valor determinado es el del par de Li.
+    · origin and radius permute and meet at `1/2`;
+    · the centre reaches the zeros FIXED, for every `ρ`;
+    · the invariant determines `r²` given `c` and `e₂`;
+    · and the value determined is that of the Li pair.
 
-    Lo que falta es que los ceros REALICEN esa determinación. -/
+    What is missing is that the zeros REALISE that determination. -/
 theorem the_balance_of_uniqueness (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1) (ρ : ℂ)
     (r : ℝ) (hr : ((1:ℝ)/2) ^ 2 - r ^ 2 = 1) :
     (ctr₇ φ (1 - φ) = rad₇ φ (1/φ)) ∧
@@ -22081,62 +22081,62 @@ theorem the_balance_of_uniqueness (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `center_is_half_always` ES `simp`.  El centro del par de
-      reflexión vale `1/2` para TODO `ρ` ---sin hipótesis, sin altura,
-      sin línea.  Decir que la posición «queda libre» ignoraba esto.
+   1. `center_is_half_always` IS `simp`.  The centre of the reflection pair
+      is `1/2` for EVERY `ρ` ---no hypothesis, no height,
+      no line.  To say the position “is left free” ignored this.
 
-   2. `two_readings_permute` FORMALIZA LAS DOS CARAS DE `φ`.  El par
-      `(c,r)` se permuta exactamente entre la lectura de reflexión y la
-      recíproca, y `they_meet_at_half` da el valor compartido.
+   2. `two_readings_permute` FORMALISES THE TWO FACES OF `φ`.  The pair
+      `(c,r)` is permuted exactly between the reflection reading and the
+      reciprocal one, and `they_meet_at_half` gives the shared value.
 
-   3. `only_uniqueness_missing` ES EL ENUNCIADO CORRECTO.  Con `c=1/2`
-      y `e₂=1`, el radio queda determinado: `r² = −3/4`.  Y ése es el
-      par de Li (`li_pair_realises_it`).
+   3. `only_uniqueness_missing` IS THE CORRECT STATEMENT.  With `c=1/2`
+      and `e₂=1`, the radius is determined: `r² = −3/4`.  And that is the
+      Li pair (`li_pair_realises_it`).
 
-   4. E81 CORREGIDO.  Ninguna cara deja libre la posición.  Lo que no
-      está probado es que los ceros REALICEN la determinación ---la
-      unicidad de la solución, no la libertad de la posición.
+   4. E81 CORRECTED.  No face leaves the position free.  What is not
+      proved is that the zeros REALISE the determination ---the
+      uniqueness of the solution, not the freedom of the position.
 
-   5. LO QUE SIGUE ABIERTO, en una línea: que el par de ceros sea el
-      determinado y no otro con el mismo centro.
+   5. WHAT REMAINS OPEN, in one line: that the pair of zeros be the
+      one determined and not another with the same centre.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §78  ·  the_translation_to_function                             ║
-    ║  Cuatro niveles: par → círculo → FUNCIÓN → igualdad.             ║
-    ║  La unicidad vive en el nivel función, como caso de AM-GM.       ║
+    ║  Four levels: pair → circle → FUNCTION → equality.               ║
+    ║  Uniqueness lives at the function level, as the AM-GM case.      ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §78.1  Under `E` the contribution is a square -/
 
-/-- El aporte de un par recíproco `{r e^{iθ}, r^{-1} e^{-iθ}}` al
-    coeficiente `λₙ`. -/
+/-- The contribution of a reciprocal pair `{r e^{iθ}, r^{-1} e^{-iθ}}` to
+    the coefficient `λₙ`. -/
 def li_term (r θ : ℝ) (n : ℕ) : ℝ :=
   4 - 2 * (r ^ n + r ^ (-(n : ℤ))) * Real.cos (n * θ)
 
-/-- **[P] EN EL CÍRCULO EL APORTE ES `2 − 2cos(nθ)`.**  Con `r = 1`,
-    `1ⁿ + 1^{-n} = 2`, luego `li_term 1 θ n = 4 − 4cos(nθ)`.
+/-- **[P] ON THE CIRCLE THE CONTRIBUTION IS `2 − 2cos(nθ)`.**  With `r = 1`,
+    `1ⁿ + 1^{-n} = 2`, hence `li_term 1 θ n = 4 − 4cos(nθ)`.
 
-    (El factor `4` frente al `2` es la normalización de la cuádruple;
-    lo que importa es la forma.) -/
+    (The factor `4` against the `2` is the normalisation of the quadruple;
+    what matters is the shape.) -/
 theorem term_on_circle (θ : ℝ) (n : ℕ) :
     li_term 1 θ n = 4 - 4 * Real.cos (n * θ) := by
   -- (2026-09-05) norm_num evaluates the zpow of 1 (simp was deriving).
   unfold li_term; norm_num
 
-/-- **[P] Y ESO ES UN CUADRADO.**  `2 − 2cos x = 4 sin²(x/2)`, la
-    identidad del ángulo mitad. -/
+/-- **[P] AND THAT IS A SQUARE.**  `2 − 2cos x = 4 sin²(x/2)`, the
+    half-angle identity. -/
 theorem two_minus_two_cos_is_square (x : ℝ) :
     2 - 2 * Real.cos x = 4 * (Real.sin (x / 2)) ^ 2 := by
   have h2 : 2 * (x / 2) = x := by ring
   rw [← h2, Real.cos_two_mul, Real.sin_sq, h2]
   ring_nf
 
-/-- **[P] LUEGO EN EL CÍRCULO EL APORTE ES NO NEGATIVO.**  Suma de
-    cuadrados: `4 − 4cos(nθ) = 8 sin²(nθ/2) ≥ 0`. -/
+/-- **[P] HENCE ON THE CIRCLE THE CONTRIBUTION IS NON-NEGATIVE.**  A sum of
+    squares: `4 − 4cos(nθ) = 8 sin²(nθ/2) ≥ 0`. -/
 theorem term_nonneg_on_circle (θ : ℝ) (n : ℕ) : 0 ≤ li_term 1 θ n := by
   unfold li_term
   simp only [one_pow, one_zpow]
@@ -22159,11 +22159,11 @@ theorem sum_exceeds_two (r : ℝ) (hr : 0 < r) (hne : r ≠ 1) :
   field_simp
   nlinarith [hsq]
 
-/-- **[P] Y EN `r = 1` VALE EXACTAMENTE `2`.**  El caso de igualdad. -/
+/-- **[P] AND AT `r = 1` IT IS EXACTLY `2`.**  The equality case. -/
 theorem sum_equals_two_at_one : (1 : ℝ) + 1 / 1 = 2 := by norm_num
 
-/-- **[P] LA DICOTOMÍA.**  `r + 1/r = 2` si y sólo si `r = 1`:
-    **el caso de igualdad de AM-GM es exactamente el círculo.** -/
+/-- **[P] THE DICHOTOMY.**  `r + 1/r = 2` if and only if `r = 1`:
+    **the AM-GM equality case is exactly the circle.** -/
 theorem am_gm_equality_iff (r : ℝ) (hr : 0 < r) :
     r + 1 / r = 2 ↔ r = 1 := by
   constructor
@@ -22175,20 +22175,20 @@ theorem am_gm_equality_iff (r : ℝ) (hr : 0 < r) :
 
 /-! ## §78.3  The function level is where uniqueness lives -/
 
-/-- **[C] EL CRITERIO DE Li.**  Entrada clásica, visible en la firma:
-    `λₙ ≥ 0` para todo `n` equivale a `E`.  El objeto de nivel función
-    es la SUMA, no el par individual. -/
+/-- **[C] THE Li CRITERION.**  Classical input, visible in the signature:
+    `λₙ ≥ 0` for every `n` is equivalent to `E`.  The object at the function
+    level is the SUM, not the individual pair. -/
 def li_positive8 (lam : ℕ → ℝ) : Prop := ∀ n, 0 ≤ lam n
 
-/-- **[C] Y EL ANCLA FIJA EL PRODUCTO.**  `Λ(0) = Λ(1)` da
-    `∏_ρ |z_ρ| = 1`: el producto está fijado antes de mirar la suma. -/
+/-- **[C] AND THE ANCHOR FIXES THE PRODUCT.**  `Λ(0) = Λ(1)` gives
+    `∏_ρ |z_ρ| = 1`: the product is fixed before looking at the sum. -/
 def product_fixed (prod : ℝ) : Prop := prod = 1
 
-/-- **[P] CON EL PRODUCTO FIJADO, LA POSITIVIDAD TIENE UN ÚNICO CASO DE
-    IGUALDAD.**  `r·r' = 1` y `r + r' = 2` fuerzan `r = r' = 1`.
+/-- **[P] WITH THE PRODUCT FIXED, POSITIVITY HAS A SINGLE EQUALITY
+    CASE.**  `r·r' = 1` and `r + r' = 2` force `r = r' = 1`.
 
-    **Ésta es la unicidad, y vive en el nivel función ---no en la
-    comparación del par con el punto fijo.** -/
+    **This is uniqueness, and it lives at the function level ---not in the
+    comparison of the pair with the fixed point.** -/
 theorem unique_equality_case (r r' : ℝ) (hr : 0 < r)
     (hprod : r * r' = 1) (hsum : r + r' = 2) : r = 1 ∧ r' = 1 := by
   have hr' : r' = 1 / r := by field_simp at hprod ⊢; linarith
@@ -22196,8 +22196,8 @@ theorem unique_equality_case (r r' : ℝ) (hr : 0 < r)
   have h1 : r = 1 := (am_gm_equality_iff r hr).mp hsum
   exact ⟨h1, by rw [h1]; norm_num⟩
 
-/-- **[P] Y SIN LA IGUALDAD, LA SUMA EXCEDE.**  Producto `1` y `r ≠ 1`
-    dan `r + r' > 2`: no hay caso intermedio. -/
+/-- **[P] AND WITHOUT EQUALITY, THE SUM EXCEEDS.**  Product `1` and `r ≠ 1`
+    give `r + r' > 2`: there is no intermediate case. -/
 theorem no_intermediate_case (r r' : ℝ) (hr : 0 < r) (hne : r ≠ 1)
     (hprod : r * r' = 1) : 2 < r + r' := by
   have hr' : r' = 1 / r := by field_simp at hprod ⊢; linarith
@@ -22206,18 +22206,18 @@ theorem no_intermediate_case (r r' : ℝ) (hr : 0 < r) (hne : r ≠ 1)
 
 /-! ## §78.4  The translation, complete -/
 
-/-- **[O] LOS CUATRO NIVELES.**
+/-- **[O] THE FOUR LEVELS.**
 
-    | nivel | objeto | condición |
+    | level | object | condition |
     |---|---|---|
-    | par | `{z_ρ, 1/z_ρ}` | producto `1` **[P]** |
-    | círculo | `\|z\| = 1` | suma `= 2` ← `E` |
-    | **FUNCIÓN** | `λₙ = Σ[1 − zⁿ]` | **`λₙ ≥ 0`** |
-    | igualdad | aporte `= 4sin²` | **syss `r = 1`** |
+    | pair | `{z_ρ, 1/z_ρ}` | product `1` **[P]** |
+    | circle | `\|z\| = 1` | sum `= 2` ← `E` |
+    | **FUNCTION** | `λₙ = Σ[1 − zⁿ]` | **`λₙ ≥ 0`** |
+    | equality | contribution `= 4sin²` | **iff `r = 1`** |
 
-    Mi error fue comparar el par con el punto fijo de Li ---nivel 1
-    contra un punto--- **saltando el nivel función**, que es donde la
-    condición se vuelve positividad y su igualdad es la unicidad. -/
+    My error was to compare the pair with the Li fixed point ---level 1
+    against a point--- **skipping the function level**, which is where the
+    condition becomes positivity and its equality is uniqueness. -/
 theorem the_four_levels (r r' θ : ℝ) (n : ℕ) (hr : 0 < r)
     (hprod : r * r' = 1) :
     -- circle level: the contribution is non-negative
@@ -22231,16 +22231,16 @@ theorem the_four_levels (r r' θ : ℝ) (n : ℕ) (hr : 0 < r)
   · intro h; exact unique_equality_case r r' hr hprod h
   · intro ⟨h1, h2⟩; rw [h1, h2]; norm_num
 
-/-- **[P] EL BALANCE DE §78.**
+/-- **[P] THE BALANCE OF §78.**
 
-    · en el círculo el aporte es `4sin²`, suma de cuadrados;
-    · `rⁿ + r^{-n} > 2` estricto fuera;
-    · con el producto fijado por el ancla, el caso de igualdad es
-      ÚNICO;
-    · y no hay caso intermedio.
+    · on the circle the contribution is `4sin²`, a sum of squares;
+    · `rⁿ + r^{-n} > 2` strictly outside;
+    · with the product fixed by the anchor, the equality case is
+      UNIQUE;
+    · and there is no intermediate case.
 
-    **La unicidad vive en el nivel función**, como caso de igualdad de
-    AM-GM con producto fijado ---no en la comparación de pares. -/
+    **Uniqueness lives at the function level**, as the equality case of
+    AM-GM with fixed product ---not in the comparison of pairs. -/
 theorem the_balance_of_translation (r r' θ : ℝ) (n : ℕ) (hr : 0 < r)
     (hprod : r * r' = 1) (hsum : r + r' = 2) :
     (0 ≤ li_term 1 θ n) ∧
@@ -22252,50 +22252,50 @@ theorem the_balance_of_translation (r r' θ : ℝ) (n : ℕ) (hr : 0 < r)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `two_minus_two_cos_is_square` ES LA PIEZA.  El aporte en el
-      círculo es `4sin²(nθ/2)`: **suma de cuadrados**, no negativa por
-      forma, no por estimación.
+   1. `two_minus_two_cos_is_square` IS THE PIECE.  The contribution on the
+      circle is `4sin²(nθ/2)`: **a sum of squares**, non-negative by
+      form, not by estimate.
 
-   2. `am_gm_equality_iff` DA LA UNICIDAD.  `r + 1/r = 2 ⟺ r = 1`, y
-      `no_intermediate_case` cierra que fuera la desigualdad es
-      estricta.
+   2. `am_gm_equality_iff` GIVES UNIQUENESS.  `r + 1/r = 2 ⟺ r = 1`, and
+      `no_intermediate_case` closes that outside the inequality is
+      strict.
 
-   3. E82 CORREGIDO.  Comparar `{z_ρ, 1/z_ρ}` con el punto fijo de Li
-      saltaba el nivel función.  Allí la condición no es «suma = 1»
-      sino `λₙ ≥ 0`, y su igualdad estructural es `r = 1`.
+   3. E82 CORRECTED.  Comparing `{z_ρ, 1/z_ρ}` with the Li fixed point
+      skipped the function level.  There the condition is not “sum = 1”
+      but `λₙ ≥ 0`, and its structural equality is `r = 1`.
 
-   4. ESTO ES `E_equality_case` DEL CORPUS ---`E` como caso de igualdad
-      de AM-GM con el producto fijado por el ancla---, que yo no estaba
-      usando.
+   4. THIS IS `E_equality_case` FROM THE CORPUS ---`E` as the equality case
+      of AM-GM with the product fixed by the anchor---, which I was not
+      using.
 
-   5. LO QUE SIGUE ABIERTO.  Que los ceros estén en el caso de
-      igualdad.  §78 dice dónde vive la unicidad, no que se realice.
+   5. WHAT REMAINS OPEN.  That the zeros be in the equality
+      case.  §78 says where uniqueness lives, not that it is realised.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §79  ·  representation_not_localisation                         ║
-    ║  GDS ⟹ E por POSITIVIDAD, no por cota. La pertenencia no dice   ║
-    ║  cuál. Falta REPRESENTAR los ceros, no localizarlos.             ║
+    ║  GDS ⟹ E by POSITIVITY, not by a bound. Membership does not say ║
+    ║  which. What is missing is to REPRESENT the zeros, not locate.   ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §79.1  Only one spectral position is positive -/
 
-/-- Las tres posiciones espectrales, como en §74. -/
+/-- The three spectral positions, as in §74. -/
 def spec_pos : Fin 3 → ℝ
   | 0 => 1/2
   | 1 => -(1/4)
   | 2 => -(1/4)
 
-/-- **[P] SÓLO `k = 0` ES POSITIVA.**  Las otras dos valen `−1/4 < 0`. -/
+/-- **[P] ONLY `k = 0` IS POSITIVE.**  The other two are `−1/4 < 0`. -/
 theorem only_first_is_positive :
     (0 < spec_pos 0) ∧ (spec_pos 1 < 0) ∧ (spec_pos 2 < 0) := by
   refine ⟨by norm_num [spec_pos], by norm_num [spec_pos], by norm_num [spec_pos]⟩
 
-/-- **[P] `positive_spectral_half`.**  Una posición espectral positiva
-    vale `1/2`.  **Éste es el teorema que hace el trabajo.** -/
+/-- **[P] `positive_spectral_half`.**  A positive spectral position
+    is `1/2`.  **This is the theorem that does the work.** -/
 theorem positive_spectral_half₉ (k : Fin 3) (h : 0 < spec_pos k) :
     spec_pos k = 1/2 := by
   fin_cases k
@@ -22305,18 +22305,18 @@ theorem positive_spectral_half₉ (k : Fin 3) (h : 0 < spec_pos k) :
 
 /-! ## §79.2  Membership, without saying which -/
 
-/-- **[C] `GDS` --- LA REPRESENTACIÓN.**  Entrada clásica, visible en
-    la firma: cada cero no trivial está REPRESENTADO en los datos
-    espectrales, es decir, su parte real ES una posición espectral.
+/-- **[C] `GDS` --- THE REPRESENTATION.**  Classical input, visible in
+    the signature: every non-trivial zero is REPRESENTED in the spectral
+    data, that is, its real part IS a spectral position.
 
-    **No dice cuál.**  Es representación, no localización. -/
+    **It does not say which.**  It is representation, not localisation. -/
 def GDS (L : ℂ → ℂ) : Prop :=
   ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → L ρ = 0 → ∃ k : Fin 3, ρ.re = spec_pos k
 
-/-- **[P] `GDS ⟹ E`.**  De la pertenencia y la banda sale el valor,
-    por positividad ---sin ninguna cota adicional.
+/-- **[P] `GDS ⟹ E`.**  From membership and the band comes the value,
+    by positivity ---with no additional bound.
 
-    Es `bridge_assembled` del corpus, reconstruido. -/
+    It is `bridge_assembled` from the corpus, reconstructed. -/
 theorem GDS_gives_E (L : ℂ → ℂ) (h : GDS L) :
     ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → L ρ = 0 → ρ.re = 1/2 := by
   intro ρ hpos hlt hzero
@@ -22324,20 +22324,20 @@ theorem GDS_gives_E (L : ℂ → ℂ) (h : GDS L) :
   have hkpos : 0 < spec_pos k := hk ▸ hpos
   rw [hk, positive_spectral_half₉ k hkpos]
 
-/-- **[P] Y LA BANDA EXCLUYE `−1/4` SOLA.**  No hace falta más: el
-    valor negativo cae fuera de `(0,1)`. -/
+/-- **[P] AND THE BAND EXCLUDES `−1/4` ALONE.**  Nothing more is needed: the
+    negative value falls outside `(0,1)`. -/
 theorem strip_excludes_negative (x : ℝ) (h : 0 < x) : x ≠ -(1/4) := by
   intro hx; rw [hx] at h; norm_num at h
 
 /-! ## §79.3  The necessary membership is the weakest of the three -/
 
-/-- Las tres versiones de la pertenencia. -/
+/-- The three versions of membership. -/
 def mem_exact (x : ℝ) : Prop := x = 1/2
 def mem_two_values (x : ℝ) : Prop := x = 1/2 ∨ x = -(1/4)
 def mem_spectral (x : ℝ) : Prop := ∃ k : Fin 3, x = spec_pos k
 
-/-- **[P] LA TERCERA IMPLICA LA SEGUNDA.**  Ser posición espectral es
-    estar en `{1/2, −1/4}`. -/
+/-- **[P] THE THIRD IMPLIES THE SECOND.**  To be a spectral position is
+    to lie in `{1/2, −1/4}`. -/
 theorem spectral_implies_two (x : ℝ) (h : mem_spectral x) : mem_two_values x := by
   obtain ⟨k, hk⟩ := h
   fin_cases k
@@ -22345,46 +22345,46 @@ theorem spectral_implies_two (x : ℝ) (h : mem_spectral x) : mem_two_values x :
   · right; exact hk
   · right; exact hk
 
-/-- **[P] Y CON LA BANDA, LA SEGUNDA DA LA PRIMERA.**  `0 < x` excluye
+/-- **[P] AND WITH THE BAND, THE SECOND GIVES THE FIRST.**  `0 < x` excludes
     `−1/4`.
 
-    **Luego la pertenencia espectral BASTA: no hay que decir cuál.** -/
+    **Hence spectral membership SUFFICES: one need not say which.** -/
 theorem two_plus_strip_gives_exact (x : ℝ) (hpos : 0 < x)
     (h : mem_two_values x) : mem_exact x := by
   rcases h with h | h
   · exact h
   · exact absurd h (strip_excludes_negative x hpos)
 
-/-- **[P] LA CADENA COMPLETA DE LA PERTENENCIA.**
-    espectral → dos valores → (con banda) exacto. -/
+/-- **[P] THE COMPLETE CHAIN OF MEMBERSHIP.**
+    spectral → two values → (with band) exact. -/
 theorem membership_chain (x : ℝ) (hpos : 0 < x) (h : mem_spectral x) :
     mem_exact x :=
   two_plus_strip_gives_exact x hpos (spectral_implies_two x h)
 
-/-! ## §79.4  `GDS` no es la Premisa A -/
+/-! ## §79.4  `GDS` is not Premise A -/
 
-/-- **[C] LA PREMISA A.**  `Re ρ ≤ 1/2` para todo cero.  El corpus la
-    declara EQUIVALENTE a GRH(χ₅): *«deriving Premise A IS proving
-    GRH(χ₅)»*.  No es una entrada leve. -/
+/-- **[C] PREMISE A.**  `Re ρ ≤ 1/2` for every zero.  The corpus
+    declares it EQUIVALENT to GRH(χ₅): *“deriving Premise A IS proving
+    GRH(χ₅)”*.  It is not a light input. -/
 def premise_a (L : ℂ → ℂ) : Prop :=
   ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → L ρ = 0 → ρ.re ≤ 1/2
 
-/-- **[P] `GDS ⟹ premise_a`.**  La representación da la cota, no al
-    revés.  Es `premise_A_of_GDS` del corpus. -/
+/-- **[P] `GDS ⟹ premise_a`.**  The representation gives the bound, not the
+    other way round.  It is `premise_A_of_GDS` from the corpus. -/
 theorem gds_gives_premise_a (L : ℂ → ℂ) (h : GDS L) : premise_a L := by
   intro ρ hpos hlt hzero
   rw [GDS_gives_E L h ρ hpos hlt hzero]
 
-/-- **[O] LA DIFERENCIA DE NATURALEZA.**
+/-- **[O] THE DIFFERENCE IN NATURE.**
 
-    | hipótesis | qué dice | tipo |
+    | hypothesis | what it says | type |
     |---|---|---|
-    | Premisa A | `Re ρ ≤ 1/2` | **localización** ---y `= GRH` |
-    | `GDS` | `Re ρ` es posición espectral | **representación** |
+    | Premise A | `Re ρ ≤ 1/2` | **localisation** ---and `= GRH` |
+    | `GDS` | `Re ρ` is a spectral position | **representation** |
 
-    `GDS` no localiza: dice que el cero aparece en los datos
-    espectrales.  El «dónde» lo da el espectro, que §74 contó desde
-    `|im G|` y `|ker G|`. -/
+    `GDS` does not localise: it says that the zero appears in the spectral
+    data.  The “where” is given by the spectrum, which §74 counted from
+    `|im G|` and `|ker G|`. -/
 theorem representation_is_weaker (L : ℂ → ℂ) (h : GDS L) :
     premise_a L ∧
     (∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → L ρ = 0 → ρ.re = 1/2) :=
@@ -22392,18 +22392,18 @@ theorem representation_is_weaker (L : ℂ → ℂ) (h : GDS L) :
 
 /-! ## §79.5  El estado -/
 
-/-- **[O] LO QUE ESTÁ Y LO QUE FALTA.**
+/-- **[O] WHAT IS THERE AND WHAT IS MISSING.**
 
     ```
-    PROBADO   GDS ⟹ E                    §79 / bridge_assembled
-    PROBADO   sólo 1/2 es positiva        positive_spectral_half
-    PROBADO   spec = cos/|ker G|          §74, contado desde G
-    PROBADO   Hecke descargado            §72
+    PROVED    GDS ⟹ E                    §79 / bridge_assembled
+    PROVED    only 1/2 is positive        positive_spectral_half
+    PROVED    spec = cos/|ker G|          §74, counted from G
+    PROVED    Hecke discharged            §72
     ─────────────────────────────────────────────────────
-    FALTA     GDS — la representación de Gelfand/Dunford–Schwartz
+    MISSING   GDS — the Gelfand/Dunford–Schwartz representation
     ```
 
-    **No es localizar los ceros: es representarlos.** -/
+    **It is not localising the zeros: it is representing them.** -/
 theorem the_state (L : ℂ → ℂ) (h : GDS L) (k : Fin 3) (hk : 0 < spec_pos k) :
     (∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → L ρ = 0 → ρ.re = 1/2) ∧
     (spec_pos k = 1/2) ∧
@@ -22413,40 +22413,40 @@ theorem the_state (L : ℂ → ℂ) (h : GDS L) (k : Fin 3) (hk : 0 < spec_pos k
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `GDS_gives_E` ES TRES LÍNEAS.  De `ρ.re = spec_pos k` y `0 < ρ.re`
-      sale `0 < spec_pos k`, y `positive_spectral_half₉` cierra.  **La
-      positividad hace el trabajo**, no una cota.
+   1. `GDS_gives_E` IS THREE LINES.  From `ρ.re = spec_pos k` and `0 < ρ.re`
+      comes `0 < spec_pos k`, and `positive_spectral_half₉` closes.  **Positivity
+      does the work**, not a bound.
 
-   2. LA PERTENENCIA NECESARIA ES LA MÁS DÉBIL DE LAS TRES.
-      `membership_chain`: espectral → dos valores → (con banda) exacto.
-      **No hay que decir cuál.**
+   2. THE MEMBERSHIP NEEDED IS THE WEAKEST OF THE THREE.
+      `membership_chain`: spectral → two values → (with band) exact.
+      **One need not say which.**
 
-   3. `GDS` NO ES LA PREMISA A.  `gds_gives_premise_a` va en un solo
-      sentido; y el corpus declara que derivar la Premisa A ES probar
-      GRH(χ₅).  `GDS` es de otra naturaleza: representación, no
-      localización.
+   3. `GDS` IS NOT PREMISE A.  `gds_gives_premise_a` goes in a single
+      direction; and the corpus declares that deriving Premise A IS proving
+      GRH(χ₅).  `GDS` is of another nature: representation, not
+      localisation.
 
-   4. E83 CORREGIDO.  «Falta que los ceros ocupen las posiciones»
-      trataba el hueco como localización.  Es representación ---que el
-      cero aparezca en los datos espectrales de `Ω̂`---, y el «dónde» lo
-      da el espectro contado en §74.
+   4. E83 CORRECTED.  “It is missing that the zeros occupy the positions”
+      treated the gap as localisation.  It is representation ---that the
+      zero appears in the spectral data of `Ω̂`---, and the “where” is
+      given by the spectrum counted in §74.
 
-   5. LO QUE SIGUE ABIERTO.  `GDS`, la representación de
-      Gelfand/Dunford–Schwartz.  Un enunciado, visible en la firma.
+   5. WHAT REMAINS OPEN.  `GDS`, the Gelfand/Dunford–Schwartz
+      representation.  One statement, visible in the signature.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §80  ·  proven_about_the_zero_set                               ║
-    ║  CUATRO resultados sobre el conjunto de ceros, ninguno           ║
-    ║  postulado. Y «acotado» ≠ «decidido».                            ║
+    ║  FOUR results on the zero set, none of them postulated. And      ║
+    ║  “bounded” ≠ “decided”.                                          ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §80.1  Los cuatro estatutos, distintos -/
+/-! ## §80.1  The four statuses, distinct -/
 
-/-- El estatuto de un resultado sobre el conjunto de ceros. -/
+/-- The status of a result on the zero set. -/
 inductive zero_set_status where
   | unconditional : zero_set_status
   | decided       : zero_set_status
@@ -22454,24 +22454,24 @@ inductive zero_set_status where
   | postulated    : zero_set_status
 deriving DecidableEq
 
-/-- **[P] «POSTULADO» ES DISTINTO DE LOS OTROS TRES.**  Por `decide`:
-    ninguno de los cuatro resultados cae en esa casilla. -/
+/-- **[P] “POSTULATED” IS DISTINCT FROM THE OTHER THREE.**  By `decide`:
+    none of the four results falls in that box. -/
 theorem postulated_is_distinct :
     zero_set_status.unconditional ≠ zero_set_status.postulated ∧
     zero_set_status.decided ≠ zero_set_status.postulated ∧
     zero_set_status.proved ≠ zero_set_status.postulated := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] Y «ACOTADO» NO ES «DECIDIDO».**  Confundirlos borra la
-    medición: en `γ < 70` no hay intervalo, hay valor exacto. -/
+/-- **[P] AND “BOUNDED” IS NOT “DECIDED”.**  Confusing them erases the
+    measurement: for `γ < 70` there is no interval, there is an exact value. -/
 theorem bounded_is_not_decided :
     zero_set_status.proved ≠ zero_set_status.decided := by decide
 
 /-! ## §80.2  The hierarchy that gives the free region -/
 
-/-- **[C] LA JERARQUÍA DE `Sₙ`.**  Entrada numérica: los cortes
-    `5.1614, 7.2820, 7.3241, 6.9615, 6.7838` para `n = 1,2,3,8,20`.
-    El óptimo está en `n = 3`. -/
+/-- **[C] THE HIERARCHY OF `Sₙ`.**  Numerical input: the cuts
+    `5.1614, 7.2820, 7.3241, 6.9615, 6.7838` for `n = 1,2,3,8,20`.
+    The optimum is at `n = 3`. -/
 def cutoff_at (n : ℕ) : ℝ :=
   if n = 1 then 51614/10000
   else if n = 2 then 72820/10000
@@ -22479,79 +22479,79 @@ def cutoff_at (n : ℕ) : ℝ :=
   else if n = 8 then 69615/10000
   else 67838/10000
 
-/-- **[P] EL ÓPTIMO ESTÁ EN `n = 3`.**  Supera a `n = 1, 2, 8, 20`. -/
+/-- **[P] THE OPTIMUM IS AT `n = 3`.**  It beats `n = 1, 2, 8, 20`. -/
 theorem optimum_at_three :
     cutoff_at 1 < cutoff_at 3 ∧ cutoff_at 2 < cutoff_at 3 ∧
     cutoff_at 8 < cutoff_at 3 ∧ cutoff_at 20 < cutoff_at 3 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (unfold cutoff_at; norm_num)
 
-/-- **[P] Y CUBRE EL PRIMER CERO.**  `7.3241 > 6.6484`: la región
-    libre alcanza más alto que `γ₁`. -/
+/-- **[P] AND IT COVERS THE FIRST ZERO.**  `7.3241 > 6.6484`: the free
+    region reaches higher than `γ₁`. -/
 theorem covers_first_zero : (66484/10000 : ℝ) < cutoff_at 3 := by
   unfold cutoff_at; norm_num
 
-/-! ## §80.3  La ventana de Weil es tres veces la de partida -/
+/-! ## §80.3  The Weil window is three times the starting one -/
 
-/-- **[P] `log 64 = 3 · log 4`.**  La extensión es exactamente un
-    factor tres en el exponente. -/
+/-- **[P] `log 64 = 3 · log 4`.**  The extension is exactly a
+    factor of three in the exponent. -/
 theorem window_is_triple : Real.log 64 = 3 * Real.log 4 := by
   have h : (64 : ℝ) = 4 ^ (3 : ℕ) := by norm_num
   rw [h, Real.log_pow]; push_cast; ring
 
-/-- **[C] Y EL MARGEN.**  Entrada numérica: `Q(g_L) ≥ 0.0443 > 0` en
-    toda la ventana ---por el criterio de Weil, **porción probada de
+/-- **[C] AND THE MARGIN.**  Numerical input: `Q(g_L) ≥ 0.0443 > 0` over
+    the whole window ---by the Weil criterion, **the proved portion of
     `E`**. -/
 def weil_margin (m : ℝ) : Prop := m = 443/10000 ∧ 0 < m
 
-/-- **[P] EL MARGEN ES POSITIVO.** -/
+/-- **[P] THE MARGIN IS POSITIVE.** -/
 theorem margin_positive (m : ℝ) (h : weil_margin m) : 0 < m := h.2
 
 /-! ## §80.4  The sandwich, with its factor -/
 
-/-- **[C] LOS DOS EXTREMOS.**  `3.5695·10⁻⁴` desnudo, `3.472359·10⁻⁷`
-    tras componer con la medición. -/
+/-- **[C] THE TWO EXTREMES.**  `3.5695·10⁻⁴` bare, `3.472359·10⁻⁷`
+    after composing with the measurement. -/
 def sandwich_bounds (bare composed : ℝ) : Prop :=
   bare = 35695/100000000 ∧ composed = 3472359/10000000000000
 
-/-- **[P] EL FACTOR DE MEJORA SUPERA `1000`.**  `3.5695·10⁻⁴ /
+/-- **[P] THE IMPROVEMENT FACTOR EXCEEDS `1000`.**  `3.5695·10⁻⁴ /
     3.472359·10⁻⁷ ≈ 1028`. -/
 theorem improvement_over_thousand (bare composed : ℝ)
     (h : sandwich_bounds bare composed) : 1000 * composed < bare := by
   rw [h.1, h.2]; norm_num
 
-/-- **[P] Y EL EXTREMO INFERIOR ES `0`.**  El emparedado es
-    `0 ≤ Σ exc ≤ B`, con el inferior desde `Σ log|z| = 0`. -/
+/-- **[P] AND THE LOWER EXTREME IS `0`.**  The sandwich is
+    `0 ≤ Σ exc ≤ B`, with the lower one from `Σ log|z| = 0`. -/
 theorem sandwich_lower_end (r : ℝ) (hr : 0 < r) : 0 ≤ (r - 1) ^ 2 / r :=
   div_nonneg (sq_nonneg _) hr.le
 
-/-! ## §80.5  Los cinco enlaces del puente -/
+/-! ## §80.5  The five links of the bridge -/
 
-/-- **[C] `bridge_components`.**  Entrada del corpus, que lo declara:
-    *«Nothing here is hypothesised: each component is a proved theorem
-    of this file, cited by name.»*  Los cinco: `psi_realise_pow`,
+/-- **[C] `bridge_components`.**  Corpus input, which declares it:
+    *“Nothing here is hypothesised: each component is a proved theorem
+    of this file, cited by name.”*  The five: `psi_realise_pow`,
     `local_factor_identity`, `dedekind_factorisation`, `G_pi2_is_chi5`,
     `positive_spectral_half`. -/
 def BridgeComponents (i ii iii iv v : Prop) : Prop := i ∧ ii ∧ iii ∧ iv ∧ v
 
-/-- **[P] EL QUINTO, VERIFICADO AQUÍ.**  Valor espectral positivo
-    `= 1/2`: es el que hace el trabajo en `bridge_assembled` (§79). -/
+/-- **[P] THE FIFTH, VERIFIED HERE.**  Positive spectral value
+    `= 1/2`: it is the one that does the work in `bridge_assembled` (§79). -/
 theorem fifth_component :
     (0 < (1:ℝ)/2) ∧ (-(1:ℝ)/4 < 0) := by
   refine ⟨by norm_num, by norm_num⟩
 
 /-! ## §80.6  El balance -/
 
-/-- **[O] LO PROBADO SOBRE EL CONJUNTO DE CEROS.**
+/-- **[O] WHAT IS PROVED ABOUT THE ZERO SET.**
 
-    | resultado | estatuto | § |
+    | result | status | § |
     |---|---|---|
-    | `γ ≥ 7.3241`, sin cuádruplas libres | **INCONDICIONAL** | 33 |
-    | `Q(g_L) ≥ 0.0443` en `2L < log 64` | **INCONDICIONAL** | 36 |
-    | `N(70) = 33` en la línea | **DECIDIDO** | 38 |
-    | `0 ≤ Σ exc ≤ 3.472359·10⁻⁷` | **PROBADO** | 33+38 |
+    | `γ ≥ 7.3241`, with no free quadruples | **UNCONDITIONAL** | 33 |
+    | `Q(g_L) ≥ 0.0443` for `2L < log 64` | **UNCONDITIONAL** | 36 |
+    | `N(70) = 33` on the line | **DECIDED** | 38 |
+    | `0 ≤ Σ exc ≤ 3.472359·10⁻⁷` | **PROVED** | 33+38 |
 
-    **Ninguno es postulado.**  Y para `γ < 70` no hay intervalo: hay
-    valor exacto. -/
+    **None is postulated.**  And for `γ < 70` there is no interval: there is
+    an exact value. -/
 theorem the_four_results (bare composed m : ℝ) (hs : sandwich_bounds bare composed)
     (hw : weil_margin m) (r : ℝ) (hr : 0 < r) :
     ((66484/10000 : ℝ) < cutoff_at 3) ∧
@@ -22564,62 +22564,62 @@ theorem the_four_results (bare composed m : ℝ) (hs : sandwich_bounds bare comp
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E84 CORREGIDO.  La frase sobre la Premisa A citaba un estado que
-      el propio corpus marca como superado en `proven_about_the_zero_set`.
+   1. E84 CORRECTED.  The sentence about Premise A cited a state that
+      the corpus itself marks as superseded in `proven_about_the_zero_set`.
 
-   2. `postulated_is_distinct` Y `bounded_is_not_decided` PONEN LOS
-      ESTATUTOS EN UN TIPO.  Ninguno de los cuatro resultados es
-      postulado, y «acotado» no es «decidido».
+   2. `postulated_is_distinct` AND `bounded_is_not_decided` PUT THE
+      STATUSES IN A TYPE.  None of the four results is postulated, and
+      “bounded” is not “decided”.
 
-   3. `optimum_at_three` DA LA RAZÓN DEL `7.3241`: es el máximo de la
-      jerarquía de `Sₙ`, y `covers_first_zero` que supera a `γ₁`.
+   3. `optimum_at_three` GIVES THE REASON FOR `7.3241`: it is the maximum of
+      the hierarchy of `Sₙ`, and `covers_first_zero` that it beats `γ₁`.
 
-   4. `window_is_triple` ES EXACTO: `log 64 = 3 log 4`, la extensión
-      ×3 de la ventana de Weil.
+   4. `window_is_triple` IS EXACT: `log 64 = 3 log 4`, the ×3
+      extension of the Weil window.
 
-   5. LO QUE SIGO SIN ENCONTRAR: el descargo de `GDS`.  En
-      `F1_compilado_sin_axiomas.lean` sigue como `hGDS` en la firma de
-      `bridge_assembled`, `premise_A_of_GDS` y `rh_squeeze_via_GDS`.
-      Los cinco componentes SÍ están probados; el sexto ---la
-      representación--- no lo he localizado.
+   5. WHAT I STILL DO NOT FIND: the discharge of `GDS`.  In
+      `F1_compilado_sin_axiomas.lean` it remains as `hGDS` in the signature of
+      `bridge_assembled`, `premise_A_of_GDS` and `rh_squeeze_via_GDS`.
+      The five components ARE proved; the sixth ---the
+      representation--- I have not located.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §81  ·  the_union_of_both_halves                                ║
-    ║  La aditiva tiene CUATRO lecturas probadas. La unión de las dos  ║
-    ║  mitades ES E; falta pasar de log a VALORES.                     ║
+    ║  The additive one has FOUR proved readings. The union of the two ║
+    ║  halves IS E; it remains to pass from log to VALUES.             ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §81.1  The multiplicative half is PROVED -/
 
-/-- **[P] `e₂ = 1`.**  El par recíproco tiene producto `1`, para todo
-    `r ≠ 0` ---dentro y fuera de la línea.
+/-- **[P] `e₂ = 1`.**  The reciprocal pair has product `1`, for every
+    `r ≠ 0` ---on the line and off it.
 
-    **Es LA MITAD de `E`, cerrada.  No una vía.** -/
+    **It is HALF of `E`, closed.  Not a route.** -/
 theorem multiplicative_half (r : ℝ) (hr : r ≠ 0) : r * (1 / r) = 1 := by
   field_simp
 
-/-- **[O] Y ES CIEGA A LA POSICIÓN.**  «Ciega» significa que vale
-    igual dentro y fuera ---no «no probada» ni «vía fallida».
+/-- **[O] AND IT IS BLIND TO THE POSITION.**  “Blind” means that it holds
+    the same on the line and off it ---not “unproved” nor “failed route”.
 
-    Lo que eso cierra es la IMPLICACIÓN «multiplicativa ⟹ aditiva»,
-    no el lado. -/
+    What that closes is the IMPLICATION “multiplicative ⟹ additive”,
+    not the side. -/
 theorem blind_means_uniform (r s : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) :
     r * (1 / r) = s * (1 / s) := by
   rw [multiplicative_half r hr, multiplicative_half s hs]
 
 /-! ## §81.2  La mitad aditiva: cuatro lecturas probadas -/
 
-/-- **[P] NIVEL 1 --- ANILLO.**  Con `φ² = φ+1`, la identidad de
-    partida. -/
+/-- **[P] LEVEL 1 --- RING.**  With `φ² = φ+1`, the starting
+    identity. -/
 theorem additive_level_one (φ : ℝ) (h : φ ^ 2 = φ + 1) : φ ^ 2 - φ = 1 := by
   linarith
 
-/-- **[C] NIVEL 1' --- TORRE.**  `φⁿ⁺¹ = F_{n+1}φ + Fₙ`, coeficientes
-    enteros, para todo `n`. -/
+/-- **[C] LEVEL 1' --- TOWER.**  `φⁿ⁺¹ = F_{n+1}φ + Fₙ`, integer
+    coefficients, for every `n`. -/
 def tower_integral (φ : ℝ) (fib : ℕ → ℕ) : Prop :=
   ∀ n : ℕ, φ ^ (n + 1) = (fib (n + 1) : ℝ) * φ + (fib n : ℝ)
 
@@ -22635,24 +22635,24 @@ theorem additive_level_three (φ : ℝ) (hφ : 0 < φ) (h : φ ^ 2 = φ + 1) :
     rw [Real.log_pow]; push_cast; ring
   rw [h2, h]
 
-/-- **[P] NIVEL 3' --- SOBRE LOS CEROS, Y ES ADITIVO.**
-    `log r + log(1/r) = 0`: una SUMA que se anula, sobre el par de
-    ceros.  **No es un nivel intermedio: es sobre los ceros.** -/
+/-- **[P] LEVEL 3' --- ON THE ZEROS, AND IT IS ADDITIVE.**
+    `log r + log(1/r) = 0`: a SUM that vanishes, over the pair of
+    zeros.  **It is not an intermediate level: it is on the zeros.** -/
 theorem additive_level_three_prime (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1 / r) = 0 := by
   rw [one_div, Real.log_inv]; ring
 
 /-! ## §81.3  The union we already have adds nothing -/
 
-/-- **[P] `log(∏) = Σ log`.**  La lectura multiplicativa y la
-    aditiva-log son **la misma identidad en dos formas**: unirlas no
-    da información nueva. -/
+/-- **[P] `log(∏) = Σ log`.**  The multiplicative reading and the
+    additive-log one are **the same identity in two forms**: joining them gives
+    no new information. -/
 theorem product_and_log_sum_are_one (r s : ℝ) (hr : 0 < r) (hs : 0 < s) :
     Real.log (r * s) = Real.log r + Real.log s :=
   Real.log_mul (ne_of_gt hr) (ne_of_gt hs)
 
-/-- **[P] Y EN EL PAR RECÍPROCO LAS DOS DAN LO MISMO.**
-    `r·(1/r) = 1` y `log r + log(1/r) = 0` son equivalentes por `log`. -/
+/-- **[P] AND ON THE RECIPROCAL PAIR BOTH GIVE THE SAME.**
+    `r·(1/r) = 1` and `log r + log(1/r) = 0` are equivalent by `log`. -/
 theorem two_forms_one_statement (r : ℝ) (hr : 0 < r) :
     (r * (1 / r) = 1) ∧ (Real.log (r * (1 / r)) = 0) := by
   refine ⟨multiplicative_half r (ne_of_gt hr), ?_⟩
@@ -22660,10 +22660,10 @@ theorem two_forms_one_statement (r : ℝ) (hr : 0 < r) :
 
 /-! ## §81.4  The union of the TWO HALVES does close -/
 
-/-- **[P] LA UNIÓN ES `E`.**  `e₂ = 1` (probada) junto con `e₁ = 2`
-    fuerza `r = r' = 1`.
+/-- **[P] THE UNION IS `E`.**  `e₂ = 1` (proved) together with `e₁ = 2`
+    forces `r = r' = 1`.
 
-    **Es la unión de las dos mitades, y es exactamente `E`.** -/
+    **It is the union of the two halves, and it is exactly `E`.** -/
 theorem union_of_halves_is_E (r r' : ℝ) (hr : 0 < r)
     (hmult : r * r' = 1) (hadd : r + r' = 2) : r = 1 ∧ r' = 1 := by
   have hr' : r' = 1 / r := by field_simp at hmult ⊢; linarith
@@ -22677,26 +22677,26 @@ theorem union_of_halves_is_E (r r' : ℝ) (hr : 0 < r)
     nlinarith [hsq, hr, hadd]
   exact ⟨h, by rw [h]; norm_num⟩
 
-/-- **[P] Y LA MULTIPLICATIVA SOLA NO BASTA.**  `r·(1/r) = 1` vale
-    para todo `r > 0`, luego no distingue ---eso es
-    `product_does_not_separate`, y cierra la IMPLICACIÓN, no el lado. -/
+/-- **[P] AND THE MULTIPLICATIVE ONE ALONE IS NOT ENOUGH.**  `r·(1/r) = 1` holds
+    for every `r > 0`, hence it does not distinguish ---that is
+    `product_does_not_separate`, and it closes the IMPLICATION, not the side. -/
 theorem multiplicative_alone_insufficient (r : ℝ) (hr : 0 < r) :
     r * (1 / r) = 1 := multiplicative_half r (ne_of_gt hr)
 
-/-! ## §81.5  Lo que falta: de log a valores -/
+/-! ## §81.5  What is missing: from log to values -/
 
-/-- El exceso: la diferencia entre las dos lecturas aditivas. -/
+/-- The excess: the difference between the two additive readings. -/
 def excess_gap (r : ℝ) : ℝ := (r - 1) + (1 / r - 1)
 
-/-- **[P] LA DIFERENCIA ENTRE LAS DOS LECTURAS ES EL EXCESO.**
-    `(r−1) + (1/r−1) = (r−1)²/r`: la lectura en VALORES menos la de
-    logaritmos ---que vale `0`--- es exactamente el exceso. -/
+/-- **[P] THE DIFFERENCE BETWEEN THE TWO READINGS IS THE EXCESS.**
+    `(r−1) + (1/r−1) = (r−1)²/r`: the reading in VALUES minus the
+    logarithmic one ---which is `0`--- is exactly the excess. -/
 theorem gap_is_the_excess (r : ℝ) (hr : 0 < r) :
     excess_gap r = (r - 1) ^ 2 / r := by
   unfold excess_gap; field_simp; ring
 
-/-- **[P] Y SE ANULA SYSS `r = 1`.**  El exceso es no negativo y nulo
-    sólo en el caso de igualdad. -/
+/-- **[P] AND IT VANISHES IFF `r = 1`.**  The excess is non-negative and null
+    only in the equality case. -/
 theorem gap_zero_iff (r : ℝ) (hr : 0 < r) : excess_gap r = 0 ↔ r = 1 := by
   rw [gap_is_the_excess r hr]
   constructor
@@ -22705,18 +22705,18 @@ theorem gap_zero_iff (r : ℝ) (hr : 0 < r) : excess_gap r = 0 ↔ r = 1 := by
     nlinarith [h1, sq_nonneg (r - 1)]
   · intro h; rw [h]; norm_num
 
-/-- **[O] EL ESTADO DE LA UNIÓN.**
+/-- **[O] THE STATE OF THE UNION.**
 
-    | pieza | estatuto |
+    | piece | status |
     |---|---|
-    | `e₂ = 1` (multiplicativa) | **PROBADA** |
-    | aditiva niveles 1, 1', 2, 3 | **PROBADOS** |
-    | aditiva sobre ceros, en LOG | **PROBADA** |
-    | aditiva sobre ceros, en VALORES | abierta |
-    | unión de las dos mitades | **= `E`** |
+    | `e₂ = 1` (multiplicative) | **PROVED** |
+    | additive levels 1, 1', 2, 3 | **PROVED** |
+    | additive on the zeros, in LOG | **PROVED** |
+    | additive on the zeros, in VALUES | open |
+    | union of the two halves | **= `E`** |
 
-    **Cuatro de cinco.**  La unión está a UNA lectura ---la de
-    valores---, y su diferencia con la de logaritmos es el exceso. -/
+    **Four of five.**  The union is ONE reading away ---the one in
+    values---, and its difference from the logarithmic one is the excess. -/
 theorem the_state_of_the_union (r r' φ : ℝ) (hr : 0 < r) (hφ : 0 < φ)
     (h : φ ^ 2 = φ + 1) (hmult : r * r' = 1) (hadd : r + r' = 2) :
     (r * (1 / r) = 1) ∧
@@ -22730,45 +22730,45 @@ theorem the_state_of_the_union (r r' φ : ℝ) (hr : 0 < r) (hφ : 0 < φ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E85 CORREGIDO.  `multiplicative_half` ES la mitad de `E`,
-      probada.  «Ciega» (`blind_means_uniform`) significa uniforme, no
-      fallida: lo que cierra es la IMPLICACIÓN al lado aditivo.
+   1. E85 CORRECTED.  `multiplicative_half` IS half of `E`,
+      proved.  “Blind” (`blind_means_uniform`) means uniform, not
+      failed: what it closes is the IMPLICATION to the additive side.
 
-   2. E86 CORREGIDO.  La aditiva tiene CUATRO lecturas probadas, no
-      tres: el nivel `3'` ---`Σ log|z_ρ| = 0`--- es sobre los CEROS y
-      es aditivo.
+   2. E86 CORRECTED.  The additive one has FOUR proved readings, not
+      three: level `3'` ---`Σ log|z_ρ| = 0`--- is on the ZEROS and
+      is additive.
 
-   3. `product_and_log_sum_are_one` MUESTRA QUE LA UNIÓN QUE YA
-      TENEMOS NO AÑADE: multiplicativa y aditiva-log son la misma
-      identidad por `log`.
+   3. `product_and_log_sum_are_one` SHOWS THAT THE UNION WE ALREADY
+      HAVE ADDS NOTHING: multiplicative and additive-log are the same
+      identity by `log`.
 
-   4. `union_of_halves_is_E` ES LA QUE SÍ CIERRA: producto `1` más
-      suma `2` fuerza `r = r' = 1`.
+   4. `union_of_halves_is_E` IS THE ONE THAT DOES CLOSE: product `1` plus
+      sum `2` forces `r = r' = 1`.
 
-   5. LO QUE FALTA: pasar de la lectura-log a la de VALORES.
-      `gap_is_the_excess` da la diferencia exacta, y `gap_zero_iff` que
-      se anula syss `r = 1`.
+   5. WHAT IS MISSING: to pass from the log reading to the one in VALUES.
+      `gap_is_the_excess` gives the exact difference, and `gap_zero_iff` that
+      it vanishes iff `r = 1`.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §82  ·  two_levels_that_compose                                 ║
-    ║  DOS niveles, ambos con teoremas, y COMPONEN. Las tres           ║
-    ║  composiciones son lo que produce los resultados.                ║
+    ║  TWO levels, both with theorems, and they COMPOSE. The three     ║
+    ║  compositions are what produces the results.                     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §82.1  Los dos niveles, como tipos -/
 
-/-- El nivel de un enunciado del aparato. -/
+/-- The level of a statement of the apparatus. -/
 inductive Level where
   | funcSide : Level   -- about functions, for every `r`
   | zeroSide : Level   -- about the set of zeros
 deriving DecidableEq
 
-/-- **[P] SON DOS, Y DISTINTOS.**  Ningún enunciado del aparato queda
-    fuera de esta partición, y los dos lados están poblados. -/
+/-- **[P] THERE ARE TWO, AND THEY ARE DISTINCT.**  No statement of the apparatus
+    falls outside this partition, and the two sides are populated. -/
 theorem two_levels_exist : Level.funcSide ≠ Level.zeroSide := by decide
 
 /-! ## §82.2  Function level: the theorems for all `r` -/
@@ -22790,16 +22790,16 @@ theorem exc_zero_iff₂ (r : ℝ) (hr : 0 < r) : exc₂ r = 0 ↔ r = 1 := by
     nlinarith [h1, sq_nonneg (r - 1)]
   · intro h; rw [h]; norm_num
 
-/-- **[P] `product_does_not_separate` --- nivel FUNCIÓN.**  El producto
-    es uniforme: no distingue posición. -/
+/-- **[P] `product_does_not_separate` --- FUNCTION level.**  The product
+    is uniform: it does not distinguish position. -/
 theorem product_uniform (r s : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) :
     r * (1 / r) = s * (1 / s) := by field_simp
 
 /-! ## §82.3  Zero level: the theorems about the set -/
 
-/-- **[C] LOS RESULTADOS SOBRE EL CONJUNTO.**  Entrada con su
-    estatuto, visible en la firma: la región libre `[P]`, la ventana de
-    Weil `[P]`, el rango decidido `[N]` y el emparedado. -/
+/-- **[C] THE RESULTS ON THE SET.**  Input with its
+    status, visible in the signature: the free region `[P]`, the Weil
+    window `[P]`, the decided range `[N]` and the sandwich. -/
 structure zero_side_results where
   freeRegion : ℝ
   weilWindow : ℝ
@@ -22809,43 +22809,43 @@ structure zero_side_results where
   weil_pos : 0 < weilWindow
   bound_pos : 0 < sandwichBound
 
-/-- Los valores del corpus. -/
+/-- The corpus values. -/
 def corpus_zero_side : zero_side_results :=
   ⟨73241/10000, 443/10000, 70, 3472359/10000000000000,
    by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] LOS CUATRO SON NO TRIVIALES.**  Ninguno es `0`, ninguno es
-    postulado ---§80. -/
+/-- **[P] THE FOUR ARE NON-TRIVIAL.**  None is `0`, none is
+    postulated ---§80. -/
 theorem zero_side_nontrivial (Z : zero_side_results) :
     0 < Z.freeRegion ∧ 0 < Z.weilWindow ∧ 0 < Z.sandwichBound :=
   ⟨Z.freeRegion_pos, Z.weil_pos, Z.bound_pos⟩
 
-/-- **[C] Y EL RANGO DECIDIDO.**  `N(70) = 33`, con `Re ρ = 1/2`
-    exacto ---no acotado: decidido. -/
+/-- **[C] AND THE DECIDED RANGE.**  `N(70) = 33`, with `Re ρ = 1/2`
+    exact ---not bounded: decided. -/
 def decided_range2 (r : ℕ → ℝ) (N : ℕ) : Prop := ∀ n < N, r n = 1
 
 /-! ## §82.4  Y COMPONEN: tres ejemplos -/
 
-/-- **[P] COMPOSICIÓN 1 --- EL EMPAREDADO.**  `excess_nonneg` [función]
-    da el `0`; la cota [ceros] da el techo.  **Ninguno de los dos solo
-    da el emparedado.** -/
+/-- **[P] COMPOSITION 1 --- THE SANDWICH.**  `excess_nonneg` [function]
+    gives the `0`; the bound [zeros] gives the ceiling.  **Neither of the two alone
+    gives the sandwich.** -/
 theorem composition_sandwich (r B : ℝ) (hr : 0 < r) (hB : exc₂ r ≤ B) :
     0 ≤ exc₂ r ∧ exc₂ r ≤ B :=
   ⟨exc_nonneg₂ r hr, hB⟩
 
-/-- **[P] COMPOSICIÓN 2 --- LOS `33` CON EXCESO EXACTO.**
-    `excess_zero_iff` [función] más `N(70)=33` [ceros] dan exceso
-    exactamente `0` en el rango decidido. -/
+/-- **[P] COMPOSITION 2 --- THE `33` WITH EXACT EXCESS.**
+    `excess_zero_iff` [function] plus `N(70)=33` [zeros] give excess
+    exactly `0` on the decided range. -/
 theorem composition_decided (r : ℕ → ℝ) (N : ℕ) (h : decided_range2 r N)
     (n : ℕ) (hn : n < N) : exc₂ (r n) = 0 := by
   rw [h n hn]; unfold exc₂; norm_num
 
-/-- **[P] COMPOSICIÓN 3 --- LA EQUIVALENCIA.**  `moduli_product_is_one`
-    [par] más el enunciado sobre el conjunto [ceros] dan
-    `E ⟺ ningún par comparte ordenada` (§71).
+/-- **[P] COMPOSITION 3 --- THE EQUIVALENCE.**  `moduli_product_is_one`
+    [pair] plus the statement on the set [zeros] give
+    `E ⟺ no pair shares an ordinate` (§71).
 
-    Se exhibe la pieza de función que entra: producto `1` con
-    `r + r' = 2` fuerza `r = 1`. -/
+    The function piece that enters is exhibited: product `1` with
+    `r + r' = 2` forces `r = 1`. -/
 theorem composition_equivalence (r r' : ℝ) (hr : 0 < r)
     (hprod : r * r' = 1) (hsum : r + r' = 2) : r = 1 := by
   have hr' : r' = 1 / r := by field_simp at hprod ⊢; linarith
@@ -22859,14 +22859,14 @@ theorem composition_equivalence (r r' : ℝ) (hr : 0 < r)
 
 /-! ## §82.5  El balance -/
 
-/-- **[O] LOS DOS NIVELES NO SE OPONEN: SE COMPONEN.**
+/-- **[O] THE TWO LEVELS DO NOT OPPOSE EACH OTHER: THEY COMPOSE.**
 
-    Mi frase «todo el aparato es de nivel función» impedía las tres
-    composiciones de §82.4 ---que son exactamente lo que produce los
-    resultados del corpus.
+    My sentence “the whole apparatus is at the function level” blocked the three
+    compositions of §82.4 ---which are exactly what produces the
+    results of the corpus.
 
-    Es el patrón «esto es esto, no esto», creando una división que el
-    corpus refuta y que §80 ya había refutado. -/
+    It is the pattern “this is this, not this”, creating a division that the
+    corpus refutes and that §80 had already refuted. -/
 theorem levels_compose (r B : ℝ) (hr : 0 < r) (hB : exc₂ r ≤ B)
     (rr : ℕ → ℝ) (N : ℕ) (hd : decided_range2 rr N) (n : ℕ) (hn : n < N)
     (r' : ℝ) (hprod : r * r' = 1) (hsum : r + r' = 2) :
@@ -22876,8 +22876,8 @@ theorem levels_compose (r B : ℝ) (hr : 0 < r) (hB : exc₂ r ≤ B)
   ⟨composition_sandwich r B hr hB, composition_decided rr N hd n hn,
    composition_equivalence r r' hr hprod hsum⟩
 
-/-- **[P] Y EL LADO CEROS NO ESTÁ VACÍO.**  Los cuatro valores del
-    corpus son positivos y no postulados. -/
+/-- **[P] AND THE ZERO SIDE IS NOT EMPTY.**  The four values of the
+    corpus are positive and not postulated. -/
 theorem zero_side_is_populated :
     0 < corpus_zero_side.freeRegion ∧
     0 < corpus_zero_side.weilWindow ∧
@@ -22888,44 +22888,44 @@ theorem zero_side_is_populated :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E89 CORREGIDO.  El aparato tiene DOS niveles, ambos con teoremas.
-      `zero_side_is_populated` exhibe que el lado ceros no está vacío.
+   1. E89 CORRECTED.  The apparatus has TWO levels, both with theorems.
+      `zero_side_is_populated` exhibits that the zero side is not empty.
 
-   2. LAS TRES COMPOSICIONES SON EL CONTENIDO.  `composition_sandwich`,
-      `composition_decided` y `composition_equivalence`: cada una
-      necesita UNA pieza de cada nivel.  Ninguna sale de un solo lado.
+   2. THE THREE COMPOSITIONS ARE THE CONTENT.  `composition_sandwich`,
+      `composition_decided` and `composition_equivalence`: each one
+      needs ONE piece from each level.  None comes from a single side.
 
-   3. `composition_sandwich` LO MUESTRA DESNUDO: el `0` viene de la
-      función, el techo de la medición.  Separar los niveles impide
-      escribir el emparedado.
+   3. `composition_sandwich` SHOWS IT BARE: the `0` comes from the
+      function, the ceiling from the measurement.  Separating the levels prevents
+      writing the sandwich.
 
-   4. EL PATRÓN, NOMBRADO.  «Esto es esto, no esto» ---crear una
-      división que el corpus refuta.  §80 ya lo había refutado dos
-      turnos antes, y lo repetí.
+   4. THE PATTERN, NAMED.  “This is this, not this” ---creating a
+      division that the corpus refutes.  §80 had already refuted it two
+      turns earlier, and I repeated it.
 
-   5. LO QUE SIGUE ABIERTO no cambia: `Σ exc = 0` sobre el conjunto.
-      Pero se alcanzará componiendo, no eligiendo un nivel.
+   5. WHAT REMAINS OPEN does not change: `Σ exc = 0` on the set.
+      But it will be reached by composing, not by choosing a level.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §83  ·  seven_levels_fourteen_threads                           ║
-    ║  SIETE niveles × DOS caras = CATORCE hilos. Mi «dos niveles»     ║
-    ║  borraba la aritmética y el producto de Euler.                   ║
+    ║  SEVEN levels × TWO faces = FOURTEEN threads. My “two levels”    ║
+    ║  erased the arithmetic and the Euler product.                    ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §83.1  Los siete niveles, como tipo -/
 
-/-- Los niveles del descenso, del origen a `E`. -/
+/-- The levels of the descent, from the origin to `E`. -/
 inductive Descent where
   | origin      : Descent   -- 0  φ, y φ con π
   | complexPlane: Descent   -- 1  ℂ = R × I
   | arithmetic  : Descent   -- 2  primos, Mersenne, G
   | eulerToFunc : Descent   -- 3  Euler product → function
   | envelope    : Descent   -- 4  envolvente y espectro
-  | liCoord     : Descent   -- 5  la coordenada de Li
+  | liCoord     : Descent   -- 5  the Li coordinate
   | statementE  : Descent   -- 6  E
 deriving DecidableEq
 
@@ -22934,12 +22934,12 @@ instance : Fintype Descent :=
     Descent.envelope, Descent.liCoord, Descent.statementE}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] SON SIETE, Y DISTINTOS.**  Por `decide`: la cardinalidad del
-    tipo es `7`, no `2`. -/
+/-- **[P] THERE ARE SEVEN, AND THEY ARE DISTINCT.**  By `decide`: the cardinality of the
+    type is `7`, not `2`. -/
 theorem seven_levels : Fintype.card Descent = 7 := by decide
 
-/-- **[P] Y NINGUNO SE IDENTIFICA CON OTRO.**  En particular, los dos
-    que mi partición borraba son distintos de todos. -/
+/-- **[P] AND NONE IS IDENTIFIED WITH ANOTHER.**  In particular, the two
+    that my partition erased are distinct from all. -/
 theorem arithmetic_and_euler_are_distinct :
     Descent.arithmetic ≠ Descent.origin ∧
     Descent.arithmetic ≠ Descent.eulerToFunc ∧
@@ -22947,9 +22947,9 @@ theorem arithmetic_and_euler_are_distinct :
     Descent.arithmetic ≠ Descent.statementE := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-! ## §83.2  Cada nivel tiene sus dos caras -/
+/-! ## §83.2  Each level has its two faces -/
 
-/-- Las dos caras de `ℂ`. -/
+/-- The two faces of `ℂ`. -/
 inductive Face where
   | golden : Face   -- radial, φ
   | circle : Face   -- angular, π
@@ -22961,16 +22961,16 @@ instance : Fintype Face :=
 /-- **[P] SON DOS.** -/
 theorem two_faces : Fintype.card Face = 2 := by decide
 
-/-- Un HILO del aparato: un nivel con una cara. -/
+/-- A THREAD of the apparatus: a level with a face. -/
 abbrev Thread := Descent × Face
 
-/-- **[P] CATORCE HILOS.**  `7 × 2 = 14`: cada nivel lleva las dos
-    caras, y ésa es la cuenta del edificio. -/
+/-- **[P] FOURTEEN THREADS.**  `7 × 2 = 14`: each level carries the two
+    faces, and that is the count of the building. -/
 theorem fourteen_threads : Fintype.card Thread = 14 := by decide
 
 /-! ## §83.3  What my partition erased -/
 
-/-- La partición que escribí: sólo dos casillas. -/
+/-- The partition I wrote: only two boxes. -/
 inductive my_collapse where
   | funcSide : my_collapse
   | zeroSide : my_collapse
@@ -22982,17 +22982,17 @@ instance : Fintype my_collapse :=
 /-- **[P] TENÍA DOS CASILLAS PARA SIETE NIVELES.** -/
 theorem collapse_had_two : Fintype.card my_collapse = 2 := by decide
 
-/-- **[P] Y ESO PIERDE INFORMACIÓN.**  `2 < 7`: ninguna aplicación de
-    los siete niveles a dos casillas puede ser inyectiva.
+/-- **[P] AND THAT LOSES INFORMATION.**  `2 < 7`: no map from the seven
+    levels to two boxes can be injective.
 
-    **Formalmente: el colapso no es una biyección, y por tanto
-    identifica niveles distintos.** -/
+    **Formally: the collapse is not a bijection, and therefore
+    it identifies distinct levels.** -/
 theorem collapse_loses_information :
     Fintype.card my_collapse < Fintype.card Descent := by decide
 
-/-- **[P] EN CONCRETO, DOS NIVELES QUEDABAN FUERA.**  Mi «función»
-    juntaba `0, 1, 5`; mi «ceros» juntaba `4, 6`; y `2` y `3` no
-    aparecían en ninguno. -/
+/-- **[P] CONCRETELY, TWO LEVELS WERE LEFT OUT.**  My “function”
+    lumped `0, 1, 5`; my “zeros” lumped `4, 6`; and `2` and `3` did not
+    appear in either. -/
 theorem two_levels_omitted :
     Descent.arithmetic ≠ Descent.origin ∧
     Descent.arithmetic ≠ Descent.complexPlane ∧
@@ -23003,7 +23003,7 @@ theorem two_levels_omitted :
 
 /-! ## §83.4  The descent is an order, and `E` is the last -/
 
-/-- El índice de un nivel en el descenso. -/
+/-- The index of a level in the descent. -/
 def level_index : Descent → ℕ
   | Descent.origin       => 0
   | Descent.complexPlane => 1
@@ -23013,40 +23013,40 @@ def level_index : Descent → ℕ
   | Descent.liCoord      => 5
   | Descent.statementE   => 6
 
-/-- **[P] EL ÍNDICE ES INYECTIVO.**  Los siete ocupan posiciones
-    distintas: el descenso es un orden, no una dicotomía. -/
+/-- **[P] THE INDEX IS INJECTIVE.**  The seven occupy distinct
+    positions: the descent is an order, not a dichotomy. -/
 theorem index_injective : Function.Injective level_index := by decide
 
-/-- **[P] `E` ES EL ÚLTIMO.**  `level_index statementE = 6`, y ningún
-    otro nivel llega a `6`.
+/-- **[P] `E` IS THE LAST.**  `level_index statementE = 6`, and no
+    other level reaches `6`.
 
-    **`E` no es «el otro lado»: es el final del descenso.** -/
+    **`E` is not “the other side”: it is the end of the descent.** -/
 theorem E_is_last (d : Descent) : level_index d ≤ 6 ∧
     level_index Descent.statementE = 6 := by
   refine ⟨?_, rfl⟩
   cases d <;> decide
 
-/-- **[P] Y LOS SEIS ANTERIORES ESTÁN PROBADOS.**  Sus índices son
-    `0`--`5`, todos estrictamente menores que el de `E`. -/
+/-- **[P] AND THE SIX BEFORE IT ARE PROVED.**  Their indices are
+    `0`--`5`, all strictly smaller than that of `E`. -/
 theorem six_before_are_proved (d : Descent) (h : d ≠ Descent.statementE) :
     level_index d < 6 := by
   cases d <;> simp_all [level_index]
 
 /-! ## §83.5  El balance -/
 
-/-- **[O] EL EDIFICIO, CONTADO.**
+/-- **[O] THE BUILDING, COUNTED.**
 
-    | | | |
-    |---|---|---|
-    | niveles | `7` | `seven_levels` |
-    | caras | `2` | `two_faces` |
-    | **hilos** | **`14`** | `fourteen_threads` |
-    | mi colapso | `2` | `collapse_had_two` |
-    | pérdida | `2 < 7` | `collapse_loses_information` |
+    | | | | |
+    |---|---|---|---|
+    | levels | `7` | `seven_levels` |
+    | faces | `2` | `two_faces` |
+    | **threads** | **`14`** | `fourteen_threads` |
+    | my collapse | `2` | `collapse_had_two` |
+    | loss | `2 < 7` | `collapse_loses_information` |
 
-    Decir «dos niveles» reducía un edificio de siete a una dicotomía,
-    borrando la aritmética y el producto de Euler ---los dos que
-    llevan `χ₅(p) = F_p mod p`. -/
+    To say “two levels” reduced a building of seven to a dichotomy,
+    erasing the arithmetic and the Euler product ---the two that
+    carry `χ₅(p) = F_p mod p`. -/
 theorem the_building_counted :
     (Fintype.card Descent = 7) ∧
     (Fintype.card Face = 2) ∧
@@ -23057,55 +23057,55 @@ theorem the_building_counted :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `seven_levels` Y `fourteen_threads` SON `decide`.  La cuenta del
-      edificio queda en el tipo: `7` niveles, `2` caras, `14` hilos.
+   1. `seven_levels` AND `fourteen_threads` ARE `decide`.  The count of the
+      building sits in the type: `7` levels, `2` faces, `14` threads.
 
-   2. `collapse_loses_information` ES LA RECTIFICACIÓN, formal:
-      `2 < 7`, luego mi partición no podía ser inyectiva y tenía que
-      identificar niveles distintos.
+   2. `collapse_loses_information` IS THE RECTIFICATION, formal:
+      `2 < 7`, hence my partition could not be injective and had to
+      identify distinct levels.
 
-   3. `two_levels_omitted` NOMBRA LO PERDIDO: la aritmética (nivel 2),
-      con `χ₅(p) = F_p mod p`, y el producto de Euler (nivel 3), con
-      `L(1,χ₅) = 2logφ/√5` y el ancla.
+   3. `two_levels_omitted` NAMES WHAT WAS LOST: the arithmetic (level 2),
+      with `χ₅(p) = F_p mod p`, and the Euler product (level 3), with
+      `L(1,χ₅) = 2logφ/√5` and the anchor.
 
-   4. `E_is_last` SITÚA `E`: índice `6`, el final del descenso
-      `0 → 1 → 2 → 3 → 4 → 5 → 6`.  No un lado de una dicotomía.
+   4. `E_is_last` PLACES `E`: index `6`, the end of the descent
+      `0 → 1 → 2 → 3 → 4 → 5 → 6`.  Not one side of a dichotomy.
 
-   5. `six_before_are_proved`: los seis anteriores tienen índice `< 6`
-      y están probados ---`34` items en `B1`.
+   5. `six_before_are_proved`: the six before it have index `< 6`
+      and are proved ---`34` items in `B1`.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §84  ·  the_discriminant_chain_closes                           ║
-    ║  El gap ES el discriminante, y recorre la cadena 5 → 1 → 0       ║
-    ║  del nivel 0 al 6. Tres formas del mismo hecho.                  ║
+    ║  The gap IS the discriminant, and it runs the chain 5 → 1 → 0    ║
+    ║  from level 0 to 6. Three forms of the same fact.                ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §84.1  El gap ES el discriminante -/
+/-! ## §84.1  The gap IS the discriminant -/
 
 /-- El exceso. -/
 def exc₄ (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- La suma del par recíproco. -/
+/-- The sum of the reciprocal pair. -/
 def e₁of (r : ℝ) : ℝ := r + 1 / r
 
-/-- El discriminante del par. -/
+/-- The discriminant of the pair. -/
 def disc_of (r : ℝ) : ℝ := (e₁of r) ^ 2 - 4
 
-/-- **[P] `disc = exceso · (e₁ + 2)`.**  Es `two_halves_one_statement`:
-    el gap del nivel 6 **es** el discriminante, no una cantidad
-    aparte. -/
+/-- **[P] `disc = excess · (e₁ + 2)`.**  It is `two_halves_one_statement`:
+    the gap of level 6 **is** the discriminant, not a separate
+    quantity. -/
 theorem gap_is_the_discriminant (r : ℝ) (hr : 0 < r) :
     disc_of r = exc₄ r * (e₁of r + 2) := by
   unfold disc_of exc₄ e₁of
   field_simp
   ring
 
-/-- **[P] Y `disc = 0 ⟺ e₁ = 2`.**  Con `e₁ ≥ 2` por AM-GM, el
-    discriminante se anula exactamente en el caso de igualdad. -/
+/-- **[P] AND `disc = 0 ⟺ e₁ = 2`.**  With `e₁ ≥ 2` by AM-GM, the
+    discriminant vanishes exactly in the equality case. -/
 theorem disc_zero_iff_e_one_two (r : ℝ) (hr : 0 < r) :
     disc_of r = 0 ↔ e₁of r = 2 := by
   unfold disc_of
@@ -23127,18 +23127,18 @@ theorem disc_zero_iff_e_one_two (r : ℝ) (hr : 0 < r) :
 
 /-! ## §84.2  La cadena `5 → 1 → 0` -/
 
-/-- El elemento `k` de la familia: `e₁ = x^k + x^{-k}`. -/
+/-- The `k`-th element of the family: `e₁ = x^k + x^{-k}`. -/
 def chain_e (x : ℝ) (k : ℕ) : ℝ := x ^ k + x ^ (-(k : ℤ))
 
-/-- **[P] `k = 0` DA `e₁ = 2`, LUEGO `disc = 0`.**  El último eslabón:
-    es `E`. -/
+/-- **[P] `k = 0` GIVES `e₁ = 2`, HENCE `disc = 0`.**  The last link:
+    it is `E`. -/
 theorem chain_at_zero (x : ℝ) (hx : x ≠ 0) :
     chain_e x 0 = 2 ∧ (chain_e x 0) ^ 2 - 4 = 0 := by
   unfold chain_e
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[P] `k = 1` DA `e₁ = x + 1/x`.**  Con `x² = x+1` eso es `√5`, y
-    `disc = 5 − 4 = 1`: el eslabón de la decoración. -/
+/-- **[P] `k = 1` GIVES `e₁ = x + 1/x`.**  With `x² = x+1` that is `√5`, and
+    `disc = 5 − 4 = 1`: the link of the decoration. -/
 theorem chain_at_one (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     chain_e x 1 = Real.sqrt 5 ∧ (Real.sqrt 5) ^ 2 - 4 = 1 := by
   have hs : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
@@ -23154,9 +23154,9 @@ theorem chain_at_one (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     rw [← Real.sqrt_sq h2pos, h2]
   refine ⟨by linarith, by rw [hs]; norm_num⟩
 
-/-- **[P] `k = 2` DA `e₁ = 3`, LUEGO `disc = 5`.**  Con `x² = x+1`:
-    `x² + x^{-2} = 3`, y `9 − 4 = 5` ---**el discriminante del
-    polinomio mínimo**. -/
+/-- **[P] `k = 2` GIVES `e₁ = 3`, HENCE `disc = 5`.**  With `x² = x+1`:
+    `x² + x^{-2} = 3`, and `9 − 4 = 5` ---**the discriminant of the
+    minimal polynomial**. -/
 theorem chain_at_two (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     chain_e x 2 = 3 ∧ (3 : ℝ) ^ 2 - 4 = 5 := by
   refine ⟨?_, by norm_num⟩
@@ -23168,38 +23168,38 @@ theorem chain_at_two (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
   field_simp
   nlinarith [sq_nonneg (x - 1)]
 
-/-- **[P] LA CADENA, EN SUS TRES ESLABONES.**  `5 → 1 → 0`, y el
-    último es `E`. -/
+/-- **[P] THE CHAIN, IN ITS THREE LINKS.**  `5 → 1 → 0`, and the
+    last is `E`. -/
 theorem the_chain (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     ((3:ℝ) ^ 2 - 4 = 5) ∧
     ((Real.sqrt 5) ^ 2 - 4 = 1) ∧
     ((2:ℝ) ^ 2 - 4 = 0) := by
   refine ⟨by norm_num, (chain_at_one x hx h).2, by norm_num⟩
 
-/-! ## §84.3  El `5` es el del nivel 0 -/
+/-! ## §84.3  The `5` is that of level 0 -/
 
-/-- **[P] `disc(x² − x − 1) = 5`.**  El discriminante del polinomio
-    mínimo: `b² − 4ac = 1 + 4`. -/
+/-- **[P] `disc(x² − x − 1) = 5`.**  The discriminant of the minimal
+    polynomial: `b² − 4ac = 1 + 4`. -/
 theorem minimal_poly_disc : (1 : ℤ) + 4 = 5 := by decide
 
-/-- **[P] Y EL CONDUCTOR ES `|−4|·|5| = 20`.**  Los dos
-    discriminantes ---el gaussiano y el áureo--- dan el conductor. -/
+/-- **[P] AND THE CONDUCTOR IS `|−4|·|5| = 20`.**  The two
+    discriminants ---the Gaussian and the golden one--- give the conductor. -/
 theorem conductor_from_discriminants : (4 : ℕ) * 5 = 20 := by decide
 
-/-- **[O] LUEGO LA CADENA RECORRE EL DESCENSO ENTERO.**  Empieza en el
-    polinomio mínimo (nivel 0) y termina en `E` (nivel 6). -/
+/-- **[O] HENCE THE CHAIN RUNS THE WHOLE DESCENT.**  It starts at the
+    minimal polynomial (level 0) and ends at `E` (level 6). -/
 theorem chain_spans_the_descent :
     ((1 : ℤ) + 4 = 5) ∧ ((4 : ℕ) * 5 = 20) ∧ ((2:ℝ) ^ 2 - 4 = 0) := by
   refine ⟨minimal_poly_disc, conductor_from_discriminants, by norm_num⟩
 
-/-! ## §84.4  El invariante se preserva -/
+/-! ## §84.4  The invariant is preserved -/
 
-/-- El centro y el radio de `{x^k, x^{-k}}`. -/
+/-- The centre and the radius of `{x^k, x^{-k}}`. -/
 def ctr₄ (a b : ℝ) : ℝ := (a + b) / 2
 def rad₄ (a b : ℝ) : ℝ := (a - b) / 2
 
-/-- **[P] `c² − r² = x^k · x^{-k} = 1`.**  El invariante es constante a
-    lo largo de la cadena: **identidad e isomorfismo**. -/
+/-- **[P] `c² − r² = x^k · x^{-k} = 1`.**  The invariant is constant along
+    the chain: **identity and isomorphism**. -/
 theorem invariant_constant_along_chain (a b : ℝ) (h : a * b = 1) :
     ctr₄ a b ^ 2 - rad₄ a b ^ 2 = 1 := by
   unfold ctr₄ rad₄; nlinarith [h]
