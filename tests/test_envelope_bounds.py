@@ -216,7 +216,7 @@ def _tstar(n: np.ndarray, mu: float, sigma: float, a0: float, b0: float) -> np.n
 
 
 def test_tstar_agrees_with_the_zeta_zero_ordinates() -> None:
-    r"""``03-mechanisms:3385`` — the agreement of $T^*(n)$ with $\gamma_n$.
+    r"""``03-mechanisms:3377`` — the agreement of $T^*(n)$ with $\gamma_n$.
 
     The site carries no figure of its own, so the assertion is on the figure
     the manuscript prints for that agreement at ``04-bridges:1235`` — "the
@@ -233,8 +233,9 @@ def test_tstar_agrees_with_the_zeta_zero_ordinates() -> None:
     """
     _claim(
         "03-mechanisms.tex",
-        r"the agreement of \$T\^\*\(n\)\$ with \$\\gamma_n\$ \(\\witness\[\\testref\{test\\_tstar\\_agrees\\_with\\_the\\_zeta\\_zero\\_ordinates\}\]\{N\}",
-        "the tstar claim site (03-mechanisms:3385)",
+        r"the agreement of \$T\^\*\(n\)\$[^.]{0,120}\$\\gamma_n\$[^.]{0,40}"
+        r"\(\\witness\[\\testref\{test\\_tstar\\_agrees\\_with\\_the\\_zeta\\_zero\\_ordinates\}\]\{N\}",
+        "the tstar claim site (03-mechanisms:3377)",
     )
     figure = _claim(
         "04-bridges.tex",
