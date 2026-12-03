@@ -55,7 +55,7 @@
         — Lawvere's fixed-point theorem and the diagonal argument (§5.3); fixed points of
           Frobenius lifts (§5.3); the reflection x ↦ 1 − x and the apex (§20.5); the descent
           datum on ℤ[ω] rebuilt from scratch (not cited: it duplicates block 4)
-    22. F1PaperNew
+    22. F1PaperCorrected
         — the corrected unit structure, the arrow, the unconditional odd-zeta determination,
           the Lucas bound for every m
     23. F1PaperHyp
@@ -69126,7 +69126,7 @@ end F1Lawvere
 end LawvereLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK 22. F1PaperNew
+-- BLOCK 22. F1PaperCorrected
 -- ════════════════════════════════════════════════════════════════════════════
 
 section PaperNewAliasesLayer
@@ -69149,7 +69149,7 @@ section PaperNewAliasesLayer
      the primality of 5), (iii)–(iv) in `F1V2.arrowB`; `F1V2.arrowB_full` composes them.
 -/
 
-namespace F1PaperNew
+namespace F1PaperCorrected
 
 noncomputable def φ : ℝ := (1 + Real.sqrt 5) / 2
 
@@ -69712,7 +69712,7 @@ theorem phi_residue_not_class_function :
         (33 : ZMod 211) ^ ((211 - 1) / 5) = 1 ∧ (179 : ZMod 211) ^ ((211 - 1) / 5) = 1) := by
   decide
 
-end F1PaperNew
+end F1PaperCorrected
 end PaperNewAliasesLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
@@ -74267,7 +74267,7 @@ alias ψ_fixes_int := _root_.F1Lawvere.ψ_fixes_int
 -- [remark rmk:F1n] PCF_unificado.lean
 alias zeta_two_over_pi_third_sq := _root_.F1PCFUnified.zeta_two_over_pi_third_sq
 -- [remark rmk:F1n] F1Paper/New.lean
-alias triad_isometry := _root_.F1PaperNew.triad_isometry
+alias triad_isometry := _root_.F1PaperCorrected.triad_isometry
 end Paper.P2.S08
 
 -- ════════ Section 3: Methods ════════
@@ -74649,12 +74649,12 @@ alias kernel_classes_do_not_fix_it := _root_.F1PaperPadic.kernel_classes_do_not_
 alias four_fibres_four_characters := _root_.F1PCFUnified.four_fibres_four_characters
 -- [proposition prop:class-angular] F1_compilado_sin_axiomas.lean
 alias contraction_is_kernel := _root_.F1PCFUnified.contraction_is_kernel
-alias G_kernel_eq_squares := _root_.F1PaperNew.G_kernel_eq_squares
-alias squares_of_units_twenty := _root_.F1PaperNew.squares_of_units_twenty
-alias units_pow_iff := _root_.F1PaperNew.units_pow_iff
-alias phi_residue_symbol := _root_.F1PaperNew.phi_residue_symbol
-alias phi_fifth_power_instances := _root_.F1PaperNew.phi_fifth_power_instances
-alias phi_residue_not_class_function := _root_.F1PaperNew.phi_residue_not_class_function
+alias G_kernel_eq_squares := _root_.F1PaperCorrected.G_kernel_eq_squares
+alias squares_of_units_twenty := _root_.F1PaperCorrected.squares_of_units_twenty
+alias units_pow_iff := _root_.F1PaperCorrected.units_pow_iff
+alias phi_residue_symbol := _root_.F1PaperCorrected.phi_residue_symbol
+alias phi_fifth_power_instances := _root_.F1PaperCorrected.phi_fifth_power_instances
+alias phi_residue_not_class_function := _root_.F1PaperCorrected.phi_residue_not_class_function
 end Paper.P3.S14
 
 namespace Paper.P3.S15
@@ -74740,7 +74740,7 @@ alias zeta_odd_pentagonal_determination := _root_.F1PCFUnified.zeta_odd_pentagon
 -- [theorem thm:odd-zeta] F1_compilado_sin_axiomas.lean
 alias hurwitz_representation_L_chi5 := _root_.F1PCFUnified.hurwitz_representation_L_chi5
 -- [theorem thm:odd-zeta] F1Paper/New.lean
-alias zeta_odd_pentagonal_determination_unconditional := _root_.F1PaperNew.zeta_odd_pentagonal_determination_unconditional
+alias zeta_odd_pentagonal_determination_unconditional := _root_.F1PaperCorrected.zeta_odd_pentagonal_determination_unconditional
 -- [theorem thm:odd-zeta] F1_cw_equivalents.lean
 alias euler_from_ideals_K := _root_.F1CW.euler_from_ideals_K
 -- [theorem thm:odd-zeta] F1_cw_equivalents.lean
@@ -75011,7 +75011,7 @@ alias operator_is_made_of_the_group := _root_.F1PCFUnified.operator_is_made_of_t
 -- [theorem thm:operator-forms] PCF_sesion_completa.lean
 alias V_unitary := _root_.F1PCFUnified.V_unitary
 -- [theorem thm:operator-forms] F1Paper/New.lean
-alias triad_isometry := _root_.F1PaperNew.triad_isometry
+alias triad_isometry := _root_.F1PaperCorrected.triad_isometry
 -- [theorem thm:operator-forms] PCF_granularity_UNIFIED_with_mathlib_verified.lean
 alias chaotic_to_fourier_periodic_in_arithmetic := _root_.PCFGranularity.chaotic_to_fourier_periodic_in_arithmetic
 -- [theorem thm:operator-forms] PCF_granularity_UNIFIED_with_mathlib_verified.lean
@@ -75087,9 +75087,9 @@ alias det_fixes_mu := _root_.F1PCFUnified.det_fixes_mu
 -- [proposition prop:spectrum-free-torsion] PCF_unificado.lean
 alias alpha_from_arity_and_conductor := _root_.F1PCFUnified.alpha_from_arity_and_conductor
 -- [proposition prop:pair-from-G] F1Paper/New.lean
-alias gCardinals_of_G := _root_.F1PaperNew.gCardinals_of_G
+alias gCardinals_of_G := _root_.F1PaperCorrected.gCardinals_of_G
 -- [proposition prop:pair-from-G] F1Paper/New.lean
-alias clauseFour_holds := _root_.F1PaperNew.clauseFour_holds
+alias clauseFour_holds := _root_.F1PaperCorrected.clauseFour_holds
 -- [proposition prop:pair-from-G] PCF_sesion_completa.lean
 alias three_readings_are_G_invariants := _root_.F1PCFUnified.three_readings_are_G_invariants
 -- [proposition prop:pair-from-G] PCF_sesion_completa.lean
@@ -75464,7 +75464,7 @@ alias spectrum_jumps := _root_.spectrum_jumps
 -- [proposition prop:lucas-spectrum] PCF_sesion_M12_unificado.lean
 alias bound_selects_one := _root_.bound_selects_one
 -- [proposition prop:lucas-spectrum] F1Paper/New.lean
-alias even_lucas_below_three_iff := _root_.F1PaperNew.even_lucas_below_three_iff
+alias even_lucas_below_three_iff := _root_.F1PaperCorrected.even_lucas_below_three_iff
 -- [corollary cor:value-is-kernel] PCF_unificado.lean
 alias the_apex_is_the_inverse_fibre_size := _root_.F1PCFUnified.the_apex_is_the_inverse_fibre_size
 -- [corollary cor:value-is-kernel] PCF_unificado.lean
@@ -75494,7 +75494,7 @@ alias algebraic_integer_gives_MonomialHalf := _root_.algebraic_integer_gives_Mon
 alias UnitStructure := _root_.UnitStructure
 /-! ### What is proved of each zero -/
 -- [proposition prop:each-zero] F1Paper/New.lean
-alias zIsAVSet_chi5 := _root_.F1PaperNew.zIsAVSet_chi5
+alias zIsAVSet_chi5 := _root_.F1PaperCorrected.zIsAVSet_chi5
 -- [proposition prop:each-zero] PCF_unificado.lean
 alias orbit_card_upstairs := _root_.F1PCFUnified.orbit_card_upstairs
 -- [proposition prop:each-zero] PCF_unificado.lean
@@ -87090,16 +87090,16 @@ end fibre_and_clock
 end FibreAndClockLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S17. steps_of_the_text.lean  (session modules of 2026-11, compiled)
+-- BLOCK S17. StepsOfTheText.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section StepsOfTheTextLayer
 
 /-
-steps_of_the_text.lean — Sprint 112. Steps that the article gave as proved in the text (level T).
+StepsOfTheText.lean — Sprint 112. Steps that the article gave as proved in the text (level T).
 -/
 
-namespace steps_of_the_text
+namespace StepsOfTheText
 
 /-! ## What the class fixes of the angular part -/
 
@@ -87393,18 +87393,18 @@ theorem fib_four_mul_mod_five (m : ℕ) :
       have : (9 : ZMod 5) = -1 := by decide
       rw [this]; ring
 
-end steps_of_the_text
+end StepsOfTheText
 
 end StepsOfTheTextLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S18. frobenius_unique.lean  (session modules of 2026-11, compiled)
+-- BLOCK S18. FrobeniusUnique.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section FrobeniusUniqueLayer
 
 /-
-frobenius_unique.lean — Sprint 114, block 1.
+FrobeniusUnique.lean — Sprint 114, block 1.
 The Frobenius lift of ℤ[φ] at each prime p ≠ 5, defined by its
 congruence and not by the character: it exists, is unique, and is the identity or the
 conjugation according as X² − X − 1 does or does not have a root modulo p.  The sign of that
@@ -87418,7 +87418,7 @@ open Polynomial
 
 set_option linter.style.longLine false
 
-namespace frobenius_unique
+namespace FrobeniusUnique
 
 /-! ## 1. The quadratic ring R[ω], ω² = ω + 1, in coordinates a + bω -/
 
@@ -88027,7 +88027,7 @@ theorem lambda_structure_away_from_five :
   ⟨fun _ hp hp5 a => frob_congruence hp hp5 a, frob_commute,
    fun _ψ hψ p hp hp5 => frob_unique hp _ (hψ p hp hp5) _ (frob_congruence hp hp5)⟩
 
-end frobenius_unique
+end FrobeniusUnique
 
 end FrobeniusUniqueLayer
 
@@ -88879,7 +88879,7 @@ end F1OddZetaImportsLayer
 -- BLOCK S27. OZCierres  (sprints 127 and 128): closures of open problems of OZ.
 -- Compiled standalone with Lean 4.36.0-rc2 and Mathlib a8754b18; no sorry, no axiom,
 -- no native_decide; axioms [propext, Classical.choice, Quot.sound].
--- Uses steps_of_the_text.algebraic_scale (block S17 of this file); pi transcendental is a hypothesis.
+-- Uses StepsOfTheText.algebraic_scale (block S17 of this file); pi transcendental is a hypothesis.
 -- ════════════════════════════════════════════════════════════════════════════
 
 section F1OddZetaClosuresLayer
@@ -88897,7 +88897,7 @@ theorem sqrt5_is_algebraic : IsAlgebraic ℚ (√5 : ℝ) := by
 /-- **The even values.**  If `L = √5 π^{2k} r` with `r ∈ ℚ` and `L ≠ 0` (the form of
 `L(2k, χ₅)`), and `π` is transcendental, then `L` is transcendental, and so is the
 polylogarithmic sum `S = √5 L = Σ χ₅(a) Li_{2k}(ζ₅^a)`.  The algebraic factor is removed by
-the corpus lemma `steps_of_the_text.algebraic_scale`. -/
+the corpus lemma `StepsOfTheText.algebraic_scale`. -/
 theorem even_value_transcendental (L S : ℝ) (k : ℕ) (hk : 0 < k) (r : ℚ)
     (hL : L = √5 * π ^ (2 * k) * r) (hL0 : L ≠ 0) (hS : S = √5 * L)
     (hπ : Transcendental ℚ π) : Transcendental ℚ L ∧ Transcendental ℚ S := by
@@ -88916,13 +88916,13 @@ theorem even_value_transcendental (L S : ℝ) (k : ℕ) (hk : 0 < k) (r : ℚ)
   · have hform : L = ((√5 : ℝ) * r) * π ^ (2 * k) := by rw [hL]; ring
     rw [hform]
     intro hA
-    exact hpow ((steps_of_the_text.algebraic_scale _ _ hc1 (mul_ne_zero hs hr)).mpr hA)
+    exact hpow ((StepsOfTheText.algebraic_scale _ _ hc1 (mul_ne_zero hs hr)).mpr hA)
   · have hform : S = ((5 : ℝ) * r) * π ^ (2 * k) := by
       rw [hS, hL]
       linear_combination (π ^ (2 * k) * (r : ℝ)) * h5
     rw [hform]
     intro hA
-    exact hpow ((steps_of_the_text.algebraic_scale _ _ hc2 (mul_ne_zero (by norm_num) hr)).mpr hA)
+    exact hpow ((StepsOfTheText.algebraic_scale _ _ hc2 (mul_ne_zero (by norm_num) hr)).mpr hA)
 
 /-- **The period from the `χ₅`-fibre of `G`.**  With `L₁ √5 = 2 log φ` (the anchor, `L(1, χ₅)`)
 and `L₋₂₀ √5 = π` (`L(1, χ₄χ₅) = π/√5`, the class-number formula of `ℚ(√-5)`),

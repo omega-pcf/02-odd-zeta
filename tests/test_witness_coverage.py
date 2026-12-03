@@ -229,7 +229,7 @@ def test_the_coverage_rule_catches_a_synthetic_bracket() -> None:
     assert not resolves("decl", "faceLine_apex")
     assert not resolves("test", "test_no_such_test_of_the_suite")
     # the forms the manuscript does carry resolve
-    assert resolves("decl", "F1PaperNew.same_def_1")
+    assert resolves("decl", "F1PaperCorrected.same_def_1")
     assert resolves("decl", "face_apex")
     assert resolves("test", "test_zeta_two_pi_squared_over_six")
     assert id_parts(r"\testref{test\_a, test\_b}") == [("test", "test_a"), ("test", "test_b")]

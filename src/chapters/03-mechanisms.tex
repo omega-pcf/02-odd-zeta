@@ -164,7 +164,7 @@ and the quotient is a domain.
 Every ring endomorphism $f$ of $\Zphi$ satisfies $f(\omega)=\omega$ or
 $f(\omega)=1-\omega$.
 \end{proposition}
-\witness[frobenius\_unique.endo\_dichotomy, frobenius\_unique.hom\_ext, endo\_on\_ω]{P}
+\witness[FrobeniusUnique.endo\_dichotomy, FrobeniusUnique.hom\_ext, endo\_on\_ω]{P}
 \begin{proof}
 $f(\omega)^2=f(\omega^2)=f(\omega)+1$, so
 $(f(\omega)-\omega)\bigl(f(\omega)-(1-\omega)\bigr)=f(\omega)^2-f(\omega)-1=0$,
@@ -497,7 +497,7 @@ and each factor governs one of them and is blind to the other.
     and, equivalently, $\omega^p\equiv\omega\pmod{p\Zphi}$ if $\varepsilon_p=+1$ and
     $\omega^p\equiv1-\omega\pmod{p\Zphi}$ if $\varepsilon_p=-1$.
 
-\witness[fib\_split\_case, fib\_inert\_case, frobenius\_unique.omega\_pow\_mod, frobenius\_unique.fib\_eq\_sign, frobenius\_unique.fib\_pred\_eq\_sign]{P}
+\witness[fib\_split\_case, fib\_inert\_case, FrobeniusUnique.omega\_pow\_mod, FrobeniusUnique.fib\_eq\_sign, FrobeniusUnique.fib\_pred\_eq\_sign]{P}
 \end{enumerate}
 \end{theorem}
 No statement in (2) uses a character.
@@ -784,7 +784,7 @@ the ring Frobenius inside a level (\cref{thm:frobenius-congruence,thm:chi5-from-
 In Lean the monoid is formalised with $\langle\golden\rangle$
 identified with $(\Z,+)$ and $\Frob_p$ with multiplication by $p$
 (\witness[psi\_comp, psi\_unique]{P}), and the ring lift by its congruence
-(\witness[frobenius\_unique.frobenius\_exists\_unique]{P}).
+(\witness[FrobeniusUnique.frobenius\_exists\_unique]{P}).
 \end{remark}
 
 \subsubsection{Cyclotomic descent and pentagonal descent}
@@ -834,7 +834,7 @@ Let $\sigma\colon\Zphi\to\Zphi$ be the ring homomorphism with
 $\sigma(\omega)=1-\omega$; it exists because $1-\omega$ is a root of
 $f_\golden$, and $\sigma\circ\sigma=\mathrm{id}$ since $\sigma^2(\omega)=1-(1-\omega)=\omega$.
 \end{definition}
-\witness[frobenius\_unique.Quadratic.σ, frobenius\_unique.Quadratic.σ\_ω, σ\_comp\_σ]{P}
+\witness[FrobeniusUnique.Quadratic.σ, FrobeniusUnique.Quadratic.σ\_ω, σ\_comp\_σ]{P}
 
 By \cref{prop:endo}, $\mathrm{id}$ and $\sigma$ are the only ring endomorphisms of $\Zphi$.  The
 lift at $p$ is not chosen between them: the congruence chooses.
@@ -846,7 +846,7 @@ Let $p\ne5$ be prime.  There is exactly one ring endomorphism $\Frob_p$ of $\Zph
 \]
 It is the identity if $x^2-x-1$ has a root modulo $p$, and $\sigma$ if it has none.
 \end{theorem}
-\witness[frobenius\_unique.frobenius\_exists\_unique, frobenius\_unique.frob\_congruence, frobenius\_unique.frob\_unique, frobenius\_unique.endo\_dichotomy, frobenius\_unique.red\_eq\_zero\_iff, frobenius\_congruence]{P}
+\witness[FrobeniusUnique.frobenius\_exists\_unique, FrobeniusUnique.frob\_congruence, FrobeniusUnique.frob\_unique, FrobeniusUnique.endo\_dichotomy, FrobeniusUnique.red\_eq\_zero\_iff, frobenius\_congruence]{P}
 \begin{proof}
 \emph{At most one.}  By \cref{prop:endo} a ring endomorphism sends $\omega$ to $\omega$ or to
 $1-\omega$, and is determined by that image.  If both satisfied the congruence, then
@@ -931,7 +931,7 @@ makes the condition at $5$ vacuous, and \cref{thm:frobenius-congruence} gives th
 structure on $\Rloc$.
 \end{corollary}
 
-The congruence at each $p\ne5$ carries a certificate of derivation (\witness[frobenius\_unique.frob\_congruence]{P}, \cref{thm:frobenius-congruence}); the
+The congruence at each $p\ne5$ carries a certificate of derivation (\witness[FrobeniusUnique.frob\_congruence]{P}, \cref{thm:frobenius-congruence}); the
 localisation itself is not formalised and remains open.
 \begin{proof}
 The nilpotent argument of \cref{thm:obstruction-five} applies to $\Z[\golden,\golden^{-1},\tfrac12]$,
@@ -947,7 +947,7 @@ according to the roots of $x^2-x-1$ modulo $p$.  It carries no $\Lambda$-structu
 \cref{def:lambda-ring}, the obstruction being the prime $5$ alone, and the $\Lambda_{\Z,E}$-structure
 extends to $\Rloc$, on which the condition at $5$ is empty.
 \end{theorem}
-\witness[frobenius\_unique.lambda\_structure\_away\_from\_five, frobenius\_unique.frob\_commute, frobenius\_unique.frobenius\_exists\_unique, no\_frobenius\_lift\_at\_five]{P}
+\witness[FrobeniusUnique.lambda\_structure\_away\_from\_five, FrobeniusUnique.frob\_commute, FrobeniusUnique.frobenius\_exists\_unique, no\_frobenius\_lift\_at\_five]{P}
 \begin{proof}
 $\Zphi$ is torsion-free, and for a torsion-free ring a $\Lambda_{\Z,E}$-structure is a family of commuting
 ring endomorphisms, one for each $p\in E$, each congruent to the $p$-th power modulo $p$
@@ -1068,7 +1068,7 @@ first point of the section at which $\chiv$ enters.
 For every prime $p\ne5$, $\varepsilon(p)=\chiv(p)$; hence $\varepsilon(n)=\chiv(n)$ for every $n$ prime to
 $5$, and $\Frob_n=\mathrm{id}$ or $\sigma$ according as $\chiv(n)=+1$ or $-1$.
 \end{theorem}
-\witnessblock[frobenius\_unique.has\_root\_iff\_sq, frobenius\_unique.has\_root\_iff\_mod5, frobenius\_unique.sign\_eq\_chi5]{P}{the reciprocity step by Mathlib's \texttt{ZMod.exists\_sq\_eq\_prime\_iff\_of\_mod\_four\_eq\_one};}
+\witnessblock[FrobeniusUnique.has\_root\_iff\_sq, FrobeniusUnique.has\_root\_iff\_mod5, FrobeniusUnique.sign\_eq\_chi5]{P}{the reciprocity step by Mathlib's \texttt{ZMod.exists\_sq\_eq\_prime\_iff\_of\_mod\_four\_eq\_one};}
 
 \witness[chi5\_is\_the\_mod5\_component, five\_sq\_iff\_mod5, root\_x2mx1\_iff\_five\_sq]{P}
 \witness[ψ\_of\_split, ψ\_of\_inert]{P}
@@ -1084,7 +1084,7 @@ $p\equiv\pm1\pmod5$, that is, when $\chiv(p)=+1$.  Both $\varepsilon$ and $\chiv
 \begin{theorem}\label{thm:s1}
 For every prime $p\ne5$, $\chiv(p)\equiv F_p\pmod p$.
 \end{theorem}
-\witness[S1Closure.chi5\_fib\_all\_primes, frobenius\_unique.fib\_eq\_sign, frobenius\_unique.sign\_eq\_chi5]{P}
+\witness[S1Closure.chi5\_fib\_all\_primes, FrobeniusUnique.fib\_eq\_sign, FrobeniusUnique.sign\_eq\_chi5]{P}
 \begin{proof}
 $F_p\equiv\varepsilon(p)$ is \cref{thm:two-spectra}(2), and $\varepsilon(p)=\chiv(p)$ is
 \cref{thm:sign-is-chi5}.
@@ -1100,7 +1100,7 @@ read off the Frobenius lift, as the next statement makes precise, and $\chiv$ en
 For every prime $p\ne5$, the congruence $\Frob_p(\omega)\equiv\omega^p\pmod p$, read in the basis
 $1,\omega$, gives $F_p\equiv\varepsilon(p)=\chiv(p)$ and $F_{p-1}\equiv\tfrac12(1-\chiv(p))\pmod p$.
 \end{corollary}
-\witness[coeffs\_mod\_p, chi5\_from\_frobenius, lambda\_structure\_gives\_chi5, frobenius\_unique.fib\_eq\_sign, frobenius\_unique.fib\_pred\_eq\_sign]{P}
+\witness[coeffs\_mod\_p, chi5\_from\_frobenius, lambda\_structure\_gives\_chi5, FrobeniusUnique.fib\_eq\_sign, FrobeniusUnique.fib\_pred\_eq\_sign]{P}
 \begin{proof}
 Coordinates can be read modulo $p$: if
 $u\omega+v\in p\Zphi$ with $u,v\in\Z$ then $p\mid u$ and $p\mid v$, because $\Zphi$ is free of rank two
@@ -1218,7 +1218,7 @@ is a span, and this one is \cref{prop:span}
 
 $G$ is the quotient of $\Zst$ by its squares: $\ker G=\{1,9\}$ is exactly the set of squares, so the
 characters of $\Zst$ that factor through $G$ are the quadratic ones
-(\witness[F1PaperNew.G\_kernel\_eq\_squares, F1PaperNew.squares\_of\_units\_twenty]{P}).
+(\witness[F1PaperCorrected.G\_kernel\_eq\_squares, F1PaperCorrected.squares\_of\_units\_twenty]{P}).
 
 \subsubsection{The component that selects the Frobenius}
 
@@ -1450,7 +1450,7 @@ splits, $\Zphi/p\cong\F_p\times\F_p$; if $p$ is inert, $\golden_p^{\,p+1}=N(\gol
 \end{proposition}
 \witnessblock[F1PaperPadic.inert\_norm\_is\_minus\_one, F1PaperPadic.split\_three\_mod\_four\_two\_part, F1PaperPadic.kernel\_classes\_do\_not\_fix\_it]{P}{on the primes listed; (i)--(ii) for every prime,}
 
-\witnessblock[steps\_of\_the\_text.inert\_pow\_succ, steps\_of\_the\_text.inert\_two\_part, steps\_of\_the\_text.two\_part\_inert\_one\_mod\_four, steps\_of\_the\_text.split\_three\_mod\_four]{P}{(iv)}
+\witnessblock[StepsOfTheText.inert\_pow\_succ, StepsOfTheText.inert\_two\_part, StepsOfTheText.two\_part\_inert\_one\_mod\_four, StepsOfTheText.split\_three\_mod\_four]{P}{(iv)}
 
 \witness[clock\_three.three\_not\_dvd\_order\_iff, clock\_three.three\_dvd\_of\_three\_dvd\_order]{P}
 over the
@@ -1490,7 +1490,7 @@ Let $n\geq3$ and let $\mathfrak p$ be a prime of $\Zphi$ of clock $n$ over $p\ne
 (i)
 
 \witness[fibres\_by\_level.split\_level\_four, fibres\_by\_level.split\_level\_twenty, fibres\_by\_level.inert\_level\_four, fibres\_by\_level.inert\_one\_mod\_four, fibres\_by\_level.inert\_not\_at\_five]{P}
-(ii), the first statement, \witness[steps\_of\_the\_text.palindromic\_norm, steps\_of\_the\_text.norm\_odd\_level\_doubled]{P}\ given that $\Phi_m$ is palindromic and $\Phi_{2m}(x)=\Phi_m(-x)$ for odd $m\ge3$, the second, proved in the text; (iii) from $\sum_{m\leq x,\ m\ \mathrm{odd}}\phi(m)=2x^2/\pi^2+O(x\log x)$;
+(ii), the first statement, \witness[StepsOfTheText.palindromic\_norm, StepsOfTheText.norm\_odd\_level\_doubled]{P}\ given that $\Phi_m$ is palindromic and $\Phi_{2m}(x)=\Phi_m(-x)$ for odd $m\ge3$, the second, proved in the text; (iii) from $\sum_{m\leq x,\ m\ \mathrm{odd}}\phi(m)=2x^2/\pi^2+O(x\log x)$;
 (i)--(iii) on every prime of every level $n\leq420$; there the inert primes carry between $0.066$ and
 $0.084$ of the mass and the kernel between $0.47$ and $0.56$, with no stable value
 (\testref{test\_retro94\_clock\_mass\_fractions\_stay\_inside\_the\_stated\_ranges}).
@@ -1528,7 +1528,7 @@ This power is the image in $\mu_n$ of the angular part $[\golden_{\mathfrak p}]$
 (\cref{prop:delta-ring}); the principal unit contributes nothing.  For $n=5$: $\golden$ is not a fifth
 power at $p=11$, and is one at $p=211$, where $\golden_{\mathfrak p}=33=94^5$.
 \end{proposition}
-\witness[F1PaperNew.units\_pow\_iff, F1PaperNew.phi\_residue\_symbol, F1PaperNew.phi\_fifth\_power\_instances]{P}
+\witness[F1PaperCorrected.units\_pow\_iff, F1PaperCorrected.phi\_residue\_symbol, F1PaperCorrected.phi\_fifth\_power\_instances]{P}
 
 Write $i_p=(p-1)/e_p$ for $p$ split and
 $i_p=2(p+1)/e_p$ for $p$ inert, the index of
@@ -1581,7 +1581,7 @@ Let $p\equiv1\pmod5$ and let $\mathfrak p=(p,\golden-r)$ be a prime of $\Zphi$ a
 \end{enumerate}
 \end{proposition}
 
-\witnessblock[steps\_of\_the\_text.fifth\_root\_trace, steps\_of\_the\_text.second\_trace, steps\_of\_the\_text.pair\_from\_trace, steps\_of\_the\_text.conjugation\_swaps]{P}{(i), (iii) from the four steps listed; (ii) Chebotarev in the layer of group $F_{20}$ (\cref{prop:phi-layers}); over the $39\,234$ prime ideals of norm $p\equiv1\pmod5$ below $10^6$ the classes have frequencies $0.2003$, $0.3999$, $0.3999$, the identification is unambiguous at every one, and the two exchanged parts of the prime side coincide (\testref{test\_retro78\_ideal\_count\_and\_class\_frequencies\_match\_the\_manuscript}).}
+\witnessblock[StepsOfTheText.fifth\_root\_trace, StepsOfTheText.second\_trace, StepsOfTheText.pair\_from\_trace, StepsOfTheText.conjugation\_swaps]{P}{(i), (iii) from the four steps listed; (ii) Chebotarev in the layer of group $F_{20}$ (\cref{prop:phi-layers}); over the $39\,234$ prime ideals of norm $p\equiv1\pmod5$ below $10^6$ the classes have frequencies $0.2003$, $0.3999$, $0.3999$, the identification is unambiguous at every one, and the two exchanged parts of the prime side coincide (\testref{test\_retro78\_ideal\_count\_and\_class\_frequencies\_match\_the\_manuscript}).}
 
 This is where the two faces of $\golden$ meet at the primes: $\golden=2\cos(\pi/5)$ names the angle, and
 with it the root of unity in which the symbol of $\golden$ is read.  Two involutions act here, and they are
@@ -1625,7 +1625,7 @@ Let $p\neq2,3,5$.
 \end{proposition}
 
 the consequence
-in (ii) from the two statements, \witness[steps\_of\_the\_text.hyperbola, steps\_of\_the\_text.hyperbola\_sqrt]{P}.  Over the $78\,495$ primes $7\leq p\leq10^6$, $N_p\leq2(p+1)$
+in (ii) from the two statements, \witness[StepsOfTheText.hyperbola, StepsOfTheText.hyperbola\_sqrt]{P}.  Over the $78\,495$ primes $7\leq p\leq10^6$, $N_p\leq2(p+1)$
 in all, and the primes of index above $X^{3/4}$ have mass $0$ at $X=10^6$, against the
 bound $1.00\sqrt X$ that the tower gives
 (\testref{test\_clock\_index\_hyperbola\_holds\_for\_all\_seven\_primes}).
@@ -1872,7 +1872,7 @@ $(F_p,F_{p-1})\equiv(-1,1)\pmod p$ exactly when $p$ is inert, and $f_p$ is the i
 $\Psi(p)$ together with the reduction of its value modulo $p$ in the ring $\Zphi$, which is where the ring Frobenius
 lives; the monoid alone does not determine it (\cref{rmk:why-monoidal}).
 \end{lemma}
-\witness[frobenius\_unique.fib\_eq\_sign, frobenius\_unique.fib\_pred\_eq\_sign, frobenius\_unique.sign\_eq\_chi5, local\_factor\_identity]{P}
+\witness[FrobeniusUnique.fib\_eq\_sign, FrobeniusUnique.fib\_pred\_eq\_sign, FrobeniusUnique.sign\_eq\_chi5, local\_factor\_identity]{P}
 \begin{proof}
 By \cref{thm:frobenius-congruence}, $\golden^p\equiv\Frob_p(\golden)\pmod{p\Zphi}$, and $\Frob_p(\golden)$ is $\golden$
 or $\sigma(\golden)=1-\golden$; since $(\golden,1)$ is a basis of $\Zphi/p$ over $\F_p$, the coordinates are
@@ -2127,7 +2127,7 @@ pentagonal points,
 \end{theorem}
 \witnessblock[zeta\_odd\_pentagonal\_determination, dedekind\_factorisation, hurwitz\_representation\_L\_chi5]{P}{with axioms \texttt{[propext, Classical.choice, Quot.sound]} only, the first under the hypothesis $L(2k+1,\chiv)\neq0$; the hypothesis is discharged from Mathlib's non-vanishing of $L(s,\chiv)$ on $\Re s\ge1$ in}
 
-\witness[F1PaperNew.zeta\_odd\_pentagonal\_determination\_unconditional]{P}
+\witness[F1PaperCorrected.zeta\_odd\_pentagonal\_determination\_unconditional]{P}
 
 Every object on the right-hand side is built from the pentagon, and $\zeta$ itself
 appears nowhere on it: the local factors of $\zeta_K$ are the products over the prime
@@ -2174,7 +2174,7 @@ and $\sum_{a=1}^{4}\chiv(a)\,\zeta(s,a/5)\in5^{s}\,\overline{\Q}$.  Indeed, for 
 because $\sum_{a=1}^{4}\chiv(a)\zeta_5^{\,an}=2\bigl(\cos\tfrac{2\pi n}5-\cos\tfrac{4\pi n}5\bigr)=\sqrt5\,\chiv(n)$
 (\witness[F1OZ.fourier\_projection]{P}; the two forms agree with the Hurwitz sums at $s=1,3,5$ to
 $40$ digits, \testref{test\_oz\_carried\_polylog\_forms\_match\_the\_hurwitz\_sums}); and $L(s,\chiv)$ is the Hurwitz sum divided by $5^{s}$.  Both
-factors, $\sqrt5$ and $5^{s}$, are algebraic and nonzero (\witness[steps\_of\_the\_text.algebraic\_scale]{P}),
+factors, $\sqrt5$ and $5^{s}$, are algebraic and nonzero (\witness[StepsOfTheText.algebraic\_scale]{P}),
 which gives the equivalence; so the determination of \cref{thm:odd-zeta} does not decide whether
 $\zeta(2k+1)$ is irrational.  $\mathrm{Li}_s(\zeta_5^{\,a})=\sum_n\zeta_5^{\,an}n^{-s}$ is the discrete Fourier
 transform of $n^{-s}$ over $\Z/5$, and $L(s,\chiv)$ is its $\chiv$-projection.  At $s=1$ the form gives a second
@@ -2183,7 +2183,7 @@ $|1-\zeta_5|^2=(5-\sqrt5)/2$, $|1-\zeta_5^2|^2=(5+\sqrt5)/2$ and ratio $\golden^
 (\witness[F1OZ.normSq\_one\_sub\_zeta5, F1OZ.normSq\_one\_sub\_zeta5\_sq, F1OZ.baker\_ratio]{P}), so $\sqrt5\,L(1,\chiv)=\log\bigl(|1-\zeta_5^2|^2/|1-\zeta_5|^2\bigr)
 =2\log\golden$, a nonzero linear form in logarithms of algebraic numbers, transcendental by Baker's theorem
 \ \cite{baker66}.  If $L(2k+1,\chiv)$ is transcendental, then $\zeta(2k+1)$ and $\zeta_K(2k+1)$ are not
-both algebraic, by \eqref{eq:dedekind} and \witness[steps\_of\_the\_text.algebraic\_scale]{P}.  The linear form is the same for every $s$ --- the points $\zeta_5^{\,a}$ and the weights
+both algebraic, by \eqref{eq:dedekind} and \witness[StepsOfTheText.algebraic\_scale]{P}.  The linear form is the same for every $s$ --- the points $\zeta_5^{\,a}$ and the weights
 $\chiv(a)/\sqrt5$ --- and only the kernel $\mathrm{Li}_s$ changes; at $s=1$ it reduces to logarithms and at
 even $s$ to Bernoulli polynomials, and at odd $s\ge3$ to neither.  The predecessor version
 \cite{gonzalez26oddzeta} read this as the reason no cancellation is expected there; it is not an argument,
@@ -3308,7 +3308,7 @@ Let $\Oone=HY$ be the operator of \cref{def:operators-J}.
 Of the faces that give a value --- tower, $T^*$ in its two writings, and $\OmH$ ---
 all land on the value $2$ of the trace $t=r+1/r$ of a ratio $r>0$, the only value at which $r=1$ (it is the focus of the
 confocal pencil of \cref{ssec:joukowski}); the fifth face counted in the tally \code{five\_faces\_four\_land} gives no value.
-\witness[eigenvalue\_half, F1PCFUnified.spectrum\_is\_anchor\_times\_orbit, F1PCFUnified.operator\_is\_tied\_to\_the\_cocone, F1PCFUnified.operator\_is\_made\_of\_the\_group, F1PCFUnified.V\_unitary, F1PaperNew.triad\_isometry, PCFGranularity.chaotic\_to\_fourier\_periodic\_in\_arithmetic, PCFGranularity.blindness\_is\_irrationality, PCFGranularity.the\_deck\_group\_is\_the\_eisenstein\_unit\_group, PCFGranularity.H\_not\_complete, PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.dual\_and\_fibre\_have\_the\_same\_size, F1CW.tower\_ham\_is\_hermitian, diagonal\_gives\_one, hpps\_parameters\_are\_the\_cocone, four\_parameters\_in\_phi, Tstar\_rewritten\_in\_phi, eleven\_components\_anchored, Tstar\_carries\_both\_faces, Tstar\_in\_connector\_clauses, Tstar\_rewritten\_in\_phi]{P}
+\witness[eigenvalue\_half, F1PCFUnified.spectrum\_is\_anchor\_times\_orbit, F1PCFUnified.operator\_is\_tied\_to\_the\_cocone, F1PCFUnified.operator\_is\_made\_of\_the\_group, F1PCFUnified.V\_unitary, F1PaperCorrected.triad\_isometry, PCFGranularity.chaotic\_to\_fourier\_periodic\_in\_arithmetic, PCFGranularity.blindness\_is\_irrationality, PCFGranularity.the\_deck\_group\_is\_the\_eisenstein\_unit\_group, PCFGranularity.H\_not\_complete, PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.dual\_and\_fibre\_have\_the\_same\_size, F1CW.tower\_ham\_is\_hermitian, diagonal\_gives\_one, hpps\_parameters\_are\_the\_cocone, four\_parameters\_in\_phi, Tstar\_rewritten\_in\_phi, eleven\_components\_anchored, Tstar\_carries\_both\_faces, Tstar\_in\_connector\_clauses, Tstar\_rewritten\_in\_phi]{P}
 
 The comparison of the faces is recorded as
 \code{tstarPhi\_is\_the\_bridge}, \code{five\_faces\_four\_land}.  The
@@ -3369,7 +3369,7 @@ $\mu=1/|\ker G|$, the product of the three cosines is $1/|\operatorname{im}G|$, 
 $|\operatorname{im}G|\cdot|\ker G|=8=\phi(20)$.  The same constants are clauses of the
 Mersenne bridge: $\sigma=M_2\golden^{-\lng}$, $\golden^{\lng}N=40$ and
 $\alpha_0=(M_2N-1)/(\golden^{\lng}N)$, with $M_2=3$ and $N=20$.
-\witness[F1PaperNew.gCardinals\_of\_G, F1PaperNew.clauseFour\_holds]{P}, which
+\witness[F1PaperCorrected.gCardinals\_of\_G, F1PaperCorrected.clauseFour\_holds]{P}, which
 close the hypotheses of \witness[three\_readings\_are\_G\_invariants, mu\_is\_kernel\_reciprocal, cos\_product\_is\_image\_reciprocal, isomorphism\_theorem, sigma\_is\_M2\_over\_two, forty\_is\_clause\_four\_times\_conductor, alpha\_from\_clauses]{P}%
 \end{proposition}
 
@@ -3899,7 +3899,7 @@ For even index the trace of the $k$-th power of the Fibonacci matrix is the Luca
 number $L_k$: the structural spectrum is $\{L_{2m}\}=\{2,3,7,18,47,\dots\}$, the
 first jump is $L_2-L_0=1$, and the only value below $3$ is $L_0=2$, certified for the first five values
 (\witness[even\_index\_gives\_integer\_trace, target\_set\_is\_derived, spectrum\_jumps, bound\_selects\_one]{P});
-for every $m$ it carries a certificate of derivation (\witness[F1PaperNew.even\_lucas\_below\_three\_iff]{P})%
+for every $m$ it carries a certificate of derivation (\witness[F1PaperCorrected.even\_lucas\_below\_three\_iff]{P})%
 \end{proposition}
 
 \begin{corollary}\label{cor:value-is-kernel}
@@ -4116,7 +4116,7 @@ $r(\rho)=|1-1/\rho|$ its coordinate.
   \item $r(\rho)=1$ exactly when $\beta=\tfrac12$.
 \end{enumerate}
 
-\witness[functionalEquation\_chi5\_discharged, realCoefficients\_chi5, closedUnderMate\_chi5, F1PaperNew.zIsAVSet\_chi5, the\_orbit\_embedding\_is\_unconditional, orbit\_card\_upstairs, where\_the\_chain\_breaks, rSq\_le\_in\_strip, trace\_ge\_two\_by\_triangle, liMap\_on\_unit\_circle\_iff]{P}
+\witness[functionalEquation\_chi5\_discharged, realCoefficients\_chi5, closedUnderMate\_chi5, F1PaperCorrected.zIsAVSet\_chi5, the\_orbit\_embedding\_is\_unconditional, orbit\_card\_upstairs, where\_the\_chain\_breaks, rSq\_le\_in\_strip, trace\_ge\_two\_by\_triangle, liMap\_on\_unit\_circle\_iff]{P}
 \end{proposition}
 
 What these facts do not give is that the zero is a member of the structure and not

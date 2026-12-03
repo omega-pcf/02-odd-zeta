@@ -78,6 +78,8 @@ Ids carried by `N` marks: **64 ids over 48 distinct**.
 - `F1Lawvere.ψ\_fixes\_int` ×1
 - `F1\_descends\_to\_Galois` ×1
 - `F1\_spectra\_anchor\_G\_bridge` ×1
+- `FrobeniusUnique.Quadratic.σ` ×1
+- `FrobeniusUnique.Quadratic.σ\_ω` ×1
 - `G` ×1
 - `GDS\_gives\_routeB` ×1
 - `G\_diagonal\_characterisation` ×1
@@ -106,8 +108,6 @@ Ids carried by `N` marks: **64 ids over 48 distinct**.
 - `endo\_on\_ω` ×1
 - `eps\_ne\_zero'` ×1
 - `fiftynine\_is\_M2\_times\_conductor\_minus\_one` ×1
-- `frobenius\_unique.Quadratic.σ` ×1
-- `frobenius\_unique.Quadratic.σ\_ω` ×1
 - `fφ\_map\_two\_irreducible` ×1
 - … 44 further distinct ids
 
