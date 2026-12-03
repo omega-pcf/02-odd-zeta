@@ -72844,17 +72844,17 @@ theorem euler_product_at_two :
     riemannZeta 2 = (Real.pi : ℂ) ^ 2 / 6 :=
   ⟨F1PCFUnified.euler_product_identity (by norm_num), riemannZeta_two⟩
 
-/-- **[P*] (4) Euler: la suma de los recíprocos de los primos diverge** (Mathlib). -/
+/-- **[P*] (4) Euler: the sum of the reciprocals of the primes diverges** (Mathlib). -/
 theorem sum_of_prime_reciprocals_diverges :
     ¬ Summable (fun p : Nat.Primes => (1 / p : ℝ)) :=
   Nat.Primes.not_summable_one_div
 
-/-- **[P*]** La coordenada del 2 en la torre —la valuación dorada del corpus,
-    `F1PCFUnified.log_phi` (= `valPhi`, Prop. 20.12)— es λ_log, el ancla binaria. -/
+/-- **[P*]** The coordinate of 2 in the tower —the golden valuation of the corpus,
+    `F1PCFUnified.log_phi` (= `valPhi`, Prop. 20.12)— is λ_log, the binary anchor. -/
 theorem tower_coord_two : F1PCFUnified.log_phi 2 = F1PCFUnified.lambda_log := rfl
 
-/-- **[P*] (5a) La frecuencia de un primo es su coordenada en la torre por log φ,
-    y φ elevado a esa coordenada devuelve el primo.** -/
+/-- **[P*] (5a) The frequency of a prime is its coordinate in the tower times log φ,
+    and φ raised to that coordinate gives back the prime.** -/
 theorem frequency_is_tower_coordinate (x : ℝ) (hx : 0 < x) :
     Real.log x = F1PCFUnified.log_phi x * Real.log F1PCFUnified.φ ∧ F1PCFUnified.φ ^ (F1PCFUnified.log_phi x) = x := by
   have hlog : Real.log F1PCFUnified.φ ≠ 0 := (Real.log_pos F1PCFUnified.φ_gt_one).ne'
@@ -72864,14 +72864,14 @@ theorem frequency_is_tower_coordinate (x : ℝ) (hx : 0 < x) :
     show Real.log F1PCFUnified.φ * (Real.log x / Real.log F1PCFUnified.φ) = Real.log x by field_simp,
     Real.exp_log hx]
 
-/-- **[P*] (5b) La coordenada de 2^e es e·λ_log.** -/
+/-- **[P*] (5b) The coordinate of 2^e is e·λ_log.** -/
 theorem tower_coord_two_pow (e : ℕ) :
     F1PCFUnified.log_phi ((2 : ℝ) ^ e) = e * F1PCFUnified.lambda_log := by
   unfold F1PCFUnified.lambda_log F1PCFUnified.log_phi
   rw [Real.log_pow]; ring
 
-/-- **[P*] (5c) La coordenada de un Mersenne:** σ(2^e − 1) = e·λ_log + log_φ(1 − 2^(−e)),
-    para e ≥ 1.  [N] la corrección es −2.5·10⁻⁴ en e = 13 y −9.7·10⁻¹⁰ en e = 31. -/
+/-- **[P*] (5c) The coordinate of a Mersenne prime:** σ(2^e − 1) = e·λ_log + log_φ(1 − 2^(−e)),
+    for e ≥ 1.  [N] the correction is −2.5·10⁻⁴ at e = 13 and −9.7·10⁻¹⁰ at e = 31. -/
 theorem tower_coord_mersenne (e : ℕ) (he : 1 ≤ e) :
     F1PCFUnified.log_phi ((2 : ℝ) ^ e - 1) = e * F1PCFUnified.lambda_log + F1PCFUnified.log_phi (1 - (2 : ℝ)⁻¹ ^ e) := by
   have h2e : (1 : ℝ) < 2 ^ e := one_lt_pow₀ (by norm_num) (by omega)
@@ -72887,14 +72887,14 @@ theorem tower_coord_mersenne (e : ℕ) (he : 1 ≤ e) :
   congr 1
   rw [← tower_coord_two_pow e]; rfl
 
-/-- **[P*] (6a) Los caracteres de los tres retículos dependen de p sólo mód 60.** -/
+/-- **[P*] (6a) The characters of the three lattices depend on p only mod 60.** -/
 theorem three_lattices_level_sixty (p : ℕ) :
     (p % 60) % 4 = p % 4 ∧ (p % 60) % 3 = p % 3 ∧ (p % 60) % 5 = p % 5 := by
   omega
 
-/-- **[P*] (6c) El Frobenius de un Mersenne en ℚ(i, √−3, √5):** para e = 2n + 1 ≥ 3,
-    M ≡ 3 (mód 4) (inerte en Gauss), M ≡ 1 (mód 3) (descompuesto en Eisenstein); y en el
-    dorado según e mód 4 (`mersenne_mod_five`). -/
+/-- **[P*] (6c) The Frobenius of a Mersenne prime in ℚ(i, √−3, √5):** for e = 2n + 1 ≥ 3,
+    M ≡ 3 (mod 4) (inert in Gauss), M ≡ 1 (mod 3) (split in Eisenstein); and in the
+    golden field according to e mod 4 (`mersenne_mod_five`). -/
 theorem mersenne_frobenius_three_lattices (n : ℕ) (hn : 1 ≤ n) :
     (2 ^ (2 * n + 1) - 1) % 4 = 3 ∧ (2 ^ (2 * n + 1) - 1) % 3 = 1 := by
   refine ⟨?_, mersenne_odd_mod_three n⟩
@@ -72902,19 +72902,19 @@ theorem mersenne_frobenius_three_lattices (n : ℕ) (hn : 1 ≤ n) :
 
 /-! ## §11  The position of a zero: what π puts, what φ puts, and the p-adic bridge
 
-  (1) La altura del n-ésimo cero es t_n = E⁻¹(n − S(t_n)) (`F1PaperHyp.height_from_envelope`;
-      en el paper, Prop. 24.11).
-      La envolvente E es el lado de π: el factor Γ (los factoriales; ½ = Γ(3/2)/√π),
-      π y el conductor (`envelope_splits`), sin primos ni ceros.
-  (2) La corrección S es el lado de φ: cada primo entra con su clase, su módulo y su
-      frecuencia, y la frecuencia es su coordenada en la torre por log φ
-      (`prime_term_from_tower`).  La suma sobre todos los primos en la recta es la
-      fórmula explícita [C]; los tamaños log p a resolución 1/T son lo que pide la
-      conjetura.
-  (3) El puente p-ádico: la coordenada en la torre es la valuación p-ádica medida en
-      la escala de φ, σ_p = −log_φ |p|_p, y |p|_∞·|p|_p = 1 (fórmula del producto en p).
-      La exactitud que falta es pegar los lugares: el arquimediano (π, E) y los
-      p-ádicos (φ, la valuación y el Frobenius). -/
+  (1) The height of the n-th zero is t_n = E⁻¹(n − S(t_n)) (`F1PaperHyp.height_from_envelope`;
+      in the paper, Prop. 24.11).
+      The envelope E is the π side: the Γ factor (the factorials; ½ = Γ(3/2)/√π),
+      π and the conductor (`envelope_splits`), with no primes and no zeros.
+  (2) The correction S is the φ side: each prime enters with its class, its modulus and its
+      frequency, and the frequency is its coordinate in the tower times log φ
+      (`prime_term_from_tower`).  The sum over all primes on the line is the
+      explicit formula [C]; the sizes log p at resolution 1/T are what the
+      conjecture asks for.
+  (3) The p-adic bridge: the coordinate in the tower is the p-adic valuation measured on
+      the scale of φ, σ_p = −log_φ |p|_p, and |p|_∞·|p|_p = 1 (product formula at p).
+      The missing exactness is gluing the places: the archimedean one (π, E) and the
+      p-adic ones (φ, the valuation and the Frobenius). -/
 
 /-- **[P*] (2) El término de un primo, escrito en la torre de φ:** para p ≥ 2,
     χ = ±1 y σ > 0, la contribución de p al argumento es −Σ (χ p^(−σ))^k sin(k t σ_p log φ)/k,
@@ -72938,8 +72938,8 @@ theorem prime_term_from_tower (p : ℕ) (hp : 2 ≤ p) (χ σ t : ℝ) (hχ : χ
     · rw [neg_one_mul, abs_neg, abs_of_pos hpos]; exact hpow
   exact local_phase_contribution (χ * (p : ℝ) ^ (-σ)) (t * Real.log p) hr
 
-/-- **[P*] (3) El puente p-ádico:** la coordenada de p en la torre es su valuación p-ádica
-    en la escala de φ, σ_p = −log_φ |p|_p, y |p|_∞ · |p|_p = 1. -/
+/-- **[P*] (3) The p-adic bridge:** the coordinate of p in the tower is its p-adic valuation
+    on the scale of φ, σ_p = −log_φ |p|_p, and |p|_∞ · |p|_p = 1. -/
 theorem tower_coordinate_is_padic_valuation (p : ℕ) [hp : Fact p.Prime] :
     F1PCFUnified.log_phi p = -Real.log ((padicNorm p p : ℚ) : ℝ) / Real.log F1PCFUnified.φ ∧
       (p : ℝ) * ((padicNorm p p : ℚ) : ℝ) = 1 := by
@@ -72951,24 +72951,24 @@ theorem tower_coordinate_is_padic_valuation (p : ℕ) [hp : Fact p.Prime] :
 
 end F1PaperPadic
 
-/-! ═══════════ F1Paper/Sixty.lean — 60 = 12·5, ζ(−1), el radio y el primo 5 (bloques N60 y Z) [P*] ═══════════ -/
+/-! ═══════════ F1Paper/Sixty.lean — 60 = 12·5, ζ(−1), the radius and the prime 5 (blocks N60 and Z) [P*] ═══════════ -/
 namespace F1PaperSixty
 
 open F1PaperPadic (gmul gpow gred)
 
 /-! ## A.  The arithmetic of 60 -/
 
-/-- Las unidades módulo 60. -/
+/-- The units modulo 60. -/
 def units60 : List ℕ := [1, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 49, 53, 59]
 
-/-- Las unidades módulo 20. -/
+/-- The units modulo 20. -/
 def units20 : List ℕ := [1, 3, 7, 9, 11, 13, 17, 19]
 
-/-- **[P*]** `units60` son exactamente los a < 60 primos con 60. -/
+/-- **[P*]** `units60` are exactly the a < 60 coprime to 60. -/
 theorem units60_spec : (List.range 60).filter (fun a => Nat.gcd a 60 == 1) = units60 := by
   decide
 
-/-- **[P*]** `units20` son exactamente los a < 20 primos con 20. -/
+/-- **[P*]** `units20` are exactly the a < 20 coprime to 20. -/
 theorem units20_spec : (List.range 20).filter (fun a => Nat.gcd a 20 == 1) = units20 := by
   decide
 
@@ -72980,37 +72980,37 @@ def G60 (a : ℕ) : Bool × Bool × Bool :=
 def xor3 (x y : Bool × Bool × Bool) : Bool × Bool × Bool :=
   (x.1 != y.1, x.2.1 != y.2.1, x.2.2 != y.2.2)
 
-/-- **[P*] N60-A2 (i).  Los cuadrados de (ℤ/60)^× son exactamente {1, 49}.** -/
+/-- **[P*] N60-A2 (i).  The squares of (ℤ/60)^× are exactly {1, 49}.** -/
 theorem squares_of_units_sixty :
     (∀ a ∈ units60, a * a % 60 = 1 ∨ a * a % 60 = 49) ∧ 1 * 1 % 60 = 1 ∧ 7 * 7 % 60 = 49 := by
   decide
 
-/-- **[P*] N60-A2 (ii).  G₆₀ es un homomorfismo.** -/
+/-- **[P*] N60-A2 (ii).  G₆₀ is a homomorphism.** -/
 theorem G60_hom : ∀ a ∈ units60, ∀ b ∈ units60, G60 (a * b % 60) = xor3 (G60 a) (G60 b) := by
   decide
 
-/-- **[P*] N60-A2 (iii).  G₆₀ es suprayectivo:** sus ocho valores, en 1, 7, 11, 13, 17, 19, 23, 29. -/
+/-- **[P*] N60-A2 (iii).  G₆₀ is surjective:** its eight values, at 1, 7, 11, 13, 17, 19, 23, 29. -/
 theorem G60_surj :
     [1, 7, 11, 13, 17, 19, 23, 29].map G60 =
       [(false, false, false), (true, false, true), (true, true, false), (false, false, true),
        (false, true, true), (true, false, false), (true, true, true), (false, true, false)] := by
   decide
 
-/-- **[P*] N60-A2 (iv).  El núcleo de G₆₀ son los cuadrados.** -/
+/-- **[P*] N60-A2 (iv).  The kernel of G₆₀ is the squares.** -/
 theorem G60_kernel_eq_squares :
     ∀ a ∈ units60, (G60 a = (false, false, false) ↔ ∃ b ∈ units60, b * b % 60 = a) := by
   decide
 
-/-- **[P*] N60-A3.  Cada clase módulo 20 se parte en dos módulo 60, separadas por p mód 3.** -/
+/-- **[P*] N60-A3.  Each class modulo 20 splits into two modulo 60, separated by p mod 3.** -/
 theorem refine_twenty_sixty :
     (∀ c ∈ units20, ∃ a ∈ units60, ∃ b ∈ units60,
         a % 20 = c ∧ b % 20 = c ∧ a % 3 = 1 ∧ b % 3 = 2) ∧
     (∀ a ∈ units60, ∀ b ∈ units60, a % 20 = b % 20 → a % 3 = b % 3 → a = b) := by
   decide
 
-/-- **[P*] N60-A4.  El teorema de la decoración en las bases 10, 20 y 60:** los cuadrados de las
-    unidades son {1, 9}, {1, 9} y {1, 49}; los tres grupos tienen exponente 4 y contienen
-    elementos de orden 4 (3 mód 10, 3 mód 20, 7 mód 60). -/
+/-- **[P*] N60-A4.  The decoration theorem in bases 10, 20 and 60:** the squares of the
+    units are {1, 9}, {1, 9} and {1, 49}; the three groups have exponent 4 and contain
+    elements of order 4 (3 mod 10, 3 mod 20, 7 mod 60). -/
 theorem decoration_three_bases :
     (∀ a ∈ [1, 3, 7, 9], (a * a % 10 = 1 ∨ a * a % 10 = 9) ∧ a ^ 4 % 10 = 1) ∧
     (∀ a ∈ units20, (a * a % 20 = 1 ∨ a * a % 20 = 9) ∧ a ^ 4 % 20 = 1) ∧
@@ -73018,9 +73018,9 @@ theorem decoration_three_bases :
     3 ^ 2 % 10 ≠ 1 ∧ 3 ^ 2 % 20 ≠ 1 ∧ 7 ^ 2 % 60 ≠ 1 := by
   decide
 
-/-- **[P*] N60-A5, N60-A6.  Lo que G₆₀ guarda y lo que no.**  16 unidades, 2 cuadrados y 8 valores
-    de G₆₀: los caracteres que pasan por G₆₀ son 8 de 16; el núcleo sigue teniendo 2 elementos
-    (el ápice ½ = 1/|ker| se conserva), pero |im G₆₀| = 8 ≠ 4 = |im G|. -/
+/-- **[P*] N60-A5, N60-A6.  What G₆₀ keeps and what it does not.**  16 units, 2 squares and 8 values
+    of G₆₀: the characters that factor through G₆₀ are 8 of 16; the kernel still has 2 elements
+    (the apex ½ = 1/|ker| is preserved), but |im G₆₀| = 8 ≠ 4 = |im G|. -/
 theorem what_G60_keeps :
     units60.length = 16 ∧ (units60.map (fun a => a * a % 60)).dedup.length = 2 ∧
     (units60.map G60).dedup.length = 8 := by
@@ -73028,26 +73028,26 @@ theorem what_G60_keeps :
 
 /-! ## Z9.  The mod-360 modules are those of 12 -/
 
-/-- Las unidades módulo 360. -/
+/-- The units modulo 360. -/
 def units360 : List ℕ := (List.range 360).filter (fun a => Nat.gcd a 360 == 1)
 
-/-- **[P*] Z9.  (ℤ/360)^× tiene 96 elementos y exponente 12, y 7 tiene orden exactamente 12.**
-    Por tanto todo carácter módulo 360 toma valores en μ₁₂.  360 = 2³·3²·5 es divisible por
-    12, 10 y 60. -/
+/-- **[P*] Z9.  (ℤ/360)^× has 96 elements and exponent 12, and 7 has order exactly 12.**
+    Hence every character modulo 360 takes values in μ₁₂.  360 = 2³·3²·5 is divisible by
+    12, 10 and 60. -/
 theorem units360_exponent_twelve :
     units360.length = 96 ∧ (∀ a ∈ units360, a ^ 12 % 360 = 1) ∧
     (∀ k ∈ [1, 2, 3, 4, 6], 7 ^ k % 360 ≠ 1) ∧
     360 = 2 ^ 3 * 3 ^ 2 * 5 ∧ 360 % 12 = 0 ∧ 360 % 10 = 0 ∧ 360 % 60 = 0 := by
   decide
 
-/-! ## B, C.  El 12, el −1/12 y 60 = 12·5 -/
+/-! ## B, C.  The 12, the −1/12 and 60 = 12·5 -/
 
-/-- **[P*] N60-B3.  χ(SL₂(ℤ)) = 1/4 + 1/6 − 1/2 = −1/12** (la aritmética del producto amalgamado
-    ℤ/4 *_{ℤ/2} ℤ/6; la identificación con ζ(−1) es de Harder [C]). -/
+/-- **[P*] N60-B3.  χ(SL₂(ℤ)) = 1/4 + 1/6 − 1/2 = −1/12** (the arithmetic of the amalgamated product
+    ℤ/4 *_{ℤ/2} ℤ/6; the identification with ζ(−1) is due to Harder [C]). -/
 theorem euler_char_SL2Z : (1 : ℚ) / 4 + 1 / 6 - 1 / 2 = -1 / 12 := by norm_num
 
-/-- **[P*, riesgo de nombres] ζ(−1) = −1/12**, desde la fórmula de Mathlib para ζ en los enteros
-    negativos y B₂ = 1/6. -/
+/-- **[P*, name risk] ζ(−1) = −1/12**, from the Mathlib formula for ζ at the negative
+    integers and B₂ = 1/6. -/
 theorem riemann_zeta_neg_one : riemannZeta (-1) = -1 / 12 := by
   have h := riemannZeta_neg_nat_eq_bernoulli 1
   have hb : bernoulli 2 = 1 / 6 := by
@@ -73056,23 +73056,23 @@ theorem riemann_zeta_neg_one : riemannZeta (-1) = -1 / 12 := by
   rw [h]
   norm_num [hb]
 
-/-- **[P*] N60-C1.  Los grupos triangulares (2, 3, n):** orden 12n/(6 − n) = 6, 12, 24, 60 para
-    n = 2, 3, 4, 5; en n = 6 el defecto se anula (caso plano, la red de Eisenstein); y en n = 5
-    el defecto es 1/2 + 1/3 + 1/5 − 1 = 1/30. -/
+/-- **[P*] N60-C1.  The triangle groups (2, 3, n):** order 12n/(6 − n) = 6, 12, 24, 60 for
+    n = 2, 3, 4, 5; at n = 6 the defect vanishes (flat case, the Eisenstein lattice); and at n = 5
+    the defect is 1/2 + 1/3 + 1/5 − 1 = 1/30. -/
 theorem triangle_groups :
     12 * 2 / (6 - 2) = 6 ∧ 12 * 3 / (6 - 3) = 12 ∧ 12 * 4 / (6 - 4) = 24 ∧
       12 * 5 / (6 - 5) = 60 ∧
     ((1 : ℚ) / 2 + 1 / 3 + 1 / 6 = 1) ∧ ((1 : ℚ) / 2 + 1 / 3 + 1 / 5 - 1 = 1 / 30) := by
   refine ⟨by decide, by decide, by decide, by decide, by norm_num, by norm_num⟩
 
-/-- **[P*] N60-C2, N60-C3.  Los órdenes:** |PSL₂(𝔽₂)| = 6, |PSL₂(𝔽₃)| = 12, |PSL₂(𝔽₅)| = 60 y
-    |SL₂(𝔽₄)| = 60 (los isomorfismos con S₃, A₄ y A₅ son clásicos [C]). -/
+/-- **[P*] N60-C2, N60-C3.  The orders:** |PSL₂(𝔽₂)| = 6, |PSL₂(𝔽₃)| = 12, |PSL₂(𝔽₅)| = 60 and
+    |SL₂(𝔽₄)| = 60 (the isomorphisms with S₃, A₄ and A₅ are classical [C]). -/
 theorem psl2_orders :
     2 * (2 ^ 2 - 1) = 6 ∧ 3 * (3 ^ 2 - 1) / 2 = 12 ∧ 5 * (5 ^ 2 - 1) / 2 = 60 ∧
       4 * (4 ^ 2 - 1) = 60 := by
   decide
 
-/-- **[P*] N60-C4.  φ en el icosaedro:** la traza del giro de 2π/5 en dimensión 3 es
+/-- **[P*] N60-C4.  φ in the icosahedron:** the trace of the rotation by 2π/5 in dimension 3 is
     1 + 2cos(2π/5) = φ. -/
 theorem icosahedral_trace :
     1 + 2 * Real.cos (2 * Real.pi / 5) = F1PCFUnified.φ := by
@@ -73080,8 +73080,8 @@ theorem icosahedral_trace :
     F1PCFUnified.cos_pi_div_five_eq]
   linear_combination F1PCFUnified.phi_sq
 
-/-- **[P*] N60-C4.  La traza del giro de 4π/5 es 1 − φ = φ̄** (la conjugación σ intercambia las dos
-    representaciones de dimensión 3). -/
+/-- **[P*] N60-C4.  The trace of the rotation by 4π/5 is 1 − φ = φ̄** (the conjugation σ swaps the two
+    representations of dimension 3). -/
 theorem icosahedral_trace_conj :
     1 + 2 * Real.cos (4 * Real.pi / 5) = 1 - F1PCFUnified.φ := by
   rw [show 4 * Real.pi / 5 = Real.pi - Real.pi / 5 by ring, Real.cos_pi_sub,
@@ -73090,24 +73090,24 @@ theorem icosahedral_trace_conj :
 
 /-! ## D.  The values at s = −1 and s = 0 (generalized Bernoulli numbers) -/
 
-/-- El polinomio de Bernoulli B₂(x) = x² − x + 1/6. -/
+/-- The Bernoulli polynomial B₂(x) = x² − x + 1/6. -/
 def B2 (x : ℚ) : ℚ := x ^ 2 - x + 1 / 6
 
 /-- B_{2,χ₅} = 5·Σ χ₅(a) B₂(a/5). -/
 def B2chi5 : ℚ := 5 * (B2 (1 / 5) - B2 (2 / 5) - B2 (3 / 5) + B2 (4 / 5))
 
-/-- **[P*] N60-D1.  B_{2,χ₅} = 4/5, así que L(−1, χ₅) = −B_{2,χ₅}/2 = −2/5, y
+/-- **[P*] N60-D1.  B_{2,χ₅} = 4/5, so L(−1, χ₅) = −B_{2,χ₅}/2 = −2/5, and
     ζ_K(−1) = ζ(−1)·L(−1, χ₅) = 1/30.** -/
 theorem L_neg_one_chi5 :
     B2chi5 = 4 / 5 ∧ -B2chi5 / 2 = -2 / 5 ∧ (-1 / 12 : ℚ) * (-2 / 5) = 1 / 30 := by
   unfold B2chi5 B2
   norm_num
 
-/-- El logaritmo discreto en base 2 módulo 5. -/
+/-- The discrete logarithm in base 2 modulo 5. -/
 def dlog5 (a : ℕ) : ℕ :=
   if a % 5 = 1 then 0 else if a % 5 = 2 then 1 else if a % 5 = 4 then 2 else 3
 
-/-- iᵏ como entero de Gauss (re, im). -/
+/-- iᵏ as a Gaussian integer (re, im). -/
 def ipow (k : ℕ) : ℤ × ℤ :=
   if k % 4 = 0 then (1, 0) else if k % 4 = 1 then (0, 1) else if k % 4 = 2 then (-1, 0) else (0, -1)
 
@@ -73117,39 +73117,39 @@ def chi4 (a : ℕ) : ℤ := if a % 4 = 1 then 1 else -1
 /-- χ₄·ψ₅^e, con ψ₅(2) = i. -/
 def chi4psi5 (e a : ℕ) : ℤ × ℤ := (chi4 a * (ipow (e * dlog5 a)).1, chi4 a * (ipow (e * dlog5 a)).2)
 
-/-- **[P*] N60-D3 (i).  χ₄ψ₅ y χ₄ψ₅³ separan el núcleo de G** (valen 1 en la clase 1 y −1 en la
-    clase 9), **son pares** (valen 1 en 19 ≡ −1) y **su cuadrado es χ₅.** -/
+/-- **[P*] N60-D3 (i).  χ₄ψ₅ and χ₄ψ₅³ separate the kernel of G** (they take the value 1 on class 1 and −1 on
+    class 9), **are even** (they take the value 1 at 19 ≡ −1) and **their square is χ₅.** -/
 theorem quartic_separate_kernel :
     chi4psi5 1 1 = (1, 0) ∧ chi4psi5 1 9 = (-1, 0) ∧ chi4psi5 3 1 = (1, 0) ∧
       chi4psi5 3 9 = (-1, 0) ∧ chi4psi5 1 19 = (1, 0) ∧ chi4psi5 3 19 = (1, 0) ∧
     (∀ a ∈ units20, ipow (2 * dlog5 a) = (if a % 5 = 1 ∨ a % 5 = 4 then (1, 0) else (-1, 0))) := by
   decide
 
-/-- **[P*] N60-D3 (ii).  Los valores de χ₄ψ₅ en las ocho clases** (los coeficientes de la suma de abajo). -/
+/-- **[P*] N60-D3 (ii).  The values of χ₄ψ₅ on the eight classes** (the coefficients of the sum below). -/
 theorem quartic_values :
     units20.map (chi4psi5 1) =
       [(1, 0), (0, 1), (0, -1), (-1, 0), (-1, 0), (0, -1), (0, 1), (1, 0)] := by
   decide
 
-/-- Parte real e imaginaria de B_{2,χ₄ψ₅} = 20·Σ χ(a) B₂(a/20), con los valores de `quartic_values`. -/
+/-- Real and imaginary part of B_{2,χ₄ψ₅} = 20·Σ χ(a) B₂(a/20), with the values from `quartic_values`. -/
 def B2quart_re : ℚ := 20 * (B2 (1 / 20) - B2 (9 / 20) - B2 (11 / 20) + B2 (19 / 20))
 def B2quart_im : ℚ := 20 * (B2 (3 / 20) - B2 (7 / 20) - B2 (13 / 20) + B2 (17 / 20))
 
-/-- **[P*] N60-D3 (iii).  B_{2,χ₄ψ₅} = 8 + 4i, así que L(−1, χ₄ψ₅) = −4 − 2i, y
-    |L(−1, χ₄ψ₅)|² = 20, el conductor.** -/
+/-- **[P*] N60-D3 (iii).  B_{2,χ₄ψ₅} = 8 + 4i, so L(−1, χ₄ψ₅) = −4 − 2i, and
+    |L(−1, χ₄ψ₅)|² = 20, the conductor.** -/
 theorem L_neg_one_quartic :
     B2quart_re = 8 ∧ B2quart_im = 4 ∧ (-B2quart_re / 2) ^ 2 + (-B2quart_im / 2) ^ 2 = 20 := by
   unfold B2quart_re B2quart_im B2
   norm_num
 
-/-- **[P*] N60-D2.  ψ₅ es impar y B_{2,ψ₅} = 0:** L(−1, ψ₅) = 0 (partes real e imaginaria). -/
+/-- **[P*] N60-D2.  ψ₅ is odd and B_{2,ψ₅} = 0:** L(−1, ψ₅) = 0 (real and imaginary parts). -/
 theorem L_neg_one_psi5 :
     ipow (dlog5 4) = (-1, 0) ∧
     5 * (B2 (1 / 5) - B2 (4 / 5)) = 0 ∧ 5 * (B2 (2 / 5) - B2 (3 / 5)) = 0 := by
   refine ⟨by decide, ?_, ?_⟩ <;> (unfold B2; norm_num)
 
-/-- **[P*] N60-D4.  El cuerpo del decágono ℚ(ζ₂₀)⁺:** (ℤ/20)^×/{±1} es cíclico de orden 4,
-    generado por 3 (que separa 1 de 9), y
+/-- **[P*] N60-D4.  The field of the decagon ℚ(ζ₂₀)⁺:** (ℤ/20)^×/{±1} is cyclic of order 4,
+    generated by 3 (which separates 1 from 9), and
     ζ_F(−1) = ζ(−1)·L(−1, χ₅)·|L(−1, χ₄ψ₅)|² = (−1/12)(−2/5)·20 = 2/3. -/
 theorem decagon_field :
     (∀ a ∈ units20, ∃ k ∈ [0, 1, 2, 3], 3 ^ k % 20 = a ∨ (20 - 3 ^ k % 20) % 20 = a) ∧
@@ -73157,19 +73157,19 @@ theorem decagon_field :
     ((-1 / 12 : ℚ) * (-2 / 5) * 20 = 2 / 3) := by
   refine ⟨by decide, by decide, by decide, by decide, by norm_num⟩
 
-/-- **[P*] N60-D6.  El par impar en s = 0:** B_{1,ψ₅} = (1/5)Σ a·ψ₅(a) = (−3 − i)/5, así que
-    L(0, ψ₅) = (3 + i)/5, y h⁻(ℚ(ζ₅)) = 10·|L(0, ψ₅)/2|² = 1. -/
+/-- **[P*] N60-D6.  The odd pair at s = 0:** B_{1,ψ₅} = (1/5)Σ a·ψ₅(a) = (−3 − i)/5, so
+    L(0, ψ₅) = (3 + i)/5, and h⁻(ℚ(ζ₅)) = 10·|L(0, ψ₅)/2|² = 1. -/
 theorem L_zero_psi5 :
     ((1 : ℚ) * 1 + 0 * 2 + 0 * 3 + (-1) * 4) / 5 = -3 / 5 ∧
     ((0 : ℚ) * 1 + 1 * 2 + (-1) * 3 + 0 * 4) / 5 = -1 / 5 ∧
     (10 : ℚ) * (((3 / 5) / 2) ^ 2 + ((1 / 5) / 2) ^ 2) = 1 := by
   norm_num
 
-/-- **[P*] N60-D6 (completa).  Las dos impares reales módulo 20 en s = 0:** L(0, χ) = −B_{1,χ}
-    = −(1/f)·Σ χ(a)·a.  χ₄: −(1 − 3)/4 = 1/2 = 2h(−4)/w(−4) = 2·1/4.  χ₋₂₀ = χ₄χ₅ (valores
-    1, 1, 1, 1, −1, −1, −1, −1 en 1, 3, 7, 9, 11, 13, 17, 19): −(−40)/20 = 2 = 2h(−20)/w(−20)
-    = 2·2/2.  Con `L_zero_psi5`, las cuatro impares módulo 20 (ψ₅, ψ₅³, χ₄, χ₋₂₀) tienen ancla
-    exacta en s = 0 (la identificación con el valor analítico es clásica [C]). -/
+/-- **[P*] N60-D6 (complete).  The two real odd characters modulo 20 at s = 0:** L(0, χ) = −B_{1,χ}
+    = −(1/f)·Σ χ(a)·a.  χ₄: −(1 − 3)/4 = 1/2 = 2h(−4)/w(−4) = 2·1/4.  χ₋₂₀ = χ₄χ₅ (values
+    1, 1, 1, 1, −1, −1, −1, −1 at 1, 3, 7, 9, 11, 13, 17, 19): −(−40)/20 = 2 = 2h(−20)/w(−20)
+    = 2·2/2.  With `L_zero_psi5`, the four odd characters modulo 20 (ψ₅, ψ₅³, χ₄, χ₋₂₀) have an exact
+    anchor at s = 0 (the identification with the analytic value is classical [C]). -/
 theorem L_zero_odd_real :
     (units20.map fun a => chi4 a * (if a % 5 = 1 ∨ a % 5 = 4 then (1 : ℤ) else -1))
       = [1, 1, 1, 1, -1, -1, -1, -1] ∧
@@ -73178,10 +73178,10 @@ theorem L_zero_odd_real :
     (2 : ℚ) * 1 / 4 = 1 / 2 ∧ (2 : ℚ) * 2 / 2 = 2 := by
   refine ⟨by decide, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-/-! ## E.  Los Mersenne conforme crece p -/
+/-! ## E.  The Mersenne numbers as p grows -/
 
-/-- **[P*] N60-E1.  2^n mód 5 recorre 1, 2, 4, 3 con periodo 4:** la clase cuártica en 5 de
-    M + 1 = 2^n es ψ₅(2)^n = iⁿ (dlog₅(2^n) = n mód 4). -/
+/-- **[P*] N60-E1.  2^n mod 5 runs through 1, 2, 4, 3 with period 4:** the quartic class at 5 of
+    M + 1 = 2^n is ψ₅(2)^n = iⁿ (dlog₅(2^n) = n mod 4). -/
 theorem two_pow_mod_five_cycle (n : ℕ) :
     2 ^ (4 * n) % 5 = 1 ∧ 2 ^ (4 * n + 1) % 5 = 2 ∧ 2 ^ (4 * n + 2) % 5 = 4 ∧
       2 ^ (4 * n + 3) % 5 = 3 := by
@@ -73195,11 +73195,11 @@ theorem two_pow_mod_five_cycle (n : ℕ) :
     · rw [show 4 * (k + 1) + 2 = (4 * k + 2) + 4 by ring, pow_add, Nat.mul_mod, h2] ; norm_num
     · rw [show 4 * (k + 1) + 3 = (4 * k + 3) + 4 by ring, pow_add, Nat.mul_mod, h3] ; norm_num
 
-/-- **[P*] N60-E1.**  dlog₅ de 1, 2, 4, 3 es 0, 1, 2, 3. -/
+/-- **[P*] N60-E1.**  dlog₅ of 1, 2, 4, 3 is 0, 1, 2, 3. -/
 theorem dlog5_cycle : dlog5 1 = 0 ∧ dlog5 2 = 1 ∧ dlog5 4 = 2 ∧ dlog5 3 = 3 := by decide
 
-/-- **[P*] N60-E2.  M₂ = 3 es el primo de Eisenstein:** es el único Mersenne que no es unidad
-    módulo 60; los Mersenne de exponente impar ≥ 3 son unidades módulo 60. -/
+/-- **[P*] N60-E2.  M₂ = 3 is the Eisenstein prime:** it is the only Mersenne number that is not a unit
+    modulo 60; the Mersenne numbers with odd exponent ≥ 3 are units modulo 60. -/
 theorem M2_is_the_eisenstein_prime (n : ℕ) :
     2 ^ 2 - 1 = 3 ∧ 60 % 3 = 0 ∧
     Nat.gcd 60 (2 ^ (4 * n + 3) - 1) = 1 ∧ Nat.gcd 60 (2 ^ (4 * n + 5) - 1) = 1 := by
@@ -73208,8 +73208,8 @@ theorem M2_is_the_eisenstein_prime (n : ℕ) :
   · rw [Nat.gcd_rec, h7] ; decide
   · rw [Nat.gcd_rec, h31] ; decide
 
-/-- **[P*] N60-E3.  M_p mód 360 depende de p mód 12:** 31, 127, 247, 271 para p ≡ 5, 7, 11, 1
-    (exponentes 12n+5, 12n+7, 12n+11, 12n+13).  El periodo 12 = mcm(4, 6). -/
+/-- **[P*] N60-E3.  M_p mod 360 depends on p mod 12:** 31, 127, 247, 271 for p ≡ 5, 7, 11, 1
+    (exponents 12n+5, 12n+7, 12n+11, 12n+13).  The period 12 = lcm(4, 6). -/
 theorem two_pow_mod_360 (n : ℕ) :
     2 ^ (12 * n + 5) % 360 = 32 ∧ 2 ^ (12 * n + 7) % 360 = 128 ∧
       2 ^ (12 * n + 11) % 360 = 248 ∧ 2 ^ (12 * n + 13) % 360 = 272 := by
@@ -73234,8 +73234,8 @@ theorem mersenne_mod_360 (n : ℕ) :
   have h13' : 2 ^ (12 * n + 13) = 360 * (2 ^ (12 * n + 13) / 360) + 272 := by omega
   omega
 
-/-- **[P*] N60-E4 (lema general).  Media vuelta en una potencia de 2 da el orden exacto:** en un
-    anillo con −1 ≠ 1, si x^(2^n) = −1 entonces orderOf x = 2^(n+1). -/
+/-- **[P*] N60-E4 (general lemma).  A half turn on a power of 2 gives the exact order:** in a
+    ring with −1 ≠ 1, if x^(2^n) = −1 then orderOf x = 2^(n+1). -/
 theorem order_of_half_turn {R : Type*} [Ring R] (x : R) (n : ℕ) (hx : x ^ 2 ^ n = -1)
     (h2 : (-1 : R) ≠ 1) : orderOf x = 2 ^ (n + 1) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -73243,14 +73243,14 @@ theorem order_of_half_turn {R : Type*} [Ring R] (x : R) (n : ℕ) (hx : x ^ 2 ^ 
   · rw [hx]; exact h2
   · rw [pow_succ, pow_mul, hx]; norm_num
 
-/-- x^(2^k) en ℤ[φ]/m, por k cuadrados sucesivos. -/
+/-- x^(2^k) in ℤ[φ]/m, by k successive squarings. -/
 def gsq (m : ℕ) (x : ℕ × ℕ) : ℕ → ℕ × ℕ
   | 0 => x
   | k + 1 => gsq m (gmul m x x) k
 
-/-- **[P*] N60-E4 (instancias).  En los Mersenne inertes M_p, p = 2, 3, 7, 19, 31, 107, 127:
-    φ̄^(2^p) ≡ −1 y φ̄^(2^(p+1)) ≡ 1 (mód M_p)**, así que, por `order_of_half_turn`, el orden de φ̄
-    es 2^(p+1): el giro de φ̄ recorre la torre μ_{2^∞}.  (φ̄ = 1 − ω ↔ el par (1, M − 1).) -/
+/-- **[P*] N60-E4 (instances).  In the inert Mersenne numbers M_p, p = 2, 3, 7, 19, 31, 107, 127:
+    φ̄^(2^p) ≡ −1 and φ̄^(2^(p+1)) ≡ 1 (mod M_p)**, so, by `order_of_half_turn`, the order of φ̄
+    is 2^(p+1): the turn of φ̄ runs through the tower μ_{2^∞}.  (φ̄ = 1 − ω ↔ the pair (1, M − 1).) -/
 theorem mersenne_half_turn :
     (gsq 3 (1, 2) 2 = (2, 0) ∧ gsq 3 (1, 2) 3 = (1, 0)) ∧
     (gsq 7 (1, 6) 3 = (6, 0) ∧ gsq 7 (1, 6) 4 = (1, 0)) ∧
@@ -73265,14 +73265,14 @@ theorem mersenne_half_turn :
       gsq (2 ^ 127 - 1) (1, 2 ^ 127 - 2) 128 = (1, 0)) := by
   decide
 
-/-- **[P*] N60-E5.  Sin parte hexagonal:** 3 no divide a ninguna potencia de 2. -/
+/-- **[P*] N60-E5.  No hexagonal part:** 3 does not divide any power of 2. -/
 theorem no_hexagonal_part (k : ℕ) : ¬ 3 ∣ 2 ^ k := by
   intro h
   have := Nat.Prime.dvd_of_dvd_pow Nat.prime_three h
   omega
 
-/-- **[P*] N60-E6.  Mersenne que se escinde (e ≡ 1 mód 4, e ≥ 5):** 30 ∣ M − 1 (μ₃₀ ⊂ 𝔽_M) y
-    M ≡ 3 (mód 4) (i ∉ 𝔽_M). -/
+/-- **[P*] N60-E6.  Splitting Mersenne (e ≡ 1 mod 4, e ≥ 5):** 30 ∣ M − 1 (μ₃₀ ⊂ 𝔽_M) and
+    M ≡ 3 (mod 4) (i ∉ 𝔽_M). -/
 theorem split_mersenne_mu30 (n : ℕ) :
     (2 ^ (4 * n + 5) - 2) % 30 = 0 ∧ (2 ^ (4 * n + 5) - 1) % 4 = 3 := by
   obtain ⟨_, h31⟩ := F1PaperPadic.mersenne_mod_sixty n
@@ -73281,36 +73281,36 @@ theorem split_mersenne_mu30 (n : ℕ) :
       _ ≤ 2 ^ (4 * n + 5) := Nat.pow_le_pow_right (by norm_num) (by omega)
   omega
 
-/-- **[P*] N60-E7 (instancia [N]).  En M₅ = 31, φ es raíz primitiva:** φ^30 ≡ 1 y φ^15, φ^10,
+/-- **[P*] N60-E7 (instance [N]).  In M₅ = 31, φ is a primitive root:** φ^30 ≡ 1 and φ^15, φ^10,
     φ^6 ≢ 1. -/
 theorem phi_primitive_mod_31 :
     gpow 31 (0, 1) 30 = (1, 0) ∧ gpow 31 (0, 1) 15 ≠ (1, 0) ∧
       gpow 31 (0, 1) 10 ≠ (1, 0) ∧ gpow 31 (0, 1) 6 ≠ (1, 0) := by
   decide
 
-/-- **[P*] N60-E8 (lema general).  La traza de Lucas se duplica:** si x·y = −1 y N es par,
-    x^(2N) + y^(2N) = (x^N + y^N)² − 2.  Con x = φ, y = φ̄ y N = 2^k: L_{2^(k+1)} = L_{2^k}² − 2,
-    desde L₂ = 3 = M₂.  En el Λ-monoide, φ^(2^k) es la realización de Frob_{2^k}. -/
+/-- **[P*] N60-E8 (general lemma).  The Lucas trace doubles:** if x·y = −1 and N is even,
+    x^(2N) + y^(2N) = (x^N + y^N)² − 2.  With x = φ, y = φ̄ and N = 2^k: L_{2^(k+1)} = L_{2^k}² − 2,
+    starting from L₂ = 3 = M₂.  In the Λ-monoid, φ^(2^k) is the realization of Frob_{2^k}. -/
 theorem trace_doubling {R : Type*} [CommRing R] (x y : R) (N : ℕ) (hxy : x * y = -1)
     (hN : Even N) : x ^ (2 * N) + y ^ (2 * N) = (x ^ N + y ^ N) ^ 2 - 2 := by
   have h1 : x ^ N * y ^ N = 1 := by rw [← mul_pow, hxy, hN.neg_one_pow]
   rw [pow_mul', pow_mul']
   linear_combination (-2 : R) * h1
 
-/-- **[P*] N60-E8 (lema general).  La dirección «primo ⟹ M ∣ L_{2^(p−1)}» de la prueba de Lucas:**
-    si x·y = −1, N es par y (y^N)² = −1, entonces x^N + y^N = 0. -/
+/-- **[P*] N60-E8 (general lemma).  The direction «primo ⟹ M ∣ L_{2^(p−1)}» of Lucas's test:**
+    if x·y = −1, N is even and (y^N)² = −1, then x^N + y^N = 0. -/
 theorem lucas_direction {R : Type*} [CommRing R] (x y : R) (N : ℕ) (hxy : x * y = -1)
     (hN : Even N) (ha : (y ^ N) ^ 2 = -1) : x ^ N + y ^ N = 0 := by
   have h1 : x ^ N * y ^ N = 1 := by rw [← mul_pow, hxy, hN.neg_one_pow]
   linear_combination (x ^ N) * ha - (y ^ N) * h1
 
-/-- La sucesión de Lucas de la prueba: s₀ = 3, s_{k+1} = s_k² − 2 (mód m). -/
+/-- The Lucas sequence of the test: s₀ = 3, s_{k+1} = s_k² − 2 (mod m). -/
 def lucas_s (m : ℕ) : ℕ → ℕ
   | 0 => 3 % m
   | k + 1 => ((lucas_s m k) ^ 2 + m - 2) % m
 
-/-- **[P*] N60-E8 (instancias).  s_{p−2} ≡ 0 (mód M_p) en p = 3, 7, 19, 31, 107, 127 (primos), y no
-    en p = 11, 23 (compuestos).** -/
+/-- **[P*] N60-E8 (instances).  s_{p−2} ≡ 0 (mod M_p) at p = 3, 7, 19, 31, 107, 127 (primes), and not
+    at p = 11, 23 (composites).** -/
 theorem lucas_test_instances :
     lucas_s (2 ^ 3 - 1) 1 = 0 ∧ lucas_s (2 ^ 7 - 1) 5 = 0 ∧ lucas_s (2 ^ 19 - 1) 17 = 0 ∧
     lucas_s (2 ^ 31 - 1) 29 = 0 ∧ lucas_s (2 ^ 107 - 1) 105 = 0 ∧ lucas_s (2 ^ 127 - 1) 125 = 0 ∧
@@ -73319,10 +73319,10 @@ theorem lucas_test_instances :
 
 /-! ## Z.  ζ(−1), Teichmüller and the prime 5 -/
 
-/-- **[P*] Z1.  Los caracteres de G son de Teichmüller.**  En ℤ/5⁸, los representantes de
-    Teichmüller de 1, 2, 3, 4 son 1, i₅ = 280182, 110443, −1: congruentes con a (mód 5), de orden
-    que divide a 4, con i₅² = −1; y su cuadrado es χ₅ (+1 en 1, 4; −1 en 2, 3).  En 2,
-    ω₂ = χ₋₄ (3 ≡ −1 mód 4); en 3, ω₃ = χ₋₃ (2 ≡ −1 mód 3).  Luego G = (ω₂, ω₅²). -/
+/-- **[P*] Z1.  The characters of G are Teichmüller characters.**  In ℤ/5⁸, the Teichmüller representatives of
+    1, 2, 3, 4 are 1, i₅ = 280182, 110443, −1: congruent to a (mod 5), of order
+    dividing 4, with i₅² = −1; and their square is χ₅ (+1 at 1, 4; −1 at 2, 3).  At 2,
+    ω₂ = χ₋₄ (3 ≡ −1 mod 4); at 3, ω₃ = χ₋₃ (2 ≡ −1 mod 3).  Hence G = (ω₂, ω₅²). -/
 theorem teichmuller_characters :
     280182 % 5 = 2 ∧ 110443 % 5 = 3 ∧ 390624 % 5 = 4 ∧
     (280182 ^ 2 + 1) % 5 ^ 8 = 0 ∧ (110443 ^ 2 + 1) % 5 ^ 8 = 0 ∧
@@ -73330,9 +73330,9 @@ theorem teichmuller_characters :
     (3 + 1) % 4 = 0 ∧ (2 + 1) % 3 = 0 := by
   decide
 
-/-- **[P*] Z3, Z4.  En s = −1, la interpolación p-ádica (Kubota–Leopoldt, Deligne–Ribet [C]):**
-    · p = 5: ζ₅(−1) = L(−1, χ₅) = −2/5 y L₅(−1, χ₅) = (1 − 5)ζ(−1) = 1/3; el producto es
-      (1 − 5)·ζ_K(−1) = −2/15: se quita el factor del primo obstruido √5.
+/-- **[P*] Z3, Z4.  At s = −1, the p-adic interpolation (Kubota–Leopoldt, Deligne–Ribet [C]):**
+    · p = 5: ζ₅(−1) = L(−1, χ₅) = −2/5 and L₅(−1, χ₅) = (1 − 5)ζ(−1) = 1/3; the product is
+      (1 − 5)·ζ_K(−1) = −2/15: the factor of the obstructed prime √5 is removed.
     · p = 2: (1 − 2)ζ(−1)·(1 + 2)L(−1, χ₅) = (1 − 4)·ζ_K(−1).
     · p = 3: (1 − 3)ζ(−1)·(1 + 3)L(−1, χ₅) = (1 − 9)·ζ_K(−1). -/
 theorem padic_at_neg_one :
@@ -73341,13 +73341,13 @@ theorem padic_at_neg_one :
     ((1 - 3 : ℚ) * (-1 / 12) * ((1 + 3) * (-2 / 5)) = (1 - 9) * (1 / 30)) := by
   norm_num
 
-/-- **[P*] Z5.  La fórmula del producto en s = −1:** ζ(−1) = −1/12 tiene radios 4 en 2 y 3 en 3;
-    L(−1, χ₅) = −2/5 tiene radios 1/2 en 2 y 5 en 5. -/
+/-- **[P*] Z5.  The product formula at s = −1:** ζ(−1) = −1/12 has radii 4 at 2 and 3 at 3;
+    L(−1, χ₅) = −2/5 has radii 1/2 at 2 and 5 at 5. -/
 theorem radii_at_neg_one :
     (1 / 12 : ℚ) * 4 * 3 = 1 ∧ (2 / 5 : ℚ) * (1 / 2) * 5 = 1 := by
   norm_num
 
-/-- **[P*, riesgo de nombres] Z5.  El radio 2-ádico de L(−1, χ₅) es ½ = |2|₂.** -/
+/-- **[P*, name risk] Z5.  The 2-adic radius of L(−1, χ₅) is ½ = |2|₂.** -/
 theorem two_adic_radius_L : padicNorm 2 ((2 : ℚ) / 5) = 1 / 2 := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
@@ -73357,17 +73357,17 @@ theorem two_adic_radius_L : padicNorm 2 ((2 : ℚ) / 5) = 1 / 2 := by
   have h5' : padicNorm 2 (5 : ℚ) = 1 := by exact_mod_cast h5
   rw [h5']; norm_num
 
-/-- **[P*] Z10.  La forma polar de φ en 5.**  Módulo 25, el representante de Teichmüller de 3
-    es 18 (18 ≡ 3 mód 5, 18² ≡ −1, 18⁴ ≡ 1): el ángulo de φ en 5 tiene orden 4.  Y
-    x = φ − 18 ↔ (7, 1) cumple: x ≢ 0 (mód 5) y x² ≡ 15·ω (mód 25), divisible por 5 y no por 25.
-    Como las valoraciones de ℤ₅[φ] = ℤ₅[√5] están en ½ℤ, v₅(φ − [3]) = ½. -/
+/-- **[P*] Z10.  The polar form of φ at 5.**  Modulo 25, the Teichmüller representative of 3
+    is 18 (18 ≡ 3 mod 5, 18² ≡ −1, 18⁴ ≡ 1): the angle of φ at 5 has order 4.  And
+    x = φ − 18 ↔ (7, 1) satisfies: x ≢ 0 (mod 5) and x² ≡ 15·ω (mod 25), divisible by 5 and not by 25.
+    Since the valuations of ℤ₅[φ] = ℤ₅[√5] lie in ½ℤ, v₅(φ − [3]) = ½. -/
 theorem polar_at_five :
     18 % 5 = 3 ∧ 18 ^ 2 % 25 = 24 ∧ 18 ^ 4 % 25 = 1 ∧
     gred 5 (7, 1) ≠ (0, 0) ∧ gmul 25 (7, 1) (7, 1) = (0, 15) := by
   decide
 
-/-- **[P*] Z11.  La obstrucción en 5 falla por media valoración.**  En ℤ[φ]:
-    ω − 3 = √5·φ̄ y −2 − ω = −√5·ω, con φ̄·ω = −1 (unidades), √5² = 5, y √5 ∉ 5ℤ[φ]. -/
+/-- **[P*] Z11.  The obstruction at 5 fails by half a valuation.**  In ℤ[φ]:
+    ω − 3 = √5·φ̄ and −2 − ω = −√5·ω, with φ̄·ω = −1 (units), √5² = 5, and √5 ∉ 5ℤ[φ]. -/
 theorem omega_sub_three :
     F1Pendientes.ω - 3 = F1FrobeniusEigen.sqrt5 * (1 - F1Pendientes.ω) := by
   unfold F1FrobeniusEigen.sqrt5
@@ -73400,15 +73400,15 @@ theorem obstruction_is_half :
   ⟨omega_sub_three, neg_two_sub_omega, conj_mul_omega, F1FrobeniusEigen.sqrt5_sq,
     sqrt5_not_in_five⟩
 
-/-- **[P*] Z13.  Los prefactores como niveles de la torre (q = 1/φ):** −ζ(−1)/2 = 1/24,
-    −L(−1, χ₅)/2 = 1/5 y ζ_K(−1)/2 = 1/60 = 1/(12·5). -/
+/-- **[P*] Z13.  The prefactors as levels of the tower (q = 1/φ):** −ζ(−1)/2 = 1/24,
+    −L(−1, χ₅)/2 = 1/5 and ζ_K(−1)/2 = 1/60 = 1/(12·5). -/
 theorem tower_levels :
     -(-1 / 12 : ℚ) / 2 = 1 / 24 ∧ -(-2 / 5 : ℚ) / 2 = 1 / 5 ∧ (1 / 30 : ℚ) / 2 = 1 / 60 ∧
       (60 : ℕ) = 12 * 5 := by
   norm_num
 
-/-- **[P*] Z15 (i).  Estar en la torre es tener nivel entero:** para b > 1 y r > 0,
-    r ∈ b^ℤ ⟺ log_b r ∈ ℤ (el ángulo radial 2π·log_b r es 0 mód 2π). -/
+/-- **[P*] Z15 (i).  Being in the tower is having integer level:** for b > 1 and r > 0,
+    r ∈ b^ℤ ⟺ log_b r ∈ ℤ (the radial angle 2π·log_b r is 0 mod 2π). -/
 theorem tower_iff_integer_level (b r : ℝ) (hb : 1 < b) (hr : 0 < r) :
     (∃ k : ℤ, r = b ^ k) ↔ ∃ k : ℤ, Real.logb b r = k := by
   have hlb : Real.log b ≠ 0 := (Real.log_pos hb).ne'
@@ -73421,8 +73421,8 @@ theorem tower_iff_integer_level (b r : ℝ) (hb : 1 < b) (hr : 0 < r) :
     refine ⟨k, ?_⟩
     rw [← Real.rpow_logb (by linarith) hb.ne' hr, hk, Real.rpow_intCast]
 
-/-- **[P*] Z15 (ii).  El radio que falta, como ángulo radial:** si log_φ r ∈ ℤ y |log r| < log φ
-    (la cota de la banda), entonces r = 1 (por `position_is_interval_meets_discreteness`). -/
+/-- **[P*] Z15 (ii).  The missing radius, as a radial angle:** if log_φ r ∈ ℤ and |log r| < log φ
+    (the bound of the band), then r = 1 (by `position_is_interval_meets_discreteness`). -/
 theorem radial_angle_zero_gives_one (b r : ℝ) (hb : 1 < b) (hr : 0 < r)
     (hint : ∃ k : ℤ, Real.logb b r = k) (hbound : |Real.log r| < Real.log b) : r = 1 := by
   obtain ⟨k, hk⟩ := (tower_iff_integer_level b r hb hr).mpr hint
@@ -73432,8 +73432,8 @@ theorem radial_angle_zero_gives_one (b r : ℝ) (hb : 1 < b) (hr : 0 < r)
 
 /-! ## The number lattice: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12 and π²/6 -/
 
-/-- **[P*] π²/6 es 1/24 de una vuelta al cuadrado:** ζ(2)/(2π)² = 1/24 = −ζ(−1)/2.
-    (El 6 de π²/6 es el de B₂ = 1/6; el 24 es 2·12.) -/
+/-- **[P*] π²/6 is 1/24 of a turn squared:** ζ(2)/(2π)² = 1/24 = −ζ(−1)/2.
+    (The 6 of π²/6 is that of B₂ = 1/6; the 24 is 2·12.) -/
 theorem basel_is_a_twentyfourth_of_a_turn :
     (Real.pi ^ 2 / 6) / (2 * Real.pi) ^ 2 = 1 / 24 ∧ -(-1 / 12 : ℝ) / 2 = 1 / 24 := by
   have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
@@ -73441,29 +73441,29 @@ theorem basel_is_a_twentyfourth_of_a_turn :
   · field_simp; ring
   · norm_num
 
-/-- **[P*, riesgo de nombres] Con la ζ de Mathlib:** ζ(2)/(2π)² = −ζ(−1)/2. -/
+/-- **[P*, name risk] With Mathlib's ζ:** ζ(2)/(2π)² = −ζ(−1)/2. -/
 theorem zeta_two_over_turn_sq :
     riemannZeta 2 / (2 * (Real.pi : ℂ)) ^ 2 = -riemannZeta (-1) / 2 := by
   rw [riemannZeta_two, riemann_zeta_neg_one]
   have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   field_simp; ring
 
-/-- **[P*] El 1 y el 12:** 1/2 + 1/3 + 1/6 = 1 (el caso plano, Eisenstein) y
-    1/4 + 1/6 − 1/2 = −1/12 (los estabilizadores de Gauss y de Eisenstein); 12·(1/12) = 1. -/
+/-- **[P*] The 1 and the 12:** 1/2 + 1/3 + 1/6 = 1 (the flat case, Eisenstein) and
+    1/4 + 1/6 − 1/2 = −1/12 (the stabilizers of Gauss and of Eisenstein); 12·(1/12) = 1. -/
 theorem the_one_and_the_twelve :
     (1 : ℚ) / 2 + 1 / 3 + 1 / 6 = 1 ∧ (1 : ℚ) / 4 + 1 / 6 - 1 / 2 = -1 / 12 ∧
       (12 : ℚ) * (1 / 12) = 1 := by
   norm_num
 
-/-- **[P*] El 7 = 4 + 3:** es M₃ = 2³ − 1, tiene orden exactamente 12 = mcm(4, 3) módulo 360, y su
-    cuadrado 49 es el cuadrado no trivial módulo 60 (el núcleo de G₆₀). -/
+/-- **[P*] The 7 = 4 + 3:** it is M₃ = 2³ − 1, has order exactly 12 = lcm(4, 3) modulo 360, and its
+    square 49 is the nontrivial square modulo 60 (the kernel of G₆₀). -/
 theorem seven_is_four_plus_three :
     7 = 4 + 3 ∧ 7 = 2 ^ 3 - 1 ∧ Nat.lcm 4 3 = 12 ∧
     (∀ k ∈ [1, 2, 3, 4, 6], 7 ^ k % 360 ≠ 1) ∧ 7 ^ 12 % 360 = 1 ∧ 7 * 7 % 60 = 49 := by
   decide
 
-/-- **[P*] El 9:** está en el núcleo de G ({1, 9}), es 4 ≡ −1 módulo 5, y ahí los caracteres
-    cuárticos valen −1 (ω₅(9) = ω₅(4) = −1): el par {1, 9} es donde vive lo que G no ve. -/
+/-- **[P*] The 9:** it lies in the kernel of G ({1, 9}), is 4 ≡ −1 modulo 5, and there the
+    quartic characters take the value −1 (ω₅(9) = ω₅(4) = −1): the pair {1, 9} is where what G does not see lives. -/
 theorem nine_is_where_the_quartic_flips :
     9 % 5 = 4 ∧ 9 * 9 % 20 = 1 ∧ dlog5 9 = 2 ∧ ipow (dlog5 9) = (-1, 0) ∧
       chi4psi5 1 9 = (-1, 0) := by
@@ -73471,7 +73471,7 @@ theorem nine_is_where_the_quartic_flips :
 
 /-! ## Connections with the corpus: the Gauss sum, α₀, the 7 and the first layer of the quintic trunk -/
 
-/-- **[P*] La suma de Gauss de χ₅, en forma real:** τ(χ₅) = Σ χ₅(a) ζ₅^a = 2cos(2π/5) − 2cos(4π/5) = √5. -/
+/-- **[P*] The Gauss sum of χ₅, in real form:** τ(χ₅) = Σ χ₅(a) ζ₅^a = 2cos(2π/5) − 2cos(4π/5) = √5. -/
 theorem gauss_sum_chi5 :
     2 * Real.cos (2 * Real.pi / 5) - 2 * Real.cos (4 * Real.pi / 5) = Real.sqrt 5 := by
   have h1 := icosahedral_trace
@@ -73479,8 +73479,8 @@ theorem gauss_sum_chi5 :
   unfold F1PCFUnified.φ at h1 h2
   linarith
 
-/-- **[P*] El defecto de Frobenius en 5 es la suma de Gauss por una unidad (realización real):**
-    φ − 3 = (2φ − 1)(1 − φ), con 2φ − 1 = √5 = τ(χ₅) (`gauss_sum_chi5`) y (1 − φ)·φ = −1. -/
+/-- **[P*] The Frobenius defect at 5 is the Gauss sum times a unit (real realization):**
+    φ − 3 = (2φ − 1)(1 − φ), with 2φ − 1 = √5 = τ(χ₅) (`gauss_sum_chi5`) and (1 − φ)·φ = −1. -/
 theorem frobenius_defect_is_gauss_sum :
     F1PCFUnified.φ - 3 = (2 * F1PCFUnified.φ - 1) * (1 - F1PCFUnified.φ) ∧
     2 * F1PCFUnified.φ - 1 = Real.sqrt 5 ∧
@@ -73488,40 +73488,40 @@ theorem frobenius_defect_is_gauss_sum :
   have h := F1PCFUnified.phi_sq
   refine ⟨by linear_combination 2 * h, by unfold F1PCFUnified.φ; ring, by linear_combination (-1 : ℝ) * h⟩
 
-/-- **[P*] α₀ = 59/40 = (60 − 1)/40:** el numerador de α₀ es d·N − 1 con d·N = 3·20 = 60 = 12·5, el
-    conductor de las tres redes; 59 ≡ −1 (mód 60) está en la clase de la conjugación compleja, y
+/-- **[P*] α₀ = 59/40 = (60 − 1)/40:** the numerator of α₀ is d·N − 1 with d·N = 3·20 = 60 = 12·5, the
+    conductor of the three lattices; 59 ≡ −1 (mod 60) lies in the class of complex conjugation, and
     360 = |ker G₆₀|·60·3. -/
 theorem alpha_numerator_is_sixty_minus_one :
     3 * 20 = 60 ∧ 3 * 20 - 1 = 59 ∧ 59 + 1 = 60 ∧ G60 59 = G60 (60 - 1) ∧
       G60 59 = (true, true, false) ∧ 2 * 60 * 3 = 360 ∧ 2 * 20 * 3 ^ 2 = 360 := by
   decide
 
-/-- **[P*] El 7 = 4 + 3 es el orden ternario del nivel 60:** |im G₆₀| − 1 = 7 = 2³ − 1, el número
-    de subcuerpos cuadráticos de ℚ(i, √−3, √5); en el nivel 20, |im G| − 1 = 3 = 2² − 1. -/
+/-- **[P*] The 7 = 4 + 3 is the ternary order of level 60:** |im G₆₀| − 1 = 7 = 2³ − 1, the number
+    of quadratic subfields of ℚ(i, √−3, √5); at level 20, |im G| − 1 = 3 = 2² − 1. -/
 theorem seven_is_the_ternary_of_level_sixty :
     (units60.map G60).dedup.length - 1 = 7 ∧ 2 ^ 3 - 1 = 7 ∧ 2 ^ 2 - 1 = 3 := by
   decide
 
-/-- **[P*] Los Mersenne en el nivel 60 ocupan 1/8 de las clases:** {7, 31} de las 16 unidades,
-    2/16 = 1/8 = 1/|(ℤ/20)^×| (el 3/8 de la nota CR, con M₂ = 3 fuera por no ser unidad). -/
+/-- **[P*] The Mersenne numbers at level 60 occupy 1/8 of the classes:** {7, 31} out of the 16 units,
+    2/16 = 1/8 = 1/|(ℤ/20)^×| (the 3/8 of the CR note, with M₂ = 3 excluded for not being a unit). -/
 theorem mersenne_share_at_sixty :
     [7, 31].length * 8 = units60.length ∧ 7 ∈ units60 ∧ 31 ∈ units60 ∧ ¬ (3 ∈ units60) := by
   decide
 
-/-- **[P*] La primera capa del tronco quíntico de φ es F₂₀:** el grupo de ℚ(ζ₅, φ^{1/5}) es
-    ℤ/5 ⋊ (ℤ/5)^×; σ₂ (ζ ↦ ζ², √5 ↦ −√5, φ ↦ −φ⁻¹) actúa en la parte de Kummer por 2·(−1) ≡ 3,
-    de orden 4: la acción es fiel y el orden es 20 = 5·4. -/
+/-- **[P*] The first quintic layer of the trunk of φ is F₂₀:** the group of ℚ(ζ₅, φ^{1/5}) is
+    ℤ/5 ⋊ (ℤ/5)^×; σ₂ (ζ ↦ ζ², √5 ↦ −√5, φ ↦ −φ⁻¹) acts on the Kummer part by 2·(−1) ≡ 3,
+    of order 4: the action is faithful and the order is 20 = 5·4. -/
 theorem quintic_layer_is_F20 :
     (2 * 4) % 5 = 3 ∧ 3 % 5 ≠ 1 ∧ 3 ^ 2 % 5 ≠ 1 ∧ 3 ^ 4 % 5 = 1 ∧ 5 * 4 = 20 := by
   decide
 
 /-! ## The 1/12 of the zero window comes from the structure, without invoking zeros -/
 
-/-- **[P*] El umbral y la constante de la ventana, desde el par espectral de G.**  El umbral de
-    `disc_bound_of_high_gamma` (corpus) es |γ| ≥ 2 = 1/μ = |ker G|; con ε = 1/γ² = μ² = 1/4, la
-    cota es ε²/(1 − ε) = μ⁴/(1 − μ²).  Como 1 − μ² = σμ (el par (σ, μ) = (3/2, 1/2) de
-    `prop:pair-from-G`), la constante es μ³/σ = (1/4)·(1/3) = 1/(4·3) = 1/12, el inverso del
-    mcm de los órdenes 4 (Gauss) y 3 (Eisenstein); y coincide con −ζ(−1). -/
+/-- **[P*] The threshold and the window constant, from the spectral pair of G.**  The threshold of
+    `disc_bound_of_high_gamma` (corpus) is |γ| ≥ 2 = 1/μ = |ker G|; with ε = 1/γ² = μ² = 1/4, the
+    bound is ε²/(1 − ε) = μ⁴/(1 − μ²).  Since 1 − μ² = σμ (the pair (σ, μ) = (3/2, 1/2) of
+    `prop:pair-from-G`), the constant is μ³/σ = (1/4)·(1/3) = 1/(4·3) = 1/12, the inverse of the
+    lcm of the orders 4 (Gauss) and 3 (Eisenstein); and it coincides with −ζ(−1). -/
 theorem window_constant_is_structural :
     (1 : ℚ) / (1 / 2) = 2 ∧
     ((1 : ℚ) / 2 ^ 2) ^ 2 / (1 - 1 / 2 ^ 2) = 1 / 12 ∧
@@ -73531,18 +73531,18 @@ theorem window_constant_is_structural :
     -(-1 / 12 : ℚ) = 1 / 12 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by decide, by norm_num⟩
 
-/-- **[P*, riesgo de nombres] Y es −ζ(−1), con la ζ de Mathlib.** -/
+/-- **[P*, name risk] And Y is −ζ(−1), with Mathlib's ζ.** -/
 theorem window_constant_is_minus_zeta_neg_one :
     -riemannZeta (-1) = (((1 : ℝ) / 2) ^ 3 / (3 / 2) : ℝ) := by
   rw [riemann_zeta_neg_one]; push_cast; norm_num
 
 /-! ## What G does not see, the period of φ sees: π(20) = 60 = 12·5 -/
 
-/-- **[P*] El periodo de φ módulo el conductor es 60 = 12·5.**  En ℤ[φ]/20, φ tiene orden
-    exactamente 60 (el periodo de Pisano π(20) = 60, clásico [Wall 1960]).  Se arma de los dos
-    primos del conductor: módulo 4 el orden es 6 = 3·2 (ángulo de orden 3 en 2, el hexagonal, por
-    parte radial 2) y módulo 5 es 20 = 4·5 (ángulo de orden 4 en 5, el de Gauss, por parte radial
-    5); 60 = mcm(6, 20) = (4·3)·5.  A medio periodo, φ³⁰ ≡ 9: el elemento no trivial de ker G. -/
+/-- **[P*] The period of φ modulo the conductor is 60 = 12·5.**  In ℤ[φ]/20, φ has order
+    exactly 60 (the Pisano period π(20) = 60, classical [Wall 1960]).  It is assembled from the two
+    primes of the conductor: modulo 4 the order is 6 = 3·2 (angle of order 3 at 2, the hexagonal one, times
+    radial part 2) and modulo 5 it is 20 = 4·5 (angle of order 4 at 5, the Gaussian one, times radial part
+    5); 60 = lcm(6, 20) = (4·3)·5.  At half period, φ³⁰ ≡ 9: the nontrivial element of ker G. -/
 theorem pisano_conductor_is_sixty :
     gpow 20 (0, 1) 60 = (1, 0) ∧ gpow 20 (0, 1) 30 = (9, 0) ∧
     gpow 20 (0, 1) 20 ≠ (1, 0) ∧ gpow 20 (0, 1) 12 ≠ (1, 0) ∧
@@ -73551,31 +73551,31 @@ theorem pisano_conductor_is_sixty :
     Nat.lcm 6 20 = 60 ∧ Nat.lcm 3 4 * 5 = 60 := by
   decide
 
-/-- **[P*] Las potencias de φ que son racionales módulo 20 son exactamente ker G = {1, 9}.**
-    En un periodo, φⁿ ≡ racional (mód 20) solo para n = 0 y n = 30, con valores 1 y 9.  G junta
-    1 y 9 (9 ≡ 1 mód 4 y 9 ≡ 2² mód 5 es cuadrado); φ los separa por su medio periodo, y en 5
-    ese medio periodo es −1 (φ¹⁰ ≡ −1 mód 5), el valor ω₅(9) = ω₅(2)² = i² = −1 de los cuárticos. -/
+/-- **[P*] The powers of φ that are rational modulo 20 are exactly ker G = {1, 9}.**
+    Within one period, φⁿ ≡ rational (mod 20) only for n = 0 and n = 30, with values 1 and 9.  G merges
+    1 and 9 (9 ≡ 1 mod 4 and 9 ≡ 2² mod 5 is a square); φ separates them by its half period, and at 5
+    that half period is −1 (φ¹⁰ ≡ −1 mod 5), the value ω₅(9) = ω₅(2)² = i² = −1 of the quartic characters. -/
 theorem rational_powers_of_phi_are_ker_G :
     (∀ n, n < 60 → (gpow 20 (0, 1) n).2 = 0 → n = 0 ∨ n = 30) ∧
     9 % 4 = 1 ∧ 9 % 5 = 2 ^ 2 % 5 ∧ gpow 5 (0, 1) 10 = (4, 0) ∧ 9 % 5 = 4 := by
   decide
 
-/-- **[P* + C] El 3 de 60 es el ángulo de φ en 2.**  −3·5 = −15 ≡ 1 (mód 8), así que −15 es un
-    cuadrado en ℚ₂ (Hensel [C]) y ℚ₂(√5) = ℚ₂(√−3): en 2, el cuerpo de φ es el de las raíces
-    cúbicas de la unidad, y la parte angular de φ en 2 es ω, de orden 3 (`polar_at_two`).  El χ₋₃
-    del nivel 60 y el 3 de 12 = 4·3 son ese ángulo. -/
+/-- **[P* + C] The 3 of 60 is the angle of φ at 2.**  −3·5 = −15 ≡ 1 (mod 8), so −15 is a
+    square in ℚ₂ (Hensel [C]) and ℚ₂(√5) = ℚ₂(√−3): at 2, the field of φ is that of the cube
+    roots of unity, and the angular part of φ at 2 is ω, of order 3 (`polar_at_two`).  The χ₋₃
+    of level 60 and the 3 of 12 = 4·3 are that angle. -/
 theorem three_of_sixty_is_angle_at_two :
     (-3 : ℤ) * 5 = -15 ∧ (-15 : ℤ) % 8 = 1 ∧
     F1PaperPadic.gpow 256 F1PaperPadic.teich2 3 = (1, 0) ∧
     F1PaperPadic.gpow 256 F1PaperPadic.teich2 1 ≠ (1, 0) := by
   decide
 
-/-- **[P*] El reloj de φ en la torre de 5: π(5ⁿ) = 4·5ⁿ y π(4·5ⁿ) = 12·5ⁿ, n = 1, 2.**  En un primo
-    no ramificado el periodo crece como π(pⁿ) = π(p)·pⁿ⁻¹ (aquí p = 11: 10 y 110).  En 5 crece un 5
-    más: π(5) = 20 = 4·5, no 4.  Ese 5 de más es la media valoración: la parte radial ⟨φ⟩ = φ·[3]⁻¹
-    cumple v₅(⟨φ⟩ − 1) = ½, así que ⟨φ⟩^{5ᵏ} ≡ 1 (mód 5ⁿ) pide ½ + k ≥ n, es decir k = n [T].
-    Módulo el conductor y sus niveles, el reloj es 12·5ⁿ: 60, 300, …; 60 = 12·5 es su primer
-    término (π(5ⁿ) = 4·5ⁿ es clásico [Wall 1960]). -/
+/-- **[P*] The clock of φ in the tower of 5: π(5ⁿ) = 4·5ⁿ and π(4·5ⁿ) = 12·5ⁿ, n = 1, 2.**  At an
+    unramified prime the period grows as π(pⁿ) = π(p)·pⁿ⁻¹ (here p = 11: 10 and 110).  At 5 it grows one more factor of 5:
+    π(5) = 20 = 4·5, not 4.  That extra 5 is the half valuation: the radial part ⟨φ⟩ = φ·[3]⁻¹
+    satisfies v₅(⟨φ⟩ − 1) = ½, so ⟨φ⟩^{5ᵏ} ≡ 1 (mod 5ⁿ) requires ½ + k ≥ n, that is k = n [T].
+    Modulo the conductor and its levels, the clock is 12·5ⁿ: 60, 300, …; 60 = 12·5 is its first
+    term (π(5ⁿ) = 4·5ⁿ is classical [Wall 1960]). -/
 theorem phi_clock_on_the_five_tower :
     gpow 5 (0, 1) 4 ≠ (1, 0) ∧ gpow 5 (0, 1) 20 = (1, 0) ∧
     gpow 25 (0, 1) 100 = (1, 0) ∧ gpow 25 (0, 1) 20 ≠ (1, 0) ∧ gpow 25 (0, 1) 50 ≠ (1, 0) ∧
@@ -73588,17 +73588,17 @@ theorem phi_clock_on_the_five_tower :
 /-- Quinta potencia en ℤ[φ]/m. -/
 def pow5 (m : ℕ) (x : ℕ × ℕ) : ℕ × ℕ := gmul m (gmul m (gmul m (gmul m x x) x) x) x
 
-/-- `it5 m x k` aplica `pow5` k veces: calcula x^{5ᵏ} en ℤ[φ]/m (la identificación con la
-    potencia es la asociatividad del producto de ℤ[φ]/m [T]; para k = 2, m = 25 se comprueba
-    abajo contra `gpow`). -/
+/-- `it5 m x k` applies `pow5` k times: it computes x^{5ᵏ} in ℤ[φ]/m (the identification with the
+    power is the associativity of the product of ℤ[φ]/m [T]; for k = 2, m = 25 it is checked
+    below against `gpow`). -/
 def it5 (m : ℕ) (x : ℕ × ℕ) : ℕ → ℕ × ℕ
   | 0 => x
   | k + 1 => pow5 m (it5 m x k)
 
-/-- **[P*] El reloj de φ en la torre de 5, hasta n = 6.**  Para n = 1, …, 6, en ℤ[φ]/5ⁿ:
-    (φ⁴)^{5ⁿ} = 1, (φ⁴)^{5ⁿ⁻¹} ≠ 1 y (φ²)^{5ⁿ} ≠ 1; es decir, φ tiene orden exactamente 4·5ⁿ
-    (los divisores maximales de 4·5ⁿ son 4·5ⁿ⁻¹ y 2·5ⁿ).  La prueba para todo n es la de la
-    valoración: v₅(⟨φ⟩ − 1) = ½ > 1/4 da v₅(⟨φ⟩^{5ᵏ} − 1) = ½ + k; está en Lean como
+/-- **[P*] The clock of φ in the tower of 5, up to n = 6.**  For n = 1, …, 6, in ℤ[φ]/5ⁿ:
+    (φ⁴)^{5ⁿ} = 1, (φ⁴)^{5ⁿ⁻¹} ≠ 1 and (φ²)^{5ⁿ} ≠ 1; that is, φ has order exactly 4·5ⁿ
+    (the maximal divisors of 4·5ⁿ are 4·5ⁿ⁻¹ and 2·5ⁿ).  The proof for all n is the valuation
+    one: v₅(⟨φ⟩ − 1) = ½ > 1/4 gives v₅(⟨φ⟩^{5ᵏ} − 1) = ½ + k; it is in Lean as
     `phi_period_five_pow` [P*]. -/
 theorem phi_clock_upto_six :
     (it5 25 (gpow 25 (0, 1) 4) 2 = gpow 25 (0, 1) 100) ∧
@@ -73616,23 +73616,23 @@ theorem phi_clock_upto_six :
       it5 15625 (gpow 15625 (0, 1) 2) 6 ≠ (1, 0)) := by
   decide
 
-/-- **[P*] La parte radial de φ en 5 no es una potencia quinta: φ⁴ no es quinta potencia en
-    ℤ[φ]/25.**  (φ⁴ = [3]⁴⟨φ⟩⁴ = ⟨φ⟩⁴ porque [3]⁴ = 1.)  Es la misma media valoración: las
-    quintas potencias de unidades principales tienen v₅(y − 1) ≥ 3/2, y v₅(⟨φ⟩ − 1) = ½ [T].
-    Por la teoría de Kummer, la primera capa ℚ(ζ₅, φ^{1/5}) es totalmente (salvajemente)
-    ramificada en 5 [C]. -/
+/-- **[P*] The radial part of φ at 5 is not a fifth power: φ⁴ is not a fifth power in
+    ℤ[φ]/25.**  (φ⁴ = [3]⁴⟨φ⟩⁴ = ⟨φ⟩⁴ because [3]⁴ = 1.)  It is the same half valuation: the
+    fifth powers of principal units have v₅(y − 1) ≥ 3/2, and v₅(⟨φ⟩ − 1) = ½ [T].
+    By Kummer theory, the first layer ℚ(ζ₅, φ^{1/5}) is totally (wildly)
+    ramified at 5 [C]. -/
 theorem radial_part_not_fifth_power :
     ∀ a, a < 25 → ∀ b, b < 25 → gpow 25 (a, b) 5 ≠ gpow 25 (0, 1) 4 := by
   decide
 
-/-- **[P* aritmética + C] El conductor de la representación de dimensión 4 de la primera capa es
-    5⁷.**  La extensión local ℚ₅(ζ₅, φ^{1/5}) es totalmente ramificada de grado 20; su grupo de
-    ramificación salvaje ℤ/5 tiene salto inferior t = 5·4/4 − k = 3, con k = 2 = 4·v₅(⟨φ⟩ − 1)
-    (Kummer [C]).  Fórmula de Artin: f(ρ) = codim ρ^{G₀} + Σ_{i≥1} (|Gᵢ|/|G₀|)·codim ρ^{Gᵢ}
-    = 4 + 3·(5/20)·4 = 7.  Comprobación por el discriminante: v₅(d) = Σ (|Gᵢ| − 1) = 19 + 3·4 = 31
-    = 1 + 1 + 1 + 4·7 (fórmula conductor–discriminante).  Con radio a distancia 1 en vez de ½
-    (k = 4) el salto sería 1 y el conductor 5⁵: el ½ da la ramificación máxima posible para una
-    unidad de ℚ(√5). -/
+/-- **[P* arithmetic + C] The conductor of the 4-dimensional representation of the first layer is
+    5⁷.**  The local extension ℚ₅(ζ₅, φ^{1/5}) is totally ramified of degree 20; its wild
+    ramification group ℤ/5 has lower jump t = 5·4/4 − k = 3, with k = 2 = 4·v₅(⟨φ⟩ − 1)
+    (Kummer [C]).  Artin formula: f(ρ) = codim ρ^{G₀} + Σ_{i≥1} (|Gᵢ|/|G₀|)·codim ρ^{Gᵢ}
+    = 4 + 3·(5/20)·4 = 7.  Check via the discriminant: v₅(d) = Σ (|Gᵢ| − 1) = 19 + 3·4 = 31
+    = 1 + 1 + 1 + 4·7 (conductor–discriminant formula).  With radius at distance 1 instead of ½
+    (k = 4) the jump would be 1 and the conductor 5⁵: the ½ gives the maximal possible ramification for a
+    unit of ℚ(√5). -/
 theorem rho_conductor_is_five_pow_seven :
     5 * 4 / 4 - 2 = 3 ∧ (4 : ℚ) + 3 * (5 / 20) * 4 = 7 ∧ (20 - 1) + 3 * (5 - 1) = 31 ∧
     1 + 1 + 1 + 4 * 7 = 31 ∧ 5 * 4 / 4 - 4 = 1 ∧ (4 : ℚ) + 1 * (5 / 20) * 4 = 5 := by
@@ -73640,10 +73640,10 @@ theorem rho_conductor_is_five_pow_seven :
 
 /-! ## The clock of φ for every n: the identity of the median valuation -/
 
-/-- **[P*] El paso quíntico con s² = 5.**  En todo anillo conmutativo con s² = 5, para t, y
-    cualesquiera: (1 + t·s·y)⁵ = 1 + t·s³·(y + s·z) con z explícito.  Con t = s^{2k} dice que si
-    x − 1 tiene valoración k + ½ en √5 (x = 1 + s^{2k+1}·y), entonces x⁵ − 1 tiene valoración
-    k + 3/2, con el mismo coeficiente principal y módulo s. -/
+/-- **[P*] The quintic step with s² = 5.**  In any commutative ring with s² = 5, for any t, y:
+    (1 + t·s·y)⁵ = 1 + t·s³·(y + s·z) with explicit z.  With t = s^{2k} it says that if
+    x − 1 has valuation k + ½ in √5 (x = 1 + s^{2k+1}·y), then x⁵ − 1 has valuation
+    k + 3/2, with the same leading coefficient modulo s. -/
 theorem fifth_power_step {R : Type*} [CommRing R] (s t y : R) (hs : s ^ 2 = 5) :
     (1 + t * s * y) ^ 5 = 1 + t * s ^ 3 *
       (y + s * (2 * t * y ^ 2 + 2 * t ^ 2 * s * y ^ 3 + t ^ 3 * s ^ 2 * y ^ 4 + t ^ 4 * s * y ^ 5)) := by
@@ -73655,18 +73655,18 @@ theorem phi_four_sub_one {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = φ + 
     φ ^ 4 = 1 + (2 * φ - 1) * φ ^ 2 := by
   linear_combination (φ ^ 2 - φ + 1) * hφ
 
-/-- **[P*] φ² es una unidad:** φ²·(φ − 1)² = 1. -/
+/-- **[P*] φ² is a unit:** φ²·(φ − 1)² = 1. -/
 theorem phi_sq_unit {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = φ + 1) :
     φ ^ 2 * (φ - 1) ^ 2 = 1 := by
   linear_combination (φ ^ 2 - φ + 1) * hφ
 
-/-- **[P*] EL RELOJ DE φ PARA TODO n, COMO IDENTIDAD.**  En todo anillo conmutativo con
-    φ² = φ + 1 y s = 2φ − 1 (s² = 5): para todo k existe w con
+/-- **[P*] THE CLOCK OF φ FOR ALL n, AS AN IDENTITY.**  In any commutative ring with
+    φ² = φ + 1 and s = 2φ − 1 (s² = 5): for every k there exists w with
       φ^{4·5ᵏ} = 1 + s^{2k+1}·(φ² + s·w).
-    Como φ² es unidad (`phi_sq_unit`), en ℤ₅[√5] el factor φ² + s·w es unidad y
-    v₅(φ^{4·5ᵏ} − 1) = k + ½ exactamente: el radio de φ en 5 está a media valoración y cada
-    potencia quinta lo acerca exactamente un paso.  De ahí π(5ⁿ) = 4·5ⁿ [T, con el ángulo de
-    orden 4 de `polar_at_five`]; `phi_clock_upto_six` lo comprueba para n ≤ 6. -/
+    Since φ² is a unit (`phi_sq_unit`), in ℤ₅[√5] the factor φ² + s·w is a unit and
+    v₅(φ^{4·5ᵏ} − 1) = k + ½ exactly: the radius of φ at 5 is at half a valuation and each
+    fifth power brings it closer by exactly one step.  Hence π(5ⁿ) = 4·5ⁿ [T, with the angle of
+    order 4 of `polar_at_five`]; `phi_clock_upto_six` checks it for n ≤ 6. -/
 theorem phi_clock_identity {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = φ + 1) :
     ∀ k : ℕ, ∃ w : R, φ ^ (4 * 5 ^ k) = 1 + (2 * φ - 1) ^ (2 * k + 1) * (φ ^ 2 + (2 * φ - 1) * w) := by
   have hs : (2 * φ - 1) ^ 2 = 5 := by linear_combination 4 * hφ
@@ -73692,10 +73692,10 @@ theorem phi_clock_identity {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = φ 
 
 /-! ## The exact valuation of the clock, and the conductor of ρ from the discriminant -/
 
-/-- **[P*] EL RELOJ CON VALORACIÓN EXACTA (genérico).**  En un dominio con φ² = φ + 1, 5 ≠ 0 y
-    un morfismo χ a 𝔽₅ con χ(φ) = 3: φ^{4·5ᵏ} − 1 es múltiplo de s^{2k+1} (`phi_clock_identity`)
-    pero NO de s^{2k+2}, con s = 2φ − 1 = √5.  Es v_{√5}(φ^{4·5ᵏ} − 1) = 2k + 1 exactamente, es
-    decir v₅ = k + ½. -/
+/-- **[P*] THE CLOCK WITH EXACT VALUATION (generic).**  In a domain with φ² = φ + 1, 5 ≠ 0 and
+    a morphism χ to 𝔽₅ with χ(φ) = 3: φ^{4·5ᵏ} − 1 is a multiple of s^{2k+1} (`phi_clock_identity`)
+    but NOT of s^{2k+2}, with s = 2φ − 1 = √5.  That is v_{√5}(φ^{4·5ᵏ} − 1) = 2k + 1 exactly, that
+    is v₅ = k + ½. -/
 theorem phi_clock_exact {R : Type*} [CommRing R] [IsDomain R] (φ : R) (hφ : φ ^ 2 = φ + 1)
     (χ : R →+* ZMod 5) (hχ : χ φ = 3) (h5 : (5 : R) ≠ 0) (k : ℕ) :
     ¬ ∃ v : R, φ ^ (4 * 5 ^ k) - 1 = (2 * φ - 1) ^ (2 * k + 2) * v := by
@@ -73718,7 +73718,7 @@ theorem phi_clock_exact {R : Type*} [CommRing R] [IsDomain R] (φ : R) (hφ : φ
   apply hcontra (χ u)
   rw [← hval, h2, map_zero]
 
-/-- La reducción ℤ[φ] → 𝔽₅, ω ↦ 3 (la raíz doble de X² − X − 1 en 𝔽₅). -/
+/-- The reduction ℤ[φ] → 𝔽₅, ω ↦ 3 (the double root of X² − X − 1 in 𝔽₅). -/
 def red5 : F1Pendientes.Zφ →+* ZMod 5 :=
   AdjoinRoot.lift (Int.castRingHom _) 3 (by
     simp only [F1Pendientes.fφ, Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X,
@@ -73727,7 +73727,7 @@ def red5 : F1Pendientes.Zφ →+* ZMod 5 :=
 
 theorem red5_ω : red5 F1Pendientes.ω = 3 := by simp [red5]
 
-/-- **[P*, riesgo: forma de `simp`] 5 ≠ 0 en ℤ[φ]** (por la inclusión en ℝ). -/
+/-- **[P*, risk: `simp` form] 5 ≠ 0 in ℤ[φ]** (by the inclusion in ℝ). -/
 theorem five_ne_zero_Zφ : (5 : F1Pendientes.Zφ) ≠ 0 := by
   intro h
   have this := congrArg F1Pendientes.ι h
@@ -73736,9 +73736,9 @@ theorem five_ne_zero_Zφ : (5 : F1Pendientes.Zφ) ≠ 0 := by
   simp only [map_zero] at this
   exact absurd this (by norm_num)
 
-/-- **[P*] EL RELOJ CON VALORACIÓN EXACTA EN ℤ[φ].**  Para todo k, ω^{4·5ᵏ} − 1 no es múltiplo
-    de (2ω − 1)^{2k+2}: v₅(φ^{4·5ᵏ} − 1) = k + ½ exactamente.  Con el ángulo de orden 4, da
-    π(5ⁿ) = 4·5ⁿ para todo n [T]. -/
+/-- **[P*] THE CLOCK WITH EXACT VALUATION IN ℤ[φ].**  For every k, ω^{4·5ᵏ} − 1 is not a multiple
+    of (2ω − 1)^{2k+2}: v₅(φ^{4·5ᵏ} − 1) = k + ½ exactly.  With the angle of order 4, it gives
+    π(5ⁿ) = 4·5ⁿ for all n [T]. -/
 theorem phi_clock_exact_Zφ (k : ℕ) :
     ¬ ∃ v : F1Pendientes.Zφ, F1Pendientes.ω ^ (4 * 5 ^ k) - 1
       = (2 * F1Pendientes.ω - 1) ^ (2 * k + 2) * v :=
@@ -73746,7 +73746,7 @@ theorem phi_clock_exact_Zφ (k : ℕ) :
 
 /-! ## The period of φ mod 5ⁿ, for every n: π(5ⁿ) = 4·5ⁿ -/
 
-/-- `pow_cong φ N d`: φ^d ≡ 1 (mód N), es decir, N divide a φ^d − 1. -/
+/-- `pow_cong φ N d`: φ^d ≡ 1 (mod N), that is, N divides φ^d − 1. -/
 abbrev pow_cong {R : Type*} [CommRing R] (φ N : R) (d : ℕ) : Prop := ∃ v : R, φ ^ d - 1 = N * v
 
 theorem pow_cong_zero {R : Type*} [CommRing R] (φ N : R) : pow_cong φ N 0 :=
@@ -73766,7 +73766,7 @@ theorem pow_cong_mul {R : Type*} [CommRing R] (φ N : R) {a : ℕ}
   | zero => rw [Nat.mul_zero]; exact pow_cong_zero φ N
   | succ t ih => rw [Nat.mul_add, Nat.mul_one]; exact pow_cong_add φ N ih ha
 
-/-- Si φ es unidad (φ·ψ = 1), las potencias congruentes con 1 se restan. -/
+/-- If φ is a unit (φ·ψ = 1), powers congruent to 1 can be subtracted. -/
 theorem pow_cong_sub {R : Type*} [CommRing R] (φ ψ N : R) (hu : φ * ψ = 1) {a b : ℕ}
     (hba : b ≤ a) (ha : pow_cong φ N a) (hb : pow_cong φ N b) : pow_cong φ N (a - b) := by
   obtain ⟨v, hv⟩ := ha
@@ -73782,36 +73782,36 @@ theorem pow_cong_mod {R : Type*} [CommRing R] (φ ψ N : R) (hu : φ * ψ = 1) {
   rw [← h]
   exact pow_cong_sub φ ψ N hu (Nat.le.intro (Nat.div_add_mod d m)) hd (pow_cong_mul φ N hm _)
 
-/-- **[P*]** Las d con φ^d ≡ 1 son cerradas por máximo común divisor (algoritmo de Euclides). -/
+/-- **[P*]** The d with φ^d ≡ 1 are closed under greatest common divisor (Euclid's algorithm). -/
 theorem pow_cong_gcd {R : Type*} [CommRing R] (φ ψ N : R) (hu : φ * ψ = 1) (a b : ℕ) :
     pow_cong φ N a → pow_cong φ N b → pow_cong φ N (Nat.gcd a b) :=
   Nat.gcd.induction (P := fun a b => pow_cong φ N a → pow_cong φ N b → pow_cong φ N (Nat.gcd a b)) a b
     (fun n _ hn => by rwa [Nat.gcd_zero_left])
     (fun m n _ ih hm hn => by rw [Nat.gcd_rec]; exact ih (pow_cong_mod φ ψ N hu hn hm) hm)
 
-/-- **[P*] π(5ⁿ) = 4·5ⁿ PARA TODO n ≥ 1 (genérico).**  En un dominio con φ² = φ + 1, 5 ≠ 0 y un
-    morfismo χ a 𝔽₅ con χ(φ) = 3:
+/-- **[P*] π(5ⁿ) = 4·5ⁿ FOR ALL n ≥ 1 (generic).**  In a domain with φ² = φ + 1, 5 ≠ 0 and a
+    morphism χ to 𝔽₅ with χ(φ) = 3:
       5ⁿ ∣ φ^d − 1  ⟺  4·5ⁿ ∣ d.
-    Las tres piezas de 60 = 12·5 están en la prueba:
-    · el 4: χ(φ) = 3 tiene orden 4 en 𝔽₅ˣ (el ángulo de φ en 5; ω₅(3) = −i con ψ₅(2) = i);
-    · el 5ⁿ: φ^{4·5ⁿ} − 1 = s^{2n+1}·(unidad) = 5ⁿ·s·(unidad) (`phi_clock_identity`), y
-      φ^{4·5ⁿ⁻¹} − 1 no es múltiplo de s^{2n} = 5ⁿ (`phi_clock_exact`): la media valoración;
-    · el resto es Euclides: el conjunto de exponentes es cerrado por mcd, y los divisores de
-      4·5ⁿ que son múltiplos de 4 son 4·5ʲ.
-    Antes [T] para todo n, comprobado por `decide` hasta n = 6 (`phi_clock_upto_six`). -/
+    The three pieces of 60 = 12·5 are in the proof:
+    · the 4: χ(φ) = 3 has order 4 in 𝔽₅ˣ (the angle of φ at 5; ω₅(3) = −i with ψ₅(2) = i);
+    · the 5ⁿ: φ^{4·5ⁿ} − 1 = s^{2n+1}·(unit) = 5ⁿ·s·(unit) (`phi_clock_identity`), and
+      φ^{4·5ⁿ⁻¹} − 1 is not a multiple of s^{2n} = 5ⁿ (`phi_clock_exact`): the half valuation;
+    · the rest is Euclid: the set of exponents is closed under gcd, and the divisors of
+      4·5ⁿ that are multiples of 4 are 4·5ʲ.
+    Previously [T] for all n, checked by `decide` up to n = 6 (`phi_clock_upto_six`). -/
 theorem phi_period_five_pow {R : Type*} [CommRing R] [IsDomain R] (φ : R) (hφ : φ ^ 2 = φ + 1)
     (χ : R →+* ZMod 5) (hχ : χ φ = 3) (h5 : (5 : R) ≠ 0) (n : ℕ) (hn : 1 ≤ n) (d : ℕ) :
     pow_cong φ (5 ^ n) d ↔ 4 * 5 ^ n ∣ d := by
   have hs : (2 * φ - 1) ^ 2 = 5 := by linear_combination 4 * hφ
   have hu : φ * (φ - 1) = 1 := by linear_combination hφ
-  -- φ^{4·5ⁿ} ≡ 1 (mód 5ⁿ)
+  -- φ^{4·5ⁿ} ≡ 1 (mod 5ⁿ)
   have htop : pow_cong φ (5 ^ n) (4 * 5 ^ n) := by
     obtain ⟨w, hw⟩ := phi_clock_identity φ hφ n
     refine ⟨(2 * φ - 1) * (φ ^ 2 + (2 * φ - 1) * w), ?_⟩
     have e : (2 * φ - 1) ^ (2 * n + 1) = (5 : R) ^ n * (2 * φ - 1) := by
       rw [pow_succ, pow_mul, hs]
     rw [hw, e]; ring
-  -- φ^{4·5ⁿ⁻¹} ≢ 1 (mód 5ⁿ): la media valoración
+  -- φ^{4·5ⁿ⁻¹} ≢ 1 (mod 5ⁿ): the half valuation
   have hbot : ¬ pow_cong φ (5 ^ n) (4 * 5 ^ (n - 1)) := by
     rintro ⟨v, hv⟩
     apply phi_clock_exact φ hφ χ hχ h5 (n - 1)
@@ -73820,7 +73820,7 @@ theorem phi_period_five_pow {R : Type*} [CommRing R] [IsDomain R] (φ : R) (hφ 
       have h2 : 2 * (n - 1) + 2 = 2 * n := by omega
       rw [h2, pow_mul, hs]
     rw [e]; exact hv
-  -- el 4: el ángulo de φ en 5
+  -- the 4: the angle of φ at 5
   have hfour : ∀ d', pow_cong φ (5 ^ n) d' → 4 ∣ d' := by
     rintro d' ⟨v, hv⟩
     have h50 : (5 : ZMod 5) ^ n = 0 := by
@@ -73860,16 +73860,16 @@ theorem phi_period_five_pow {R : Type*} [CommRing R] [IsDomain R] (φ : R) (hφ 
   · rintro ⟨t, rfl⟩
     exact pow_cong_mul φ (5 ^ n) htop t
 
-/-- **[P*] π(5ⁿ) = 4·5ⁿ en ℤ[φ], para todo n ≥ 1:** 5ⁿ ∣ ω^d − 1 ⟺ 4·5ⁿ ∣ d.  El caso n = 1 es
-    π(5) = 20; el reloj de φ en la torre de 5 es 20, 100, 500, …, y con el factor 3 del nivel 4
-    (π(4) = 6), 60, 300, 1500, … [la parte 12·5ⁿ para todo n queda T: CRT entre 4 y 5ⁿ]. -/
+/-- **[P*] π(5ⁿ) = 4·5ⁿ in ℤ[φ], for all n ≥ 1:** 5ⁿ ∣ ω^d − 1 ⟺ 4·5ⁿ ∣ d.  The case n = 1 is
+    π(5) = 20; the clock of φ in the tower of 5 is 20, 100, 500, …, and with the factor 3 from level 4
+    (π(4) = 6), 60, 300, 1500, … [the part 12·5ⁿ for all n remains T: CRT between 4 and 5ⁿ]. -/
 theorem phi_period_five_pow_Zφ (n : ℕ) (hn : 1 ≤ n) (d : ℕ) :
     pow_cong F1Pendientes.ω (5 ^ n) d ↔ 4 * 5 ^ n ∣ d :=
   phi_period_five_pow F1Pendientes.ω F1Pendientes.ω_sq red5 red5_ω five_ne_zero_Zφ n hn d
 
 /-! ## The clock 12·5ⁿ: mod 4·5ⁿ, by the Chinese remainder theorem -/
 
-/-- 5ⁿ ≡ 1 (mód 4), en forma de Bézout. -/
+/-- 5ⁿ ≡ 1 (mod 4), in Bézout form. -/
 theorem five_pow_bezout_four (n : ℕ) : ∃ c : ℕ, 5 ^ n = 4 * c + 1 := by
   induction n with
   | zero => exact ⟨0, by norm_num⟩
@@ -73877,7 +73877,7 @@ theorem five_pow_bezout_four (n : ℕ) : ∃ c : ℕ, 5 ^ n = 4 * c + 1 := by
     obtain ⟨c, hc⟩ := ih
     exact ⟨5 * c + 1, by rw [pow_succ, hc]; ring⟩
 
-/-- **[P*] Resto chino para el reloj:** φ^d ≡ 1 (mód 4·5ⁿ) ⟺ φ^d ≡ 1 (mód 4) y (mód 5ⁿ). -/
+/-- **[P*] Chinese remainder for the clock:** φ^d ≡ 1 (mod 4·5ⁿ) ⟺ φ^d ≡ 1 (mod 4) and (mod 5ⁿ). -/
 theorem pow_cong_four_five_pow {R : Type*} [CommRing R] (φ : R) (n d : ℕ) :
     pow_cong φ (4 * 5 ^ n) d ↔ pow_cong φ 4 d ∧ pow_cong φ (5 ^ n) d := by
   constructor
@@ -73890,17 +73890,17 @@ theorem pow_cong_four_five_pow {R : Type*} [CommRing R] (φ : R) (n d : ℕ) :
     refine ⟨u - (c : R) * w, ?_⟩
     linear_combination (5 : R) ^ n * hu - 4 * (c : R) * hw - (φ ^ d - 1) * hcR
 
-/-- **[P*] φ⁶ ≡ 1 (mód 4):** φ⁶ = 1 + 4·(2φ + 1). -/
+/-- **[P*] φ⁶ ≡ 1 (mod 4):** φ⁶ = 1 + 4·(2φ + 1). -/
 theorem phi_six_mod_four {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = φ + 1) :
     pow_cong φ 4 6 :=
   ⟨2 * φ + 1, by linear_combination (φ ^ 4 + φ ^ 3 + 2 * φ ^ 2 + 3 * φ + 5) * hφ⟩
 
-/-- **[P*, condicional a π(4) = 6] π(4·5ⁿ) = 12·5ⁿ para todo n ≥ 1.**  Si en R las d con
-    φ^d ≡ 1 (mód 4) son exactamente los múltiplos de 6 (π(4) = 6; la dirección ⟸ es
-    `phi_six_mod_four`, la ⟹ es la comprobación finita en ℤ[φ]/4, hecha en pares por
-    `pisano_conductor_is_sixty`/`gpow` y no puenteada aquí con ℤ[φ]), entonces
+/-- **[P*, conditional on π(4) = 6] π(4·5ⁿ) = 12·5ⁿ for all n ≥ 1.**  If in R the d with
+    φ^d ≡ 1 (mod 4) are exactly the multiples of 6 (π(4) = 6; the direction ⟸ is
+    `phi_six_mod_four`, the direction ⟹ is the finite check in ℤ[φ]/4, done in pairs by
+    `pisano_conductor_is_sixty`/`gpow` and not bridged here to ℤ[φ]), then
       4·5ⁿ ∣ φ^d − 1  ⟺  12·5ⁿ ∣ d.
-    El 12 = 4·3 de 60 = 12·5: el 4 es el ángulo de φ en 5, el 3 el de φ en 2 (6 = 2·3). -/
+    The 12 = 4·3 of 60 = 12·5: the 4 is the angle of φ at 5, the 3 that of φ at 2 (6 = 2·3). -/
 theorem phi_period_four_five_pow {R : Type*} [CommRing R] [IsDomain R] (φ : R)
     (hφ : φ ^ 2 = φ + 1) (χ : R →+* ZMod 5) (hχ : χ φ = 3) (h5 : (5 : R) ≠ 0)
     (hfour : ∀ d, pow_cong φ 4 d ↔ 6 ∣ d) (n : ℕ) (hn : 1 ≤ n) (d : ℕ) :
@@ -73916,13 +73916,13 @@ theorem phi_period_four_five_pow {R : Type*} [CommRing R] [IsDomain R] (φ : R)
   · rintro ⟨f, rfl⟩
     exact ⟨⟨2 * 5 ^ n * f, by ring⟩, ⟨3 * f, by ring⟩⟩
 
-/-- **[P* + C] El conductor de ρ es 5⁷, por el discriminante.**  ℚ(φ^{1/5}) = ℚ(α), α raíz de
-    f = x¹⁰ − x⁵ − 1 (α⁵ ∈ {φ, φ̄}).  (i) f ≡ (x − 3)¹⁰ (mód 5), coeficiente a coeficiente;
-    (ii) criterio de Dedekind: f(3) = 58805 = 5·11761 y 11761 ≢ 0 (mód 5), así que ℤ[α] es
-    5-maximal [C]; (iii) disc(f) = 5¹⁵, calculado exactamente (resultante de Sylvester en
-    racionales, `cert/` [cálculo exacto]); por tanto d_{ℚ(α)} = 5¹⁵.  (iv) La representación de
-    permutación de F₂₀ sobre ℚ(α) es 1 ⊕ χ₅ ⊕ 2ρ; por conductor–discriminante [C],
-    5¹⁵ = f(χ₅)·f(ρ)² = 5·5^{2f}, de donde f(ρ) = 7. -/
+/-- **[P* + C] The conductor of ρ is 5⁷, via the discriminant.**  ℚ(φ^{1/5}) = ℚ(α), α a root of
+    f = x¹⁰ − x⁵ − 1 (α⁵ ∈ {φ, φ̄}).  (i) f ≡ (x − 3)¹⁰ (mod 5), coefficient by coefficient;
+    (ii) Dedekind criterion: f(3) = 58805 = 5·11761 and 11761 ≢ 0 (mod 5), so ℤ[α] is
+    5-maximal [C]; (iii) disc(f) = 5¹⁵, computed exactly (Sylvester resultant over the
+    rationals, `cert/` [exact computation]); hence d_{ℚ(α)} = 5¹⁵.  (iv) The permutation
+    representation of F₂₀ on ℚ(α) is 1 ⊕ χ₅ ⊕ 2ρ; by the conductor–discriminant formula [C],
+    5¹⁵ = f(χ₅)·f(ρ)² = 5·5^{2f}, whence f(ρ) = 7. -/
 theorem rho_conductor_from_discriminant :
     ((List.range 11).all fun i =>
       ((Nat.choose 10 i : ℤ) * (-3) ^ (10 - i) - [-1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1].getD i 0) % 5
@@ -73932,37 +73932,37 @@ theorem rho_conductor_from_discriminant :
 
 /-! ## The Breuil–Kisin prism at 5, against Bhatt–Scholze, and the local datum it reproduces
 
-  Bhatt–Scholze, «Prisms and prismatic cohomology»: prisma = (A, I), A un δ-anillo, I divisor de
-  Cartier, A derivado-(p, I)-completo y p ∈ I + φ(I)A (Def. 1.1 / 3.2); para I = (d) la última
-  condición equivale a que δ(d) sea unidad, «d distinguido» (Def. 2.19, Lema 2.25); el prisma de
-  Breuil–Kisin es (W(k)[[u]], ker(u ↦ π)) con φ(u) = u^p (Ej. 1.3(3), Ej. 2.20(4)) [C].
-  Para O_K = ℤ₅[√5] (π = √5, e = 2): A = ℤ₅[[u]], φ(u) = u⁵, d = E(u) = u² − 5 (Eisenstein). -/
+  Bhatt–Scholze, «Prisms and prismatic cohomology»: prism = (A, I), A a δ-ring, I a Cartier divisor,
+  A derived (p, I)-complete and p ∈ I + φ(I)A (Def. 1.1 / 3.2); for I = (d) the last
+  condition is equivalent to δ(d) being a unit, «d distinguido» (Def. 2.19, Lemma 2.25); the Breuil–Kisin
+  prism is (W(k)[[u]], ker(u ↦ π)) with φ(u) = u^p (Ex. 1.3(3), Ex. 2.20(4)) [C].
+  For O_K = ℤ₅[√5] (π = √5, e = 2): A = ℤ₅[[u]], φ(u) = u⁵, d = E(u) = u² − 5 (Eisenstein). -/
 
-/-- **[P*] δ(E) para E = u² − 5:** φ(E) − E⁵ = (u¹⁰ − 5) − (u² − 5)⁵ = 5·D(u), con
+/-- **[P*] δ(E) for E = u² − 5:** φ(E) − E⁵ = (u¹⁰ − 5) − (u² − 5)⁵ = 5·D(u), with
     D(u) = 5u⁸ − 50u⁶ + 250u⁴ − 625u² + 624 = δ(E). -/
 theorem bk_delta_E {R : Type*} [CommRing R] (u : R) :
     (u ^ 10 - 5) - (u ^ 2 - 5) ^ 5 = 5 * (5 * u ^ 8 - 50 * u ^ 6 + 250 * u ^ 4 - 625 * u ^ 2 + 624) := by
   ring
 
-/-- **[P*] E es distinguido:** δ(E) ≡ 624 ≡ −1 (mód 5) — todos los demás coeficientes de D son
-    múltiplos de 5 —, así que δ(E) es unidad en ℤ₅[[u]] y (ℤ₅[[u]], (u² − 5)) es un prisma
-    (Bhatt–Scholze, Lema 2.25) [C + P*]. -/
+/-- **[P*] E is distinguished:** δ(E) ≡ 624 ≡ −1 (mod 5) — all the other coefficients of D are
+    multiples of 5 —, so δ(E) is a unit in ℤ₅[[u]] and (ℤ₅[[u]], (u² − 5)) is a prism
+    (Bhatt–Scholze, Lemma 2.25) [C + P*]. -/
 theorem bk_E_distinguished :
     624 % 5 = 4 ∧ 5 % 5 = 0 ∧ 50 % 5 = 0 ∧ 250 % 5 = 0 ∧ 625 % 5 = 0 := by decide
 
-/-- **[P*] El defecto del Frobenius del prisma es el cuadrado de la suma de Gauss.**  En u = √5
-    (s² = 5): φ(E)(√5) = s¹⁰ − 5 = s²·624 = τ(χ₅)²·624, con 624 unidad en ℤ₅.  El primo 5 no
-    admite levantamiento de Frobenius en O_K porque los candidatos fallan por τ = √5
-    (`frobenius_defect_is_gauss_sum`); el prisma lo resuelve en A, y la imagen de φ(I) en O_K es
-    (τ²) = (5): es la condición p ∈ I + φ(I)A, vista en ℤ[φ]. -/
+/-- **[P*] The Frobenius defect of the prism is the square of the Gauss sum.**  At u = √5
+    (s² = 5): φ(E)(√5) = s¹⁰ − 5 = s²·624 = τ(χ₅)²·624, with 624 a unit in ℤ₅.  The prime 5 does not
+    admit a Frobenius lift on O_K because the candidates fail by τ = √5
+    (`frobenius_defect_is_gauss_sum`); the prism resolves it in A, and the image of φ(I) in O_K is
+    (τ²) = (5): this is the condition p ∈ I + φ(I)A, seen in ℤ[φ]. -/
 theorem bk_frobenius_defect_is_tau_sq {R : Type*} [CommRing R] (s : R) (hs : s ^ 2 = 5) :
     s ^ 10 - 5 = s ^ 2 * 624 := by
   have h10 : s ^ 10 = (s ^ 2) ^ 5 := by ring
   rw [h10, hs]; norm_num
 
-/-- **[P*] La fibra especial del prisma es el testigo del corpus.**  A/(5, E) = 𝔽₅[u]/(u²) = 𝔽₅[ε]
-    (números duales), y `F1Pendientes.δ5 : ℤ[φ] → 𝔽₅[ε]` (ω ↦ 3 + ε) es esa reducción con
-    u = √5 ↦ 2ε: δ5(2ω − 1) = 2ε y (2ε)² = 0. -/
+/-- **[P*] The special fibre of the prism is the witness of the corpus.**  A/(5, E) = 𝔽₅[u]/(u²) = 𝔽₅[ε]
+    (dual numbers), and `F1Pendientes.δ5 : ℤ[φ] → 𝔽₅[ε]` (ω ↦ 3 + ε) is that reduction with
+    u = √5 ↦ 2ε: δ5(2ω − 1) = 2ε and (2ε)² = 0. -/
 theorem bk_special_fiber_is_delta5 :
     F1Pendientes.δ5 (2 * F1Pendientes.ω - 1) = 2 * DualNumber.eps ∧
     (2 * DualNumber.eps : DualNumber (ZMod 5)) ^ 2 = 0 := by
@@ -73972,13 +73972,13 @@ theorem bk_special_fiber_is_delta5 :
   · have e : (DualNumber.eps : DualNumber (ZMod 5)) * DualNumber.eps = 0 := DualNumber.eps_mul_eps
     linear_combination 4 * e
 
-/-- **[P* aritmética + T + C] El ½ satura la cota de Fontaine.**  La capa de Kummer
-    K(ζ₅, φ^{1/5}) es el cuerpo de un esquema en grupos finito y plano sobre O_K muerto por 5 (la
-    5-torsión del 1-motivo [ℤ → 𝔾_m, 1 ↦ φ], φ unidad).  Fontaine (Thm. A, en numeración de
-    Serre): su salto superior sobre K es ≤ e(n + 1/(p−1)) − 1 = 2·(1 + 1/4) − 1 = 3/2.  El salto
-    es: sobre M = ℚ₅(ζ₅), 5·4/4 − k con k = 4·v₅(⟨φ⟩ − 1) = 2, es decir 3; por Herbrand (M/K
-    mansa de grado 2), 3/2 sobre K [T].  Igualdad: la cota se alcanza.  Con v₅ = 1 (k = 4) sería
-    1/2; así el ½ es el único caso extremal.  Sobre ℚ₅ el salto es 3/4 y f(ρ) = 4·(1 + 3/4) = 7. -/
+/-- **[P* arithmetic + T + C] The ½ saturates Fontaine's bound.**  The Kummer layer
+    K(ζ₅, φ^{1/5}) is the field of a finite flat group scheme over O_K killed by 5 (the
+    5-torsion of the 1-motive [ℤ → 𝔾_m, 1 ↦ φ], φ a unit).  Fontaine (Thm. A, in Serre's
+    numbering): its upper jump over K is ≤ e(n + 1/(p−1)) − 1 = 2·(1 + 1/4) − 1 = 3/2.  The jump
+    is: over M = ℚ₅(ζ₅), 5·4/4 − k with k = 4·v₅(⟨φ⟩ − 1) = 2, that is 3; by Herbrand (M/K
+    tame of degree 2), 3/2 over K [T].  Equality: the bound is attained.  With v₅ = 1 (k = 4) it would be
+    1/2; so the ½ is the only extremal case.  Over ℚ₅ the jump is 3/4 and f(ρ) = 4·(1 + 3/4) = 7. -/
 theorem fontaine_bound_saturated :
     (2 : ℚ) * (1 + 1 / 4) - 1 = 3 / 2 ∧ (5 * 4 / 4 - 2 : ℚ) / 2 = 3 / 2 ∧
     (5 * 4 / 4 - 4 : ℚ) / 2 = 1 / 2 ∧ (3 : ℚ) / 2 / 2 = 3 / 4 ∧ (4 : ℚ) * (1 + 3 / 4) = 7 := by
@@ -73996,36 +73996,36 @@ theorem phi_four_kisin_class {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = �
     φ ^ 4 = 1 + 4 * (2 * φ - 1) + 5 * (1 - φ) := by
   linear_combination (φ ^ 2 + φ + 2) * hφ
 
-/-- **[P* aritmética] Las dos clases de Kisin y sus saltos:** n < 5·2/4 = 5/2 con 5 ∤ n da n = 1, 2;
-    saltos sobre K: 5/2 − 1 = 3/2 (φ, la cota de Fontaine) y 5/2 − 2 = 1/2. -/
+/-- **[P* arithmetic] The two Kisin classes and their jumps:** n < 5·2/4 = 5/2 with 5 ∤ n gives n = 1, 2;
+    jumps over K: 5/2 − 1 = 3/2 (φ, Fontaine's bound) and 5/2 − 2 = 1/2. -/
 theorem kisin_classes_breaks :
     (5 * 2 / 4 : ℚ) = 5 / 2 ∧ (1 : ℚ) < 5 / 2 ∧ (2 : ℚ) < 5 / 2 ∧ ¬ ((3 : ℚ) < 5 / 2) ∧
     (5 / 2 - 1 : ℚ) = 3 / 2 ∧ (5 / 2 - 2 : ℚ) = 1 / 2 := by
   norm_num
 
-/-- **[P* + C] La unidad de Leopoldt.**  (1 − ζ)(1 − ζ⁴) / ((1 − ζ²)(1 − ζ³)) = (3 − φ)/(2 + φ) = φ⁻²,
-    con ζ + ζ⁴ = φ − 1 y ζ² + ζ³ = −φ (ζ = e^{2πi/5}) [C].  En ℤ[φ]: (3 − φ)·φ² = 2 + φ.  Por eso
-    Σ χ₅(a) log(1 − ζᵃ) = −2 log φ, y la fórmula de Leopoldt da L₅(1, χ₅) = 2 log₅ φ/√5, gemela
-    exacta de L(1, χ₅) = 2 log φ/√5 [C]; verificado: ambos ≡ 557 (mód 5⁴) (`kisin/kisin.py`, [N]). -/
+/-- **[P* + C] The Leopoldt unit.**  (1 − ζ)(1 − ζ⁴) / ((1 − ζ²)(1 − ζ³)) = (3 − φ)/(2 + φ) = φ⁻²,
+    with ζ + ζ⁴ = φ − 1 and ζ² + ζ³ = −φ (ζ = e^{2πi/5}) [C].  In ℤ[φ]: (3 − φ)·φ² = 2 + φ.  Hence
+    Σ χ₅(a) log(1 − ζᵃ) = −2 log φ, and Leopoldt's formula gives L₅(1, χ₅) = 2 log₅ φ/√5, an exact
+    twin of L(1, χ₅) = 2 log φ/√5 [C]; verified: both ≡ 557 (mod 5⁴) (`kisin/kisin.py`, [N]). -/
 theorem leopoldt_unit {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = φ + 1) :
     (3 - φ) * φ ^ 2 = 2 + φ ∧ (φ - 1) + (-φ) = -1 ∧ (φ - 1) * (-φ) = -1 := by
   refine ⟨by linear_combination (2 - φ) * hφ, by ring, by linear_combination -hφ⟩
 
 
-/-! ## Lo que quedaba en [T] y cabe en Lean (ronda del documento maestro) -/
+/-! ## What remained in [T] and fits in Lean (round of the master document) -/
 
 set_option maxRecDepth 10000 in
-/-- **[P*] I4: no hay ángulos quínticos módulo 360.**  En (ℤ/360)ˣ ninguna unidad distinta de 1
-    tiene a⁵ ≡ 1: el exponente es 12 (`units360_exponent_twelve`) y 5 ∤ 12.  El ángulo quíntico de
-    Kummer de φ (φ^{1/5}, grupo F₂₀ no abeliano) queda fuera de los valores de carácter módulo 360,
-    que viven en μ₁₂. -/
+/-- **[P*] I4: there are no quintic angles modulo 360.**  In (ℤ/360)ˣ no unit other than 1
+    has a⁵ ≡ 1: the exponent is 12 (`units360_exponent_twelve`) and 5 ∤ 12.  The quintic Kummer
+    angle of φ (φ^{1/5}, non-abelian group F₂₀) lies outside the character values modulo 360,
+    which live in μ₁₂. -/
 theorem no_fifth_roots_mod_360 : ∀ a ∈ units360, a ^ 5 % 360 = 1 → a = 1 := by
   decide
 
-/-- **[P*] Z23: los radios de Apolonio del par de Bernoulli.**  Con r(s) = |s − 1|/|s|
-    (`ssec:apollonius`): r(1 − 2k) = 2k/(2k − 1) y r(2k) = (2k − 1)/(2k), con producto 1 (la
-    mitad multiplicativa); para k = 1, r(−1) = 2 y r(2) = 1/2, el par binario ancla φ^λ = 2 y
-    ápice |2|₂ = 1/2. -/
+/-- **[P*] Z23: the Apollonius radii of the Bernoulli pair.**  With r(s) = |s − 1|/|s|
+    (`ssec:apollonius`): r(1 − 2k) = 2k/(2k − 1) and r(2k) = (2k − 1)/(2k), with product 1 (the
+    multiplicative half); for k = 1, r(−1) = 2 and r(2) = 1/2, the binary pair anchors φ^λ = 2 and
+    apex |2|₂ = 1/2. -/
 theorem bernoulli_pair_radii (k : ℕ) (hk : 1 ≤ k) :
     |((1 : ℚ) - 2 * k) - 1| / |(1 : ℚ) - 2 * k| = 2 * k / (2 * k - 1) ∧
     |(2 * (k : ℚ)) - 1| / |2 * (k : ℚ)| = (2 * k - 1) / (2 * k) ∧
@@ -74045,7 +74045,7 @@ theorem bernoulli_pair_radii (k : ℕ) (hk : 1 ≤ k) :
   · rw [show (2 : ℚ) - 1 = 1 by norm_num, abs_one, abs_two]
 
 
-/-- Los ocho caracteres módulo 20 como ω₂^α·ω₅^β = χ₄^α·ψ₅^β, con valores en ℤ[i] (re, im). -/
+/-- The eight characters modulo 20 as ω₂^α·ω₅^β = χ₄^α·ψ₅^β, with values in ℤ[i] (re, im). -/
 def chi20 (α β a : ℕ) : ℤ × ℤ :=
   ((chi4 a) ^ α * (ipow (β * dlog5 a)).1, (chi4 a) ^ α * (ipow (β * dlog5 a)).2)
 
@@ -74053,14 +74053,14 @@ def chi20 (α β a : ℕ) : ℤ × ℤ :=
 def gmul_i (x y : ℤ × ℤ) : ℤ × ℤ := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1)
 def gconj_i (x : ℤ × ℤ) : ℤ × ℤ := (x.1, -x.2)
 
-/-- Los ocho pares (α, β). -/
+/-- The eight pairs (α, β). -/
 def pairs20 : List (ℕ × ℕ) := [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (1, 3)]
 
 set_option maxRecDepth 10000 in
-/-- **[P*] L1: las ramas de la ley son los ocho caracteres ω₂^α·ω₅^β, y son ortogonales.**  Para
-    a, b unidades módulo 20: Σ_{α,β} conj χ_{α,β}(a)·χ_{α,β}(b) = 8·[a = b].  De ahí
-    ψ(x; 20, a) = (1/8)·Σ_χ χ̄(a)·ψ(x, χ), y R_a(x) = ψ(x; 20, a) − x/8
-    = (1/8)·[Σ_{χ≠1} χ̄(a)·ψ(x, χ) + (ψ(x, 1) − x)] [T, con esta ortogonalidad].  La paridad, el ángulo en ∞, es χ_{α,β}(19) = (−1)^{α+β}. -/
+/-- **[P*] L1: the branches of the law are the eight characters ω₂^α·ω₅^β, and they are orthogonal.**  For
+    a, b units modulo 20: Σ_{α,β} conj χ_{α,β}(a)·χ_{α,β}(b) = 8·[a = b].  Hence
+    ψ(x; 20, a) = (1/8)·Σ_χ χ̄(a)·ψ(x, χ), and R_a(x) = ψ(x; 20, a) − x/8
+    = (1/8)·[Σ_{χ≠1} χ̄(a)·ψ(x, χ) + (ψ(x, 1) − x)] [T, with this orthogonality].  The parity, the angle at ∞, is χ_{α,β}(19) = (−1)^{α+β}. -/
 theorem characters_mod20_orthogonal :
     (∀ a ∈ units20, ∀ b ∈ units20,
       (pairs20.map fun p => gmul_i (gconj_i (chi20 p.1 p.2 a)) (chi20 p.1 p.2 b)).foldl
@@ -74070,9 +74070,9 @@ theorem characters_mod20_orthogonal :
 
 /-! ## The clock of φ at each prime: the part of 60 = 12·5 that the class allows -/
 
-/-- **[P*] I-6c, (v) de `prop:class-angular`.  La clase módulo 60 acota la parte de 60 en el reloj de
-    un primo escindido:** si e divide a p − 1 (para el reloj e_p, el orden de φ módulo p, es Fermat [C]),
-    entonces mcd(e, 60) divide a mcd(p − 1, 60), que solo depende de p módulo 60. -/
+/-- **[P*] I-6c, (v) of `prop:class-angular`.  The class modulo 60 bounds the 60-part of the clock of
+    a split prime:** if e divides p − 1 (for the clock e_p, the order of φ modulo p, is Fermat [C]),
+    then gcd(e, 60) divides gcd(p − 1, 60), which depends only on p modulo 60. -/
 theorem clock_part_of_sixty_split (p e : ℕ) (hp : 1 ≤ p) (he : e ∣ p - 1) :
     Nat.gcd e 60 ∣ Nat.gcd ((p % 60 + 59) % 60) 60 := by
   have h1 : Nat.gcd e 60 ∣ Nat.gcd (p - 1) 60 := Nat.gcd_dvd_gcd_of_dvd_left 60 he
@@ -74082,8 +74082,8 @@ theorem clock_part_of_sixty_split (p e : ℕ) (hp : 1 ≤ p) (he : e ∣ p - 1) 
   rw [h2, h3] at h1
   exact h1
 
-/-- **[P*] I-6c, el caso inerte:** si e_p divide a 2(p + 1) (φ^(p+1) = −1), entonces mcd(e_p, 60)
-    divide a mcd(2(p + 1), 60), que solo depende de p módulo 60. -/
+/-- **[P*] I-6c, the inert case:** if e_p divides 2(p + 1) (φ^(p+1) = −1), then gcd(e_p, 60)
+    divides gcd(2(p + 1), 60), which depends only on p modulo 60. -/
 theorem clock_part_of_sixty_inert (p e : ℕ) (he : e ∣ 2 * (p + 1)) :
     Nat.gcd e 60 ∣ Nat.gcd ((2 * (p % 60) + 2) % 60) 60 := by
   have h1 : Nat.gcd e 60 ∣ Nat.gcd (2 * (p + 1)) 60 := Nat.gcd_dvd_gcd_of_dvd_left 60 he
@@ -74093,16 +74093,16 @@ theorem clock_part_of_sixty_inert (p e : ℕ) (he : e ∣ 2 * (p + 1)) :
   rw [h2, h3] at h1
   exact h1
 
-/-- La cota de la parte de 60 en el reloj, como función de la clase c módulo 60: escindido si
-    c ≡ ±1 (mód 5), inerte si c ≡ ±2 (mód 5). -/
+/-- The bound of the 60-part on the clock, as a function of the class c modulo 60: split if
+    c ≡ ±1 (mod 5), inert if c ≡ ±2 (mod 5). -/
 def clock_bound (c : ℕ) : ℕ :=
   if c % 5 = 1 ∨ c % 5 = 4 then Nat.gcd ((c + 59) % 60) 60 else Nat.gcd ((2 * c + 2) % 60) 60
 
-/-- **[P*] I-6c, la tabla y lo que dice de cada factor de 60 = 4·3·5.**  Sobre las 16 clases
-    1, 7, 11, …, 59 la cota es 60, 4, 10, 4, 12, 6, 12, 4, 30, 4, 20, 4, 12, 12, 12, 2, y:
-    el 60 entero solo cabe en la clase 1; el 3 solo si χ₅ = χ₋₃ (escindido y p ≡ 1 mód 3, o inerte y
-    p ≡ 2 mód 3), que es lo que lleva de 20 a 60; el 5 solo si p ≡ 1 (mód 5); el 4 en todas salvo
-    las clases 11 y 19 módulo 20. -/
+/-- **[P*] I-6c, the table and what it says about each factor of 60 = 4·3·5.**  Over the 16 classes
+    1, 7, 11, …, 59 the bound is 60, 4, 10, 4, 12, 6, 12, 4, 30, 4, 20, 4, 12, 12, 12, 2, and:
+    the whole 60 fits only in class 1; the 3 only if χ₅ = χ₋₃ (split and p ≡ 1 mod 3, or inert and
+    p ≡ 2 mod 3), which is what takes 20 to 60; the 5 only if p ≡ 1 (mod 5); the 4 in all but
+    classes 11 and 19 modulo 20. -/
 theorem clock_bound_table :
     units60.map clock_bound = [60, 4, 10, 4, 12, 6, 12, 4, 30, 4, 20, 4, 12, 12, 12, 2] ∧
     (∀ c ∈ units60, clock_bound c = 60 → c = 1) ∧
@@ -74111,11 +74111,11 @@ theorem clock_bound_table :
     (∀ c ∈ units60, (4 ∣ clock_bound c ↔ ¬ (c % 20 = 11 ∨ c % 20 = 19))) := by
   decide
 
-/-- **[P*] I-6c, los Mersenne inertes.**  Lo probado: si x^(2^e) = −1, el orden de x es 2^(e+1), y
-    2(M + 1) = 2^(e+1)·1 para M = 2^e − 1, es decir, el índice es 1.  La hipótesis vale para φ̄ en un
-    Mersenne inerte, porque φ^(M+1) = N(φ) = −1 [C].  Lectura [T], fuera del enunciado: la posición
-    M = e_M/2 − 1 sale del reloj solo (`position_from_angular_order`), y el reloj es una potencia del
-    ancla binaria, 2^(e+1) = φ^((e+1)λ); σ(M) es `tower_coord_mersenne`, ya en el paper. -/
+/-- **[P*] I-6c, the inert Mersenne primes.**  What is proved: if x^(2^e) = −1, the order of x is 2^(e+1), and
+    2(M + 1) = 2^(e+1)·1 for M = 2^e − 1, that is, the index is 1.  The hypothesis holds for φ̄ in an
+    inert Mersenne, because φ^(M+1) = N(φ) = −1 [C].  Reading [T], outside the statement: the position
+    M = e_M/2 − 1 comes out of the clock alone (`position_from_angular_order`), and the clock is a power of the
+    binary anchor, 2^(e+1) = φ^((e+1)λ); σ(M) is `tower_coord_mersenne`, already in the paper. -/
 theorem mersenne_inert_clock_index_one {R : Type*} [Ring R] (x : R) (e : ℕ)
     (hx : x ^ 2 ^ e = -1) (h2 : (-1 : R) ≠ 1) :
     orderOf x = 2 ^ (e + 1) ∧ 2 * ((2 ^ e - 1) + 1) = 2 ^ (e + 1) * 1 := by
@@ -76234,37 +76234,37 @@ theorem triangle_transform_ne_zero (a : ℝ) (ha : 0 < a) (z : ℂ) (hz : z.im �
   have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha.ne'
   exact mul_ne_zero ha' (pow_ne_zero 2 (div_ne_zero hsin hu))
 
-/-- **[P*, riesgo de nombres: `Complex.div_I`, normalización de simp] La ordenada compleja de un
-    cero fuera de la recta no es real:**
-    γ_c = (ρ − ½)/i tiene Im γ_c = ½ − Re ρ. -/
+/-- **[P*, name risk: `Complex.div_I`, simp normalization] The complex ordinate of a
+    zero off the line is not real:**
+    γ_c = (ρ − ½)/i has Im γ_c = ½ − Re ρ. -/
 theorem complex_ordinate_im (ρ : ℂ) : ((ρ - 1 / 2) / Complex.I).im = 1 / 2 - ρ.re := by
   rw [Complex.div_I]; simp [Complex.mul_im]
 
 /-! ## 2. The closing theorem with a single width -/
 
-/-- **[P*] (W4) es monótona en la familia de anchuras:** pedirla en menos anchuras es pedir
-    menos. -/
+/-- **[P*] (W4) is monotone in the family of widths:** requiring it at fewer widths is requiring
+    less. -/
 theorem W4Chi5_mono (O : orbit_data) {F F' : Set ℝ} (hsub : F' ⊆ F) (h : W4Chi5 O F) :
     W4Chi5 O F' :=
   fun a ha k => h a (hsub ha) k
 
-/-- **[P*] La detección con una familia pequeña da la detección con cualquier familia mayor.** -/
+/-- **[P*] Detection with a small family gives detection with any larger family.** -/
 theorem detects_mono (O : orbit_data) {F F' : Set ℝ} (hsub : F' ⊆ F)
     (h : OrbitDetectsOffLine O F') : OrbitDetectsOffLine O F := by
   intro z hz
   obtain ⟨a, ha, c, C, hc, hk⟩ := h z hz
   exact ⟨a, hsub ha, c, C, hc, hk⟩
 
-/-- **[P*] EL TEOREMA DE CIERRE CON UNA SOLA ANCHURA.**  Para un primo p y una anchura a₀: si
-    la órbita explícita de L(s, χ₅) cumple (W4) en a₀ para todo k, y la fórmula explícita en
-    la órbita detecta con esa anchura los ceros fuera de la recta, todo cero tiene parte real ½.
-    La hipótesis abierta, (W4), queda reducida a UNA anchura (`W4Chi5_mono`).  La entrada
-    clásica con una anchura vale para a₀ fuera de un conjunto numerable: ĝ_{a₀} no se anula en la
-    ordenada compleja de ningún cero fuera de la recta (`triangle_transform_ne_zero`,
-    `complex_ordinate_im`), y la suma de coeficientes de ceros con el mismo λ = e^{iγ log p}
-    (misma parte real y ordenadas congruentes módulo 2π/log p) es analítica en a y no idéntica a
-    0, así que se anula solo en un conjunto numerable de anchuras [T].  Lo que la entrada clásica
-    usa además, que el módulo máximo se alcance, está separado en `dominant_residue` (§6). -/
+/-- **[P*] THE CLOSING THEOREM WITH A SINGLE WIDTH.**  For a prime p and a width a₀: if
+    the explicit orbit of L(s, χ₅) satisfies (W4) at a₀ for every k, and the explicit formula on
+    the orbit detects with that width the zeros off the line, every zero has real part ½.
+    The open hypothesis, (W4), is reduced to ONE width (`W4Chi5_mono`).  The classical entry
+    with a single width holds for a₀ outside a countable set: ĝ_{a₀} does not vanish at the
+    complex ordinate of any zero off the line (`triangle_transform_ne_zero`,
+    `complex_ordinate_im`), and the sum of coefficients of zeros with the same λ = e^{iγ log p}
+    (same real part and ordinates congruent modulo 2π/log p) is analytic in a and not identically
+    0, so it vanishes only on a countable set of widths [T].  What the classical entry
+    additionally uses, that the maximum modulus is attained, is separated in `dominant_residue` (§6). -/
 theorem the_line_from_W4_one_width (p : ℝ) (hp : 1 < p) (a₀ : ℝ)
     (hW4 : W4Chi5 (chi5WeilOrbit p hp) {a₀})
     (hEF : OrbitDetectsOffLine (chi5WeilOrbit p hp) {a₀}) :
@@ -76273,29 +76273,29 @@ theorem the_line_from_W4_one_width (p : ℝ) (hp : 1 < p) (a₀ : ℝ)
 
 /-! ## 3. The closing theorem for every Dirichlet character (the tower, level by level) -/
 
-/-- Un cero no trivial de L(s, χ) en la franja, para un carácter de Dirichlet χ de módulo N. -/
+/-- A nontrivial zero of L(s, χ) in the strip, for a Dirichlet character χ of modulus N. -/
 structure CharZero {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) where
   ρ : ℂ
   in_strip_pos : 0 < ρ.re
   in_strip_lt : ρ.re < 1
   is_zero : DirichletCharacter.LFunction χ ρ = 0
 
-/-- **[O] (W4) para una órbita:** |t_k| ≤ t₀ para toda anchura de la familia y toda k. -/
+/-- **[O] (W4) for an orbit:** |t_k| ≤ t₀ for every width of the family and every k. -/
 def W4 (O : orbit_data) (family : Set ℝ) : Prop :=
   ∀ a ∈ family, ∀ k : ℕ, |O.t a k| ≤ O.t a 0
 
-/-- **[C] La órbita detecta los ceros fuera de la recta de L(s, χ)** (fórmula explícita en la
-    órbita más la separación con fases), con la misma forma que `OrbitDetectsOffLine`. -/
+/-- **[C] The orbit detects the zeros off the line of L(s, χ)** (explicit formula on the
+    orbit plus the separation by phases), with the same form as `OrbitDetectsOffLine`. -/
 def DetectsOffLine {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (O : orbit_data)
     (family : Set ℝ) :
     Prop :=
   ∀ z : CharZero χ, z.ρ.re ≠ 1 / 2 → ∃ a ∈ family, ∃ c C : ℝ, 0 < c ∧
     ∀ K : ℕ, ∃ k, K ≤ k ∧ c * (O.p ^ |z.ρ.re - 1 / 2|) ^ k ≤ |O.t a k| + C
 
-/-- **[P*] EL TEOREMA DE CIERRE PARA TODO CARÁCTER.**  La prueba de `the_line_from_W4` no usa
-    nada de χ₅: vale para cualquier carácter de Dirichlet, en particular para los de cada nivel
-    de la torre (módulos 4·5ⁿ).  (Para la capa de Kummer, ρ de F₂₀, la función L no es de
-    Dirichlet y no está en Mathlib; el enunciado sería el mismo.) -/
+/-- **[P*] THE CLOSING THEOREM FOR EVERY CHARACTER.**  The proof of `the_line_from_W4` uses
+    nothing of χ₅: it holds for any Dirichlet character, in particular for those of each level
+    of the tower (moduli 4·5ⁿ).  (For the Kummer layer, ρ of F₂₀, the L-function is not a
+    Dirichlet one and is not in Mathlib; the statement would be the same.) -/
 theorem the_line_from_W4_char {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (O : orbit_data)
     (family : Set ℝ) (hW4 : W4 O family) (hdet : DetectsOffLine χ O family) :
     ∀ z : CharZero χ, z.ρ.re = 1 / 2 := by
@@ -76313,7 +76313,7 @@ theorem the_line_from_W4_char {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ 
   have h4 : O.t a 0 + C < R ^ k * c := (div_lt_iff₀ hc).mp h3
   nlinarith [mul_comm c (R ^ k)]
 
-/-- **[P*] Y con una sola anchura, para todo carácter.** -/
+/-- **[P*] And with a single width, for every character.** -/
 theorem the_line_from_W4_char_one_width {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
     (O : orbit_data)
     (a₀ : ℝ) (hW4 : W4 O {a₀}) (hdet : DetectsOffLine χ O {a₀}) :
@@ -76322,15 +76322,15 @@ theorem the_line_from_W4_char_one_width {N : ℕ} [NeZero N] (χ : DirichletChar
 
 /-! ## 4. (W4) has no slack: simultaneous Dirichlet, without linear independence -/
 
-/-- **[P*, riesgo de nombres: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`,
-    `Int.abs_sub_lt_one_of_floor_eq_floor`] Aproximación simultánea de Dirichlet (casillas).**
-    Para N reales α_j y Q ≥ 1 hay un k con 1 ≤ k ≤ Q^N y, para cada j, un entero m_j con
-    |k·α_j − m_j| < 1/Q.  No pide ninguna independencia entre los α_j. -/
+/-- **[P*, name risk: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`,
+    `Int.abs_sub_lt_one_of_floor_eq_floor`] Dirichlet simultaneous approximation (pigeonholes).**
+    For N reals α_j and Q ≥ 1 there is a k with 1 ≤ k ≤ Q^N and, for each j, an integer m_j with
+    |k·α_j − m_j| < 1/Q.  It requires no independence among the α_j. -/
 theorem dirichlet_simultaneous (N Q : ℕ) (hQ : 0 < Q) (α : Fin N → ℝ) :
     ∃ k : ℕ, 0 < k ∧ k ≤ Q ^ N ∧ ∀ j, ∃ m : ℤ, |(k : ℝ) * α j - m| < 1 / Q := by
   classical
   have hQr : (0 : ℝ) < Q := by exact_mod_cast hQ
-  -- la casilla de k en la coordenada j: ⌊fract(k α_j)·Q⌋ ∈ {0, …, Q−1}
+  -- the box of k in coordinate j: ⌊fract(k α_j)·Q⌋ ∈ {0, …, Q−1}
   have hcell : ∀ (k : ℕ) (j : Fin N), (⌊Int.fract ((k : ℝ) * α j) * Q⌋).toNat < Q := by
     intro k j
     have h0 : 0 ≤ Int.fract ((k : ℝ) * α j) * Q := mul_nonneg (Int.fract_nonneg _) hQr.le
@@ -76346,7 +76346,7 @@ theorem dirichlet_simultaneous (N Q : ℕ) (hQ : 0 < Q) (α : Fin N → ℝ) :
     simp [Finset.card_univ,  Fintype.card_fin]
   obtain ⟨x, hx, y, hy, hxy, hfxy⟩ :=
     Finset.exists_ne_map_eq_of_card_lt_of_maps_to hcard (fun a _ => Finset.mem_univ (f a))
-  -- sin pérdida de generalidad x < y
+  -- without loss of generality x < y
   have key : ∀ x y : ℕ, x < y → y ≤ Q ^ N → f x = f y →
       ∃ k : ℕ, 0 < k ∧ k ≤ Q ^ N ∧ ∀ j, ∃ m : ℤ, |(k : ℝ) * α j - m| < 1 / Q := by
     intro x y hlt hyle hf
@@ -76376,13 +76376,13 @@ theorem dirichlet_simultaneous (N Q : ℕ) (hQ : 0 < Q) (α : Fin N → ℝ) :
   · exact key x y h (by simp at hy; omega) hfxy
   · exact key y x h (by simp at hx; omega) hfxy.symm
 
-/-- **[P*, riesgo de nombres: `Real.one_sub_sq_div_two_le_cos`, `Real.cos_add_int_mul_two_pi`,
-    `div_le_div_of_nonneg_left`] SIN HOLGURA UNIFORME.**  Si t_k = Σ_j w_j·cos(k·θ_j) con pesos w_j ≥ 0 (la forma de la
-    órbita de (W4) cuando todos los ceros están en la recta, truncada a N ceros), entonces para
-    todo ε > 0 hay k ≥ 1 con t_k ≥ t_0 − ε, donde t_0 = Σ w_j.  No hace falta ninguna
-    independencia de las fases: es Dirichlet.  Con pesos sumables, la cola fuera de los N primeros
-    es arbitrariamente pequeña, así que sup_{k≥1} t_k = t_0 [T].  Por eso (W4), si vale, vale sin
-    margen uniforme en k, y su prueba tiene que ser exacta. -/
+/-- **[P*, name risk: `Real.one_sub_sq_div_two_le_cos`, `Real.cos_add_int_mul_two_pi`,
+    `div_le_div_of_nonneg_left`] WITHOUT UNIFORM SLACK.**  If t_k = Σ_j w_j·cos(k·θ_j) with weights w_j ≥ 0 (the form of the
+    orbit of (W4) when all the zeros are on the line, truncated to N zeros), then for
+    every ε > 0 there is k ≥ 1 with t_k ≥ t_0 − ε, where t_0 = Σ w_j.  No independence of the
+    phases is needed: it is Dirichlet.  With summable weights, the tail beyond the first N
+    is arbitrarily small, so sup_{k≥1} t_k = t_0 [T].  Hence (W4), if it holds, holds without
+    uniform margin in k, and its proof has to be exact. -/
 theorem no_uniform_slack (N : ℕ) (w θ : Fin N → ℝ) (hw : ∀ j, 0 ≤ w j) (ε : ℝ) (hε : 0 < ε) :
     ∃ k : ℕ, 0 < k ∧ ∑ j, w j - ε ≤ ∑ j, w j * Real.cos (k * θ j) := by
   classical
@@ -76439,32 +76439,32 @@ theorem no_uniform_slack (N : ℕ) (w θ : Fin N → ℝ) (hw : ∀ j, 0 ≤ w j
 
 /-! ## 5. The Weil chain over an orbit: Hodge index ⇒ Castelnuovo–Severi ⇒ line -/
 
-/-- **[O] El índice de Hodge sobre la órbita (W3 restringido a la órbita), en su forma mínima:**
-    para cada anchura de la familia y cada k, los menores 2 × 2 de la matriz de Toeplitz de la
-    órbita con los vectores (1, ±1) son ≥ 0: t₀ + t_k ≥ 0 y t₀ − t_k ≥ 0.  (La semidefinición
-    de toda la matriz, para todo tamaño, lo implica; por Herglotz equivale a una realización
-    unitaria [C].) -/
+/-- **[O] The Hodge index on the orbit (W3 restricted to the orbit), in its minimal form:**
+    for each width of the family and each k, the 2 × 2 minors of the Toeplitz matrix of the
+    orbit with the vectors (1, ±1) are ≥ 0: t₀ + t_k ≥ 0 and t₀ − t_k ≥ 0.  (The semidefiniteness
+    of the whole matrix, for every size, implies it; by Herglotz it is equivalent to a
+    unitary realization [C].) -/
 def orbit_hodge_index (O : orbit_data) (family : Set ℝ) : Prop :=
   ∀ a ∈ family, ∀ k : ℕ, 0 ≤ O.t a 0 + O.t a k ∧ 0 ≤ O.t a 0 - O.t a k
 
-/-- **[P*] W3 ⇒ W4: el índice de Hodge sobre la órbita da Castelnuovo–Severi**
-    (`toeplitz_bound` del corpus). -/
+/-- **[P*] W3 ⇒ W4: the Hodge index on the orbit gives Castelnuovo–Severi**
+    (`toeplitz_bound` of the corpus). -/
 theorem W4_of_orbit_hodge (O : orbit_data) (family : Set ℝ) (h : orbit_hodge_index O family) :
     W4Chi5 O family :=
   fun a ha k => toeplitz_bound _ _ (h a ha k).1 (h a ha k).2
 
-/-- **[P*] W4 ⇒ W3 en su forma mínima:** |t_k| ≤ t₀ da los menores 2 × 2.  Así, sobre una órbita,
-    `orbit_hodge_index` y (W4) son la misma condición. -/
+/-- **[P*] W4 ⇒ W3 in its minimal form:** |t_k| ≤ t₀ gives the 2 × 2 minors.  Thus, on an orbit,
+    `orbit_hodge_index` and (W4) are the same condition. -/
 theorem orbit_hodge_of_W4 (O : orbit_data) (family : Set ℝ) (h : W4Chi5 O family) :
     orbit_hodge_index O family := by
   intro a ha k
   have := abs_le.mp (h a ha k)
   constructor <;> linarith [this.1, this.2]
 
-/-- **[P*] LA CADENA DE WEIL COMPLETA SOBRE UNA ÓRBITA, CON UNA ANCHURA.**  W3 (índice de Hodge
-    sobre la órbita de un primo, una anchura) ⇒ W4 (Castelnuovo–Severi) ⇒ W5 (la recta), dada la
-    entrada clásica (la fórmula explícita en la órbita).  Lo único abierto es la fuente de W3:
-    en Weil, la geometría de C × C; aquí, el objeto que el programa 𝔽₁ busca. -/
+/-- **[P*] THE COMPLETE WEIL CHAIN ON AN ORBIT, WITH ONE WIDTH.**  W3 (Hodge index
+    on the orbit of a prime, one width) ⇒ W4 (Castelnuovo–Severi) ⇒ W5 (the line), given the
+    classical entry (the explicit formula on the orbit).  The only open thing is the source of W3:
+    in Weil, the geometry of C × C; here, the object that the 𝔽₁ program seeks. -/
 theorem the_line_from_orbit_hodge (p : ℝ) (hp : 1 < p) (a₀ : ℝ)
     (hH : orbit_hodge_index (chi5WeilOrbit p hp) {a₀})
     (hEF : OrbitDetectsOffLine (chi5WeilOrbit p hp) {a₀}) :
@@ -76473,14 +76473,14 @@ theorem the_line_from_orbit_hodge (p : ℝ) (hp : 1 < p) (a₀ : ℝ)
 
 /-! ## 6. The classical entry, reduced: from the spectral expansion of the orbit to the detection
 
-  `OrbitDetectsOffLine` (corpus) entra como [C].  Aquí se separa en (a) la expansión de la órbita
-  por los ceros —la fórmula explícita [C]— y (b) el argumento que de ella saca la detección, que
-  queda DEMOSTRADO [P*] cuando el módulo máximo |λ| > 1 se alcanza y el residuo allí no es nulo.
-  El residuo en λ₀ es la suma de los coeficientes ĝ_a(γ_c)² de los ceros con ese mismo λ₀; puede
-  anularse solo para un conjunto numerable de anchuras a (analiticidad en a) [T]. -/
+  `OrbitDetectsOffLine` (corpus) enters as [C].  Here it is separated into (a) the expansion of the orbit
+  by the zeros —the explicit formula [C]— and (b) the argument that extracts the detection from it, which
+  is PROVED [P*] when the maximum modulus |λ| > 1 is attained and the residue there is nonzero.
+  The residue at λ₀ is the sum of the coefficients ĝ_a(γ_c)² of the zeros with that same λ₀; it can
+  vanish only for a countable set of widths a (analyticity in a) [T]. -/
 
-/-- **[C] La órbita como expansión espectral:** t_k = Σ_i c_i·λ_i^k, con Σ ‖c_i‖ < ∞ y
-    ‖λ_i‖ ≤ B.  Para la órbita de Weil, i recorre los ceros, c_i = ĝ_a(γ_i)² y
+/-- **[C] The orbit as a spectral expansion:** t_k = Σ_i c_i·λ_i^k, with Σ ‖c_i‖ < ∞ and
+    ‖λ_i‖ ≤ B.  For the Weil orbit, i runs over the zeros, c_i = ĝ_a(γ_i)² and
     λ_i = e^{iγ_i log p} (‖λ_i‖ = p^{±(Re ρ − ½)} ≤ √p). -/
 structure orbit_expansion (t : ℕ → ℂ) where
   ι : Type
@@ -76491,10 +76491,10 @@ structure orbit_expansion (t : ℕ → ℂ) where
   hB : ∀ i, ‖lam i‖ ≤ B
   ht : ∀ k, t k = ∑' i, c i * lam i ^ k
 
-/-- El promedio de Cesàro (1/K) Σ_{k<K} w^k. -/
+/-- The Cesàro average (1/K) Σ_{k<K} w^k. -/
 noncomputable def cesaro (w : ℂ) (K : ℕ) : ℂ := (1 / (K : ℂ)) * ∑ k ∈ Finset.range K, w ^ k
 
-/-- **[P*, riesgo: `pow_le_one₀`]** Si ‖w‖ ≤ 1, el promedio tiene norma ≤ 1. -/
+/-- **[P*, risk: `pow_le_one₀`]** If ‖w‖ ≤ 1, the average has norm ≤ 1. -/
 theorem cesaro_norm_le_one (w : ℂ) (hw : ‖w‖ ≤ 1) (K : ℕ) : ‖cesaro w K‖ ≤ 1 := by
   unfold cesaro
   rcases Nat.eq_zero_or_pos K with hK | hK
@@ -76509,7 +76509,7 @@ theorem cesaro_norm_le_one (w : ℂ) (hw : ‖w‖ ≤ 1) (K : ℕ) : ‖cesaro 
     calc 1 / (K : ℝ) * ‖∑ k ∈ Finset.range K, w ^ k‖ ≤ 1 / (K : ℝ) * K := by gcongr
       _ = 1 := by field_simp
 
-/-- **[P*]** Con w = 1 el promedio es 1 para K ≥ 1. -/
+/-- **[P*]** With w = 1 the average is 1 for K ≥ 1. -/
 theorem cesaro_one_tendsto : Filter.Tendsto (cesaro 1) Filter.atTop (nhds 1) := by
   apply tendsto_const_nhds.congr'
   filter_upwards [Filter.eventually_ge_atTop 1] with K hK
@@ -76518,8 +76518,8 @@ theorem cesaro_one_tendsto : Filter.Tendsto (cesaro 1) Filter.atTop (nhds 1) := 
   simp only [one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
   field_simp
 
-/-- **[P*, riesgo: `tendsto_const_div_atTop_nhds_zero_nat`]** Con ‖w‖ ≤ 1 y w ≠ 1 el promedio
-    tiende a 0 (suma geométrica: ‖Σ w^k‖ ≤ 2/‖w − 1‖). -/
+/-- **[P*, risk: `tendsto_const_div_atTop_nhds_zero_nat`]** With ‖w‖ ≤ 1 and w ≠ 1 the average
+    tends to 0 (geometric sum: ‖Σ w^k‖ ≤ 2/‖w − 1‖). -/
 theorem cesaro_tendsto_zero (w : ℂ) (hw : ‖w‖ ≤ 1) (hne : w ≠ 1) :
     Filter.Tendsto (cesaro w) Filter.atTop (nhds 0) := by
   have hpos : 0 < ‖w - 1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
@@ -76543,13 +76543,13 @@ theorem cesaro_tendsto_zero (w : ℂ) (hw : ‖w‖ ≤ 1) (hne : w ≠ 1) :
         _ = (2 / ‖w - 1‖) / K := by ring
   exact squeeze_zero_norm hbound (tendsto_const_div_atTop_nhds_zero_nat _)
 
-/-- **[P*, riesgo de nombres: `tendsto_tsum_of_dominated_convergence`, `tsum_sum`,
+/-- **[P*, name risk: `tendsto_tsum_of_dominated_convergence`, `tsum_sum`,
     `tsum_mul_left`, `tsum_mul_right`, `tsum_geometric_of_lt_one`, `sum_le_tsum`]
-    EL RESIDUO DOMINANTE SE ANULA SI LA ÓRBITA ESTÁ ACOTADA.**  Si t_k = Σ_i c_i λ_i^k
-    (`orbit_expansion`), ‖t_k‖ ≤ M para toda k, y λ₀ tiene ‖λ₀‖ > 1 y módulo máximo
-    (‖λ_i‖ ≤ ‖λ₀‖ para toda i), entonces Σ_{i : λ_i = λ₀} c_i = 0.
-    Prueba: el promedio de Cesàro de t_k·λ₀^{−k} tiende a 0 (por la cota) y, término a término
-    con convergencia dominada, tiende al residuo en λ₀. -/
+    THE DOMINANT RESIDUE VANISHES IF THE ORBIT IS BOUNDED.**  If t_k = Σ_i c_i λ_i^k
+    (`orbit_expansion`), ‖t_k‖ ≤ M for all k, and λ₀ has ‖λ₀‖ > 1 and maximal modulus
+    (‖λ_i‖ ≤ ‖λ₀‖ for all i), then Σ_{i : λ_i = λ₀} c_i = 0.
+    Proof: the Cesàro average of t_k·λ₀^{−k} tends to 0 (by the bound) and, term by term
+    with dominated convergence, tends to the residue at λ₀. -/
 theorem residue_vanishes_of_bounded {t : ℕ → ℂ} (E : orbit_expansion t) (M : ℝ)
     (hM : ∀ k, ‖t k‖ ≤ M) (lam0 : ℂ) (h1 : 1 < ‖lam0‖) (hmax : ∀ i, ‖E.lam i‖ ≤ ‖lam0‖) :
     ∑' i, (if E.lam i = lam0 then E.c i else 0) = 0 := by
@@ -76558,7 +76558,7 @@ theorem residue_vanishes_of_bounded {t : ℕ → ℂ} (E : orbit_expansion t) (M
   have hratio : ∀ i, ‖E.lam i / lam0‖ ≤ 1 := by
     intro i; rw [norm_div, div_le_one hl0]; exact hmax i
   set S : ℕ → ℂ := fun K => (1 / (K : ℂ)) * ∑ k ∈ Finset.range K, t k * lam0⁻¹ ^ k with hS
-  -- (A) S → 0, por la cota de la órbita
+  -- (A) S → 0, by the orbit bound
   have hA : Filter.Tendsto S Filter.atTop (nhds 0) := by
     set r := ‖lam0⁻¹‖ with hr
     have r0 : 0 ≤ r := norm_nonneg _
@@ -76608,7 +76608,7 @@ theorem residue_vanishes_of_bounded {t : ℕ → ℂ} (E : orbit_expansion t) (M
     rw [← Summable.tsum_finsetSum (fun k _ => hsumm k), ← tsum_mul_left]
     congr 1; funext i
     rw [← Finset.mul_sum]; ring
-  -- (C) límites término a término
+  -- (C) term-by-term limits
   have hC : ∀ i, Filter.Tendsto (fun K => E.c i * cesaro (E.lam i / lam0) K) Filter.atTop
       (nhds (if E.lam i = lam0 then E.c i else 0)) := by
     intro i
@@ -76636,18 +76636,18 @@ theorem residue_vanishes_of_bounded {t : ℕ → ℂ} (E : orbit_expansion t) (M
     rw [hSeq] at hA; exact hA
   exact tendsto_nhds_unique hD hA'
 
-/-- **[C + O] La entrada clásica en forma de residuo dominante, con una anchura a₀:** para cada
-    cero fuera de la recta hay una expansión de la órbita con un λ₀ de módulo máximo > 1 y
-    residuo no nulo.  Es clásica cuando el máximo de |Re ρ − ½| se alcanza (por ejemplo, si hay
-    un número finito de ceros fuera de la recta con ese máximo) y a₀ está fuera de un conjunto
-    numerable de anchuras; el caso general (máximo no alcanzado) queda abierto como enunciado. -/
+/-- **[C + O] The classical input in dominant-residue form, with a width a₀:** for each
+    zero off the line there is an orbit expansion with a λ₀ of maximal modulus > 1 and
+    nonzero residue.  It is classical when the maximum of |Re ρ − ½| is attained (for example, if there are
+    finitely many zeros off the line with that maximum) and a₀ lies outside a countable set of widths; the general case
+    (maximum not attained) remains open as a statement. -/
 def dominant_residue (O : orbit_data) (a₀ : ℝ) : Prop :=
   ∀ z : Chi5Zero, z.ρ.re ≠ 1 / 2 →
     ∃ (E : orbit_expansion (fun k => (O.t a₀ k : ℂ))) (lam0 : ℂ), 1 < ‖lam0‖ ∧
       (∀ i, ‖E.lam i‖ ≤ ‖lam0‖) ∧ ∑' i, (if E.lam i = lam0 then E.c i else 0) ≠ 0
 
-/-- **[P*] La recta desde (W4) con una anchura y el residuo dominante** (sin
-    `OrbitDetectsOffLine`): la parte de la entrada clásica que es argumento queda demostrada. -/
+/-- **[P*] The line from (W4) with a width and the dominant residue** (without
+    `OrbitDetectsOffLine`): the part of the classical input that is argument is proved. -/
 theorem the_line_from_W4_dominant (p : ℝ) (hp : 1 < p) (a₀ : ℝ)
     (hW4 : W4Chi5 (chi5WeilOrbit p hp) {a₀})
     (hres : dominant_residue (chi5WeilOrbit p hp) a₀) :
@@ -76662,15 +76662,15 @@ theorem the_line_from_W4_dominant (p : ℝ) (hp : 1 < p) (a₀ : ℝ)
 
 /-! ## 7. Herglotz, in the form the chain needs: semidefinite Toeplitz ⇔ pre-realization
 
-  Una prerrealización es un espacio con una forma bilineal simétrica semidefinida B, un operador
-  V que la preserva y un vector g con t_k = B(g, V^k g).  Su completación separada es un espacio
-  de Hilbert con V isométrico [C, construcción estándar]: es la «realización isométrica» del
-  corpus.  Aquí: (i) la forma de Toeplitz de t, sobre las sucesiones de soporte finito; (ii)
-  Toeplitz semidefinida ⇒ prerrealización (GNS, con el desplazamiento); (iii) prerrealización ⇒
-  Toeplitz semidefinida; (iv) prerrealización ⇒ (W4); (v) realización isométrica ⇒
-  prerrealización. -/
+  A pre-realization is a space with a semidefinite symmetric bilinear form B, an operator
+  V that preserves it and a vector g with t_k = B(g, V^k g).  Its separated completion is a
+  Hilbert space with V isometric [C, standard construction]: it is the «realización isométrica» of the
+  corpus.  Here: (i) the Toeplitz form of t, on finitely supported sequences; (ii)
+  semidefinite Toeplitz ⇒ pre-realization (GNS, with the shift); (iii) pre-realization ⇒
+  semidefinite Toeplitz; (iv) pre-realization ⇒ (W4); (v) isometric realization ⇒
+  pre-realization. -/
 
-/-- La forma de Toeplitz de t sobre ℕ →₀ ℝ: B(e_j, e_k) = t_{|j−k|}. -/
+/-- The Toeplitz form of t on ℕ →₀ ℝ: B(e_j, e_k) = t_{|j−k|}. -/
 noncomputable def toeplitz_form (t : ℕ → ℝ) : (ℕ →₀ ℝ) →ₗ[ℝ] (ℕ →₀ ℝ) →ₗ[ℝ] ℝ :=
   Finsupp.linearCombination ℝ (fun j => Finsupp.linearCombination ℝ (fun k => t (Nat.dist j k)))
 
@@ -76679,16 +76679,16 @@ theorem toeplitz_form_single (t : ℕ → ℝ) (j k : ℕ) (a b : ℝ) :
   simp only [toeplitz_form, Finsupp.linearCombination_single, LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- **[O, equivalente a W3 en la órbita para toda longitud] Toeplitz semidefinida.** -/
+/-- **[O, equivalent to W3 on the orbit for every length] Semidefinite Toeplitz.** -/
 def toeplitz_psd (t : ℕ → ℝ) : Prop := ∀ x : ℕ →₀ ℝ, 0 ≤ toeplitz_form t x x
 
-/-- **Prerrealización** de la sucesión t. -/
+/-- **Pre-realization** of the sequence t. -/
 def pre_realization (t : ℕ → ℝ) : Prop :=
   ∃ (E : Type) (_ : AddCommGroup E) (_ : Module ℝ E) (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (V : E →ₗ[ℝ] E)
     (g : E), (∀ x y, B x y = B y x) ∧ (∀ x, 0 ≤ B x x) ∧ (∀ x y, B (V x) (V y) = B x y) ∧
       ∀ k, t k = B g ((V ^ k) g)
 
-/-- El desplazamiento en ℕ →₀ ℝ. -/
+/-- The shift on ℕ →₀ ℝ. -/
 noncomputable def shift_fs : (ℕ →₀ ℝ) →ₗ[ℝ] (ℕ →₀ ℝ) := Finsupp.lmapDomain ℝ ℝ Nat.succ
 
 theorem shift_fs_single (k : ℕ) (b : ℝ) : shift_fs (Finsupp.single k b) = Finsupp.single (k + 1) b := by
@@ -76699,12 +76699,12 @@ theorem shift_fs_pow_single (k : ℕ) : (shift_fs ^ k) (Finsupp.single 0 (1 : �
   | zero => simp
   | succ k ih => rw [pow_succ', mul_apply_eq_comp, ih, shift_fs_single]
 
-/-- **[P*, riesgo: `Finsupp.lhom_ext`, `Nat.dist`] (ii) Toeplitz semidefinida ⇒ prerrealización**
-    (GNS sobre las sucesiones de soporte finito, con el desplazamiento como Frobenius). -/
+/-- **[P*, risk: `Finsupp.lhom_ext`, `Nat.dist`] (ii) Semidefinite Toeplitz ⇒ pre-realization**
+    (GNS on the finitely supported sequences, with the shift as Frobenius). -/
 theorem prerealization_of_psd (t : ℕ → ℝ) (h : toeplitz_psd t) : pre_realization t := by
   refine ⟨ℕ →₀ ℝ, inferInstance, inferInstance, toeplitz_form t, shift_fs, Finsupp.single 0 1,
     ?_, h, ?_, ?_⟩
-  · -- simetría: basta en las bases
+  · -- symmetry: it suffices on the bases
     intro x y
     have : toeplitz_form t = (toeplitz_form t).flip := by
       refine Finsupp.lhom_ext (fun j a => ?_)
@@ -76712,7 +76712,7 @@ theorem prerealization_of_psd (t : ℕ → ℝ) (h : toeplitz_psd t) : pre_reali
       simp only [LinearMap.flip_apply, toeplitz_form_single, Nat.dist_comm j k]; ring
     conv_lhs => rw [this]
     rfl
-  · -- invariancia bajo el desplazamiento
+  · -- invariance under the shift
     intro x y
     have : (toeplitz_form t).compl₁₂ shift_fs shift_fs = toeplitz_form t := by
       refine Finsupp.lhom_ext (fun j a => ?_)
@@ -76769,8 +76769,8 @@ theorem abs_le_of_prerealization (t : ℕ → ℝ) (h : pre_realization t) (k : 
   rw [hsym ((V ^ k) g) g] at hp hm
   rw [abs_le]; constructor <;> nlinarith [huu, hvv, huv]
 
-/-- **[P*, riesgo: `bilinFormOfRealInner`, `LinearIsometry.mul_apply`] (v) Realización isométrica ⇒
-    prerrealización.** -/
+/-- **[P*, risk: `bilinFormOfRealInner`, `LinearIsometry.mul_apply`] (v) Isometric realization ⇒
+    pre-realization.** -/
 theorem prerealization_of_isometric (O : orbit_data) (a : ℝ) (h : IsometricRealization O {a}) :
     pre_realization (O.t a) := by
   obtain ⟨E, _, _, V, g, hg⟩ := h
@@ -76792,15 +76792,15 @@ theorem prerealization_of_isometric (O : orbit_data) (a : ℝ) (h : IsometricRea
 
 end F1PaperSixtyWeil
 
-/- F1Paper/M12Circle.lean — el círculo de 60 entre M12 y el F1 (sesión del 13 de octubre) [P*] -/
+/- F1Paper/M12Circle.lean — the circle of 60 between M12 and F1 (session of 13 October) [P*] -/
 section M12CircleLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
   M12_F1_Circulo60_Unificado.lean
 ═══════════════════════════════════════════════════════════════════════════════
 
-  Todo lo desarrollado en la sesión del 13 de octubre de 2026, en un archivo.
-  Corresponde a los siete documentos de la sesión:
+  Everything developed in the session of 13 October 2026, in one file.
+  It corresponds to the seven documents of the session:
 
     D1  CONEXION_M12_CIRCULO_60_MERSENNE.md
     D2  LADO_ADITIVO_M12_PARA_F1.md
@@ -76808,90 +76808,90 @@ section M12CircleLayer
     D4  ARTIN_EN_EL_CIRCULO_Y_LOS_TRES_OCHOS.md
     D5  CRECIMIENTO_SIN_DESFASE.md
     D6  M12_A_F1_TRIADA_Y_TERCERA_DIMENSION.md
-    D7  F1_TORRE_DE_CELDAS_Y_LOS_DOS_C2.md   (versión corregida: §25–§26)
+    D7  F1_TORRE_DE_CELDAS_Y_LOS_DOS_C2.md   (corrected version: §25–§26)
 
-  INTEGRACIÓN (F1Paper/M12Circle.lean, 13 de octubre de 2026).  Módulo del proyecto
-  F1Paper; importa F1Paper.Sixty solo para descargar dos entradas (§27).  Cambios
-  respecto al archivo de la sesión, todos de compilación o de texto, ningún enunciado:
-    · la instancia `Decidable (pisano_is n P)` se da con `inferInstanceAs` (con
-      `unfold` el término lleva un `Eq.mpr` que puede bloquear `decide` en el kernel);
-    · en `B2_sum_C4`, `B2_sum_C6` y `B2_sum_C2`, las pertenencias se cierran con
-      `simp <;> norm_num` (con `simp` seguido de `norm_num`, si `simp` cierra la meta
-      `norm_num` da «no goals»);
-    · `set_option maxRecDepth` queda dentro del namespace (no se filtra al resto del
-      unificado);
-    · tres docstrings decían más que el enunciado: `euler_char_pairs` necesita
-      d = mcd(a, b) (con (2, 4, 1) o (3, 3, 1) la igualdad también vale), y
-      `group_ring_frobenius_descends` prueba la divisibilidad, no la estructura de
-      Λ-anillo, que es [C];
-    · el docstring de `chi_gauss`, `chi_eis`, `chi_gold` decía «0 fuera de las unidades»;
-      son los caracteres primitivos y χ₋₃(2) = χ₅(2) = −1 (lo usa
+  INTEGRATION (F1Paper/M12Circle.lean, 13 October 2026).  Module of the project
+  F1Paper; it imports F1Paper.Sixty only to discharge two inputs (§27).  Changes
+  with respect to the session file, all of compilation or text, no statement:
+    · the instance `Decidable (pisano_is n P)` is given with `inferInstanceAs` (with
+      `unfold` the term carries an `Eq.mpr` that can block `decide` in the kernel);
+    · in `B2_sum_C4`, `B2_sum_C6` and `B2_sum_C2`, the memberships are closed with
+      `simp <;> norm_num` (with `simp` followed by `norm_num`, if `simp` closes the goal
+      `norm_num` gives «no goals»);
+    · `set_option maxRecDepth` stays inside the namespace (it does not leak into the rest of the
+      unified file);
+    · three docstrings said more than the statement: `euler_char_pairs` needs
+      d = gcd(a, b) (with (2, 4, 1) or (3, 3, 1) the equality also holds), and
+      `group_ring_frobenius_descends` proves divisibility, not the structure of
+      Λ-ring, which is [C];
+    · the docstring of `chi_gauss`, `chi_eis`, `chi_gold` said «0 fuera de las unidades»;
+      they are the primitive characters and χ₋₃(2) = χ₅(2) = −1 (it is used by
       `at_two_the_faces_meet`);
-    · §27 descarga `cos_pi_fifth` (corpus, `cos_pi_div_five_eq`), `zeta_neg_one_input`
-      (`F1PaperSixty.riemann_zeta_neg_one`) y `LambdaIrrational` (prueba elemental por
-      Binet, sugerida por el autor).
-  Duplicados con el corpus y con Sixty.lean: lista en INTEGRACION_M12_CIRCULO_60.md.
+    · §27 discharges `cos_pi_fifth` (corpus, `cos_pi_div_five_eq`), `zeta_neg_one_input`
+      (`F1PaperSixty.riemann_zeta_neg_one`) and `LambdaIrrational` (elementary proof by
+      Binet, suggested by the author).
+  Duplicates with the corpus and with Sixty.lean: list in INTEGRACION_M12_CIRCULO_60.md.
 
-  ESTADO.  [P*]: escrito, NO compilado.  En la sesión no hubo Lean ni Mathlib
-  (el proxy bloquea elan y la caché).  Sin `sorry`, sin `native_decide`, sin
-  axiomas nuevos.  Los nombres de Mathlib con más riesgo van marcados
-  `-- riesgo:` en el punto donde se usan.
+  STATUS.  [P*]: written, NOT compiled.  In the session there was neither Lean nor Mathlib
+  (the proxy blocks elan and the cache).  No `sorry`, no `native_decide`, no
+  new axioms.  The Mathlib names with the most risk are marked
+  `-- riesgo:` at the point where they are used.
 
-  ENTRADAS CLÁSICAS.  Lo analítico que el archivo no demuestra entra como
-  hipótesis con nombre (definiciones `Prop`), igual que hace el corpus:
-    · `fourier_b2_input`  la serie de cosenos de peso 2 es π²·B₂(x) en [0,1];
+  CLASSICAL INPUTS.  The analytic content that the file does not prove enters as
+  named hypotheses (`Prop` definitions), just as the corpus does:
+    · `fourier_b2_input`  the weight-2 cosine series is π²·B₂(x) on [0,1];
     · `zeta_neg_one_input` ζ(−1) = −1/12;
-    · `cos_pi_fifth`      cos(π/5) = φ/2 (como en `phi_is_the_pentagon_chord`);
-    · `LambdaIrrational` λ = log_φ 2 es irracional (descargada en §27 con una
-                        prueba elemental; la trascendencia, Gelfond–Schneider, [C]).
-  `basel_input` no es una entrada: se deduce de `fourier_b2_input` (`basel_from_fourier`).
-  Lo que depende de ellas lo dice en su firma.  §27 descarga `cos_pi_fifth` y
-  `zeta_neg_one_input`; `fourier_b2_input` es la serie de Bernoulli de Mathlib con k = 1
-  (por confirmar el nombre, `hasSum_one_div_nat_pow_mul_cos`, y reindexar n ↦ n + 1).
+    · `cos_pi_fifth`      cos(π/5) = φ/2 (as in `phi_is_the_pentagon_chord`);
+    · `LambdaIrrational` λ = log_φ 2 is irrational (discharged in §27 with an
+                        elementary proof; transcendence, Gelfond–Schneider, [C]).
+  `basel_input` is not an input: it is deduced from `fourier_b2_input` (`basel_from_fourier`).
+  What depends on them says so in its signature.  §27 discharges `cos_pi_fifth` and
+  `zeta_neg_one_input`; `fourier_b2_input` is the Bernoulli series of Mathlib with k = 1
+  (name to be confirmed, `hasSum_one_div_nat_pow_mul_cos`, and reindex n ↦ n + 1).
 
-  RELACIÓN CON M12.  §0 copia, con el mismo cuerpo, las definiciones de M12
-  que se usan (`Cat`, `div_cat`, `is_pushout`, `is_pullback`, `Bnd`, `bnd_of`,
-  `d_idx`, `C3frac`, `C4frac`, `C6frac`) y las pruebas de M12 que se citan
-  (`d_idx_reflect_isometry`, `C4_meet_C6`).  Si este archivo se une al
-  unificado de M12, esas copias se sustituyen por las de `M12Cat`; los
-  enunciados no cambian.
+  RELATION TO M12.  §0 copies, with the same body, the definitions of M12
+  that are used (`Cat`, `div_cat`, `is_pushout`, `is_pullback`, `Bnd`, `bnd_of`,
+  `d_idx`, `C3frac`, `C4frac`, `C6frac`) and the proofs of M12 that are cited
+  (`d_idx_reflect_isometry`, `C4_meet_C6`).  If this file is merged with the
+  unified file of M12, those copies are replaced by those of `M12Cat`; the
+  statements do not change.
 
-  ÍNDICE
-    §0   Copias de M12
-    §1   φ, λ, el binario y la identidad universal de CR          (D1, D2)
-    §2   60 = 12·5 en la retícula de divisibilidad                 (D1)
-    §3   El 360, los ocho modos, y el 5 aditivo frente al
-         multiplicativo                                           (D1)
-    §4   Duplicar en el círculo; los Mersenne módulo 60 y 360      (D1)
-    §5   Los relojes sobre la torre 12·5ⁿ                          (D1)
-    §6   Euler: el mapa del círculo aditivo a las raíces          (D2)
-    §7   El Frobenius en el círculo: suma de M12, producto del F1  (D2)
-    §8   Frobenius frente a isometrías: solo ±1                    (D2, D4)
-    §9   El Frobenius baja la resolución; pelar el esqueleto      (D2, D4)
-    §10  60 = 12·5 bajo el Frobenius                               (D2)
-    §11  Coordenada radial y angular en ℂ^×                        (D2)
-    §12  Mersenne inertes: la media vuelta en un bit               (D1, D2)
-    §13  B₂ en el círculo: ζ(−1), ζ(2), la media vuelta            (D3)
-    §14  La distribución de Bernoulli es la refinación de M12      (D3)
-    §15  −1/12 es la característica de Euler del cuadrado de M12   (D3)
-    §16  Pares e impares: la reflexión de M12                      (D3)
-    §17  π es arco, φ es cuerda                                    (D3)
-    §18  60 = 12·5 en ζ_K(−1) = 1/30; el par (−1, 2)               (D3)
-    §19  La estructura de Artin de ℤ[φ] en el círculo              (D4)
-    §20  La obstrucción en 5 es Φ₅(1) = 5                          (D4)
-    §21  Los tres ochos                                            (D4)
-    §22  Teorema de síntesis
-    §23  Crecimiento sin desfase                                   (D5)
-    §24  De M12 al F1: Ω̂ como rotación de la celda; anclajes       (D6)
-    §25  La torre de celdas, el acoplamiento áureo, los dos C₂      (D7)
-    §26  Un solo marco: φ y la celda en sus tres caras             (D7 corregido)
-    §27  Entradas descargadas (integración)
+  INDEX
+    §0   Copies from M12
+    §1   φ, λ, the binary and the universal identity of CR        (D1, D2)
+    §2   60 = 12·5 in the divisibility lattice                     (D1)
+    §3   The 360, the eight modes, and the additive 5 versus the
+         multiplicative                                           (D1)
+    §4   Doubling on the circle; the Mersenne numbers modulo 60 and 360      (D1)
+    §5   The clocks on the tower 12·5ⁿ                             (D1)
+    §6   Euler: the map from the additive circle to the roots      (D2)
+    §7   The Frobenius on the circle: sum of M12, product of F1    (D2)
+    §8   Frobenius versus isometries: only ±1                      (D2, D4)
+    §9   The Frobenius lowers the resolution; peeling the skeleton      (D2, D4)
+    §10  60 = 12·5 under the Frobenius                             (D2)
+    §11  Radial and angular coordinate in ℂ^×                      (D2)
+    §12  Inert Mersenne numbers: the half-turn in one bit          (D1, D2)
+    §13  B₂ on the circle: ζ(−1), ζ(2), the half-turn              (D3)
+    §14  The Bernoulli distribution is the refinement of M12       (D3)
+    §15  −1/12 is the Euler characteristic of the square of M12    (D3)
+    §16  Even and odd: the reflection of M12                       (D3)
+    §17  π is arc, φ is chord                                      (D3)
+    §18  60 = 12·5 in ζ_K(−1) = 1/30; the pair (−1, 2)             (D3)
+    §19  The Artin structure of ℤ[φ] on the circle                 (D4)
+    §20  The obstruction at 5 is Φ₅(1) = 5                         (D4)
+    §21  The three eights                                          (D4)
+    §22  Synthesis theorem
+    §23  Growth without phase shift                                (D5)
+    §24  From M12 to F1: Ω̂ as rotation of the cell; anchors        (D6)
+    §25  The tower of cells, the golden coupling, the two C₂       (D7)
+    §26  A single frame: φ and the cell in its three faces         (D7 corrected)
+    §27  Discharged inputs (integration)
 ═══════════════════════════════════════════════════════════════════════════════
-  AJUSTES DE COMPILACIÓN (16 de octubre de 2026).  El cuerpo es el de la Parte I de
-  M12_F1_SESION_COMPLETA.lean, cuya cabecera declara compilación con Lean 4.35.0 y Mathlib
-  8678dc2: cambian solo tácticas (`field_simp`, `norm_num` tras `rw`, `Int.fract_add_natCast`,
-  `s₁ :=`, `decide` por componentes) y §27 descarga `cos_pi_fifth` y `zeta_neg_one_input` desde
-  Mathlib; ningún enunciado cambia.  §28 es nueva (TM1–TM3 y EM5 de la ontología), [P*].
+  COMPILATION ADJUSTMENTS (16 October 2026).  The body is that of Part I of
+  M12_F1_SESION_COMPLETA.lean, whose header declares compilation with Lean 4.35.0 and Mathlib
+  8678dc2: only tactics change (`field_simp`, `norm_num` after `rw`, `Int.fract_add_natCast`,
+  `s₁ :=`, `decide` by components) and §27 discharges `cos_pi_fifth` and `zeta_neg_one_input` from
+  Mathlib; no statement changes.  §28 is new (TM1–TM3 and EM5 of the ontology), [P*].
 -/
 
 namespace M12F1Circle
@@ -76903,7 +76903,7 @@ noncomputable section
 universe u v
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §0  COPIAS DE M12 (mismo cuerpo que en M12Cat)
+   §0  COPIES FROM M12 (same body as in M12Cat)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
 structure Cat where
@@ -76940,28 +76940,28 @@ def div_cat : Cat where
   comp_id := by intro _ _ f; cases f; rfl
   assoc := by intro _ _ _ _ f g h; rfl
 
-/-- La frontera a resolución `n`: las `n` direcciones `k/n` de vuelta. -/
+/-- The boundary at resolution `n`: the `n` directions `k/n` of the turn. -/
 def Bnd (n : ℕ) : Finset ℚ :=
   (Finset.range n).image (fun (k : ℕ) => (k : ℚ) / (n : ℚ))
 
-/-- La dirección de la clase `k` de `ℤ/n`. -/
+/-- The direction of the class `k` of `ℤ/n`. -/
 def bnd_of (n : ℕ) [NeZero n] (k : ZMod n) : ℚ := ((k.val : ℕ) : ℚ) / n
 
-/-- Distancia en pasos: el menor de los dos arcos. -/
+/-- Distance in steps: the smaller of the two arcs. -/
 def d_idx {n : ℕ} [NeZero n] (j k : ZMod n) : ℕ := min (j - k).val (k - j).val
 
 def C3frac : Finset ℚ := {0, 1/3, 2/3}
 def C4frac : Finset ℚ := {0, 1/4, 1/2, 3/4}
 def C6frac : Finset ℚ := {0, 1/6, 1/3, 1/2, 2/3, 5/6}
 
-/-- Copia de M12: la reflexión es isometría. -/
+/-- Copy from M12: the reflection is an isometry. -/
 theorem d_idx_reflect_isometry {n : ℕ} [NeZero n] (j k : ZMod n) :
     d_idx (-j) (-k) = d_idx j k := by
   unfold d_idx
   rw [min_comm]
   congr 2 <;> ring_nf
 
-/-- Copia de M12: los cuartos y los sextos se encuentran en el par de ejes. -/
+/-- Copy from M12: the quarters and the sixths meet at the pair of axes. -/
 theorem C4_meet_C6 : C4frac ∩ C6frac = {0, 1/2} := by
   ext θ
   simp only [C4frac, C6frac, Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]
@@ -76990,10 +76990,10 @@ theorem C4_meet_C6 : C4frac ∩ C6frac = {0, 1/2} := by
         Or.inr (Or.inr (Or.inr (Or.inl rfl)))⟩
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §1  φ, λ, EL BINARIO Y LA IDENTIDAD UNIVERSAL DE CR
+   §1  φ, λ, THE BINARY AND THE UNIVERSAL IDENTITY OF CR
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- La razón áurea. -/
+/-- The golden ratio. -/
 def phi : ℝ := (1 + Real.sqrt 5) / 2
 
 theorem phi_sq : phi ^ 2 = phi + 1 := by
@@ -77019,10 +77019,10 @@ theorem phi_inv : 1 / phi = phi - 1 := by
 theorem log_phi_ne_zero : Real.log phi ≠ 0 :=
   ne_of_gt (Real.log_pos one_lt_phi)
 
-/-- λ = log_φ 2, la posición del 2 en la torre. -/
+/-- λ = log_φ 2, the position of 2 in the tower. -/
 def lam : ℝ := Real.log 2 / Real.log phi
 
-/-- **El paso binario de CR:** φ^λ = 2. -/
+/-- **The binary step of CR:** φ^λ = 2. -/
 theorem phi_rpow_lam : phi ^ lam = 2 := by
   unfold lam
   rw [Real.rpow_def_of_pos phi_pos]
@@ -77030,29 +77030,29 @@ theorem phi_rpow_lam : phi ^ lam = 2 := by
     (field_simp [log_phi_ne_zero]; exact div_self log_phi_ne_zero)
   rw [hmul, Real.exp_log (by norm_num)]
 
-/-- **La vuelta recíproca de CR:** φ^{−λ} = ½. -/
+/-- **The reciprocal turn of CR:** φ^{−λ} = ½. -/
 theorem phi_rpow_neg_lam : phi ^ (-lam) = 1 / 2 := by
   rw [Real.rpow_neg phi_pos.le, phi_rpow_lam]; norm_num
 
-/-- Multiplicar por 2 es trasladar la coordenada σ por λ. -/
+/-- Multiplying by 2 is translating the coordinate σ by λ. -/
 theorem two_mul_is_shift (σ : ℝ) : 2 * phi ^ σ = phi ^ (σ + lam) := by
   rw [Real.rpow_add phi_pos, phi_rpow_lam, mul_comm]
 
-/-- 2^p = φ^{pλ}: el bit en la posición p, en la recta. -/
+/-- 2^p = φ^{pλ}: the bit at position p, on the line. -/
 theorem two_pow_is_phi_pow (p : ℕ) : phi ^ ((p : ℝ) * lam) = 2 ^ p := by
   rw [mul_comm, Real.rpow_mul phi_pos.le, phi_rpow_lam, Real.rpow_natCast]
 
-/-- El giro ternario: φ^{log_φ 3} = 3. -/
+/-- The ternary turn: φ^{log_φ 3} = 3. -/
 theorem phi_rpow_log3 : phi ^ (Real.log 3 / Real.log phi) = 3 := by
   rw [Real.rpow_def_of_pos phi_pos]
   have hmul : Real.log phi * (Real.log 3 / Real.log phi) = Real.log 3 := by
     (field_simp [log_phi_ne_zero]; exact div_self log_phi_ne_zero)
   rw [hmul, Real.exp_log (by norm_num)]
 
-/-- El índice áureo de CR. -/
+/-- The golden index of CR. -/
 def sigma_idx (p : ℝ) : ℝ := p * lam - Real.log 3 / Real.log phi
 
-/-- **La identidad universal de CR:** 3·φ^{σ(p)} = 2^p. -/
+/-- **The universal identity of CR:** 3·φ^{σ(p)} = 2^p. -/
 theorem universal_identity (p : ℝ) : 3 * phi ^ (sigma_idx p) = (2 : ℝ) ^ p := by
   unfold sigma_idx
   rw [Real.rpow_sub phi_pos, phi_rpow_log3, mul_comm p lam,
@@ -77060,11 +77060,11 @@ theorem universal_identity (p : ℝ) : 3 * phi ^ (sigma_idx p) = (2 : ℝ) ^ p :
   ring
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §2  60 = 12·5 EN LA RETÍCULA DE DIVISIBILIDAD                        (D1 §2.1)
+   §2  60 = 12·5 IN THE DIVISIBILITY LATTICE                            (D1 §2.1)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- El círculo de tono (12) y el de las clases (20) se encuentran en los ejes
-    oponentes (4) y se unen en 60; con el decágono, en el par de ejes (2). -/
+/-- The pitch circle (12) and the circle of classes (20) meet in the opposing
+    axes (4) and join in 60; with the decagon, in the pair of axes (2). -/
 theorem sixty_meet_join :
     Nat.gcd 12 20 = 4 ∧ Nat.lcm 12 20 = 60
     ∧ Nat.gcd 12 10 = 2 ∧ Nat.lcm 12 10 = 60 := by decide
@@ -77081,8 +77081,8 @@ theorem pullback_universal_4 (Q : ℕ) (h12 : Q ∣ 12) (h20 : Q ∣ 20) : Q ∣
   have h := Nat.dvd_gcd h12 h20
   simpa using h
 
-/-- **B₆₀ es el pushout de B₁₂ y B₂₀ sobre B₄** (mismo patrón que
-    `twelve_is_pushout` de M12). -/
+/-- **B₆₀ is the pushout of B₁₂ and B₂₀ over B₄** (same pattern as
+    `twelve_is_pushout` of M12). -/
 theorem sixty_is_pushout :
     is_pushout div_cat (A := 4) (B := 12) (P := 20) (Q := 60)
       ⟨incl_4_12⟩ ⟨incl_4_20⟩ ⟨incl_12_60⟩ ⟨incl_20_60⟩ := by
@@ -77091,7 +77091,7 @@ theorem sixty_is_pushout :
   refine ⟨⟨pushout_universal_60 Q' i'.down j'.down⟩, ⟨rfl, rfl⟩, ?_⟩
   intro u _; cases u; rfl
 
-/-- **Y B₄ es su pullback:** el cuadrado 4–12–20–60 es bicartesiano. -/
+/-- **And B₄ is its pullback:** the square 4–12–20–60 is bicartesian. -/
 theorem four_is_pullback_of_twelve_twenty :
     is_pullback div_cat (A := 4) (B := 12) (P := 20) (Q := 60)
       ⟨incl_4_12⟩ ⟨incl_4_20⟩ ⟨incl_12_60⟩ ⟨incl_20_60⟩ := by
@@ -77107,24 +77107,24 @@ theorem sixty_square_bicartesian :
       ⟨incl_4_12⟩ ⟨incl_4_20⟩ ⟨incl_12_60⟩ ⟨incl_20_60⟩ :=
   ⟨sixty_is_pushout, four_is_pullback_of_twelve_twenty⟩
 
-/-- El pentágono. -/
+/-- The pentagon. -/
 def C5frac : Finset ℚ := {0, 1/5, 2/5, 3/5, 4/5}
 
-/-- **60 es el menor modo admisible con pentágono.** -/
+/-- **60 is the smallest admissible mode with a pentagon.** -/
 theorem sixty_least_mode_with_pentagon :
     IsLeast {n : ℕ | 0 < n ∧ 12 ∣ n ∧ 5 ∣ n} 60 := by
   refine ⟨⟨by norm_num, by norm_num, by norm_num⟩, ?_⟩
   rintro n ⟨hn, h12, h5⟩
   exact Nat.le_of_dvd hn (by omega)
 
-/-- **Y el menor con decágono.** -/
+/-- **And the smallest with a decagon.** -/
 theorem sixty_least_mode_with_decagon :
     IsLeast {n : ℕ | 0 < n ∧ 12 ∣ n ∧ 10 ∣ n} 60 := by
   refine ⟨⟨by norm_num, by norm_num, by norm_num⟩, ?_⟩
   rintro n ⟨hn, h12, h10⟩
   exact Nat.le_of_dvd hn (by omega)
 
-/-- Con 5 ∣ n el pentágono está en la frontera (patrón de `C3_in_Bnd`). -/
+/-- With 5 ∣ n the pentagon lies on the boundary (pattern of `C3_in_Bnd`). -/
 theorem C5_in_Bnd (n : ℕ) (hn : 0 < n) (h5 : 5 ∣ n) : C5frac ⊆ Bnd n := by
   obtain ⟨q, rfl⟩ := h5
   have hq : ((5 * q : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (by omega : 5 * q ≠ 0)
@@ -77142,61 +77142,61 @@ theorem pentagon_in_B60 : C5frac ⊆ Bnd 60 :=
   C5_in_Bnd 60 (by norm_num) (by norm_num)
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §3  EL 360                                                           (D1 §2.2)
+   §3  THE 360                                                          (D1 §2.2)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **Los ocho modos enteros son 12 por los divisores de 30 = 2·3·5.** -/
+/-- **The eight integer modes are 12 times the divisors of 30 = 2·3·5.** -/
 theorem integer_modes_are_twelve_times_divisors_of_thirty :
     (Nat.divisors 360).filter (fun n => 12 ∣ n)
       = (Nat.divisors 30).image (fun d => 12 * d) := by decide
 
 theorem resolution_of_mode_twelve : 360 / 12 = 30 := by norm_num
 
-/-- **El 360 contiene el 5 aditivamente:** el pentágono está en B₃₆₀. -/
+/-- **The 360 contains the 5 additively:** the pentagon lies in B₃₆₀. -/
 theorem pentagon_in_B360 : C5frac ⊆ Bnd 360 :=
   C5_in_Bnd 360 (by norm_num) (by norm_num)
 
-/-- **…pero no multiplicativamente:** ninguna clase distinta de 1 módulo 360
-    tiene quinta potencia 1 (equivale a `no_fifth_roots_mod_360` del bloque,
-    sin pasar por las unidades). -/
+/-- **…but not multiplicatively:** no class other than 1 modulo 360
+    has fifth power 1 (equivalent to `no_fifth_roots_mod_360` of the block,
+    without passing through the units). -/
 theorem no_fifth_root_mod_360 : ∀ a : ZMod 360, a ^ 5 = 1 → a = 1 := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §4  DUPLICAR EN EL CÍRCULO; MERSENNE MÓDULO 60 Y 360                 (D1 §2.3)
+   §4  DOUBLING ON THE CIRCLE; MERSENNE MODULO 60 AND 360               (D1 §2.3)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- En ℤ/12, duplicar dos veces cae en los tercios {0, 4, 8}. -/
+/-- In ℤ/12, doubling twice lands in the thirds {0, 4, 8}. -/
 theorem double_twice_lands_on_thirds_12 :
     ∀ k : ZMod 12, 4 * k ∈ ({0, 4, 8} : Finset (ZMod 12)) := by decide
 
-/-- En ℤ/12, sobre los tercios, duplicar es la permutación de orden 2. -/
+/-- In ℤ/12, on the thirds, doubling is the permutation of order 2. -/
 theorem double_on_thirds_order_two :
     ∀ k : ZMod 12, 2 * (2 * (4 * k)) = 4 * k
     ∧ (2 : ZMod 12) * 4 ≠ 4 := by decide
 
-/-- En ℤ/60, la imagen estable de duplicar son los múltiplos de 4 (15 puntos),
-    y allí duplicar tiene periodo 4. -/
+/-- In ℤ/60, the stable image of doubling is the multiples of 4 (15 points),
+    and there doubling has period 4. -/
 theorem double_stable_60 :
     (Finset.univ.image (fun k : ZMod 60 => 4 * k)).card = 15
     ∧ (∀ k : ZMod 60, (2 : ZMod 60) ^ 4 * (4 * k) = 4 * k)
     ∧ (∃ k : ZMod 60, (2 : ZMod 60) ^ 2 * (4 * k) ≠ 4 * k) := by decide
 
-/-- En ℤ/360, la imagen estable son los múltiplos de 8 (45 puntos), y allí
-    duplicar tiene periodo 12. -/
+/-- In ℤ/360, the stable image is the multiples of 8 (45 points), and there
+    doubling has period 12. -/
 theorem double_stable_360 :
     (Finset.univ.image (fun k : ZMod 360 => 8 * k)).card = 45
     ∧ (∀ k : ZMod 360, (2 : ZMod 360) ^ 12 * (8 * k) = 8 * k)
     ∧ (∃ k : ZMod 360, (2 : ZMod 360) ^ 6 * (8 * k) ≠ 8 * k)
     ∧ (∃ k : ZMod 360, (2 : ZMod 360) ^ 4 * (8 * k) ≠ 8 * k) := by decide
 
-/-- Orden de 2 en las partes impares 3, 15, 45. -/
+/-- Order of 2 on the odd parts 3, 15, 45. -/
 theorem order_two_odd_parts :
     ((2 : ZMod 3) ^ 2 = 1 ∧ (2 : ZMod 3) ≠ 1)
     ∧ ((2 : ZMod 15) ^ 4 = 1 ∧ (2 : ZMod 15) ^ 2 ≠ 1)
     ∧ ((2 : ZMod 45) ^ 12 = 1 ∧ (2 : ZMod 45) ^ 6 ≠ 1
         ∧ (2 : ZMod 45) ^ 4 ≠ 1) := by decide
 
-/-- **Periodo 4 de 2^p módulo 60** (p ≥ 2). -/
+/-- **Period 4 of 2^p modulo 60** (p ≥ 2). -/
 theorem two_pow_period_60 (p : ℕ) (hp : 2 ≤ p) :
     2 ^ (p + 4) % 60 = 2 ^ p % 60 := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 2 := ⟨p - 2, by omega⟩
@@ -77207,7 +77207,7 @@ theorem two_pow_period_60 (p : ℕ) (hp : 2 ≤ p) :
     _ = (2 ^ q % 60) * (4 % 60) % 60 := by norm_num
     _ = 2 ^ (q + 2) % 60 := by rw [h2, Nat.mul_mod (2 ^ q) 4 60]
 
-/-- **Periodo 12 de 2^p módulo 360** (p ≥ 3). -/
+/-- **Period 12 of 2^p modulo 360** (p ≥ 3). -/
 theorem two_pow_period_360 (p : ℕ) (hp : 3 ≤ p) :
     2 ^ (p + 12) % 360 = 2 ^ p % 360 := by
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 3 := ⟨p - 3, by omega⟩
@@ -77234,16 +77234,16 @@ theorem two_pow_mod_360_reduce (r k : ℕ) (hr : 3 ≤ r) :
     have : r + 12 * (k + 1) = (r + 12 * k) + 12 := by ring
     rw [this, two_pow_period_360 _ (by omega), ih]
 
-/-- **M_p + 1 = 2^p módulo 60 por p módulo 4:** 32 (p ≡ 1) y 8 (p ≡ 3),
-    es decir M_p ≡ 31 y 7. -/
+/-- **M_p + 1 = 2^p modulo 60 by p modulo 4:** 32 (p ≡ 1) and 8 (p ≡ 3),
+    that is, M_p ≡ 31 and 7. -/
 theorem mersenne_mod_60_table (k : ℕ) :
     2 ^ (5 + 4 * k) % 60 = 32 ∧ 2 ^ (3 + 4 * k) % 60 = 8 := by
   refine ⟨?_, ?_⟩
   · rw [two_pow_mod_60_reduce 5 k (by norm_num)]; norm_num
   · rw [two_pow_mod_60_reduce 3 k (by norm_num)]; norm_num
 
-/-- **M_p + 1 = 2^p módulo 360 por p módulo 12:** 272, 32, 128, 248 para
-    p ≡ 1, 5, 7, 11, es decir M_p ≡ 271, 31, 127, 247 (bloque N60-E3). -/
+/-- **M_p + 1 = 2^p modulo 360 by p modulo 12:** 272, 32, 128, 248 for
+    p ≡ 1, 5, 7, 11, that is, M_p ≡ 271, 31, 127, 247 (block N60-E3). -/
 theorem mersenne_mod_360_table (k : ℕ) :
     2 ^ (13 + 12 * k) % 360 = 272 ∧ 2 ^ (5 + 12 * k) % 360 = 32
     ∧ 2 ^ (7 + 12 * k) % 360 = 128 ∧ 2 ^ (11 + 12 * k) % 360 = 248 := by
@@ -77253,59 +77253,59 @@ theorem mersenne_mod_360_table (k : ℕ) :
   · rw [two_pow_mod_360_reduce 7 k (by norm_num)]; norm_num
   · rw [two_pow_mod_360_reduce 11 k (by norm_num)]; norm_num
 
-/-- El periodo de duplicar coincide con el exponente de las unidades
-    (equivalente a: toda unidad u cumple u^e = 1), en 12 y 60. -/
+/-- The period of doubling coincides with the exponent of the units
+    (equivalent to: every unit u satisfies u^e = 1), in 12 and 60. -/
 theorem unit_exponent_12_60 :
     (∀ a : ZMod 12, (∃ b, a * b = 1) → a ^ 2 = 1)
     ∧ (∀ a : ZMod 60, (∃ b, a * b = 1) → a ^ 4 = 1)
     ∧ (∃ a : ZMod 60, (∃ b, a * b = 1) ∧ a ^ 2 ≠ 1) := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §5  LOS RELOJES SOBRE LA TORRE 12·5ⁿ                                 (D1 §2.4)
+   §5  THE CLOCKS ON THE TOWER 12·5ⁿ                                    (D1 §2.4)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- Paso de Fibonacci sobre pares de ℤ/n. -/
+/-- Fibonacci step on pairs of ℤ/n. -/
 def fib_step {n : ℕ} (x : ZMod n × ZMod n) : ZMod n × ZMod n := (x.2, x.1 + x.2)
 
-/-- (F_k, F_{k+1}) módulo n. -/
+/-- (F_k, F_{k+1}) modulo n. -/
 def fib_pair (n k : ℕ) : ZMod n × ZMod n := fib_step^[k] (0, 1)
 
-/-- El reloj de φ módulo n (periodo de Pisano) vale P. -/
+/-- The clock of φ modulo n (Pisano period) equals P. -/
 def pisano_is (n P : ℕ) : Prop :=
   fib_pair n P = (0, 1) ∧ ∀ k ∈ Finset.Ico 1 P, fib_pair n k ≠ (0, 1)
 
 instance (n P : ℕ) : Decidable (pisano_is n P) :=
   inferInstanceAs (Decidable (fib_pair n P = (0, 1) ∧ ∀ k ∈ Finset.Ico 1 P, fib_pair n k ≠ (0, 1)))
 
-/-- π(12) = 24, π(60) = 120, π(300) = 600: el reloj de φ en la torre 12·5ⁿ
-    es 24·5ⁿ (n = 0, 1, 2), el doble de la teselación.  [decide pesado] -/
+/-- π(12) = 24, π(60) = 120, π(300) = 600: the clock of φ on the tower 12·5ⁿ
+    is 24·5ⁿ (n = 0, 1, 2), double the tessellation.  [heavy decide] -/
 theorem pisano_tower :
     pisano_is 12 24 ∧ pisano_is 60 120 ∧ pisano_is 300 600 := by decide
 
-/-- π(360) = 120 = π(60): pasar de 60 a 360 no cambia el reloj de φ. -/
+/-- π(360) = 120 = π(60): passing from 60 to 360 does not change the clock of φ. -/
 theorem pisano_360 : pisano_is 360 120 := by decide
 
-/-- Orden de 2 en 3·5ⁿ: 4·5^{n−1} (n = 1, 2, 3).  El binario va un nivel
-    por detrás del reloj de φ. -/
+/-- Order of 2 in 3·5ⁿ: 4·5^{n−1} (n = 1, 2, 3).  The binary one runs one level
+    behind the clock of φ. -/
 theorem order_two_on_five_tower :
     ((2 : ZMod 15) ^ 4 = 1 ∧ (2 : ZMod 15) ^ 2 ≠ 1)
     ∧ ((2 : ZMod 75) ^ 20 = 1 ∧ (2 : ZMod 75) ^ 10 ≠ 1 ∧ (2 : ZMod 75) ^ 4 ≠ 1)
     ∧ ((2 : ZMod 375) ^ 100 = 1 ∧ (2 : ZMod 375) ^ 50 ≠ 1
         ∧ (2 : ZMod 375) ^ 20 ≠ 1) := by decide
 
-/-- La valoración 5-ádica de 2⁴ − 1 es 1 (15 = 5·3, 25 ∤ 15); la de φ⁴ − 1
-    es ½ (bloque Z18, `phi_clock_exact`).  El 5 que los separa es el ½. -/
+/-- The 5-adic valuation of 2⁴ − 1 is 1 (15 = 5·3, 25 ∤ 15); that of φ⁴ − 1
+    is ½ (block Z18, `phi_clock_exact`).  The 5 that separates them is the ½. -/
 theorem two_four_minus_one : 2 ^ 4 - 1 = 5 * 3 ∧ ¬ (25 ∣ 2 ^ 4 - 1) := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §6  EULER: EL MAPA DEL CÍRCULO ADITIVO A LAS RAÍCES                  (D2 §4)
+   §6  EULER: THE MAP FROM THE ADDITIVE CIRCLE TO THE ROOTS             (D2 §4)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- La dirección k/N llevada por Euler a e^{2πik/N}. -/
+/-- The direction k/N carried by Euler to e^{2πik/N}. -/
 def euler_map (N : ℕ) (k : ℤ) : ℂ :=
   Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (k : ℂ) / (N : ℂ))
 
-/-- La rotación de M12 pasa a ser multiplicar por una raíz. -/
+/-- The rotation of M12 becomes multiplication by a root. -/
 theorem euler_map_add (N : ℕ) (j k : ℤ) :
     euler_map N (j + k) = euler_map N j * euler_map N k := by
   unfold euler_map
@@ -77314,7 +77314,7 @@ theorem euler_map_add (N : ℕ) (j k : ℤ) :
   push_cast
   ring
 
-/-- El Frobenius ψ_p (multiplicar por p) pasa a ser z ↦ z^p. -/
+/-- The Frobenius ψ_p (multiplication by p) becomes z ↦ z^p. -/
 theorem euler_map_psi (N p : ℕ) (k : ℤ) :
     euler_map N ((p : ℤ) * k) = euler_map N k ^ p := by
   unfold euler_map
@@ -77323,7 +77323,7 @@ theorem euler_map_psi (N p : ℕ) (k : ℤ) :
   push_cast
   ring
 
-/-- Está bien definido en ℤ/N: sumar N no cambia la raíz. -/
+/-- It is well defined in ℤ/N: adding N does not change the root. -/
 theorem euler_map_period (N : ℕ) (hN : N ≠ 0) (k : ℤ) :
     euler_map N (k + N) = euler_map N k := by
   unfold euler_map
@@ -77335,7 +77335,7 @@ theorem euler_map_period (N : ℕ) (hN : N ≠ 0) (k : ℤ) :
     field_simp
   rw [h, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
 
-/-- **La media vuelta es e^{iπ} = −1.** -/
+/-- **The half-turn is e^{iπ} = −1.** -/
 theorem euler_map_half_turn (M : ℕ) (hM : M ≠ 0) :
     euler_map (2 * M) M = -1 := by
   unfold euler_map
@@ -77347,29 +77347,29 @@ theorem euler_map_half_turn (M : ℕ) (hM : M ≠ 0) :
   rw [h, Complex.exp_pi_mul_I]
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §7  EL FROBENIUS EN EL CÍRCULO: SUMA DE M12, PRODUCTO DEL F1          (D2 §3)
+   §7  THE FROBENIUS ON THE CIRCLE: SUM OF M12, PRODUCT OF F1          (D2 §3)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- El Frobenius descendido del F1 (`psi_mod` de `F1_spectra_anchor_G`). -/
+/-- The Frobenius descended from F1 (`psi_mod` of `F1_spectra_anchor_G`). -/
 def psi_mod (N p : ℕ) (a : ZMod N) : ZMod N := (p : ZMod N) * a
 
-/-- **El Frobenius de los exponentes de φ, descendido, cae en el círculo de
-    M12:** la dirección de ψ_p(n) es la de multiplicar por p su clase. -/
+/-- **The Frobenius of the exponents of φ, descended, falls on the circle of
+    M12:** the direction of ψ_p(n) is that of multiplying its class by p. -/
 theorem psi_lands_on_circle (N p : ℕ) [NeZero N] (n : ℤ) :
     bnd_of N ((((p : ℤ) * n : ℤ)) : ZMod N)
       = bnd_of N (psi_mod N p (n : ZMod N)) := by
   simp [psi_mod]
 
-/-- La suma de exponentes va a la rotación de M12. -/
+/-- The sum of exponents goes to the rotation of M12. -/
 theorem exponent_sum_is_rotation (N : ℕ) (m n : ℤ) :
     (((m + n : ℤ)) : ZMod N) = (m : ZMod N) + (n : ZMod N) := Int.cast_add m n
 
-/-- **ψ_p respeta el parqueteado:** lleva rotaciones a rotaciones. -/
+/-- **ψ_p respects the tiling:** it carries rotations to rotations. -/
 theorem psi_respects_rotation (N p : ℕ) (k c : ZMod N) :
     psi_mod N p (k + c) = psi_mod N p k + psi_mod N p c := by
   unfold psi_mod; ring
 
-/-- La composición de Frobenius es la de los factores (Borger B1). -/
+/-- The composition of Frobenius maps is that of the factors (Borger B1). -/
 theorem psi_comp_mod (N p q : ℕ) (k : ZMod N) :
     psi_mod N p (psi_mod N q k) = psi_mod N (p * q) k := by
   unfold psi_mod; push_cast; ring
@@ -77378,9 +77378,9 @@ theorem psi_comp_mod (N p q : ℕ) (k : ZMod N) :
    §8  FROBENIUS FRENTE A ISOMETRÍAS: SOLO ±1                         (D2 §3, D4 §2.1)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **Las unidades isométricas son ±1** (N ≥ 3).  Las simetrías aditivas
-    (M12) y las multiplicativas (F1) del círculo se cortan en la identidad y
-    la reflexión. -/
+/-- **The isometric units are ±1** (N ≥ 3).  The additive symmetries
+    (M12) and the multiplicative ones (F1) of the circle intersect in the identity and
+    the reflection. -/
 theorem units_isometric_iff (N : ℕ) [NeZero N] (hN : 3 ≤ N) (u : ZMod N) :
     (∀ j k : ZMod N, d_idx (u * j) (u * k) = d_idx j k) ↔ (u = 1 ∨ u = -1) := by
   have : Fact (1 < N) := ⟨by omega⟩
@@ -77405,23 +77405,23 @@ theorem units_isometric_iff (N : ℕ) [NeZero N] (hN : 3 ≤ N) (u : ZMod N) :
     · simp
     · simpa [neg_one_mul] using d_idx_reflect_isometry j k
 
-/-- La misma afirmación en el círculo de tono, por `decide`. -/
+/-- The same claim on the pitch circle, by `decide`. -/
 theorem units_isometric_twelve (u : ZMod 12) :
     (∀ j k : ZMod 12, d_idx (u * j) (u * k) = d_idx j k) ↔ (u = 1 ∨ u = -1) := by
   revert u; decide
 
-/-- Las unidades de ℤ/12 son {1, 5, 7, 11} y todas tienen cuadrado 1
-    (el grupo de Klein de M12, `units_zmod12_klein`). -/
+/-- The units of ℤ/12 are {1, 5, 7, 11} and all have square 1
+    (the Klein group of M12, `units_zmod12_klein`). -/
 theorem units_twelve :
     (∀ a : ZMod 12, (∃ b, a * b = 1) ↔ a ∈ ({1, 5, 7, 11} : Finset (ZMod 12)))
     ∧ (∀ a ∈ ({1, 5, 7, 11} : Finset (ZMod 12)), a * a = 1) := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §9  EL FROBENIUS BAJA LA RESOLUCIÓN; PELAR EL ESQUELETO       (D2 §5, D4 §2.2)
+   §9  THE FROBENIUS LOWERS THE RESOLUTION; PEELING THE SKELETON       (D2 §5, D4 §2.2)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **El Frobenius en m lleva B_N sobre B_{N/mcd(N,m)}.**  La refinación de
-    M12 sube; el Frobenius baja.  Prueba por Bézout. -/
+/-- **The Frobenius at m carries B_N onto B_{N/gcd(N,m)}.**  The refinement of
+    M12 goes up; the Frobenius goes down.  Proof by Bézout. -/
 theorem frobenius_lowers_resolution (N m : ℕ) [NeZero N] :
     Finset.univ.image (fun k : ZMod N => bnd_of N ((m : ZMod N) * k))
       = Bnd (N / Nat.gcd N m) := by
@@ -77480,29 +77480,29 @@ theorem frobenius_lowers_resolution (N m : ℕ) [NeZero N] :
     · rw [hN']
       exact Nat.mul_lt_mul_of_pos_left ht hdpos
 
-/-- **El Frobenius en 2 pela el esqueleto de M12:** el doce va a los sextos
-    (las primarias) y, otra vez, a los tercios (el eje de la celda). -/
+/-- **The Frobenius at 2 peels the skeleton of M12:** the twelve goes to the sixths
+    (the primaries) and, once more, to the thirds (the axis of the cell). -/
 theorem psi_two_peels_twelve :
     ∀ k : ZMod 12,
       2 * k ∈ ({0, 2, 4, 6, 8, 10} : Finset (ZMod 12))
       ∧ 4 * k ∈ ({0, 4, 8} : Finset (ZMod 12)) := by decide
 
-/-- **El Frobenius en 3 lleva el doce sobre los ejes oponentes.** -/
+/-- **The Frobenius at 3 carries the twelve onto the opposing axes.** -/
 theorem psi_three_to_opponent :
     ∀ k : ZMod 12, 3 * k ∈ ({0, 3, 6, 9} : Finset (ZMod 12)) := by decide
 
-/-- La cadena binaria 48 → 24 → 12, dos a uno. -/
+/-- The binary chain 48 → 24 → 12, two to one. -/
 theorem binary_chain_descends :
     (Finset.univ.image (fun k : ZMod 48 => (2 : ZMod 48) * k)).card = 24
     ∧ (Finset.univ.image (fun k : ZMod 24 => (2 : ZMod 24) * k)).card = 12
     ∧ (Finset.univ.image (fun k : ZMod 12 => (2 : ZMod 12) * k)).card = 6 := by
   decide
 
-/-- **ψ₂ conserva la admisibilidad solo mientras 24 ∣ N.** -/
+/-- **ψ₂ preserves admissibility only as long as 24 ∣ N.** -/
 theorem psi_two_admissible (t : ℕ) : 12 ∣ t ↔ 24 ∣ 2 * t := by omega
 
-/-- **La media vuelta:** la fijan los Frobenius en primos impares; la borra
-    el de 2.  General: en ℤ/2M, (2t+1)·M = M y 2·M = 0. -/
+/-- **The half turn:** it is fixed by the Frobenius maps at odd primes; it is erased
+    by the one at 2.  In general: in ℤ/2M, (2t+1)·M = M and 2·M = 0. -/
 theorem frobenius_half_turn (M t : ℕ) :
     ((2 * t + 1 : ℕ) : ZMod (2 * M)) * (M : ZMod (2 * M)) = (M : ZMod (2 * M))
     ∧ (2 : ZMod (2 * M)) * (M : ZMod (2 * M)) = 0 := by
@@ -77522,12 +77522,12 @@ theorem frobenius_half_turn_twelve :
     ∧ (7 : ZMod 12) * 6 = 6 ∧ (11 : ZMod 12) * 6 = 6 := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §10  60 = 12·5 BAJO EL FROBENIUS                                      (D2 §6)
+   §10  60 = 12·5 UNDER THE FROBENIUS                                      (D2 §6)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- ψ₅ lleva B₆₀ sobre B₁₂ (tono); ψ₃ sobre B₂₀ (clases); ψ₁₂ sobre B₅
-    (pentágono); ψ₆ sobre B₁₀ (decágono).  Como conjuntos de clases: los
-    múltiplos de 5, 3, 12, 6. -/
+/-- ψ₅ carries B₆₀ onto B₁₂ (pitch); ψ₃ onto B₂₀ (classes); ψ₁₂ onto B₅
+    (pentagon); ψ₆ onto B₁₀ (decagon).  As sets of classes: the
+    multiples of 5, 3, 12, 6. -/
 theorem sixty_projections :
     Finset.univ.image (fun k : ZMod 60 => (5 : ZMod 60) * k)
         = Finset.univ.filter (fun x : ZMod 60 => x.val % 5 = 0)
@@ -77545,8 +77545,8 @@ theorem sixty_projection_sizes :
     ∧ (Finset.univ.image (fun k : ZMod 60 => (6 : ZMod 60) * k)).card = 10 := by
   decide
 
-/-- En el tono, ψ₅ es una involución que fija los ejes oponentes punto a punto
-    y refleja el hexágono de las primarias. -/
+/-- On pitch, ψ₅ is an involution that fixes the opposing axes pointwise
+    and reflects the hexagon of the primaries. -/
 theorem psi_five_on_hue :
     (∀ k : ZMod 12, (5 : ZMod 12) * (5 * k) = k)
     ∧ (∀ k : ZMod 12, (5 : ZMod 12) * (3 * k) = 3 * k)
@@ -77556,13 +77556,13 @@ theorem psi_five_on_hue :
    §11  COORDENADA RADIAL Y ANGULAR EN ℂ^×                                (D2 §7)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- En la recta, ψ_p multiplica σ por p (`thm:tower-compat` del F1). -/
+/-- On the line, ψ_p multiplies σ by p (`thm:tower-compat` of F1). -/
 theorem frobenius_radial (σ : ℝ) (p : ℕ) :
     (phi ^ σ) ^ (p : ℝ) = phi ^ ((p : ℝ) * σ) := by
   rw [← Real.rpow_mul phi_pos.le, mul_comm]
 
-/-- **El Frobenius multiplica por p las dos coordenadas a la vez;
-    multiplicar por 2 solo traslada la radial.** -/
+/-- **The Frobenius multiplies both coordinates by p at once;
+    multiplying by 2 only translates the radial one.** -/
 theorem frobenius_both_coordinates (N p : ℕ) (σ : ℝ) (k : ℤ) :
     (phi ^ σ) ^ (p : ℝ) = phi ^ ((p : ℝ) * σ)
     ∧ euler_map N ((p : ℤ) * k) = euler_map N k ^ p
@@ -77570,40 +77570,40 @@ theorem frobenius_both_coordinates (N p : ℕ) (σ : ℝ) (k : ℤ) :
   ⟨frobenius_radial σ p, euler_map_psi N p k, two_mul_is_shift σ⟩
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §12  MERSENNE INERTES: LA MEDIA VUELTA EN UN BIT                    (D1 §2.5, D2 §7)
+   §12  INERT MERSENNES: THE HALF TURN IN ONE BIT                    (D1 §2.5, D2 §7)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- M₃ = 7 y M₇ = 127: el reloj de φ es 2^{p+1} (16, 256), y en el bit 2^p
-    el par de Fibonacci es (0, −1): la media vuelta.  [decide pesado en 127] -/
+/-- M₃ = 7 and M₇ = 127: the clock of φ is 2^{p+1} (16, 256), and at the bit 2^p
+    the Fibonacci pair is (0, −1): the half turn.  [heavy decide on 127] -/
 theorem mersenne_inert_half_turn :
     pisano_is 7 16 ∧ fib_pair 7 8 = (0, -1)
     ∧ pisano_is 127 256 ∧ fib_pair 127 128 = (0, -1) := by decide
 
-/-- Los inertes caen en 7 módulo 60 (p ≡ 3 mód 4): 2^p ≡ 8. -/
+/-- The inerts fall on 7 modulo 60 (p ≡ 3 mod 4): 2^p ≡ 8. -/
 theorem inert_mersenne_class (k : ℕ) : 2 ^ (3 + 4 * k) % 60 = 8 :=
   (mersenne_mod_60_table k).2
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §13  B₂ EN EL CÍRCULO: ζ(−1), ζ(2), LA MEDIA VUELTA                    (D3 §1–2)
+   §13  B₂ ON THE CIRCLE: ζ(−1), ζ(2), THE HALF TURN                    (D3 §1–2)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- El segundo polinomio de Bernoulli. -/
+/-- The second Bernoulli polynomial. -/
 def B2 (x : ℚ) : ℚ := x ^ 2 - x + 1 / 6
 
-/-- Su versión real, para las series. -/
+/-- Its real version, for the series. -/
 def B2r (x : ℝ) : ℝ := x ^ 2 - x + 1 / 6
 
 theorem B2_zero : B2 0 = 1 / 6 := by norm_num [B2]
 
-/-- **En la media vuelta, B₂ vale ζ(−1).** -/
+/-- **At the half turn, B₂ equals ζ(−1).** -/
 theorem B2_half_turn : B2 (1 / 2) = -1 / 12 := by norm_num [B2]
 
-/-- **Lo fuerza la fibra binaria {0, ½} del origen.** -/
+/-- **Forced by the binary fibre {0, ½} of the origin.** -/
 theorem B2_binary_fiber : B2 0 + B2 (1 / 2) = (1 / 2) * B2 0 := by norm_num [B2]
 
 theorem B2_half_is_minus_half_B2 : B2 (1 / 2) = -(B2 0) / 2 := by norm_num [B2]
 
-/-- Entrada clásica: la serie de cosenos de peso 2 es π²·B₂(x) en [0, 1]. -/
+/-- Classical input: the weight-2 cosine series is π²·B₂(x) on [0, 1]. -/
 def fourier_b2_input : Prop :=
   ∀ x : ℝ, 0 ≤ x → x ≤ 1 →
     HasSum (fun n : ℕ => Real.cos (2 * Real.pi * ((n : ℝ) + 1) * x) / ((n : ℝ) + 1) ^ 2)
@@ -77613,7 +77613,7 @@ def fourier_b2_input : Prop :=
 def basel_input : Prop :=
   HasSum (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2) (Real.pi ^ 2 / 6)
 
-/-- **ζ(2) = π²/6 es la serie de cosenos en el origen.** -/
+/-- **ζ(2) = π²/6 is the cosine series at the origin.** -/
 theorem basel_from_fourier (h : fourier_b2_input) : basel_input := by
   have h0 := h 0 le_rfl zero_le_one
   unfold basel_input
@@ -77624,7 +77624,7 @@ theorem basel_from_fourier (h : fourier_b2_input) : basel_input := by
   convert h0 using 1
   unfold B2r; ring
 
-/-- **En la media vuelta: la serie alternada vale −π²/12.** -/
+/-- **At the half-turn: the alternating series equals −π²/12.** -/
 theorem alternating_from_fourier (h : fourier_b2_input) :
     HasSum (fun n : ℕ =>
         Real.cos (2 * Real.pi * ((n : ℝ) + 1) * (1 / 2)) / ((n : ℝ) + 1) ^ 2)
@@ -77632,10 +77632,10 @@ theorem alternating_from_fourier (h : fourier_b2_input) :
   convert h (1 / 2) (by norm_num) (by norm_num) using 1
   unfold B2r; ring
 
-/-- Entrada clásica: ζ(−1) = −1/12. -/
+/-- Classical input: ζ(−1) = −1/12. -/
 def zeta_neg_one_input : Prop := riemannZeta (-1) = -1 / 12
 
-/-- **ζ(−1) es B₂ en la media vuelta, y es −B₂/2.** -/
+/-- **ζ(−1) is B₂ at the half-turn, and it equals −B₂/2.** -/
 theorem zeta_neg_one_on_circle (h : zeta_neg_one_input) :
     riemannZeta (-1) = ((B2 (1 / 2) : ℚ) : ℂ)
     ∧ riemannZeta (-1) = ((-(B2 0) / 2 : ℚ) : ℂ) := by
@@ -77649,11 +77649,11 @@ theorem basel_over_turn_squared :
   ring
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §14  LA DISTRIBUCIÓN DE BERNOULLI ES LA REFINACIÓN DE M12              (D3 §3)
+   §14  THE BERNOULLI DISTRIBUTION IS THE REFINEMENT OF M12               (D3 §3)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- Relación de distribución, m = 2, 3, 5, 12: la suma sobre la fibra del
-    Frobenius en m es m⁻¹·B₂. -/
+/-- Distribution relation, m = 2, 3, 5, 12: the sum over the fibre of the
+    Frobenius at m is m⁻¹·B₂. -/
 theorem B2_distribution (x : ℚ) :
     B2 (x / 2) + B2 ((x + 1) / 2) = B2 x / 2
     ∧ B2 (x / 3) + B2 ((x + 1) / 3) + B2 ((x + 2) / 3) = B2 x / 3
@@ -77669,7 +77669,7 @@ theorem B2_distribution (x : ℚ) :
       Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat]
     ring
 
-/-- **Masa total de B₂ en B_N: B₂/N** (N = 1, 2, 3, 4, 6, 12, 60). -/
+/-- **Total mass of B₂ on B_N: B₂/N** (N = 1, 2, 3, 4, 6, 12, 60). -/
 theorem B2_mass :
     (∑ k ∈ Finset.range 1, B2 ((k : ℚ) / 1)) = 1 / 6
     ∧ (∑ k ∈ Finset.range 2, B2 ((k : ℚ) / 2)) = 1 / 12
@@ -77683,8 +77683,8 @@ theorem B2_mass_sixty :
     (∑ k ∈ Finset.range 60, B2 ((k : ℚ) / 60)) = 1 / 360 := by
   norm_num [Finset.sum_range_succ, B2]
 
-/-- **La serie de cosenos sumada sobre las doce direcciones vale π²/72**
-    (= ζ(2)/12), a partir de la entrada de Fourier. -/
+/-- **The cosine series summed over the twelve directions equals π²/72**
+    (= ζ(2)/12), from the Fourier input. -/
 theorem fourier_mass_twelve (h : fourier_b2_input) :
     HasSum (fun n : ℕ => ∑ k ∈ Finset.range 12,
         Real.cos (2 * Real.pi * ((n : ℝ) + 1) * ((k : ℝ) / 12)) / ((n : ℝ) + 1) ^ 2)
@@ -77698,23 +77698,23 @@ theorem fourier_mass_twelve (h : fourier_b2_input) :
   norm_num [Finset.sum_range_succ, B2r] ; ring
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §15  −1/12 ES LA CARACTERÍSTICA DE EULER DEL CUADRADO DE M12           (D3 §4)
+   §15  −1/12 IS THE EULER CHARACTERISTIC OF THE SQUARE OF M12            (D3 §4)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- Característica de Euler orbifold del cuadrado (a, b sobre d). -/
+/-- Orbifold Euler characteristic of the square (a, b over d). -/
 def orbi_char (a b d : ℚ) : ℚ := 1 / a + 1 / b - 1 / d
 
-/-- **χ(ℤ/4 ∗_{ℤ/2} ℤ/6) = −1/12 = ζ(−1) = B₂(½).** (SL₂(ℤ) es esa
-    amalgama: [C]; Harder: χ(SL₂(ℤ)) = ζ(−1).) -/
+/-- **χ(ℤ/4 ∗_{ℤ/2} ℤ/6) = −1/12 = ζ(−1) = B₂(½).** (SL₂(ℤ) is that
+    amalgam: [C]; Harder: χ(SL₂(ℤ)) = ζ(−1).) -/
 theorem orbi_char_m12_square :
     orbi_char 4 6 2 = -1 / 12 ∧ orbi_char 4 6 2 = B2 (1 / 2)
     ∧ orbi_char 2 3 1 = -1 / 6 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [orbi_char, B2]
 
-/-- **El abelianizado de la amalgama es ℤ/12:** el pushout de ℤ/2 → ℤ/4
-    (1 ↦ 2) y ℤ/2 → ℤ/6 (1 ↦ 3) en grupos abelianos.  El mapa
-    (a, b) ↦ 3a + 2b es aditivo, suprayectivo, identifica 2 ∈ ℤ/4 con
-    3 ∈ ℤ/6, y su núcleo es exactamente lo que esa identificación genera. -/
+/-- **The abelianization of the amalgam is ℤ/12:** the pushout of ℤ/2 → ℤ/4
+    (1 ↦ 2) and ℤ/2 → ℤ/6 (1 ↦ 3) in abelian groups.  The map
+    (a, b) ↦ 3a + 2b is additive, surjective, identifies 2 ∈ ℤ/4 with
+    3 ∈ ℤ/6, and its kernel is exactly what that identification generates. -/
 def amalgam_ab (x : ZMod 4 × ZMod 6) : ZMod 12 :=
   3 * ((x.1.val : ℕ) : ZMod 12) + 2 * ((x.2.val : ℕ) : ZMod 12)
 
@@ -77725,8 +77725,8 @@ theorem abelianization_is_Z12 :
     ∧ (∀ x : ZMod 4 × ZMod 6, amalgam_ab x = 0 ↔ (x = (0, 0) ∨ x = (2, 3))) := by
   decide
 
-/-- **Lema: con d = mcd(a, b), 1/a + 1/b − 1/d = −1/mcm(a, b) solo para (a, b) = (2d, 3d).**
-    Con a = dx, b = dy, la igualdad es x + y − xy = −1, i.e. (x−1)(y−1) = 2. -/
+/-- **Lemma: with d = gcd(a, b), 1/a + 1/b − 1/d = −1/lcm(a, b) only for (a, b) = (2d, 3d).**
+    With a = dx, b = dy, the equality is x + y − xy = −1, i.e. (x−1)(y−1) = 2. -/
 theorem euler_char_pairs (x y : ℤ) (hx : 2 ≤ x) (hxy : x ≤ y) :
     x + y - x * y = -1 ↔ (x = 2 ∧ y = 3) := by
   constructor
@@ -77743,7 +77743,7 @@ theorem euler_char_pairs (x y : ℤ) (hx : 2 ≤ x) (hxy : x ≤ y) :
     exact ⟨rfl, by omega⟩
   · rintro ⟨rfl, rfl⟩; norm_num
 
-/-- **Inclusión–exclusión de B₂ sobre el cuadrado de M12.** -/
+/-- **Inclusion–exclusion of B₂ over the square of M12.** -/
 theorem B2_sum_C4 : ∑ x ∈ C4frac, B2 x = 1 / 24 := by
   have h1 : (0:ℚ) ∉ ({1/4, 1/2, 3/4} : Finset ℚ) := by simp ; norm_num
   have h2 : (1/4:ℚ) ∉ ({1/2, 3/4} : Finset ℚ) := by simp ; norm_num
@@ -77769,7 +77769,7 @@ theorem B2_sum_C2 : ∑ x ∈ ({0, 1 / 2} : Finset ℚ), B2 x = 1 / 12 := by
   rw [Finset.sum_insert h1, Finset.sum_singleton]
   norm_num [B2]
 
-/-- **Sobre la unión (las ocho direcciones que no son el pushout):
+/-- **Over the union (the eight directions that are not the pushout):
     B₂·(1/4 + 1/6 − 1/2) = B₂·ζ(−1) = −1/72.** -/
 theorem B2_sum_union :
     ∑ x ∈ C4frac ∪ C6frac, B2 x = B2 0 * orbi_char 4 6 2 := by
@@ -77778,8 +77778,8 @@ theorem B2_sum_union :
   norm_num [B2, orbi_char] at h ⊢
   linarith
 
-/-- **Sobre el pushout (las doce): +1/72; la diferencia son las cuatro
-    direcciones primitivas, 1/36.** -/
+/-- **Over the pushout (all twelve): +1/72; the difference is the four
+    primitive directions, 1/36.** -/
 theorem B2_pushout_vs_union :
     (∑ k ∈ Finset.range 12, B2 ((k : ℚ) / 12)) = -(B2 0 * orbi_char 4 6 2)
     ∧ B2 (1/12) + B2 (5/12) + B2 (7/12) + B2 (11/12) = 1 / 36 := by
@@ -77787,14 +77787,14 @@ theorem B2_pushout_vs_union :
   · norm_num [Finset.sum_range_succ, B2, orbi_char]
   · norm_num [B2]
 
-/-- La coincidencia es del peso 2: en peso s la inclusión–exclusión da
-    4^{1−s} + 6^{1−s} − 2^{1−s}; en s = 3, −23/144. -/
+/-- The coincidence is one of weight 2: at weight s the inclusion–exclusion gives
+    4^{1−s} + 6^{1−s} − 2^{1−s}; at s = 3, −23/144. -/
 theorem weight_two_only :
     (1 / 4 + 1 / 6 - 1 / 2 : ℚ) = -1 / 12
     ∧ (1 / 4 ^ 2 + 1 / 6 ^ 2 - 1 / 2 ^ 2 : ℚ) = -23 / 144 := by
   constructor <;> norm_num
 
-/-- **El área del grupo modular une los dos valores:** π/3 = 4π·(1/12) =
+/-- **The area of the modular group unites the two values:** π/3 = 4π·(1/12) =
     2ζ(2)/π. -/
 theorem modular_area_two_readings :
     4 * Real.pi * (1 / 12) = Real.pi / 3
@@ -77804,31 +77804,31 @@ theorem modular_area_two_readings :
   · rw [div_eq_iff Real.pi_ne_zero]; ring
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §16  PARES E IMPARES: LA REFLEXIÓN DE M12                               (D3 §5)
+   §16  EVEN AND ODD: THE REFLECTION OF M12                                (D3 §5)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
 def B1 (x : ℚ) : ℚ := x - 1 / 2
 def B3 (x : ℚ) : ℚ := x ^ 3 - 3 / 2 * x ^ 2 + 1 / 2 * x
 def B4 (x : ℚ) : ℚ := x ^ 4 - 2 * x ^ 3 + x ^ 2 - 1 / 30
 
-/-- **B_k(1 − x) = (−1)^k B_k(x):** bajo la reflexión de M12 los pares son
-    simétricos y los impares antisimétricos. -/
+/-- **B_k(1 − x) = (−1)^k B_k(x):** under the reflection of M12 the even ones are
+    symmetric and the odd ones antisymmetric. -/
 theorem bernoulli_reflection (x : ℚ) :
     B1 (1 - x) = -B1 x ∧ B2 (1 - x) = B2 x
     ∧ B3 (1 - x) = -B3 x ∧ B4 (1 - x) = B4 x := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [B1, B2, B3, B4]; ring)
 
-/-- Los impares se anulan en el origen y en la media vuelta (por eso ζ(2k+1),
-    la parte de cosenos en 0, no cae en la parte de Bernoulli). -/
+/-- The odd ones vanish at the origin and at the half-turn (which is why ζ(2k+1),
+    the cosine part at 0, does not fall in the Bernoulli part). -/
 theorem odd_bernoulli_vanish :
     B3 0 = 0 ∧ B3 (1 / 2) = 0 ∧ B1 (1 / 2) = 0 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [B1, B3]
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §17  π ES ARCO, φ ES CUERDA                                             (D3 §6)
+   §17  π IS ARC, φ IS CHORD                                               (D3 §6)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- Entrada: cos(π/5) = φ/2 (la usada por `phi_is_the_pentagon_chord`). -/
+/-- Input: cos(π/5) = φ/2 (the one used by `phi_is_the_pentagon_chord`). -/
 def cos_pi_fifth : Prop := Real.cos (Real.pi / 5) = phi / 2
 
 theorem cos_two_pi_fifth (h : cos_pi_fifth) :
@@ -77842,27 +77842,27 @@ theorem cos_four_pi_fifth (h : cos_pi_fifth) :
   unfold cos_pi_fifth at h
   rw [show 2 * Real.pi * 2 / 5 = Real.pi - Real.pi / 5 by ring, Real.cos_pi_sub, h]
 
-/-- **Cuerda del decágono en 1/10: 1/φ.** -/
+/-- **Chord of the decagon at 1/10: 1/φ.** -/
 theorem chord_tenth (h : cos_pi_fifth) : 2 * Real.sin (Real.pi / 10) = 1 / phi := by
   have h1 : Real.sin (Real.pi / 10) = Real.cos (2 * Real.pi / 5) := by
     rw [← Real.cos_pi_div_two_sub]; congr 1; ring
   rw [h1, cos_two_pi_fifth h, phi_inv]
   ring
 
-/-- **Cuerda del decágono en 3/10: φ.** -/
+/-- **Chord of the decagon at 3/10: φ.** -/
 theorem chord_three_tenths (h : cos_pi_fifth) : 2 * Real.sin (3 * Real.pi / 10) = phi := by
   unfold cos_pi_fifth at h
   have h1 : Real.sin (3 * Real.pi / 10) = Real.cos (Real.pi / 5) := by
     rw [← Real.cos_pi_div_two_sub]; congr 1; ring
   rw [h1, h]; ring
 
-/-- **−log de la cuerda en 1/10 es log φ** (la parte de cosenos en s = 1). -/
+/-- **−log of the chord at 1/10 is log φ** (the cosine part at s = 1). -/
 theorem minus_log_chord (h : cos_pi_fifth) :
     -Real.log (2 * Real.sin (Real.pi / 10)) = Real.log phi := by
   rw [chord_tenth h, one_div, Real.log_inv, neg_neg]
 
-/-- **L(1, χ₅) = T/(π√5) = 2 log φ/√5,** con T = 2π log φ el área del toro
-    (rmk:pi-origin de las zetas impares). -/
+/-- **L(1, χ₅) = T/(π√5) = 2 log φ/√5,** with T = 2π log φ the area of the torus
+    (rmk:pi-origin of the odd zetas). -/
 theorem torus_area_identity :
     (2 * Real.pi * Real.log phi) / (Real.pi * Real.sqrt 5)
       = 2 * Real.log phi / Real.sqrt 5 := by
@@ -77871,10 +77871,10 @@ theorem torus_area_identity :
   ring
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §18  60 = 12·5 EN ζ_K(−1) = 1/30; EL PAR (−1, 2)                      (D3 §7–8)
+   §18  60 = 12·5 IN ζ_K(−1) = 1/30; THE PAIR (−1, 2)                      (D3 §7–8)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **El 5: B₂ en el pentágono con los signos de χ₅ da B_{2,χ₅} = 4/5.** -/
+/-- **The 5: B₂ on the pentagon with the signs of χ₅ gives B_{2,χ₅} = 4/5.** -/
 theorem B2_chi5_pentagon :
     5 * (B2 (1 / 5) - B2 (2 / 5) - B2 (3 / 5) + B2 (4 / 5)) = 4 / 5 := by
   norm_num [B2]
@@ -77886,10 +77886,10 @@ theorem zeta_k_neg_one :
     ∧ (1 / 30 : ℚ) = 2 / 60 := by
   constructor <;> norm_num [B2]
 
-/-- Radio de Apolonio. -/
+/-- Apollonian radius. -/
 def rA (s : ℝ) : ℝ := |s - 1| / |s|
 
-/-- **El par (−1, 2) tiene radios 2 y ½ = φ^{λ} y φ^{−λ}.** -/
+/-- **The pair (−1, 2) has radii 2 and ½ = φ^{λ} and φ^{−λ}.** -/
 theorem bernoulli_pair_radii_binary :
     rA (-1) = 2 ∧ rA 2 = 1 / 2
     ∧ rA (-1) = phi ^ lam ∧ rA 2 = phi ^ (-lam) := by
@@ -77898,11 +77898,11 @@ theorem bernoulli_pair_radii_binary :
   exact ⟨h1, h2, by rw [h1, phi_rpow_lam], by rw [h2, phi_rpow_neg_lam]⟩
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §19  LA ESTRUCTURA DE ARTIN DE ℤ[φ] EN EL CÍRCULO                        (D4 §1)
+   §19  THE ARTIN STRUCTURE OF ℤ[φ] ON THE CIRCLE                        (D4 §1)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- Menos dos veces el coseno de la dirección a/5: la traza del par
-    {a/5, −a/5} con signo.  φ = tr5 2 y σ(φ) = tr5 1. -/
+/-- Minus twice the cosine of the direction a/5: the signed trace of the pair
+    {a/5, −a/5}.  φ = tr5 2 and σ(φ) = tr5 1. -/
 def tr5 (a : ZMod 5) : ℝ := -2 * Real.cos (2 * Real.pi * (a.val : ℝ) / 5)
 
 theorem tr5_zero : tr5 0 = -2 := by
@@ -77938,9 +77938,9 @@ theorem tr5_four (h : cos_pi_fifth) : tr5 4 = 1 - phi := by
     Real.cos_add_two_pi, Real.cos_neg, cos_two_pi_fifth h]
   ring
 
-/-- **El Frobenius de Artin es el Frobenius del círculo.**  Para a = p mód 5,
-    ψ_p lleva la dirección 2/5 a 2a/5: da φ si p ≡ ±1 (χ₅ = +1), σ(φ) = 1 − φ
-    si p ≡ ±2 (χ₅ = −1), exacto también en p = 2; y −2 en p = 5. -/
+/-- **The Artin Frobenius is the Frobenius of the circle.**  For a = p mod 5,
+    ψ_p carries the direction 2/5 to 2a/5: it gives φ if p ≡ ±1 (χ₅ = +1), σ(φ) = 1 − φ
+    if p ≡ ±2 (χ₅ = −1), exact also at p = 2; and −2 at p = 5. -/
 theorem artin_is_circle_frobenius (h : cos_pi_fifth) :
     tr5 (1 * 2) = phi ∧ tr5 (4 * 2) = phi
     ∧ tr5 (2 * 2) = 1 - phi ∧ tr5 (3 * 2) = 1 - phi
@@ -77953,7 +77953,7 @@ theorem artin_is_circle_frobenius (h : cos_pi_fifth) :
   rw [e1, e4, e2, e3, e0]
   exact ⟨tr5_two h, tr5_three h, tr5_four h, tr5_one h, tr5_zero⟩
 
-/-- La misma afirmación en los pares de la reflexión (combinatoria pura). -/
+/-- The same statement on the pairs of the reflection (pure combinatorics). -/
 def pair_of (a : ZMod 5) : Finset (ZMod 5) := {a, -a}
 
 theorem artin_on_pentagon_pairs :
@@ -77961,8 +77961,8 @@ theorem artin_on_pentagon_pairs :
       (pair_of (p * 2) = pair_of 2 ↔ (p = 1 ∨ p = 4))
       ∧ (pair_of (p * 2) = pair_of 1 ↔ (p = 2 ∨ p = 3)) := by decide
 
-/-- φ y σ(φ) son las trazas con signo de los dos pares del pentágono, y el
-    par de φ lo fija la reflexión (χ₅ par). -/
+/-- φ and σ(φ) are the signed traces of the two pairs of the pentagon, and the
+    pair of φ is fixed by the reflection (χ₅ even). -/
 theorem phi_is_pair_trace (h : cos_pi_fifth) :
     tr5 2 = phi ∧ tr5 (-2) = phi ∧ tr5 1 = 1 - phi ∧ tr5 (-1) = 1 - phi := by
   have en2 : (-2 : ZMod 5) = 3 := by decide
@@ -77970,9 +77970,9 @@ theorem phi_is_pair_trace (h : cos_pi_fifth) :
   rw [en2, en1]
   exact ⟨tr5_two h, tr5_three h, tr5_one h, tr5_four h⟩
 
-/-- **En el anillo de grupo del círculo, x ↦ x^m preserva el ideal (x^N − 1)
-    para todo m.**  (Que ℤ[x]/(x^N − 1) sea un Λ-anillo con ψ_m(x) = x^m es [C];
-    aquí solo la divisibilidad.) -/
+/-- **In the group ring of the circle, x ↦ x^m preserves the ideal (x^N − 1)
+    for all m.**  (That ℤ[x]/(x^N − 1) is a Λ-ring with ψ_m(x) = x^m is [C];
+    here only the divisibility.) -/
 theorem group_ring_frobenius_descends (N m : ℕ) :
     ((Polynomial.X : Polynomial ℤ) ^ N - 1)
       ∣ Polynomial.expand ℤ m ((Polynomial.X : Polynomial ℤ) ^ N - 1) := by
@@ -77982,34 +77982,34 @@ theorem group_ring_frobenius_descends (N m : ℕ) :
   rwa [one_pow, ← pow_mul, mul_comm N m] at h
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §20  LA OBSTRUCCIÓN EN 5 ES Φ₅(1) = 5                                    (D4 §1.4)
+   §20  THE OBSTRUCTION AT 5 IS Φ₅(1) = 5                                    (D4 §1.4)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
 /-- φ⁵ = 5φ + 3. -/
 theorem phi_pow_five : phi ^ 5 = 5 * phi + 3 := by
   linear_combination (phi ^ 3 + phi ^ 2 + 2 * phi + 3) * phi_sq
 
-/-- **ψ₅ da −2, que es φ⁵ módulo 5:** φ⁵ − (−2) = 5(φ + 1). -/
+/-- **ψ₅ gives −2, which is φ⁵ modulo 5:** φ⁵ − (−2) = 5(φ + 1). -/
 theorem psi_five_value_mod_five : phi ^ 5 - (-2) = 5 * (phi + 1) := by
   linear_combination (phi ^ 3 + phi ^ 2 + 2 * phi + 3) * phi_sq
 
-/-- **Pero −2 no es conjugado de φ:** no es raíz de x² − x − 1; el defecto
-    es 5. -/
+/-- **But −2 is not a conjugate of φ:** it is not a root of x² − x − 1; the defect
+    is 5. -/
 theorem minus_two_not_root : ((-2 : ℤ) ^ 2 - (-2) - 1) = 5 := by norm_num
 
-/-- **Φ₅(1) = 5:** ψ₅ manda el polinomio ciclotómico a 5, que no está en el
-    ideal; módulo 5 sí (la fibra 𝔽₅[ε] del F1). -/
+/-- **Φ₅(1) = 5:** ψ₅ sends the cyclotomic polynomial to 5, which is not in the
+    ideal; modulo 5 it is (the fibre 𝔽₅[ε] of F1). -/
 theorem cyclotomic_five_at_one :
     (1 + Polynomial.X + Polynomial.X ^ 2 + Polynomial.X ^ 3
       + Polynomial.X ^ 4 : Polynomial ℤ).eval 1 = 5 := by
   norm_num
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §21  LOS TRES OCHOS                                                      (D4 §3)
+   §21  THE THREE EIGHTS                                                      (D4 §3)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **Tres grupos de orden 8, no isomorfos:** exponentes 2, 8 y 4.
-    (ℤ/2)³ de los canales; ℤ/8 del 2³ de 360; (ℤ/20)^× ≅ ℤ/2 × ℤ/4. -/
+/-- **Three groups of order 8, pairwise non-isomorphic:** exponents 2, 8 and 4.
+    (ℤ/2)³ of the channels; ℤ/8 of the 2³ of 360; (ℤ/20)^× ≅ ℤ/2 × ℤ/4. -/
 theorem three_eights_distinct :
     (Fintype.card (Fin 3 → ZMod 2) = 8 ∧ ∀ v : Fin 3 → ZMod 2, v + v = 0)
     ∧ (Fintype.card (ZMod 8) = 8 ∧ ∃ x : ZMod 8, x + x + x + x ≠ 0)
@@ -78018,14 +78018,14 @@ theorem three_eights_distinct :
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, ⟨1, by decide⟩⟩,
     ⟨by decide, by decide, by decide⟩⟩
 
-/-- Los tres bits de x (bit i = canal i), como vector de ℤ/2. -/
+/-- The three bits of x (bit i = channel i), as a vector over ℤ/2. -/
 def bits (x : ℕ) : Fin 3 → ZMod 2 := fun i => (((x / 2 ^ (i : ℕ)) % 2 : ℕ) : ZMod 2)
 
-/-- **(a) Los vértices del cubo son las cadenas de 3 bits; la
-    complementariedad de M12 es restar del Mersenne M₃ = 7 = 111, que es
-    sumar 1 en cada bit (sin acarreo); invertir el bit alto es sumar 4 con
-    acarreo, la media vuelta de ℤ/8.**  (Con `bits` en lugar de `Nat.xor`:
-    `Nat.xor` es recursión bien fundada y no reduce en `decide`.) -/
+/-- **(a) The vertices of the cube are the 3-bit strings; the
+    complementarity of M12 is subtraction from the Mersenne number M₃ = 7 = 111, which is
+    adding 1 in each bit (without carry); flipping the high bit is adding 4 with
+    carry, the half-turn of ℤ/8.**  (With `bits` instead of `Nat.xor`:
+    `Nat.xor` is well-founded recursion and does not reduce in `decide`.) -/
 theorem iota_is_minus_from_M3 :
     (∀ x : Fin 8, bits (7 - x.val) = fun i => bits x.val i + 1)
     ∧ (∀ x : Fin 8, bits ((x.val + 4) % 8)
@@ -78033,40 +78033,40 @@ theorem iota_is_minus_from_M3 :
     ∧ (∀ x y : Fin 8, bits x.val = bits y.val → x = y)
     ∧ 2 ^ 3 - 1 = 7 ∧ 7 + 1 = 2 ^ 3 := by decide
 
-/-- **(b) Las unidades módulo 60 sobre los cuadrados son (ℤ/2)³:** 16
-    unidades, cuadrados {1, 49}, exponente 2 en el cociente. -/
+/-- **(b) The units modulo 60 over the squares are (ℤ/2)³:** 16
+    units, squares {1, 49}, exponent 2 in the quotient. -/
 theorem units_sixty_mod_squares :
     (Finset.univ.filter (fun a : ZMod 60 => ∃ b, a * b = 1)).card = 16
     ∧ (∀ a : ZMod 60, (∃ b, a * b = 1) → (a ^ 2 = 1 ∨ a ^ 2 = 49))
     ∧ (7 : ZMod 60) ^ 2 = 49 := by decide
 
-/-- Módulo 20 el cociente es (ℤ/2)², el grupo de G: 8 unidades, cuadrados
+/-- Modulo 20 the quotient is (ℤ/2)², the group of G: 8 units, squares
     {1, 9}. -/
 theorem units_twenty_mod_squares :
     (Finset.univ.filter (fun a : ZMod 20 => ∃ b, a * b = 1)).card = 8
     ∧ (∀ a : ZMod 20, (∃ b, a * b = 1) → (a ^ 2 = 1 ∨ a ^ 2 = 9)) := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §22  TEOREMA DE SÍNTESIS
+   §22  SYNTHESIS THEOREM
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **Síntesis de la sesión.**  Con las entradas clásicas como hipótesis:
+/-- **Session synthesis.**  With the classical inputs as hypotheses:
 
-    (a) 60 es el pushout bicartesiano del tono (12) y las clases (20) sobre
-        los ejes oponentes (4), y el menor modo con pentágono;
-    (b) los Mersenne recorren el círculo duplicando: periodo 4 módulo 60 y
-        12 módulo 360;
-    (c) Euler traduce rotación en producto y Frobenius en potencia, y lleva
-        la media vuelta a −1;
-    (d) el Frobenius respeta la suma de M12, y solo ±1 son isometrías;
-    (e) el Frobenius baja la resolución por mcd;
-    (f) ζ(−1) es B₂ en la media vuelta, forzado por la fibra binaria, y
-        ζ(2) es la serie de cosenos en el origen;
-    (g) −1/12 es la característica de Euler del cuadrado de M12 y la
-        inclusión–exclusión de B₂ sobre él;
-    (h) la estructura de Artin de ℤ[φ] es el Frobenius del círculo sobre los
-        pares del pentágono, y en 5 falla por Φ₅(1) = 5;
-    (i) los tres ochos son distintos; la complementariedad es restar de M₃. -/
+    (a) 60 is the bicartesian pushout of the tone (12) and the classes (20) over
+        the opposing axes (4), and is the smallest mode with a pentagon;
+    (b) the Mersenne numbers run around the circle by doubling: period 4 modulo 60 and
+        12 modulo 360;
+    (c) Euler turns rotation into a product and Frobenius into a power, and carries
+        the half-turn to −1;
+    (d) the Frobenius respects the addition of M12, and only ±1 are isometries;
+    (e) the Frobenius lowers the resolution by gcd;
+    (f) ζ(−1) is B₂ at the half-turn, forced by the binary fibre, and
+        ζ(2) is the cosine series at the origin;
+    (g) −1/12 is the Euler characteristic of the square of M12 and the
+        inclusion–exclusion of B₂ over it;
+    (h) the Artin structure of ℤ[φ] is the Frobenius of the circle over the
+        pairs of the pentagon, and at 5 it fails because Φ₅(1) = 5;
+    (i) the three eights are distinct; complementarity is subtracting from M₃. -/
 theorem session_synthesis (hF : fourier_b2_input) (hZ : zeta_neg_one_input)
     (hC : cos_pi_fifth) :
     -- (a)
@@ -78111,20 +78111,20 @@ theorem session_synthesis (hF : fourier_b2_input) (hZ : zeta_neg_one_input)
 
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §23  CRECIMIENTO SIN DESFASE                                              (D5)
+   §23  GROWTH WITHOUT PHASE SHIFT                                          (D5)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **El Frobenius conjuga la rotación:** ψ_m ∘ R_c = R_{mc} ∘ ψ_m. -/
+/-- **The Frobenius conjugates the rotation:** ψ_m ∘ R_c = R_{mc} ∘ ψ_m. -/
 theorem frobenius_conjugates_rotation (N m : ℕ) (c k : ZMod N) :
     psi_mod N m (k + c) = psi_mod N m k + (m : ZMod N) * c := by
   unfold psi_mod; ring
 
-/-- **…sin sacarla del hexágono:** en ℤ/12 el sexto de vuelta es la clase 2,
-    y m·2 está en el hexágono para todo m. -/
+/-- **…without taking it out of the hexagon:** in ℤ/12 the sixth of a turn is the class 2,
+    and m·2 is in the hexagon for every m. -/
 theorem frobenius_keeps_hexagon :
     ∀ m : ZMod 12, m * 2 ∈ ({0, 2, 4, 6, 8, 10} : Finset (ZMod 12)) := by decide
 
-/-- **Los primos coprimos con 6 conservan la admisibilidad en todo nivel.** -/
+/-- **Primes coprime to 6 preserve admissibility at every level.** -/
 theorem psi_preserves_admissible (n m : ℕ) (h12 : 12 ∣ n) (hm : Nat.Coprime m 6) :
     12 ∣ n / Nat.gcd n m := by
   have h6 : Nat.Coprime (Nat.gcd n m) 6 :=
@@ -78136,13 +78136,13 @@ theorem psi_preserves_admissible (n m : ℕ) (h12 : 12 ∣ n) (hm : Nat.Coprime 
     Nat.Coprime.mul_dvd_of_dvd_of_dvd hg (Nat.gcd_dvd_left n m) h12
   exact Nat.dvd_div_of_mul_dvd hmul
 
-/-- El 3 la conserva solo con 36 ∣ n (el 2, con 24 ∣ n: `psi_two_admissible`). -/
+/-- 3 preserves it only with 36 ∣ n (2, with 24 ∣ n: `psi_two_admissible`). -/
 theorem psi_three_admissible (t : ℕ) : 12 ∣ t ↔ 36 ∣ 3 * t := by omega
 
 theorem psi_five_on_sixty_admissible : 12 ∣ 60 / Nat.gcd 60 5 := by decide
 
-/-- **La media vuelta está en toda frontera par** (y allí B₂ = ζ(−1),
-    `B2_half_turn`): ζ(−1) no deriva al refinar. -/
+/-- **The half-turn is in every even boundary** (and there B₂ = ζ(−1),
+    `B2_half_turn`): ζ(−1) does not drift on refining. -/
 theorem half_turn_in_even_levels (t : ℕ) (ht : 0 < t) :
     (1 / 2 : ℚ) ∈ Bnd (2 * t) := by
   simp only [Bnd, Finset.mem_image, Finset.mem_range]
@@ -78152,40 +78152,40 @@ theorem half_turn_in_even_levels (t : ℕ) (ht : 0 < t) :
   push_cast
   ring
 
-/-- **El binario se refina sin contradecir el nivel anterior:** la clase
-    módulo 300 determina la de módulo 60, y los periodos se dividen. -/
+/-- **The binary refines without contradicting the previous level:** the class
+    modulo 300 determines that modulo 60, and the periods divide. -/
 theorem mersenne_levels_compatible (k : ℕ) :
     (2 ^ k % 300) % 60 = 2 ^ k % 60 ∧ (4 ∣ 20 ∧ 20 ∣ 100) := by
   exact ⟨Nat.mod_mod_of_dvd _ (by norm_num), by decide, by decide⟩
 
-/-- **En el toro, la escala por φ (σ ↦ σ + 1) no mueve la coordenada radial.** -/
+/-- **On the torus, scaling by φ (σ ↦ σ + 1) does not move the radial coordinate.** -/
 theorem phi_scaling_preserves_fract (σ : ℝ) : Int.fract (σ + 1) = Int.fract σ :=
   Int.fract_add_one σ
 
-/-- **El Frobenius está bien definido en el círculo radial:** depende solo de
-    la parte fraccionaria. -/
+/-- **The Frobenius is well defined on the radial circle:** it depends only on
+    the fractional part. -/
 theorem frobenius_on_fract (p : ℕ) (σ : ℝ) :
     Int.fract ((p : ℝ) * (σ + 1)) = Int.fract ((p : ℝ) * σ) := by
   rw [mul_add, mul_one, Int.fract_add_natCast]
 
-/-- **La inversión de la torre es la complementariedad:**
-    fract(−σ) = 1 − fract(σ) (la identidad 1 − x = −x del círculo). -/
+/-- **The inversion of the tower is complementarity:**
+    fract(−σ) = 1 − fract(σ) (the identity 1 − x = −x of the circle). -/
 theorem inversion_is_complement (σ : ℝ) (h : Int.fract σ ≠ 0) :
     Int.fract (-σ) = 1 - Int.fract σ :=
   Int.fract_neg h
 
-/-- **El ½ radial es punto fijo de la inversión:** 2-torsión. -/
+/-- **The radial ½ is a fixed point of the inversion:** 2-torsion. -/
 theorem radial_half_fixed : Int.fract (-(1 / 2 : ℝ)) = Int.fract (1 / 2) := by
   have h : Int.fract (1 / 2 : ℝ) = 1 / 2 :=
     Int.fract_eq_self.mpr ⟨by norm_num, by norm_num⟩
   rw [Int.fract_neg (by rw [h]; norm_num), h]
   norm_num
 
-/-- Entrada: λ es irracional (es trascendente por Gelfond–Schneider; F1, CR). -/
+/-- Input: λ is irrational (it is transcendental by Gelfond–Schneider; F1, CR). -/
 def LambdaIrrational : Prop := Irrational lam
 
-/-- **El ½ binario no es torsión del toro:** su coordenada radial −λ no es
-    k/N para ningún nivel N. -/
+/-- **The binary ½ is not torsion of the torus:** its radial coordinate −λ is not
+    k/N for any level N. -/
 theorem binary_half_not_torsion (h : LambdaIrrational) (N : ℕ) (k : ℤ) :
     -lam ≠ (k : ℝ) / N := by
   intro heq
@@ -78195,11 +78195,11 @@ theorem binary_half_not_torsion (h : LambdaIrrational) (N : ℕ) (k : ℤ) :
   rw [neg_div]
   linarith
 
-/-- **Dónde entra Mersenne en la tríada:** el Frobenius en p lleva el radio ½
-    a (½)^p = 1/(M_p + 1). -/
+/-- **Where Mersenne enters the triad:** the Frobenius at p carries the radius ½
+    to (½)^p = 1/(M_p + 1). -/
 theorem triad_frobenius_radius (ζ : ℂ) (hζ : ‖ζ‖ = 1) (p : ℕ) :
     ‖((1 / 2 : ℂ) * ζ) ^ p‖ = (1 / 2 : ℝ) ^ p := by
-  -- riesgo: la norma del literal ½ en ℂ
+  -- risk: the norm of the literal ½ in ℂ
   rw [norm_pow, norm_mul, hζ, mul_one]
   norm_num
 
@@ -78209,15 +78209,15 @@ theorem half_pow_is_mersenne (p : ℕ) :
   push_cast
   rw [sub_add_cancel, one_div_pow]
 
-/-- …y el ángulo de la tríada lo mueve la clase de p módulo 3 (χ₋₃):
-    fijo si p ≡ 1, conjugado si p ≡ 2. -/
+/-- …and the angle of the triad is moved by the class of p modulo 3 (χ₋₃):
+    fixed if p ≡ 1, conjugate if p ≡ 2. -/
 theorem triad_frobenius_angle :
     ∀ k : ZMod 3, (1 : ZMod 3) * k = k ∧ (2 : ZMod 3) * k = -k := by decide
 
-/-- Candidata de §7 de D5: la luminosidad de un Mersenne. -/
+/-- Candidate from §7 of D5: the luminosity of a Mersenne. -/
 def mersenne_lightness (p : ℝ) : ℝ := Int.fract (sigma_idx p)
 
-/-- **Síntesis de D5.** -/
+/-- **Synthesis of D5.** -/
 theorem growth_without_drift (hL : LambdaIrrational) :
     (∀ (N m : ℕ) (c k : ZMod N),
         psi_mod N m (k + c) = psi_mod N m k + (m : ZMod N) * c)
@@ -78239,34 +78239,34 @@ theorem growth_without_drift (hL : LambdaIrrational) :
 
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §24  DE M12 AL F1: Ω̂ COMO ROTACIÓN DE LA CELDA; ANCLAJES                  (D6)
+   §24  FROM M12 TO F1: Ω̂ AS ROTATION OF THE CELL; ANCHORS                 (D6)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- Coordenada del plano de la celda (modo 1 de Fourier sobre ℤ/3):
-    z(v₀, v₁, v₂) = v₀ + ω v₁ + ω² v₂.  Se usa con ω³ = 1, 1 + ω + ω² = 0. -/
+/-- Coordinate of the plane of the cell (Fourier mode 1 over ℤ/3):
+    z(v₀, v₁, v₂) = v₀ + ω v₁ + ω² v₂.  Used with ω³ = 1, 1 + ω + ω² = 0. -/
 def zc (ω : ℂ) (a b c : ℝ) : ℂ := (a : ℂ) + ω * (b : ℂ) + ω ^ 2 * (c : ℂ)
 
-/-- Coordenada del eje (modo 0). -/
+/-- Coordinate of the axis (mode 0). -/
 def axis_coord (a b c : ℝ) : ℝ := (a + b + c) / 3
 
-/-- **La rotación de la celda (a, b, c) ↦ (c, a, b), `rot_120` de M12, es
-    multiplicar z por ω.** -/
+/-- **The rotation of the cell (a, b, c) ↦ (c, a, b), `rot_120` of M12, is
+    multiplication of z by ω.** -/
 theorem zc_rotation (ω : ℂ) (h3 : ω ^ 3 = 1) (a b c : ℝ) :
     zc ω c a b = ω * zc ω a b c := by
   unfold zc
   linear_combination (-(c : ℂ)) * h3
 
-/-- La rotación no mueve el eje. -/
+/-- The rotation does not move the axis. -/
 theorem axis_rotation (a b c : ℝ) : axis_coord c a b = axis_coord a b c := by
   unfold axis_coord; ring
 
-/-- **El eje es el núcleo de z.** -/
+/-- **The axis is the kernel of z.** -/
 theorem zc_axis_kernel (ω : ℂ) (h1 : 1 + ω + ω ^ 2 = 0) (t : ℝ) : zc ω t t t = 0 := by
   unfold zc
   linear_combination (t : ℂ) * h1
 
-/-- **La complementariedad v ↦ (1,1,1) − v es la media vuelta en el plano y
-    la complementariedad en el eje** (cf. `iota_decomposition` de M12). -/
+/-- **The complementarity v ↦ (1,1,1) − v is the half-turn in the plane and
+    the complementarity on the axis** (cf. `iota_decomposition` of M12). -/
 theorem zc_complement (ω : ℂ) (h1 : 1 + ω + ω ^ 2 = 0) (a b c : ℝ) :
     zc ω (1 - a) (1 - b) (1 - c) = -zc ω a b c
     ∧ axis_coord (1 - a) (1 - b) (1 - c) = 1 - axis_coord a b c := by
@@ -78276,8 +78276,8 @@ theorem zc_complement (ω : ℂ) (h1 : 1 + ω + ω ^ 2 = 0) (a b c : ℝ) :
     linear_combination h1
   · unfold axis_coord; ring
 
-/-- **El espejo que intercambia la segunda y la tercera dirección (`sigma_v2`
-    de M12) es conjugar z.** -/
+/-- **The mirror that swaps the second and third directions (`sigma_v2`
+    of M12) is conjugation of z.** -/
 theorem zc_mirror (ω : ℂ) (h3 : ω ^ 3 = 1) (hc : (starRingEnd ℂ) ω = ω ^ 2)
     (a b c : ℝ) :
     zc ω a c b = (starRingEnd ℂ) (zc ω a b c) := by
@@ -78285,8 +78285,8 @@ theorem zc_mirror (ω : ℂ) (h3 : ω ^ 3 = 1) (hc : (starRingEnd ℂ) ω = ω ^
   simp only [map_add, map_mul, map_pow, Complex.conj_ofReal, hc]
   linear_combination (-(c : ℂ) * ω) * h3
 
-/-- **La tríada de la celda está en el círculo unidad:** las tres direcciones
-    tienen z = 1, ω, ω². -/
+/-- **The cell triad lies on the unit circle:** the three directions
+    have z = 1, ω, ω². -/
 theorem triad_on_unit_circle (ω : ℂ) (hn : ‖ω‖ = 1) :
     zc ω 1 0 0 = 1 ∧ zc ω 0 1 0 = ω ∧ zc ω 0 0 1 = ω ^ 2
     ∧ ‖zc ω 1 0 0‖ = 1 ∧ ‖zc ω 0 1 0‖ = 1 ∧ ‖zc ω 0 0 1‖ = 1 := by
@@ -78294,8 +78294,8 @@ theorem triad_on_unit_circle (ω : ℂ) (hn : ‖ω‖ = 1) :
   · simp [zc, hn]
   · simp [zc, norm_pow, hn]
 
-/-- **El puente en el ángulo es ×½:** lleva la tríada {1, ω, ω²} a la del F1,
-    {½ζ₃^k}, y conmuta con la rotación y con el espejo (equivariante por S₃). -/
+/-- **The bridge in the angle is ×½:** it carries the triad {1, ω, ω²} to that of F1,
+    {½ζ₃^k}, and commutes with the rotation and with the mirror (S₃-equivariant). -/
 theorem bridge_half_equivariant (ω z : ℂ) :
     (1 / 2 : ℂ) * (ω * z) = ω * ((1 / 2 : ℂ) * z)
     ∧ (1 / 2 : ℂ) * (starRingEnd ℂ) z = (starRingEnd ℂ) ((1 / 2 : ℂ) * z)
@@ -78303,33 +78303,33 @@ theorem bridge_half_equivariant (ω z : ℂ) :
   refine ⟨by ring, ?_, by ring⟩
   simp [map_mul,   map_ofNat]
 
-/-- **El Frobenius sobre la tríada:** fija si p ≡ 1 (mód 3), y si p ≡ 2 da
-    ω², que es el conjugado de ω: el espejo de la celda (χ₋₃(p) = −1). -/
+/-- **The Frobenius on the triad:** it fixes it if p ≡ 1 (mod 3), and if p ≡ 2 it gives
+    ω², which is the conjugate of ω: the mirror of the cell (χ₋₃(p) = −1). -/
 theorem frobenius_on_triad (ω : ℂ) (h3 : ω ^ 3 = 1) (k : ℕ) :
     ω ^ (3 * k + 1) = ω ∧ ω ^ (3 * k + 2) = ω ^ 2 := by
   constructor <;> simp [pow_add, pow_mul, h3]
 
-/-- **Las potencias de Ω̂ = ½·diag(1, ω, ω²):** en el eje (½)^p = 1/(M_p + 1);
-    en el plano (½)^p por la rotación de p tercios. -/
+/-- **The powers of Ω̂ = ½·diag(1, ω, ω²):** on the axis (½)^p = 1/(M_p + 1);
+    in the plane (½)^p times the rotation by p thirds. -/
 theorem omega_hat_powers (ω : ℂ) (p : ℕ) :
     ((1 / 2 : ℂ) * ω ^ 0) ^ p = (1 / 2 : ℂ) ^ p
     ∧ ((1 / 2 : ℂ) * ω) ^ p = (1 / 2 : ℂ) ^ p * ω ^ p
     ∧ ((1 / 2 : ℂ) * ω ^ 2) ^ p = (1 / 2 : ℂ) ^ p * (ω ^ 2) ^ p := by
   refine ⟨by simp, mul_pow _ _ _, mul_pow _ _ _⟩
 
-/-- **Anclaje binario, lado aditivo:** 2^p nunca es un nivel admisible. -/
+/-- **Binary anchoring, additive side:** 2^p is never an admissible level. -/
 theorem two_pow_not_admissible (p : ℕ) : ¬ 12 ∣ 2 ^ p := by
   intro h
   have h3 : 3 ∣ 2 ^ p := dvd_trans (by norm_num) h
   have := Nat.Prime.dvd_of_dvd_pow Nat.prime_three h3
   norm_num at this
 
-/-- …ni es unidad módulo 20 (es par, p ≥ 1). -/
+/-- …nor is it a unit modulo 20 (it is even, p ≥ 1). -/
 theorem two_pow_even (p : ℕ) (hp : 1 ≤ p) : 2 ∣ 2 ^ p :=
   dvd_pow_self 2 (by omega)
 
-/-- **Anclaje binario, lado multiplicativo:** M_p = 2^p − 1 cae en 31 o 7
-    módulo 60, que son unidades. -/
+/-- **Binary anchoring, multiplicative side:** M_p = 2^p − 1 falls on 31 or 7
+    modulo 60, which are units. -/
 theorem mersenne_lands_in_units (k : ℕ) :
     (2 ^ (5 + 4 * k) - 1) % 60 = 31 ∧ (2 ^ (3 + 4 * k) - 1) % 60 = 7
     ∧ (31 : ZMod 60) * 31 = 1 ∧ (7 : ZMod 60) * 43 = 1 := by
@@ -78341,7 +78341,7 @@ theorem mersenne_lands_in_units (k : ℕ) :
   · generalize 2 ^ (3 + 4 * k) = X at h2 ⊢
     omega
 
-/-- **Síntesis de D6.** -/
+/-- **Synthesis of D6.** -/
 theorem m12_to_f1_bridge (ω : ℂ) (h3 : ω ^ 3 = 1) (h1 : 1 + ω + ω ^ 2 = 0)
     (hc : (starRingEnd ℂ) ω = ω ^ 2) :
     (∀ a b c : ℝ, zc ω c a b = ω * zc ω a b c)
@@ -78357,24 +78357,24 @@ theorem m12_to_f1_bridge (ω : ℂ) (h3 : ω ^ 3 = 1) (h1 : 1 + ω + ω ^ 2 = 0)
 
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §25  LA TORRE DE CELDAS, EL ACOPLAMIENTO ÁUREO, LOS DOS C₂                 (D7)
+   §25  THE TOWER OF CELLS, THE GOLDEN COUPLING, THE TWO C₂                    (D7)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- El E³ del F1: los puntos (x, y, φy). -/
+/-- The E³ of F1: the points (x, y, φy). -/
 def in_e3 (v : ℝ × ℝ × ℝ) : Prop := v.2.2 = phi * v.2.1
 
-/-- La rotación de la celda, (a, b, c) ↦ (c, a, b). -/
+/-- The rotation of the cell, (a, b, c) ↦ (c, a, b). -/
 def cell_rot (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (v.2.2, v.1, v.2.1)
 
-/-- **La realización (x, y, φy) de E³ no es estable si se permutan sus
-    coordenadas:** e₁ está y su imagen e₂ no.
-    LECTURA CORREGIDA.  Esto NO es una ruptura de S₃.  En esta realización el
-    F1 hace actuar las razones φ^k (`fold_back_is_cell_recursion`), no las
-    permutaciones de coordenadas; el S₃ del F1 actúa sobre las tres
-    direcciones propias de Ω̂, que es otra realización de la misma clase de
-    dimensión 3.  Cómo se relacionan φ y S₃ de verdad está en la §26:
-    conmutan en la cara global y en la arquimediana, y coinciden en el lugar
-    binario. -/
+/-- **The realization (x, y, φy) of E³ is not stable under permutation of its
+    coordinates:** e₁ is in it and its image e₂ is not.
+    CORRECTED READING.  This is NOT a breaking of S₃.  In this realization the
+    F1 acts through the ratios φ^k (`fold_back_is_cell_recursion`), not through
+    permutations of coordinates; the S₃ of the F1 acts on the three
+    eigendirections of Ω̂, which is another realization of the same dimension-3
+    class.  How φ and S₃ are truly related is in §26:
+    they commute on the global face and on the Archimedean one, and they coincide at the
+    binary place. -/
 theorem E3_not_rotation_invariant :
     in_e3 (1, 0, 0) ∧ ¬ in_e3 (cell_rot (1, 0, 0)) := by
   refine ⟨by simp [in_e3], ?_⟩
@@ -78383,7 +78383,7 @@ theorem E3_not_rotation_invariant :
   have : phi * 1 = 0 := by linarith
   linarith [phi_pos]
 
-/-- **E³ no contiene el eje:** solo el 0. -/
+/-- **E³ does not contain the axis:** only 0. -/
 theorem E3_meets_axis_only_at_zero (t : ℝ) (h : in_e3 (t, t, t)) : t = 0 := by
   simp only [in_e3] at h
   have h1 : (phi - 1) * t = 0 := by linarith
@@ -78391,26 +78391,26 @@ theorem E3_meets_axis_only_at_zero (t : ℝ) (h : in_e3 (t, t, t)) : t = 0 := by
   · linarith [one_lt_phi]
   · exact h2
 
-/-- **E³ no es perpendicular al eje:** su normal (0, −φ, 1) da 1 − φ ≠ 0. -/
+/-- **E³ is not perpendicular to the axis:** its normal (0, −φ, 1) gives 1 − φ ≠ 0. -/
 theorem E3_normal_not_axial : (0 : ℝ) + (-phi) + 1 ≠ 0 := by
   linarith [one_lt_phi]
 
-/-- **El pliegue es la recursión entre tres celdas:** φ(φy) = φy + y. -/
+/-- **The fold is the recursion among three cells:** φ(φy) = φy + y. -/
 theorem fold_back_is_cell_recursion (y : ℝ) : phi * (phi * y) = phi * y + y := by
   linear_combination y * phi_sq
 
-/-- Complementariedad de la celda a escala σ. -/
+/-- Complementarity of the cell at scale σ. -/
 def iota_scaled (σ : ℝ) (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (phi ^ σ - v.1, phi ^ σ - v.2.1, phi ^ σ - v.2.2)
 
-/-- Dilatación por φ (el paso de la torre). -/
+/-- Dilation by φ (the step of the tower). -/
 def dilate (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (phi * v.1, phi * v.2.1, phi * v.2.2)
 
-/-- **La dilatación conmuta con la rotación de la celda.** -/
+/-- **The dilation commutes with the rotation of the cell.** -/
 theorem dilate_comm_rot (v : ℝ × ℝ × ℝ) : dilate (cell_rot v) = cell_rot (dilate v) := by
   rfl
 
-/-- **La dilatación entrelaza las complementariedades:**
+/-- **The dilation intertwines the complementarities:**
     δ ∘ ι_σ = ι_{σ+1} ∘ δ. -/
 theorem dilate_intertwines_iota (σ : ℝ) (v : ℝ × ℝ × ℝ) :
     dilate (iota_scaled σ v) = iota_scaled (σ + 1) (dilate v) := by
@@ -78419,8 +78419,8 @@ theorem dilate_intertwines_iota (σ : ℝ) (v : ℝ × ℝ × ℝ) :
   simp only [dilate, iota_scaled, h, Prod.mk.injEq]
   refine ⟨by ring, by ring, by ring⟩
 
-/-- **La dilatación respeta la descomposición en eje y plano:** escala las dos
-    coordenadas de Fourier por φ. -/
+/-- **The dilation respects the decomposition into axis and plane:** it scales both
+    Fourier coordinates by φ. -/
 theorem dilate_respects_fourier (ω : ℂ) (a b c : ℝ) :
     zc ω (phi * a) (phi * b) (phi * c) = (phi : ℂ) * zc ω a b c
     ∧ axis_coord (phi * a) (phi * b) (phi * c) = phi * axis_coord a b c := by
@@ -78428,15 +78428,15 @@ theorem dilate_respects_fourier (ω : ℂ) (a b c : ℝ) :
   · unfold zc; push_cast; ring
   · unfold axis_coord; ring
 
-/-- **E³ es la gráfica del paso:** (x, y, φy) es (x, y, (δ v).y) con v = (x, y, 0)…
-    dicho sin vectores: la coordenada acoplada es la coordenada dilatada. -/
+/-- **E³ is the graph of the step:** (x, y, φy) is (x, y, (δ v).y) with v = (x, y, 0)…
+    said without vectors: the coupled coordinate is the dilated coordinate. -/
 theorem E3_is_graph_of_step (x y : ℝ) :
     in_e3 (x, y, (dilate (0, y, 0)).2.1) := by
   simp [in_e3, dilate]
 
-/-- **Los tres C₂ de las unidades módulo 20**, y cuál refleja qué:
-    9 refleja solo el pentágono (≡ 1 mód 4, ≡ −1 mód 5), 11 solo el cuadrado,
-    19 = −1 las dos partes; 9·11 = 19; ker G = cuadrados = {1, 9}. -/
+/-- **The three C₂ of the units modulo 20**, and which one reflects what:
+    9 reflects only the pentagon (≡ 1 mod 4, ≡ −1 mod 5), 11 only the square,
+    19 = −1 both parts; 9·11 = 19; ker G = squares = {1, 9}. -/
 theorem three_C2_mod_20 :
     (∀ a : ZMod 20, (a * a = 1) ↔ a ∈ ({1, 9, 11, 19} : Finset (ZMod 20)))
     ∧ ((9 : ZMod 4) = 1 ∧ (9 : ZMod 5) = -1)
@@ -78446,12 +78446,12 @@ theorem three_C2_mod_20 :
     ∧ (∀ a : ZMod 20, (∃ b, a * b = 1) → (a ^ 2 = 1 ∨ a ^ 2 = 9)) := by
   decide
 
-/-- **ker G fija φ:** la reflexión del pentágono (multiplicar por 9 ≡ −1 en
-    ℤ/5) deja fijos los dos pares de la reflexión. -/
+/-- **ker G fixes φ:** the reflection of the pentagon (multiplication by 9 ≡ −1 in
+    ℤ/5) leaves fixed the two pairs of the reflection. -/
 theorem ker_g_fixes_pentagon_pairs :
     ∀ a : ZMod 5, pair_of ((9 : ZMod 5) * a) = pair_of a := by decide
 
-/-- **Síntesis de D7.** -/
+/-- **Synthesis of D7.** -/
 theorem cell_tower_and_two_C2 :
     (in_e3 (1, 0, 0) ∧ ¬ in_e3 (cell_rot (1, 0, 0)))
     ∧ (∀ t : ℝ, in_e3 (t, t, t) → t = 0)
@@ -78466,26 +78466,26 @@ theorem cell_tower_and_two_C2 :
 
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §26  UN SOLO MARCO: φ Y LA CELDA EN SUS TRES CARAS              (D7 corregido)
+   §26  A SINGLE FRAME: φ AND THE CELL IN ITS THREE FACES              (D7 corrected)
 
-   La relación entre el número áureo y la simetría S₃ de la celda de M12 no
-   es una sola; depende del lugar donde se lea:
-     (A) cara global, nivel 60: ℚ(√−3) y ℚ(√5) son independientes; el espejo
-         de la tríada puede fijar φ (testigo 41); ninguna involución mueve φ;
-     (B) cara arquimediana (el operador): φ entra como escalar, el módulo
-         φ^{−λ} = ½ de Ω̂, y un escalar real conmuta con todo S₃ y con −1;
-     (C) cara binaria, el lugar 2: x² − x − 1 ≡ x² + x + 1 (mód 2), así que
-         ℤ[φ]/2 = ℤ[ω]/2 = 𝔽₄, y los vértices de la celda, {0,1}³ = 𝔽₂³, son
-         𝔽₂ × ℤ[φ]/2: el eje es el bit de paridad (qué tetraedro), la rotación
-         de la celda es multiplicar por φ, el espejo es el Frobenius (= la
-         conjugación φ ↦ φ̄) y la complementariedad cambia solo el bit del eje.
-   En (C) el paso de la torre y la rotación de la celda son el mismo
-   generador; en (B) son distintos y conmutan; en (A) son independientes.
+   The relation between the golden ratio and the S₃ symmetry of the M12 cell is
+   not a single one; it depends on where one reads it:
+     (A) global face, level 60: ℚ(√−3) and ℚ(√5) are independent; the mirror
+         of the triad can fix φ (witness 41); no involution moves φ;
+     (B) Archimedean face (the operator): φ enters as a scalar, the modulus
+         φ^{−λ} = ½ of Ω̂, and a real scalar commutes with all of S₃ and with −1;
+     (C) binary face, the place 2: x² − x − 1 ≡ x² + x + 1 (mod 2), so that
+         ℤ[φ]/2 = ℤ[ω]/2 = 𝔽₄, and the vertices of the cell, {0,1}³ = 𝔽₂³, are
+         𝔽₂ × ℤ[φ]/2: the axis is the parity bit (which tetrahedron), the rotation
+         of the cell is multiplication by φ, the mirror is the Frobenius (= the
+         conjugation φ ↦ φ̄) and complementarity changes only the axis bit.
+   In (C) the step of the tower and the rotation of the cell are the same
+   generator; in (B) they are distinct and commute; in (A) they are independent.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-! ### (C) La cara binaria -/
+/-! ### (C) The binary face -/
 
-/-- ℤ[φ]/2 y ℤ[ω]/2 como pares (a, b) = a + b·x sobre 𝔽₂. -/
+/-- ℤ[φ]/2 and ℤ[ω]/2 as pairs (a, b) = a + b·x over 𝔽₂. -/
 abbrev G2 := ZMod 2 × ZMod 2
 
 /-- Producto en ℤ[φ]/2, con φ² = φ + 1. -/
@@ -78494,58 +78494,58 @@ def gmul (x y : G2) : G2 := (x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1 + x.2 
 /-- Producto en ℤ[ω]/2, con ω² = −1 − ω. -/
 def emul (x y : G2) : G2 := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1 - x.2 * y.2)
 
-/-- La unidad (1, 0).  (No se usa `1 : G2`, que en un producto es (1, 1).) -/
+/-- The unit (1, 0).  (We do not use `1 : G2`, which in a product is (1, 1).) -/
 def one2 : G2 := (1, 0)
 
-/-- φ módulo 2. -/
+/-- φ modulo 2. -/
 def phi2 : G2 := (0, 1)
 
-/-- La conjugación de Galois módulo 2: a + bφ ↦ a + b(1 − φ) = (a + b) − bφ. -/
+/-- The Galois conjugation modulo 2: a + bφ ↦ a + b(1 − φ) = (a + b) − bφ. -/
 def gconj (x : G2) : G2 := (x.1 + x.2, -x.2)
 
-/-- **El polinomio áureo y el ciclotómico Φ₃ difieren en 2(x + 1).** -/
+/-- **The golden polynomial and the cyclotomic Φ₃ differ by 2(x + 1).** -/
 theorem golden_poly_eq_cyclotomic_three_mod_two (x : ℤ) :
     x ^ 2 - x - 1 = (x ^ 2 + x + 1) - 2 * (x + 1) := by ring
 
-/-- **Por eso ℤ[φ]/2 y ℤ[ω]/2 tienen la misma tabla de multiplicar.** -/
+/-- **Hence ℤ[φ]/2 and ℤ[ω]/2 have the same multiplication table.** -/
 theorem golden_eq_eisenstein_mod_two : ∀ x y : G2, gmul x y = emul x y := by decide
 
-/-- **Los discriminantes 5 y −3 son congruentes módulo 8**, y −15 ≡ 1
-    (mód 16): el 2 es inerte en los dos cuerpos y sus completados en 2
-    coinciden, ℚ₂(√5) = ℚ₂(√−3) (en el F1: `minus_fifteen_is_a_two_adic_square`,
-    `polar_at_two`, [P*] del corpus; aquí solo la congruencia). -/
+/-- **The discriminants 5 and −3 are congruent modulo 8**, and −15 ≡ 1
+    (mod 16): 2 is inert in both fields and their completions at 2
+    coincide, ℚ₂(√5) = ℚ₂(√−3) (in F1: `minus_fifteen_is_a_two_adic_square`,
+    `polar_at_two`, [P*] of the corpus; here only the congruence). -/
 theorem discriminants_mod_eight : (5 : ZMod 8) = -3 ∧ (-15 : ZMod 16) = 1 := by decide
 
-/-- **φ módulo 2 tiene orden 3 y cumple la relación de la tríada**
-    1 + φ + φ² = 0, la misma que 1 + ω + ω² = 0 (`zc_axis_kernel`). -/
+/-- **φ modulo 2 has order 3 and satisfies the relation of the triad**
+    1 + φ + φ² = 0, the same as 1 + ω + ω² = 0 (`zc_axis_kernel`). -/
 theorem phi2_is_a_cube_root :
     gmul phi2 phi2 = phi2 + one2
     ∧ gmul (gmul phi2 phi2) phi2 = one2
     ∧ phi2 ≠ one2 ∧ gmul phi2 phi2 ≠ one2
     ∧ one2 + phi2 + gmul phi2 phi2 = 0 := by decide
 
-/-- **El Frobenius de 2 (elevar al cuadrado) es aditivo y es la conjugación
-    de Galois.** -/
+/-- **The Frobenius of 2 (squaring) is additive and is the Galois
+    conjugation.** -/
 theorem frobenius_two_is_conjugation :
     (∀ x : G2, gmul x x = gconj x)
     ∧ (∀ x y : G2, gmul (x + y) (x + y) = gmul x x + gmul y y) := by decide
 
-/-- Los vértices de la celda de M12 como 𝔽₂³. -/
+/-- The vertices of the M12 cell as 𝔽₂³. -/
 abbrev Cell2 := ZMod 2 × ZMod 2 × ZMod 2
 
-/-- Fourier módulo 2: (paridad, v₀ + v₁φ + v₂φ²).  Es la versión binaria de
-    (`axis_coord`, `zc`) de la §24. -/
+/-- Fourier modulo 2: (parity, v₀ + v₁φ + v₂φ²).  It is the binary version of
+    (`axis_coord`, `zc`) of §24. -/
 def four2 (v : Cell2) : ZMod 2 × G2 :=
   (v.1 + v.2.1 + v.2.2,
    (v.1, 0) + gmul (v.2.1, 0) phi2 + gmul (v.2.2, 0) (gmul phi2 phi2))
 
-/-- Rotación, espejo y complementariedad de la celda sobre 𝔽₂³ (las mismas
-    fórmulas que `cell_rot`, `sigma_v2` y v ↦ (1,1,1) − v). -/
+/-- Rotation, mirror and complementarity of the cell over 𝔽₂³ (the same
+    formulas as `cell_rot`, `sigma_v2` and v ↦ (1,1,1) − v). -/
 def rot2 (v : Cell2) : Cell2 := (v.2.2, v.1, v.2.1)
 def mir2 (v : Cell2) : Cell2 := (v.1, v.2.2, v.2.1)
 def comp2 (v : Cell2) : Cell2 := (v.1 + 1, v.2.1 + 1, v.2.2 + 1)
 
-/-- **Los vértices de la celda son 𝔽₂ × ℤ[φ]/2:** `four2` es biyectiva. -/
+/-- **The vertices of the cell are 𝔽₂ × ℤ[φ]/2:** `four2` is bijective. -/
 theorem four2_injective : ∀ v w : Cell2, four2 v = four2 w → v = w := by decide
 
 theorem four2_surjective : ∀ y : ZMod 2 × G2, ∃ v : Cell2, four2 v = y := by decide
@@ -78553,10 +78553,10 @@ theorem four2_surjective : ∀ y : ZMod 2 × G2, ∃ v : Cell2, four2 v = y := b
 theorem four2_bijective : Function.Bijective four2 :=
   ⟨fun v w h => four2_injective v w h, four2_surjective⟩
 
-/-- **En esas coordenadas:** la rotación de la celda es multiplicar por φ; el
-    espejo es el Frobenius de 2 (la conjugación); la complementariedad solo
-    cambia el bit del eje; el eje (1,1,1) es (1, 0); y las tres direcciones
-    son 1, φ, φ². -/
+/-- **In these coordinates:** the rotation of the cell is multiplication by φ; the
+    mirror is the Frobenius of 2 (the conjugation); complementarity only
+    changes the axis bit; the axis (1,1,1) is (1, 0); and the three directions
+    are 1, φ, φ². -/
 theorem cell_is_golden_ring_mod_two :
     (∀ v : Cell2, four2 (rot2 v) = ((four2 v).1, gmul phi2 (four2 v).2))
     ∧ (∀ v : Cell2, four2 (mir2 v) = ((four2 v).1, gconj (four2 v).2))
@@ -78566,15 +78566,15 @@ theorem cell_is_golden_ring_mod_two :
     ∧ four2 ((0, 1, 0) : Cell2) = (1, phi2)
     ∧ four2 ((0, 0, 1) : Cell2) = (1, gmul phi2 phi2) := by decide
 
-/-- Los vértices de peso par: un tetraedro de la estrella de M12. -/
+/-- The vertices of even weight: a tetrahedron of the M12 star. -/
 def T1 : Finset Cell2 := Finset.univ.filter (fun v : Cell2 => v.1 + v.2.1 + v.2.2 = 0)
 
-/-- **El tetraedro par es un grupo de Klein, el otro tetraedro es su
-    complemento, y `four2` los separa por el bit del eje.**  Dos vértices
-    distintos de T1 difieren en un vector de peso 2 (suma cero y no nulo):
-    son las aristas del tetraedro inscrito.  Los tres vértices no nulos de T1
-    van a 1, φ, φ²; φ los recorre en ciclo y la conjugación fija 1 e
-    intercambia φ y φ²: el S₃ de la celda es ⟨×φ, Frobenius de 2⟩. -/
+/-- **The even tetrahedron is a Klein group, the other tetrahedron is its
+    complement, and `four2` separates them by the axis bit.**  Two distinct
+    vertices of T1 differ by a vector of weight 2 (zero sum and nonzero):
+    these are the edges of the inscribed tetrahedron.  The three nonzero vertices of T1
+    go to 1, φ, φ²; φ runs through them in a cycle and the conjugation fixes 1 and
+    swaps φ and φ²: the S₃ of the cell is ⟨×φ, Frobenius of 2⟩. -/
 theorem tetrahedra_are_klein_and_coset :
     T1.card = 4
     ∧ (∀ v ∈ T1, ∀ w ∈ T1, v + w ∈ T1)
@@ -78591,11 +78591,11 @@ theorem tetrahedra_are_klein_and_coset :
         ∧ gconj (gmul phi2 phi2) = phi2) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
-/-! ### (A) La cara global: nivel 60 -/
+/-! ### (A) The global face: level 60 -/
 
-/-- Los tres caracteres de las tres retículas, leídos en ℤ/60.  Son los primitivos de
-    conductor 4, 3 y 5: valen 0 solo donde el residuo no es unidad módulo su conductor
-    (no fuera de las unidades módulo 60), y por eso χ₋₃(2) = χ₅(2) = −1. -/
+/-- The three characters of the three lattices, read in ℤ/60.  They are the primitive ones of
+    conductor 4, 3 and 5: they take the value 0 only where the residue is not a unit modulo its conductor
+    (not outside the units modulo 60), and hence χ₋₃(2) = χ₅(2) = −1. -/
 def chi_gauss (a : ZMod 60) : ℤ :=
   if a.val % 4 = 1 then 1 else if a.val % 4 = 3 then -1 else 0
 def chi_eis (a : ZMod 60) : ℤ :=
@@ -78604,9 +78604,9 @@ def chi_gold (a : ZMod 60) : ℤ :=
   if a.val % 5 = 1 ∨ a.val % 5 = 4 then 1
   else if a.val % 5 = 2 ∨ a.val % 5 = 3 then -1 else 0
 
-/-- **Las ocho combinaciones de signos (χ₋₄, χ₋₃, χ₅) aparecen**, cada una con
-    un testigo que es unidad módulo 60: los tres caracteres son
-    independientes.  En particular 41 da (+, −, +). -/
+/-- **All eight sign combinations (χ₋₄, χ₋₃, χ₅) occur**, each with
+    a witness that is a unit modulo 60: the three characters are
+    independent.  In particular 41 gives (+, −, +). -/
 theorem eight_sign_patterns :
     ((1 : ZMod 60) * 1 = 1 ∧ chi_gauss 1 = 1 ∧ chi_eis 1 = 1 ∧ chi_gold 1 = 1)
     ∧ ((13 : ZMod 60) * 37 = 1 ∧ chi_gauss 13 = 1 ∧ chi_eis 13 = 1 ∧ chi_gold 13 = -1)
@@ -78618,31 +78618,31 @@ theorem eight_sign_patterns :
     ∧ ((23 : ZMod 60) * 47 = 1 ∧ chi_gauss 23 = -1 ∧ chi_eis 23 = -1 ∧ chi_gold 23 = -1) := by
   decide
 
-/-- **41 es el espejo puro de la tríada en el círculo de 60:** es una
-    involución, fija el cuarto de vuelta (exponente 15, el i de Gauss) y el
-    generador del pentágono (exponente 12, así que fija φ), e intercambia los
-    dos exponentes de la tríada, 20 y 40. -/
+/-- **41 is the pure mirror of the triad in the circle of 60:** it is an
+    involution, it fixes the quarter turn (exponent 15, the Gaussian i) and the
+    generator of the pentagon (exponent 12, so it fixes φ), and it swaps the
+    two exponents of the triad, 20 and 40. -/
 theorem forty_one_is_the_pure_triad_mirror :
     (41 : ZMod 60) * 41 = 1
     ∧ (41 : ZMod 60) * 15 = 15 ∧ (41 : ZMod 60) * 12 = 12
     ∧ (41 : ZMod 60) * 20 = 40 ∧ (41 : ZMod 60) * 40 = 20 := by decide
 
-/-- **Ninguna involución del círculo de 60 mueve φ:** si a² = 1 entonces
-    χ₅(a) = +1.  Conjugar φ exige a ≡ ±2 (mód 5), de orden 4 en el
-    pentágono. -/
+/-- **No involution of the circle of 60 moves φ:** if a² = 1 then
+    χ₅(a) = +1.  Conjugating φ requires a ≡ ±2 (mod 5), of order 4 in the
+    pentagon. -/
 theorem involutions_fix_phi : ∀ a : ZMod 60, a * a = 1 → chi_gold a = 1 := by decide
 
-/-- **En el primo 2 las dos caras se encuentran:** χ₋₃(2) = χ₅(2) = −1 (el 2
-    es inerte en los dos, con el mismo cuerpo residual 𝔽₄) y χ₋₄ se anula (el
-    2 ramifica en Gauss: es el vértice 4 = mcd(12, 20) del pushout). -/
+/-- **At the prime 2 the two faces meet:** χ₋₃(2) = χ₅(2) = −1 (2
+    is inert in both, with the same residue field 𝔽₄) and χ₋₄ vanishes (2
+    ramifies in the Gaussian field: it is the vertex 4 = gcd(12, 20) of the pushout). -/
 theorem at_two_the_faces_meet :
     chi_eis 2 = -1 ∧ chi_gold 2 = -1 ∧ chi_gauss 2 = 0 := by decide
 
-/-! ### (B) La cara arquimediana -/
+/-! ### (B) The Archimedean face -/
 
-/-- **Un escalar real conmuta con toda la simetría de la tríada:** con la
-    rotación (×ω), con el espejo (conjugar) y con la media vuelta (−1).  Con
-    r = φ^{−λ} = ½ es el puente de la §24; con r = φ^σ es la torre de la §25. -/
+/-- **A real scalar commutes with every symmetry of the triad:** with the
+    rotation (×ω), with the mirror (conjugation) and with the half-turn (−1).  With
+    r = φ^{−λ} = ½ it is the bridge of §24; with r = φ^σ it is the tower of §25. -/
 theorem real_scalar_commutes_with_cell (r : ℝ) (ω z : ℂ) :
     (r : ℂ) * (ω * z) = ω * ((r : ℂ) * z)
     ∧ (r : ℂ) * (starRingEnd ℂ) z = (starRingEnd ℂ) ((r : ℂ) * z)
@@ -78652,14 +78652,14 @@ theorem real_scalar_commutes_with_cell (r : ℝ) (ω z : ℂ) :
 
 /-! ### Synthesis -/
 
-/-- **Un solo marco.**  φ y el S₃ de la celda:
-    (A) son independientes en el nivel 60, y el espejo puro de la tríada (41)
-        fija φ, como toda involución;
-    (B) conmutan en la cara arquimediana, donde φ es escalar (la torre) y el
-        módulo de Ω̂;
-    (C) coinciden en el lugar 2: la celda es 𝔽₂ × ℤ[φ]/2, la rotación es ×φ,
-        el espejo es la conjugación de φ, la complementariedad es el bit del
-        eje, y el pliegue φ² = φ + 1 es la relación de la tríada
+/-- **A single frame.**  φ and the S₃ of the cell:
+    (A) are independent at level 60, and the pure mirror of the triad (41)
+        fixes φ, like every involution;
+    (B) commute on the Archimedean face, where φ is a scalar (the tower) and the
+        modulus of Ω̂;
+    (C) coincide at place 2: the cell is 𝔽₂ × ℤ[φ]/2, the rotation is ×φ,
+        the mirror is the conjugation of φ, the complementarity is the bit of the
+        axis, and the fold φ² = φ + 1 is the relation of the triad
         1 + φ + φ² = 0. -/
 theorem one_framework_three_faces (ω : ℂ) (h3 : ω ^ 3 = 1) (h1 : 1 + ω + ω ^ 2 = 0) :
     -- (A)
@@ -78695,16 +78695,16 @@ theorem one_framework_three_faces (ω : ℂ) (h3 : ω ^ 3 = 1) (h1 : 1 + ω + ω
    fold_back_is_cell_recursion⟩
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §27  ENTRADAS DESCARGADAS (integración en F1Paper)
+   §27  DISCHARGED INPUTS (integration into F1Paper)
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- `cos_pi_fifth`: cos(π/5) = φ/2, desde `Real.cos_pi_div_five` de Mathlib. -/
+/-- `cos_pi_fifth`: cos(π/5) = φ/2, from Mathlib's `Real.cos_pi_div_five`. -/
 theorem cos_pi_fifth_holds : cos_pi_fifth := by
   unfold cos_pi_fifth phi
   rw [Real.cos_pi_div_five]
   ring
 
-/-- `zeta_neg_one_input`: ζ(−1) = −1/12, desde `riemannZeta_neg_nat_eq_bernoulli`. -/
+/-- `zeta_neg_one_input`: ζ(−1) = −1/12, from `riemannZeta_neg_nat_eq_bernoulli`. -/
 theorem zeta_neg_one_holds : zeta_neg_one_input := by
   unfold zeta_neg_one_input
   have h := riemannZeta_neg_nat_eq_bernoulli 1
@@ -78714,7 +78714,7 @@ theorem zeta_neg_one_holds : zeta_neg_one_input := by
   rw [h]
   norm_num [hb]
 
-/-- ζ(−1) en el círculo, sin hipótesis. -/
+/-- ζ(−1) on the circle, with no hypothesis. -/
 theorem zeta_neg_one_on_circle' :
     riemannZeta (-1) = ((B2 (1 / 2) : ℚ) : ℂ)
     ∧ riemannZeta (-1) = ((-(B2 0) / 2 : ℚ) : ℂ) :=
@@ -78733,14 +78733,14 @@ theorem phi_pow_fib (n : ℕ) :
       _ = (Nat.fib (k + 2) : ℝ) * phi + (Nat.fib (k + 1) : ℝ) := by
           rw [hf]; linear_combination (Nat.fib (k + 1) : ℝ) * phi_sq
 
-/-- φ es irracional. -/
+/-- φ is irrational. -/
 theorem phi_irrational : Irrational phi := by
   unfold phi
   exact Real.goldenRatio_irrational
 
-/-- **λ = log_φ 2 es irracional, sin Gelfond–Schneider:** si λ = a/b, entonces
-    φ^a = 2^b; pero φ^a = F_a·φ + F_{a−1} con F_a ≠ 0, que es irracional.
-    Descarga la entrada `LambdaIrrational` (la trascendencia sigue siendo [C]). -/
+/-- **λ = log_φ 2 is irrational, without Gelfond–Schneider:** if λ = a/b, then
+    φ^a = 2^b; but φ^a = F_a·φ + F_{a−1} with F_a ≠ 0, which is irrational.
+    It discharges the input `LambdaIrrational` (transcendence remains [C]). -/
 theorem lambda_irrational : LambdaIrrational := by
   unfold LambdaIrrational
   rintro ⟨q, hq⟩
@@ -78766,7 +78766,7 @@ theorem lambda_irrational : LambdaIrrational := by
     rw [div_eq_iff hF]
     first | linarith [key2]⟩
 
-/-- El crecimiento sin desfase (§23), sin hipótesis. -/
+/-- Growth without phase shift (§23), with no hypothesis. -/
 theorem growth_without_drift' :
     (∀ (N m : ℕ) (c k : ZMod N),
         psi_mod N m (k + c) = psi_mod N m k + (m : ZMod N) * c)
@@ -78783,11 +78783,11 @@ theorem growth_without_drift' :
     ∧ (∀ p : ℕ, (1 / 2 : ℝ) ^ p = 1 / (((2 ^ p - 1 : ℕ) : ℝ) + 1)) :=
   growth_without_drift lambda_irrational
 
-/-- El ½ binario no es torsión, sin hipótesis. -/
+/-- The binary ½ is not torsion, with no hypothesis. -/
 theorem binary_half_not_torsion' (N : ℕ) (k : ℤ) : -lam ≠ (k : ℝ) / N :=
   binary_half_not_torsion lambda_irrational N k
 
-/-- La estructura de Artin en el círculo, sin hipótesis. -/
+/-- The Artin structure on the circle, with no hypothesis. -/
 theorem artin_is_circle_frobenius' :
     tr5 (1 * 2) = phi ∧ tr5 (4 * 2) = phi
     ∧ tr5 (2 * 2) = 1 - phi ∧ tr5 (3 * 2) = 1 - phi
@@ -78796,44 +78796,44 @@ theorem artin_is_circle_frobenius' :
 
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §28  ISOMETRÍAS DEL FROBENIUS Y CIERRES DEL EMPALME
-   (integración del 16 de octubre: TM1–TM3 y EM5 de la ontología).  [P*]
-   · ψ_p conserva el círculo; una raíz de la unidad tiene norma 1 en todo
-     cuerpo normado (ℂ y ℚ_p a la vez).
-   · ψ_p con p coprimo con N es biyectivo y conserva Σ|f|² (reindexar una
-     suma por una biyección).
-   · M7 lleva la distancia cromática a la del círculo de quintas, y la de
-     cuartas coincide con la de quintas.  La transposición x ↦ x + c y la
-     inversión x ↦ −x son isometrías; entre las multiplicaciones, solo ±1
-     (`units_isometric_twelve`).  ψ₇ es una involución (7² = 1 en ℤ/12).
-   · En ℤ/5, multiplicar por u es isometría ⇔ fija el par de φ.
-   · En ℤ/60, entre las unidades, fijar φ ⇔ ser involución.
-   · φ^{n+1} nunca es racional; log_φ r es irracional para todo racional
-     positivo r ≠ 1 (generaliza `lambda_irrational`); multiplicar por una
-     magnitud x es trasladar log_φ por log_φ x.
+   §28  FROBENIUS ISOMETRIES AND CLOSURES OF THE SPLICE
+   (integration of 16 October: TM1–TM3 and EM5 of the ontology).  [P*]
+   · ψ_p preserves the circle; a root of unity has norm 1 in every normed
+     field (ℂ and ℚ_p at once).
+   · ψ_p with p coprime to N is bijective and preserves Σ|f|² (reindexing a
+     sum by a bijection).
+   · M7 carries the chromatic distance to that of the circle of fifths, and that of
+     fourths coincides with that of fifths.  The transposition x ↦ x + c and the
+     inversion x ↦ −x are isometries; among the multiplications, only ±1
+     (`units_isometric_twelve`).  ψ₇ is an involution (7² = 1 in ℤ/12).
+   · In ℤ/5, multiplying by u is an isometry ⇔ it fixes the pair of φ.
+   · In ℤ/60, among the units, fixing φ ⇔ being an involution.
+   · φ^{n+1} is never rational; log_φ r is irrational for every positive
+     rational r ≠ 1 (generalizes `lambda_irrational`); multiplying by a
+     magnitude x is translating log_φ by log_φ x.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **El mapa de Euler cae en el círculo.** -/
+/-- **The Euler map falls on the circle.** -/
 theorem euler_map_norm (N : ℕ) (k : ℤ) : ‖euler_map N k‖ = 1 := by
   unfold euler_map
   rw [show 2 * (Real.pi : ℂ) * Complex.I * (k : ℂ) / (N : ℂ)
       = ((2 * Real.pi * k / N : ℝ) : ℂ) * Complex.I by push_cast; ring]
   exact Complex.norm_exp_ofReal_mul_I _
 
-/-- **ψ_p conserva el círculo**, en sus dos lecturas (×p en el exponente y
-    potencia p-ésima de la raíz). -/
+/-- **ψ_p preserves the circle**, in its two readings (×p in the exponent and
+    p-th power of the root). -/
 theorem psi_preserves_circle (N p : ℕ) (k : ℤ) :
     ‖euler_map N ((p : ℤ) * k)‖ = 1 ∧ ‖euler_map N k ^ p‖ = 1 :=
   ⟨euler_map_norm N _, by rw [norm_pow, euler_map_norm, one_pow]⟩
 
-/-- **Una raíz de la unidad tiene norma 1 en todo cuerpo normado:** en ℂ y en
-    ℚ_p a la vez (el «en todos los primos» del texto). -/
+/-- **A root of unity has norm 1 in every normed field:** in ℂ and in
+    ℚ_p at once (the «at all primes» of the text). -/
 theorem root_of_unity_norm_one {K : Type*} [NormedDivisionRing K]
     (μ : K) (N : ℕ) (hN : 0 < N) (h : μ ^ N = 1) : ‖μ‖ = 1 := by
   have h1 : ‖μ‖ ^ N = 1 := by rw [← norm_pow, h, norm_one]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg μ) hN.ne').mp h1
 
-/-- **ψ_p con p coprimo con N es una biyección de ℤ/N.** -/
+/-- **ψ_p with p coprime to N is a bijection of ℤ/N.** -/
 theorem psi_mod_bijective (N p : ℕ) (hp : Nat.Coprime p N) :
     Function.Bijective (psi_mod N p) := by
   have h : psi_mod N p = ⇑(Units.mulLeft (ZMod.unitOfCoprime p hp)) := by
@@ -78842,47 +78842,47 @@ theorem psi_mod_bijective (N p : ℕ) (hp : Nat.Coprime p N) :
   rw [h]
   exact (Units.mulLeft _).bijective
 
-/-- **ψ_p conserva la energía de una función de clase:** Σ|f∘ψ_p|² = Σ|f|².
-    Es reindexar la suma por una biyección; no es el Parseval de las tablas
-    de caracteres. -/
+/-- **ψ_p preserves the energy of a class function:** Σ|f∘ψ_p|² = Σ|f|².
+    It is reindexing the sum by a bijection; it is not the Parseval of the
+    character tables. -/
 theorem psi_preserves_energy (N p : ℕ) [NeZero N] (hp : Nat.Coprime p N)
     (f : ZMod N → ℂ) :
     ∑ a, ‖f (psi_mod N p a)‖ ^ 2 = ∑ a, ‖f a‖ ^ 2 :=
   (psi_mod_bijective N p hp).sum_comp (fun a => ‖f a‖ ^ 2)
 
-/-- La distancia en el círculo de quintas: la posición de x en ese círculo es
-    7⁻¹·x = 7·x (7² = 1 en ℤ/12). -/
+/-- The distance on the circle of fifths: the position of x on that circle is
+    7⁻¹·x = 7·x (7² = 1 in ℤ/12). -/
 def d_fifths (j k : ZMod 12) : ℕ := d_idx (7 * j) (7 * k)
 
-/-- **M7 lleva la distancia cromática a la del círculo de quintas.** -/
+/-- **M7 carries the chromatic distance to that of the circle of fifths.** -/
 theorem M7_chromatic_to_fifths (j k : ZMod 12) :
     d_fifths (psi_mod 12 7 j) (psi_mod 12 7 k) = d_idx j k := by
   revert j k; decide
 
-/-- **La distancia de cuartas es la de quintas** (5 = −7 en ℤ/12). -/
+/-- **The distance of fourths is that of fifths** (5 = −7 in ℤ/12). -/
 theorem fourths_eq_fifths (j k : ZMod 12) :
     d_idx (5 * j) (5 * k) = d_fifths j k := by
   revert j k; decide
 
-/-- **ψ₇ es una involución:** apilar quintas es k ↦ k + 7n, no iterar ψ₇. -/
+/-- **ψ₇ is an involution:** stacking fifths is k ↦ k + 7n, not iterating ψ₇. -/
 theorem psi_seven_involution : ((7 : ZMod 12) * 7 = 1) := by decide
 
-/-- **En el pentágono, la isometría es φ:** multiplicar por u ≠ 0 en ℤ/5
-    conserva la distancia del círculo si y solo si fija el par de φ. -/
+/-- **On the pentagon, the isometry is φ:** multiplying by u ≠ 0 in ℤ/5
+    preserves the distance of the circle if and only if it fixes the pair of φ. -/
 theorem pentagon_isometry_iff_fixes_phi :
     ∀ u : ZMod 5, u ≠ 0 →
       ((∀ j k : ZMod 5, d_idx (u * j) (u * k) = d_idx j k)
         ↔ pair_of (u * 2) = pair_of 2) := by
   decide
 
-/-- **En el nivel 60, fijar φ es ser involución:** entre las unidades de ℤ/60,
-    χ₅(a) = 1 si y solo si a² = 1.  Una dirección es `involutions_fix_phi`. -/
+/-- **At level 60, fixing φ is being an involution:** among the units of ℤ/60,
+    χ₅(a) = 1 if and only if a² = 1.  One direction is `involutions_fix_phi`. -/
 theorem fix_phi_iff_involution :
     ∀ a : ZMod 60, (∃ b, a * b = 1) →
       (chi_gold a = 1 ↔ a * a = 1) := by
   decide
 
-/-- **φ^{n+1} nunca es racional.** -/
+/-- **φ^{n+1} is never rational.** -/
 theorem phi_pow_ne_rat (n : ℕ) (r : ℚ) : phi ^ (n + 1) ≠ (r : ℝ) := by
   intro h
   rw [phi_pow_fib n] at h
@@ -78894,9 +78894,9 @@ theorem phi_pow_ne_rat (n : ℕ) (r : ℚ) : phi ^ (n + 1) ≠ (r : ℝ) := by
       rw [div_eq_iff hF]
       linarith [h]⟩
 
-/-- **log_φ r es irracional para todo racional positivo r ≠ 1.**  Generaliza
-    `lambda_irrational` (r = 2) y da la irracionalidad «para todo p» que
-    `prop:two-coords` marca [T]. -/
+/-- **log_φ r is irrational for every positive rational r ≠ 1.**  It generalizes
+    `lambda_irrational` (r = 2) and gives the irrationality «para todo p» that
+    `prop:two-coords` marks [T]. -/
 theorem logphi_rat_irrational (r : ℚ) (hr : 0 < r) (h1 : r ≠ 1) :
     Irrational (Real.log r / Real.log phi) := by
   rintro ⟨q, hq⟩
@@ -78933,8 +78933,8 @@ theorem logphi_rat_irrational (r : ℚ) (hr : 0 < r) (h1 : r ≠ 1) :
     rw [e, Real.rpow_natCast] at key
     exact phi_pow_ne_rat n _ key
 
-/-- **Multiplicar por una magnitud es trasladar en log_φ:** x·φ^σ =
-    φ^{σ + log_φ x}.  Generaliza `two_mul_is_shift`. -/
+/-- **Multiplying by a magnitude is translating in log_φ:** x·φ^σ =
+    φ^{σ + log_φ x}.  It generalizes `two_mul_is_shift`. -/
 theorem mul_is_shift (x : ℝ) (hx : 0 < x) (σ : ℝ) :
     x * phi ^ σ = phi ^ (σ + Real.log x / Real.log phi) := by
   have hcancel : Real.log phi * (Real.log x / Real.log phi) = Real.log x := by
@@ -78951,117 +78951,117 @@ end M12F1Circle
 
 end M12CircleLayer
 
-/- F1Paper/PhiCelda.lean — φ y la celda en sus tres caras, independiente (13 de octubre) [P*] -/
+/- F1Paper/PhiCelda.lean — φ and the cell in its three faces, standalone (October 13) [P*] -/
 section PhiCellLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
   PhiCeldaTresCaras.lean
-  El número áureo y la simetría de la celda: la torre de celdas, las tres
-  caras (global, arquimediana, binaria) y los dos C₂.
+  The golden ratio and the symmetry of the cell: the tower of cells, the three
+  faces (global, Archimedean, binary) and the two C₂.
 ═══════════════════════════════════════════════════════════════════════════════
 
-  INDEPENDIENTE.  Solo importa Mathlib.  Cada objeto se define aquí, y cada
-  enunciado se lee sin consultar ningún otro archivo ni documento.
+  STANDALONE.  It imports only Mathlib.  Each object is defined here, and each
+  statement can be read without consulting any other file or document.
 
-  INTEGRACIÓN (F1Paper/PhiCelda.lean, 13 de octubre de 2026).  Sigue importando
-  solo Mathlib.  Cambios respecto al archivo recibido, ninguno en un enunciado:
-    · `set_option maxRecDepth` dentro del namespace;
-    · docstrings: `chi_gauss` decía «0 fuera de las unidades» (es el carácter
-      primitivo de conductor 4: χ₋₄(3) = −1 aunque 3 no es unidad módulo 60);
-      `at_two_the_faces_meet` atribuía la inercia y la ramificación, que son [C],
-      a un enunciado que solo da los valores de los caracteres;
-    · §10 nueva: los hechos que acotan la pregunta ABIERTA de abajo (`rho_cell`),
-      con una respuesta condicionada a identificar espejo = inversión [T].
-  Notación: el paper escribe σ(s) = 1 − s y τ(s) = s̄ (ssec:klein); aquí
-  `k_sigma` es la conjugación y `k_tau` es s ↦ 1 − s, al revés.
-  Lo que este archivo deja fuera sobre el Teichmüller tiene versión finita en el
-  corpus: `F1PaperPadic.polar_at_two` (el Teichmüller de φ en ℤ[φ]/2⁸, de orden 3).
-  (`minus_fifteen_is_a_two_adic_square`, módulo 2⁸, es más débil que
-  `minus_fifteen_square_mod_1024` de aquí.)
+  INTEGRATION (F1Paper/PhiCelda.lean, October 13, 2026).  It still imports
+  only Mathlib.  Changes with respect to the file received, none in a statement:
+    · `set_option maxRecDepth` inside the namespace;
+    · docstrings: `chi_gauss` said «0 fuera de las unidades» (it is the
+      primitive character of conductor 4: χ₋₄(3) = −1 although 3 is not a unit modulo 60);
+      `at_two_the_faces_meet` attributed the inertia and the ramification, which are [C],
+      to a statement that only gives the values of the characters;
+    · new §10: the facts that bound the OPEN question below (`rho_cell`),
+      with an answer conditional on identifying mirror = inversion [T].
+  Notation: the paper writes σ(s) = 1 − s and τ(s) = s̄ (ssec:klein); here
+  `k_sigma` is the conjugation and `k_tau` is s ↦ 1 − s, the other way round.
+  What this file leaves out about the Teichmüller has a finite version in the
+  corpus: `F1PaperPadic.polar_at_two` (the Teichmüller of φ in ℤ[φ]/2⁸, of order 3).
+  (`minus_fifteen_is_a_two_adic_square`, modulo 2⁸, is weaker than
+  `minus_fifteen_square_mod_1024` from here.)
 
-  ESTADO.  Escrito y NO compilado (en la sesión no se pudo instalar Lean).
-  Sin `sorry`, sin `native_decide`, sin axiomas.  Casi todo lo finito se
-  cierra con `decide`; lo real y lo complejo, con `ring`,
-  `linear_combination`, `simp` y `linarith`.
+  STATUS.  Written and NOT compiled (Lean could not be installed in the session).
+  No `sorry`, no `native_decide`, no axioms.  Almost everything finite is
+  closed with `decide`; the real and complex parts, with `ring`,
+  `linear_combination`, `simp` and `linarith`.
 
-  LOS OBJETOS.
-  · La razón áurea φ = (1 + √5)/2, con φ² = φ + 1, y λ = log 2 / log φ,
-    de modo que φ^λ = 2 y φ^{−λ} = ½.
-  · La celda: el cubo de vértices {0,1}³ en ℝ³, con
-      – la rotación de 120° alrededor de la diagonal (1,1,1),
+  THE OBJECTS.
+  · The golden ratio φ = (1 + √5)/2, with φ² = φ + 1, and λ = log 2 / log φ,
+    so that φ^λ = 2 and φ^{−λ} = ½.
+  · The cell: the cube with vertices {0,1}³ in ℝ³, with
+      – the 120° rotation about the diagonal (1,1,1),
         (a, b, c) ↦ (c, a, b);
-      – el espejo que fija la primera dirección e intercambia las otras dos,
+      – the mirror that fixes the first direction and swaps the other two,
         (a, b, c) ↦ (a, c, b);
-      – la complementariedad v ↦ (1,1,1) − v.
-    Estas tres operaciones generan la simetría de la celda alrededor de su
-    eje; la rotación y el espejo generan un grupo S₃.
-  · Las coordenadas de Fourier de la celda (Fourier sobre ℤ/3), con ω una
-    raíz cúbica primitiva de la unidad:
-      – la del eje, a(v) = (v₀ + v₁ + v₂)/3;
-      – la del plano, z(v) = v₀ + ω·v₁ + ω²·v₂.
-  · El operador Ω̂ = ½·diag(1, ω, ω²): sus autovalores son ½·ω^k.
-  · El espacio E³ = {(x, y, φy)} ⊂ ℝ³ (el acoplamiento áureo).
+      – the complementarity v ↦ (1,1,1) − v.
+    These three operations generate the symmetry of the cell about its
+    axis; the rotation and the mirror generate a group S₃.
+  · The Fourier coordinates of the cell (Fourier over ℤ/3), with ω a
+    primitive cube root of unity:
+      – the axis one, a(v) = (v₀ + v₁ + v₂)/3;
+      – the plane one, z(v) = v₀ + ω·v₁ + ω²·v₂.
+  · The operator Ω̂ = ½·diag(1, ω, ω²): its eigenvalues are ½·ω^k.
+  · The space E³ = {(x, y, φy)} ⊂ ℝ³ (the golden coupling).
 
-  LO QUE SE DEMUESTRA.
-  §1  φ, λ, φ^{−λ} = ½, y la recursión de la torre φ^{k+2} = φ^{k+1} + φ^k.
-  §2  La celda en coordenadas de Fourier:
-        – la rotación multiplica z por ω y no mueve a;
-        – el eje es el núcleo de z;
-        – la complementariedad manda z a −z y a a 1 − a;
-        – el espejo conjuga z;
-        – las tres direcciones tienen z = 1, ω, ω².
-      Los autovalores de Ω̂ son φ^{−λ}·ω^k.
-  §3  E³ y la torre de celdas:
-        – el pliegue de E³ es la recursión entre tres celdas;
-        – la dilatación por φ conmuta con la rotación y el espejo,
-          entrelaza las complementariedades reescaladas y escala a y z.
-      También los hechos literales de que E³ no es estable por permutar
-      coordenadas, con su lectura correcta: no es una ruptura de S₃.
-  §4  Cara arquimediana: un escalar real conmuta con la rotación, el espejo
-      y la media vuelta.
-  §5  Cara global (nivel 60):
-        – las ocho combinaciones de signos de los tres caracteres;
-        – 41 es el espejo puro de la tríada;
-        – ninguna involución módulo 60 mueve φ;
-        – en el 2, los caracteres de Eisenstein y áureo valen los dos −1.
-  §6  Los tres C₂ módulo 20, y que ker G fija φ.
-  §7  Cara binaria:
-        – x² − x − 1 ≡ x² + x + 1 (mód 2), y ℤ[φ]/2 = ℤ[ω]/2 = 𝔽₄;
-        – la celda {0,1}³ = 𝔽₂³ es 𝔽₂ × ℤ[φ]/2;
-        – la rotación es multiplicar por φ y el espejo es el Frobenius de 2,
-          que es la conjugación φ ↦ φ̄;
-        – la complementariedad es el bit del eje;
-        – los dos tetraedros son un grupo de Klein y su complemento;
+  WHAT IS PROVED.
+  §1  φ, λ, φ^{−λ} = ½, and the recursion of the tower φ^{k+2} = φ^{k+1} + φ^k.
+  §2  The cell in Fourier coordinates:
+        – the rotation multiplies z by ω and does not move a;
+        – the axis is the kernel of z;
+        – the complementarity sends z to −z and a to 1 − a;
+        – the mirror conjugates z;
+        – the three directions have z = 1, ω, ω².
+      The eigenvalues of Ω̂ are φ^{−λ}·ω^k.
+  §3  E³ and the tower of cells:
+        – the fold of E³ is the recursion among three cells;
+        – the dilation by φ commutes with the rotation and the mirror,
+          intertwines the rescaled complementarities and scales a and z.
+      Also the literal facts that E³ is not stable under permuting
+      coordinates, with their correct reading: it is not a breaking of S₃.
+  §4  Archimedean face: a real scalar commutes with the rotation, the mirror
+      and the half-turn.
+  §5  Global face (level 60):
+        – the eight sign combinations of the three characters;
+        – 41 is the pure mirror of the triad;
+        – no involution modulo 60 moves φ;
+        – at 2, the Eisenstein and golden characters both take the value −1.
+  §6  The three C₂ modulo 20, and that ker G fixes φ.
+  §7  Binary face:
+        – x² − x − 1 ≡ x² + x + 1 (mod 2), and ℤ[φ]/2 = ℤ[ω]/2 = 𝔽₄;
+        – the cell {0,1}³ = 𝔽₂³ is 𝔽₂ × ℤ[φ]/2;
+        – the rotation is multiplication by φ and the mirror is the Frobenius at 2,
+          which is the conjugation φ ↦ φ̄;
+        – the complementarity is the axis bit;
+        – the two tetrahedra are a Klein group and its complement;
         – 1 + φ + φ² = 0;
-        – −15 es un cuadrado módulo 1024.
-  §8  Los elementos distinguidos de los dos grupos de Klein:
-        – en la celda, la dirección que fija el espejo;
-        – en el plano complejo, la involución ρ ↦ 1 − ρ̄, la única de las
-          tres que fija la recta Re ρ = ½.
-  §9  Síntesis.
-  §10 (integración) La celda tiene tres grupos de Klein, ⟨espejoᵢ,
-      complementariedad⟩, uno por dirección.  El de la primera dirección,
-      proyectado por ρ(v) = a(v) + i·Im z(v) (ρ olvida Re z), actúa como el
-      del plano complejo: el espejo es ρ ↦ ρ̄, la complementariedad es
-      ρ ↦ 1 − ρ, su composición es ρ ↦ 1 − ρ̄, y Re ρ = ½ si y solo si
+        – −15 is a square modulo 1024.
+  §8  The distinguished elements of the two Klein groups:
+        – in the cell, the direction fixed by the mirror;
+        – in the complex plane, the involution ρ ↦ 1 − ρ̄, the only one of the
+          three that fixes the line Re ρ = ½.
+  §9  Synthesis.
+  §10 (integration) The cell has three Klein groups, ⟨mirrorᵢ,
+      complementarity⟩, one per direction.  The one for the first direction,
+      projected by ρ(v) = a(v) + i·Im z(v) (ρ forgets Re z), acts like the
+      one in the complex plane: the mirror is ρ ↦ ρ̄, the complementarity is
+      ρ ↦ 1 − ρ, their composition is ρ ↦ 1 − ρ̄, and Re ρ = ½ if and only if
       a(v) = ½.
 
-  LO QUE NO SE DEMUESTRA AQUÍ (y se dice dónde está la frontera).
-  · Que ℚ₂(√5) = ℚ₂(√−3) como cuerpos: es clásico (−15 ≡ 1 mód 8 es un
-    cuadrado 2-ádico).  Aquí va como la proposición con nombre
-    `minus_fifteen_two_adic_square`, sin usarla, y su sombra finita módulo 1024
-    está demostrada.
-  · Que la raíz de la unidad de Teichmüller de φ en los enteros 2-ádicos de
-    ℚ₂(√−3) sea ω o ω²: se comprobó numéricamente a precisión 2⁴⁰; no está
-    en Lean.
-  · ABIERTO.  Si el emparejamiento de las tres direcciones de la celda con
-    las tres involuciones del grupo de Klein {ρ ↦ ρ̄, ρ ↦ 1 − ρ, ρ ↦ 1 − ρ̄}
-    debe mandar el elemento distinguido de un lado al del otro.  §8
-    demuestra cuáles son los dos elementos distinguidos; la decisión sobre
-    el emparejamiento no está tomada aquí.
+  WHAT IS NOT PROVED HERE (and where the boundary lies is stated).
+  · That ℚ₂(√5) = ℚ₂(√−3) as fields: it is classical (−15 ≡ 1 mod 8 is a
+    2-adic square).  Here it appears as the named proposition
+    `minus_fifteen_two_adic_square`, without being used, and its finite shadow modulo 1024
+    is proved.
+  · That the Teichmüller root of unity of φ in the 2-adic integers of
+    ℚ₂(√−3) is ω or ω²: it was checked numerically to precision 2⁴⁰; it is not
+    in Lean.
+  · OPEN.  Whether the pairing of the three directions of the cell with
+    the three involutions of the Klein group {ρ ↦ ρ̄, ρ ↦ 1 − ρ, ρ ↦ 1 − ρ̄}
+    must send the distinguished element of one side to that of the other.  §8
+    proves which the two distinguished elements are; the decision on
+    the pairing is not made here.
 ═══════════════════════════════════════════════════════════════════════════════
-  AJUSTES DE COMPILACIÓN (16 de octubre de 2026): cuerpo de la Parte II de
-  M12_F1_SESION_COMPLETA.lean; solo tácticas, ningún enunciado.
+  COMPILATION ADJUSTMENTS (October 16, 2026): body of Part II of
+  M12_F1_SESION_COMPLETA.lean; tactics only, no statement.
 -/
 
 namespace PhiCelda
@@ -79071,10 +79071,10 @@ set_option maxRecDepth 100000
 noncomputable section
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §1  φ, λ Y LA TORRE
+   §1  φ, λ AND THE TOWER
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- La razón áurea. -/
+/-- The golden ratio. -/
 def phi : ℝ := (1 + Real.sqrt 5) / 2
 
 theorem phi_sq : phi ^ 2 = phi + 1 := by
@@ -79095,7 +79095,7 @@ theorem one_lt_phi : 1 < phi := by
 theorem log_phi_ne_zero : Real.log phi ≠ 0 :=
   ne_of_gt (Real.log_pos one_lt_phi)
 
-/-- λ = log 2 / log φ: la posición del 2 en la torre de φ. -/
+/-- λ = log 2 / log φ: the position of 2 in the tower of φ. -/
 def lam : ℝ := Real.log 2 / Real.log phi
 
 /-- φ^λ = 2. -/
@@ -79107,55 +79107,55 @@ theorem phi_rpow_lam : phi ^ lam = 2 := by
       | (field_simp [log_phi_ne_zero]; exact div_self log_phi_ne_zero)
   rw [hmul, Real.exp_log (by norm_num)]
 
-/-- **φ^{−λ} = ½**: el módulo del operador Ω̂. -/
+/-- **φ^{−λ} = ½**: the modulus of the operator Ω̂. -/
 theorem phi_rpow_neg_lam : phi ^ (-lam) = 1 / 2 := by
   rw [Real.rpow_neg phi_pos.le, phi_rpow_lam]; norm_num
 
-/-- **La recursión de la torre:** φ^{k+2} = φ^{k+1} + φ^k. -/
+/-- **The recursion of the tower:** φ^{k+2} = φ^{k+1} + φ^k. -/
 theorem tower_recursion (k : ℕ) : phi ^ (k + 2) = phi ^ (k + 1) + phi ^ k := by
   calc phi ^ (k + 2) = phi ^ k * phi ^ 2 := by ring
     _ = phi ^ k * (phi + 1) := by rw [phi_sq]
     _ = phi ^ (k + 1) + phi ^ k := by ring
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §2  LA CELDA EN COORDENADAS DE FOURIER; Ω̂
-   En todo este apartado ω es un número complejo con ω³ = 1, 1 + ω + ω² = 0 y
-   conj ω = ω² (una raíz cúbica primitiva de la unidad).  Se pasa como
-   parámetro con esas hipótesis.
+   §2  THE CELL IN FOURIER COORDINATES; Ω̂
+   Throughout this section ω is a complex number with ω³ = 1, 1 + ω + ω² = 0 and
+   conj ω = ω² (a primitive cube root of unity).  It is passed as a
+   parameter with those hypotheses.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- La rotación de 120° de la celda alrededor de (1,1,1). -/
+/-- The 120° rotation of the cell about (1,1,1). -/
 def cell_rot (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (v.2.2, v.1, v.2.1)
 
-/-- El espejo que fija la primera dirección e intercambia las otras dos. -/
+/-- The mirror that fixes the first direction and swaps the other two. -/
 def cell_mirror (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (v.1, v.2.2, v.2.1)
 
-/-- La complementariedad v ↦ (1,1,1) − v. -/
+/-- The complementarity v ↦ (1,1,1) − v. -/
 def cell_comp (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (1 - v.1, 1 - v.2.1, 1 - v.2.2)
 
-/-- Coordenada del plano: z(v₀, v₁, v₂) = v₀ + ω·v₁ + ω²·v₂. -/
+/-- Plane coordinate: z(v₀, v₁, v₂) = v₀ + ω·v₁ + ω²·v₂. -/
 def zc (ω : ℂ) (a b c : ℝ) : ℂ := (a : ℂ) + ω * (b : ℂ) + ω ^ 2 * (c : ℂ)
 
-/-- Coordenada del eje: a(v) = (v₀ + v₁ + v₂)/3. -/
+/-- Axis coordinate: a(v) = (v₀ + v₁ + v₂)/3. -/
 def axis_coord (a b c : ℝ) : ℝ := (a + b + c) / 3
 
-/-- **La rotación multiplica z por ω.** -/
+/-- **The rotation multiplies z by ω.** -/
 theorem zc_rotation (ω : ℂ) (h3 : ω ^ 3 = 1) (a b c : ℝ) :
     zc ω c a b = ω * zc ω a b c := by
   unfold zc
   linear_combination (-(c : ℂ)) * h3
 
-/-- **La rotación no mueve el eje.** -/
+/-- **The rotation does not move the axis.** -/
 theorem axis_rotation (a b c : ℝ) : axis_coord c a b = axis_coord a b c := by
   unfold axis_coord; ring
 
-/-- **El eje es el núcleo de z.** -/
+/-- **The axis is the kernel of z.** -/
 theorem zc_axis_kernel (ω : ℂ) (h1 : 1 + ω + ω ^ 2 = 0) (t : ℝ) : zc ω t t t = 0 := by
   unfold zc
   linear_combination (t : ℂ) * h1
 
-/-- **La complementariedad es la media vuelta en el plano (z ↦ −z) y
-    a ↦ 1 − a en el eje.** -/
+/-- **The complementarity is the half-turn in the plane (z ↦ −z) and
+    a ↦ 1 − a on the axis.** -/
 theorem zc_complement (ω : ℂ) (h1 : 1 + ω + ω ^ 2 = 0) (a b c : ℝ) :
     zc ω (1 - a) (1 - b) (1 - c) = -zc ω a b c
     ∧ axis_coord (1 - a) (1 - b) (1 - c) = 1 - axis_coord a b c := by
@@ -79165,7 +79165,7 @@ theorem zc_complement (ω : ℂ) (h1 : 1 + ω + ω ^ 2 = 0) (a b c : ℝ) :
     linear_combination h1
   · unfold axis_coord; ring
 
-/-- **El espejo conjuga z.** -/
+/-- **The mirror conjugates z.** -/
 theorem zc_mirror (ω : ℂ) (h3 : ω ^ 3 = 1) (hc : (starRingEnd ℂ) ω = ω ^ 2)
     (a b c : ℝ) :
     zc ω a c b = (starRingEnd ℂ) (zc ω a b c) := by
@@ -79173,38 +79173,38 @@ theorem zc_mirror (ω : ℂ) (h3 : ω ^ 3 = 1) (hc : (starRingEnd ℂ) ω = ω ^
   simp only [map_add, map_mul, map_pow, Complex.conj_ofReal, hc]
   linear_combination (-(c : ℂ) * ω) * h3
 
-/-- **Las tres direcciones de la celda tienen z = 1, ω, ω².** -/
+/-- **The three directions of the cell have z = 1, ω, ω².** -/
 theorem triad_values (ω : ℂ) :
     zc ω 1 0 0 = 1 ∧ zc ω 0 1 0 = ω ∧ zc ω 0 0 1 = ω ^ 2 := by
   refine ⟨by simp [zc], by simp [zc], by simp [zc]⟩
 
-/-- **Los autovalores de Ω̂ = ½·diag(1, ω, ω²) son φ^{−λ}·ω^k:** el módulo
-    viene de la torre y la fase de la tríada. -/
+/-- **The eigenvalues of Ω̂ = ½·diag(1, ω, ω²) are φ^{−λ}·ω^k:** the modulus
+    comes from the tower and the phase from the triad. -/
 theorem omega_hat_is_modulus_times_phase (ω : ℂ) (k : ℕ) :
     ((phi ^ (-lam) : ℝ) : ℂ) * ω ^ k = (1 / 2 : ℂ) * ω ^ k := by
   rw [phi_rpow_neg_lam]
   first | (push_cast; ring)
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §3  E³ Y LA TORRE DE CELDAS
+   §3  E³ AND THE TOWER OF CELLS
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- E³: los puntos (x, y, φy). -/
+/-- E³: the points (x, y, φy). -/
 def in_e3 (v : ℝ × ℝ × ℝ) : Prop := v.2.2 = phi * v.2.1
 
-/-- **El pliegue de E³ es la recursión entre tres celdas:** con z = φy, la
-    autoedición z² = zy + y² es φ(φy) = φy + y. -/
+/-- **The fold of E³ is the recursion among three cells:** with z = φy, the
+    self-editing z² = zy + y² is φ(φy) = φy + y. -/
 theorem fold_back_is_cell_recursion (y : ℝ) : phi * (phi * y) = phi * y + y := by
   linear_combination y * phi_sq
 
-/-- **E³ no es estable si se permutan sus coordenadas:** (1,0,0) está en E³ y
-    su rotado (0,1,0) no.
+/-- **E³ is not stable under permutation of its coordinates:** (1,0,0) is in E³ and
+    its rotation (0,1,0) is not.
 
-    LECTURA.  Esto no es una ruptura de S₃.  Sobre la realización
-    (x, y, φy) actúan las razones φ^k (`fold_back_is_cell_recursion`,
-    `tower_recursion`), no las permutaciones de coordenadas.  La relación
-    real entre φ y el S₃ de la celda se demuestra en §4 (conmutan), §5 (son
-    independientes y compatibles) y §7 (coinciden en el primo 2). -/
+    READING.  This is not a break of S₃.  On the realization
+    (x, y, φy) the ratios φ^k act (`fold_back_is_cell_recursion`,
+    `tower_recursion`), not the permutations of coordinates.  The real
+    relation between φ and the S₃ of the cell is proved in §4 (they commute), §5 (they are
+    independent and compatible) and §7 (they coincide at the prime 2). -/
 theorem E3_not_stable_under_coordinate_rotation :
     in_e3 (1, 0, 0) ∧ ¬ in_e3 (cell_rot (1, 0, 0)) := by
   refine ⟨by simp [in_e3], ?_⟩
@@ -79213,7 +79213,7 @@ theorem E3_not_stable_under_coordinate_rotation :
   have : phi * 1 = 0 := by linarith
   linarith [phi_pos]
 
-/-- E³ corta el eje solo en el origen. -/
+/-- E³ meets the axis only at the origin. -/
 theorem E3_meets_axis_only_at_zero (t : ℝ) (h : in_e3 (t, t, t)) : t = 0 := by
   simp only [in_e3] at h
   have h1 : (phi - 1) * t = 0 := by linarith
@@ -79221,21 +79221,21 @@ theorem E3_meets_axis_only_at_zero (t : ℝ) (h : in_e3 (t, t, t)) : t = 0 := by
   · linarith [one_lt_phi]
   · exact h2
 
-/-- La complementariedad de la celda a escala φ^σ: v ↦ φ^σ(1,1,1) − v. -/
+/-- The complementarity of the cell at scale φ^σ: v ↦ φ^σ(1,1,1) − v. -/
 def iota_scaled (σ : ℝ) (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (phi ^ σ - v.1, phi ^ σ - v.2.1, phi ^ σ - v.2.2)
 
-/-- La dilatación por φ: el paso de la torre. -/
+/-- The dilation by φ: the step of the tower. -/
 def dilate (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (phi * v.1, phi * v.2.1, phi * v.2.2)
 
-/-- **La dilatación conmuta con la rotación de la celda.** -/
+/-- **The dilation commutes with the rotation of the cell.** -/
 theorem dilate_comm_rot (v : ℝ × ℝ × ℝ) : dilate (cell_rot v) = cell_rot (dilate v) := rfl
 
-/-- **La dilatación conmuta con el espejo.** -/
+/-- **The dilation commutes with the mirror.** -/
 theorem dilate_comm_mirror (v : ℝ × ℝ × ℝ) :
     dilate (cell_mirror v) = cell_mirror (dilate v) := rfl
 
-/-- **La dilatación entrelaza las complementariedades:**
+/-- **The dilation intertwines the complementarities:**
     δ ∘ ι_σ = ι_{σ+1} ∘ δ. -/
 theorem dilate_intertwines_iota (σ : ℝ) (v : ℝ × ℝ × ℝ) :
     dilate (iota_scaled σ v) = iota_scaled (σ + 1) (dilate v) := by
@@ -79244,8 +79244,8 @@ theorem dilate_intertwines_iota (σ : ℝ) (v : ℝ × ℝ × ℝ) :
   simp only [dilate, iota_scaled, h, Prod.mk.injEq]
   refine ⟨by ring, by ring, by ring⟩
 
-/-- **La dilatación escala por φ la coordenada del plano y la del eje, sin
-    mezclarlas.** -/
+/-- **The dilation scales by φ the coordinate of the plane and that of the axis, without
+    mixing them.** -/
 theorem dilate_respects_fourier (ω : ℂ) (a b c : ℝ) :
     zc ω (phi * a) (phi * b) (phi * c) = (phi : ℂ) * zc ω a b c
     ∧ axis_coord (phi * a) (phi * b) (phi * c) = phi * axis_coord a b c := by
@@ -79253,19 +79253,19 @@ theorem dilate_respects_fourier (ω : ℂ) (a b c : ℝ) :
   · unfold zc; push_cast; ring
   · unfold axis_coord; ring
 
-/-- **E³ es la gráfica del paso de la torre:** la coordenada acoplada φy es la
-    coordenada y dilatada. -/
+/-- **E³ is the graph of the tower step:** the coupled coordinate φy is the
+    dilated y coordinate. -/
 theorem E3_is_graph_of_step (x y : ℝ) :
     in_e3 (x, y, (dilate (0, y, 0)).2.1) := by
   simp [in_e3, dilate]
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §4  CARA ARQUIMEDIANA: φ COMO ESCALAR
+   §4  ARCHIMEDEAN FACE: φ AS A SCALAR
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **Un escalar real conmuta con toda la simetría de la tríada:** con la
-    rotación (×ω), con el espejo (conjugar) y con la media vuelta (−1).
-    Con r = φ^{−λ} = ½ es el módulo de Ω̂; con r = φ^σ es la torre. -/
+/-- **A real scalar commutes with the whole symmetry of the triad:** with the
+    rotation (×ω), with the mirror (conjugation) and with the half-turn (−1).
+    With r = φ^{−λ} = ½ it is the modulus of Ω̂; with r = φ^σ it is the tower. -/
 theorem real_scalar_commutes_with_cell (r : ℝ) (ω z : ℂ) :
     (r : ℂ) * (ω * z) = ω * ((r : ℂ) * z)
     ∧ (r : ℂ) * (starRingEnd ℂ) z = (starRingEnd ℂ) ((r : ℂ) * z)
@@ -79274,31 +79274,31 @@ theorem real_scalar_commutes_with_cell (r : ℝ) (ω z : ℂ) :
   simp [map_mul, Complex.conj_ofReal]
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §5  CARA GLOBAL: EL NIVEL 60
-   Los caracteres de las tres retículas: Gauss (χ₋₄, conductor 4),
-   Eisenstein (χ₋₃, conductor 3) y áurea (χ₅, conductor 5).  Los tres
-   dependen solo de la clase módulo 60.  El Frobenius en p fija o refleja la
-   tríada según χ₋₃(p), y fija o conjuga φ según χ₅(p).
-   En el círculo de 60 (ℤ/60 vía k ↦ e^{2πik/60}): el exponente 15 es i, el
-   12 genera el pentágono y 20, 40 son la tríada.
+   §5  GLOBAL FACE: LEVEL 60
+   The characters of the three lattices: Gauss (χ₋₄, conductor 4),
+   Eisenstein (χ₋₃, conductor 3) and golden (χ₅, conductor 5).  All three
+   depend only on the class modulo 60.  The Frobenius at p fixes or reflects the
+   triad according to χ₋₃(p), and fixes or conjugates φ according to χ₅(p).
+   On the circle of 60 (ℤ/60 via k ↦ e^{2πik/60}): the exponent 15 is i, the
+   12 generates the pentagon and 20, 40 are the triad.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- χ₋₄ leído en ℤ/60: el carácter primitivo de conductor 4 (vale 0 solo en los pares). -/
+/-- χ₋₄ read in ℤ/60: the primitive character of conductor 4 (it is 0 only on the evens). -/
 def chi_gauss (a : ZMod 60) : ℤ :=
   if a.val % 4 = 1 then 1 else if a.val % 4 = 3 then -1 else 0
 
-/-- χ₋₃ leído en ℤ/60. -/
+/-- χ₋₃ read in ℤ/60. -/
 def chi_eis (a : ZMod 60) : ℤ :=
   if a.val % 3 = 1 then 1 else if a.val % 3 = 2 then -1 else 0
 
-/-- χ₅ leído en ℤ/60. -/
+/-- χ₅ read in ℤ/60. -/
 def chi_gold (a : ZMod 60) : ℤ :=
   if a.val % 5 = 1 ∨ a.val % 5 = 4 then 1
   else if a.val % 5 = 2 ∨ a.val % 5 = 3 then -1 else 0
 
-/-- **Las ocho combinaciones de signos de (χ₋₄, χ₋₃, χ₅) aparecen**, cada una
-    con un testigo invertible módulo 60 (se da su inverso): los tres
-    caracteres son independientes. -/
+/-- **All eight sign combinations of (χ₋₄, χ₋₃, χ₅) occur**, each
+    with a witness invertible modulo 60 (its inverse is given): the three
+    characters are independent. -/
 theorem eight_sign_patterns :
     ((1 : ZMod 60) * 1 = 1 ∧ chi_gauss 1 = 1 ∧ chi_eis 1 = 1 ∧ chi_gold 1 = 1)
     ∧ ((13 : ZMod 60) * 37 = 1 ∧ chi_gauss 13 = 1 ∧ chi_eis 13 = 1 ∧ chi_gold 13 = -1)
@@ -79310,33 +79310,33 @@ theorem eight_sign_patterns :
     ∧ ((23 : ZMod 60) * 47 = 1 ∧ chi_gauss 23 = -1 ∧ chi_eis 23 = -1 ∧ chi_gold 23 = -1) := by
   decide
 
-/-- **41 es el espejo puro de la tríada en el círculo de 60:** es una
-    involución; fija el exponente 15 (i) y el 12 (el generador del pentágono,
-    y con él φ); intercambia los exponentes de la tríada, 20 y 40. -/
+/-- **41 is the pure mirror of the triad on the circle of 60:** it is an
+    involution; it fixes the exponent 15 (i) and 12 (the generator of the pentagon,
+    and with it φ); it swaps the exponents of the triad, 20 and 40. -/
 theorem forty_one_is_the_pure_triad_mirror :
     (41 : ZMod 60) * 41 = 1
     ∧ (41 : ZMod 60) * 15 = 15 ∧ (41 : ZMod 60) * 12 = 12
     ∧ (41 : ZMod 60) * 20 = 40 ∧ (41 : ZMod 60) * 40 = 20 := by decide
 
-/-- **Ninguna involución módulo 60 mueve φ:** si a² = 1 entonces χ₅(a) = +1.
-    Conjugar φ exige a ≡ ±2 (mód 5), que tiene orden 4 sobre el pentágono. -/
+/-- **No involution modulo 60 moves φ:** if a² = 1 then χ₅(a) = +1.
+    Conjugating φ requires a ≡ ±2 (mod 5), which has order 4 on the pentagon. -/
 theorem involutions_fix_phi : ∀ a : ZMod 60, a * a = 1 → chi_gold a = 1 := by decide
 
-/-- **En el primo 2:** χ₋₃(2) = χ₅(2) = −1 y χ₋₄(2) = 0.  (Lectura [C], no
-    demostrada aquí: el 2 es inerte en ℚ(√−3) y en ℚ(√5), y ramifica en ℚ(i).) -/
+/-- **At the prime 2:** χ₋₃(2) = χ₅(2) = −1 and χ₋₄(2) = 0.  (Reading [C], not
+    proved here: 2 is inert in ℚ(√−3) and in ℚ(√5), and ramifies in ℚ(i).) -/
 theorem at_two_the_faces_meet :
     chi_eis 2 = -1 ∧ chi_gold 2 = -1 ∧ chi_gauss 2 = 0 := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §6  LOS TRES C₂ MÓDULO 20
-   (ℤ/20)^× actúa sobre μ₂₀ = μ₄ × μ₅ multiplicando exponentes.  Sus tres
-   elementos de orden 2 son reflexiones parciales.  G = (χ₋₄, χ₅) en
-   (ℤ/20)^× tiene núcleo {1, 9}, los cuadrados.
+   §6  THE THREE C₂ MODULO 20
+   (ℤ/20)^× acts on μ₂₀ = μ₄ × μ₅ by multiplying exponents.  Its three
+   elements of order 2 are partial reflections.  G = (χ₋₄, χ₅) on
+   (ℤ/20)^× has kernel {1, 9}, the squares.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **Los tres C₂:** 9 refleja solo el pentágono (≡ 1 mód 4, ≡ −1 mód 5), 11
-    solo el cuadrado, 19 = −1 los dos; 9·11 = 19; los cuadrados de las
-    unidades son {1, 9}. -/
+/-- **The three C₂:** 9 reflects only the pentagon (≡ 1 mod 4, ≡ −1 mod 5), 11
+    only the square, 19 = −1 both; 9·11 = 19; the squares of the
+    units are {1, 9}. -/
 theorem three_C2_mod_20 :
     (∀ a : ZMod 20, (a * a = 1) ↔ a ∈ ({1, 9, 11, 19} : Finset (ZMod 20)))
     ∧ ((9 : ZMod 4) = 1 ∧ (9 : ZMod 5) = -1)
@@ -79346,19 +79346,19 @@ theorem three_C2_mod_20 :
     ∧ (∀ a : ZMod 20, (∃ b, a * b = 1) → (a ^ 2 = 1 ∨ a ^ 2 = 9)) := by
   decide
 
-/-- Los pares de la reflexión del pentágono: {a, −a} en ℤ/5.  φ es la traza
-    de uno de ellos (2·cos(π/5)). -/
+/-- The pairs of the pentagon reflection: {a, −a} in ℤ/5.  φ is the trace
+    of one of them (2·cos(π/5)). -/
 def pair_of (a : ZMod 5) : Finset (ZMod 5) := {a, -a}
 
-/-- **ker G fija φ:** multiplicar por 9 ≡ −1 en ℤ/5 deja fijo cada par. -/
+/-- **ker G fixes φ:** multiplying by 9 ≡ −1 in ℤ/5 leaves each pair fixed. -/
 theorem ker_g_fixes_pentagon_pairs :
     ∀ a : ZMod 5, pair_of ((9 : ZMod 5) * a) = pair_of a := by decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §7  CARA BINARIA: EL PRIMO 2
+   §7  BINARY FACE: THE PRIME 2
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- ℤ[φ]/2 y ℤ[ω]/2 como pares (a, b) = a + b·x con coeficientes en 𝔽₂. -/
+/-- ℤ[φ]/2 and ℤ[ω]/2 as pairs (a, b) = a + b·x with coefficients in 𝔽₂. -/
 abbrev G2 := ZMod 2 × ZMod 2
 
 /-- Producto en ℤ[φ]/2, con φ² = φ + 1. -/
@@ -79367,60 +79367,60 @@ def gmul (x y : G2) : G2 := (x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1 + x.2 
 /-- Producto en ℤ[ω]/2, con ω² = −1 − ω. -/
 def emul (x y : G2) : G2 := (x.1 * y.1 - x.2 * y.2, x.1 * y.2 + x.2 * y.1 - x.2 * y.2)
 
-/-- La unidad (1, 0).  (No se usa `1 : G2`, que en un producto es (1, 1).) -/
+/-- The unit (1, 0).  (We do not use `1 : G2`, which in a product is (1, 1).) -/
 def one2 : G2 := (1, 0)
 
-/-- φ módulo 2. -/
+/-- φ modulo 2. -/
 def phi2 : G2 := (0, 1)
 
-/-- La conjugación de Galois módulo 2: a + bφ ↦ a + b(1 − φ) = (a + b) − bφ. -/
+/-- Galois conjugation modulo 2: a + bφ ↦ a + b(1 − φ) = (a + b) − bφ. -/
 def gconj (x : G2) : G2 := (x.1 + x.2, -x.2)
 
-/-- **El polinomio áureo y el ciclotómico Φ₃ difieren en 2(x + 1).** -/
+/-- **The golden polynomial and the cyclotomic Φ₃ differ by 2(x + 1).** -/
 theorem golden_poly_eq_cyclotomic_three_mod_two (x : ℤ) :
     x ^ 2 - x - 1 = (x ^ 2 + x + 1) - 2 * (x + 1) := by ring
 
-/-- **Por eso ℤ[φ]/2 y ℤ[ω]/2 tienen la misma tabla de multiplicar:** los dos
-    son el cuerpo 𝔽₄. -/
+/-- **Hence ℤ[φ]/2 and ℤ[ω]/2 have the same multiplication table:** both
+    are the field 𝔽₄. -/
 theorem golden_eq_eisenstein_mod_two : ∀ x y : G2, gmul x y = emul x y := by decide
 
-/-- **Los discriminantes 5 y −3 son congruentes módulo 8, y −15 ≡ 1 (mód 16).** -/
+/-- **The discriminants 5 and −3 are congruent modulo 8, and −15 ≡ 1 (mod 16).** -/
 theorem discriminants_mod_eight : (5 : ZMod 8) = -3 ∧ (-15 : ZMod 16) = 1 := by decide
 
-/-- **−15 es un cuadrado módulo 2¹⁰** (217² = −15 en ℤ/1024): sombra finita de
-    que −15 es un cuadrado 2-ádico. -/
+/-- **−15 is a square modulo 2¹⁰** (217² = −15 in ℤ/1024): a finite shadow of
+    the fact that −15 is a 2-adic square. -/
 theorem minus_fifteen_square_mod_1024 : (217 : ZMod 1024) * 217 = -15 := by decide
 
-/-- Lo clásico que este archivo NO demuestra: −15 es un cuadrado en ℤ₂, y
-    por tanto ℚ₂(√5) = ℚ₂(√−3).  Se deja como proposición con nombre; ningún
-    teorema de este archivo la usa. -/
+/-- The classical fact that this file does NOT prove: −15 is a square in ℤ₂, and
+    hence ℚ₂(√5) = ℚ₂(√−3).  It is left as a named proposition; no
+    theorem in this file uses it. -/
 def minus_fifteen_two_adic_square : Prop := ∃ x : PadicInt 2, x ^ 2 = -15
 
-/-- **φ módulo 2 es una raíz cúbica primitiva de la unidad, y 1 + φ + φ² = 0:**
-    el pliegue φ² = φ + 1, leído en 2, es la relación de la tríada. -/
+/-- **φ modulo 2 is a primitive cube root of unity, and 1 + φ + φ² = 0:**
+    the fold φ² = φ + 1, read in 2, is the relation of the triad. -/
 theorem phi2_is_a_cube_root :
     gmul phi2 phi2 = phi2 + one2
     ∧ gmul (gmul phi2 phi2) phi2 = one2
     ∧ phi2 ≠ one2 ∧ gmul phi2 phi2 ≠ one2
     ∧ one2 + phi2 + gmul phi2 phi2 = 0 := by decide
 
-/-- **El Frobenius de 2 (elevar al cuadrado) es aditivo y coincide con la
-    conjugación de Galois φ ↦ φ̄.** -/
+/-- **The Frobenius of 2 (squaring) is additive and coincides with the
+    Galois conjugation φ ↦ φ̄.** -/
 theorem frobenius_two_is_conjugation :
     (∀ x : G2, gmul x x = gconj x)
     ∧ (∀ x y : G2, gmul (x + y) (x + y) = gmul x x + gmul y y) := by decide
 
-/-- Los vértices de la celda como 𝔽₂³ (cadenas de 3 bits). -/
+/-- The vertices of the cell as 𝔽₂³ (strings of 3 bits). -/
 abbrev Cell2 := ZMod 2 × ZMod 2 × ZMod 2
 
-/-- Fourier módulo 2: v ↦ (v₀ + v₁ + v₂, v₀ + v₁φ + v₂φ²).  Es la versión
-    binaria de (coordenada del eje, coordenada del plano). -/
+/-- Fourier modulo 2: v ↦ (v₀ + v₁ + v₂, v₀ + v₁φ + v₂φ²).  It is the binary
+    version of (axis coordinate, plane coordinate). -/
 def four2 (v : Cell2) : ZMod 2 × G2 :=
   (v.1 + v.2.1 + v.2.2,
    (v.1, 0) + gmul (v.2.1, 0) phi2 + gmul (v.2.2, 0) (gmul phi2 phi2))
 
-/-- Rotación, espejo y complementariedad de la celda sobre 𝔽₂³ (mismas
-    fórmulas que `cell_rot`, `cell_mirror`, `cell_comp`; en 𝔽₂, 1 − v = 1 + v). -/
+/-- Rotation, mirror and complementarity of the cell over 𝔽₂³ (same
+    formulas as `cell_rot`, `cell_mirror`, `cell_comp`; in 𝔽₂, 1 − v = 1 + v). -/
 def rot2 (v : Cell2) : Cell2 := (v.2.2, v.1, v.2.1)
 def mir2 (v : Cell2) : Cell2 := (v.1, v.2.2, v.2.1)
 def comp2 (v : Cell2) : Cell2 := (v.1 + 1, v.2.1 + 1, v.2.2 + 1)
@@ -79429,16 +79429,16 @@ theorem four2_injective : ∀ v w : Cell2, four2 v = four2 w → v = w := by dec
 
 theorem four2_surjective : ∀ y : ZMod 2 × G2, ∃ v : Cell2, four2 v = y := by decide
 
-/-- **Los vértices de la celda son 𝔽₂ × ℤ[φ]/2.** -/
+/-- **The vertices of the cell are 𝔽₂ × ℤ[φ]/2.** -/
 theorem four2_bijective : Function.Bijective four2 :=
   ⟨fun v w h => four2_injective v w h, four2_surjective⟩
 
-/-- **En esas coordenadas:**
-    · la rotación de la celda es multiplicar por φ;
-    · el espejo es el Frobenius de 2 (la conjugación de φ);
-    · la complementariedad cambia solo el bit del eje;
-    · el eje (1,1,1) va a (1, 0);
-    · las tres direcciones van a (1, 1), (1, φ), (1, φ²). -/
+/-- **In these coordinates:**
+    · the rotation of the cell is multiplication by φ;
+    · the mirror is the Frobenius of 2 (the conjugation of φ);
+    · complementarity changes only the axis bit;
+    · the axis (1,1,1) goes to (1, 0);
+    · the three directions go to (1, 1), (1, φ), (1, φ²). -/
 theorem cell_is_golden_ring_mod_two :
     (∀ v : Cell2, four2 (rot2 v) = ((four2 v).1, gmul phi2 (four2 v).2))
     ∧ (∀ v : Cell2, four2 (mir2 v) = ((four2 v).1, gconj (four2 v).2))
@@ -79448,17 +79448,17 @@ theorem cell_is_golden_ring_mod_two :
     ∧ four2 ((0, 1, 0) : Cell2) = (1, phi2)
     ∧ four2 ((0, 0, 1) : Cell2) = (1, gmul phi2 phi2) := by decide
 
-/-- Los vértices de peso par: uno de los dos tetraedros inscritos en el cubo. -/
+/-- The vertices of even weight: one of the two tetrahedra inscribed in the cube. -/
 def T1 : Finset Cell2 := Finset.univ.filter (fun v : Cell2 => v.1 + v.2.1 + v.2.2 = 0)
 
-/-- **Los dos tetraedros:** el par es un grupo de Klein (cuatro elementos,
-    cerrado por la suma, cada elemento su propio inverso); dos vértices
-    distintos suyos difieren en un vector no nulo de peso par, es decir, en
-    exactamente dos coordenadas (una arista del tetraedro); el impar es su
-    complemento; `four2` los separa por el bit del eje.  Los tres vértices no
-    nulos del tetraedro par van a 1, φ, φ²; φ los recorre en ciclo y la
-    conjugación fija 1 e intercambia φ y φ².  Por tanto el S₃ de la celda es
-    el grupo generado por ×φ y el Frobenius de 2. -/
+/-- **The two tetrahedra:** the even one is a Klein group (four elements,
+    closed under addition, each element its own inverse); two distinct
+    vertices of it differ by a nonzero vector of even weight, that is, in
+    exactly two coordinates (an edge of the tetrahedron); the odd one is its
+    complement; `four2` separates them by the axis bit.  The three nonzero
+    vertices of the even tetrahedron go to 1, φ, φ²; φ runs through them in a cycle and the
+    conjugation fixes 1 and swaps φ and φ².  Hence the S₃ of the cell is
+    the group generated by ×φ and the Frobenius of 2. -/
 theorem tetrahedra_are_klein_and_coset :
     T1.card = 4
     ∧ (∀ v ∈ T1, ∀ w ∈ T1, v + w ∈ T1)
@@ -79476,27 +79476,27 @@ theorem tetrahedra_are_klein_and_coset :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §8  LOS ELEMENTOS DISTINGUIDOS DE LOS DOS GRUPOS DE KLEIN
-   Del lado de la celda: el espejo fija una sola de las tres direcciones (la
-   primera), que en 𝔽₄ es 1, y en ℂ es la dirección de z = 1, la del
-   autovalor real ½ de Ω̂.
-   Del lado del plano complejo: el grupo de Klein generado por ρ ↦ ρ̄ y
-   ρ ↦ 1 − ρ; de sus tres involuciones, solo ρ ↦ 1 − ρ̄ fija la recta
+   §8  THE DISTINGUISHED ELEMENTS OF THE TWO KLEIN GROUPS
+   On the cell side: the mirror fixes only one of the three directions (the
+   first), which in 𝔽₄ is 1, and in ℂ is the direction of z = 1, that of the
+   real eigenvalue ½ of Ω̂.
+   On the complex-plane side: the Klein group generated by ρ ↦ ρ̄ and
+   ρ ↦ 1 − ρ; of its three involutions, only ρ ↦ 1 − ρ̄ fixes the line
    Re ρ = ½.
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **El espejo fija exactamente la primera dirección** (en 𝔽₂³ y en ℝ³). -/
+/-- **The mirror fixes exactly the first direction** (in 𝔽₂³ and in ℝ³). -/
 theorem mirror_fixes_first_direction :
     mir2 (1, 0, 0) = (1, 0, 0) ∧ mir2 (0, 1, 0) ≠ (0, 1, 0) ∧ mir2 (0, 0, 1) ≠ (0, 0, 1)
     ∧ cell_mirror (1, 0, 0) = (1, 0, 0) := by
   refine ⟨by decide, by decide, by decide, rfl⟩
 
-/-- Las tres involuciones del grupo de Klein sobre ℂ. -/
+/-- The three involutions of the Klein group over ℂ. -/
 def k_sigma (ρ : ℂ) : ℂ := (starRingEnd ℂ) ρ
 def k_tau (ρ : ℂ) : ℂ := 1 - ρ
 def k_sigma_tau (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- **Son involuciones y la tercera es la composición de las otras dos.** -/
+/-- **They are involutions and the third is the composition of the other two.** -/
 theorem klein_on_C (ρ : ℂ) :
     k_sigma (k_sigma ρ) = ρ ∧ k_tau (k_tau ρ) = ρ ∧ k_sigma_tau (k_sigma_tau ρ) = ρ
     ∧ k_sigma (k_tau ρ) = k_sigma_tau ρ ∧ k_tau (k_sigma ρ) = k_sigma_tau ρ := by
@@ -79507,7 +79507,7 @@ theorem klein_on_C (ρ : ℂ) :
   · simp [k_sigma, k_tau, k_sigma_tau, map_sub, map_one]
   · simp [k_sigma, k_tau, k_sigma_tau]
 
-/-- **Conjugar fija exactamente el eje real.** -/
+/-- **Conjugation fixes exactly the real axis.** -/
 theorem k_sigma_fixed (ρ : ℂ) : k_sigma ρ = ρ ↔ ρ.im = 0 := by
   unfold k_sigma
   constructor
@@ -79529,7 +79529,7 @@ theorem k_tau_fixed (ρ : ℂ) : k_tau ρ = ρ ↔ ρ = 1 / 2 := by
   · intro h
     rw [h]; norm_num
 
-/-- **ρ ↦ 1 − ρ̄ fija exactamente la recta Re ρ = ½.** -/
+/-- **ρ ↦ 1 − ρ̄ fixes exactly the line Re ρ = ½.** -/
 theorem k_sigma_tau_fixed (ρ : ℂ) : k_sigma_tau ρ = ρ ↔ ρ.re = 1 / 2 := by
   unfold k_sigma_tau
   constructor
@@ -79548,15 +79548,15 @@ theorem k_sigma_tau_fixed (ρ : ℂ) : k_sigma_tau ρ = ρ ↔ ρ.re = 1 / 2 := 
    §9  SÍNTESIS
    ═══════════════════════════════════════════════════════════════════════════ -/
 
-/-- **Un solo marco: φ y el S₃ de la celda en sus tres caras.**
-    (A) Global, nivel 60: son independientes, el espejo puro de la tríada
-        (41) fija φ, y toda involución fija φ.
-    (B) Arquimediana: φ es escalar (la torre, y el módulo φ^{−λ} = ½ de Ω̂),
-        y conmuta con la rotación y el espejo.
-    (C) Binaria: la celda es 𝔽₂ × ℤ[φ]/2, la rotación es ×φ, el espejo es la
-        conjugación de φ, la complementariedad es el bit del eje, y el
-        pliegue es 1 + φ + φ² = 0.
-    Más la torre de celdas y la recursión que ve E³. -/
+/-- **A single frame: φ and the S₃ of the cell in its three faces.**
+    (A) Global, level 60: they are independent, the pure mirror of the triad
+        (41) fixes φ, and every involution fixes φ.
+    (B) Archimedean: φ is a scalar (the tower, and the modulus φ^{−λ} = ½ of Ω̂),
+        and commutes with the rotation and the mirror.
+    (C) Binary: the cell is 𝔽₂ × ℤ[φ]/2, the rotation is ×φ, the mirror is the
+        conjugation of φ, complementarity is the axis bit, and the
+        fold is 1 + φ + φ² = 0.
+    Plus the tower of cells and the recursion that E³ sees. -/
 theorem one_framework_three_faces (ω : ℂ) (h3 : ω ^ 3 = 1) (h1 : 1 + ω + ω ^ 2 = 0) :
     -- (A)
     ((41 : ZMod 60) * 41 = 1 ∧ chi_gauss 41 = 1 ∧ chi_eis 41 = -1 ∧ chi_gold 41 = 1)
@@ -79578,7 +79578,7 @@ theorem one_framework_three_faces (ω : ℂ) (h3 : ω ^ 3 = 1) (h1 : 1 + ω + ω
     ∧ (∀ v : Cell2, four2 (mir2 v) = ((four2 v).1, gconj (four2 v).2))
     ∧ (∀ v : Cell2, four2 (comp2 v) = ((four2 v).1 + 1, (four2 v).2))
     ∧ one2 + phi2 + gmul phi2 phi2 = 0
-    -- la torre
+    -- the tower
     ∧ (∀ k : ℕ, phi ^ (k + 2) = phi ^ (k + 1) + phi ^ k)
     ∧ (∀ y : ℝ, phi * (phi * y) = phi * y + y) :=
   ⟨eight_sign_patterns.2.2.1,
