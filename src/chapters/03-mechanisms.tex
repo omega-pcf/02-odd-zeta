@@ -343,8 +343,7 @@ characterise it as a fixed point.
 \end{equation}
 The continued fraction $1+1/(1+1/(1+\cdots))$ converges to $\golden$.
 \end{lemma}
-\witness[phi\_continued\_fraction]{P}
-for the convergence; the identity is \code{φ\_self\_ref}.
+\witnessblock[phi\_continued\_fraction]{P}{for the convergence; the identity is \code{φ\_self\_ref}.}
 
 \begin{proof}
 From $\golden^2 = \golden + 1$ \textup{(\cref{sec:ring})} divide both
@@ -360,8 +359,7 @@ $F_n=(\golden^n-(-\golden)^{-n})/\sqrt5$, so $F_{n+1}/F_n\to\golden$.
 \end{equation}
 The nested radical $\sqrt{1+\sqrt{1+\cdots}}$ converges to $\golden$.
 \end{lemma}
-\witness[phi\_nested\_radical]{P}
-for the convergence; the identity is \code{φ\_nested\_ref}.
+\witnessblock[phi\_nested\_radical]{P}{for the convergence; the identity is \code{φ\_nested\_ref}.}
 
 \begin{proof}
 From $\golden^2 = \golden + 1 = 1 + \golden$ and $\golden > 0$,
@@ -1153,8 +1151,7 @@ lift decides $\varepsilon(p)$, which is read in the coordinates $F_p$, $F_{p-1}$
 \begin{proposition}\label{prop:pisano}
 The Fibonacci sequence modulo $5$ has period $20$, the conductor of \cref{sec:choice}.
 \end{proposition}
-\witness[pisano\_five\_is\_twenty]{P}
-\emph{The period is classical}~\cite{wall60}.
+\witnessblock[pisano\_five\_is\_twenty]{P}{\emph{The period is classical}~\cite{wall60}.}
 \begin{proof}
 Modulo $5$ the sequence is $0,1,1,2,3,0,3,3,1,4,0,4,4,3,2,0,2,2,4,1,0,1$: the pair $(0,1)$ first
 returns at index $20$.
@@ -2011,8 +2008,7 @@ product of those of $\zeta$ and $L$, uniformly in the character value $0,\pm1$.
 \end{equation}
 where $T_K = 2\pi\log\golden$ is the period of $T^2_{\mathrm{PCF}}$.
 \end{theorem}
-\witness[anchor\_is\_a\_crossed\_identity]{P}
-given the class-number formula.
+\witnessblock[anchor\_is\_a\_crossed\_identity]{P}{given the class-number formula.}
 
 \begin{proof}
 Dirichlet class-number formula for $\mathbb{Q}(\sqrt{5})$.  With
@@ -2284,10 +2280,7 @@ The kernels at the three classes of special values are:
 In all three cases, the organising structure is identical: the same
 $\chi_5(a)$-weights over the same pentagonal points $\{a/5\}_{a=1}^{4}$.
 \end{theorem}
-\witness[hurwitz\_representation\_L\_chi5]{P}
-for \eqref{eq:hurwitz-rep} with
-$\Re s>1$; its continuation and the kernels \eqref{eq:kernel-s1}--\eqref{eq:kernel-even}
-are classical.
+\witnessblock[hurwitz\_representation\_L\_chi5]{P}{for \eqref{eq:hurwitz-rep} with $\Re s>1$; its continuation and the kernels \eqref{eq:kernel-s1}--\eqref{eq:kernel-even} are classical.}
 
 \begin{proof}
 Equation~\cref{eq:hurwitz-rep} is well-established \cite[Ch.~12]{apostol76}: any periodic Dirichlet
@@ -2684,8 +2677,7 @@ The factor $N(\mathfrak p^k)$ is the normalisation of the Connes--Consani formul
 the Lean statements below concern the local values of $\Lambda_K$ and the number of
 primes above $p$.
 \end{theorem}
-\witness[F1v2.pcf\_counting\_weights]{P}
-for the weights at the prime-power norms,
+\witnessblock[F1v2.pcf\_counting\_weights]{P}{for the weights at the prime-power norms,}
 
 \witness[F1v2.pcf\_counting\_local, F1v2.local\_log\_deriv]{P}
 for the local assembly, the global identity being the Connes--Consani integral formula; its components carry certificates of derivation
