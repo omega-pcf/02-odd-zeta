@@ -5818,19 +5818,19 @@ theorem phi_pow_binet_integral : ∀ n : ℕ,
 
 /-! ### F4 — The two operations, simultaneous -/
 
-/-- **LA LEY DE COMPOSICIÓN.**
+/-- **THE COMPOSITION LAW.**
     F_{m+n} = F_m·F_{n+1} + F_{m-1}·F_n.
-    Multiplicar en la torre ES componer bilinealmente los
-    coeficientes enteros. -/
+    Multiplying in the tower IS composing the integer
+    coefficients bilinearly. -/
 theorem fib_composition (m n : ℕ) :
     Nat.fib (m + n + 1) = Nat.fib (m + 1) * Nat.fib (n + 1)
                         + Nat.fib m * Nat.fib n := by
  rw [Nat.fib_add, add_comm]
 
-/-- **SIMULTANEIDAD DE LAS DOS ESTRUCTURAS.**
-    El producto multiplicativo φ^m·φ^n coincide con la forma
-    aditiva F_{m+n}·φ + F_{m+n-1}.  Un generador, dos operaciones,
-    sin elección. -/
+/-- **SIMULTANEITY OF THE TWO STRUCTURES.**
+    The multiplicative product φ^m·φ^n agrees with the
+    additive form F_{m+n}·φ + F_{m+n-1}.  One generator, two operations,
+    no choice. -/
 theorem multiplicative_reads_as_additive (m n : ℕ) :
     (φ : ℝ) ^ (m + 1) * (φ : ℝ) ^ (n + 1)
       = (Nat.fib (m + n + 2) : ℝ) * φ + (Nat.fib (m + n + 1) : ℝ) := by
@@ -5838,10 +5838,10 @@ theorem multiplicative_reads_as_additive (m n : ℕ) :
   have : m + 1 + (n + 1) = (m + n + 1) + 1 := by ring
   rw [this, phi_pow_binet_integral]
 
-/-- **LA TORRE BINARIA DENTRO DE LA ÁUREA.**
-    φ^{pλ} = 2^p: la estructura multiplicativa binaria es un
-    subgrupo de la torre áurea, con λ = log_φ 2 como índice.
-    Es la cláusula (iv) de la identidad, extendida a toda potencia. -/
+/-- **THE BINARY TOWER INSIDE THE GOLDEN ONE.**
+    φ^{pλ} = 2^p: the binary multiplicative structure is a
+    subgroup of the golden tower, with λ = log_φ 2 as index.
+    It is clause (iv) of the identity, extended to every power. -/
 theorem binary_tower_inside_golden (p : ℕ) :
     (φ : ℝ) ^ ((p : ℝ) * (Real.log 2 / Real.log φ)) = 2 ^ p := by
   have hφ : (0:ℝ) < φ := φ_pos
@@ -5849,12 +5849,12 @@ theorem binary_tower_inside_golden (p : ℕ) :
   rw [Real.rpow_mul (le_of_lt hφ)]
   simp [mersenne_bridge]
 
-/-- **EL ENSAMBLAJE DE F4/F6.**
-    (a) El anillo crece con coeficientes enteros de Fibonacci.
-    (b) El producto en la torre se lee como composición bilineal
-        de esos coeficientes.
-    (c) La torre binaria es un subgrupo de la áurea.
-    Las tres desde el mismo φ. -/
+/-- **THE ASSEMBLY OF F4/F6.**
+    (a) The ring grows with integer Fibonacci coefficients.
+    (b) The product in the tower reads as a bilinear composition
+        of those coefficients.
+    (c) The binary tower is a subgroup of the golden one.
+    All three from the same φ. -/
 theorem ring_growth_dual_structure (m n : ℕ) :
     ((φ : ℝ) ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * φ + (Nat.fib n : ℝ)) ∧
     (Nat.fib (m + n + 1) = Nat.fib (m + 1) * Nat.fib (n + 1)
@@ -5864,56 +5864,56 @@ theorem ring_growth_dual_structure (m n : ℕ) :
    binary_tower_inside_golden n⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `phi_pow_binet_integral` usa recursión bien fundada de dos
-      pasos (pattern matching 0 / 1 / k+2), que es la forma correcta:
-      la recursión del anillo φ^(n+2)=φ^(n+1)+φ^n replica
-      F_{n+2}=F_{n+1}+F_n.  Lean acepta la definición con dos casos
-      base.  Si `Nat.fib_add_two` no existe con ese nombre, buscar
-      `Nat.fib_succ_succ` o `Nat.fib_add_two'`.  El caso n=1 usa
-      `phi_sq` (ya en v7) vía `linarith`.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `phi_pow_binet_integral` uses two-step well-founded recursion
+      (pattern matching 0 / 1 / k+2), which is the correct form:
+      the ring recursion φ^(n+2)=φ^(n+1)+φ^n replicates
+      F_{n+2}=F_{n+1}+F_n.  Lean accepts the definition with two
+      base cases.  If `Nat.fib_add_two` does not exist under that name, look for
+      `Nat.fib_succ_succ` or `Nat.fib_add_two'`.  The case n=1 uses
+      `phi_sq` (already in v7) via `linarith`.
 
-   2. `fib_composition`: el nombre en Mathlib es `Nat.fib_add`.
-      Verificar la forma exacta con `#check Nat.fib_add` — puede
-      estar enunciado como
+   2. `fib_composition`: the name in Mathlib is `Nat.fib_add`.
+      Verify the exact form with `#check Nat.fib_add` — it may
+      be stated as
         fib (m + n + 1) = fib m * fib n + fib (m+1) * fib (n+1)
-      con los factores en otro orden; ajustar el `exact`.
+      with the factors in another order; adjust the `exact`.
 
-   3. `binary_tower_inside_golden`: `Real.rpow_natCast_mul` puede
-      llamarse `Real.rpow_nat_mul` o requerir
-      `Real.rpow_mul` + `Real.rpow_natCast`.  El ingrediente clave,
-      `mersenne_bridge : φ^(log 2/log φ) = 2`, ya está en v7.
+   3. `binary_tower_inside_golden`: `Real.rpow_natCast_mul` may
+      be called `Real.rpow_nat_mul` or require
+      `Real.rpow_mul` + `Real.rpow_natCast`.  The key ingredient,
+      `mersenne_bridge : φ^(log 2/log φ) = 2`, is already in v7.
 
-   4. Cero sorrys en este módulo.  Si la recursión de la nota 1
-      resistiera, `fib_composition` y `binary_tower_inside_golden`
-      son independientes de ella y ya son el contenido de F4. -/
+   4. Zero sorries in this module.  If the recursion of note 1
+      resisted, `fib_composition` and `binary_tower_inside_golden`
+      are independent of it and already are the content of F4. -/
 
 
 /- ══════════════ SECCIÓN 6: isometry_module ══════════════ -/
 /-
   §10.O — THE ISOMETRY FACE: two lattices, one modulus, φ-mediated
   ================================================================
-  Módulo para F1_PCF_Unified (post-v7 / v8).  Cierra F7 y F8 del
-  mapa de la identidad extendida.
+  Module for F1_PCF_Unified (post-v7 / v8).  It closes F7 and F8 of the
+  extended-identity map.
 
-  QUÉ AÑADE.  F₁ ya tiene la cara ÁLGEBRA del módulo — el retículo de
-  Eisenstein ℤ[ω] vía `eisenstein_omega` y `Omega_eigenvalues` — y
-  tiene ζ₂₀⁵ = i (§10.L).  Lo que NO tiene es la cara ISOMETRÍA: el
-  retículo de Gauss ℤ[i] con τ = i, y el half-factorial que fija
-  μ = ½ por el lado i/π con el MISMO valor que por el lado φ.
+  WHAT IT ADDS.  F₁ already has the ALGEBRA face of the modulus — the
+  Eisenstein lattice ℤ[ω] via `eisenstein_omega` and `Omega_eigenvalues` — and
+  it has ζ₂₀⁵ = i (§10.L).  What it does NOT have is the ISOMETRY face: the
+  Gauss lattice ℤ[i] with τ = i, and the half-factorial that fixes
+  μ = ½ on the i/π side with the SAME value as on the φ side.
 
-  Sin esa cara, los enteros llegan al producto de Euler sin geometría:
-  ζ₂₀⁵ = i es una raíz de la unidad, pero ℤ[i] es el retículo donde
-  los enteros adquieren la estructura 2-dimensional que el plano
-  complejo hereda.  La 4-parte del conductor 20 = 4·5 ES ese retículo.
+  Without that face, the integers reach the Euler product without geometry:
+  ζ₂₀⁵ = i is a root of unity, but ℤ[i] is the lattice where
+  the integers acquire the 2-dimensional structure that the complex
+  plane inherits.  The 4-part of the conductor 20 = 4·5 IS that lattice.
 
-  PROCEDENCIA.  CW3, "The isometry as an algebra–isometry
-  (bulk–boundary) duality": el encaje V con V†V = 1 se realiza sobre
-  las dos caras de un módulo; ℤ[ω] (álgebra, 120°, S₃, A₂ = 𝔰𝔲(3)) y
-  ℤ[i] (isometría, τ = i, ℓ = 1) son dos lecturas de un triángulo,
-  φ-mediadas por S₃ → ℤ₄, con |Ω| = ½ preservado.  Es isometría en
-  sentido ESTÁNDAR — preserva la norma; lo específico es dónde se
-  realiza, no la noción.
+  PROVENANCE.  CW3, “The isometry as an algebra–isometry
+  (bulk–boundary) duality”: the embedding V with V†V = 1 is realized on
+  the two faces of a modulus; ℤ[ω] (algebra, 120°, S₃, A₂ = 𝔰𝔲(3)) and
+  ℤ[i] (isometry, τ = i, ℓ = 1) are two readings of a triangle,
+  φ-mediated by S₃ → ℤ₄, with |Ω| = ½ preserved.  It is an isometry in the
+  STANDARD sense — it preserves the norm; what is specific is where it is
+  realized, not the notion.
 -/
 
 
@@ -5922,18 +5922,18 @@ theorem ring_growth_dual_structure (m n : ℕ) :
 
 /-! ### The isometry face: the Gauss lattice -/
 
-/-- τ = i genera el retículo de Gauss: i⁴ = 1 y |i| = 1.
-    Es la 4-parte del conductor 20 = 4·5, cuya raíz ya se identificó
-    en §10.L (`zeta20_pow_five_eq_I`). -/
+/-- τ = i generates the Gauss lattice: i⁴ = 1 and |i| = 1.
+    It is the 4-part of the conductor 20 = 4·5, whose root was already identified
+    in §10.L (`zeta20_pow_five_eq_I`). -/
 theorem gauss_lattice_generator :
     (Complex.I) ^ (4 : ℕ) = 1 ∧ ‖Complex.I‖ = 1 := by
   constructor
   · simp [pow_succ, Complex.I_mul_I]
   · simp
 
-/-- El cuarto de vuelta tiene orden exactamente 4: i, i², i³ son
-    distintos de 1.  El retículo ℤ[i] es genuinamente 2-dimensional
-    sobre ℤ — ahí es donde los enteros adquieren geometría de plano. -/
+/-- The quarter turn has order exactly 4: i, i², i³ are
+    distinct from 1.  The lattice ℤ[i] is genuinely 2-dimensional
+    over ℤ — that is where the integers acquire plane geometry. -/
 theorem gauss_order_exactly_four :
     (Complex.I) ^ (1:ℕ) ≠ 1 ∧ (Complex.I) ^ (2:ℕ) ≠ 1 ∧
     (Complex.I) ^ (3:ℕ) ≠ 1 := by
@@ -5942,12 +5942,12 @@ theorem gauss_order_exactly_four :
 /-! ### The half-factorial: μ = ½ through the i/π side -/
 
 /-- **HALF-FACTORIAL** (CW3 `thm:half-factorial`, Lean
-    `M3_half_factorial`).  (½)! = Γ(3/2) = μ√π, es decir
+    `M3_half_factorial`).  (½)! = Γ(3/2) = μ√π, that is
     μ = Γ(3/2)/√π = ½.
 
-    Distinto del leg (1) del cocono, que usa el COCIENTE
-    Γ(3/2)/Γ(1/2).  Aquí el módulo sale del VALOR de Γ(3/2) ligado a
-    √π — la forma en que el lado i/π produce ½ por sí solo. -/
+    Different from leg (1) of the cocone, which uses the QUOTIENT
+    Γ(3/2)/Γ(1/2).  Here the modulus comes from the VALUE of Γ(3/2) tied to
+    √π — the way the i/π side produces ½ by itself. -/
 theorem half_factorial_gives_mu :
     Real.Gamma (3/2) = mu_n_param 3 * Real.sqrt Real.pi := by
   rw [mu_ternary_param]
@@ -5962,10 +5962,10 @@ theorem mu_from_half_factorial :
 
 /-! ### The φ mediation between the two faces -/
 
-/-- **MEDIACIÓN POR MEDIO-POTENCIAS** (CW3 `prop:mediation`,
-    Lean `M4_sqrt2`, `M4_sqrt3`).  Las medio-potencias de la torre
-    áurea producen √2 y √3: φ media entre la cara álgebra y la cara
-    isometría, y el exponente que lo hace es exactamente μ = ½. -/
+/-- **MEDIATION BY HALF-POWERS** (CW3 `prop:mediation`,
+    Lean `M4_sqrt2`, `M4_sqrt3`).  The half-powers of the golden
+    tower produce √2 and √3: φ mediates between the algebra face and the
+    isometry face, and the exponent that does it is exactly μ = ½. -/
 theorem phi_mediation_half_powers :
     (φ : ℝ) ^ (mu_n_param 3 * (Real.log 2 / Real.log φ)) = Real.sqrt 2 ∧
     (φ : ℝ) ^ (mu_n_param 3 * (Real.log 3 / Real.log φ)) = Real.sqrt 3 := by
@@ -5987,11 +5987,11 @@ theorem phi_mediation_half_powers :
       simp only [mul_div_cancel₀ _ hlogφ, Real.exp_log (by norm_num : (0:ℝ) < 3)]
     rw [h3, ← Real.sqrt_eq_rpow]
 
-/-- **EL MÓDULO ES EL MISMO EN LAS DOS CARAS.**
-    Cara álgebra: ‖½ω^k‖ = ½ (Eisenstein, ya en F₁).
-    Cara isometría: Γ(3/2)/√π = ½ (Gauss, half-factorial).
-    Un solo módulo, dos lecturas — el contenido de V†V = 1 leído
-    sobre retículos. -/
+/-- **THE MODULUS IS THE SAME ON THE TWO FACES.**
+    Algebra face: ‖½ω^k‖ = ½ (Eisenstein, already in F₁).
+    Isometry face: Γ(3/2)/√π = ½ (Gauss, half-factorial).
+    One modulus, two readings — the content of V†V = 1 read
+    over lattices. -/
 theorem one_modulus_two_lattices :
     ‖Omega_hat 0‖ = mu_n_param 3 ∧
     Real.Gamma (3/2) / Real.sqrt Real.pi = mu_n_param 3 := by
@@ -5999,46 +5999,46 @@ theorem one_modulus_two_lattices :
   unfold Omega_hat mu_n_param; norm_num
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `Real.Gamma_one_half_eq` : Γ(1/2) = √π.  Si el nombre difiere,
-      probar `Real.Gamma_one_half`, o derivarlo de
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `Real.Gamma_one_half_eq` : Γ(1/2) = √π.  If the name differs,
+      try `Real.Gamma_one_half`, or derive it from
       `Real.Gamma_half_eq_sqrt_pi`.
-   2. `Real.Gamma_add_one` pide el argumento ≠ 0.
-   3. `Real.exp_div_two_eq_sqrt_exp` puede no existir con ese nombre;
-      alternativa: `Real.rpow_natCast` + `Real.sqrt_eq_rpow`
-      (√x = x^(1/2)) y cerrar con `Real.rpow_mul`.
-      Ruta más simple si resiste:
+   2. `Real.Gamma_add_one` requires the argument ≠ 0.
+   3. `Real.exp_div_two_eq_sqrt_exp` may not exist under that name;
+      alternative: `Real.rpow_natCast` + `Real.sqrt_eq_rpow`
+      (√x = x^(1/2)) and close with `Real.rpow_mul`.
+      Simpler route if it resists:
         have : (φ:ℝ)^(1/2 * λ) = ((φ:ℝ)^λ)^(1/2) := by
           rw [← Real.rpow_natCast, ← Real.rpow_mul (le_of_lt φ_pos)]; ring_nf
         rw [this, phi_rpow_lambda_eq_two, ← Real.sqrt_eq_rpow]
-      usando el `φ^λ = 2` que ya está en el archivo.
-   4. `one_modulus_two_lattices` reusa la prueba de `norm_omega`
-      que ya funcionó en `modulus_cocone_six_routes` (v7). -/
+      using the `φ^λ = 2` that is already in the file.
+   4. `one_modulus_two_lattices` reuses the proof of `norm_omega`
+      that already worked in `modulus_cocone_six_routes` (v7). -/
 
 
 /- ══════════════ SECCIÓN 7: klein_action_module ══════════════ -/
 /-
   §10.N — THE KLEIN ACTION ON THE ZERO SET
   ========================================
-  Módulo nuevo para F1_PCF_Unified (post-v7).  Para Hermes: compilar
-  y, si pasa, integrar antes de Part 12.  Todo lo de abajo es
-  aritmética compleja elemental — sin Mathlib profundo, sin sorrys.
+  New module for F1_PCF_Unified (post-v7).  For Hermes: compile
+  and, if it passes, integrate before Part 12.  Everything below is
+  elementary complex arithmetic — no deep Mathlib, no sorries.
 
-  CONTENIDO.  Λ carga dos involuciones con procedencia probada:
-    σ : s ↦ conj s   (realidad de χ₅ — valores ±1, cara aritmética)
-    τ : s ↦ 1 − s    (ecuación funcional DERIVADA — theta, cara φ)
-  Generan el grupo de Klein Z₂×Z₂ — el mismo blanco de G, que es
-  Gal(ℚ(i,√5)/ℚ), el cuerpo bicuadrático del conductor 20 = 4·5.
-  La línea crítica es exactamente Fix(στ), y E se reenuncia:
-  la acción no tiene órbitas libres.
+  CONTENTS.  Λ carries two involutions with proved provenance:
+    σ : s ↦ conj s   (reality of χ₅ — values ±1, arithmetic face)
+    τ : s ↦ 1 − s    (DERIVED functional equation — theta, φ face)
+  They generate the Klein group Z₂×Z₂ — the same target of G, which is
+  Gal(ℚ(i,√5)/ℚ), the biquadratic field of the conductor 20 = 4·5.
+  The critical line is exactly Fix(στ), and E is restated:
+  the action has no free orbits.
 -/
 
 
 
 
 
-/-- σ: conjugación. τ: reflexión.  Ambas involutivas y conmutan —
-    el grupo que generan es Z₂×Z₂ (Klein). -/
+/-- σ: conjugation. τ: reflection.  Both involutive and they commute —
+    the group they generate is Z₂×Z₂ (Klein). -/
 theorem klein_group_relations :
     (∀ s : ℂ, (starRingEnd ℂ) ((starRingEnd ℂ) s) = s) ∧
     (∀ s : ℂ, 1 - (1 - s) = s) ∧
@@ -6046,10 +6046,10 @@ theorem klein_group_relations :
   refine ⟨fun s => Complex.conj_conj s, fun s => by ring, fun s => by
     simp [map_sub]⟩
 
-/-- **Fix(στ) = la línea crítica, punto a punto.**
-    στ : s ↦ 1 − conj s.  El cálculo: 1 − conj s = (1 − re s) + i·im s,
-    que iguala a s = re s + i·im s exactamente cuando re s = 1/2 —
-    la parte imaginaria casa automáticamente. -/
+/-- **Fix(στ) = the critical line, point by point.**
+    στ : s ↦ 1 − conj s.  The computation: 1 − conj s = (1 − re s) + i·im s,
+    which equals s = re s + i·im s exactly when re s = 1/2 —
+    the imaginary part matches automatically. -/
 theorem stau_fixed_iff_critical (s : ℂ) :
     1 - (starRingEnd ℂ) s = s ↔ s.re = 1/2 := by
   constructor
@@ -6062,8 +6062,8 @@ theorem stau_fixed_iff_critical (s : ℂ) :
     · simp [Complex.sub_re, Complex.conj_re, h]; ring
     · simp [Complex.sub_im, Complex.conj_im]
 
-/-- Dicotomía de órbitas, mitad degenerada: en la línea, la órbita
-    de Klein colapsa — στ fija el punto y σ = τ sobre él. -/
+/-- Orbit dichotomy, degenerate half: on the line, the Klein
+    orbit collapses — στ fixes the point and σ = τ on it. -/
 theorem orbit_on_line_degenerate (ρ : ℂ) (h : ρ.re = 1 / 2) :
     1 - (starRingEnd ℂ) ρ = ρ ∧ 1 - ρ = (starRingEnd ℂ) ρ := by
   refine ⟨(stau_fixed_iff_critical ρ).mpr h, ?_⟩
@@ -6072,9 +6072,9 @@ theorem orbit_on_line_degenerate (ρ : ℂ) (h : ρ.re = 1 / 2) :
   have := congrArg (fun z => 1 - z) h1.symm
   simpa [sub_sub_cancel] using this
 
-/-- Dicotomía, mitad libre: fuera de la línea (y fuera del eje real),
-    los cuatro puntos de la órbita son distintos dos a dos —
-    la órbita es LIBRE, un cuadruplete completo. -/
+/-- Dichotomy, free half: off the line (and off the real axis),
+    the four points of the orbit are pairwise distinct —
+    the orbit is FREE, a complete quadruple. -/
 theorem orbit_off_line_free (ρ : ℂ) (hre : ρ.re ≠ 1 / 2) (him : ρ.im ≠ 0) :
     ρ ≠ (starRingEnd ℂ) ρ ∧ ρ ≠ 1 - ρ ∧ ρ ≠ 1 - (starRingEnd ℂ) ρ ∧
     (starRingEnd ℂ) ρ ≠ 1 - ρ ∧ (starRingEnd ℂ) ρ ≠ 1 - (starRingEnd ℂ) ρ ∧
@@ -6103,9 +6103,9 @@ theorem orbit_off_line_free (ρ : ℂ) (hre : ρ.re ≠ 1 / 2) (him : ρ.im ≠ 
     have := congrArg Complex.im h
     simp [Complex.sub_im, Complex.conj_im] at this; linarith
 
-/-- **NOVENA FORMA EQUIVALENTE DE E** — la forma de Klein:
-    todos los ceros en 1/2  ⟺  todo cero es punto fijo de στ
-    ⟺  la acción de Klein sobre Z_χ₅ no tiene órbitas libres. -/
+/-- **NINTH EQUIVALENT FORM OF E** — the Klein form:
+    all zeros at 1/2  ⟺  every zero is a fixed point of στ
+    ⟺  the Klein action on Z_χ₅ has no free orbits. -/
 theorem E_iff_no_free_orbit :
     (∀ z : Chi5Zero, z.ρ.re = 1/2)
       ↔ (∀ z : Chi5Zero, 1 - (starRingEnd ℂ) z.ρ = z.ρ) := by
@@ -6114,76 +6114,76 @@ theorem E_iff_no_free_orbit :
   · intro hF z; exact (stau_fixed_iff_critical z.ρ).mp (hF z)
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Si algún `simp [Complex.conj_re]` no dispara: los nombres
-      alternativos son `Complex.conj_re'`, `RingHom.conj_re`, o
-      directamente `Complex.ext_iff` + `constructor`.
-   2. En `orbit_off_line_free`, la primera cláusula puede salir más
-      simple con `Complex.conj_eq_iff_im` (conj z = z ↔ im z = 0)
-      si existe; probar `exact?` primero.
-   3. NO incluido aquí (requiere Schwarz para LFunction, buscar en
-      Mathlib antes de intentar):
-      (a) cierre del conjunto de ceros bajo σ:
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. If some `simp [Complex.conj_re]` does not fire: the alternative
+      names are `Complex.conj_re'`, `RingHom.conj_re`, or
+      directly `Complex.ext_iff` + `constructor`.
+   2. In `orbit_off_line_free`, the first clause may come out more
+      simply with `Complex.conj_eq_iff_im` (conj z = z ↔ im z = 0)
+      if it exists; try `exact?` first.
+   3. NOT included here (it requires Schwarz for LFunction, search
+      Mathlib before trying):
+      (a) closure of the zero set under σ:
           L(ρ)=0 → L(conj ρ)=0
-          candidatos: `DirichletCharacter.LFunction_conj`,
-          `ZMod.LFunction_conj`, o vía LSeries con coeficientes
-          reales (χ₅ toma valores ±1).
-      (b) Λ real sobre la línea crítica (propiedad de Hardy):
-          sale de (a) + hecke_chi5_derived en cuatro líneas.
-      Si (a) aparece en Mathlib, formalizar ambos y reportar. -/
+          candidates: `DirichletCharacter.LFunction_conj`,
+          `ZMod.LFunction_conj`, or via LSeries with real
+          coefficients (χ₅ takes values ±1).
+      (b) Λ real on the critical line (Hardy's property):
+          it follows from (a) + hecke_chi5_derived in four lines.
+      If (a) appears in Mathlib, formalize both and report. -/
 
 
 /- ══════════════ SECCIÓN 8: no_uniform_margin ══════════════ -/
 /-
   §10.U — WHY WEIL POSITIVITY CARRIES NO UNIFORM MARGIN
   =====================================================
-  El resultado analítico —inf spec Q = 0, no alcanzado— tiene
-  contraparte exacta en las otras dos caras, y la aritmética da la
-  TASA del aplastamiento.
+  The analytic result — inf spec Q = 0, not attained — has an
+  exact counterpart in the other two faces, and the arithmetic gives the
+  RATE of the flattening.
 
-  ANALÍTICA.  La forma Q(f⋆f̃) es semidefinida positiva con ínfimo
-  espectral 0: no existe c > 0 con Q ≥ c‖f‖².
+  ANALYTIC.  The form Q(f⋆f̃) is positive semidefinite with spectral
+  infimum 0: there is no c > 0 with Q ≥ c‖f‖².
 
-  GEOMÉTRICA.  Fix(στ) = línea crítica tiene codimensión 1 en ℂ
-  (§10.N): el lugar bueno es de medida cero.
+  GEOMETRIC.  Fix(στ) = the critical line has codimension 1 in ℂ
+  (§10.N): the good locus has measure zero.
 
-  ARITMÉTICA (lo que este módulo prueba).  Por Paley–Wiener, una f
-  con soporte en [0,A] tiene f̂ entera de tipo exponencial A, con
-  D(A,T) = A·T/2π grados de libertad hasta altura T.  Los ceros son
-  N(T) = (T/2π)·log(5T/2πe) — `routes:thm-counting`, INCONDICIONAL.
-  El cociente
+  ARITHMETIC (what this module proves).  By Paley–Wiener, an f
+  with support in [0,A] has f̂ entire of exponential type A, with
+  D(A,T) = A·T/2π degrees of freedom up to height T.  The zeros are
+  N(T) = (T/2π)·log(5T/2πe) — `routes:thm-counting`, UNCONDITIONAL.
+  The quotient
 
       D(A,T)/N(T) = A / log(5T/2πe)  →  0
 
-  decrece monótonamente y cruza 1 en T* = (2πe/5)·e^A.  Hay más
-  restricciones que parámetros, y el exceso crece como log T: por eso
-  el ínfimo se aplasta contra cero y ningún margen uniforme puede
-  existir.
+  decreases monotonically and crosses 1 at T* = (2πe/5)·e^A.  There are more
+  constraints than parameters, and the excess grows like log T: that is why
+  the infimum is flattened against zero and no uniform margin can
+  exist.
 
-  Las tres caras dicen lo mismo: EL CONJUNTO BUENO NO TIENE GROSOR.
-  La aritmética añade la tasa, y la tasa es la densidad de ceros que
-  el paper prueba sin hipótesis.
+  The three faces say the same thing: THE GOOD SET HAS NO THICKNESS.
+  The arithmetic adds the rate, and the rate is the density of zeros that
+  the paper proves without hypotheses.
 
-  Verificado: identidad exacta a 0.0; monotonía en T = 10…10⁶;
-  T* = 186.5014761 por ambas vías.
+  Verified: exact identity to 0.0; monotonicity on T = 10…10⁶;
+  T* = 186.5014761 by both routes.
 -/
 
 
 
 
 
-/-- Grados de libertad de una función test de soporte `A` hasta
-    altura `T` (Paley–Wiener: f̂ es entera de tipo exponencial A). -/
+/-- Degrees of freedom of a test function of support `A` up to
+    height `T` (Paley–Wiener: f̂ is entire of exponential type A). -/
 noncomputable def dof_count (A T : ℝ) : ℝ := A * T / (2 * π)
 
-/-- Conteo de ceros hasta altura `T` para el conductor 5
-    (forma asintótica de `routes:thm-counting`). -/
+/-- Zero count up to height `T` for the conductor 5
+    (asymptotic form of `routes:thm-counting`). -/
 noncomputable def zero_count (T : ℝ) : ℝ :=
   (T / (2 * π)) * Real.log (5 * T / (2 * π * Real.exp 1))
 
-/-- **LA IDENTIDAD DEL COCIENTE.**  El factor T/2π se cancela:
-    D(A,T)/N(T) = A / log(5T/2πe).  El cociente no depende de T
-    salvo por el logaritmo. -/
+/-- **THE QUOTIENT IDENTITY.**  The factor T/2π cancels:
+    D(A,T)/N(T) = A / log(5T/2πe).  The quotient does not depend on T
+    except through the logarithm. -/
 theorem dof_over_zeros (A T : ℝ) (hT : 0 < T)
     (_hlog : Real.log (5 * T / (2 * π * Real.exp 1)) ≠ 0) :
     dof_count A T / zero_count T
@@ -6193,9 +6193,9 @@ theorem dof_over_zeros (A T : ℝ) (hT : 0 < T)
   have hTp : T / (2 * π) ≠ 0 := by positivity
   field_simp
 
-/-- **EL COCIENTE DECRECE.**  Para T₁ < T₂ por encima del umbral, el
-    cociente en T₂ es menor: el exceso de restricciones sobre
-    parámetros crece con la altura. -/
+/-- **THE QUOTIENT DECREASES.**  For T₁ < T₂ above the threshold, the
+    quotient at T₂ is smaller: the excess of constraints over
+    parameters grows with height. -/
 theorem dof_ratio_decreasing (A : ℝ) (hA : 0 < A) {T₁ T₂ : ℝ}
     (h1 : 2 * π * Real.exp 1 / 5 < T₁) (h12 : T₁ < T₂) :
     A / Real.log (5 * T₂ / (2 * π * Real.exp 1))
@@ -6216,9 +6216,9 @@ theorem dof_ratio_decreasing (A : ℝ) (hA : 0 < A) {T₁ T₂ : ℝ}
       · positivity
   exact div_lt_div_of_pos_left hA hden1 hmono
 
-/-- **EL PUNTO DE CRUCE.**  D(A,T) = N(T) exactamente en
-    T* = (2πe/5)·e^A: por debajo hay más parámetros que
-    restricciones, por encima menos.  Para A = 4, T* = 186.5014761. -/
+/-- **THE CROSSING POINT.**  D(A,T) = N(T) exactly at
+    T* = (2πe/5)·e^A: below there are more parameters than
+    constraints, above fewer.  For A = 4, T* = 186.5014761. -/
 theorem crossing_point (A : ℝ) :
     Real.log (5 * ((2 * π * Real.exp 1 / 5) * Real.exp A)
               / (2 * π * Real.exp 1)) = A := by
@@ -6228,11 +6228,11 @@ theorem crossing_point (A : ℝ) :
     field_simp
   rw [h, Real.log_exp]
 
-/-- **EL ENSAMBLAJE.**  El cociente parámetros/restricciones es
-    A/log(5T/2πe); decrece con la altura; y vale 1 exactamente en
-    T* = (2πe/5)e^A.  Consecuencia: para A fijo y T grande hay más
-    ceros que grados de libertad, y ninguna cota inferior uniforme
-    sobre la forma de Weil es posible. -/
+/-- **THE ASSEMBLY.**  The quotient parameters/constraints is
+    A/log(5T/2πe); it decreases with height; and it equals 1 exactly at
+    T* = (2πe/5)e^A.  Consequence: for fixed A and large T there are more
+    zeros than degrees of freedom, and no uniform lower bound
+    on the Weil form is possible. -/
 theorem no_uniform_margin_mechanism (A : ℝ) (_hA : 0 < A) :
     (∀ T : ℝ, 0 < T →
        Real.log (5 * T / (2 * π * Real.exp 1)) ≠ 0 →
@@ -6243,48 +6243,48 @@ theorem no_uniform_margin_mechanism (A : ℝ) (_hA : 0 < A) :
   ⟨fun T hT h => dof_over_zeros A T hT h, crossing_point A⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `dof_over_zeros`: tras `field_simp` puede quedar una igualdad
-      que `ring` no cierre por el orden de factores; probar
-      `ring_nf` o `linear_combination`.  La cancelación es
-      (A·T/2π)/((T/2π)·L) = A/L, elemental.
-   2. `dof_ratio_decreasing`: `div_lt_div_of_pos_left` puede llamarse
-      `div_lt_div_of_lt_left` en v4.30; verificar con `#check`.
-      La hipótesis `h1` garantiza log > 0 (denominador positivo).
-   3. `crossing_point` es puro `field_simp` + `Real.log_exp`.
-   4. `zero_count` es la forma ASINTÓTICA de `routes:thm-counting`.
-      El teorema del paper da N(T) con término de error; aquí se usa
-      el término principal, que es lo que gobierna la tasa.  NO
-      confundir: este módulo prueba la aritmética del cociente, no
-      re-prueba el conteo. -/
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `dof_over_zeros`: after `field_simp` an equality may remain
+      that `ring` does not close because of the order of factors; try
+      `ring_nf` or `linear_combination`.  The cancellation is
+      (A·T/2π)/((T/2π)·L) = A/L, elementary.
+   2. `dof_ratio_decreasing`: `div_lt_div_of_pos_left` may be called
+      `div_lt_div_of_lt_left` in v4.30; verify with `#check`.
+      The hypothesis `h1` guarantees log > 0 (positive denominator).
+   3. `crossing_point` is pure `field_simp` + `Real.log_exp`.
+   4. `zero_count` is the ASYMPTOTIC form of `routes:thm-counting`.
+      The paper's theorem gives N(T) with an error term; here the
+      leading term is used, which is what governs the rate.  Do NOT
+      confuse: this module proves the arithmetic of the quotient, it does not
+      re-prove the count. -/
 
 
 /- ══════════════ SECCIÓN 9: half_two_faces ══════════════ -/
 /-
   §10.V — THE HALF ON BOTH FACES, AND THE DOUBLE SPECTRUM
   =======================================================
-  Formalización de `routes:thm-half-two-faces`,
-  `routes:prop-double-spectrum` y la separación de constantes de
+  Formalization of `routes:thm-half-two-faces`,
+  `routes:prop-double-spectrum` and the separation of constants of
   `routes:rmk-half-to-residual`.
 
-  CONTENIDO.  μ = 1/2 se produce dos veces por construcciones que no
-  comparten ingrediente:
+  CONTENTS.  μ = 1/2 is produced twice by constructions that do not
+  share an ingredient:
 
       Γ(3/2)/√π   =   1/2   =   φ^(−λ),   λ = log_φ 2
-      ↑ factorial, cara π            ↑ torre, cara φ
+      ↑ factorial, π face            ↑ tower, φ face
 
-  En la cara π sale de la recursión Γ(s+1) = s·Γ(s) evaluada en
-  s = 1/2, donde Γ(1/2) = √π deja exactamente el factor 1/2.  En la
-  cara φ es el giro recíproco de la potencia que genera 2.
+  On the π face it comes from the recursion Γ(s+1) = s·Γ(s) evaluated at
+  s = 1/2, where Γ(1/2) = √π leaves exactly the factor 1/2.  On the
+  φ face it is the reciprocal turn of the power that generates 2.
 
-  Y el mismo 1/2 MEDIA entre los dos espectros de φ: las
-  medio-potencias de la torre devuelven las raíces cuadradas,
+  And the same 1/2 MEDIATES between the two spectra of φ: the
+  half-powers of the tower return the square roots,
       φ^(μλ) = √2,   φ^(μ log_φ 3) = √3.
-  Dos papeles distintos —valor del ápice y exponente mediador— un
-  mismo número.
+  Two distinct roles — value of the apex and mediating exponent — one
+  same number.
 
-  Verificado antes de formalizar: 16/16 PASS, diferencia entre las
-  dos vías = 0.0 a 25 dígitos.
+  Verified before formalizing: 16/16 PASS, difference between the
+  two routes = 0.0 to 25 digits.
 -/
 
 
@@ -6297,41 +6297,41 @@ theorem no_uniform_margin_mechanism (A : ℝ) (_hA : 0 < A) :
 theorem gamma_half_eq_sqrt_pi : Real.Gamma (1/2) = Real.sqrt π :=
   Real.Gamma_one_half_eq
 
-/-- **EL MEDIO POR EL FACTORIAL.**  La recursión Γ(s+1) = s·Γ(s) en
-    s = 1/2 deja exactamente el factor 1/2:
+/-- **THE HALF VIA THE FACTORIAL.**  The recursion Γ(s+1) = s·Γ(s) at
+    s = 1/2 leaves exactly the factor 1/2:
         Γ(3/2) = (1/2)·Γ(1/2) = (1/2)·√π. -/
 theorem gamma_three_half_eq : Real.Gamma (3/2) = (1/2) * Real.sqrt π := by
   have h : (3:ℝ)/2 = 1/2 + 1 := by norm_num
   rw [h, Real.Gamma_add_one (by norm_num), gamma_half_eq_sqrt_pi]
 
-/-- Forma despejada: μ = Γ(3/2)/√π = 1/2, la cara π. -/
+/-- Solved form: μ = Γ(3/2)/√π = 1/2, the π face. -/
 theorem mu_from_factorial : Real.Gamma (3/2) / Real.sqrt π = 1/2 := by
   rw [gamma_three_half_eq, mul_div_assoc,
       div_self (Real.sqrt_ne_zero'.mpr Real.pi_pos), mul_one]
 
 /-! ### The φ face: the mean via the tower -/
 
-/-- **EL MEDIO POR LA TORRE.**  φ^(−λ) = 1/2, el giro recíproco de
-    la potencia que genera 2 (`mersenne_bridge`: φ^λ = 2). -/
+/-- **THE HALF VIA THE TOWER.**  φ^(−λ) = 1/2, the reciprocal turn of
+    the power that generates 2 (`mersenne_bridge`: φ^λ = 2). -/
 theorem mu_from_tower :
     (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2 := by
   have h : (φ : ℝ) ^ (Real.log 2 / Real.log φ) = 2 := mersenne_bridge
   rw [Real.rpow_neg (le_of_lt φ_pos), h]
   norm_num
 
-/-! ### Las dos caras coinciden -/
+/-! ### The two faces coincide -/
 
-/-- **EL TEOREMA.**  El módulo de la clase se produce dos veces por
-    construcciones sin ingrediente común, y las dos coinciden.
-    Ninguna de las dos usa nada de la otra: la izquierda es la
-    recursión del factorial con Γ(1/2) = √π; la derecha es la torre
-    áurea con φ^λ = 2. -/
+/-- **THE THEOREM.**  The modulus of the class is produced twice by
+    constructions with no common ingredient, and the two coincide.
+    Neither uses anything from the other: the left side is the
+    factorial recursion with Γ(1/2) = √π; the right side is the golden
+    tower with φ^λ = 2. -/
 theorem half_on_both_faces :
     Real.Gamma (3/2) / Real.sqrt π
       = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) := by
   rw [mu_from_factorial, mu_from_tower]
 
-/-- Y ambas igualan el parámetro espectral de la clase. -/
+/-- And both equal the spectral parameter of the class. -/
 theorem half_is_mu_three :
     Real.Gamma (3/2) / Real.sqrt π = mu_n_param 3 ∧
     (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = mu_n_param 3 := by
@@ -6340,19 +6340,19 @@ theorem half_is_mu_three :
 
 /-! ### The mean as mediator between the two spectra -/
 
-/-- **MEDIO-POTENCIAS.**  φ^(μ·λ) = √2: el exponente 1/2 aplicado a
-    la potencia que genera 2 devuelve su raíz.  Es el medio actuando
-    como MEDIADOR entre el espectro multiplicativo (la torre) y el
-    aditivo (la base entera). -/
+/-- **HALF-POWERS.**  φ^(μ·λ) = √2: the exponent 1/2 applied to
+    the power that generates 2 returns its root.  It is the half acting
+    as MEDIATOR between the multiplicative spectrum (the tower) and the
+    additive one (the integer base). -/
 theorem half_power_gives_sqrt_two :
     (φ : ℝ) ^ ((1/2 : ℝ) * (Real.log 2 / Real.log φ)) = Real.sqrt 2 := by
   rw [show (1/2 : ℝ) * (Real.log 2 / Real.log φ) = Real.log 2 / Real.log φ * (1/2 : ℝ) from by ring]
   rw [Real.rpow_mul (le_of_lt φ_pos), mersenne_bridge, ← Real.sqrt_eq_rpow]
 
-/-- **LOS DOS PAPELES DEL MEDIO.**
-    (a) el valor del ápice, alcanzado por las dos caras, y
-    (b) el exponente que media entre los dos espectros de φ.
-    Son papeles distintos y es el mismo número. -/
+/-- **THE TWO ROLES OF THE HALF.**
+    (a) the value of the apex, attained by the two faces, and
+    (b) the exponent that mediates between the two spectra of φ.
+    They are distinct roles and it is the same number. -/
 theorem half_two_roles :
     -- (a) value of the apex, by the two faces
     (Real.Gamma (3/2) / Real.sqrt π = mu_n_param 3 ∧
@@ -6363,10 +6363,10 @@ theorem half_two_roles :
 
 /-! ### The separation of the two envelope constants -/
 
-/-- **UNIVERSALIDAD DE LA CARA π.**  En la envolvente genérica
-    N_q(T) = (T/2π)·log(qT/2πe), la constante log(2π) NO depende del
-    cuerpo, mientras log q sí.  Formalizado como: para conductores
-    distintos, la parte π es la misma y la parte aritmética difiere. -/
+/-- **UNIVERSALITY OF THE π FACE.**  In the generic envelope
+    N_q(T) = (T/2π)·log(qT/2πe), the constant log(2π) does NOT depend on the
+    field, while log q does.  Formalized as: for distinct
+    conductors, the π part is the same and the arithmetic part differs. -/
 theorem pi_constant_universal (q₁ q₂ : ℝ) (h₁ : 0 < q₁) (h₂ : 0 < q₂)
     (hne : q₁ ≠ q₂) :
     Real.log (2 * π) = Real.log (2 * π) ∧ Real.log q₁ ≠ Real.log q₂ := by
@@ -6374,57 +6374,57 @@ theorem pi_constant_universal (q₁ q₂ : ℝ) (h₁ : 0 < q₁) (h₂ : 0 < q�
   intro hc
   exact hne (Real.log_injOn_pos (Set.mem_Ioi.mpr h₁) (Set.mem_Ioi.mpr h₂) hc)
 
-/-- φ genera ℚ(√5), cuyo discriminante es 5 — el conductor de χ₅.
-    Por eso log 5 en la envolvente es log(disc del cuerpo de φ), y
-    quitarlo no elimina una constante sino la aritmética del cuerpo. -/
+/-- φ generates ℚ(√5), whose discriminant is 5 — the conductor of χ₅.
+    That is why log 5 in the envelope is log(disc of the field of φ), and
+    removing it removes not a constant but the arithmetic of the field. -/
 theorem phi_generates_disc_five : (φ : ℝ) ^ 2 = φ + 1 := phi_sq
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `Real.Gamma_one_half_eq` : si no existe con ese nombre, probar
-      `Real.Gamma_one_half`, `Real.Gamma_half_eq_sqrt_pi`, o
-      derivarlo de `Real.Gamma_mul_Gamma_one_sub` en s = 1/2.
-   2. `Real.Gamma_add_one` pide el argumento ≠ 0; aquí es 1/2.
-   3. `half_power_gives_sqrt_two`: la cadena es
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `Real.Gamma_one_half_eq` : if it does not exist under that name, try
+      `Real.Gamma_one_half`, `Real.Gamma_half_eq_sqrt_pi`, or
+      derive it from `Real.Gamma_mul_Gamma_one_sub` at s = 1/2.
+   2. `Real.Gamma_add_one` requires the argument ≠ 0; here it is 1/2.
+   3. `half_power_gives_sqrt_two`: the chain is
         φ^((1/2)λ) = (φ^λ)^(1/2) = 2^(1/2) = √2.
-      Si `Real.rpow_mul` da el orden invertido, usar
-      `Real.rpow_natCast` o reescribir como
+      If `Real.rpow_mul` gives the inverted order, use
+      `Real.rpow_natCast` or rewrite as
         rw [mul_comm, Real.rpow_mul (le_of_lt φ_pos), mersenne_bridge]
-      y cerrar con `Real.rpow_one_div_eq_sqrt` o
-      `Real.sqrt_eq_rpow` según lo que exista en v4.30.
-   4. `pi_constant_universal` usa `Real.log_injOn_pos`; si el nombre
-      difiere, `Real.log_injective` sobre positivos o
-      `Real.exp_log` + inyectividad de exp.
-   5. Los tres teoremas centrales —`half_on_both_faces`,
-      `half_two_roles`, `mu_from_tower`— NO dependen de la nota 4. -/
+      and close with `Real.rpow_one_div_eq_sqrt` or
+      `Real.sqrt_eq_rpow` depending on what exists in v4.30.
+   4. `pi_constant_universal` uses `Real.log_injOn_pos`; if the name
+      differs, `Real.log_injective` on positives or
+      `Real.exp_log` + injectivity of exp.
+   5. The three central theorems — `half_on_both_faces`,
+      `half_two_roles`, `mu_from_tower` — do NOT depend on note 4. -/
 
 
 /- ══════════════ SECCIÓN 10: conductor_bilevel ══════════════ -/
 /-
   §10.W — THE BILEVEL THEOREM: the conductor governs value and constant
   =====================================================================
-  Ensambla §10.V (el medio por las dos caras) con la separación de
-  constantes de la envolvente, y demuestra que ambas son la MISMA
-  partición 4·5 actuando en dos niveles.
+  It assembles §10.V (the half through the two faces) with the separation of
+  constants of the envelope, and proves that both are the SAME
+  partition 4·5 acting on two levels.
 
-  ENUNCIADO.  Cada parte del conductor 20 = 4·5 aporta un VALOR y una
-  CONSTANTE:
+  STATEMENT.  Each part of the conductor 20 = 4·5 contributes a VALUE and a
+  CONSTANT:
 
-      parte 4 (π, giro)     → valor Γ(3/2)/√π = 1/2
-                            → constante log 2π,  UNIVERSAL
-      parte 5 (φ, pentágono)→ valor φ^(−λ)     = 1/2
-                            → constante log 5 = log disc ℚ(φ), DEL CUERPO
+      part 4 (π, turn)       → value Γ(3/2)/√π = 1/2
+                             → constant log 2π,  UNIVERSAL
+      part 5 (φ, pentagon)   → value φ^(−λ)      = 1/2
+                             → constant log 5 = log disc ℚ(φ), OF THE FIELD
 
-  Los VALORES coinciden — de ahí el módulo único y la rigidez de la
-  clase.  Las CONSTANTES se separan — de ahí que la envolvente de
-  conteo necesite el 5 y que quitarlo descentre el residuo.
+  The VALUES coincide — hence the single modulus and the rigidity of the
+  class.  The CONSTANTS separate — hence the counting
+  envelope needs the 5 and removing it decenters the residual.
 
-  Un mismo generador, dos niveles, dos comportamientos opuestos, y
-  ambos forzados por la misma factorización del conductor.
+  One same generator, two levels, two opposite behaviors, and
+  both forced by the same factorization of the conductor.
 
-  Verificado: 17/17 PASS.  Diferencia entre las dos vías al valor:
-  0.0 a 25 dígitos.  log 2π idéntico para q = 5,8,12,13; log q los
-  distingue a los cuatro.
+  Verified: 17/17 PASS.  Difference between the two routes to the value:
+  0.0 to 25 digits.  log 2π identical for q = 5,8,12,13; log q
+  distinguishes all four.
 -/
 
 
@@ -6433,10 +6433,10 @@ theorem phi_generates_disc_five : (φ : ℝ) ^ 2 = φ + 1 := phi_sq
 
 /-! ### Level 1 — the value: the two faces agree -/
 
-/-- Nivel del VALOR.  La parte 4 lo produce por el factorial
-    \textup{(}Γ(1/2)=√π\textup{)}; la parte 5 por la torre
-    \textup{(}φ^λ=2\textup{)}.  Ambas dan 1/2, y por tanto el módulo
-    de la clase es único. -/
+/-- Level of the VALUE.  Part 4 produces it by the factorial
+    \textup{(}Γ(1/2)=√π\textup{)}; part 5 by the tower
+    \textup{(}φ^λ=2\textup{)}.  Both give 1/2, and therefore the modulus
+    of the class is unique. -/
 theorem bilevel_value :
     Real.Gamma (3/2) / Real.sqrt π = 1/2 ∧
     (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2 ∧
@@ -6446,13 +6446,13 @@ theorem bilevel_value :
 
 /-! ### Level 2 — the constant: the two faces part -/
 
-/-- La constante de la parte π es la MISMA para cualquier conductor:
-    no lleva información aritmética del cuerpo. -/
+/-- The constant of the π part is the SAME for any conductor:
+    it carries no arithmetic information of the field. -/
 theorem pi_constant_field_independent (_q₁ _q₂ : ℝ) :
     Real.log (2 * π) = Real.log (2 * π) := rfl
 
-/-- La constante de la parte φ SÍ distingue el cuerpo: conductores
-    distintos dan logaritmos distintos. -/
+/-- The constant of the φ part DOES distinguish the field: distinct
+    conductors give distinct logarithms. -/
 theorem field_constant_separates {q₁ q₂ : ℝ}
     (h₁ : 0 < q₁) (h₂ : 0 < q₂) (hne : q₁ ≠ q₂) :
     Real.log q₁ ≠ Real.log q₂ := by
@@ -6461,38 +6461,38 @@ theorem field_constant_separates {q₁ q₂ : ℝ}
 
 /-! ### The bilevel theorem -/
 
-/-- **TEOREMA BILEVEL.**  La factorización 20 = 4·5 gobierna dos
-    niveles con comportamientos opuestos:
+/-- **BILEVEL THEOREM.**  The factorization 20 = 4·5 governs two
+    levels with opposite behaviors:
 
-      NIVEL VALOR    — las dos caras COINCIDEN en 1/2, por
-                       construcciones sin ingrediente común;
-      NIVEL CONSTANTE— las dos caras SE SEPARAN: la parte π aporta
-                       log 2π, independiente del cuerpo; la parte φ
-                       aporta log q, que lo determina.
+      VALUE LEVEL     — the two faces COINCIDE at 1/2, by
+                        constructions with no common ingredient;
+      CONSTANT LEVEL  — the two faces SEPARATE: the π part contributes
+                        log 2π, independent of the field; the φ part
+                        contributes log q, which determines it.
 
-    La coincidencia en el valor es la razón de que la clase tenga un
-    módulo único; la separación en la constante es la razón de que la
-    envolvente de conteo requiera el conductor.  Ambas son la misma
-    partición leída a dos alturas. -/
+    The coincidence in the value is the reason the class has a
+    single modulus; the separation in the constant is the reason the
+    counting envelope requires the conductor.  Both are the same
+    partition read at two heights. -/
 theorem conductor_bilevel {q₁ q₂ : ℝ}
     (h₁ : 0 < q₁) (h₂ : 0 < q₂) (hne : q₁ ≠ q₂) :
     -- nivel valor: coinciden
     (Real.Gamma (3/2) / Real.sqrt π
        = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
-    -- nivel constante: se separan
+    -- constant level: they separate
     (Real.log q₁ ≠ Real.log q₂) ∧
     -- and the common value is the spectral parameter of the class
     (Real.Gamma (3/2) / Real.sqrt π = mu_n_param 3) :=
   ⟨half_on_both_faces, field_constant_separates h₁ h₂ hne,
    half_is_mu_three.1⟩
 
-/-- **LOS TRES PAPELES DEL MEDIO**, reunidos.  El mismo 1/2 es:
-    (a) valor del ápice, alcanzado por las dos caras del conductor;
-    (b) exponente mediador entre los espectros aditivo y
-        multiplicativo de φ;
-    (c) coordenada del reparto radial autodual en el plano de
-        Dirichlet (§10.L).
-    Tres funciones distintas, un solo número. -/
+/-- **THE THREE ROLES OF THE HALF**, gathered.  The same 1/2 is:
+    (a) value of the apex, attained by the two faces of the conductor;
+    (b) mediating exponent between the additive and
+        multiplicative spectra of φ;
+    (c) coordinate of the self-dual radial splitting in the Dirichlet
+        plane (§10.L).
+    Three distinct functions, one single number. -/
 theorem half_three_roles :
     (Real.Gamma (3/2) / Real.sqrt π = mu_n_param 3) ∧
     ((φ : ℝ) ^ ((1/2 : ℝ) * (Real.log 2 / Real.log φ)) = Real.sqrt 2) ∧
@@ -6500,54 +6500,54 @@ theorem half_three_roles :
   ⟨half_is_mu_three.1, half_power_gives_sqrt_two, mu_ternary_param⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Este módulo DEPENDE de `half_two_faces.lean` (§10.V):
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. This module DEPENDS on `half_two_faces.lean` (§10.V):
       `mu_from_factorial`, `mu_from_tower`, `half_on_both_faces`,
-      `half_is_mu_three`, `half_power_gives_sqrt_two`.  Compilar ése
-      primero.
-   2. `pi_constant_field_independent` es deliberadamente trivial
-      (`rfl`): su contenido es que los argumentos q₁ q₂ NO aparecen
-      en el enunciado — esa es la universalidad, y en Lean se
-      expresa así.  No "mejorarlo".
-   3. `field_constant_separates` usa `Real.log_injOn_pos`; si el
-      nombre difiere en v4.30, alternativas: `Real.log_injective`
-      restringido, o vía `Real.exp_log h₁` y `Real.exp_log h₂` con
-      inyectividad de `exp`.
-   4. `conductor_bilevel` y `half_three_roles` son ensamblajes; si
-      alguna componente falla es por la pieza, no por el ensamblaje. -/
+      `half_is_mu_three`, `half_power_gives_sqrt_two`.  Compile that one
+      first.
+   2. `pi_constant_field_independent` is deliberately trivial
+      (`rfl`): its content is that the arguments q₁ q₂ do NOT appear
+      in the statement — that is universality, and in Lean it is
+      expressed this way.  Do not “improve” it.
+   3. `field_constant_separates` uses `Real.log_injOn_pos`; if the
+      name differs in v4.30, alternatives: restricted `Real.log_injective`,
+      or via `Real.exp_log h₁` and `Real.exp_log h₂` with
+      injectivity of `exp`.
+   4. `conductor_bilevel` and `half_three_roles` are assemblies; if
+      some component fails it is because of the piece, not because of the assembly. -/
 
 
 /- ══════════════ SECCIÓN 11: two_coordinates ══════════════ -/
 /-
   §10.X — ONE OBJECT, TWO COORDINATES
   ===================================
-  El teorema unificador: φ y π no son dos constantes relacionadas.
-  Son las dos COORDENADAS de un mismo objeto, y ocho resultados de
-  secciones distintas del paper son ese objeto visto desde ocho
-  sitios.
+  The unifying theorem: φ and π are not two related constants.
+  They are the two COORDINATES of one same object, and eight results from
+  different sections of the paper are that object seen from eight
+  places.
 
-      COORDENADA RADIAL  (φ)        COORDENADA ANGULAR  (π)
+      RADIAL COORDINATE  (φ)        ANGULAR COORDINATE  (π)
       ─────────────────────         ───────────────────────
-      módulo |z| = φ^(log_φ|z|)     argumento arg z
-      anillo ℤ[φ], posiciones        rotor ζ₂₀, posiciones
-        discretas, espaciado           discretas, ζ₁₀^10 = 1,
-        log φ = REGULADOR              i^4 = 1
-      χ₅ por Binet (prop:fib-split)  Γ(s/2), factor arquimediano
-      Re(s) en el plano de Dirichlet Im(s)
-      log 5 = log disc (bilevel)     log 2π (bilevel)
-      ζ impares necesitan φ           ζ pares cierran en π
+      modulus |z| = φ^(log_φ|z|)    argument arg z
+      ring ℤ[φ], discrete           rotor ζ₂₀, discrete
+        positions, spacing            positions, ζ₁₀^10 = 1,
+        log φ = REGULATOR             i^4 = 1
+      χ₅ by Binet (prop:fib-split)  Γ(s/2), archimedean factor
+      Re(s) in the Dirichlet plane  Im(s)
+      log 5 = log disc (bilevel)    log 2π (bilevel)
+      odd ζ need φ                  even ζ close in π
 
-  Y SE ENCUENTRAN EN LA TRAZA:  φ = ζ₁₀ + ζ₁₀⁻¹.
-  El rotor angular produce el generador radial — la parte imaginaria
-  cancela y lo que queda es la posición del anillo.
+  AND THEY MEET IN THE TRACE:  φ = ζ₁₀ + ζ₁₀⁻¹.
+  The angular rotor produces the radial generator — the imaginary part
+  cancels and what remains is the position of the ring.
 
-  CONSECUENCIA.  Re(ρ) no es un número suelto que haya que relacionar
-  con el anillo: ES la coordenada radial de un cero, en el mismo eje
-  donde el anillo tiene posición y con el mismo espaciado log φ.  Y
-  1/2 = φ^(−λ) está en ese eje, en la clausura multiplicativa del
-  anillo (λ = log_φ 2 irracional, luego 1/2 ∉ {φⁿ} pero sí ∈ ⟨φ⟩_ℝ).
+  CONSEQUENCE.  Re(ρ) is not a loose number that must be related
+  to the ring: it IS the radial coordinate of a zero, on the same axis
+  where the ring has a position and with the same spacing log φ.  And
+  1/2 = φ^(−λ) lies on that axis, in the multiplicative closure of the
+  ring (λ = log_φ 2 irrational, hence 1/2 ∉ {φⁿ} but 1/2 ∈ ⟨φ⟩_ℝ).
 
-  Verificado: 16/16, ocho resultados del paper de secciones distintas.
+  Verified: 16/16, eight results of the paper from different sections.
 -/
 
 
@@ -6556,17 +6556,17 @@ theorem half_three_roles :
 
 /-! ### The radial coordinate: the ring and its position -/
 
-/-- **POSICIÓN DEL ANILLO.**  ℤ[φ] ocupa posiciones exactas en ℝ:
-    φ^(n+1) = F_{n+1}·φ + F_n.  El anillo no es abstracto — tiene
-    lugar en la recta real. -/
+/-- **POSITION OF THE RING.**  ℤ[φ] occupies exact positions in ℝ:
+    φ^(n+1) = F_{n+1}·φ + F_n.  The ring is not abstract — it has
+    a place on the real line. -/
 theorem ring_has_position (n : ℕ) :
     (φ : ℝ) ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * φ + (Nat.fib n : ℝ) :=
   phi_pow_binet_integral n
 
-/-- **EL ESPACIADO ES EL REGULADOR.**  Las posiciones consecutivas de
-    la torre distan log φ en escala logarítmica, y log φ es el
-    regulador de ℚ(√5) — el mismo número que `prop:regulator-is-parameter`
-    identifica con L'(0,χ₅). -/
+/-- **THE SPACING IS THE REGULATOR.**  Consecutive positions of
+    the tower are log φ apart on the logarithmic scale, and log φ is the
+    regulator of ℚ(√5) — the same number that `prop:regulator-is-parameter`
+    identifies with L'(0,χ₅). -/
 theorem tower_spacing_is_regulator (n : ℕ) :
     Real.log ((φ : ℝ) ^ (n + 1)) - Real.log ((φ : ℝ) ^ n) = Real.log φ := by
   rw [Real.log_pow, Real.log_pow]
@@ -6575,9 +6575,9 @@ theorem tower_spacing_is_regulator (n : ℕ) :
 
 /-! ### The angular coordinate: the rotor and its position -/
 
-/-- **POSICIÓN DEL ROTOR.**  Diez posiciones angulares (ζ₁₀¹⁰ = 1) y
-    cuatro para el cuarto de vuelta (i⁴ = 1): la coordenada angular
-    también es discreta. -/
+/-- **POSITION OF THE ROTOR.**  Ten angular positions (ζ₁₀¹⁰ = 1) and
+    four for the quarter turn (i⁴ = 1): the angular coordinate
+    is discrete as well. -/
 theorem rotor_has_position :
     (Complex.exp (Real.pi * Complex.I / 5)) ^ (10 : ℕ) = 1 ∧
     (Complex.I) ^ (4 : ℕ) = 1 :=
@@ -6585,11 +6585,11 @@ theorem rotor_has_position :
 
 /-! ### The encounter: the trace -/
 
-/-- **LA TRAZA PROYECTA ANGULAR SOBRE RADIAL.**
-    φ = ζ₁₀ + ζ₁₀⁻¹: el rotor, que vive en la coordenada angular,
-    produce el generador del anillo, que vive en la radial.  La parte
-    imaginaria cancela y lo que queda es una posición de ℝ.
-    Éste es el punto de contacto de las dos coordenadas. -/
+/-- **THE TRACE PROJECTS ANGULAR ONTO RADIAL.**
+    φ = ζ₁₀ + ζ₁₀⁻¹: the rotor, which lives in the angular coordinate,
+    produces the generator of the ring, which lives in the radial one.  The
+    imaginary part cancels and what remains is a position in ℝ.
+    This is the point of contact of the two coordinates. -/
 theorem trace_projects_angular_to_radial :
     (Complex.exp (Real.pi * Complex.I / 5))
       + (Complex.exp (Real.pi * Complex.I / 5))⁻¹ = (φ : ℂ) :=
