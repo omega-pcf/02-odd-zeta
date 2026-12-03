@@ -85230,7 +85230,7 @@ end hyperbola_clock_size
   generalized Riemann hypothesis for Kummer fields.
 -/
 
-namespace tail_law
+namespace TailLaw
 
 /-- Abel discreto: Σ_{c=1}^{y} w(c)·Σ_{k=c}^{y−1} 1/k = Σ_{k=1}^{y−1} (1/k)·Σ_{c=1}^{k} w(c). -/
 theorem harmonic_swap (w : ℕ → ℝ) (y : ℕ) :
@@ -85280,7 +85280,7 @@ theorem tail_law_of_column_law (G κ B : ℝ) (m w : ℕ → ℝ) (y : ℕ) (hκ
   rw [← Finset.mul_sum]
   exact mul_le_mul_of_nonneg_left (harmonic_weighted_le w y hB hW) hκ
 
-end tail_law
+end TailLaw
 
 /-! ## §71  The geometry of the n-gon and the random vertex
 
