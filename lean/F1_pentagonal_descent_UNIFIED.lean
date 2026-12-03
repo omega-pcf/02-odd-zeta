@@ -9008,38 +9008,38 @@ theorem same_group_two_actions :
    fun ρ => ⟨fun h => (stau_fixed_iff_critical ρ).mp h,
              fun h => (stau_fixed_iff_critical ρ).mpr h⟩⟩
 
-/-- **LA ÓRBITA LIBRE ES LA CARA φ, NO LA π.**
+/-- **THE FREE ORBIT IS THE φ FACE, NOT THE π ONE.**
 
-    RECTIFICACIÓN.  Una versión anterior de este módulo leía el orden
-    cuatro de la órbita libre como «el periodo del giro».  Es falso.
-    Por CRT (`conductor_crt_split`),
+    RECTIFICATION.  An earlier version of this module read the order
+    four of the free orbit as “the period of the turn”.  It is false.
+    By CRT (`conductor_crt_split`),
 
         ℤ₂₀* ≅ ℤ₄* × ℤ₅* ≅ ℤ/2 × ℤ/4,
 
-    y `|ℤ₄*| = 2`: **el cuarto de vuelta aporta orden dos, no
-    cuatro**.  El orden cuatro es `|ℤ₅*| = φ(5)`, el pentágono.
+    and `|ℤ₄*| = 2`: **the quarter turn contributes order two, not
+    four**.  The order four is `|ℤ₅*| = φ(5)`, the pentagon.
 
-    Los elementos de orden cuatro de `ℤ₂₀*` son exactamente aquellos
-    cuya componente en `ℤ₅*` genera el grupo.  Comprobado uno a uno:
+    The elements of order four of `ℤ₂₀*` are exactly those
+    whose component in `ℤ₅*` generates the group.  Checked one by one:
 
         a       3    7   13   17
-        a mod 5 3    2    3    2   ← todos generadores de ℤ₅*
-        ord ℤ₄* 2    2    1    1   ← ninguno alcanza 4
+        a mod 5 3    2    3    2   ← all generators of ℤ₅*
+        ord ℤ₄* 2    2    1    1   ← none reaches 4
         χ₅     -1   -1   -1   -1
 
-    Consecuencia: `free_orbit_is_inert` no es coincidencia sino
-    corolario — generador de `ℤ₅*` ⟺ no residuo mod 5 ⟺ `χ₅ = -1`.
-    El contraejemplo a E vive en la parte del conductor que aporta
-    el PENTÁGONO. -/
+    Consequence: `free_orbit_is_inert` is not a coincidence but a
+    corollary — generator of `ℤ₅*` ⟺ non-residue mod 5 ⟺ `χ₅ = -1`.
+    The counterexample to E lives in the part of the conductor that yields
+    the PENTAGON. -/
 theorem free_orbit_carries_the_pentagon :
-    -- los cuatro libres tienen orden cuatro en ℤ₂₀*
+    -- the four free ones have order four in ℤ₂₀*
     (∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) →
         a * a * a * a = 1 ∧ a * a ≠ 1) ∧
-    -- pero su componente mod 4 tiene orden a lo sumo dos:
-    -- el cuarto de vuelta NO puede producir orden cuatro
+    -- but its component mod 4 has order at most two:
+    -- the quarter turn CANNOT produce order four
     (∀ b : ZMod 4, b ∈ ({1, 3} : Finset (ZMod 4)) → b * b = 1) ∧
-    -- el orden cuatro viene de ℤ₅*, cuyos generadores son
-    -- exactamente los no residuos
+    -- the order four comes from ℤ₅*, whose generators are
+    -- exactly the non-residues
     (∀ c : ZMod 5, (c = 2 ∨ c = 3) ↔
         (c ≠ 0 ∧ c * c ≠ 1 ∧ c * c * c * c = 1)) := by
   refine ⟨fun a ha => ?_, by decide, by decide⟩
@@ -9048,17 +9048,17 @@ theorem free_orbit_carries_the_pentagon :
 
 /-! ### How it commutes: the square that pairs the two actions -/
 
-/-- `χ₅` leído en `ℤ/20` por su clase módulo 5.  Es la forma
-    decidible de `chi5_depends_only_on_class`. -/
+/-- `χ₅` read in `ℤ/20` through its class modulo 5.  This is the
+    decidable form of `chi5_depends_only_on_class`. -/
 def chi5at (a : ZMod 20) : ℤ :=
   if a.val % 5 = 1 ∨ a.val % 5 = 4 then 1
   else if a.val % 5 = 2 ∨ a.val % 5 = 3 then -1
   else 0
 
-/-- **EL GENERADOR DE INVERSIÓN CORRESPONDE A σ.**
-    `χ₅(a⁻¹) = χ₅(a)` para toda unidad: es exactamente la afirmación
-    de que `χ₅` es REAL, y la realidad de `χ₅` es lo que cierra
-    `Z_{χ₅}` bajo `σ : ρ ↦ ρ̄`. -/
+/-- **THE INVERSION GENERATOR CORRESPONDS TO σ.**
+    `χ₅(a⁻¹) = χ₅(a)` for every unit: this is exactly the statement
+    that `χ₅` is REAL, and the reality of `χ₅` is what closes
+    `Z_{χ₅}` under `σ : ρ ↦ ρ̄`. -/
 theorem inversion_gives_sigma :
     ∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a := by
   intro a ha
@@ -9073,34 +9073,34 @@ theorem inversion_gives_sigma :
   · rw [ZMod.inv_eq_of_mul_eq_one 20 17 13 (by decide)]; decide
   · rw [ZMod.inv_eq_of_mul_eq_one 20 19 19 (by decide)]
 
-/-- **EL GENERADOR DE NEGACIÓN CORRESPONDE A τ.**
-    `χ₅(-a) = χ₅(a)`: es la PARIDAD de `χ₅`, y `χ(-1)=+1` es lo que
-    selecciona `Γ(s/2)` y con ello la ecuación funcional que cierra
-    `Z_{χ₅}` bajo `τ : ρ ↦ 1-ρ`.  Es la cláusula (ii) de
-    `routes:thm-transport`: el cuarto de vuelta entra por la paridad
-    del carácter, no por la factorización del conductor. -/
+/-- **THE NEGATION GENERATOR CORRESPONDS TO τ.**
+    `χ₅(-a) = χ₅(a)`: this is the PARITY of `χ₅`, and `χ(-1)=+1` is what
+    selects `Γ(s/2)` and with it the functional equation that closes
+    `Z_{χ₅}` under `τ : ρ ↦ 1-ρ`.  It is clause (ii) of
+    `routes:thm-transport`: the quarter turn enters through the parity
+    of the character, not through the factorisation of the conductor. -/
 theorem negation_gives_tau :
     ∀ a : ZMod 20, chi5at (-a) = chi5at a := by decide
 
-/-- **LA ÓRBITA LIBRE ES INERTE.**  Los cuatro elementos de la órbita
-    libre tienen `χ₅ = -1`. -/
+/-- **THE FREE ORBIT IS INERT.**  The four elements of the free orbit
+    have `χ₅ = -1`. -/
 theorem free_orbit_is_inert :
     ∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) →
       chi5at a = -1 := by decide
 
-/-- **LAS ÓRBITAS DEGENERADAS SON ESCINDIDAS.**  `{1,19}` y `{9,11}`
-    tienen `χ₅ = +1`. -/
+/-- **THE DEGENERATE ORBITS ARE SPLIT.**  `{1,19}` and `{9,11}`
+    have `χ₅ = +1`. -/
 theorem degenerate_orbits_are_split :
     ∀ a : ZMod 20, (a = 1 ∨ a = 9 ∨ a = 11 ∨ a = 19) →
       chi5at a = 1 := by decide
 
-/-- **Y POR TANTO LA INERCIA ES COROLARIO.**  Ser de orden cuatro en
-    `ℤ₂₀*` equivale a generar `ℤ₅*`, y generar `ℤ₅*` equivale a ser
-    no residuo, es decir `χ₅ = -1`.  Las tres descripciones de la
-    órbita libre —libre, de orden cuatro, inerte— son una. -/
+/-- **AND THEREFORE INERTIA IS A COROLLARY.**  Being of order four in
+    `ℤ₂₀*` is equivalent to generating `ℤ₅*`, and generating `ℤ₅*` is
+    equivalent to being a non-residue, that is `χ₅ = -1`.  The three
+    descriptions of the free orbit —free, of order four, inert— are one. -/
 theorem free_order_four_iff_inert (a : ZMod 20) (ha : a ∈ ztwenty_star) :
       (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔ chi5at a = -1 := by
-  -- (2026-09-05) Statement CORREGIDA: sin `a ∈ ztwenty_star` es FALSA
+  -- (2026-09-05) Statement CORRECTED: without `a ∈ ztwenty_star` it is FALSE
   -- (counterexample a = 2: not a unit with χ₅(2) = -1; `decide` refutes it).
   -- Same cure as session_unified, proof ported green.
   have hmem : a = 1 ∨ a = 3 ∨ a = 7 ∨ a = 9 ∨ a = 11 ∨ a = 13 ∨ a = 17 ∨ a = 19 := by
@@ -9114,30 +9114,30 @@ theorem free_order_four_iff_inert (a : ZMod 20) (ha : a ∈ ztwenty_star) :
   all_goals rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals decide
 
-/-- **EL DESCENSO OLVIDA LA ÓRBITA.**
+/-- **THE DESCENT FORGETS THE ORBIT.**
 
-    Las dos equivariancias anteriores dicen, juntas, que `χ₅` es
-    CONSTANTE en cada órbita de `V`.  La flecha que va de `ℤ₂₀*` a
-    `Z_{χ₅}` —la cadena `χ₅ → {f_p} → L → Z_{χ₅}` de
-    `routes:prop-determination`— factoriza por tanto a través de un
-    invariante de la acción.
+    The two equivariances above say, together, that `χ₅` is
+    CONSTANT on each orbit of `V`.  The arrow going from `ℤ₂₀*` to
+    `Z_{χ₅}` —the chain `χ₅ → {f_p} → L → Z_{χ₅}` of
+    `routes:prop-determination`— therefore factors through an
+    invariant of the action.
 
-    Consecuencia: el GRUPO se transporta —sus dos generadores están
-    identificados uno a uno— pero la ESTRUCTURA DE ÓRBITAS no puede
-    transportarse, porque la información intra-órbita está en el
-    núcleo del descenso.  `χ₅` ve QUÉ órbita, no DÓNDE dentro de
-    ella.
+    Consequence: the GROUP is transported —its two generators are
+    identified one to one— but the ORBIT STRUCTURE cannot be
+    transported, because the intra-orbit information sits in the
+    kernel of the descent.  `χ₅` sees WHICH orbit, not WHERE inside
+    it.
 
-    Es el descenso F₁ haciendo su trabajo: olvida y preserva a la
-    vez.  Y es la razón estructural de que E no se siga de
+    It is the F₁ descent doing its job: it forgets and preserves at
+    once.  And it is the structural reason why E does not follow from
     `integer_orbit_structure`. -/
 theorem descent_forgets_the_orbit :
-    -- chi5 es constante en la orbita libre
+    -- chi5 is constant on the free orbit
     (∀ a b : ZMod 20,
         (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) →
         (b = 3 ∨ b = 7 ∨ b = 13 ∨ b = 17) →
         chi5at a = chi5at b) ∧
-    -- y en cada degenerada
+    -- and on each degenerate one
     (∀ a b : ZMod 20,
         (a = 1 ∨ a = 9 ∨ a = 11 ∨ a = 19) →
         (b = 1 ∨ b = 9 ∨ b = 11 ∨ b = 19) →
@@ -9146,28 +9146,28 @@ theorem descent_forgets_the_orbit :
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) := by
   refine ⟨by decide, by decide, negation_gives_tau⟩
 
-/-- **EL APAREAMIENTO ES LO ABIERTO, Y ÉSTA ES LA RAZÓN.**
+/-- **THE PAIRING IS WHAT IS OPEN, AND THIS IS THE REASON.**
 
-    (i)  el grupo se transporta: inversión ↦ σ por realidad de `χ₅`,
-         negación ↦ τ por paridad de `χ₅`;
-    (ii) la estructura de órbitas sobre los enteros está decidida:
-         libre `{3,7,13,17}` = orden cuatro = inerte;
-         degeneradas `{1,19}`, `{9,11}` = 2-torsión = escindidas;
-    (iii) pero `χ₅` es constante en cada órbita, luego el descenso
-         no lleva la estructura de órbitas consigo;
-    (iv) y en los ceros la dicotomía sigue siendo la misma condición,
-         `Re ρ = 1/2`, sin decidir.
+    (i)  the group is transported: inversion ↦ σ by reality of `χ₅`,
+         negation ↦ τ by parity of `χ₅`;
+    (ii) the orbit structure over the integers is decided:
+         free `{3,7,13,17}` = order four = inert;
+         degenerate `{1,19}`, `{9,11}` = 2-torsion = split;
+    (iii) but `χ₅` is constant on each orbit, so the descent
+         does not carry the orbit structure with it;
+    (iv) and on the zeros the dichotomy is still the same condition,
+         `Re ρ = 1/2`, left undecided.
 
-    Por tanto E **no** es deducible de (ii) por transporte: la flecha
-    que lo haría es invariante bajo la acción.  El enunciado abierto
-    no es la estructura de la acción —está cerrada por `decide`—
-    sino el apareamiento entre sus dos realizaciones, y (iii) dice
-    exactamente qué información se pierde por el camino. -/
+    Hence E is **not** deducible from (ii) by transport: the arrow
+    that would do it is invariant under the action.  The open statement
+    is not the structure of the action —it is closed by `decide`—
+    but the pairing between its two realisations, and (iii) says
+    exactly which information is lost along the way. -/
 theorem pairing_is_the_open_item :
-    -- (i) los dos generadores, identificados
+    -- (i) the two generators, identified
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) ∧
-    -- (ii) la estructura entera, decidida
+    -- (ii) the integral structure, decided
     (∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
         (a ∈ ztwenty_star ∧ a * a ≠ 1 ∧ a * a * a * a = 1)) ∧
     -- (iii) but chi5 does not separate inside the free orbit
@@ -9183,44 +9183,44 @@ theorem pairing_is_the_open_item :
 
 /-! ### The conductor in the archimedean kernel: the third level -/
 
-/-- **[C] EL VALOR DE GAUSS DEL DIGAMMA EN 1/4.**  Entrada clásica
-    (teorema del digamma de Gauss, `q = 4`):
-    `ψ(1/4) = -γ - log(2·4) - (π/2)·cot(π/4)`, y `cot(π/4) = 1`.
+/-- **[C] THE GAUSS VALUE OF THE DIGAMMA AT 1/4.**  Classical input
+    (Gauss's digamma theorem, `q = 4`):
+    `ψ(1/4) = -γ - log(2·4) - (π/2)·cot(π/4)`, and `cot(π/4) = 1`.
 
-    Se toma como hipótesis explícita.  Lo relevante aquí es el
-    DENOMINADOR: el `4` de `ψ(1/4)` y el `4` de `log(2·4)` son el
-    periodo del cuarto de vuelta. -/
+    It is taken as an explicit hypothesis.  What matters here is the
+    DENOMINATOR: the `4` of `ψ(1/4)` and the `4` of `log(2·4)` are the
+    period of the quarter turn. -/
 def gauss_digamma_quarter : Prop :=
   Real.digamma (1/4) = -Real.eulerMascheroniConstant
       - Real.log (2 * 4) - Real.pi / 2
 
-/-- El argumento `1/4` no es una elección: es `s/2` en `s = 1/2`.
-    El `1/2` es el ápice del origen; el `/2` viene de `Γ(s/2)`, que
-    la PARIDAD de `χ₅` selecciona (`routes:thm-transport` (ii)).
-    Luego `1/4` es el medio partido por el cuarto de vuelta. -/
+/-- The argument `1/4` is not a choice: it is `s/2` at `s = 1/2`.
+    The `1/2` is the apex of the origin; the `/2` comes from `Γ(s/2)`,
+    which the PARITY of `χ₅` selects (`routes:thm-transport` (ii)).
+    Hence `1/4` is the half split by the quarter turn. -/
 theorem quarter_is_half_of_half : (1/2 : ℝ) / 2 = 1/4 := by norm_num
 
-/-- **EL CONDUCTOR APARECE EN EL NÚCLEO ARQUIMEDIANO.**
+/-- **THE CONDUCTOR APPEARS IN THE ARCHIMEDEAN KERNEL.**
 
-    `K(0) = log(5/π) + ψ(1/4)` contiene LOS DOS periodos de
+    `K(0) = log(5/π) + ψ(1/4)` contains BOTH periods of
     `20 = lcm(4,5)`:
 
-      · el `5`, explícito, como `log(disc K)` — cara φ, el pentágono;
-      · el `4`, como denominador del digamma — cara π, el giro.
+      · the `5`, explicit, as `log(disc K)` — φ face, the pentagon;
+      · the `4`, as denominator of the digamma — π face, the turn.
 
-    Desarrollado con la entrada clásica:
+    Expanded with the classical input:
 
       -K(0) = γ + log(2·4) + π/2 + log π - log 5
             = 0.5772 + 2.0794 + 1.5708 + 1.1447 - 1.6094
             = 3.762746
 
-    y ése es exactamente el límite de `-P_{χ₅}(g_L)`.
+    and that is exactly the limit of `-P_{χ₅}(g_L)`.
 
-    `routes:thm-conductor-bilevel` da la partición en dos niveles
-    —valor y constante de envolvente—.  Éste es un TERCER nivel: el
-    núcleo arquimediano.  `routes:rmk-half-to-residual` ya afirmaba
-    que `ζ₂₀⁵ = i` porta el giro «y el factor arquimediano»; esto es
-    la forma concreta de esa afirmación. -/
+    `routes:thm-conductor-bilevel` gives the partition in two levels
+    —value and envelope constant—.  This is a THIRD level: the
+    archimedean kernel.  `routes:rmk-half-to-residual` already claimed
+    that `ζ₂₀⁵ = i` carries the turn “and the archimedean factor”; this is
+    the concrete form of that claim. -/
 theorem conductor_in_archimedean_kernel (h : gauss_digamma_quarter) :
     Real.log (5 / Real.pi) + Real.digamma (1/4)
       = Real.log 5 - Real.log Real.pi
@@ -9229,19 +9229,19 @@ theorem conductor_in_archimedean_kernel (h : gauss_digamma_quarter) :
   rw [h, Real.log_div (by norm_num) Real.pi_ne_zero]
   ring
 
-/-- **TRES NIVELES, UNA PARTICIÓN.**  El mismo `20 = 4·5` se lee en
-    el valor, en la constante de la envolvente y en el núcleo
-    arquimediano.  En los tres, el `5` va con `φ` y el `4` con `π`. -/
+/-- **THREE LEVELS, ONE PARTITION.**  The same `20 = 4·5` is read in
+    the value, in the envelope constant and in the archimedean
+    kernel.  In all three, the `5` goes with `φ` and the `4` with `π`. -/
 theorem conductor_trilevel (h : gauss_digamma_quarter) :
     -- level 1: the value  (the two faces give 1/2)
     (Real.Gamma (3/2) / Real.sqrt Real.pi
         = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
-    -- nivel 2: la constante de envolvente  (log q propia, log 2πe universal)
+    -- level 2: the envelope constant  (log q own, log 2πe universal)
     (∀ q T : ℝ, 0 < q → 0 < T →
         Real.log (q * T / (2 * Real.pi * Real.exp 1))
           = Real.log q + Real.log T
             - Real.log (2 * Real.pi * Real.exp 1)) ∧
-    -- nivel 3: el nucleo arquimediano  (log 5 propia, psi(1/4) universal)
+    -- level 3: the archimedean kernel  (log 5 own, psi(1/4) universal)
     (Real.log (5 / Real.pi) + Real.digamma (1/4)
       = Real.log 5 - Real.log Real.pi
         - Real.eulerMascheroniConstant
@@ -9251,11 +9251,11 @@ theorem conductor_trilevel (h : gauss_digamma_quarter) :
    conductor_in_archimedean_kernel h⟩
 
 
-/-- **LOS DOS OCHOS SE ENCUENTRAN SÓLO EN 5.**  La constante
-    arquimediana es `log(2q)` con `q = 4` el denominador del digamma,
-    que viene de `Γ(s/2)` en `s = 1/2` y NO depende del conductor:
-    vale `log 8` para todo `4p`.  El orden del grupo de unidades,
-    `φ(4p) = 2(p-1)`, sí depende.  Coinciden syss `p = 5`. -/
+/-- **THE TWO EIGHTS MEET ONLY AT 5.**  The archimedean constant
+    is `log(2q)` with `q = 4` the denominator of the digamma,
+    which comes from `Γ(s/2)` at `s = 1/2` and does NOT depend on the
+    conductor: it equals `log 8` for every `4p`.  The order of the unit
+    group, `φ(4p) = 2(p-1)`, does depend.  They coincide iff `p = 5`. -/
 theorem two_eights_meet_only_at_five :
     (2 * 4 = 8) ∧ (Nat.totient 20 = 8) ∧
     (Nat.totient 12 ≠ 8) ∧ (Nat.totient 28 ≠ 8) ∧
@@ -9265,22 +9265,22 @@ theorem two_eights_meet_only_at_five :
 
 /-! ### The degenerate locus IS the agreement of the two faces -/
 
-/-- **DEGENERADA SI Y SÓLO SI LAS DOS CARAS COINCIDEN AHÍ.**
+/-- **DEGENERATE IF AND ONLY IF THE TWO FACES AGREE THERE.**
 
-    `stau_fixed_iff_critical` da `Fix(στ) = {Re ρ = 1/2}`.
-    `half_on_both_faces` da `Γ(3/2)/√π = 1/2 = φ^{-λ}`, alcanzado por
-    la cara factorial y por la cara torre sin ingrediente común.
+    `stau_fixed_iff_critical` gives `Fix(στ) = {Re ρ = 1/2}`.
+    `half_on_both_faces` gives `Γ(3/2)/√π = 1/2 = φ^{-λ}`, reached by
+    the factorial face and by the tower face with no common ingredient.
 
-    Son el mismo número, luego el mismo locus: una órbita degenera
-    exactamente cuando el cero está en el punto donde la cara π y la
-    cara φ dan el mismo valor.
+    They are the same number, hence the same locus: an orbit degenerates
+    exactly when the zero sits at the point where the π face and the
+    φ face give the same value.
 
-    Ésta es la lectura POSITIVA de `descent_forgets_the_orbit`.  Sobre
-    los enteros la órbita libre es puramente cara φ —genera `ℤ₅*`, y
-    `ℤ₄*` sólo aporta orden dos—.  Al descender, el mismo objeto queda
-    bajo LAS DOS caras a la vez, y el locus donde ambas concuerdan es
-    justamente el fijo de `στ`.  El colapso no pierde la órbita: la
-    lleva al punto de encuentro. -/
+    This is the POSITIVE reading of `descent_forgets_the_orbit`.  Over
+    the integers the free orbit is purely φ face —it generates `ℤ₅*`, and
+    `ℤ₄*` contributes only order two—.  On descending, the same object sits
+    under BOTH faces at once, and the locus where the two agree is
+    precisely the fixed set of `στ`.  The collapse does not lose the orbit:
+    it carries it to the meeting point. -/
 theorem degenerate_iff_faces_agree (ρ : ℂ) :
     klein_partner ρ = ρ ↔ ρ.re = Real.Gamma (3/2) / Real.sqrt Real.pi := by
   rw [show klein_partner ρ = ρ ↔ ρ.re = 1/2 from
@@ -9290,23 +9290,23 @@ theorem degenerate_iff_faces_agree (ρ : ℂ) :
   · intro h; rw [h, half_is_mu_three.1, mu_ternary_param]
   · intro h; rw [h, half_is_mu_three.1, mu_ternary_param]
 
-/-- **Y TAMBIÉN POR LA CARA φ.**  El mismo locus, dicho con la torre:
-    `φ^{-λ}` en vez de `Γ(3/2)/√π`.  Dos descripciones, un locus. -/
+/-- **AND ALSO THROUGH THE φ FACE.**  The same locus, said with the tower:
+    `φ^{-λ}` instead of `Γ(3/2)/√π`.  Two descriptions, one locus. -/
 theorem degenerate_iff_tower_value (ρ : ℂ) :
     klein_partner ρ = ρ ↔
       ρ.re = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) := by
   rw [degenerate_iff_faces_agree ρ, half_on_both_faces]
 
-/-- **E, EN TÉRMINOS DE LAS DOS CARAS.**
+/-- **E, IN TERMS OF THE TWO FACES.**
 
-    El enunciado abierto dice que las dos caras no discrepan en
-    ningún cero: todo `ρ ∈ Z_{χ₅}` está en el punto donde
-    `Γ(3/2)/√π` y `φ^{-λ}` dan lo mismo.
+    The open statement says that the two faces do not disagree at any
+    zero: every `ρ ∈ Z_{χ₅}` sits at the point where
+    `Γ(3/2)/√π` and `φ^{-λ}` give the same thing.
 
-    Es E reenunciado, no un avance sobre E.  Su valor es que elimina
-    la referencia a «la línea crítica» como objeto primitivo: la
-    línea es el lugar de acuerdo de las dos caras del conductor, y
-    eso ya está probado (`half_on_both_faces`). -/
+    It is E restated, not progress on E.  Its value is that it removes
+    the reference to “the critical line” as a primitive object: the
+    line is the agreement locus of the two faces of the conductor, and
+    that is already proved (`half_on_both_faces`). -/
 theorem E_iff_faces_never_disagree :
     (∀ z : Chi5Zero, z.ρ.re = 1/2) ↔
     (∀ z : Chi5Zero,
@@ -9321,20 +9321,20 @@ theorem E_iff_faces_never_disagree :
     have := (hF z).1
     rw [this, half_is_mu_three.1, mu_ternary_param]
 
-/-- **LA ÓRBITA LIBRE NO SOBREVIVE COMO CARA φ SOLA.**
+/-- **THE FREE ORBIT DOES NOT SURVIVE AS A φ FACE ALONE.**
 
-    En los enteros, ser de orden cuatro es propiedad de `ℤ₅*`
-    únicamente: `ℤ₄*` aporta a lo sumo orden dos
-    (`free_orbit_carries_the_pentagon`).  En los ceros, en cambio, la
-    dicotomía degenerada/libre se decide en un locus definido por LAS
-    DOS caras a la vez (`degenerate_iff_faces_agree`).
+    Over the integers, being of order four is a property of `ℤ₅*`
+    only: `ℤ₄*` contributes at most order two
+    (`free_orbit_carries_the_pentagon`).  On the zeros, by contrast, the
+    degenerate/free dichotomy is decided on a locus defined by BOTH
+    faces at once (`degenerate_iff_faces_agree`).
 
-    Por tanto la descripción «órbita libre = inerte = cara φ» es
-    correcta en `ℤ₂₀*` y NO se transfiere tal cual: al descender, el
-    criterio deja de ser de una cara.  Eso es lo que
-    `descent_forgets_the_orbit` mide, leído en positivo. -/
+    Hence the description “free orbit = inert = φ face” is
+    correct in `ℤ₂₀*` and does NOT transfer as it stands: on descending, the
+    criterion stops being that of one face.  That is what
+    `descent_forgets_the_orbit` measures, read positively. -/
 theorem free_orbit_is_phi_only_upstairs_not_downstairs :
-    -- arriba: el orden cuatro es de ℤ₅*; ℤ₄* no lo alcanza
+    -- above: the order four is ℤ₅*'s; ℤ₄* does not reach it
     (∀ b : ZMod 4, b ∈ ({1, 3} : Finset (ZMod 4)) → b * b = 1) ∧
     -- below: the criterion involves both faces
     (∀ ρ : ℂ, klein_partner ρ = ρ ↔
@@ -9346,23 +9346,23 @@ theorem free_orbit_is_phi_only_upstairs_not_downstairs :
 
 /-! ### The apex: agreement and determination are the same thing -/
 
-/-- **LA LÍNEA CRÍTICA ES UNA PATA DEL COCONO.**
+/-- **THE CRITICAL LINE IS A LEG OF THE COCONE.**
 
-    `modulus_cocone_six_routes` prueba que seis construcciones
-    independientes llegan al mismo `μ₃`:
+    `modulus_cocone_six_routes` proves that six independent
+    constructions reach the same `μ₃`:
 
       (1) `Γ(3/2)/Γ(1/2)`            — factorial
-      (2) `‖Ω̂₀‖`                      — norma del generador tripartito
-      (3) `cos(π/3)`                  — ángulo ternario
-      (4) `φ^{-λ}`                    — torre áurea
-      (5) `fix(x ↦ 1-x)`              — involución elemental
-      (6) `fix(s ↦ 1-s)` en la parte real — **la línea crítica**
+      (2) `‖Ω̂₀‖`                      — norm of the tripartite generator
+      (3) `cos(π/3)`                  — ternary angle
+      (4) `φ^{-λ}`                    — golden tower
+      (5) `fix(x ↦ 1-x)`              — elementary involution
+      (6) `fix(s ↦ 1-s)` on the real part — **the critical line**
 
-    La sexta no es un añadido: la línea crítica ya ESTÁ dentro del
-    cocono, como una pata más.  Luego decir «`Re ρ = ½`» y decir
-    «`Re ρ` está en el ápice al que llegan las otras cinco» no son
-    dos enunciados: son la misma pata del mismo cocono, nombrada por
-    su origen o por su destino. -/
+    The sixth is not an addition: the critical line is ALREADY inside the
+    cocone, as one more leg.  Hence saying “`Re ρ = ½`” and saying
+    “`Re ρ` lies at the apex the other five reach” are not
+    two statements: they are the same leg of the same cocone, named by
+    its origin or by its destination. -/
 theorem critical_line_is_a_cocone_leg :
     (∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3) ∧
     (Real.Gamma (3/2) / Real.Gamma (1/2) = mu_n_param 3) ∧
@@ -9373,24 +9373,24 @@ theorem critical_line_is_a_cocone_leg :
    modulus_cocone_six_routes.2.2.1,
    modulus_cocone_six_routes.2.2.2.1⟩
 
-/-- **E ATERRIZA EN EL ÁPICE.**
+/-- **E LANDS ON THE APEX.**
 
-    El enunciado abierto dice que todo cero está en el ápice del
-    cocono.  Escrito así, las dos lecturas que discutí como
-    alternativas resultan ser la propiedad universal del mismo
-    objeto:
+    The open statement says that every zero lies at the apex of the
+    cocone.  Written that way, the two readings I discussed as
+    alternatives turn out to be the universal property of the same
+    object:
 
-      · ACUERDO — las seis patas llegan al mismo punto, probado.
-        (RECTIFICADO: una redacción anterior añadía «sin ingrediente
-        común entre ellas».  Es falso: §30 prueba que las ocho formas
-        descienden del GRADO DOS de x²=x+1.  Hay un ingrediente, y es
-        uno solo.)
-      · DETERMINACIÓN — por eso el ápice no admite parámetro libre:
-        moverlo exigiría mover seis construcciones independientes a
-        la vez.
+      · AGREEMENT — the six legs reach the same point, proved.
+        (CORRECTED: an earlier wording added “with no common
+        ingredient between them”.  It is false: §30 proves that the eight
+        forms descend from the DEGREE TWO of x²=x+1.  There is an ingredient,
+        and it is one only.)
+      · DETERMINATION — that is why the apex admits no free parameter:
+        moving it would require moving six independent constructions at
+        once.
 
-    Un cocono es exactamente eso.  No hay que elegir lectura, y
-    presentarlas como alternativas fue el error. -/
+    A cocone is exactly that.  There is no need to choose a reading, and
+    presenting them as alternatives was the error. -/
 theorem E_lands_on_the_cocone_apex :
     (∀ z : Chi5Zero, z.ρ.re = 1/2) ↔
     (∀ z : Chi5Zero, z.ρ.re = mu_n_param 3) := by
@@ -9398,19 +9398,19 @@ theorem E_lands_on_the_cocone_apex :
   · intro hE z; rw [hE z, mu_ternary_param]
   · intro hA z; rw [hA z, mu_ternary_param]
 
-/-- **EL PAR COMPLETO: UNIDAD Y BLANCO.**
+/-- **THE COMPLETE PAIR: UNIT AND TARGET.**
 
-    `no_free_parameter` establece que la UNIDAD de medida `uₙ` no
-    lleva parámetro libre.  El cocono establece lo mismo del BLANCO
-    contra el que se contrasta.  Ninguna de las dos cantidades que
-    intervienen en E —la unidad y el valor— es elegida.
+    `no_free_parameter` establishes that the unit of measure `uₙ` carries
+    no free parameter.  The cocone establishes the same for the TARGET
+    against which one compares.  Neither of the two quantities that
+    enter E —the unit and the value— is chosen.
 
-    Y el vínculo entre ambas no es de analogía: la cláusula (vi) de
-    `no_free_parameter` ES `half_on_both_faces`, es decir dos de las
-    seis patas de este cocono.  Son un enunciado con dos extremos, no
-    dos enunciados emparejables. -/
+    And the link between the two is not one of analogy: clause (vi) of
+    `no_free_parameter` IS `half_on_both_faces`, that is, two of the
+    six legs of this cocone.  They are one statement with two ends, not
+    two statements that can be paired. -/
 theorem unit_and_target_both_derived :
-    -- el blanco: seis rutas al mismo apice
+    -- the target: six routes to the same apex
     (Real.Gamma (3/2) / Real.Gamma (1/2) = mu_n_param 3) ∧
     ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = mu_n_param 3) ∧
     (∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3) ∧
@@ -9429,14 +9429,14 @@ theorem unit_and_target_both_derived :
 
 /-! ### The bridge with the Klein form -/
 
-/-- **PUENTE.**  E, en la forma de Klein, dice que ninguna órbita es
-    libre.  Por `free_orbit_doubles_ordinate`, cada órbita libre
-    aporta una ordenada con dos ceros.  Luego E equivale a que
-    ninguna ordenada esté doblada por el compañero de Klein.
+/-- **BRIDGE.**  E, in Klein's form, says that no orbit is
+    free.  By `free_orbit_doubles_ordinate`, each free orbit
+    contributes one ordinate with two zeros.  Hence E is equivalent to
+    no ordinate being doubled by the Klein partner.
 
-    La cara angular y la cara radial del enunciado abierto quedan
-    así referidas al mismo objeto: `routes:prop-error-form` acota el
-    módulo `x^β`, y este módulo describe qué le pasa a la fase. -/
+    The angular face and the radial face of the open statement are thus
+    referred to the same object: `routes:prop-error-form` bounds the
+    modulus `x^β`, and this modulus describes what happens to the phase. -/
 theorem E_iff_no_doubled_ordinate :
     (∀ z : Chi5Zero, z.ρ.re = 1/2) ↔
     (∀ z : Chi5Zero, klein_partner z.ρ = z.ρ) := by
@@ -9444,10 +9444,10 @@ theorem E_iff_no_doubled_ordinate :
   · intro hE z; exact (stau_fixed_iff_critical z.ρ).mpr (hE z)
   · intro hF z; exact (stau_fixed_iff_critical z.ρ).mp (hF z)
 
-/-- **EL ENSAMBLAJE.**  Las dos caras del abierto, referidas al
-    mismo objeto, con el papel de cada coordenada explícito:
-    el módulo lleva `Re ρ`, la fase lleva `Im ρ`, y una órbita libre
-    es una coincidencia en la fase. -/
+/-- **THE ASSEMBLY.**  The two faces of the open statement, referred to the
+    same object, with the role of each coordinate explicit:
+    the modulus carries `Re ρ`, the phase carries `Im ρ`, and a free orbit
+    is a coincidence in the phase. -/
 theorem two_faces_one_object :
     -- (a) the companion preserves the height
     (∀ ρ : ℂ, (klein_partner ρ).im = ρ.im) ∧
@@ -9462,143 +9462,143 @@ theorem two_faces_one_object :
    fun x γ₁ γ₂ hx => modulus_independent_of_ordinate x γ₁ γ₂ hx⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  Va DESPUÉS de `klein_action_module`
-      (`stau_fixed_iff_critical`, `Chi5Zero`) y de
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  It goes AFTER `klein_action_module`
+      (`stau_fixed_iff_critical`, `Chi5Zero`) and after
       `no_free_parameter` (`crit_term`,
-      `modulus_independent_of_ordinate`).  Si se compila suelto,
-      quitar la cláusula (d) de `two_faces_one_object`.
+      `modulus_independent_of_ordinate`).  If compiled on its own,
+      remove clause (d) of `two_faces_one_object`.
 
-   2. `klein_partner` es `στ` con `σ : s ↦ s̄` y `τ : s ↦ 1-s`, en el
-      orden que `routes:ssec-klein` fija.  Si el corpus ya define
-      esta composición con otro nombre, usar el existente y borrar
-      la definición de aquí — no duplicar.
+   2. `klein_partner` is `στ` with `σ : s ↦ s̄` and `τ : s ↦ 1-s`, in the
+      order that `routes:ssec-klein` fixes.  If the corpus already defines
+      this composition under another name, use the existing one and delete
+      the definition here — do not duplicate.
 
-   3. Los `simp` de `klein_partner_im/re` usan
+   3. The `simp` of `klein_partner_im/re` use
       `Complex.sub_im`, `Complex.one_im`, `Complex.conj_im`
-      (y sus análogos `_re`).  Si `Complex.conj_im` no dispara, la
-      alternativa es `Complex.conj_im'` o abrir con
-      `Complex.ext_iff` y cerrar con `simp [Complex.conj_re,
+      (and their `_re` analogues).  If `Complex.conj_im` does not fire, the
+      alternative is `Complex.conj_im'` or opening with
+      `Complex.ext_iff` and closing with `simp [Complex.conj_re,
       Complex.conj_im]`.
 
-   4. `E_iff_no_doubled_ordinate` es literalmente
-      `E_iff_no_free_orbit` reexpresado con `klein_partner`.  NO
-      sustituye al original: se enuncia aparte para que el puente
-      con `routes:rmk-gue` tenga un nombre propio.  Si se prefiere,
-      puede probarse como `E_iff_no_free_orbit` directamente.
+   4. `E_iff_no_doubled_ordinate` is literally
+      `E_iff_no_free_orbit` re-expressed with `klein_partner`.  It does NOT
+      replace the original: it is stated separately so that the bridge
+      with `routes:rmk-gue` has a name of its own.  If preferred,
+      it can be proved directly as `E_iff_no_free_orbit`.
 
-   5. ALCANCE.  Lo formalizado es la implicación
-      «Re ρ ≠ 1/2 ⟹ ordenada doblada» y su contrarrecíproca.  NO se
-      formaliza que la sucesión de ordenadas carezca de espaciados
-      nulos: eso ES E y sigue abierto.  El mínimo observado 0.2307
-      sobre 237 espaciados va en la cabecera con su verificador.
+   5. SCOPE.  What is formalised is the implication
+      “Re ρ ≠ 1/2 ⟹ doubled ordinate” and its contrapositive.  It is NOT
+      formalised that the sequence of ordinates lacks
+      zero spacings: that IS E and remains open.  The observed minimum 0.2307
+      over 237 spacings goes in the header with its verifier.
 
-   6. NO deducir de este módulo que la repulsión de nivel prueba E.
-      Lo probado es que una órbita libre PRODUCE un espaciado nulo,
-      no que la ausencia observada de espaciados nulos en un rango
-      finito excluya órbitas libres fuera de él.
+   6. Do NOT deduce from this module that level repulsion proves E.
+      What is proved is that a free orbit PRODUCES a zero spacing,
+      not that the observed absence of zero spacings in a finite
+      range excludes free orbits outside it.
 
-      Pero ese argumento de rango finito se aplica SÓLO al muestreo
-      de ordenadas, que es una cara.  La otra no es una muestra: por
-      `same_group_two_actions`, el mismo grupo de Klein actúa sobre
-      `ℤ₂₀*` con estructura de órbitas DECIDIDA exhaustivamente
-      —8 elementos, 4 de 2-torsión en las órbitas degeneradas
-      {1,19} y {9,11}, 4 en la libre {3,7,13,17}— y por
-      `free_orbit_carries_the_pentagon` esos cuatro son exactamente
-      los de orden 4, que es `|ℤ₅*| = φ(5)` — el PENTÁGONO, no el
-      giro (`|ℤ₄*| = 2`).  Sobre los
-      enteros la dicotomía no está abierta, está cerrada por
+      But that finite-range argument applies ONLY to the sampling
+      of ordinates, which is one face.  The other is not a sample: by
+      `same_group_two_actions`, the same Klein group acts on
+      `ℤ₂₀*` with an orbit structure DECIDED exhaustively
+      —8 elements, 4 of 2-torsion in the degenerate orbits
+      {1,19} and {9,11}, 4 in the free one {3,7,13,17}— and by
+      `free_orbit_carries_the_pentagon` those four are exactly
+      the ones of order 4, which is `|ℤ₅*| = φ(5)` — the PENTAGON, not the
+      turn (`|ℤ₄*| = 2`).  Over the
+      integers the dichotomy is not open, it is closed by
       `decide`.
 
-      Luego lo abierto no es la estructura de la acción sino el
-      apareamiento entre sus dos realizaciones.  Un argumento que no
-      dependa del rango tendría que venir de ahí —de la acción
-      decidida sobre `ℤ₂₀*` transportada a `Z_{χ₅}`— y no de
-      extrapolar una medición de espaciados.  Ese transporte no está
-      probado y este módulo no lo afirma.
+      Hence what is open is not the structure of the action but the
+      pairing between its two realisations.  An argument that does not
+      depend on the range would have to come from there —from the action
+      decided on `ℤ₂₀*` transported to `Z_{χ₅}`— and not from
+      extrapolating a measurement of spacings.  That transport is not
+      proved and this module does not assert it.
 
-   7. `chi5at` es la forma decidible de `chi5_depends_only_on_class`.
-      Si el corpus ya expone `χ₅` sobre `ZMod 20` con `Decidable`,
-      usar ésa y borrar la definición local — no duplicar.  Los seis
-      `decide` de esa sección son sobre veinte elementos; si alguno
-      resiste, `Finset.forall_mem` + `decide` o `fin_cases`.
+   7. `chi5at` is the decidable form of `chi5_depends_only_on_class`.
+      If the corpus already exposes `χ₅` over `ZMod 20` with `Decidable`,
+      use that one and delete the local definition — do not duplicate.  The
+      six `decide`s of that section are over twenty elements; if any of them
+      resists, `Finset.forall_mem` + `decide` or `fin_cases`.
 
-   8. `descent_forgets_the_orbit` y `pairing_is_the_open_item` tienen
-      DOS lecturas y hay que dar las dos.
+   8. `descent_forgets_the_orbit` and `pairing_is_the_open_item` have
+      TWO readings and both must be given.
 
-      NEGATIVA: cierran la ruta que iría de `integer_orbit_structure`
-      a E por transporte, porque `χ₅` es invariante de la acción.  No
-      son avance sobre E.
+      NEGATIVE: they close the route that would go from `integer_orbit_structure`
+      to E by transport, because `χ₅` is invariant under the action.  They are
+      not progress on E.
 
-      POSITIVA —y es la que faltaba en la primera redacción—: el
-      colapso no pierde la órbita, la lleva a un punto determinado.
-      Por `degenerate_iff_faces_agree`, el locus fijo de `στ` es
-      exactamente donde `Γ(3/2)/√π` y `φ^{-λ}` coinciden, y esa
-      coincidencia está probada sin ingrediente común
-      (`half_on_both_faces`).  Arriba, la órbita libre es cara φ pura
-      —`ℤ₄*` sólo da orden dos—; abajo, el criterio ya no es de una
-      cara sino de las dos.  `free_orbit_is_phi_only_upstairs_not_downstairs`.
+      POSITIVE —and this is the one missing from the first wording—: the
+      collapse does not lose the orbit, it carries it to a determined point.
+      By `degenerate_iff_faces_agree`, the fixed locus of `στ` is
+      exactly where `Γ(3/2)/√π` and `φ^{-λ}` coincide, and that
+      coincidence is proved with no common ingredient
+      (`half_on_both_faces`).  Above, the free orbit is pure φ face
+      —`ℤ₄*` gives only order two—; below, the criterion is no longer that of one
+      face but of both.  `free_orbit_is_phi_only_upstairs_not_downstairs`.
 
-      NO leer `descent_forgets_the_orbit` sólo como pérdida.  Fue el
-      error de la primera versión de esta nota.
+      Do NOT read `descent_forgets_the_orbit` only as loss.  That was the
+      error of the first version of this note.
 
-   9. `gauss_digamma_quarter` es PREDICADO, no teorema: entrada clásica
-      (digamma de Gauss en `q=4`) visible en la firma de
-      `conductor_in_archimedean_kernel`, F4-inverso.  Si Mathlib
-      expone el valor en `1/4`, sustituir por el lema y quitar la
-      hipótesis.  Si `Real.digamma` no existe con ese nombre, buscar
-      `Complex.digamma` o derivarlo de `Gamma`; el enunciado no
-      depende de la implementación.
+   9. `gauss_digamma_quarter` is a PREDICATE, not a theorem: classical input
+      (Gauss's digamma at `q=4`) visible in the signature of
+      `conductor_in_archimedean_kernel`, F4-inverse.  If Mathlib
+      exposes the value at `1/4`, replace it by the lemma and drop the
+      hypothesis.  If `Real.digamma` does not exist under that name, look for
+      `Complex.digamma` or derive it from `Gamma`; the statement does not
+      depend on the implementation.
 
-  10. `conductor_trilevel` NO reemplaza a
-      `routes:thm-conductor-bilevel`.  Los dos primeros niveles son
-      suyos; el tercero —el núcleo arquimediano— es nuevo y se cita
-      como extensión, no como corrección.  Que `ζ₂₀⁵=i` porte «el
-      factor arquimediano» ya está en `routes:rmk-half-to-residual`:
-      esto lo instancia, con el `4` como denominador del digamma.
+  10. `conductor_trilevel` does NOT replace
+      `routes:thm-conductor-bilevel`.  The first two levels are
+      its own; the third —the archimedean kernel— is new and is cited
+      as an extension, not as a correction.  That `ζ₂₀⁵=i` carries “the
+      archimedean factor” is already in `routes:rmk-half-to-residual`:
+      this instantiates it, with the `4` as denominator of the digamma.
 
-  11. LOS DOS OCHOS — resuelto, y el 20 es único.
-      · ruta arquimediana: `log(2q)` con `q=4` fijo.  Vale `log 8`
-        para todo conductor `4p`.
-      · ruta del grupo: `|ℤ_{4p}*| = φ(4)·φ(p) = 2(p-1)`.
-      Coinciden syss `8 = 2(p-1)`, es decir `p = 5`:
+  11. THE TWO EIGHTS — solved, and the 20 is unique.
+      · archimedean route: `log(2q)` with `q=4` fixed.  It equals `log 8`
+        for every conductor `4p`.
+      · group route: `|ℤ_{4p}*| = φ(4)·φ(p) = 2(p-1)`.
+      They coincide iff `8 = 2(p-1)`, that is `p = 5`:
 
           p        3    5    7   11   13
           4p      12   20   28   44   52
           2·4      8    8    8    8    8
           φ(4p)    4    8   12   20   24
-                        ↑ único
+                        ↑ unique
 
-      Los dos «cuatro» son de origen distinto —uno es el medio
-      partido dos veces por `Γ(s/2)`, el otro es `|ℤ₅*| = φ(5)`— y
-      coinciden sólo aquí.  `two_eights_meet_only_at_five`.
+      The two “fours” are of different origin —one is the half
+      split twice by `Γ(s/2)`, the other is `|ℤ₅*| = φ(5)`— and
+      they coincide only here.  `two_eights_meet_only_at_five`.
 
-  13. SOBRE `E_iff_faces_never_disagree` Y EL COCONO.
-      No renombrar ni retirar ese teorema.  Una lectura intermedia
-      lo descartó como «reescritura de ½ por un número igual, sin
-      contenido lógico».  Es falso, y el motivo está en
-      `modulus_cocone_six_routes`: `½` no es un valor con dos
-      nombres sino el ÁPICE de un cocono de seis patas, y la SEXTA
-      pata es la propia línea crítica, `fix(s ↦ 1-s)` en la parte
-      real.  La línea ya está dentro del cocono.
+  13. ON `E_iff_faces_never_disagree` AND THE COCONE.
+      Do not rename or remove that theorem.  An intermediate reading
+      discarded it as “a rewriting of ½ by an equal number, with no
+      logical content”.  It is false, and the reason is in
+      `modulus_cocone_six_routes`: `½` is not a value with two
+      names but the APEX of a cocone with six legs, and the SIXTH
+      leg is the critical line itself, `fix(s ↦ 1-s)` on the real
+      part.  The line is already inside the cocone.
 
-      Un cocono es simultáneamente un enunciado de ACUERDO (las
-      patas concuerdan) y de DETERMINACIÓN (por eso el ápice no es
-      libre).  Presentarlos como lecturas alternativas —«o trata del
-      acuerdo o trata del locus»— es una dicotomía falsa sobre el
-      objeto que es precisamente ambas.  `E_lands_on_the_cocone_apex`
-      y `unit_and_target_both_derived` lo hacen explícito.
+      A cocone is simultaneously a statement of AGREEMENT (the
+      legs agree) and of DETERMINATION (that is why the apex is not
+      free).  Presenting them as alternative readings —“either it is about
+      agreement or it is about the locus”— is a false dichotomy about the
+      object that is precisely both.  `E_lands_on_the_cocone_apex`
+      and `unit_and_target_both_derived` make it explicit.
 
-      Y el emparejamiento con `no_free_parameter` no es de analogía:
-      la cláusula (vi) de aquel teorema ES `half_on_both_faces`, o
-      sea dos de las seis patas de este cocono.  Un enunciado con dos
-      extremos —unidad y blanco—, no dos enunciados.
+      And the pairing with `no_free_parameter` is not one of analogy:
+      clause (vi) of that theorem IS `half_on_both_faces`, that
+      is, two of the six legs of this cocone.  One statement with two
+      ends —unit and target—, not two statements.
 
-  12. RECTIFICACIÓN REGISTRADA.  Una versión anterior nombraba
-      `free_orbit_carries_the_turn` y leía el orden cuatro como el
-      periodo del giro.  Falso: `|ℤ₄*| = 2`.  El orden cuatro es
-      `|ℤ₅*| = φ(5)`, el pentágono.  No reintroducir el nombre ni la
-      lectura antiguos. -/
+  12. RECORDED RECTIFICATION.  An earlier version named
+      `free_orbit_carries_the_turn` and read the order four as the
+      period of the turn.  False: `|ℤ₄*| = 2`.  The order four is
+      `|ℤ₅*| = φ(5)`, the pentagon.  Do not reintroduce the old name or
+      reading. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: fibres_and_the_apex  (sección 22) ▓▓▓▓▓▓▓▓▓▓ -/
@@ -9608,58 +9608,58 @@ theorem two_faces_one_object :
   §10.AH — THE FREE ORBIT IS A UNION OF FIBRES, AND THE APEX IS THE
            RECIPROCAL OF WHAT THE DESCENT FORGETS
   ======================================================================
-  Cierra la relación entre tres cosas que hasta ahora se enunciaban por
-  separado:
+  Closes the relation between three things that until now were stated
+  separately:
 
-    · `descent_forgets_the_orbit`  — `χ₅` es constante en las órbitas;
-    · `free_orbit_eq_order_four`   — la órbita libre es `{3,7,13,17}`;
+    · `descent_forgets_the_orbit`  — `χ₅` is constant on the orbits;
+    · `free_orbit_eq_order_four`   — the free orbit is `{3,7,13,17}`;
     · `contraction_is_kernel`      — `1/μ₃ = 2 = |ker G|`.
 
-  QUÉ AFIRMA.  El funtor de Galois `G = (χ₄,χ₅) : ℤ₂₀* → ℤ₂×ℤ₂` es un
-  homomorfismo con núcleo `{1,9}`, luego DOS A UNO en todo el grupo.
-  Contra las órbitas de la acción de Klein:
+  WHAT IT ASSERTS.  The Galois functor `G = (χ₄,χ₅) : ℤ₂₀* → ℤ₂×ℤ₂` is a
+  homomorphism with kernel `{1,9}`, hence TWO TO ONE on the whole group.
+  Against the orbits of the Klein action:
 
-      órbita libre  {3,7,13,17}  =  {3,7} ∪ {13,17}   UNIÓN DE FIBRAS
-      degenerada    {1,19}       :  1∈{1,9}, 19∈{11,19}   TRANSVERSAL
-      degenerada    {9,11}       :  9∈{1,9}, 11∈{11,19}   TRANSVERSAL
+      free orbit    {3,7,13,17}  =  {3,7} ∪ {13,17}   UNION OF FIBRES
+      degenerate    {1,19}       :  1∈{1,9}, 19∈{11,19}   TRANSVERSAL
+      degenerate    {9,11}       :  9∈{1,9}, 11∈{11,19}   TRANSVERSAL
 
-  Ésa es la forma precisa de «el descenso olvida»: sobre la órbita
-  libre `G` colapsa dentro de cada mitad; sobre las degeneradas cada
-  elemento va a fibra distinta y no se pierde nada intra-órbita.
+  That is the precise form of “the descent forgets”: on the free
+  orbit `G` collapses inside each half; on the degenerate ones each
+  element goes to a different fibre and no intra-orbit information is lost.
 
-  Y el valor donde E dice que están los ceros es el recíproco del
-  tamaño de ese colapso: `1/μ₃ = |ker G| = 2`
-  (`contraction_is_kernel`, y `rmk:forgetful`, donde la contracción
-  `μ₂=1 → μ₃=1/2` es la imagen de `|ker G|=2` bajo `U₂ : Hilb → Met`).
+  And the value where E says the zeros lie is the reciprocal of the
+  size of that collapse: `1/μ₃ = |ker G| = 2`
+  (`contraction_is_kernel`, and `rmk:forgetful`, where the contraction
+  `μ₂=1 → μ₃=1/2` is the image of `|ker G|=2` under `U₂ : Hilb → Met`).
 
-  POR QUÉ IMPORTA.  El resultado «E no se sigue de la estructura entera
-  por transporte» y el resultado «el colapso lleva al ápice» NO son un
-  negativo con una contrapartida: son un enunciado.  Lo que `G` olvida
-  es la distinción dentro de las fibras; la órbita libre ES unión de
-  fibras; y el ápice ES el recíproco del colapso.  E dice que lo que el
-  descenso colapsa no reaparece, y el valor donde no reaparece es
-  `1/|ker G|`.
+  WHY IT MATTERS.  The result “E does not follow from the integral
+  structure by transport” and the result “the collapse leads to the apex”
+  are NOT a negative with a counterpart: they are one statement.  What
+  `G` forgets is the distinction inside the fibres; the free orbit IS a
+  union of fibres; and the apex IS the reciprocal of the collapse.  E says
+  that what the descent collapses does not reappear, and the value where
+  it does not reappear is `1/|ker G|`.
 
-  ALCANCE.  Todo lo de este módulo es decidible sobre veinte elementos.
-  No hay medición.  Lo que NO se formaliza es E.
+  SCOPE.  Everything in this module is decidable over twenty elements.
+  There is no measurement.  What is NOT formalised is E.
 -/
 
 
 /-! ### The Galois functor is two-to-one -/
 
-/-- El núcleo de `G` sobre las unidades: `{1,9}`, de orden dos. -/
+/-- The kernel of `G` on the units: `{1,9}`, of order two. -/
 theorem kernel_is_two_elements :
     ∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (0, 0) ↔ a = 1 ∨ a = 9) :=
   G_kernel
 
-/-- **G ES DOS A UNO.**  Cada fibra tiene exactamente dos elementos:
-    `|ℤ₂₀*| = 8`, la imagen tiene cuatro puntos, el núcleo dos. -/
+/-- **G IS TWO TO ONE.**  Each fibre has exactly two elements:
+    `|ℤ₂₀*| = 8`, the image has four points, the kernel two. -/
 theorem G_is_two_to_one :
     (ztwenty_star.card = 8) ∧
     ((ztwenty_star.filter (fun a => G a = (0, 0))).card = 2) := by
   refine ⟨ztwenty_star_card, by decide⟩
 
-/-- Las cuatro fibras, explícitas. -/
+/-- The four fibres, explicitly. -/
 theorem the_four_fibres :
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (0,0) ↔ a = 1 ∨ a = 9)) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (1,1) ↔ a = 3 ∨ a = 7)) ∧
@@ -9670,17 +9670,17 @@ theorem the_four_fibres :
 
 /-! ### The free orbit is a union of fibres -/
 
-/-- **LA ÓRBITA LIBRE ES UNIÓN DE DOS FIBRAS ENTERAS.**
+/-- **THE FREE ORBIT IS A UNION OF TWO WHOLE FIBRES.**
 
-    `{3,7,13,17} = G⁻¹(1,1) ∪ G⁻¹(0,1)`.  El descenso la ve como dos
-    puntos, no cuatro: dentro de cada mitad `G` no distingue. -/
+    `{3,7,13,17} = G⁻¹(1,1) ∪ G⁻¹(0,1)`.  The descent sees it as two
+    points, not four: inside each half `G` does not distinguish. -/
 theorem free_orbit_is_union_of_fibres :
     ∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
       (a ∈ ztwenty_star ∧ (G a = (1,1) ∨ G a = (0,1))) := by decide
 
-/-- **LAS DEGENERADAS SON TRANSVERSALES.**  Cada una toma un elemento
-    de dos fibras distintas, de modo que `G` las separa por completo:
-    no hay información intra-órbita que perder. -/
+/-- **THE DEGENERATE ONES ARE TRANSVERSAL.**  Each takes one element
+    from two different fibres, so that `G` separates them completely:
+    there is no intra-orbit information to lose. -/
 theorem degenerate_orbits_are_transversals :
     (G (1 : ZMod 20) ≠ G (19 : ZMod 20)) ∧
     (G (9 : ZMod 20) ≠ G (11 : ZMod 20)) ∧
@@ -9690,10 +9690,10 @@ theorem degenerate_orbits_are_transversals :
   refine ⟨by decide, by decide, ⟨by decide, by decide⟩,
           ⟨by decide, by decide⟩⟩
 
-/-- **G COLAPSA LA ÓRBITA LIBRE Y NO LAS DEGENERADAS.**
-    En la libre, `3` y `7` tienen la misma imagen, y `13` y `17`
-    también: cuatro elementos, dos imágenes.  En las degeneradas las
-    dos imágenes son distintas: dos elementos, dos imágenes. -/
+/-- **G COLLAPSES THE FREE ORBIT AND NOT THE DEGENERATE ONES.**
+    On the free one, `3` and `7` have the same image, and `13` and `17`
+    too: four elements, two images.  On the degenerate ones the
+    two images are distinct: two elements, two images. -/
 theorem collapse_only_on_the_free_orbit :
     (G (3 : ZMod 20) = G (7 : ZMod 20)) ∧
     (G (13 : ZMod 20) = G (17 : ZMod 20)) ∧
@@ -9705,13 +9705,13 @@ theorem collapse_only_on_the_free_orbit :
 
 /-! ### The apex is the reciprocal of the collapse -/
 
-/-- **EL ÁPICE ES `1/|ker G|`.**  `contraction_is_kernel` da
-    `1/μ₃ = 2`, y `kernel_is_two_elements` da `|ker G| = 2`.  Luego el
-    valor donde E dice que están los ceros es el recíproco del tamaño
-    de lo que el descenso colapsa.
+/-- **THE APEX IS `1/|ker G|`.**  `contraction_is_kernel` gives
+    `1/μ₃ = 2`, and `kernel_is_two_elements` gives `|ker G| = 2`.  Hence the
+    value where E says the zeros lie is the reciprocal of the size
+    of what the descent collapses.
 
-    En `rmk:forgetful` esto es la contracción de norma `μ₂ = 1 → μ₃`
-    como imagen de `|ker G|` bajo `U₂ : Hilb → Met`. -/
+    In `rmk:forgetful` this is the contraction of norm `μ₂ = 1 → μ₃`
+    as the image of `|ker G|` under `U₂ : Hilb → Met`. -/
 theorem apex_is_reciprocal_of_kernel :
     ((1 : ℝ) / mu3 = 2) ∧
     ((ztwenty_star.filter (fun a => G a = (0, 0))).card = 2) ∧
@@ -9719,39 +9719,39 @@ theorem apex_is_reciprocal_of_kernel :
   refine ⟨contraction_is_kernel, by decide, ?_⟩
   unfold mu3; norm_num
 
-/-- **EL ENUNCIADO ÚNICO.**
+/-- **THE SINGLE STATEMENT.**
 
-    Lo que se venía diciendo como un resultado negativo con una
-    contrapartida positiva es un solo enunciado en cuatro cláusulas:
+    What was being said as a negative result with a positive
+    counterpart is one statement in four clauses:
 
-    (i)   `G` es dos a uno: colapsa por un factor `|ker G| = 2`;
-    (ii)  la órbita libre es unión de fibras — es exactamente donde el
-          colapso borra distinciones internas;
-    (iii) las degeneradas son transversales — el colapso no les borra
-          nada;
-    (iv)  y el ápice es `1/|ker G|`.
+    (i)   `G` is two to one: it collapses by a factor `|ker G| = 2`;
+    (ii)  the free orbit is a union of fibres — exactly where the
+          collapse erases internal distinctions;
+    (iii) the degenerate ones are transversal — the collapse erases
+          nothing from them;
+    (iv)  and the apex is `1/|ker G|`.
 
-    E dice que lo colapsado no reaparece abajo, y el valor donde no
-    reaparece es el recíproco del colapso.  No hay dos enunciados. -/
+    E says that the collapsed does not reappear below, and the value where
+    it does not reappear is the reciprocal of the collapse.  Not two statements. -/
 theorem forgetting_and_apex_are_one_statement :
     -- (i) the collapse has size two
     ((ztwenty_star.filter (fun a => G a = (0, 0))).card = 2) ∧
     -- (ii) the free orbit is a union of fibres
     (∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
         (a ∈ ztwenty_star ∧ (G a = (1,1) ∨ G a = (0,1)))) ∧
-    -- (iii) las degeneradas, transversales
+    -- (iii) the degenerate ones, transversal
     ((G (1 : ZMod 20) ≠ G (19 : ZMod 20)) ∧
      (G (9 : ZMod 20) ≠ G (11 : ZMod 20))) ∧
-    -- (iv) el apice es el reciproco del colapso
+    -- (iv) the apex is the reciprocal of the collapse
     ((1 : ℝ) / mu3 = 2) :=
   ⟨by decide, free_orbit_is_union_of_fibres,
    ⟨by decide, by decide⟩, contraction_is_kernel⟩
 
-/-- **Y LA CADENA COMPLETA HASTA LOS CEROS.**  El mismo `μ₃` que es
-    `1/|ker G|` es el ápice del cocono de seis rutas y la condición de
-    degeneración de la acción de Klein sobre `Z_{χ₅}`.  Tres
-    descripciones del mismo número: el recíproco del colapso, el
-    punto de acuerdo de las seis construcciones, y el locus fijo de
+/-- **AND THE FULL CHAIN UP TO THE ZEROS.**  The same `μ₃` that is
+    `1/|ker G|` is the apex of the cocone of six routes and the degeneracy
+    condition of the Klein action on `Z_{χ₅}`.  Three
+    descriptions of the same number: the reciprocal of the collapse, the
+    agreement point of the six constructions, and the fixed locus of
     `στ`. -/
 theorem kernel_apex_and_critical_locus :
     ((1 : ℝ) / mu3 = 2) ∧
@@ -9762,40 +9762,40 @@ theorem kernel_apex_and_critical_locus :
    modulus_cocone_six_routes.2.2.2.2.2⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  Va DESPUÉS del módulo que define `G`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  It goes AFTER the module that defines `G`,
       `ztwenty_star`, `G_kernel`, `ztwenty_star_card`, `mu3`,
-      `contraction_is_kernel` y `modulus_cocone_six_routes` — todos
-      en `F1_compilado_sin_axiomas.lean`.  No introduce definiciones
-      nuevas.
+      `contraction_is_kernel` and `modulus_cocone_six_routes` — all
+      in `F1_compilado_sin_axiomas.lean`.  It introduces no new
+      definitions.
 
-   2. Todo es `decide` sobre `ZMod 20` (veinte elementos) salvo
-      `apex_is_reciprocal_of_kernel`, cuya última cláusula es
-      `norm_num` sobre `mu3`.  Si algún `decide` sobre
-      `ztwenty_star.filter` resiste por la instancia de
-      `DecidablePred`, sustituir por `Finset.card_eq_two` con los dos
-      testigos `1` y `9`, o enumerar con `fin_cases`.
+   2. Everything is `decide` over `ZMod 20` (twenty elements) except
+      `apex_is_reciprocal_of_kernel`, whose last clause is
+      `norm_num` over `mu3`.  If some `decide` over
+      `ztwenty_star.filter` resists because of the `DecidablePred`
+      instance, replace it by `Finset.card_eq_two` with the two
+      witnesses `1` and `9`, or enumerate with `fin_cases`.
 
-   3. `the_four_fibres` es redundante con `G_kernel` más los tres
-      casos restantes; se enuncia entera porque el contenido del
-      módulo es la RELACIÓN entre fibras y órbitas, y conviene tener
-      las cuatro a la vista.  Si se prefiere, dejar sólo la primera
-      y derivar las otras.
+   3. `the_four_fibres` is redundant with `G_kernel` plus the three
+      remaining cases; it is stated in full because the content of the
+      module is the RELATION between fibres and orbits, and it is convenient
+      to have the four in view.  If preferred, keep only the first
+      and derive the others.
 
-   4. ALCANCE.  Nada aquí es medición: son veinte elementos decididos.
-      Lo que NO se formaliza es E.  Este módulo dice qué colapsa el
-      descenso y cuál es el recíproco de ese colapso; no dice que los
-      ceros estén ahí.
+   4. SCOPE.  Nothing here is measurement: they are twenty decided elements.
+      What is NOT formalised is E.  This module says what the
+      descent collapses and what the reciprocal of that collapse is; it does
+      not say that the zeros are there.
 
-   5. RECTIFICACIONES REGISTRADAS, para que no se reintroduzcan.
-      (a) «El olvido ocurre en la órbita libre» — falso: `G` es dos a
-          uno UNIFORMEMENTE.  Lo propio de la órbita libre es
-          CONTENER fibras enteras, no que allí ocurra el colapso.
-      (b) «En las órbitas degeneradas `G` colapsa 2→1» — falso: son
-          transversales, `G` las separa (2→2).
-      (c) «E no se sigue por transporte» presentado como resultado
-          negativo con una contrapartida positiva aparte — es UN
-          enunciado: `forgetting_and_apex_are_one_statement`. -/
+   5. RECORDED RECTIFICATIONS, so that they are not reintroduced.
+      (a) “The forgetting happens on the free orbit” — false: `G` is two to
+          one UNIFORMLY.  What is proper to the free orbit is
+          CONTAINING whole fibres, not that the collapse happens there.
+      (b) “On the degenerate orbits `G` collapses 2→1” — false: they are
+          transversal, `G` separates them (2→2).
+      (c) “E does not follow by transport” presented as a negative result
+          with a separate positive counterpart — it is ONE
+          statement: `forgetting_and_apex_are_one_statement`. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: euler_components_without_primes  (sección 23) ▓▓▓▓▓▓▓▓▓▓ -/
@@ -9804,44 +9804,44 @@ theorem kernel_apex_and_critical_locus :
 /-
   §10.AI — THE COMPONENTS OF THE EULER PRODUCT, BEFORE ANY PRIME
   ================================================================
-  QUÉ AFIRMA.  La clasificación binaria que organiza el producto de
-  Euler de `L(s,χ₅)` —escindido contra inerte— coincide con la
-  dicotomía de órbitas de la acción de Klein sobre `ℤ₂₀*`:
+  WHAT IT ASSERTS.  The binary classification that organises the Euler
+  product of `L(s,χ₅)` —split against inert— coincides with the
+  orbit dichotomy of the Klein action on `ℤ₂₀*`:
 
-      inerte     = {3,7,13,17}   = LA ÓRBITA LIBRE
-      escindido  = {1,9,11,19}   = LAS DOS ÓRBITAS DEGENERADAS
+      inert     = {3,7,13,17}   = THE FREE ORBIT
+      split     = {1,9,11,19}   = THE TWO DEGENERATE ORBITS
 
-  y ninguno de los dos lados menciona un primo.  Por
-  `euler_type_from_G` el tipo del factor local está determinado por
-  `(G a).2 = χ₅(a)`, que es una función sobre `ℤ₂₀*`; por
-  `free_order_four_iff_inert` la clase inerte es exactamente la órbita
-  de orden cuatro.  Los primos entran DESPUÉS, y sólo por la reducción
+  and neither side mentions a prime.  By
+  `euler_type_from_G` the type of the local factor is determined by
+  `(G a).2 = χ₅(a)`, which is a function on `ℤ₂₀*`; by
+  `free_order_four_iff_inert` the inert class is exactly the orbit
+  of order four.  The primes enter AFTERWARDS, and only through the reduction
   `p ↦ p mod 20`.
 
-  LA CADENA, SIN PRIMOS Y SIN PRODUCTO DE EULER:
+  THE CHAIN, WITHOUT PRIMES AND WITHOUT EULER PRODUCT:
 
-      φ² = φ + 1              la identidad
-        → ζ₁₀, φ = ζ₁₀+ζ₁₀⁻¹  inscripción
+      φ² = φ + 1              the identity
+        → ζ₁₀, φ = ζ₁₀+ζ₁₀⁻¹  inscription
         → ζ₂₀, ℤ₂₀*           conductor 20 = lcm(4,5)
-        → V-acción            órbitas: una libre, dos degeneradas
-        → G = (χ₄,χ₅)         fibras; |ker G| = 2
-        → tipos de Euler      inerte = libre, escindido = degeneradas
-        → μ₃ = 1/|ker G|      ápice = locus fijo de στ = 1/2
+        → V-action            orbits: one free, two degenerate
+        → G = (χ₄,χ₅)         fibres; |ker G| = 2
+        → Euler types         inert = free, split = degenerate
+        → μ₃ = 1/|ker G|      apex = fixed locus of στ = 1/2
 
-  Todo el trayecto es aritmética finita sobre veinte elementos, más la
-  identidad cuadrática de φ.  El producto de Euler recibe su
-  clasificación de aquí; no la aporta.
+  The whole path is finite arithmetic over twenty elements, plus the
+  quadratic identity of φ.  The Euler product receives its
+  classification from here; it does not supply it.
 
-  BAJO ISOMORFISMO.  `ℤ₂₀* ≅ ℤ/2 × ℤ/4` por CRT
-  (`conductor_crt_split`), y la clasificación la lleva el factor
-  `ℤ/4 ≅ ℤ₅*` —el pentágono—, no el `ℤ/2` del cuarto de vuelta
-  (`free_orbit_carries_the_pentagon`).  La cadena es por tanto
-  invariante bajo isomorfismo de grupos abelianos finitos: lo que se
-  usa es la estructura, no los representantes.
+  UNDER ISOMORPHISM.  `ℤ₂₀* ≅ ℤ/2 × ℤ/4` by CRT
+  (`conductor_crt_split`), and the classification is carried by the factor
+  `ℤ/4 ≅ ℤ₅*` —the pentagon—, not by the `ℤ/2` of the quarter turn
+  (`free_orbit_carries_the_pentagon`).  The chain is therefore
+  invariant under isomorphism of finite abelian groups: what is
+  used is the structure, not the representatives.
 
-  ALCANCE.  Nada aquí es medición ni asintótico.  Lo que NO se
-  formaliza es E: este módulo dice de dónde salen los componentes y
-  cuál es el ápice, no que los ceros estén en él.
+  SCOPE.  Nothing here is measurement or asymptotic.  What is NOT
+  formalised is E: this module says where the components come from and
+  what the apex is, not that the zeros lie on it.
 -/
 
 
