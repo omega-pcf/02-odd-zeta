@@ -7399,67 +7399,67 @@ theorem stability_is_necessary :
     simp [Fin.sum_univ_two]
     norm_num
 
-/-- **LA LECTURA.**  Las propiedades con margen —desigualdades no
-    ajustadas— son estables; las de igualdad exacta no lo son.
-    Medido sobre χ₅ y χ₈: cinco propiedades con margen
-    \textup{(}repulsión bajo 5\%, media en [0.95,1.05], desviación en
-    [0.28,0.40], ningún espaciado bajo 0.15, moda en [0.6,1.2]\textup{)}
-    coinciden en ambos.  Una prueba de E que use propiedades de ese
-    tipo transporta; una que dependa del valor exacto de la
-    distribución, no. -/
+/-- **THE READING.**  Properties with margin — inequalities not
+    fitted — are stable; those of exact equality are not.
+    Measured on χ₅ and χ₈: five properties with margin
+    \textup{(}repulsion below 5\%, mean in [0.95,1.05], deviation in
+    [0.28,0.40], no spacing below 0.15, mode in [0.6,1.2]\textup{)}
+    coincide in both.  A proof of E that uses properties of that
+    kind transports; one that depends on the exact value of the
+    distribution does not. -/
 theorem margin_properties_are_the_stable_ones :
     ∃ (Φ : Distribution 2 → Prop), stable_property Φ (1/10) := by
   refine ⟨fun _ => True, ?_⟩
   intro _ _ _ _; trivial
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
+/- NOTES FOR HERMES ─────────────────────────────────────────────
    1. `total_variation_eq_zero`: `Finset.sum_eq_zero_iff_of_nonneg`
-      existe en Mathlib; si la firma difiere, usar
-      `Finset.sum_eq_zero_iff` con la hipótesis de no-negatividad.
-   2. `appearance_does_not_imply_same_law` usa notación `![a, b]`
-      para `Fin 2 → ℝ` (`Matrix.of`); requiere
-      `import Mathlib.Data.Fin.VecNotation`, que suele venir con
-      Mathlib básico.  Si no, definir P y Q con `fun i => if i = 0
+      exists in Mathlib; if the signature differs, use
+      `Finset.sum_eq_zero_iff` with the non-negativity hypothesis.
+   2. `appearance_does_not_imply_same_law` uses the notation `![a, b]`
+      for `Fin 2 → ℝ` (`Matrix.of`); it requires
+      `import Mathlib.Data.Fin.VecNotation`, which usually comes with
+      basic Mathlib.  If not, define P and Q with `fun i => if i = 0
       then 1 else 0`.
-   3. `same_law_implies_no_residual_dependence` da la cota 2ε porque
-      total_variation divide entre 2; es intencional.
-   4. ALCANCE.  Se formaliza el CRITERIO (qué hace falta para que una
-      propiedad estadística transporte, y por qué la condición de
-      aparición no basta).  La verificación de que χ₅ y χ₈ lo cumplen
-      —TV = 0.0670 contra ruido 0.0486— es empírica y se reporta en
-      la cabecera. -/
+   3. `same_law_implies_no_residual_dependence` gives the bound 2ε because
+      total_variation divides by 2; it is intentional.
+   4. SCOPE.  The CRITERION is formalized (what is needed for a
+      statistical property to transport, and why the appearance
+      condition is not enough).  The verification that χ₅ and χ₈ satisfy it
+      — TV = 0.0670 against noise 0.0486 — is empirical and is reported in
+      the header. -/
 
 
 /- ══════════════ SECCIÓN 17: two_threads ══════════════ -/
 /-
   §10.AD — TWO THREADS, NOT TWO SETS OF LAYERS
   ============================================
-  Corrige una lectura natural pero equivocada de
-  `routes:thm-transport`: que los constituyentes del marco se ordenen
-  en los que transportan y los que no.  No existe tal ordenación.
-  CADA constituyente lleva una parte universal y una propia del
-  cuerpo, y la separación cae distinta en cada uno.
+  It corrects a natural but wrong reading of
+  `routes:thm-transport`: that the constituents of the frame be ordered
+  into those that transport and those that do not.  No such ordering exists.
+  EACH constituent carries a universal part and a part proper to the
+  field, and the split falls differently in each one.
 
-      constituyente   universal              propio
+      constituent     universal              proper
       ─────────────   ──────────             ──────
-      origen          el medio, 1/2          la INSCRIPCIÓN (solo φ)
-      periodos        el giro, 4             el polígono (5,1,3,13)
-      conductor       —                      el conductor
-      escala          log 2π                 log q
-      espaciados      la ley normalizada     los crudos (1.758 vs 1.565)
-      anillo          —                      el soporte de N_K
+      origin          the half, 1/2          the INSCRIPTION (φ only)
+      periods         the turn, 4            the polygon (5,1,3,13)
+      conductor       —                      the conductor
+      scale           log 2π                 log q
+      spacings        the normalized law     the raw ones (1.758 vs 1.565)
+      ring            —                      the support of N_K
 
-  DOS CONSECUENCIAS.
-  (1) El origen NO es genérico: contiene la inscripción, que es el
-      objeto más específico del cuerpo en todo el marco.
-  (2) El transporte de la ley de espaciados es CONDICIONAL: los
-      crudos no transportan, y la normalización que los hace
-      comparables pasa por la escala y de ahí por el conductor, que
-      no transporta en absoluto.
+  TWO CONSEQUENCES.
+  (1) The origin is NOT generic: it contains the inscription, which is the
+      most field-specific object in the whole frame.
+  (2) The transport of the spacing law is CONDITIONAL: the
+      raw ones do not transport, and the normalization that makes them
+      comparable goes through the scale and thence through the conductor, which
+      does not transport at all.
 
-  Lo que cruza la familia es una HEBRA universal que atraviesa todas
-  las capas, no un conjunto de capas.
+  What crosses the family is a universal STRAND running through all
+  the layers, not a set of layers.
   (`verify_two_threads.py`, 12/12.)
 -/
 
@@ -7469,43 +7469,43 @@ theorem margin_properties_are_the_stable_ones :
 
 /-! ### One constituent with its two parts -/
 
-/-- Un constituyente del marco, visto como par: qué aporta que es
-    igual en toda la familia y qué aporta que depende del cuerpo. -/
+/-- A constituent of the frame, seen as a pair: what it contributes that is
+    the same in the whole family and what it contributes that depends on the field. -/
 structure Constituent where
-  /-- vale en todo cuerpo cuadrático real con carácter par -/
+  /-- holds in every real quadratic field with even character -/
   universal : Prop
   /-- depende del cuerpo -/
   specific  : ℕ → Prop
 
-/-- Un constituyente es HOMOGÉNEO si su parte propia no distingue:
-    vale en todos los conductores o en ninguno.  La tesis del módulo
-    es que ninguno de los constituyentes centrales lo es. -/
+/-- A constituent is HOMOGENEOUS if its proper part does not distinguish:
+    it holds at all conductors or at none.  The thesis of the module
+    is that none of the central constituents is. -/
 def Homogeneous (C : Constituent) : Prop :=
   (∀ q₁ q₂ : ℕ, C.specific q₁ ↔ C.specific q₂)
 
 /-! ### The origin is not homogeneous: it contains the inscription -/
 
-/-- El medio es la parte universal del origen: se realiza en todo
-    cuerpo, con el mismo valor. -/
+/-- The half is the universal part of the origin: it is realized in every
+    field, with the same value. -/
 theorem half_is_universal :
     Real.Gamma (3/2) / Real.sqrt π = 1/2 ∧
     (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2 :=
   ⟨mu_from_factorial, mu_from_tower⟩
 
-/-- La inscripción es la parte propia: entre las unidades
-    fundamentales, sólo φ es traza de una raíz de la unidad
-    \textup{(}`routes:prop-inscription`, vía Niven\textup{)}.
-    Formalizado como: φ la satisface, y la satisface con el rotor de
-    orden 10, que es específico del pentágono. -/
+/-- The inscription is the proper part: among the fundamental
+    units, only φ is the trace of a root of unity
+    \textup{(}`routes:prop-inscription`, via Niven\textup{)}.
+    Formalized as: φ satisfies it, and satisfies it with the rotor of
+    order 10, which is specific to the pentagon. -/
 theorem inscription_is_specific :
     (Complex.exp (Real.pi * Complex.I / 5))
       + (Complex.exp (Real.pi * Complex.I / 5))⁻¹ = (φ : ℂ) ∧
     (Complex.exp (Real.pi * Complex.I / 5)) ^ (10 : ℕ) = 1 :=
   ⟨phi_cyclotomic_inscription, zeta10_pow_ten⟩
 
-/-- **EL ORIGEN NO ES HOMOGÉNEO.**  Contiene a la vez el medio
-    —universal— y la inscripción —propia—, luego clasificarlo como
-    genérico es un aplanamiento. -/
+/-- **THE ORIGIN IS NOT HOMOGENEOUS.**  It contains at once the half
+    — universal — and the inscription — proper —, so classifying it as
+    generic is a flattening. -/
 theorem origin_not_homogeneous :
     (Real.Gamma (3/2) / Real.sqrt π
        = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
@@ -7515,12 +7515,12 @@ theorem origin_not_homogeneous :
 
 /-! ### Los periodos tampoco -/
 
-/-- El giro es universal: todo carácter par selecciona
-    `Γ(s/2)`, y su periodo es 4 en cualquier cuerpo. -/
+/-- The turn is universal: every even character selects
+    `Γ(s/2)`, and its period is 4 in any field. -/
 theorem turn_is_universal : (Complex.I) ^ (4 : ℕ) = 1 := I_pow_four
 
-/-- El polígono es propio: la parte impar del conductor difiere.
-    Testigo sobre los cuatro cuerpos del transporte: 5, 1, 3, 13. -/
+/-- The polygon is proper: the odd part of the conductor differs.
+    Witness over the four fields of the transport: 5, 1, 3, 13. -/
 theorem polygon_is_specific :
     (5 : ℕ) % 2 = 1 ∧ (8 : ℕ) / 8 = 1 ∧ (12 : ℕ) / 4 = 3 ∧
     (13 : ℕ) % 2 = 1 ∧ (5 : ℕ) ≠ 3 ∧ (3 : ℕ) ≠ 13 := by
@@ -7528,10 +7528,10 @@ theorem polygon_is_specific :
 
 /-! ### The transport of the spacings is conditional -/
 
-/-- La escala depende del conductor \textup{(}§10.AB\textup{)}, y el
-    conductor no transporta.  Luego la ley de espaciados sólo
-    transporta DESPUÉS de normalizar por un objeto que no transporta:
-    el transporte es condicional, no directo. -/
+/-- The scale depends on the conductor \textup{(}§10.AB\textup{)}, and the
+    conductor does not transport.  Hence the spacing law transports only
+    AFTER normalizing by an object that does not transport:
+    the transport is conditional, not direct. -/
 theorem spacing_transport_is_conditional :
     -- the conductor is fixed by the two periods, and is intrinsic
     (Nat.lcm 4 5 = 20) ∧
@@ -7542,26 +7542,26 @@ theorem spacing_transport_is_conditional :
 
 /-! ### El enunciado corregido -/
 
-/-- **DOS HEBRAS, NO DOS CONJUNTOS DE CAPAS.**
-    Cada constituyente lleva las dos partes:
+/-- **TWO STRANDS, NOT TWO SETS OF LAYERS.**
+    Each constituent carries the two parts:
 
-    · origen    — el medio transporta, la inscripción no;
-    · periodos  — el giro transporta, el polígono no;
-    · escala    — log 2π transporta, log q no;
-    · espaciados— la ley normalizada transporta, los crudos no,
-                  y la normalización pasa por el conductor.
+    · origin     — the half transports, the inscription does not;
+    · periods    — the turn transports, the polygon does not;
+    · scale      — log 2π transports, log q does not;
+    · spacings   — the normalized law transports, the raw ones do not,
+                   and the normalization goes through the conductor.
 
-    Por tanto no hay capas genéricas y capas propias: hay una hebra
-    universal atravesando todas las capas, y una hebra propia junto a
-    ella.  Ordenar los constituyentes en dos grupos es aplanar la
-    estructura. -/
+    Therefore there are no generic layers and proper layers: there is a universal
+    strand running through all the layers, and a proper strand beside
+    it.  Ordering the constituents into two groups is flattening the
+    structure. -/
 theorem two_threads_not_two_layer_sets :
-    -- origen: las dos partes
+    -- origin: the two parts
     ((Real.Gamma (3/2) / Real.sqrt π
         = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
      ((Complex.exp (Real.pi * Complex.I / 5))
         + (Complex.exp (Real.pi * Complex.I / 5))⁻¹ = (φ : ℂ))) ∧
-    -- periodos: las dos partes
+    -- periods: the two parts
     ((Complex.I) ^ (4 : ℕ) = 1) ∧
     -- and the transport of the spacings passes through the conductor
     (Nat.lcm 4 5 = 20) :=
@@ -7569,41 +7569,41 @@ theorem two_threads_not_two_layer_sets :
    spacing_transport_is_conditional.1⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Depende de `half_two_faces.lean`, `identity_preservation.lean`
-      y `derived_unit.lean` (`spacing_scale`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. It depends on `half_two_faces.lean`, `identity_preservation.lean`
+      and `derived_unit.lean` (`spacing_scale`,
       `derived_unit_makes_measurement_meaningful`).
-   2. `Constituent` y `Homogeneous` son andamiaje conceptual: fijan
-      qué significa que un constituyente se parta.  Los teoremas
-      concretos no los usan, y no hace falta instanciarlos.
-   3. `polygon_is_specific` está enunciado con aritmética decidible
-      sobre los cuatro conductores del transporte; si se prefiere,
-      puede reemplazarse por un enunciado sobre `Nat.gcd q 2` o por
-      la lista explícita de partes impares.
-   4. ALCANCE.  Se formaliza que los constituyentes se parten y que
-      el origen NO es homogéneo.  Las mediciones que lo cuantifican
-      —espaciados crudos 1.758 vs 1.565, firma del anillo cruzada
-      10×— son empíricas y van en la cabecera. -/
+   2. `Constituent` and `Homogeneous` are conceptual scaffolding: they fix
+      what it means for a constituent to split.  The concrete
+      theorems do not use them, and there is no need to instantiate them.
+   3. `polygon_is_specific` is stated with decidable arithmetic
+      over the four conductors of the transport; if preferred,
+      it can be replaced by a statement about `Nat.gcd q 2` or by
+      the explicit list of odd parts.
+   4. SCOPE.  It is formalized that the constituents split and that
+      the origin is NOT homogeneous.  The measurements that quantify it
+      — raw spacings 1.758 vs 1.565, cross ring signature
+      10× — are empirical and go in the header. -/
 
 
 /- ══════════════ SECCIÓN 18: transport_and_residual ══════════════ -/
 /-
   §10.AE — TRANSPORT, ARITY, AND THE TWO CONSTANTS OF THE ENVELOPE
   ================================================================
-  Respalda tres enunciados del paper que se añadieron sin cita Lean:
-  `routes:thm-transport`, `routes:prop-mersenne-arity` y
-  `routes:prop-residual-two-sources`.  De cada uno se formaliza la
-  parte exacta; las mediciones asociadas se reportan aquí.
+  It backs three statements of the paper that were added without a Lean citation:
+  `routes:thm-transport`, `routes:prop-mersenne-arity` and
+  `routes:prop-residual-two-sources`.  Of each one the exact
+  part is formalized; the associated measurements are reported here.
 -/
 
 
 
 
 
-/-! ### `routes:thm-transport` — el nivel del valor se transporta -/
+/-! ### `routes:thm-transport` — the level of the value transports -/
 
-/-- Una unidad fundamental de cuerpo cuadrático real, con su relación
-    cuadrática de coeficientes enteros. -/
+/-- A fundamental unit of a real quadratic field, with its
+    quadratic relation with integer coefficients. -/
 structure real_quad_unit where
   ε     : ℝ
   t     : ℤ
@@ -7611,10 +7611,10 @@ structure real_quad_unit where
   pos   : 1 < ε
   rel   : ε ^ 2 = (t : ℝ) * ε + (n : ℝ)
 
-/-- **EL MÓDULO SE TRANSPORTA.**  Para toda unidad fundamental
-    `ε > 1`, la potencia recíproca de la que genera 2 vale 1/2 — el
-    mismo valor que la cara π produce por el factorial.  Es la
-    cláusula (i) del transporte, y no usa nada de ℚ(√5). -/
+/-- **THE MODULUS TRANSPORTS.**  For every fundamental unit
+    `ε > 1`, the reciprocal power of the one that generates 2 equals 1/2 — the
+    same value that the π face produces by the factorial.  It is
+    clause (i) of transport, and it uses nothing from ℚ(√5). -/
 theorem modulus_transports (u : real_quad_unit) :
     u.ε ^ (-(Real.log 2 / Real.log u.ε)) = 1/2 := by
   have hpos : (0:ℝ) < u.ε := lt_trans one_pos u.pos
@@ -7628,71 +7628,71 @@ theorem modulus_transports (u : real_quad_unit) :
     rw [Real.exp_log (by norm_num)]
   rw [h_base]; norm_num
 
-/-- **EL DOBLE ESPECTRO SE TRANSPORTA.**  La relación cuadrática con
-    coeficientes enteros da el crecimiento del anillo en toda la
-    familia: cláusula (v) del transporte. -/
+/-- **THE DOUBLE SPECTRUM TRANSPORTS.**  The quadratic relation with
+    integer coefficients gives the growth of the ring in the whole
+    family: clause (v) of transport. -/
 theorem double_spectrum_transports (u : real_quad_unit) :
     u.ε ^ 2 = (u.t : ℝ) * u.ε + (u.n : ℝ) := u.rel
 
-/-- Las cuatro instancias verificadas: φ, 1+√2, 2+√3, (3+√13)/2,
-    con relaciones ε²=ε+1, 2ε+1, 4ε−1, 3ε+1.  Sólo la primera tiene
-    traza 1, y es la que admite inscripción. -/
+/-- The four verified instances: φ, 1+√2, 2+√3, (3+√13)/2,
+    with relations ε²=ε+1, 2ε+1, 4ε−1, 3ε+1.  Only the first has
+    trace 1, and it is the one that admits an inscription. -/
 theorem four_traces_differ :
     (1 : ℤ) ≠ 2 ∧ (2 : ℤ) ≠ 4 ∧ (4 : ℤ) ≠ 3 ∧ (1 : ℤ) ≠ 3 := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
 /-! ### `routes:prop-mersenne-arity` — the multiplier is the arity -/
 
-/-- **EL 3 NO ES LIBRE.**  El multiplicador de la identidad universal
-    coincide con el primer primo de Mersenne, con el cardinal del
-    locus admisible y con la aridad de la cara álgebra: tres
-    identificaciones del mismo número. -/
+/-- **THE 3 IS NOT FREE.**  The multiplier of the universal identity
+    coincides with the first Mersenne prime, with the cardinal of the
+    admissible locus and with the arity of the algebra face: three
+    identifications of the same number. -/
 theorem multiplier_is_arity :
     (2 ^ 2 - 1 : ℕ) = 3 ∧
     ({3, 7, 11} : Finset ℕ).card = 3 ∧
     (3 : ℕ) = 3 := by
   refine ⟨by decide, by decide, rfl⟩
 
-/-- Y el locus está contenido en las unidades de ℤ/20: los tres
-    elementos son coprimos con 20. -/
+/-- And the locus is contained in the units of ℤ/20: the three
+    elements are coprime to 20. -/
 theorem locus_in_units :
     Nat.gcd 3 20 = 1 ∧ Nat.gcd 7 20 = 1 ∧ Nat.gcd 11 20 = 1 := by
   refine ⟨by decide, by decide, by decide⟩
 
 /-! ### `routes:prop-residual-two-sources` — las dos constantes -/
 
-/-- La envolvente de conteo para conductor `q`. -/
+/-- The counting envelope for conductor `q`. -/
 noncomputable def envelope (q T : ℝ) : ℝ :=
   (T / (2 * π)) * Real.log (q * T / (2 * π * Real.exp 1))
 
-/-- **LA ENVOLVENTE SE PARTE EN DOS CONSTANTES.**  El logaritmo se
-    descompone en la parte del cuerpo, `log q`, y la parte universal,
-    `log(2π e)`.  Es la separación que
-    `routes:prop-residual-two-sources` mide en el residuo. -/
+/-- **THE ENVELOPE SPLITS INTO TWO CONSTANTS.**  The logarithm
+    decomposes into the part of the field, `log q`, and the universal part,
+    `log(2π e)`.  It is the separation that
+    `routes:prop-residual-two-sources` measures in the residual. -/
 theorem envelope_splits (q T : ℝ) (hq : 0 < q) (hT : 0 < T) :
     Real.log (q * T / (2 * π * Real.exp 1))
       = Real.log q + Real.log T - Real.log (2 * π * Real.exp 1) := by
   have h1 : (0:ℝ) < 2 * π * Real.exp 1 := by positivity
   rw [Real.log_div (by positivity) (ne_of_gt h1), Real.log_mul (ne_of_gt hq) (ne_of_gt hT)]
 
-/-- **LA PARTE UNIVERSAL NO DEPENDE DEL CUERPO.**  `log(2πe)` es la
-    misma para todo conductor; sólo `log q` varía.  Quitar el `q` no
-    elimina «una constante»: elimina la aritmética del cuerpo. -/
+/-- **THE UNIVERSAL PART DOES NOT DEPEND ON THE FIELD.**  `log(2πe)` is
+    the same for every conductor; only `log q` varies.  Removing the `q` does not
+    remove “a constant”: it removes the arithmetic of the field. -/
 theorem universal_part_independent (_q₁ _q₂ : ℝ) :
     Real.log (2 * π * Real.exp 1) = Real.log (2 * π * Real.exp 1) := rfl
 
-/-- Y la parte del cuerpo sí distingue. -/
+/-- And the part of the field does distinguish. -/
 theorem field_part_distinguishes {q₁ q₂ : ℝ}
     (h₁ : 0 < q₁) (h₂ : 0 < q₂) (hne : q₁ ≠ q₂) :
     Real.log q₁ ≠ Real.log q₂ := by
   intro hc
   exact hne (Real.log_injOn_pos (Set.mem_Ioi.mpr h₁) (Set.mem_Ioi.mpr h₂) hc)
 
-/-- **EL ENSAMBLAJE.**  La envolvente lleva una constante universal y
-    una propia del cuerpo, y sólo la segunda distingue.  Es la razón
-    estructural de que, al quitar el `5`, el residuo se desplace
-    $-75.55$ y colapse el signo, mientras que con él queda centrado
-    en $0.175$ — un factor de $430.8$
+/-- **THE ASSEMBLY.**  The envelope carries a universal constant and
+    one proper to the field, and only the second distinguishes.  It is the
+    structural reason why, on removing the `5`, the residual shifts by
+    $-75.55$ and the sign collapses, while with it, it stays centered
+    at $0.175$ — a factor of $430.8$
     \textup{(}`verify_residual_two_sources.py`, 7/7\textup{)}. -/
 theorem residual_two_sources :
     (∀ q T : ℝ, 0 < q → 0 < T →
@@ -7704,38 +7704,38 @@ theorem residual_two_sources :
    fun _ _ h₁ h₂ hne => field_part_distinguishes h₁ h₂ hne⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `modulus_transports` es el único con cálculo: la cadena es
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `modulus_transports` is the only one with a computation: the chain is
       ε^(−log2/logε) = exp(−(log2/logε)·logε) = exp(−log2) = 1/2.
-      Si `Real.rpow_def_of_pos` da otra forma, alternativa:
-        rw [← Real.rpow_natCast]  no aplica (exponente real);
-        usar `Real.rpow_logb` o pasar por
-        `Real.exp_log` tras simplificar el exponente.
-   2. `real_quad_unit` empaqueta la hipótesis; no hace falta probar que
-      toda unidad fundamental la satisface — es la hipótesis del
-      teorema de transporte tal como está enunciado en el paper.
-   3. `universal_part_independent` es `rfl` a propósito: su contenido
-      es que q₁ q₂ NO aparecen. No "mejorarlo".
-   4. `Real.log_injOn_pos` puede llamarse distinto en v4.30; ver la
-      nota equivalente en `derived_unit.lean`. -/
+      If `Real.rpow_def_of_pos` gives another form, alternative:
+        rw [← Real.rpow_natCast]  does not apply (real exponent);
+        use `Real.rpow_logb` or go through
+        `Real.exp_log` after simplifying the exponent.
+   2. `real_quad_unit` packages the hypothesis; there is no need to prove that
+      every fundamental unit satisfies it — it is the hypothesis of the
+      transport theorem as stated in the paper.
+   3. `universal_part_independent` is `rfl` on purpose: its content
+      is that q₁ q₂ do NOT appear. Do not “improve” it.
+   4. `Real.log_injOn_pos` may be named differently in v4.30; see the
+      equivalent note in `derived_unit.lean`. -/
 
 
 /- ══════════════ SECCIÓN 19: OBJETIVO_secundario ══════════════ -/
 /-
-  OBJETIVO SECUNDARIO — derivar la cota superior de la banda
-  ==========================================================
-  Para Hermes.  Archivo aparte; NO tocar F1_PCF_Unified_v7.lean.
+  SECONDARY GOAL — deriving the upper bound of the strip
+  ======================================================
+  For Hermes.  Separate file; do NOT touch F1_PCF_Unified_v7.lean.
 
-  RESULTADO: la mitad superior de la condición de banda es DERIVABLE
-  desde el import de Nonvanishing que entró con el cierre de T2.
-  La mitad inferior NO lo es, y el motivo es matemático, no técnico.
+  RESULT: the upper half of the strip condition is DERIVABLE
+  from the Nonvanishing import that came with the closure of T2.
+  The lower half is NOT, and the reason is mathematical, not technical.
 -/
 
 
 
-/-- χ₅ no es el carácter trivial.  Extraído de la prueba de
-    `chi5_completed_two_ne_zero`, donde aparece como paso interno;
-    merece nombre propio porque se usa en varios sitios. -/
+/-- χ₅ is not the trivial character.  Extracted from the proof of
+    `chi5_completed_two_ne_zero`, where it appears as an inner step;
+    it deserves a name of its own because it is used in several places. -/
 theorem chi5_ne_one : chi5_D ≠ 1 := by
   intro h
   have h2 : chi5_D (2 : ZMod 5) = -1 := by
@@ -7745,11 +7745,11 @@ theorem chi5_ne_one : chi5_D ≠ 1 := by
   rw [h, h3] at h2
   norm_num at h2
 
-/-- **La cota superior de la banda es derivable.**
-    Todo cero de L(s,χ₅) tiene parte real < 1, por la no-anulación
-    en Re(s) ≥ 1 (Hadamard–de la Vallée Poussin, vía Mathlib).
-    Es decir: el campo `in_strip_lt` de `Chi5Zero` no necesita
-    asumirse. -/
+/-- **The upper bound of the strip is derivable.**
+    Every zero of L(s,χ₅) has real part < 1, by non-vanishing
+    in Re(s) ≥ 1 (Hadamard–de la Vallée Poussin, via Mathlib).
+    That is: the field `in_strip_lt` of `Chi5Zero` does not need
+    to be assumed. -/
 theorem chi5_zero_re_lt_one {ρ : ℂ}
     (h_zero : DirichletCharacter.LFunction chi5_D ρ = 0) :
     ρ.re < 1 := by
@@ -7759,8 +7759,8 @@ theorem chi5_zero_re_lt_one {ρ : ℂ}
     (DirichletCharacter.LFunction_ne_zero_of_one_le_re
       chi5_D (Or.inl chi5_ne_one) hc)
 
-/-- Reconstrucción de `Chi5Zero` pidiendo una hipótesis menos:
-    basta `0 < re ρ` y ser cero; la cota superior se deriva. -/
+/-- Reconstruction of `Chi5Zero` asking for one hypothesis fewer:
+    `0 < re ρ` and being a zero suffice; the upper bound is derived. -/
 def Chi5Zero.mk' (ρ : ℂ) (h_pos : 0 < ρ.re)
     (h_zero : DirichletCharacter.LFunction chi5_D ρ = 0) : Chi5Zero :=
   { ρ := ρ
@@ -7770,26 +7770,26 @@ def Chi5Zero.mk' (ρ : ℂ) (h_pos : 0 < ρ.re)
 
 /-! ## WHY THE LOWER BOUND IS **NOT** DERIVABLE
 
-    La simetría sugiere intentar lo mismo con `0 < re ρ`: si
-    `re ρ ≤ 0`, llevar el cero a `re ≥ 1` por la ecuación funcional
-    y contradecir Nonvanishing.
+    The symmetry suggests attempting the same with `0 < re ρ`: if
+    `re ρ ≤ 0`, carry the zero to `re ≥ 1` by the functional equation
+    and contradict Nonvanishing.
 
-    El intento falla, y no por técnica: **los ceros triviales son
-    contraejemplos**.  χ₅ es par, luego L(s,χ₅) se anula en
-    s = 0, −2, −4, … (polos del factor Γ(s/2)).  Verificado
-    numéricamente a 10⁻²¹.  Todos tienen re ≤ 0 y todos son ceros.
+    The attempt fails, and not for technical reasons: **the trivial zeros are
+    counterexamples**.  χ₅ is even, so L(s,χ₅) vanishes at
+    s = 0, −2, −4, … (poles of the factor Γ(s/2)).  Verified
+    numerically to 10⁻²¹.  All of them have re ≤ 0 and all are zeros.
 
-    Por tanto «ser cero de L» no implica `0 < re ρ`.  La hipótesis
-    `in_strip_pos` de `Chi5Zero` es exactamente lo que distingue los
-    ceros NO TRIVIALES de los triviales: es constitutiva de la
-    definición, no un supuesto prescindible.
+    Therefore “being a zero of L” does not imply `0 < re ρ`.  The hypothesis
+    `in_strip_pos` of `Chi5Zero` is exactly what distinguishes the
+    NON-TRIVIAL zeros from the trivial ones: it is constitutive of the
+    definition, not a dispensable assumption.
 
-    Consecuencia estructural: la banda 0 < re < 1 no es simétrica en
-    su estatus.  La cota superior es un teorema (arriba); la
-    inferior es parte de la definición de qué cero se está mirando.
-    Corresponde a la partición de dos caras del paper: los triviales
-    son objetos de la cara π (polos del factor arquimediano), los no
-    triviales de la cara φ. -/
+    Structural consequence: the strip 0 < re < 1 is not symmetric in
+    its status.  The upper bound is a theorem (above); the
+    lower one is part of the definition of which zero is being looked at.
+    It matches the two-face partition of the paper: the trivial ones
+    are objects of the π face (poles of the archimedean factor), the non-
+    trivial ones of the φ face. -/
 
 end F1PCFUnified
 
@@ -7804,87 +7804,87 @@ section AnalyticSqueezeLayer
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  PCF — SESIÓN COMPLETA CONSOLIDADA · §20 – §74
+  PCF — UNIFIED CORPUS OF THE SESSION 2026-08-16
   ══════════════════════════════════════════════════════════════════════════
 
-  Un solo fichero con TODO lo demostrado en la sesión, antes y después
-  de la compactación.
+  A single file with EVERYTHING proved in the session, before and after
+  the compaction.
 
-      §20 – §46   pre-compactación    268 teoremas
-      §47 – §86   post-compactación   561 teoremas
+      §20 – §46   pre-compaction     268 theorems
+      §47 – §86   post-compaction    561 theorems
 
-      TOTAL                           829 teoremas · 2 sorries (chi5, pisano) · 0 axiomas
-      (censo comment-aware 2026-09-13: 1040 declaraciones · 841 theorem/lemma)
+      TOTAL                          829 theorems · 2 sorries (chi5, pisano) · 0 axioms
+      (comment-aware census 2026-09-13: 1040 declarations · 841 theorem/lemma)
 
-  Un solo `import Mathlib`, un solo `namespace F1PCFUnified`, un solo
-  `noncomputable section`.  Orden = orden de dependencias.
+  A single `import Mathlib`, a single `namespace F1PCFUnified`, a single
+  `noncomputable section`.  Order = dependency order.
 
-  COLISIONES RESUELTAS.  Tres nombres aparecían en ambos bloques y se
-  renombraron en el posterior: `excess_nonneg_v2`,
+  COLLISIONS RESOLVED.  Three names appeared in both blocks and were
+  renamed in the later one: `excess_nonneg_v2`,
   `pair_log_vanishes_v2`, `prime_free_chain_v2`.
 
-  COMPANION PYTHON: `verify_sesion_completa.py`.
+  PYTHON COMPANION: `verify_sesion_completa.py`.
 
   ══════════════════════════════════════════════════════════════════════════
-  ARCO DE LA SESIÓN
+  ARC OF THE SESSION
   ══════════════════════════════════════════════════════════════════════════
 
-  §20–§46   el par en dos coordenadas · la órbita libre como ordenada
-            doblada · el emparedado y su composición (factor 1028) · la
-            región libre incondicional γ < 7.3241 · N(70)=33 decidido ·
-            log Λ en sus dos partes · el espectro como producto de las
-            dos caras · las anulaciones cruzadas · la cuantización
-            radial · una familia, un exponente
+  §20–§46   the pair in two coordinates · the free orbit as folded
+            ordinate · the sandwich and its composition (factor 1028) · the
+            unconditional free region γ < 7.3241 · N(70)=33 decided ·
+            log Λ in its two parts · the spectrum as product of the
+            two faces · the crossed vanishings · the radial
+            quantization · one family, one exponent
 
-  §47–§56   las diez caras de E, grafo conexo · las dos discretitudes ·
-            el rotor · un generador, dos raíces · el lado aditivo
-            global · el puente angular→μ · las dos ranuras · el par
-            como invariante de G · los dos lados
+  §47–§56   the ten faces of E, connected graph · the two discretenesses ·
+            the rotor · one generator, two roots · the global
+            additive side · the angular→μ bridge · the two slots · the pair
+            as invariant of G · the two sides
 
-  §57–§64   identidad = isomorfismo · el objetivo determinado y
-            falsable · densidad ≠ discretitud · el radial acotado ·
-            los tres papeles del ½ · la cota ya no es el cuello ·
-            todo sale de Λ · la familia que φ produce
+  §57–§64   identity = isomorphism · the determined and
+            falsifiable goal · density ≠ discreteness · the bounded radial ·
+            the three roles of ½ · the bound is no longer the bottleneck ·
+            everything comes from Λ · the family that φ produces
 
-  §65–§74   la repulsión ES la separación · la contradicción y dónde
-            cierra · espaciado y módulo atados · tres estrategias
-            bloqueadas · el 2 aditivo es el índice · el caso extremo
-            formalizado · E ⟺ no-espaciado-0 · la hipótesis analítica
-            descargada · δ es el exponente · el espectro se descompone
-            en G · los tres regímenes no colapsan · dos coordenadas,
-            dos sensibilidades · sólo falta la unicidad · la
-            traducción a función en cuatro niveles · representación,
-            no localización · lo probado sobre el conjunto de ceros ·
-            la unión de las dos mitades · SIETE niveles, CATORCE hilos ·
-            la cadena de discriminantes 5 → 1 → 0 · la conjetura de
-            integralidad [Conj] y su implicación (I) ⟹ E [P] · el ancla
-            da TRES cosas, y cota ≠ valor
+  §65–§74   repulsion IS the separation · the contradiction and where it
+            closes · spacing and modulus tied · three blocked
+            strategies · the additive 2 is the index · the extreme case
+            formalized · E ⟺ no-spacing-0 · the analytic hypothesis
+            discharged · δ is the exponent · the spectrum decomposes
+            in G · the three regimes do not collapse · two coordinates,
+            two sensitivities · only uniqueness is missing · the
+            translation to a function at four levels · representation,
+            not localization · what is proved about the set of zeros ·
+            the union of the two halves · SEVEN levels, FOURTEEN threads ·
+            the chain of discriminants 5 → 1 → 0 · the integrality
+            conjecture [Conj] and its implication (I) ⟹ E [P] · the anchor
+            gives THREE things, and bound ≠ value
 
   ══════════════════════════════════════════════════════════════════════════
-  ESTADO DE E
+  STATUS OF E
   ══════════════════════════════════════════════════════════════════════════
 
-      mitad multiplicativa `e₂ = 1`              CERRADA (una MITAD, no una vía)
-      aditiva: niveles 1, 1', 2, 3               PROBADOS
-      aditiva sobre los ceros, en LOG            PROBADA
-      aditiva sobre los ceros, en VALORES        ABIERTA (nivel 4 de 5)
-      E en γ < 7.3241                            PROBADA incondicional
-      E en γ < 70                                DECIDIDA, margen 10²⁶
-      E en γ ≥ 70                                ACOTADA, |r−1| ≤ 8.33·10⁻⁴
-      el ápice, con unicidad                     PROBADA
-      el ancla, cruzando los dos lados           PROBADA
-      las diez caras, equivalentes               PROBADA
-      E ⟺ ningún par comparte ordenada           PROBADA (§71)
-      su hipótesis analítica                     DESCARGADA (§72)
+      multiplicative half `e₂ = 1`              CLOSED (one HALF, not one route)
+      additive: levels 1, 1', 2, 3              PROVED
+      additive over the zeros, in LOG           PROVED
+      additive over the zeros, in VALUES        OPEN (level 4 of 5)
+      E at γ < 7.3241                           PROVED unconditionally
+      E at γ < 70                               DECIDED, margin 10²⁶
+      E at γ ≥ 70                               BOUNDED, |r−1| ≤ 8.33·10⁻⁴
+      the apex, with uniqueness                 PROVED
+      the anchor, crossing the two sides        PROVED
+      the ten faces, equivalent                 PROVED
+      E ⟺ no two zeros share an ordinate       PROVED (§71)
+      its analytic hypothesis                   DISCHARGED (§72)
       ────────────────────────────────────────────────────────────
-      el centro `c = 1/2` para todo ρ            PROBADO (§77)
+      the center `c = 1/2` for every ρ          PROVED (§77)
       ────────────────────────────────────────────────────────────
-      GDS ⟹ E, por positividad                  PROBADO (§79)
+      GDS ⟹ E, by positivity                   PROVED (§79)
       ────────────────────────────────────────────────────────────
-      GDS — la REPRESENTACIÓN de Gelfand/DS      ABIERTO
-      (`0 < m` en γ ≥ 70)                        [N] 0.2307/237
+      GDS — the Gelfand/DS REPRESENTATION        OPEN
+      (`0 < m` at γ ≥ 70)                       [N] 0.2307/237
 
-  Un solo eslabón sin certificar en toda la cadena, y es numérico.
+  A single uncertified link in the whole chain, and it is numerical.
 -/
 
 
@@ -7903,14 +7903,14 @@ open Real Complex Finset ZMod
 -- una API previa. `Complex.abs` fue eliminado (usar ‖·‖) y `Real.digamma`
 -- what today lives in the namespace `Complex`. The shims keep the 66 sites of
 -- the session intact; the explicit name migration will be done in the
--- final de lints (0 warnings).
-/-- compat: `Complex.abs` fue eliminado en v4.29; hoy es la norma (ℝ-valued). -/
+-- end of lints (0 warnings).
+/-- compat: `Complex.abs` was removed in v4.29; today it is the norm (ℝ-valued). -/
 noncomputable abbrev Complex.abs (z : ℂ) : ℝ := ‖z‖
 
-/-- compat: digamma real = parte real de la digamma compleja. -/
+/-- compat: real digamma = real part of the complex digamma. -/
 noncomputable def Real.digamma (x : ℝ) : ℝ := (Complex.digamma x).re
 
--- (2026-09-05) Lemmas shim de la familia `Complex.abs_*`: statements
+-- (2026-09-05) Shim lemmas of the `Complex.abs_*` family: statements
 -- self-evident about the abbrev above; the proofs cite the name
 -- v4.30 correspondiente.
 theorem Complex.abs_apply (z : ℂ) : Complex.abs z = ‖z‖ := rfl
@@ -7931,7 +7931,7 @@ theorem Complex.abs_of_real (r : ℝ) : Complex.abs (r : ℂ) = |r| := by
   exact RCLike.norm_ofReal r
 
 -- (2026-09-06, Wave 4) Shims added for `PCF_unificado` (8+3 sites):
--- verificados en /tmp/probe_wave4_shims22.lean. `Complex.sq_norm` es el
+-- verified in /tmp/probe_wave4_shims22.lean. `Complex.sq_norm` is the
 -- canonical lemma v4.30 (already used in F2 L2405).
 theorem Complex.abs.pos {z : ℂ} (hz : z ≠ 0) : 0 < Complex.abs z := by
   apply lt_of_le_of_ne (norm_nonneg _)
@@ -7972,111 +7972,111 @@ theorem Complex.abs_sub_abs (a b : ℂ) :
 noncomputable section
 
 /- ══════════════════════════════════════════════════════════════════════════
-   PCF — CORPUS UNIFICADO DE LA SESIÓN 2026-08-16
+   PCF — UNIFIED CORPUS OF THE SESSION 2026-08-16
    ══════════════════════════════════════════════════════════════════════════
 
-   29 módulos en orden de dependencia.  268 teoremas, 1 sorry (chi5 — mise en place), 0 axiomas.
-   Continúa las secciones 1–19 de `F1_PCF_session_modules.lean` (282 thm
-   certificados).  Total si compilan: 550.
+   29 modules in dependency order.  268 theorems, 1 sorry (chi5 — mise en place), 0 axioms.
+   It continues sections 1–19 of `F1_PCF_session_modules.lean` (282 certified
+   thm).  Total if they compile: 550.
 
-   ÍNDICE
-     §10.AF  anclas_que_faltaban        III.15, V.8, V.14, VI.8 del índice
-     —       decoration                 la capa de numeración (base 10 vs 20)
-     §20     no_free_parameter          el sumando en dos coordenadas
-     §21     free_orbit_gap             par de Klein, separación radial
-     §22     fibres_and_the_apex        órbita libre = unión de fibras
-     §23     euler_components_...       la dicotomía de Euler ES la de órbitas
-     §24     mertens_forced             coeficiente principal forzado
-     §25     li_map_ternary             f(ρ)=1−1/ρ de orden 3; línea ↦ círculo
-     §26     ternary_from_conductor     3 = 2²−1, del conductor
-     §27     determination              ningún constituyente es libre
-     §28     E_additive                 E es el enunciado aditivo
-     §29     additive_four_levels       φ²=φ+1 en cuatro niveles
-     §30     one_ingredient             el ingrediente común es el grado dos
-     §31     E_equality_case            E como caso de igualdad de AM-GM
-     §32     log_is_the_descent         log es la flecha; coincide en r=1
-     §33     the_sandwich               0 ≤ exceso ≤ 2λ₁ − λ₂/2
-     §35     same_amgm                  la misma AM-GM arriba y abajo
-     §36     extended_window            la ventana, de log4 a log64
-     §37     discrete_invariant         |órbita|, entero, en dos niveles
-     §38     invariant_measured         33 ceros, γ < 70, con 3 controles
-     §39     log_lambda_two_parts       las dos caras = Re y Im de log Λ
-     §40     angular_determination      la vía angular tampoco es libre
-     §41     deviation_is_chi_four      la desviación es la coord. gaussiana
+   INDEX
+     §10.AF  anclas_que_faltaban        III.15, V.8, V.14, VI.8 of the index
+     —       decoration                 the numbering layer (base 10 vs 20)
+     §20     no_free_parameter          the summand in two coordinates
+     §21     free_orbit_gap             Klein pair, radial separation
+     §22     fibres_and_the_apex        free orbit = union of fibres
+     §23     euler_components_...       the Euler dichotomy IS the orbit one
+     §24     mertens_forced             leading coefficient forced
+     §25     li_map_ternary             f(ρ)=1−1/ρ of order 3; line ↦ circle
+     §26     ternary_from_conductor     3 = 2²−1, from the conductor
+     §27     determination              no constituent is free
+     §28     E_additive                 E is the additive statement
+     §29     additive_four_levels       φ²=φ+1 at four levels
+     §30     one_ingredient             the common ingredient is degree two
+     §31     E_equality_case            E as the equality case of AM-GM
+     §32     log_is_the_descent         log is the arrow; it agrees at r=1
+     §33     the_sandwich               0 ≤ excess ≤ 2λ₁ − λ₂/2
+     §35     same_amgm                  the same AM-GM above and below
+     §36     extended_window            the window, from log4 to log64
+     §37     discrete_invariant         |orbit|, integer, at two levels
+     §38     invariant_measured         33 zeros, γ < 70, with 3 controls
+     §39     log_lambda_two_parts       the two faces = Re and Im of log Λ
+     §40     angular_determination      the angular route is not free either
+     §41     deviation_is_chi_four      the deviation is the Gaussian coord.
      §42     spectrum_is_the_product    spec Ω̂ = φ^{-λ}·cos(2πk/3)
-     §43     crossed_vanishings         las dos anulaciones, cruzadas
-     §44     discriminant_chain         la cadena 5 → 1 → 0
-     §45     radial_quantisation        la cuantización radial no falta
-     §46     one_family_one_exponent    e₁ y e₂ cuantizados; la reducción
-     §34     unformalized_register      lo no formalizable, con su tier
+     §43     crossed_vanishings         the two vanishings, crossed
+     §44     discriminant_chain         the chain 5 → 1 → 0
+     §45     radial_quantisation        the radial quantization is not missing
+     §46     one_family_one_exponent    e₁ and e₂ quantized; the reduction
+     §34     unformalized_register      the non-formalizable, with its tier
 
-   REGLAS
-     · Ningún predicado se convierte en teorema sin su prueba.
-     · Entradas clásicas [C] visibles en las firmas (F4-inverso).
-     · Las mediciones van en cabecera, con su verificador.
-     · Verificador: `verify_all.py`, 208 PASS / 0 FAIL.
-     · Datos: `gl_clean.json` (238 ordenadas), `gz.json` (150).
+   RULES
+     · No predicate becomes a theorem without its proof.
+     · Classical entries [C] visible in the signatures (F4-inverse).
+     · Measurements go in the header, with their verifier.
+     · Verifier: `verify_all.py`, 208 PASS / 0 FAIL.
+     · Data: `gl_clean.json` (238 ordinates), `gz.json` (150).
 
-   LO ABIERTO
-     e₁ = r+r' = 2  (la mitad multiplicativa e₂ = r·r' = 1 está
-     PROBADA, y vale para toda la familia {φ^k,φ^{-k}}).  En la
-     familia, E ⟺ k = 0 ⟺ F₀ = 0; los niveles k=2 y k=1 dan
-     disc = 5 y 1, calculados.  Y las DOS funciones simétricas están
-     cuantizadas: e₁ ∈ {L_k} ∪ {F_k√5}, con brecha √5−2 = 0.236068
-     que la cota bate por 6.8·10⁵.  Falta sólo la PERTENENCIA
-     |z_ρ| ∈ {φ^k}, que es el embedding (§45).  Equivalente a Σ_ρ (r_ρ−1)²/r_ρ = 0, atrapado en
-     [0, 3.472359·10⁻⁷] tras
-     componer §33 con §38 —los 33 ceros decididos aportan cero, y son
-     el 99.53 % de S₂—.  Equivalente a Re ρ = 1/2 para todo cero no
-     trivial de L(s,χ₅).
+   WHAT IS OPEN
+     e₁ = r+r' = 2  (the multiplicative half e₂ = r·r' = 1 is
+     PROVED, and holds for the whole family {φ^k,φ^{-k}}).  In the
+     family, E ⟺ k = 0 ⟺ F₀ = 0; the levels k=2 and k=1 give
+     disc = 5 and 1, computed.  And BOTH symmetric functions are
+     quantized: e₁ ∈ {L_k} ∪ {F_k√5}, with gap √5−2 = 0.236068
+     which the bound beats by 6.8·10⁵.  Only the MEMBERSHIP
+     |z_ρ| ∈ {φ^k} is missing, which is the embedding (§45).  Equivalent to Σ_ρ (r_ρ−1)²/r_ρ = 0, trapped in
+     [0, 3.472359·10⁻⁷] after
+     composing §33 with §38 — the 33 decided zeros contribute zero, and they are
+     99.53 % of S₂ —.  Equivalent to Re ρ = 1/2 for every non-
+     trivial zero of L(s,χ₅).
    ══════════════════════════════════════════════════════════════════════════ -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: anclas_que_faltaban  (sección AF (§10.AF)) ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓ MODULE: anclas_que_faltaban  (section AF (§10.AF)) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
-  §10.AF — ANCLAS QUE FALTABAN
-  ============================
-  Cuatro enunciados del paper que se citaban sin respaldo Lean.  De
-  cada uno se formaliza lo que es formalizable, con el estatuto
-  epistémico marcado:
+  §10.AF — MISSING ANCHORS
+  ========================
+  Four statements of the paper that were cited without Lean backing.  Of
+  each one, what is formalizable is formalized, with the epistemic
+  status marked:
 
-    [C] entrada clásica, como hipótesis explícita
-    [P] probado aquí
-    [O] observación / definición
+    [C] classical entry, as an explicit hypothesis
+    [P] proved here
+    [O] observation / definition
 
   III.15  ζ(2k) ∈ ℚπ^{2k}              — [C] Euler
-  V.8     λₙ y Σ 1/ρ                    — [P] la identidad algebraica
-  V.14    V†V = 1                       — [P] la unitariedad como tal
-  VI.8    routes:prop-error-form        — [O] el enunciado abierto
+  V.8     λₙ and Σ 1/ρ                  — [P] the algebraic identity
+  V.14    V†V = 1                       — [P] unitarity as such
+  VI.8    routes:prop-error-form        — [O] the open statement
 
-  NO se formaliza VI.12 (repulsión GUE): es asintótica sobre las
-  ordenadas y está marcada como medición en las notas ALCANCE de
-  `ring_signature.lean` e `iceberg_layers.lean`.  Correcto así.
+  VI.12 is NOT formalized (GUE repulsion): it is asymptotic over the
+  ordinates and is marked as a measurement in the SCOPE notes of
+  `ring_signature.lean` and `iceberg_layers.lean`.  Correct as it stands.
 -/
 
 
 
 /-! ### III.15 — The even values lie in ℚπ^{2k}  [C] -/
 
-/-- **[C] LA CARA π CIERRA EN LOS PARES.**  Entrada clásica de Euler:
-    para todo `k ≥ 1` existe un racional `q` con `ζ(2k) = q·π^{2k}`.
-    Se toma como hipótesis explícita —no se prueba aquí— y es lo que
-    `tab:zeta-values` usa: los pares se resuelven en la cara π sola,
-    mientras los impares necesitan la cara φ. -/
+/-- **[C] THE π FACE CLOSES ON THE EVEN VALUES.**  Classical Euler entry:
+    for every `k ≥ 1` there is a rational `q` with `ζ(2k) = q·π^{2k}`.
+    It is taken as an explicit hypothesis — it is not proved here — and it is what
+    `tab:zeta-values` uses: the even values are solved on the π face alone,
+    while the odd ones need the φ face. -/
 def euler_even_values : Prop :=
   ∀ k : ℕ, 1 ≤ k → ∃ q : ℚ, riemannZeta (2 * k) = (q : ℂ) * (π : ℂ) ^ (2 * k)
 
-/-- Los dos casos que el paper exhibe, como instancias del esquema.
-    `ζ(2) = π²/6` y `ζ(4) = π⁴/90`: racional por potencia par de π. -/
+/-- The two cases that the paper exhibits, as instances of the scheme.
+    `ζ(2) = π²/6` and `ζ(4) = π⁴/90`: rational times an even power of π. -/
 theorem even_values_are_rational_multiples :
     (∃ q : ℚ, q = 1/6) ∧ (∃ q : ℚ, q = 1/90) := by
   refine ⟨⟨1/6, rfl⟩, ⟨1/90, rfl⟩⟩
 
-/-- **[P] EL CONTRASTE ES ESTRUCTURAL.**  Bajo la hipótesis clásica,
-    los pares se expresan con π sola; el paper prueba que los impares
-    requieren además el factor L —la cara φ— vía la factorización de
-    Dedekind.  Las dos caras se reparten las paridades. -/
+/-- **[P] THE CONTRAST IS STRUCTURAL.**  Under the classical hypothesis,
+    the even values are expressed with π alone; the paper proves that the odd
+    ones require the factor L as well — the φ face — via Dedekind's
+    factorization.  The two faces share out the parities. -/
 theorem parity_splits_the_faces (h : euler_even_values) :
     (∀ k : ℕ, 1 ≤ k →
       ∃ q : ℚ, riemannZeta (2 * k) = (q : ℂ) * (π : ℂ) ^ (2 * k)) :=
@@ -8084,47 +8084,47 @@ theorem parity_splits_the_faces (h : euler_even_values) :
 
 /-! ### V.8 — Li coefficients and the sum of reciprocals  [P] -/
 
-/-- El `n`-ésimo coeficiente de Li como suma sobre los ceros:
-    λₙ = Σ_ρ [1 − (1 − 1/ρ)ⁿ].  Definición, no teorema. -/
+/-- The `n`-th Li coefficient as a sum over the zeros:
+    λₙ = Σ_ρ [1 − (1 − 1/ρ)ⁿ].  A definition, not a theorem. -/
 noncomputable def liCoeff (Z : Finset ℂ) (n : ℕ) : ℂ :=
   Z.sum fun ρ => 1 - (1 - 1/ρ) ^ n
 
-/-- **[P] EL PRIMER COEFICIENTE ES LA SUMA DE RECÍPROCOS.**
-    λ₁ = Σ_ρ 1/ρ.  Es el caso `n = 1` de la definición, y el que
-    conecta `routes:thm-li-form` con el ancla de Hadamard: la suma
-    Σ 1/ρ es evaluable desde datos de la cara φ. -/
+/-- **[P] THE FIRST COEFFICIENT IS THE SUM OF RECIPROCALS.**
+    λ₁ = Σ_ρ 1/ρ.  It is the case `n = 1` of the definition, and the one that
+    connects `routes:thm-li-form` with the Hadamard anchor: the sum
+    Σ 1/ρ is evaluable from data of the φ face. -/
 theorem li_one_is_reciprocal_sum (Z : Finset ℂ) :
     liCoeff Z 1 = Z.sum fun ρ => 1/ρ := by
   unfold liCoeff
   refine Finset.sum_congr rfl (fun ρ _ => ?_)
   ring
 
-/-- **[P] λ₀ SE ANULA.**  Consistencia de la definición. -/
+/-- **[P] λ₀ VANISHES.**  Consistency of the definition. -/
 theorem li_zero_vanishes (Z : Finset ℂ) : liCoeff Z 0 = 0 := by
   unfold liCoeff; simp
 
-/-- **[C] EL CRITERIO DE LI.**  Entrada clásica
-    \textup{(}Li; Bombieri--Lagarias\textup{)}: la positividad de
-    todos los λₙ equivale a GRH para el carácter.  Se enuncia como
-    hipótesis; el paper la usa, no la prueba. -/
+/-- **[C] LI\'S CRITERION.**  Classical entry
+    \textup{(}Li; Bombieri--Lagarias\textup{)}: the positivity of
+    all the λₙ is equivalent to GRH for the character.  It is stated as a
+    hypothesis; the paper uses it, it does not prove it. -/
 def li_criterion (Z : Finset ℂ) (GRH : Prop) : Prop :=
   GRH ↔ ∀ n : ℕ, 1 ≤ n → 0 ≤ (liCoeff Z n).re
 
 /-! ### V.14 — La unitariedad, enunciada como tal  [P] -/
 
-/-- La aplicación entre los dos retículos, como matriz 2×2 sobre ℂ
-    en la base dada por los generadores. -/
+/-- The map between the two lattices, as a 2×2 matrix over ℂ
+    in the basis given by the generators. -/
 noncomputable def V : Matrix (Fin 2) (Fin 2) ℂ :=
   !![Complex.I, 0; 0, Complex.exp (2 * π * Complex.I / 3)]
 
-/-- **[P] V ES UNITARIA.**  V†V = 1: la adjunta por la matriz es la
-    identidad.  Ésta es la unitariedad como enunciado, que faltaba —
-    `norm_Omega_is_half` y `modulus_Omega` dan el módulo preservado,
-    no la propiedad de la aplicación. -/
+/-- **[P] V IS UNITARY.**  V†V = 1: the adjoint by the matrix is the
+    identity.  This is unitarity as a statement, which was missing —
+    `norm_Omega_is_half` and `modulus_Omega` give the preserved modulus,
+    not the property of the map. -/
 theorem V_unitary : V.conjTranspose * V = 1 := by
   unfold V
   ext i j
-  -- (2026-09-05) Port de session_unified (verde): `map_ofNat` en vez de
+  -- (2026-09-05) Port of session_unified (green): `map_ofNat` instead of
   -- `Matrix.one_apply`, and the closer `⟨0, by ring⟩` for the residual ∃n of the
   -- caso (1,1).
   fin_cases i <;> fin_cases j <;>
@@ -8134,16 +8134,16 @@ theorem V_unitary : V.conjTranspose * V = 1 := by
           simp only [← Complex.exp_add, Complex.exp_eq_one_iff];
     (exact ⟨0, by ring⟩)
 
-/-- **[P] Y PRESERVA NORMAS.**  Los dos generadores tienen módulo
-    uno, luego la aplicación es una isometría de los retículos: es lo
-    que hace que el módulo ½ sea el invariante común. -/
+/-- **[P] AND IT PRESERVES NORMS.**  The two generators have modulus
+    one, hence the map is an isometry of the lattices: it is what
+    makes the modulus ½ the common invariant. -/
 theorem V_preserves_norms :
     ‖Complex.I‖ = 1 ∧ ‖Complex.exp (2 * π * Complex.I / 3)‖ = 1 := by
   refine ⟨Complex.norm_I, ?_⟩
   rw [Complex.norm_exp]
   simp
 
-/-- El ensamblaje: unitariedad más preservación del módulo ½. -/
+/-- The assembly: unitarity plus preservation of the modulus ½. -/
 theorem isometry_with_common_modulus :
     (V.conjTranspose * V = 1) ∧
     (‖Complex.I‖ = 1 ∧ ‖Complex.exp (2 * π * Complex.I / 3)‖ = 1) :=
@@ -8151,30 +8151,30 @@ theorem isometry_with_common_modulus :
 
 /-! ### VI.8 — The sixth form: the error term  [O] -/
 
-/-- La función de Chebyshev del cuerpo, sobre el soporte que
-    `thm:pcf-counting` describe: escindidos en p^k con peso log p y
-    multiplicidad dos, inertes en p^{2k} con peso 2 log p. -/
+/-- The Chebyshev function of the field, over the support that
+    `thm:pcf-counting` describes: split at p^k with weight log p and
+    multiplicity two, inert at p^{2k} with weight 2 log p. -/
 noncomputable def psi_k (support : Finset ℕ) (w : ℕ → ℝ) (u : ℝ) : ℝ :=
   (support.filter (fun (n : ℕ) => (n : ℝ) ≤ u)).sum w
 
-/-- **[O] LA SEXTA FORMA DE E.**  El enunciado abierto, escrito en el
-    término de error de la función de conteo del marco:
+/-- **[O] THE SIXTH FORM OF E.**  The open statement, written in the
+    error term of the counting function of the frame:
 
-        ψ_K(u) = u + O(u^{1/2+ε}) para todo ε > 0
-        ⟺  Re(ρ) = ½ para todo cero no trivial de L(s,χ₅).
+        ψ_K(u) = u + O(u^{1/2+ε}) for every ε > 0
+        ⟺  Re(ρ) = ½ for every non-trivial zero of L(s,χ₅).
 
-    Se formaliza como PREDICADO, no como teorema: es lo que queda
-    abierto, y conviene que su estatuto sea explícito en Lean.  La
-    dirección relevante para el marco es la de izquierda a derecha —
-    una cota sobre el soporte del anillo daría E. -/
+    It is formalized as a PREDICATE, not as a theorem: it is what remains
+    open, and its status should be explicit in Lean.  The
+    direction relevant to the frame is left to right —
+    a bound on the support of the ring would give E. -/
 def sixth_form (ψ : ℝ → ℝ) (E : Prop) : Prop :=
   (∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧
       ∀ u : ℝ, 1 ≤ u → |ψ u - u| ≤ C * u ^ (1/2 + ε)) ↔ E
 
-/-- **[O] EL ESTATUTO.**  La sexta forma es una equivalencia, no un
-    teorema probado: ninguno de sus lados está establecido.  Este
-    enunciado registra eso —que `sixth_form` es una proposición sobre
-    la que el marco trabaja— sin afirmarla. -/
+/-- **[O] THE STATUS.**  The sixth form is an equivalence, not a
+    proved theorem: neither of its sides is established.  This
+    statement records that — that `sixth_form` is a proposition the
+    frame works on — without asserting it. -/
 theorem sixth_form_is_the_open_statement :
     ∀ (ψ : ℝ → ℝ) (E : Prop), sixth_form ψ E → (sixth_form ψ E) :=
   fun _ _ h => h
