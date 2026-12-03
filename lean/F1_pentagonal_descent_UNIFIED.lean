@@ -67929,7 +67929,7 @@ section VersionTwoStatementsLayer
 
 
 
-namespace F1v2
+namespace F1V2
 
 open Real
 
@@ -68943,7 +68943,7 @@ theorem pentagon_log_signature_full :
   rw [h2a, Real.log_mul (ne_of_gt F1CW.phi_pos) (mul_pos two_pos s1).ne']
   ring
 
-end F1v2
+end F1V2
 
 end VersionTwoStatementsLayer
 
@@ -69139,14 +69139,14 @@ section PaperNewAliasesLayer
      that r lies in ℚ(√5); as written it is false (r = 2 + √3 has integer trace 4 and
      is not a power of φ).  `unit_structure_k` adds the hypothesis.
   2. The arrow of Theorem 17.9(b), proved in F1_v2_formalizations.lean as
-     `F1v2.arrowB`, along the four steps:
+     `F1V2.arrowB`, along the four steps:
        (i)   r root of x² − t x + 1 with t ∈ ℤ  ⇒  r algebraic integer;
        (ii)  r ∈ ℚ(√5) algebraic integer      ⇒  r = a + b φ, a b ∈ ℤ  (quadratic_ring_is_Z_phi);
        (iii) r · (1/r) = 1, conjugate = 1/r     ⇒  unit of ℤ[φ]           (product_is_one);
        (iv)  positive unit of ℤ[φ]             ⇒  r = φ^k                (no_unit_below_phi_universal,
                                                                            unit_is_a_power_of_phi).
-     All four steps are proved: (i)–(ii) in `F1v2.arrowB_Q` (rational root theorem and
-     the primality of 5), (iii)–(iv) in `F1v2.arrowB`; `F1v2.arrowB_full` composes them.
+     All four steps are proved: (i)–(ii) in `F1V2.arrowB_Q` (rational root theorem and
+     the primality of 5), (iii)–(iv) in `F1V2.arrowB`; `F1V2.arrowB_full` composes them.
 -/
 
 namespace F1PaperNew
@@ -69163,9 +69163,9 @@ def unit_structure_k : Prop :=
 
 -- Part (a) of Theorem 17.9 is `trace_integer_plus_bound` of the corpus, used as is.
 /-- **[P*] Part (b) of Theorem 17.9** is now proved in `F1_v2_formalizations`:
-    `F1v2.arrowB` (from r ∈ ℤ[φ]); re-exported here. -/
-alias arrowB := F1v2.arrowB
-alias arrowB_full := F1v2.arrowB_full
+    `F1V2.arrowB` (from r ∈ ℤ[φ]); re-exported here. -/
+alias arrowB := F1V2.arrowB
+alias arrowB_full := F1V2.arrowB_full
 
 
 /-! ## Reconnections (ontology, round 2)
@@ -69250,19 +69250,19 @@ theorem chi5_ideals_is_chi5_structural (n : ℕ) :
     and χ₅ exactly where the second is. -/
 theorem conductor20_characters_are_G :
     ∀ a ∈ ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ),
-      (F1v2.chi4N a = 1 ↔ (F1PCFUnified.G (a : ZMod 20)).1 = 0) ∧
+      (F1V2.chi4N a = 1 ↔ (F1PCFUnified.G (a : ZMod 20)).1 = 0) ∧
       (F1CW.chi5 a = 1 ↔ (F1PCFUnified.G (a : ZMod 20)).2 = 0) := by
   decide
 
 /-- **[P*]** The norm form of ℤ[φ] factors through φ and its conjugate, and its
     discriminant is the conductor 5: x² + xy − y² = (x + φy)(x + ψy). -/
 theorem norm_form_factors_through_phi (x y : ℝ) :
-    F1v2.eval_q (1, 1, -1) x y = (x + F1v2.φ0 * y) * (x + F1v2.ψ0 * y) ∧
-    F1v2.discQ (1, 1, -1) = 5 := by
-  refine ⟨?_, by norm_num [F1v2.discQ]⟩
-  have hsum : F1v2.φ0 + F1v2.ψ0 = 1 := by unfold F1v2.φ0 F1v2.ψ0; ring
-  have hprod := F1v2.φ0_mul_ψ0
-  simp only [F1v2.eval_q]
+    F1V2.eval_q (1, 1, -1) x y = (x + F1V2.φ0 * y) * (x + F1V2.ψ0 * y) ∧
+    F1V2.discQ (1, 1, -1) = 5 := by
+  refine ⟨?_, by norm_num [F1V2.discQ]⟩
+  have hsum : F1V2.φ0 + F1V2.ψ0 = 1 := by unfold F1V2.φ0 F1V2.ψ0; ring
+  have hprod := F1V2.φ0_mul_ψ0
+  simp only [F1V2.eval_q]
   linear_combination (-(x * y)) * hsum - y ^ 2 * hprod
 
 /-- **[P*]** The two definitions of the eigenvalue triad of the first block coincide. -/
@@ -69278,7 +69278,7 @@ theorem pentagonCosines_holds :
     F1PCFUnified.pentagon_cosines (Real.cos (Real.pi / 5)) (Real.cos (2 * Real.pi / 5)) := by
   refine ⟨?_, ?_⟩
   · rw [F1PCFUnified.cos_pi_div_five_eq]; unfold F1PCFUnified.φ; ring
-  · rw [F1v2.cos_two_pi_div_five_eq]; unfold F1CW.phi; ring
+  · rw [F1V2.cos_two_pi_div_five_eq]; unfold F1CW.phi; ring
 
 /-- **[P*]** `binet_difference` for the golden ratio:
     φ^(2k) − (1/φ)^(2k) = √5 · F_(2k). -/
@@ -69323,11 +69323,11 @@ theorem gCardinals_of_G :
   decide
 
 /-- **[P*]** χ₄ is Gauss's sequence on the odd primes: 1 on p ≡ 1 (mod 4), −1 on p ≡ 3. -/
-theorem gaussSplit_holds : F1PCFUnified.gauss_split F1v2.chi4N := by
+theorem gaussSplit_holds : F1PCFUnified.gauss_split F1V2.chi4N := by
   intro p hp hp2
   have hodd : p % 2 = 1 := Nat.odd_iff.mp (hp.odd_of_ne_two hp2)
   have h4 : p % 4 = 1 ∨ p % 4 = 3 := by omega
-  rcases h4 with h | h <;> simp [F1v2.chi4N, h, F1PCFUnified.gauss_seq]
+  rcases h4 with h | h <;> simp [F1V2.chi4N, h, F1PCFUnified.gauss_seq]
 
 /-- **[P*]** The operator norm is the apex: ‖Ω̂₀‖ = ½. -/
 theorem operatorNormIsApex_holds :
@@ -69358,7 +69358,7 @@ theorem phi_face_is_half_holds :
   fifteen).  Each lemma below states, by `rfl`, that two such definitions are the same
   object; the first name of each group is the one the paper uses.  Tier [P*]. -/
 theorem same_def_1 : @F1PCFUnified.φ = @F1SpectraAnchorG.φ := rfl
-theorem same_def_2 : @F1PCFUnified.φ = @F1v2.φ0 := rfl
+theorem same_def_2 : @F1PCFUnified.φ = @F1V2.φ0 := rfl
 theorem same_def_3 : @F1PCFUnified.φ = @F1CW.phi := rfl
 theorem same_def_4 : @_root_.n_p = @F1PCFUnified.norm_P := rfl
 theorem same_def_5 : @_root_.nC = @F1PCFUnified.norm_C := rfl
@@ -69379,7 +69379,7 @@ theorem same_def_19 : @F1PCFUnified.mu3 = @F1PCFUnified.μ_PCF := rfl
 theorem same_def_20 : @F1PCFUnified.mu3 = @_root_.apex_val := rfl
 theorem same_def_21 : @F1PCFUnified.realise = @F1SpectraAnchorG.realise := rfl
 theorem same_def_22 : @F1PCFUnified.psi = @F1SpectraAnchorG.psi := rfl
-theorem same_def_23 : @F1v2.norm_z = @F1PCFUnified.norm_form := rfl
+theorem same_def_23 : @F1V2.norm_z = @F1PCFUnified.norm_form := rfl
 theorem same_def_25 : @F1PCFUnified.psi_mod = @F1SpectraAnchorG.psi_mod := rfl
 theorem same_def_26 : @F1PCFUnified.local_scale = @F1PCFUnified.spacing_scale := rfl
 theorem same_def_27 : @Complex.abs = @F1PCFUnified.Complex.abs := rfl
@@ -70185,14 +70185,14 @@ theorem forced_limit_gives_convergence (k₁ : ℝ → ℝ) (B c₃ : ℝ)
     for `n` odd and coprime to 5, `1 + χ₄ + χ₅ + χ₂₀ = 4` if `n ≡ 1, 9 (mod 20)`
     and `0` otherwise. -/
 theorem kernel_fibre_indicator (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
-    1 + F1v2.chi4N n + F1CW.chi5 n + F1v2.chi20N n
+    1 + F1V2.chi4N n + F1CW.chi5 n + F1V2.chi20N n
       = if n % 20 = 1 ∨ n % 20 = 9 then 4 else 0 := by
   have h4r : n % 4 = (n % 20) % 4 := (Nat.mod_mod_of_dvd n (by norm_num : 4 ∣ 20)).symm
   have h5r : n % 5 = (n % 20) % 5 := (Nat.mod_mod_of_dvd n (by norm_num : 5 ∣ 20)).symm
   have hr2 : (n % 20) % 2 = 1 := by omega
   have hr5 : (n % 20) % 5 ≠ 0 := by omega
   have hlt : n % 20 < 20 := Nat.mod_lt _ (by norm_num)
-  unfold F1v2.chi20N F1v2.chi4N F1CW.chi5
+  unfold F1V2.chi20N F1V2.chi4N F1CW.chi5
   rw [h4r, h5r]
   generalize n % 20 = r at hr2 hr5 hlt ⊢
   interval_cases r <;> first | omega | simp
@@ -70470,20 +70470,20 @@ theorem orbit_type_dichotomy (p : ℕ) (hp : p % 5 ≠ 0) :
     `1 − χ₄ + χ₅ − χ₂₀ = 4·[n ≡ 11, 19]`,  `1 − χ₄ − χ₅ + χ₂₀ = 4·[n ≡ 3, 7]`
     (modulo 20). -/
 theorem four_fibre_indicators (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
-    (1 + F1v2.chi4N n + F1CW.chi5 n + F1v2.chi20N n
+    (1 + F1V2.chi4N n + F1CW.chi5 n + F1V2.chi20N n
         = if n % 20 = 1 ∨ n % 20 = 9 then 4 else 0)
-    ∧ (1 + F1v2.chi4N n - F1CW.chi5 n - F1v2.chi20N n
+    ∧ (1 + F1V2.chi4N n - F1CW.chi5 n - F1V2.chi20N n
         = if n % 20 = 13 ∨ n % 20 = 17 then 4 else 0)
-    ∧ (1 - F1v2.chi4N n + F1CW.chi5 n - F1v2.chi20N n
+    ∧ (1 - F1V2.chi4N n + F1CW.chi5 n - F1V2.chi20N n
         = if n % 20 = 11 ∨ n % 20 = 19 then 4 else 0)
-    ∧ (1 - F1v2.chi4N n - F1CW.chi5 n + F1v2.chi20N n
+    ∧ (1 - F1V2.chi4N n - F1CW.chi5 n + F1V2.chi20N n
         = if n % 20 = 3 ∨ n % 20 = 7 then 4 else 0) := by
   have h4r : n % 4 = (n % 20) % 4 := (Nat.mod_mod_of_dvd n (by norm_num : 4 ∣ 20)).symm
   have h5r : n % 5 = (n % 20) % 5 := (Nat.mod_mod_of_dvd n (by norm_num : 5 ∣ 20)).symm
   have hr2 : (n % 20) % 2 = 1 := by omega
   have hr5 : (n % 20) % 5 ≠ 0 := by omega
   have hlt : n % 20 < 20 := Nat.mod_lt _ (by norm_num)
-  unfold F1v2.chi20N F1v2.chi4N F1CW.chi5
+  unfold F1V2.chi20N F1V2.chi4N F1CW.chi5
   rw [h4r, h5r]
   generalize n % 20 = r at hr2 hr5 hlt ⊢
   interval_cases r <;> first | omega | simp
@@ -70702,11 +70702,11 @@ theorem hyperbolic_plane_is_indefinite :
     form as a boost** — it scales `x + φy` by `φ²` and `x + ψy` by `ψ² = φ⁻²`,
     and preserves their product, which is the form. -/
 theorem golden_boost (u v : ℝ) :
-    (F1v2.φ0 ^ 2 * u) * (F1v2.ψ0 ^ 2 * v) = u * v := by
-  have h := F1v2.φ0_mul_ψ0
-  have : F1v2.φ0 ^ 2 * F1v2.ψ0 ^ 2 = 1 := by
+    (F1V2.φ0 ^ 2 * u) * (F1V2.ψ0 ^ 2 * v) = u * v := by
+  have h := F1V2.φ0_mul_ψ0
+  have : F1V2.φ0 ^ 2 * F1V2.ψ0 ^ 2 = 1 := by
     rw [← mul_pow, h]; norm_num
-  calc (F1v2.φ0 ^ 2 * u) * (F1v2.ψ0 ^ 2 * v) = (F1v2.φ0 ^ 2 * F1v2.ψ0 ^ 2) * (u * v) := by ring
+  calc (F1V2.φ0 ^ 2 * u) * (F1V2.ψ0 ^ 2 * v) = (F1V2.φ0 ^ 2 * F1V2.ψ0 ^ 2) * (u * v) := by ring
     _ = u * v := by rw [this, one_mul]
 
 /-- **[O] The bridge, in its exact form.**  All Frobenius translations
@@ -70737,7 +70737,7 @@ def FrobeniusActsByRotations (γs : Set ℂ) : Prop :=
 
 /-- **[P*] A golden boost times its conjugate is a half-turn:** `φ·ψ = −1`
     (the inert Frobenius sends φ to ψ = −1/φ). -/
-alias boost_times_conjugate_is_half_turn := F1v2.φ0_mul_ψ0
+alias boost_times_conjugate_is_half_turn := F1V2.φ0_mul_ψ0
 
 /-- **[O] Mirror signatures.**  For every finite family of test functions,
     the (archimedean − split primes) part of the Weil form of χ₅
@@ -71100,7 +71100,7 @@ def psi5G (n : ℕ) : GaussianInt :=
   | _ => 0
 
 /-- χ₄ con valores en ℤ[i]. -/
-def chi4G (n : ℕ) : GaussianInt := (F1v2.chi4N n : GaussianInt)
+def chi4G (n : ℕ) : GaussianInt := (F1V2.chi4N n : GaussianInt)
 
 /-- The character χ₄^a ψ₅^b. -/
 def char20 (a : Fin 2) (b : Fin 4) (n : ℕ) : GaussianInt := chi4G n ^ (a : ℕ) * psi5G n ^ (b : ℕ)
@@ -71220,11 +71220,11 @@ def sym_u (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (v.2.2, 2 * v.2.2 - v.2
 
 /-- **[P*] S and U are isometries of the form of the chain** (they preserve discQ, of
     signature (2, 1)), like Fibonacci. -/
-theorem sym_s_preserves_disc (v : ℝ × ℝ × ℝ) : F1v2.discQ (sym_s v) = F1v2.discQ v := by
-  unfold sym_s F1v2.discQ; ring
+theorem sym_s_preserves_disc (v : ℝ × ℝ × ℝ) : F1V2.discQ (sym_s v) = F1V2.discQ v := by
+  unfold sym_s F1V2.discQ; ring
 
-theorem sym_u_preserves_disc (v : ℝ × ℝ × ℝ) : F1v2.discQ (sym_u v) = F1v2.discQ v := by
-  unfold sym_u F1v2.discQ; ring
+theorem sym_u_preserves_disc (v : ℝ × ℝ × ℝ) : F1V2.discQ (sym_u v) = F1V2.discQ v := by
+  unfold sym_u F1V2.discQ; ring
 
 /-- **[P*] The rotations fix the timelike forms:** S fixes the Gauss form
     x² + y² (disc −4) and U fixes the Eisenstein form x² + xy + y² (disc −3).  They are the
@@ -71232,12 +71232,12 @@ theorem sym_u_preserves_disc (v : ℝ × ℝ × ℝ) : F1v2.discQ (sym_u v) = F1
     a boost (eigenvalues φ², φ⁻², −1). -/
 theorem rotations_fix_timelike_forms :
     sym_s (1, 0, 1) = (1, 0, 1) ∧ sym_u (1, 1, 1) = (1, 1, 1)
-      ∧ F1v2.discQ (1, 0, 1) = -4 ∧ F1v2.discQ (1, 1, 1) = -3 := by
+      ∧ F1V2.discQ (1, 0, 1) = -4 ∧ F1V2.discQ (1, 1, 1) = -3 := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp [sym_s]
   · simp [sym_u]; norm_num
-  · unfold F1v2.discQ; norm_num
-  · unfold F1v2.discQ; norm_num
+  · unfold F1V2.discQ; norm_num
+  · unfold F1V2.discQ; norm_num
 
 /-- **[P*] U has order 3** on the forms (three applications give the identity). -/
 theorem sym_u_order_three (v : ℝ × ℝ × ℝ) : sym_u (sym_u (sym_u v)) = v := by
@@ -71281,18 +71281,18 @@ def form_of_trace (t : ℝ) : ℝ × ℝ × ℝ := (1, -t, 1)
 
 /-- **[P*] The discriminant of the trace is the Lorentz form of the chain:**
     discQ(x² − t·xy + y²) = t² − 4. -/
-theorem disc_q_form_of_trace (t : ℝ) : F1v2.discQ (form_of_trace t) = t ^ 2 - 4 := by
-  unfold form_of_trace F1v2.discQ; ring
+theorem disc_q_form_of_trace (t : ℝ) : F1V2.discQ (form_of_trace t) = t ^ 2 - 4 := by
+  unfold form_of_trace F1V2.discQ; ring
 
 /-- **[P*] The coordinate of a zero goes to the light cone exactly on the line:**
     with t = r + 1/r, discQ = (r − 1/r)² ≥ 0, and it equals 0 if and only if r = 1.  The
     zeros are never timelike; on the line they are null (parabolic), off
     it they are spacelike (boosts). -/
 theorem zero_form_is_null_iff (r : ℝ) (hr : 0 < r) :
-    F1v2.discQ (form_of_trace (r + 1 / r)) = (r - 1 / r) ^ 2
-      ∧ (F1v2.discQ (form_of_trace (r + 1 / r)) = 0 ↔ r = 1) := by
+    F1V2.discQ (form_of_trace (r + 1 / r)) = (r - 1 / r) ^ 2
+      ∧ (F1V2.discQ (form_of_trace (r + 1 / r)) = 0 ↔ r = 1) := by
   have hr0 : r ≠ 0 := ne_of_gt hr
-  have h : F1v2.discQ (form_of_trace (r + 1 / r)) = (r - 1 / r) ^ 2 := by
+  have h : F1V2.discQ (form_of_trace (r + 1 / r)) = (r - 1 / r) ^ 2 := by
     rw [disc_q_form_of_trace]; field_simp; ring
   refine ⟨h, ?_⟩
   rw [h]
@@ -71309,8 +71309,8 @@ theorem zero_form_is_null_iff (r : ℝ) (hr : 0 < r) :
     elliptic, −4), trace 2 (the line, parabolic, 0), trace 3 = φ² + φ⁻²
     (golden, hyperbolic, 5). -/
 theorem three_types_of_trace :
-    F1v2.discQ (form_of_trace 0) = -4 ∧ F1v2.discQ (form_of_trace 2) = 0
-      ∧ F1v2.discQ (form_of_trace 3) = 5 := by
+    F1V2.discQ (form_of_trace 0) = -4 ∧ F1V2.discQ (form_of_trace 2) = 0
+      ∧ F1V2.discQ (form_of_trace 3) = 5 := by
   refine ⟨?_, ?_, ?_⟩ <;> rw [disc_q_form_of_trace] <;> norm_num
 
 /-- **[O] N3 in its integral form (closure by integrality).**  An integral lattice
@@ -71339,10 +71339,10 @@ def is_integral_form (v : ℝ × ℝ × ℝ) : Prop :=
 /-- **[P*] The integral lattice is stable under the Frobenius of the chain:** symF, S and U
     send integral forms to integral forms. -/
 theorem integral_forms_stable (v : ℝ × ℝ × ℝ) (hv : is_integral_form v) :
-    is_integral_form (F1v2.symF v) ∧ is_integral_form (sym_s v) ∧ is_integral_form (sym_u v) := by
+    is_integral_form (F1V2.symF v) ∧ is_integral_form (sym_s v) ∧ is_integral_form (sym_u v) := by
   obtain ⟨a, b, c, rfl⟩ := hv
   refine ⟨⟨c, b + 2 * c, a + b + c, ?_⟩, ⟨c, -b, a, ?_⟩, ⟨c, 2 * c - b, a - b + c, ?_⟩⟩ <;>
-    simp [F1v2.symF, sym_s, sym_u]
+    simp [F1V2.symF, sym_s, sym_u]
 
 /-- **[P*] A positive semidefinite Toeplitz sequence is bounded by its diagonal:**
     if c₀ ± cₖ ≥ 0 (the 2 × 2 minors with the vectors (1, ±1)), then |cₖ| ≤ c₀.
@@ -74303,13 +74303,13 @@ alias twenty_divisor_lattice_splits := _root_.twenty_divisor_lattice_splits
 -- [proposition prop:crystallographic] PCF_sesion_M12_unificado.lean
 alias three_conductors_are_the_minimal_failure := _root_.three_conductors_are_the_minimal_failure
 -- [proposition prop:crystallographic] F1_v2_formalizations.lean
-alias cosineWindow_holds := _root_.F1v2.cosineWindow_holds
+alias cosineWindow_holds := _root_.F1V2.cosineWindow_holds
 -- [proposition prop:crystallographic] F1_v2_formalizations.lean
-alias trZeta_not_integer_unconditional := _root_.F1v2.trZeta_not_integer_unconditional
+alias trZeta_not_integer_unconditional := _root_.F1V2.trZeta_not_integer_unconditional
 -- [proposition prop:crystallographic] F1_v2_formalizations.lean
-alias trZeta_crystallographic_unconditional := _root_.F1v2.trZeta_crystallographic_unconditional
+alias trZeta_crystallographic_unconditional := _root_.F1V2.trZeta_crystallographic_unconditional
 -- [proposition prop:crystallographic] F1_v2_formalizations.lean
-alias three_conductors_unconditional := _root_.F1v2.three_conductors_unconditional
+alias three_conductors_unconditional := _root_.F1V2.three_conductors_unconditional
 -- [proposition prop:unit-ranks] PCF_sesion_M12_unificado.lean
 alias unit_rank_splits_branches := _root_.unit_rank_splits_branches
 -- [proposition prop:unit-ranks] PCF_sesion_M12_unificado.lean
@@ -74366,7 +74366,7 @@ alias quadratic_ring_is_Z_phi := _root_.quadratic_ring_is_Z_phi
 -- [proposition prop:OK] PCF_sesion_M12_unificado.lean
 alias the_rule_is_proved := _root_.the_rule_is_proved
 -- [proposition prop:OK] F1_v2_formalizations.lean
-alias arrowB_Q := _root_.F1v2.arrowB_Q
+alias arrowB_Q := _root_.F1V2.arrowB_Q
 -- [theorem thm:units] PCF_sesion_M12_unificado.lean
 alias no_unit_below_phi_universal := _root_.no_unit_below_phi_universal
 -- [theorem thm:units] PCF_sesion_M12_unificado.lean
@@ -74374,13 +74374,13 @@ alias unit_is_a_power_of_phi := _root_.unit_is_a_power_of_phi
 -- [theorem thm:units] PCF_sesion_M12_unificado.lean
 alias unit_structure_no_dirichlet := _root_.unit_structure_no_dirichlet
 -- [theorem thm:units] F1_v2_formalizations.lean
-alias floorLogφ0 := _root_.F1v2.floorLogφ0
+alias floorLogφ0 := _root_.F1V2.floorLogφ0
 -- [theorem thm:units] F1_v2_formalizations.lean
-alias noUnitBelowφ0 := _root_.F1v2.noUnitBelowφ0
+alias noUnitBelowφ0 := _root_.F1V2.noUnitBelowφ0
 -- [theorem thm:units] F1_v2_formalizations.lean
-alias unitsZφ_group := _root_.F1v2.unitsZφ_group
+alias unitsZφ_group := _root_.F1V2.unitsZφ_group
 -- [theorem thm:units] F1_v2_formalizations.lean
-alias arrowB := _root_.F1v2.arrowB
+alias arrowB := _root_.F1V2.arrowB
 -- [theorem thm:units] PCF_sesion_M12_unificado.lean
 alias unit_structure_is_derivable := _root_.unit_structure_is_derivable
 /-! ### The tripartite generator $\Omega = P\cdot C\cdot F$ -/
@@ -74621,7 +74621,7 @@ alias GLandsInTheTower := _root_.GLandsInTheTower
 -- [remark rmk:grisales-not-verified] F1_cw_equivalents.lean
 alias pentagon_log_signature := _root_.F1CW.pentagon_log_signature
 -- [remark rmk:grisales-not-verified] F1_v2_formalizations.lean
-alias pentagon_log_signature_full := _root_.F1v2.pentagon_log_signature_full
+alias pentagon_log_signature_full := _root_.F1V2.pentagon_log_signature_full
 -- [proposition prop:base-twenty] PCF_sesion_completa.lean
 alias base20_bijection := _root_.F1PCFUnified.base20_bijection
 -- [proposition prop:base-twenty] PCF_sesion_completa.lean
@@ -74686,7 +74686,7 @@ namespace Paper.P3.S16
 -- [lemma lem:diagonal-contraction] F1_compilado_sin_axiomas.lean
 alias diagonal_blocked := _root_.F1PCFUnified.diagonal_blocked
 -- [lemma lem:diagonal-contraction] F1_v2_formalizations.lean
-alias sq_lt_self_on_unit_interval := _root_.F1v2.sq_lt_self_on_unit_interval
+alias sq_lt_self_on_unit_interval := _root_.F1V2.sq_lt_self_on_unit_interval
 -- [remark thm:no-diagonal] F1_compilado_sin_axiomas.lean
 alias contraction_is_kernel := _root_.F1PCFUnified.contraction_is_kernel
 -- [corollary cor:no-diagonal-spectral] F1_compilado_sin_axiomas.lean
@@ -74709,11 +74709,11 @@ alias disc_K_is_conductor_squared := _root_.disc_K_is_conductor_squared
 -- [theorem thm:dedekind-natural] F1_compilado_sin_axiomas.lean
 alias dedekind_factorisation := _root_.F1PCFUnified.dedekind_factorisation
 -- [corollary cor:factorisation-universal] F1_v2_formalizations.lean
-alias factorisation_natural := _root_.F1v2.factorisation_natural
+alias factorisation_natural := _root_.F1V2.factorisation_natural
 -- [corollary cor:factorisation-universal] F1_v2_formalizations.lean
-alias local_dedekind_uniform := _root_.F1v2.local_dedekind_uniform
+alias local_dedekind_uniform := _root_.F1V2.local_dedekind_uniform
 -- [corollary cor:factorisation-universal] F1_v2_formalizations.lean
-alias four_fibres_are_sign_pairs := _root_.F1v2.four_fibres_are_sign_pairs
+alias four_fibres_are_sign_pairs := _root_.F1V2.four_fibres_are_sign_pairs
 /-! ### The fundamental formula and the regulator $R_K = \log\golden$ -/
 -- [theorem thm:L1] PCF_sesion_completa.lean
 alias anchor_is_a_crossed_identity := _root_.F1PCFUnified.anchor_is_a_crossed_identity
@@ -74753,7 +74753,7 @@ alias even_zeta_bernoulli := _root_.F1CW.even_zeta_bernoulli
 alias bernoulli_eval_rational := _root_.F1CW.bernoulli_eval_rational
 /-! ### The data of the determination -/
 -- [corollary thm:pentagon-odd] F1_v2_formalizations.lean
-alias pentagon_log_signature_full := _root_.F1v2.pentagon_log_signature_full
+alias pentagon_log_signature_full := _root_.F1V2.pentagon_log_signature_full
 -- [corollary thm:pentagon-odd] F1_compilado_sin_axiomas.lean
 alias euler_product_identity := _root_.F1PCFUnified.euler_product_identity
 -- [corollary thm:pentagon-odd] F1_compilado_sin_axiomas.lean
@@ -74771,21 +74771,21 @@ namespace Paper.P3.S18
 /-! ## §18 The counting function: from Soul\'e to Connes--Consani -/
 /-! ### Why $\zeta_{\mathbb{Q -/
 -- [proposition prop:not-soule] F1_v2_formalizations.lean
-alias not_soule := _root_.F1v2.not_soule
+alias not_soule := _root_.F1V2.not_soule
 -- [proposition prop:not-soule] F1_v2_formalizations.lean
-alias degree_one_count := _root_.F1v2.degree_one_count
+alias degree_one_count := _root_.F1V2.degree_one_count
 /-! ### The integral formula and distributional extension -/
 /-! ### The PCF counting function $N_K(u)$ -/
 -- [proposition prop:dlog-zetaK] F1_v2_formalizations.lean
-alias local_log_deriv := _root_.F1v2.local_log_deriv
+alias local_log_deriv := _root_.F1V2.local_log_deriv
 -- [proposition prop:dlog-zetaK] F1_v2_formalizations.lean
-alias local_dirichlet_expansion := _root_.F1v2.local_dirichlet_expansion
+alias local_dirichlet_expansion := _root_.F1V2.local_dirichlet_expansion
 -- [proposition prop:dlog-zetaK] F1_cw_equivalents.lean
 alias von_mangoldt_k_values := _root_.F1CW.von_mangoldt_k_values
 -- [theorem thm:pcf-counting] F1_v2_formalizations.lean
-alias pcf_counting_weights := _root_.F1v2.pcf_counting_weights
+alias pcf_counting_weights := _root_.F1V2.pcf_counting_weights
 -- [theorem thm:pcf-counting] F1_v2_formalizations.lean
-alias pcf_counting_local := _root_.F1v2.pcf_counting_local
+alias pcf_counting_local := _root_.F1V2.pcf_counting_local
 -- [theorem thm:pcf-counting] F1_cw_equivalents.lean
 alias kappa_k_two_real_places := _root_.F1CW.kappa_k_two_real_places
 -- [theorem thm:pcf-counting] F1_cw_equivalents.lean
@@ -74852,21 +74852,21 @@ end Paper.P3.S19
 namespace Paper.P3.S20
 /-! ## §20 The values in base $\golden$, from the anchor -/
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias zeta_values_in_base_phi := _root_.F1v2.zeta_values_in_base_phi
+alias zeta_values_in_base_phi := _root_.F1V2.zeta_values_in_base_phi
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias anchor_in_phi := _root_.F1v2.anchor_in_phi
+alias anchor_in_phi := _root_.F1V2.anchor_in_phi
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias sqrt5_in_phi := _root_.F1v2.sqrt5_in_phi
+alias sqrt5_in_phi := _root_.F1V2.sqrt5_in_phi
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias pi_and_two_in_phi := _root_.F1v2.pi_and_two_in_phi
+alias pi_and_two_in_phi := _root_.F1V2.pi_and_two_in_phi
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias zeta_zero_in_phi := _root_.F1v2.zeta_zero_in_phi
+alias zeta_zero_in_phi := _root_.F1V2.zeta_zero_in_phi
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias even_zeta_in_phi := _root_.F1v2.even_zeta_in_phi
+alias even_zeta_in_phi := _root_.F1V2.even_zeta_in_phi
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias even_L_in_phi := _root_.F1v2.even_L_in_phi
+alias even_L_in_phi := _root_.F1V2.even_L_in_phi
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
-alias L2_L4_in_phi := _root_.F1v2.L2_L4_in_phi
+alias L2_L4_in_phi := _root_.F1V2.L2_L4_in_phi
 -- [theorem thm:base-phi] PCF_sesion_completa.lean
 alias anchor_is_a_crossed_identity := _root_.F1PCFUnified.anchor_is_a_crossed_identity
 -- [theorem thm:base-phi] PCF_sesion_M12_unificado.lean
@@ -75426,9 +75426,9 @@ alias zeroth_node_is_the_focus := _root_.zeroth_node_is_the_focus
 -- [remark rmk:nodes] PCF_sesion_M12_unificado.lean
 alias pentagon_nodes_are_golden := _root_.pentagon_nodes_are_golden
 -- [remark rmk:nodes] F1_v2_formalizations.lean
-alias pentagonNodes_holds := _root_.F1v2.pentagonNodes_holds
+alias pentagonNodes_holds := _root_.F1V2.pentagonNodes_holds
 -- [remark rmk:nodes] F1_v2_formalizations.lean
-alias pentagon_nodes_unconditional := _root_.F1v2.pentagon_nodes_unconditional
+alias pentagon_nodes_unconditional := _root_.F1V2.pentagon_nodes_unconditional
 -- [remark rmk:nodes] PCF_sesion_M12_unificado.lean
 alias trace_ge_two_by_triangle := _root_.trace_ge_two_by_triangle
 -- [remark rmk:nodes] PCF_sesion_M12_unificado.lean
@@ -75475,15 +75475,15 @@ alias the_surviving_value_is_the_kernel := _root_.the_surviving_value_is_the_ker
 alias trace_integer_plus_bound := _root_.trace_integer_plus_bound
 /-! ### Integrality of the trace, and membership in the tower -/
 -- [theorem thm:arrow] F1_v2_formalizations.lean
-alias arrowB_full := _root_.F1v2.arrowB_full
+alias arrowB_full := _root_.F1V2.arrowB_full
 -- [theorem thm:arrow] F1_v2_formalizations.lean
-alias arrowB_Q := _root_.F1v2.arrowB_Q
+alias arrowB_Q := _root_.F1V2.arrowB_Q
 -- [theorem thm:arrow] F1_v2_formalizations.lean
-alias arrowB := _root_.F1v2.arrowB
+alias arrowB := _root_.F1V2.arrowB
 -- [theorem thm:arrow] PCF_sesion_M12_unificado.lean
 alias unit_is_a_power_of_phi := _root_.unit_is_a_power_of_phi
 -- [theorem thm:arrow] F1_v2_formalizations.lean
-alias arrow_needs_the_field := _root_.F1v2.arrow_needs_the_field
+alias arrow_needs_the_field := _root_.F1V2.arrow_needs_the_field
 -- [remark rmk:arrow-direction] PCF_sesion_M12_unificado.lean
 alias the_witness_is_constructed := _root_.the_witness_is_constructed
 -- [remark rmk:arrow-direction] PCF_sesion_M12_unificado.lean
@@ -75672,15 +75672,15 @@ alias radius_one_is_E := _root_.radius_one_is_E
 -- [remark rmk:saturation] F1_weil_functional.lean
 alias prime_side_splits_by_frobenius := _root_.F1WeilFunctional.prime_side_splits_by_frobenius
 -- [theorem thm:first-window] F1_v2_formalizations.lean
-alias first_window_integral := _root_.F1v2.first_window_integral
+alias first_window_integral := _root_.F1V2.first_window_integral
 -- [theorem thm:first-window] F1_v2_formalizations.lean
-alias dirichlet_localisation := _root_.F1v2.dirichlet_localisation
+alias dirichlet_localisation := _root_.F1V2.dirichlet_localisation
 -- [theorem thm:first-window] F1_v2_formalizations.lean
-alias midpoint_bound := _root_.F1v2.midpoint_bound
+alias midpoint_bound := _root_.F1V2.midpoint_bound
 -- [theorem thm:first-window] F1_v2_formalizations.lean
-alias potential_integral_bound := _root_.F1v2.potential_integral_bound
+alias potential_integral_bound := _root_.F1V2.potential_integral_bound
 -- [theorem thm:first-window] F1_v2_formalizations.lean
-alias absorption := _root_.F1v2.absorption
+alias absorption := _root_.F1V2.absorption
 -- [theorem thm:first-window] PCF_sesion_2026_08_18_unificado.lean
 alias digamma_half_is_negative := _root_.F1PCFUnified.digamma_half_is_negative
 end Paper.P4.S26
@@ -75725,7 +75725,7 @@ alias discBound_discharged_high := _root_.F1PCFUnified.discBound_discharged_high
 -- [remark] PCF_unificado.lean
 alias NoLowZeros := _root_.F1PCFUnified.NoLowZeros
 -- [remark] F1_v2_formalizations.lean
-alias arrowB_full := _root_.F1v2.arrowB_full
+alias arrowB_full := _root_.F1V2.arrowB_full
 -- [remark] PCF_unificado.lean
 alias hasDegree_gives_monomial := _root_.F1PCFUnified.hasDegree_gives_monomial
 -- [remark] PCF_sesion_M12_unificado.lean
@@ -76093,23 +76093,23 @@ alias functional_equation_fixed_line := _root_.F1PCFUnified.functional_equation_
 alias phi_bar_eq := _root_.F1PCFUnified.phi_bar_eq
 /-! ### From the vanishing point to the dimensional chain -/
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias dimensional_chain := _root_.F1v2.dimensional_chain
+alias dimensional_chain := _root_.F1V2.dimensional_chain
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias line_is_the_tower := _root_.F1v2.line_is_the_tower
+alias line_is_the_tower := _root_.F1V2.line_is_the_tower
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias frobenius_on_the_line := _root_.F1v2.frobenius_on_the_line
+alias frobenius_on_the_line := _root_.F1V2.frobenius_on_the_line
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias euler_product_from_the_line := _root_.F1v2.euler_product_from_the_line
+alias euler_product_from_the_line := _root_.F1V2.euler_product_from_the_line
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias plane_from_the_line := _root_.F1v2.plane_from_the_line
+alias plane_from_the_line := _root_.F1V2.plane_from_the_line
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias self_measurement_E3 := _root_.F1v2.self_measurement_E3
+alias self_measurement_E3 := _root_.F1V2.self_measurement_E3
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias ratio_folds_back := _root_.F1v2.ratio_folds_back
+alias ratio_folds_back := _root_.F1V2.ratio_folds_back
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias E3_closed_under_ratios := _root_.F1v2.E3_closed_under_ratios
+alias E3_closed_under_ratios := _root_.F1V2.E3_closed_under_ratios
 -- [theorem thm:one-two-three] F1_v2_formalizations.lean
-alias ratio_norm := _root_.F1v2.ratio_norm
+alias ratio_norm := _root_.F1V2.ratio_norm
 -- [theorem thm:one-two-three] F1_compilado_sin_axiomas.lean
 alias self_measurement := _root_.F1PCFUnified.self_measurement
 -- [theorem thm:one-two-three] F1_cw_equivalents.lean
@@ -76121,7 +76121,7 @@ alias isometry_with_common_modulus₅ := _root_.F1PCFUnified.isometry_with_commo
 -- [theorem thm:one-two-three] F1_cw_equivalents.lean
 alias hinge_central_charge := _root_.F1CW.hinge_central_charge
 -- [theorem thm:S3-from-euler] F1_v2_formalizations.lean
-alias S3_E3_c3_from_the_euler_product := _root_.F1v2.S3_E3_c3_from_the_euler_product
+alias S3_E3_c3_from_the_euler_product := _root_.F1V2.S3_E3_c3_from_the_euler_product
 -- [theorem thm:S3-from-euler] F1_compilado_sin_axiomas.lean
 alias G_kernel := _root_.F1PCFUnified.G_kernel
 -- [theorem thm:S3-from-euler] F1_compilado_sin_axiomas.lean
@@ -76131,19 +76131,19 @@ alias spectral_uniqueness := _root_.F1PCFUnified.spectral_uniqueness
 -- [theorem thm:S3-from-euler] F1_compilado_sin_axiomas.lean
 alias norm_Omega_is_half := _root_.F1PCFUnified.norm_Omega_is_half
 -- [proposition prop:binary-forms] F1_v2_formalizations.lean
-alias symF_preserves_disc := _root_.F1v2.symF_preserves_disc
+alias symF_preserves_disc := _root_.F1V2.symF_preserves_disc
 -- [proposition prop:binary-forms] F1_v2_formalizations.lean
-alias discQ_signature := _root_.F1v2.discQ_signature
+alias discQ_signature := _root_.F1V2.discQ_signature
 -- [proposition prop:binary-forms] F1_v2_formalizations.lean
-alias norm_form_disc_and_reversed := _root_.F1v2.norm_form_disc_and_reversed
+alias norm_form_disc_and_reversed := _root_.F1V2.norm_form_disc_and_reversed
 -- [proposition prop:binary-forms] F1_v2_formalizations.lean
-alias null_boost_plus := _root_.F1v2.null_boost_plus
+alias null_boost_plus := _root_.F1V2.null_boost_plus
 -- [proposition prop:binary-forms] F1_v2_formalizations.lean
-alias null_boost_minus := _root_.F1v2.null_boost_minus
+alias null_boost_minus := _root_.F1V2.null_boost_minus
 -- [proposition prop:binary-forms] F1_v2_formalizations.lean
-alias null_forms_and_rapidity := _root_.F1v2.null_forms_and_rapidity
+alias null_forms_and_rapidity := _root_.F1V2.null_forms_and_rapidity
 -- [proposition prop:binary-forms] F1_v2_formalizations.lean
-alias ratio_boost := _root_.F1v2.ratio_boost
+alias ratio_boost := _root_.F1V2.ratio_boost
 -- [remark rmk:three-forms-rotor] PCF_sesion_M12_unificado.lean
 alias trichotomy_locates_reality := _root_.trichotomy_locates_reality
 -- [remark rmk:three-forms-rotor] PCF_sesion_M12_unificado.lean
@@ -76159,7 +76159,7 @@ alias rotor_at_half := _root_.rotor_at_half
 -- [remark rmk:three-forms-rotor] PCF_sesion_M12_unificado.lean
 alias rotor_half_is_the_selfdual_point := _root_.rotor_half_is_the_selfdual_point
 -- [proposition prop:regulator-chain] F1_v2_formalizations.lean
-alias regulator_measures_the_chain := _root_.F1v2.regulator_measures_the_chain
+alias regulator_measures_the_chain := _root_.F1V2.regulator_measures_the_chain
 -- [proposition prop:regulator-chain] F1_cw_equivalents.lean
 alias period_eq_two_pi_regulator := _root_.F1CW.period_eq_two_pi_regulator
 -- [proposition prop:regulator-chain] PCF_sesion_completa.lean
@@ -76168,9 +76168,9 @@ alias anchor_is_a_crossed_identity := _root_.F1PCFUnified.anchor_is_a_crossed_id
 alias lambda_log_mul_regulator := _root_.F1CW.lambda_log_mul_regulator
 /-! ### The structure as the base of the operator -/
 -- [proposition prop:hp-three-dimensions] F1_v2_formalizations.lean
-alias hp_operator_in_phi_alone := _root_.F1v2.hp_operator_in_phi_alone
+alias hp_operator_in_phi_alone := _root_.F1V2.hp_operator_in_phi_alone
 -- [proposition prop:hp-three-dimensions] F1_v2_formalizations.lean
-alias hp_operator_carries_three_dimensions := _root_.F1v2.hp_operator_carries_three_dimensions
+alias hp_operator_carries_three_dimensions := _root_.F1V2.hp_operator_carries_three_dimensions
 -- [proposition prop:hp-three-dimensions] PCF_sesion_M12_unificado.lean
 alias Tstar_rewritten_in_phi := _root_.Tstar_rewritten_in_phi
 -- [proposition prop:hp-three-dimensions] PCF_sesion_M12_unificado.lean
