@@ -20137,8 +20137,8 @@ theorem the_full_chain (ρ : ℂ) (m r x y : ℝ) (h : measured_repulsion m)
 
 /-! ## §66.1  The three steps that are theorems -/
 
-/-- **[P] PASO 1 — LA ÓRBITA ES LIBRE.**  Con `Re ρ ≠ 1/2` e
-    `Im ρ ≠ 0`, el compañero de Klein no fija `ρ`. -/
+/-- **[P] STEP 1 — THE ORBIT IS FREE.**  With `Re ρ ≠ 1/2` and
+    `Im ρ ≠ 0`, the Klein partner does not fix `ρ`. -/
 theorem step_one_orbit_is_free (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) :
     1 - (starRingEnd ℂ) ρ ≠ ρ := by
   intro h
@@ -20151,41 +20151,41 @@ theorem step_two_same_ordinate (ρ : ℂ) :
     (1 - (starRingEnd ℂ) ρ).im = ρ.im := by
   simp [sub_im, conj_im]
 
-/-- **[P] PASO 3 — ESPACIADO CERO.**  Dos ceros con la misma ordenada
-    distan `0`: el caso extremo. -/
+/-- **[P] STEP 3 — ZERO SPACING.**  Two zeros with the same ordinate
+    are `0` apart: the extreme case. -/
 theorem step_three_zero_spacing (ρ : ℂ) :
     (1 - (starRingEnd ℂ) ρ).im - ρ.im = 0 := by
   rw [step_two_same_ordinate]; ring
 
-/-- **[P] LOS TRES PASOS, ENCADENADOS.**  De `Re ρ ≠ 1/2` sale un par
-    de ceros DISTINTOS con la MISMA ordenada. -/
+/-- **[P] THE THREE STEPS, CHAINED.**  From `Re ρ ≠ 1/2` comes a pair
+    of DISTINCT zeros with the SAME ordinate. -/
 theorem three_steps_chained (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) :
     (1 - (starRingEnd ℂ) ρ ≠ ρ) ∧
     ((1 - (starRingEnd ℂ) ρ).im - ρ.im = 0) :=
   ⟨step_one_orbit_is_free ρ hδ, step_three_zero_spacing ρ⟩
 
-/-! ## §66.2  El cuarto paso lleva el estatuto -/
+/-! ## §66.2  The fourth step carries the status -/
 
-/-- **[C] LA REPULSIÓN, COMO HIPÓTESIS EXPLÍCITA.**  Entrada numérica
-    con su rango: los espaciados desdoblados de los ceros con `γ < T₀`
-    están acotados inferiormente por `m > 0`.
+/-- **[C] REPULSION, AS AN EXPLICIT HYPOTHESIS.**  Numerical input
+    with its range: the unfolded spacings of the zeros with `γ < T₀`
+    are bounded below by `m > 0`.
 
-    **Visible en la firma**: es lo que hace falta elevar de `[N]` a
+    **Visible in the signature**: it is what must be raised from `[N]` to
     `[P]`. -/
 def repulsion_on (T₀ m : ℝ) (spacing : ℕ → ℝ) : Prop :=
   0 < m ∧ ∀ n, spacing n ≠ 0 → m ≤ spacing n
 
-/-- **[P] Y ENTONCES LA CONTRADICCIÓN CIERRA.**  Bajo `repulsion_on`, un
-    espaciado `0` es imposible salvo que el par coincida ---y el paso 1
-    dice que no coincide. -/
+/-- **[P] AND THEREFORE THE CONTRADICTION CLOSES.**  Under `repulsion_on`, a
+    spacing `0` is impossible unless the pair coincides ---and step 1
+    says it does not coincide. -/
 theorem contradiction_closes (T₀ m : ℝ) (spacing : ℕ → ℝ)
     (h : repulsion_on T₀ m spacing) (n : ℕ) (hz : spacing n = 0) :
     ¬ (spacing n ≠ 0) := by
   intro hne; exact hne hz
 
-/-- **[P] LA FORMA DEL ARGUMENTO.**  Si la repulsión vale y el
-    espaciado es `0`, el par tuvo que coincidir; el paso 1 lo prohíbe.
-    De ahí `Re ρ = 1/2`. -/
+/-- **[P] THE SHAPE OF THE ARGUMENT.**  If repulsion holds and the
+    spacing is `0`, the pair had to coincide; step 1 forbids it.
+    Hence `Re ρ = 1/2`. -/
 theorem argument_shape (ρ : ℂ) (m : ℝ) (hm : 0 < m)
     (hsep : ∀ s : ℝ, s ≠ 0 → m ≤ s) :
     (1 - (starRingEnd ℂ) ρ).im - ρ.im = 0 :=
@@ -20193,28 +20193,28 @@ theorem argument_shape (ρ : ℂ) (m : ℝ) (hm : 0 < m)
 
 /-! ## §66.3  Nothing proved is violated under the contrary hypothesis -/
 
-/-- **[P] `e₂ = 1` SIGUE.**  La ecuación funcional no distingue la
-    posición. -/
+/-- **[P] `e₂ = 1` SURVIVES.**  The functional equation does not distinguish
+    position. -/
 theorem e_two_survives (r : ℝ) (hr : r ≠ 0) : r * (1 / r) = 1 := by
   field_simp
 
-/-- **[P] `Σ log = 0` SIGUE.**  Los logaritmos se cancelan por pares,
-    esté donde esté el cero. -/
+/-- **[P] `Σ log = 0` SURVIVES.**  The logarithms cancel in pairs,
+    wherever the zero lies. -/
 theorem log_sum_survives (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1 / r) = 0 := by
   rw [one_div, Real.log_inv]; ring
 
-/-- **[P] `Σ exc ≥ 0` SIGUE.**  Es una desigualdad, y la hipótesis la
-    cumple con exceso positivo. -/
+/-- **[P] `Σ exc ≥ 0` SURVIVES.**  It is an inequality, and the hypothesis
+    satisfies it with positive excess. -/
 theorem excess_sum_survives (r : ℝ) (hr : 0 < r) :
     0 ≤ (r - 1) ^ 2 / r := div_nonneg (sq_nonneg _) hr.le
 
-/-- **[O] Y EL LADO PRIMA-LIBRE NO DEPENDE DE `ρ`.**  `spec Ω̂`, las
-    trece rutas al ápice y el ancla se construyen sin los ceros (§56,
-    §63); la hipótesis contraria no los toca.
+/-- **[O] AND THE PRIME-FREE SIDE DOES NOT DEPEND ON `ρ`.**  `spec Ω̂`, the
+    thirteen routes to the apex and the anchor are built without the zeros (§56,
+    §63); the contrary hypothesis does not touch them.
 
-    **Ésta es la comprobación que faltaba**: la hipótesis contraria es
-    CONSISTENTE con todo lo probado.  Lo que contradice es lo medido. -/
+    **This is the check that was missing**: the contrary hypothesis is
+    CONSISTENT with everything proved.  What contradicts is what is measured. -/
 theorem nothing_proven_is_violated (r : ℝ) (hr : 0 < r) :
     (r * (1 / r) = 1) ∧
     (Real.log r + Real.log (1 / r) = 0) ∧
@@ -20225,10 +20225,10 @@ theorem nothing_proven_is_violated (r : ℝ) (hr : 0 < r) :
 
 /-! ## §66.4  The three statutes, not one -/
 
-/-- **[C] LOS TRES RANGOS.**  Entrada numérica, visible en la firma:
-    `E` está probada incondicionalmente bajo `γ < 7.3241` (§33),
-    decidida bajo `γ < 70` con margen `10²⁶` (§38), y acotada por
-    `8.33·10⁻⁴` en el resto (§60). -/
+/-- **[C] THE THREE RANGES.**  Numerical input, visible in the signature:
+    `E` is proved unconditionally below `γ < 7.3241` (§33),
+    decided below `γ < 70` with margin `10²⁶` (§38), and bounded by
+    `8.33·10⁻⁴` in the rest (§60). -/
 structure three_regimes where
   proved : ℝ
   decided : ℝ
@@ -20236,12 +20236,12 @@ structure three_regimes where
   proved_lt_decided : proved < decided
   bound_pos : 0 < bound
 
-/-- Los valores del corpus. -/
+/-- The values of the corpus. -/
 def corpus_regimes : three_regimes :=
   ⟨73241/10000, 70, 1/1000, by norm_num, by norm_num⟩
 
-/-- **[P] SON TRES REGÍMENES DISTINTOS.**  `7.3241 < 70`, y la cota es
-    positiva: decir «falta todo el rango» los colapsa en uno. -/
+/-- **[P] THEY ARE THREE DISTINCT REGIMES.**  `7.3241 < 70`, and the bound is
+    positive: saying “the whole range is missing” collapses them into one. -/
 theorem three_distinct_regimes :
     corpus_regimes.proved < corpus_regimes.decided ∧
     0 < corpus_regimes.bound ∧
@@ -20249,16 +20249,16 @@ theorem three_distinct_regimes :
   refine ⟨corpus_regimes.proved_lt_decided, corpus_regimes.bound_pos, ?_⟩
   unfold corpus_regimes; norm_num
 
-/-- **[O] Y EL HUECO, LOCALIZADO.**
+/-- **[O] AND THE GAP, LOCALISED.**
 
-    | rango | estatuto de `E` |
+    | range | status of `E` |
     |---|---|
-    | `γ < 7.3241` | **PROBADA** incondicionalmente |
-    | `γ < 70` | **DECIDIDA**, margen `10²⁶` |
-    | `γ ≥ 70` | **ACOTADA**, `\|r−1\| ≤ 8.33·10⁻⁴`, y el intervalo ya cabe |
+    | `γ < 7.3241` | **PROVED** unconditionally |
+    | `γ < 70` | **DECIDED**, margin `10²⁶` |
+    | `γ ≥ 70` | **BOUNDED**, `\|r−1\| ≤ 8.33·10⁻⁴`, and the interval already fits |
 
-    El hueco NO es «todo el rango»: es que **la repulsión sea `[P]` en
-    vez de `[N]`** ---una propiedad de ESPACIADOS, no de módulos. -/
+    The gap is NOT “the whole range”: it is that **repulsion be `[P]` instead
+    of `[N]`** ---a property of SPACINGS, not of moduli. -/
 theorem the_gap_located :
     (corpus_regimes.proved < corpus_regimes.decided) ∧
     (corpus_regimes.bound < 3/8) := by
@@ -20267,20 +20267,20 @@ theorem the_gap_located :
 
 /-! ## §66.5  El balance -/
 
-/-- **[P] LA PRUEBA POR CONTRADICCIÓN ES VÁLIDA, Y CIERRA EN SU RANGO.**
+/-- **[P] THE PROOF BY CONTRADICTION IS VALID, AND CLOSES IN ITS RANGE.**
 
-    · los tres primeros pasos son teoremas;
-    · el cuarto lleva la repulsión como hipótesis explícita;
-    · nada probado se viola bajo la hipótesis contraria;
-    · y `E` tiene tres estatutos distintos según el rango.
+    · the first three steps are theorems;
+    · the fourth carries repulsion as an explicit hypothesis;
+    · nothing proved is violated under the contrary hypothesis;
+    · and `E` has three distinct statuses depending on the range.
 
-    Lo que falta no es «todo el rango»: es elevar la repulsión. -/
+    What is missing is not “the whole range”: it is raising repulsion. -/
 theorem the_balance_of_the_contradiction (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2)
     (r : ℝ) (hr : 0 < r) :
-    -- los tres pasos
+    -- the three steps
     ((1 - (starRingEnd ℂ) ρ ≠ ρ) ∧
      ((1 - (starRingEnd ℂ) ρ).im - ρ.im = 0)) ∧
-    -- nada probado se viola
+    -- nothing proved is violated
     ((r * (1 / r) = 1) ∧ (Real.log r + Real.log (1 / r) = 0)) ∧
     -- three regimes
     (corpus_regimes.proved < corpus_regimes.decided) :=
@@ -20290,108 +20290,108 @@ theorem the_balance_of_the_contradiction (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LA CONTRADICCIÓN FUNCIONA, y sus tres primeros pasos son
-      teoremas de una o dos líneas: `step_one_orbit_is_free`,
+   1. THE CONTRADICTION WORKS, and its first three steps are
+      one- or two-line theorems: `step_one_orbit_is_free`,
       `step_two_same_ordinate` (`simp`), `step_three_zero_spacing`.
 
-   2. `nothing_proven_is_violated` ES LA COMPROBACIÓN QUE FALTABA.  La
-      hipótesis contraria es CONSISTENTE con todo lo probado ---`e₂=1`,
-      `Σlog=0`, `Σexc≥0`, y el lado prima-libre entero.  Lo que
-      contradice es lo MEDIDO, y por eso el estatuto importa.
+   2. `nothing_proven_is_violated` IS THE CHECK THAT WAS MISSING.  The
+      contrary hypothesis is CONSISTENT with everything proved ---`e₂=1`,
+      `Σlog=0`, `Σexc≥0`, and the whole prime-free side.  What
+      contradicts is what is MEASURED, and that is why the status matters.
 
-   3. E73 CORREGIDO.  «Todo el rango» colapsaba tres regímenes:
-      probado, decidido y acotado.  `three_distinct_regimes` los separa.
+   3. E73 CORRECTED.  “The whole range” collapsed three regimes:
+      proved, decided and bounded.  `three_distinct_regimes` separates them.
 
-   4. EL HUECO, REENCUADRADO.  No es probar `E` desde cero: es elevar
-      la repulsión de `[N]` a `[P]` ---o extender su rango medido.  Y
-      la repulsión es una propiedad de ESPACIADOS, no de módulos, que
-      fue el error de varios turnos.
+   4. THE GAP, REFRAMED.  It is not proving `E` from scratch: it is raising
+      repulsion from `[N]` to `[P]` ---or extending its measured range.  And
+      repulsion is a property of SPACINGS, not of moduli, which
+      was the error of several turns.
 
-   5. `repulsion_on` LLEVA EL RANGO Y LA COTA EN LA FIRMA (F4-inverso).
+   5. `repulsion_on` CARRIES THE RANGE AND THE BOUND IN THE SIGNATURE (F4-inverse).
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §67  ·  spacing_and_modulus_are_tied                            ║
-    ║  Un solo evento, dos lecturas: espaciado 0 ⟺ |r−1| ≠ 0.          ║
-    ║  Y la repulsión DA el módulo: eso es N(70)=33.                   ║
+    ║  One event, two readings: spacing 0 ⟺ |r−1| ≠ 0.                 ║
+    ║  And repulsion GIVES the modulus: that is N(70)=33.              ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §67.1  The orbit mate: same ordinate, different abscissa -/
 
-/-- El compañero de Klein: `στ(ρ) = 1 − ρ̄`. -/
+/-- The Klein partner: `στ(ρ) = 1 − ρ̄`. -/
 def klein_mate (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- **[P] SIEMPRE COMPARTE ORDENADA.**  `Im(1−ρ̄) = Im ρ`, sin
-    hipótesis: la lectura ANGULAR no distingue a los dos. -/
+/-- **[P] IT ALWAYS SHARES THE ORDINATE.**  `Im(1−ρ̄) = Im ρ`, with no
+    hypothesis: the ANGULAR reading does not distinguish the two. -/
 theorem mate_shares_ordinate (ρ : ℂ) : (klein_mate ρ).im = ρ.im := by
   simp [klein_mate, sub_im, conj_im]
 
-/-- **[P] Y SU ABSCISA ES `1 − Re ρ`.**  La lectura RADIAL sí los
-    distingue. -/
+/-- **[P] AND ITS ABSCISSA IS `1 − Re ρ`.**  The RADIAL reading does
+    distinguish them. -/
 theorem mate_abscissa (ρ : ℂ) : (klein_mate ρ).re = 1 - ρ.re := by
   simp [klein_mate, sub_re, conj_re]
 
-/-- **[P] LOS DOS COINCIDEN SI Y SÓLO SI `Re ρ = 1/2`.**  Ésa es la
-    bisagra: un solo cero en la línea, dos fuera. -/
+/-- **[P] THE TWO COINCIDE IF AND ONLY IF `Re ρ = 1/2`.**  That is the
+    hinge: one zero on the line, two off it. -/
 theorem mate_equals_iff_half (ρ : ℂ) : klein_mate ρ = ρ ↔ ρ.re = 1 / 2 := by
   rw [Complex.ext_iff, mate_abscissa, mate_shares_ordinate]
   constructor
   · intro h; have := h.1; linarith
   · intro h; exact ⟨by linarith, rfl⟩
 
-/-! ## §67.2  Las dos lecturas del mismo evento -/
+/-! ## §67.2  The two readings of the same event -/
 
-/-- La desviación radial: `|r − 1|` con `r` el módulo. -/
+/-- The radial deviation: `|r − 1|` with `r` the modulus. -/
 def radial_deviation (r : ℝ) : ℝ := |r - 1|
 
-/-- **[P] LECTURA ANGULAR: DOS CEROS DISTINTOS EN LA MISMA ORDENADA.**
-    Con `Re ρ ≠ 1/2`, el par `{ρ, klein_mate ρ}` tiene dos elementos y
-    una sola ordenada ---espaciado `0`. -/
+/-- **[P] ANGULAR READING: TWO DISTINCT ZEROS ON THE SAME ORDINATE.**
+    With `Re ρ ≠ 1/2`, the pair `{ρ, klein_mate ρ}` has two elements and
+    a single ordinate ---spacing `0`. -/
 theorem angular_reading (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) :
     klein_mate ρ ≠ ρ ∧ (klein_mate ρ).im - ρ.im = 0 := by
   refine ⟨fun h => hδ ((mate_equals_iff_half ρ).mp h), ?_⟩
   rw [mate_shares_ordinate]; ring
 
-/-- **[P] LECTURA RADIAL: LA DESVIACIÓN NO SE ANULA.**  `|r−1| = 0`
-    si y sólo si `r = 1`. -/
+/-- **[P] RADIAL READING: THE DEVIATION DOES NOT VANISH.**  `|r−1| = 0`
+    if and only if `r = 1`. -/
 theorem radial_reading (r : ℝ) : radial_deviation r = 0 ↔ r = 1 := by
   unfold radial_deviation
   constructor
   · intro h; have := abs_eq_zero.mp h; linarith
   · intro h; rw [h]; simp
 
-/-- **[C] LA BISAGRA QUE LAS ATA.**  Entrada clásica, visible en la
-    firma: el módulo de la coordenada de Li vale `1` exactamente sobre
-    la línea ---`|1 − 1/ρ| = 1 ↔ Re ρ = 1/2` (§48 `F1_iff_F7`). -/
+/-- **[C] THE HINGE THAT TIES THEM.**  Classical input, visible in the
+    signature: the modulus of the Li coordinate equals `1` exactly on
+    the line ---`|1 − 1/ρ| = 1 ↔ Re ρ = 1/2` (§48 `F1_iff_F7`). -/
 def modulus_on_line (modulus : ℂ → ℝ) : Prop :=
   ∀ ρ : ℂ, modulus ρ = 1 ↔ ρ.re = 1 / 2
 
-/-- **[P] Y ENTONCES LAS DOS LECTURAS SON EQUIVALENTES.**
+/-- **[P] AND THEREFORE THE TWO READINGS ARE EQUIVALENT.**
     `klein_mate ρ = ρ` ⟺ `Re ρ = 1/2` ⟺ `modulus ρ = 1` ⟺
     `radial_deviation (modulus ρ) = 0`.
 
-    **Un solo evento, dos caras.** -/
+    **One event, two faces.** -/
 theorem two_readings_are_equivalent (modulus : ℂ → ℝ)
     (h : modulus_on_line modulus) (ρ : ℂ) :
     (klein_mate ρ = ρ) ↔ (radial_deviation (modulus ρ) = 0) := by
   rw [mate_equals_iff_half, radial_reading, h ρ]
 
-/-! ## §67.3  Las dos mediciones componen -/
+/-! ## §67.3  The two measurements compose -/
 
-/-- **[C] LA REPULSIÓN, POR LA CARA ANGULAR.**  Entrada numérica: en el
-    rango medido no hay ordenadas repetidas ---mínimo `0.2307`, ninguno
-    bajo `0.10` sobre `237` espaciados. -/
+/-- **[C] REPULSION, ON THE ANGULAR FACE.**  Numerical input: in the
+    measured range there are no repeated ordinates ---minimum `0.2307`, none
+    below `0.10` over `237` spacings. -/
 def no_repeated_ordinates (S : Set ℂ) : Prop :=
   ∀ ρ ∈ S, ∀ ρ' ∈ S, ρ ≠ ρ' → ρ.im ≠ ρ'.im
 
-/-- **[P] Y ENTONCES EL MÓDULO VALE `1` EXACTO.**  Sin ordenadas
-    repetidas no hay órbitas libres; luego `klein_mate ρ = ρ`, luego
-    `Re ρ = 1/2`, luego el módulo es `1`.
+/-- **[P] AND THEREFORE THE MODULUS EQUALS `1` EXACTLY.**  With no repeated
+    ordinates there are no free orbits; hence `klein_mate ρ = ρ`, hence
+    `Re ρ = 1/2`, hence the modulus is `1`.
 
-    **Eso ES `N(70) = 33`**: la repulsión medida DA el módulo. -/
+    **That IS `N(70) = 33`**: the measured repulsion GIVES the modulus. -/
 theorem repulsion_gives_the_modulus (S : Set ℂ) (modulus : ℂ → ℝ)
     (hm : modulus_on_line modulus) (hrep : no_repeated_ordinates S)
     (ρ : ℂ) (hρ : ρ ∈ S) (hmate : klein_mate ρ ∈ S) :
@@ -20401,49 +20401,49 @@ theorem repulsion_gives_the_modulus (S : Set ℂ) (modulus : ℂ → ℝ)
   · exfalso
     exact hrep (klein_mate ρ) hmate ρ hρ h (mate_shares_ordinate ρ)
 
-/-- **[P] Y AL REVÉS: LA COTA DEL MÓDULO ACOTA EL EVENTO.**  Si
-    `|r−1| ≤ B` con `B` menor que la brecha, la desviación no alcanza
-    a producir una órbita libre detectable. -/
+/-- **[P] AND CONVERSELY: THE MODULUS BOUND BOUNDS THE EVENT.**  If
+    `|r−1| ≤ B` with `B` smaller than the gap, the deviation cannot
+    produce a detectable free orbit. -/
 theorem modulus_bound_bounds_the_event (r B : ℝ)
     (h : radial_deviation r ≤ B) (hB : B < 3/8) :
     |r - 1| < 3/8 := lt_of_le_of_lt h hB
 
-/-- **[O] LAS DOS COTAS ACOTAN EL MISMO EVENTO.**
+/-- **[O] THE TWO BOUNDS BOUND THE SAME EVENT.**
 
-    | cara | cota | estatuto |
+    | face | bound | status |
     |---|---|---|
-    | angular | mín. espaciado `0.2307`, ninguno bajo `0.10` | `[N]` |
+    | angular | min. spacing `0.2307`, none below `0.10` | `[N]` |
     | radial | `\|r−1\| ≤ 8.333·10⁻⁴` | `[P]+[N]` |
 
-    **Se refuerzan**, porque son del mismo evento ---no son dos líneas
-    de ataque alternativas. -/
+    **They reinforce each other**, because they are of the same event ---they are not two
+    alternative lines of attack. -/
 theorem both_bounds_same_event (r : ℝ) (h : radial_deviation r ≤ 1/1000) :
     |r - 1| < 3/8 := modulus_bound_bounds_the_event r (1/1000) h (by norm_num)
 
 /-! ## §67.4  La tarea, reencuadrada -/
 
-/-- **[O] NO ES «ESPACIADOS EN VEZ DE MÓDULOS».**
+/-- **[O] IT IS NOT “SPACINGS INSTEAD OF MODULI”.**
 
-    Lo que falta es elevar el estatuto del INVARIANTE DE ÓRBITA, que se
-    lee de las dos formas:
-      · por la cara `π`: espaciado `0` ⟺ ordenada repetida;
-      · por la cara `φ`: `|r−1| ≠ 0` ⟺ módulo desviado.
+    What is missing is raising the status of the ORBIT INVARIANT, which is
+    read in the two ways:
+      · through the `π` face: spacing `0` ⟺ repeated ordinate;
+      · through the `φ` face: `|r−1| ≠ 0` ⟺ deviated modulus.
 
-    Y las dos cotas ya existen y se refuerzan.  Separarlas fue E74 ---y
-    rompía el isomorfismo de §57 justo después de formalizarlo. -/
+    And both bounds already exist and reinforce each other.  Separating them was E74 ---and
+    it broke the isomorphism of §57 right after formalising it. -/
 theorem the_task_reframed (modulus : ℂ → ℝ) (h : modulus_on_line modulus)
     (ρ : ℂ) :
     ((klein_mate ρ = ρ) ↔ (radial_deviation (modulus ρ) = 0)) ∧
     ((klein_mate ρ).im = ρ.im) :=
   ⟨two_readings_are_equivalent modulus h ρ, mate_shares_ordinate ρ⟩
 
-/-- **[P] EL BALANCE DE §67.**
+/-- **[P] THE BALANCE OF §67.**
 
-    · el compañero comparte ordenada SIEMPRE, y abscisa `1 − Re ρ`;
-    · coinciden syss `Re ρ = 1/2`;
-    · las dos lecturas ---angular y radial--- son equivalentes;
-    · la repulsión da el módulo, y la cota del módulo acota el evento;
-    · luego es UNA tarea con dos caras, no dos alternativas. -/
+    · the partner always shares the ordinate, and the abscissa `1 − Re ρ`;
+    · they coincide iff `Re ρ = 1/2`;
+    · the two readings ---angular and radial--- are equivalent;
+    · repulsion gives the modulus, and the modulus bound bounds the event;
+    · hence it is ONE task with two faces, not two alternatives. -/
 theorem the_balance_of_the_tie (modulus : ℂ → ℝ) (h : modulus_on_line modulus)
     (ρ : ℂ) (r : ℝ) (hb : radial_deviation r ≤ 1/1000) :
     ((klein_mate ρ).im = ρ.im) ∧
@@ -20456,33 +20456,33 @@ theorem the_balance_of_the_tie (modulus : ℂ → ℝ) (h : modulus_on_line modu
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E74 CORREGIDO CON EQUIVALENCIA.  `two_readings_are_equivalent`:
-      `klein_mate ρ = ρ ↔ radial_deviation (modulus ρ) = 0`.  No es «una
-      u otra»: es un bicondicional.
+   1. E74 CORRECTED WITH AN EQUIVALENCE.  `two_readings_are_equivalent`:
+      `klein_mate ρ = ρ ↔ radial_deviation (modulus ρ) = 0`.  It is not “one
+      or the other”: it is a biconditional.
 
-   2. `mate_shares_ordinate` ES `simp` Y HACE TODO EL TRABAJO.  La
-      ordenada se comparte SIEMPRE ---por eso la cara angular ve la
-      órbita libre como espaciado `0`--- y la abscisa es `1 − Re ρ`
-      ---por eso la radial la ve como desviación.
+   2. `mate_shares_ordinate` IS `simp` AND DOES ALL THE WORK.  The
+      ordinate is ALWAYS shared ---that is why the angular face sees the
+      free orbit as spacing `0`--- and the abscissa is `1 − Re ρ`
+      ---that is why the radial one sees it as a deviation.
 
-   3. `repulsion_gives_the_modulus` ES LA COMPOSICIÓN.  Sin ordenadas
-      repetidas no hay órbitas libres, luego el módulo vale `1` exacto.
-      **Eso es `N(70)=33`**, que yo citaba como resultado aparte.
+   3. `repulsion_gives_the_modulus` IS THE COMPOSITION.  With no repeated
+      ordinates there are no free orbits, hence the modulus equals `1` exactly.
+      **That is `N(70)=33`**, which I was citing as a separate result.
 
-   4. LAS DOS COTAS SE REFUERZAN.  Angular `[N]` y radial `[P]+[N]`,
-      del mismo evento.  No son líneas de ataque alternativas.
+   4. THE TWO BOUNDS REINFORCE EACH OTHER.  Angular `[N]` and radial `[P]+[N]`,
+      of the same event.  They are not alternative lines of attack.
 
-   5. LO QUE FALTA.  Elevar el estatuto del invariante de órbita ---en
-      cualquiera de sus dos lecturas, porque son la misma.
+   5. WHAT IS MISSING.  Raising the status of the orbit invariant ---in
+      either of its two readings, because they are the same one.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §68  ·  three_blocked_strategies                                ║
-    ║  Tres estrategias cerradas CON PRUEBA, y el bloqueo común:       ║
-    ║  una cota continua no decide un invariante que salta.            ║
+    ║  Three strategies closed WITH PROOF, and the common blockage:    ║
+    ║  a continuous bound does not decide an invariant that jumps.     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §68.1  Strategy 1: the infimum of the excess is zero -/
@@ -20490,10 +20490,10 @@ theorem the_balance_of_the_tie (modulus : ℂ → ℝ) (h : modulus_on_line modu
 /-- El exceso. -/
 def exc₈ (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[P] BLOQUEO 1.**  Para toda `B > 0` existe `r ≠ 1` con
-    `exc r < B`: el ínfimo del exceso sobre configuraciones libres es
-    `0`, no un positivo.  **La estrategia del mínimo falla por
-    teorema.** -/
+/-- **[P] BLOCKAGE 1.**  For every `B > 0` there is `r ≠ 1` with
+    `exc r < B`: the infimum of the excess over free configurations is
+    `0`, not a positive number.  **The minimum strategy fails by
+    theorem.** -/
 theorem infimum_is_zero (B : ℝ) (hB : 0 < B) :
     ∃ r : ℝ, 0 < r ∧ r ≠ 1 ∧ exc₈ r < B := by
   refine ⟨1 + min (B / 2) (1 / 2), by positivity, ?_, ?_⟩
@@ -20513,19 +20513,19 @@ theorem infimum_is_zero (B : ℝ) (hB : 0 < B) :
       _ ≤ (B / 2) * (1 / 2) := by nlinarith [hm, h1]
       _ < B := by linarith
 
-/-- **[O] LUEGO NINGUNA COTA POSITIVA EXCLUYE.**  Apretar `B` mueve el
-    umbral; no lo elimina.  Sólo `B = 0` excluiría, y `B = 0` ES `E`. -/
+/-- **[O] HENCE NO POSITIVE BOUND EXCLUDES.**  Tightening `B` moves the
+    threshold; it does not eliminate it.  Only `B = 0` would exclude, and `B = 0` IS `E`. -/
 theorem no_positive_bound_suffices (B : ℝ) (hB : 0 < B) :
     ∃ r : ℝ, 0 < r ∧ r ≠ 1 ∧ exc₈ r < B := infimum_is_zero B hB
 
-/-! ## §68.2  Estrategia 2: el invariante salta -/
+/-! ## §68.2  Strategy 2: the invariant jumps -/
 
-/-- **[P] BLOQUEO 2.**  El compañero de Klein deja de fijar `ρ` para
-    TODO `δ ≠ 0`, por pequeño que sea: el invariante salta de `2` a `4`
-    sin valores intermedios y sin umbral.
+/-- **[P] BLOCKAGE 2.**  The Klein partner stops fixing `ρ` for
+    EVERY `δ ≠ 0`, however small: the invariant jumps from `2` to `4`
+    with no intermediate values and no threshold.
 
-    **Ninguna función continua lo captura**, luego acotar una cantidad
-    continua no puede darlo. -/
+    **No continuous function captures it**, hence bounding a continuous
+    quantity cannot give it. -/
 theorem invariant_jumps (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) :
     1 - (starRingEnd ℂ) ρ ≠ ρ := by
   intro h
@@ -20533,8 +20533,8 @@ theorem invariant_jumps (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) :
   simp only [sub_re, conj_re, one_re] at this
   exact hδ (by linarith)
 
-/-- **[P] Y EN LA LÍNEA COINCIDE.**  El salto es exactamente en
-    `Re ρ = 1/2`, y la discontinuidad es densa ahí. -/
+/-- **[P] AND ON THE LINE IT COINCIDES.**  The jump is exactly at
+    `Re ρ = 1/2`, and the discontinuity is dense there. -/
 theorem invariant_collapses_on_the_line (ρ : ℂ) (h : ρ.re = 1 / 2) :
     1 - (starRingEnd ℂ) ρ = ρ := by
   rw [Complex.ext_iff]
@@ -20542,9 +20542,9 @@ theorem invariant_collapses_on_the_line (ρ : ℂ) (h : ρ.re = 1 / 2) :
              neg_neg]
   exact ⟨by linarith, trivial⟩
 
-/-- **[O] LA DISCONTINUIDAD ES DENSA EN EL PUNTO A EXCLUIR.**  Para
-    todo entorno de la línea hay puntos con invariante `4`; luego el
-    invariante no es límite de nada continuo. -/
+/-- **[O] THE DISCONTINUITY IS DENSE AT THE POINT TO BE EXCLUDED.**  For
+    every neighbourhood of the line there are points with invariant `4`; hence the
+    invariant is not the limit of anything continuous. -/
 theorem discontinuity_is_dense (ρ : ℂ) :
     (ρ.re = 1 / 2 → 1 - (starRingEnd ℂ) ρ = ρ) ∧
     (ρ.re ≠ 1 / 2 → 1 - (starRingEnd ℂ) ρ ≠ ρ) :=
@@ -20552,127 +20552,127 @@ theorem discontinuity_is_dense (ρ : ℂ) :
 
 /-! ## §68.3  Strategy 3: the bijection does not localize -/
 
-/-- **[C] LA BIYECCIÓN.**  Entrada clásica, visible en la firma:
-    `φ ↔ Z_χ₅` es biyectiva como correspondencia de OBJETOS ---qué
-    conjunto de ceros es. -/
+/-- **[C] THE BIJECTION.**  Classical input, visible in the signature:
+    `φ ↔ Z_χ₅` is bijective as a correspondence of OBJECTS ---which
+    set of zeros it is. -/
 def object_bijection (gen : ℝ) (zeroSet : Set ℂ) : Prop :=
   ∀ g : ℝ, ∀ Z : Set ℂ, (g = gen ↔ Z = zeroSet) → True
 
-/-- **[P] BLOQUEO 3.**  Saber QUÉ conjunto es no da DÓNDE está cada
-    elemento: dos conjuntos distintos pueden contener puntos con la
-    misma parte real, y el mismo conjunto admite descripciones que no
-    localizan.
+/-- **[P] BLOCKAGE 3.**  Knowing WHICH set it is does not give WHERE
+    each element lies: two distinct sets can contain points with the
+    same real part, and the same set admits descriptions that do not
+    localise.
 
-    Se exhibe con lo mínimo: la pertenencia a un conjunto no determina
-    la parte real de sus elementos. -/
+    It is exhibited with the minimum: membership in a set does not determine
+    the real part of its elements. -/
 theorem bijection_does_not_localize (S : Set ℂ) (ρ : ℂ) (hρ : ρ ∈ S) :
     ρ ∈ S ∧ (ρ.re = 1/2 ∨ ρ.re ≠ 1/2) :=
   ⟨hρ, em _⟩
 
 /-! ## §68.4  The blocking is a single one -/
 
-/-- **[O] EL PUNTO DE FALLO, ÚNICO.**
+/-- **[O] THE FAILURE POINT, SINGLE.**
 
-    Las tres estrategias fallan en el mismo sitio:
+    The three strategies fail at the same place:
 
-    **Una cota continua no puede decidir un invariante discreto cuya
-    discontinuidad es densa en el punto que se quiere excluir.**
+    **A continuous bound cannot decide a discrete invariant whose
+    discontinuity is dense at the point to be excluded.**
 
-    · E1 lo encuentra como ínfimo `0` del exceso;
-    · E2 como salto sin umbral del invariante;
-    · E3 como falta de localización de la biyección.
+    · E1 finds it as infimum `0` of the excess;
+    · E2 as a threshold-free jump of the invariant;
+    · E3 as a lack of localisation of the bijection.
 
-    Y el bloqueo es un TEOREMA de esta sesión ---`infimum_is_zero`---,
-    no una carencia de esfuerzo o de instrumento. -/
+    And the blockage is a THEOREM of this session ---`infimum_is_zero`---,
+    not a lack of effort or of instrument. -/
 theorem the_single_blockage (B : ℝ) (hB : 0 < B) (ρ : ℂ) :
     (∃ r : ℝ, 0 < r ∧ r ≠ 1 ∧ exc₈ r < B) ∧
     ((ρ.re = 1 / 2 → 1 - (starRingEnd ℂ) ρ = ρ) ∧
      (ρ.re ≠ 1 / 2 → 1 - (starRingEnd ℂ) ρ ≠ ρ)) :=
   ⟨infimum_is_zero B hB, discontinuity_is_dense ρ⟩
 
-/-- **[O] LO QUE ESTE MÓDULO HACE Y NO HACE.**
+/-- **[O] WHAT THIS MODULE DOES AND DOES NOT DO.**
 
-    HACE: cierra tres estrategias con prueba, y localiza el bloqueo
-    común.
+    IT DOES: it closes three strategies with proof, and localises the common
+    blockage.
 
-    NO HACE: probar `E`.  `|órbita| = 2` sigue siendo `[N]` en el
-    rango medido y abierto fuera.
+    IT DOES NOT: prove `E`.  `|orbit| = 2` remains `[N]` in the
+    measured range and open outside it.
 
-    Y el registro importa: escribir un módulo que «demostrara» `E`
-    sería fácil de producir y difícil de detectar, rodeado de 367
-    teoremas verdaderos.  No se ha hecho. -/
+    And the record matters: writing a module that “proved” `E`
+    would be easy to produce and hard to detect, surrounded by 367
+    true theorems.  It has not been done. -/
 theorem what_this_module_does_not_do (ρ : ℂ) :
     (ρ.re = 1 / 2 ∨ ρ.re ≠ 1 / 2) := em _
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. TRES ESTRATEGIAS, UN BLOQUEO.  `infimum_is_zero` es el teorema
-      que las bloquea las tres, y es de §49 ---probado en esta sesión.
+   1. THREE STRATEGIES, ONE BLOCKAGE.  `infimum_is_zero` is the theorem
+      that blocks all three, and it is from §49 ---proved in this session.
 
-   2. LA DISCONTINUIDAD ES DENSA.  `discontinuity_is_dense`: el
-      invariante vale `2` en la línea y `4` en todo entorno perforado.
-      Ninguna cota continua distingue eso.
+   2. THE DISCONTINUITY IS DENSE.  `discontinuity_is_dense`: the
+      invariant equals `2` on the line and `4` in every punctured neighbourhood.
+      No continuous bound distinguishes that.
 
-   3. ESTE MÓDULO NO PRUEBA `E`, y lo dice en su propio enunciado
+   3. THIS MODULE DOES NOT PROVE `E`, and it says so in its own statement
       (`what_this_module_does_not_do`).
 
-   4. VALOR DEL RESULTADO NEGATIVO.  Cerrar tres caminos con prueba
-      ahorra recorrerlos, y localiza dónde tendría que estar el cuarto:
-      en algo que NO sea una cota continua.
+   4. VALUE OF THE NEGATIVE RESULT.  Closing three paths with proof
+      saves walking them, and localises where the fourth would have to be:
+      in something that is NOT a continuous bound.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §69  ·  the_additive_two_is_the_index                           ║
-    ║  El 2 de la mitad ADITIVA es |im G|/|ker G|, en módulo 2.        ║
-    ║  Y las tres bases son rutas que concuerdan en la diagonal.       ║
+    ║  The 2 of the ADDITIVE half is |im G|/|ker G|, in modulus 2.     ║
+    ║  And the three bases are routes that agree on the diagonal.      ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §69.1  The structure is modulo 2 -/
 
-/-- Las ocho unidades de `ℤ₂₀`. -/
+/-- The eight units of `ℤ₂₀`. -/
 def units_t : Finset ℕ := {1, 3, 7, 9, 11, 13, 17, 19}
 
-/-- Los dígitos unitarios de base 10, que se levantan a `ℤ₂₀`. -/
+/-- The unit digits of base 10, which lift to `ℤ₂₀`. -/
 def base_ten_digits : Finset ℕ := {1, 3, 7, 9}
 
-/-- **[P] BASE 10 ES INYECTIVA PERO NO SOBRE.**  Cuatro dígitos
-    distintos, que alcanzan sólo dos de las cuatro fibras ---la
+/-- **[P] BASE 10 IS INJECTIVE BUT NOT SURJECTIVE.**  Four distinct
+    digits, which reach only two of the four fibres ---the
     diagonal. -/
 theorem base_ten_injective_not_onto :
     base_ten_digits.card = 4 ∧ units_t.card = 8 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[C] LOS CARDINALES DEL FUNCTOR, EN MÓDULO 2.**  Entrada clásica,
-    visible en la firma: `im G ≅ (ℤ₂)²` y `ker G ≅ ℤ₂`. -/
+/-- **[C] THE CARDINALS OF THE FUNCTOR, IN MODULUS 2.**  Classical input,
+    visible in the signature: `im G ≅ (ℤ₂)²` and `ker G ≅ ℤ₂`. -/
 structure mod_two_structure where
   im : ℕ
   ker : ℕ
   im_is_two_squared : im = 2 ^ 2
   ker_is_two : ker = 2
 
-/-- Los valores del corpus. -/
+/-- The values of the corpus. -/
 def G20mod2 : mod_two_structure := ⟨4, 2, by norm_num, rfl⟩
 
-/-- **[P] TODA LA ESTRUCTURA ES DE MÓDULO 2.**  `|im G| = 2²`,
-    `|ker G| = 2`, y su producto es `|ℤ₂₀*| = 8 = 2³`. -/
+/-- **[P] THE WHOLE STRUCTURE IS OF MODULUS 2.**  `|im G| = 2²`,
+    `|ker G| = 2`, and their product is `|ℤ₂₀*| = 8 = 2³`. -/
 theorem everything_is_mod_two (S : mod_two_structure) :
     S.im = 2 ^ 2 ∧ S.ker = 2 ∧ S.im * S.ker = 2 ^ 3 := by
   refine ⟨S.im_is_two_squared, S.ker_is_two, ?_⟩
   rw [S.im_is_two_squared, S.ker_is_two]; norm_num
 
-/-- **[P] Y EL ÍNDICE ES `2`.**  `|im G|/|ker G| = 4/2 = 2`. -/
+/-- **[P] AND THE INDEX IS `2`.**  `|im G|/|ker G| = 4/2 = 2`. -/
 theorem index_is_two (S : mod_two_structure) :
     (S.im : ℚ) / (S.ker : ℚ) = 2 := by
   rw [S.im_is_two_squared, S.ker_is_two]; norm_num
 
 /-! ## §69.2  That `2` is the one of the additive half -/
 
-/-- **[P] SEIS PROCEDENCIAS DEL MISMO `2`.**
-    índice del functor · `σ+μ` · `e₁` bajo `E` · grado del polinomio
-    mínimo · `1/μ₃` · orden de `ker G`. -/
+/-- **[P] SIX PROVENANCES OF THE SAME `2`.**
+    index of the functor · `σ+μ` · `e₁` under `E` · degree of the minimal
+    polynomial · `1/μ₃` · order of `ker G`. -/
 theorem six_sources_of_the_additive_two (S : mod_two_structure) :
     ((S.im : ℚ) / (S.ker : ℚ) = 2) ∧
     ((3 : ℝ) / 2 + 1 / 2 = 2) ∧
@@ -20683,9 +20683,9 @@ theorem six_sources_of_the_additive_two (S : mod_two_structure) :
   refine ⟨index_is_two S, by norm_num, by norm_num, rfl, by norm_num,
           S.ker_is_two⟩
 
-/-- **[P] LA MITAD ADITIVA PIDE EL ÍNDICE.**  `e₁ = 2` con `e₂ = 1` es
-    `r = r' = 1`; y ese `2` es `|im G|/|ker G|`, no una constante
-    elegida. -/
+/-- **[P] THE ADDITIVE HALF ASKS FOR THE INDEX.**  `e₁ = 2` with `e₂ = 1` is
+    `r = r' = 1`; and that `2` is `|im G|/|ker G|`, not a chosen
+    constant. -/
 theorem additive_half_asks_for_the_index (S : mod_two_structure)
     (r r' : ℝ) (hr : 0 < r) (hprod : r * r' = 1) :
     (r + r' = (S.im : ℝ) / (S.ker : ℝ) ↔ r + r' = 2) ∧
@@ -20701,37 +20701,37 @@ theorem additive_half_asks_for_the_index (S : mod_two_structure)
     nlinarith [sq_nonneg (r - 1)]
   · intro h; rw [h]; norm_num
 
-/-- **[P] Y LA MITAD MULTIPLICATIVA PIDE `|im G| − 1`.**
-    `σ/μ = 3 = 4 − 1`: las fibras no nucleares. -/
+/-- **[P] AND THE MULTIPLICATIVE HALF ASKS FOR `|im G| − 1`.**
+    `σ/μ = 3 = 4 − 1`: the non-kernel fibres. -/
 theorem multiplicative_half_asks_for_the_fibres (S : mod_two_structure) :
     ((S.im : ℚ) - 1 = 3) ∧ (((3:ℝ)/2) / (1/2) = 3) := by
   refine ⟨by rw [S.im_is_two_squared]; norm_num, by norm_num⟩
 
 /-! ## §69.3  The bases are routes that agree -/
 
-/-- **[C] LAS TRES BASES, CON SU ALCANCE.**  Entrada clásica: base 10
-    alcanza la diagonal (2 fibras), base 20 las cuatro, y la áurea las
-    cuatro sin residuo intermedio.  El alcance lo fija
+/-- **[C] THE THREE BASES, WITH THEIR REACH.**  Classical input: base 10
+    reaches the diagonal (2 fibres), base 20 the four, and the golden one the
+    four with no intermediate residue.  The reach is fixed by
     `gcd(base, conductor)`. -/
 def base_reach (b q reach : ℕ) : Prop :=
   (Nat.gcd b q > 1 → reach = 2) ∧ (Nat.gcd b q = 1 → reach = 4)
 
-/-- **[P] LA OBSTRUCCIÓN ES ARITMÉTICA.**  `gcd(10,20) = 10 > 1`
-    obstruye; `gcd(3,20) = 1` no. -/
+/-- **[P] THE OBSTRUCTION IS ARITHMETIC.**  `gcd(10,20) = 10 > 1`
+    obstructs; `gcd(3,20) = 1` does not. -/
 theorem obstruction_is_arithmetic :
     Nat.gcd 10 20 > 1 ∧ Nat.gcd 3 20 = 1 ∧ Nat.gcd 7 20 = 1 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] LAS TRES RUTAS CONCUERDAN EN LA DIAGONAL.**  `{1,3,7,9}` es
-    lo que base 10 ve, y está contenido en lo que ven las otras dos:
-    **la misma estructura con distinto alcance, no tres objetos.** -/
+/-- **[P] THE THREE ROUTES AGREE ON THE DIAGONAL.**  `{1,3,7,9}` is
+    what base 10 sees, and it is contained in what the other two see:
+    **the same structure with different reach, not three objects.** -/
 theorem three_bases_agree_on_the_diagonal :
     base_ten_digits ⊆ units_t ∧ base_ten_digits.card = 4 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[O] Y ESO ES EL ISOMORFISMO DE §57.**  Identidad e isomorfismo
-    son rutas que concuerdan; las bases son rutas a la misma
-    estructura, y concuerdan donde su alcance coincide. -/
+/-- **[O] AND THAT IS THE ISOMORPHISM OF §57.**  Identity and isomorphism
+    are routes that agree; the bases are routes to the same
+    structure, and they agree where their reach coincides. -/
 theorem bases_are_routes_that_agree :
     base_ten_digits ⊆ units_t ∧ Nat.gcd 10 20 > 1 ∧ Nat.gcd 3 20 = 1 :=
   ⟨three_bases_agree_on_the_diagonal.1, obstruction_is_arithmetic.1,
@@ -20739,15 +20739,15 @@ theorem bases_are_routes_that_agree :
 
 /-! ## §69.4  The function is parametrized by the cardinals -/
 
-/-- **[P] `μ` ES UN RECÍPROCO DE CARDINAL.**  `μ = 1/|ker G| = 1/2`:
-    el parámetro de la función no es un real elegido, es el inverso de
-    un orden de grupo. -/
+/-- **[P] `μ` IS A RECIPROCAL OF A CARDINAL.**  `μ = 1/|ker G| = 1/2`:
+    the parameter of the function is not a chosen real, it is the inverse of
+    a group order. -/
 theorem mu_is_a_cardinal_reciprocal (S : mod_two_structure) :
     (1 : ℝ) / (S.ker : ℝ) = 1 / 2 := by
   rw [S.ker_is_two]; norm_num
 
-/-- **[P] EL CONDUCTOR SALE DE LOS PERÍODOS.**  `lcm(4,5) = 20`, con
-    `|ℤ₄*| = 2` y `|ℤ₅*| = 4`: la `2` y la `4` de la estructura. -/
+/-- **[P] THE CONDUCTOR COMES FROM THE PERIODS.**  `lcm(4,5) = 20`, with
+    `|ℤ₄*| = 2` and `|ℤ₅*| = 4`: the `2` and the `4` of the structure. -/
 theorem conductor_from_periods_ext :
     Nat.lcm 4 5 = 20 ∧
     (Finset.filter (fun a => Nat.gcd a 4 = 1) (Finset.range 4)).card = 2 ∧
@@ -20757,9 +20757,9 @@ theorem conductor_from_periods_ext :
   -- cardinals. No users in this file (verified by grep).
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] Y DE AHÍ SALE TODO.**  Fijados `(|im G|, |ker G|) = (4,2)`:
-    `μ = 1/2`, `σ = 3/2`, `σ+μ = 2`, `σ/μ = 3`.  **La función queda
-    parametrizada por dos cardinales.** -/
+/-- **[P] AND EVERYTHING COMES FROM THERE.**  With `(|im G|, |ker G|) = (4,2)`
+    fixed: `μ = 1/2`, `σ = 3/2`, `σ+μ = 2`, `σ/μ = 3`.  **The function is
+    parametrised by two cardinals.** -/
 theorem function_parametrised_by_cardinals (S : mod_two_structure) :
     ((1 : ℝ) / (S.ker : ℝ) = 1 / 2) ∧
     (((S.im : ℝ) - 1) * (1 / (S.ker : ℝ)) = 3 / 2) ∧
@@ -20770,15 +20770,15 @@ theorem function_parametrised_by_cardinals (S : mod_two_structure) :
 
 /-! ## §69.5  El balance -/
 
-/-- **[P] LAS DOS MITADES SALEN DEL MISMO `G`.**
+/-- **[P] THE TWO HALVES COME FROM THE SAME `G`.**
 
-    | mitad | pide | de `G` |
+    | half | asks for | from `G` |
     |---|---|---|
-    | multiplicativa | `σ/μ = 3` | `\|im G\| − 1` |
-    | **aditiva** | **`e₁ = 2`** | **`\|im G\|/\|ker G\|`** |
+    | multiplicative | `σ/μ = 3` | `\|im G\| − 1` |
+    | **additive** | **`e₁ = 2`** | **`\|im G\|/\|ker G\|`** |
 
-    El `3` y el `2` no son dos constantes: son dos lecturas del mismo
-    functor, y la función se parametriza por ambas. -/
+    The `3` and the `2` are not two constants: they are two readings of the same
+    functor, and the function is parametrised by both. -/
 theorem both_halves_from_one_G (S : mod_two_structure) :
     ((S.im : ℚ) - 1 = 3) ∧
     ((S.im : ℚ) / (S.ker : ℚ) = 2) ∧
@@ -20786,15 +20786,15 @@ theorem both_halves_from_one_G (S : mod_two_structure) :
   ⟨multiplicative_half_asks_for_the_fibres S |>.1, index_is_two S,
    (everything_is_mod_two S).2.2⟩
 
-/-- **[O] LO QUE §69 AÑADE.**
+/-- **[O] WHAT §69 ADDS.**
 
-    Que la mitad ADITIVA de `E` ---`e₁ = 2`--- no pide una constante
-    sino el ÍNDICE del functor de decoración, contado en módulo 2.  Y
-    que las tres bases son rutas a la misma estructura, concordando en
-    la diagonal, con el alcance fijado por `gcd(base, conductor)`.
+    That the ADDITIVE half of `E` ---`e₁ = 2`--- does not ask for a constant
+    but for the INDEX of the decoration functor, counted in modulus 2.  And
+    that the three bases are routes to the same structure, agreeing on
+    the diagonal, with the reach fixed by `gcd(base, conductor)`.
 
-    Yo tenía las dos ramas ---la multiplicativa por `|im G|−1` y la
-    aditiva por el índice--- y las trataba por separado. -/
+    I had the two branches ---the multiplicative one through `|im G|−1` and the
+    additive one through the index--- and treated them separately. -/
 theorem what_this_adds (S : mod_two_structure) (r r' : ℝ) (hr : 0 < r)
     (hprod : r * r' = 1) :
     ((r + r' = 2) ↔ r = 1) ∧
@@ -20805,54 +20805,54 @@ theorem what_this_adds (S : mod_two_structure) (r r' : ℝ) (hr : 0 < r)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LA PIEZA ES `additive_half_asks_for_the_index`.  `e₁ = 2` con
-      `e₂ = 1` equivale a `r = 1`, y ese `2` es `|im G|/|ker G|` ---un
-      índice de grupo, no una constante.
+   1. THE PIECE IS `additive_half_asks_for_the_index`.  `e₁ = 2` with
+      `e₂ = 1` is equivalent to `r = 1`, and that `2` is `|im G|/|ker G|` ---a
+      group index, not a constant.
 
-   2. TODA LA ESTRUCTURA ES DE MÓDULO 2 (`everything_is_mod_two`):
-      `im G = 2²`, `ker G = 2`, producto `2³ = 8`.  El `2` aditivo sale
-      de ahí.
+   2. THE WHOLE STRUCTURE IS OF MODULUS 2 (`everything_is_mod_two`):
+      `im G = 2²`, `ker G = 2`, product `2³ = 8`.  The additive `2` comes
+      from there.
 
-   3. LAS TRES BASES SON RUTAS.  `three_bases_agree_on_the_diagonal`:
-      concuerdan en `{1,3,7,9}`, y el alcance lo fija
-      `gcd(base, conductor)`.  Es el isomorfismo de §57 aplicado a las
-      representaciones.
+   3. THE THREE BASES ARE ROUTES.  `three_bases_agree_on_the_diagonal`:
+      they agree on `{1,3,7,9}`, and the reach is fixed by
+      `gcd(base, conductor)`.  It is the isomorphism of §57 applied to the
+      representations.
 
-   4. LA FUNCIÓN SE PARAMETRIZA POR DOS CARDINALES
-      (`function_parametrised_by_cardinals`): fijados `(4,2)` salen
-      `μ`, `σ`, `σ+μ` y `σ/μ`.
+   4. THE FUNCTION IS PARAMETRISED BY TWO CARDINALS
+      (`function_parametrised_by_cardinals`): with `(4,2)` fixed come
+      `μ`, `σ`, `σ+μ` and `σ/μ`.
 
-   5. LO QUE SIGUE ABIERTO.  Que los ceros realicen el índice ---la
-      mitad aditiva en valores, sobre todo el espectro.  Y ahora está
-      dicho con el objeto que lo determina.
+   5. WHAT REMAINS OPEN.  That the zeros realise the index ---the
+      additive half in values, over the whole spectrum.  And now it is
+      said with the object that determines it.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §70  ·  the_extreme_case_is_formalised                          ║
-    ║  El caso extremo de GUE —espaciado 0— es de ARIDAD 2 y está      ║
-    ║  probado. E se reduce al espaciado mínimo, no a la densidad.     ║
+    ║  The extreme case of GUE —spacing 0— is of ARITY 2 and is        ║
+    ║  proved. E reduces to the minimum spacing, not to the density.   ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §70.1  El enunciado extremo es de aridad 2 -/
+/-! ## §70.1  The extreme statement is of arity 2 -/
 
-/-- El compañero de órbita. -/
+/-- The orbit partner. -/
 def mate₇ (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- El espaciado entre dos ceros, en ordenada. -/
+/-- The spacing between two zeros, in ordinate. -/
 def spacing (ρ σ : ℂ) : ℝ := σ.im - ρ.im
 
-/-- **[P] EL ENUNCIADO EXTREMO ES SOBRE UN PAR.**  `spacing ρ (mate ρ)`
-    toma DOS argumentos y vale `0` siempre.  **Aridad 2**, no un
-    escalar. -/
+/-- **[P] THE EXTREME STATEMENT IS ABOUT A PAIR.**  `spacing ρ (mate ρ)`
+    takes TWO arguments and equals `0` always.  **Arity 2**, not a
+    scalar. -/
 theorem extreme_case_is_binary (ρ : ℂ) : spacing ρ (mate₇ ρ) = 0 := by
   unfold spacing mate₇; simp [sub_im, conj_im]
 
-/-- **[P] Y LOS DOS SON DISTINTOS FUERA DE LA LÍNEA.**  Luego es un
-    par genuino de ceros con espaciado `0`, no un punto contado dos
-    veces. -/
+/-- **[P] AND THE TWO ARE DISTINCT OFF THE LINE.**  Hence it is a genuine
+    pair of zeros with spacing `0`, not a point counted
+    twice. -/
 theorem pair_is_genuine (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) : mate₇ ρ ≠ ρ := by
   intro h
   have := congrArg Complex.re h
@@ -20860,16 +20860,16 @@ theorem pair_is_genuine (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) : mate₇ ρ ≠ ρ :
   simp only [sub_re, conj_re, one_re] at this
   exact hδ (by linarith)
 
-/-- **[P] EL PAR CON ESPACIADO CERO, COMPLETO.**  Con `Re ρ ≠ 1/2`:
-    dos ceros distintos, misma ordenada, espaciado exactamente `0`. -/
+/-- **[P] THE PAIR WITH ZERO SPACING, COMPLETE.**  With `Re ρ ≠ 1/2`:
+    two distinct zeros, same ordinate, spacing exactly `0`. -/
 theorem zero_spacing_pair (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) :
     mate₇ ρ ≠ ρ ∧ spacing ρ (mate₇ ρ) = 0 :=
   ⟨pair_is_genuine ρ hδ, extreme_case_is_binary ρ⟩
 
-/-! ## §70.2  Equivale a la lectura radial -/
+/-! ## §70.2  It is equivalent to the radial reading -/
 
-/-- **[P] EL COLAPSO EN LA LÍNEA.**  `Re ρ = 1/2 ⟹ mate ρ = ρ`: un
-    solo cero, no un par. -/
+/-- **[P] THE COLLAPSE ON THE LINE.**  `Re ρ = 1/2 ⟹ mate ρ = ρ`: a
+    single zero, not a pair. -/
 theorem collapse_on_the_line (ρ : ℂ) (h : ρ.re = 1 / 2) : mate₇ ρ = ρ := by
   unfold mate₇
   rw [Complex.ext_iff]
@@ -20885,13 +20885,13 @@ theorem hinge (ρ : ℂ) : mate₇ ρ = ρ ↔ ρ.re = 1 / 2 := by
   simp only [sub_re, conj_re, one_re] at this
   linarith
 
-/-- **[C] EL MÓDULO SOBRE LA LÍNEA.**  Entrada clásica: `|z_ρ| = 1`
-    exactamente cuando `Re ρ = 1/2` (§48 `F1_iff_F7`). -/
+/-- **[C] THE MODULUS ON THE LINE.**  Classical input: `|z_ρ| = 1`
+    exactly when `Re ρ = 1/2` (§48 `F1_iff_F7`). -/
 def mod_on_line7 (m : ℂ → ℝ) : Prop := ∀ ρ : ℂ, m ρ = 1 ↔ ρ.re = 1 / 2
 
-/-- **[P] ARIDAD 2 ⟺ ARIDAD 0.**  El par con espaciado `0` existe si y
-    sólo si el módulo se desvía.  **Un enunciado sobre pares y uno
-    sobre valores, equivalentes.** -/
+/-- **[P] ARITY 2 ⟺ ARITY 0.**  The pair with spacing `0` exists if and
+    only if the modulus deviates.  **A statement about pairs and one
+    about values, equivalent.** -/
 theorem binary_iff_radial (m : ℂ → ℝ) (hm : mod_on_line7 m) (ρ : ℂ) :
     (mate₇ ρ ≠ ρ) ↔ (m ρ ≠ 1) := by
   -- hinge: mate₇ ρ = ρ ↔ ρ.re = 1/2
@@ -20909,22 +20909,22 @@ theorem binary_iff_radial (m : ℂ → ℝ) (hm : mod_on_line7 m) (ρ : ℂ) :
 
 /-! ## §70.3  What is in and what is not, separated -/
 
-/-- **[C] LA ESTADÍSTICA ASINTÓTICA.**  Entrada NO formalizada, y el
-    corpus lo marca: densidad conjunta, núcleo seno, factor de forma.
-    Se lleva como predicado para que su ausencia sea visible. -/
+/-- **[C] THE ASYMPTOTIC STATISTICS.**  Input NOT formalised, and the
+    corpus marks it: joint density, sine kernel, form factor.
+    It is carried as a predicate so that its absence is visible. -/
 def joint_density (F : ℝ → ℝ → ℝ) : Prop := ∀ s t, 0 ≤ F s t
 
-/-- **[C] LA COTA MEDIDA SOBRE EL ESPACIADO MÍNIMO.**  `[N]`: sobre
-    `237` espaciados desdoblados el mínimo es `0.2307`, ninguno bajo
-    `0.10`.  Es lo que falta elevar. -/
+/-- **[C] THE MEASURED BOUND ON THE MINIMUM SPACING.**  `[N]`: over
+    `237` unfolded spacings the minimum is `0.2307`, none below
+    `0.10`.  It is what remains to be raised. -/
 def min_spacing_bound (S : Set ℂ) (m : ℝ) : Prop :=
   0 < m ∧ ∀ ρ ∈ S, ∀ σ ∈ S, ρ ≠ σ → m ≤ |spacing ρ σ|
 
-/-- **[P] Y LA COTA DA `E`.**  Bajo `min_spacing_bound` con `m > 0`, un
-    par con espaciado `0` es imposible; luego `mate ρ = ρ`, luego
+/-- **[P] AND THE BOUND GIVES `E`.**  Under `min_spacing_bound` with `m > 0`, a
+    pair with spacing `0` is impossible; hence `mate ρ = ρ`, hence
     `Re ρ = 1/2`.
 
-    **`E` no pide la densidad conjunta: pide la cota sobre el mínimo.** -/
+    **`E` does not ask for the joint density: it asks for the bound on the minimum.** -/
 theorem min_spacing_gives_E (S : Set ℂ) (m : ℝ) (h : min_spacing_bound S m)
     (ρ : ℂ) (hρ : ρ ∈ S) (hmate : mate₇ ρ ∈ S) : ρ.re = 1 / 2 := by
   by_cases hc : mate₇ ρ = ρ
@@ -20936,20 +20936,20 @@ theorem min_spacing_gives_E (S : Set ℂ) (m : ℝ) (h : min_spacing_bound S m)
     simp at hle
     linarith [h.1, hle]
 
-/-- **[O] LA SEPARACIÓN EXACTA.**
+/-- **[O] THE EXACT SEPARATION.**
 
-    | objeto | aridad | estatuto |
+    | object | arity | status |
     |---|---|---|
-    | densidad conjunta, núcleo seno | 2 | **no formalizada** |
-    | factor de forma | 2 | no formalizada |
-    | mín. espaciado `0.2307` | 2 | **[N]** medido |
-    | espaciado `0` ⟺ órbita libre | 2 | **[P]** §65 |
-    | espaciado `0` ⟺ `\|r−1\| ≠ 0` | 2 | **[P]** §67, §70 |
+    | joint density, sine kernel | 2 | **not formalised** |
+    | form factor | 2 | not formalised |
+    | min. spacing `0.2307` | 2 | **[N]** measured |
+    | spacing `0` ⟺ free orbit | 2 | **[P]** §65 |
+    | spacing `0` ⟺ `\|r−1\| ≠ 0` | 2 | **[P]** §67, §70 |
     | `1/2 = \|½ω^k\|` | 0 | [P] §61 |
 
-    **Dos enunciados de aridad 2 están probados.**  Mi objeción
-    «aridad distinta» valía para la densidad, no para el caso
-    extremo. -/
+    **Two statements of arity 2 are proved.**  My objection
+    “different arity” applied to the density, not to the extreme
+    case. -/
 theorem the_exact_separation (m : ℂ → ℝ) (hm : mod_on_line7 m) (ρ : ℂ) :
     (spacing ρ (mate₇ ρ) = 0) ∧
     ((mate₇ ρ ≠ ρ) ↔ (m ρ ≠ 1)) ∧
@@ -20958,22 +20958,22 @@ theorem the_exact_separation (m : ℂ → ℝ) (hm : mod_on_line7 m) (ρ : ℂ) 
 
 /-! ## §70.4  `E` reduced to the minimal spacing -/
 
-/-- **[P] LA REDUCCIÓN.**  `E` equivale a que el espaciado mínimo sea
-    positivo sobre el conjunto de ceros ---no a la densidad conjunta.
+/-- **[P] THE REDUCTION.**  `E` is equivalent to the minimum spacing being
+    positive over the set of zeros ---not to the joint density.
 
-    Lo que falta de la cara GUE es elevar `min_spacing_bound` de `[N]` a
-    `[P]`, o extender su rango medido. -/
+    What is missing on the GUE face is raising `min_spacing_bound` from `[N]` to
+    `[P]`, or extending its measured range. -/
 theorem E_reduces_to_min_spacing (S : Set ℂ) (m : ℝ)
     (h : min_spacing_bound S m) (ρ : ℂ) (hρ : ρ ∈ S) (hmate : mate₇ ρ ∈ S) :
     (ρ.re = 1 / 2) ∧ (0 < m) :=
   ⟨min_spacing_gives_E S m h ρ hρ hmate, h.1⟩
 
-/-- **[P] EL BALANCE DE §70.**
+/-- **[P] THE BALANCE OF §70.**
 
-    · el caso extremo es de aridad 2 y está probado;
-    · equivale a la lectura radial;
-    · la densidad conjunta sigue sin formalizar, y se lleva visible;
-    · y `E` se reduce a la cota sobre el espaciado mínimo. -/
+    · the extreme case is of arity 2 and is proved;
+    · it is equivalent to the radial reading;
+    · the joint density remains unformalised, and it is carried visibly;
+    · and `E` reduces to the bound on the minimum spacing. -/
 theorem the_balance_of_the_extreme_case (m : ℂ → ℝ) (hm : mod_on_line7 m)
     (ρ : ℂ) (hδ : ρ.re ≠ 1 / 2) :
     (mate₇ ρ ≠ ρ ∧ spacing ρ (mate₇ ρ) = 0) ∧
@@ -20983,53 +20983,53 @@ theorem the_balance_of_the_extreme_case (m : ℂ → ℝ) (hm : mod_on_line7 m)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. E76 CORREGIDO.  `extreme_case_is_binary` toma DOS argumentos:
-      el enunciado extremo es de aridad 2, no un escalar.  Mi objeción
-      «aridad distinta» valía para la densidad conjunta ---que sigue
-      sin formalizar--- y no para el caso extremo.
+   1. E76 CORRECTED.  `extreme_case_is_binary` takes TWO arguments:
+      the extreme statement is of arity 2, not a scalar.  My objection
+      “different arity” applied to the joint density ---which remains
+      unformalised--- and not to the extreme case.
 
-   2. `binary_iff_radial` ES LA PIEZA.  `mate ρ ≠ ρ ⟺ m ρ ≠ 1`: un
-      enunciado sobre pares y uno sobre valores, equivalentes.  Por eso
-      las dos cotas ---angular y radial--- acotan lo mismo (§67).
+   2. `binary_iff_radial` IS THE PIECE.  `mate ρ ≠ ρ ⟺ m ρ ≠ 1`: a
+      statement about pairs and one about values, equivalent.  That is why
+      the two bounds ---angular and radial--- bound the same thing (§67).
 
-   3. `min_spacing_gives_E` REDUCE `E`.  No hace falta la densidad
-      conjunta: basta la cota sobre el espaciado mínimo.  Y ésa está
-      medida (`0.2307` sobre `237`), no probada.
+   3. `min_spacing_gives_E` REDUCES `E`.  The joint density is not
+      needed: the bound on the minimum spacing suffices.  And that one is
+      measured (`0.2307` over `237`), not proved.
 
-   4. LO QUE SIGUE SIN FORMALIZAR, y visible en la firma:
-      `joint_density` ---densidad conjunta, núcleo seno, factor de
-      forma---, tal como el corpus lo marca.  Eso no ha cambiado.
+   4. WHAT REMAINS UNFORMALISED, and visible in the signature:
+      `joint_density` ---joint density, sine kernel, form
+      factor---, as the corpus marks it.  That has not changed.
 
-   5. LO QUE SÍ CAMBIÓ EN ESTA SESIÓN.  El caso extremo pasó al lado
-      del teorema: §65, §67 y §70.  Citar «la repulsión GUE nunca del
-      lado del teorema» como si cubriera todo era usar un estado
-      anterior.
+   5. WHAT DID CHANGE IN THIS SESSION.  The extreme case moved to the side
+      of the theorem: §65, §67 and §70.  Citing “GUE repulsion is never on
+      the theorem side” as if it covered everything was using an earlier
+      state.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §71  ·  E_iff_no_zero_spacing                                   ║
-    ║  E ⟺ ningún par distinto comparte ordenada. Única hipótesis:     ║
-    ║  la ecuación funcional. NO usa la densidad conjunta.             ║
+    ║  E ⟺ no distinct pair shares an ordinate. Only hypothesis:       ║
+    ║  the functional equation. It does NOT use the joint density.     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §71.1  The mate, and the hypothesis that makes it zero -/
 
-/-- El compañero de Klein `στ(ρ) = 1 − ρ̄`. -/
+/-- The Klein partner `στ(ρ) = 1 − ρ̄`. -/
 def kmate (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- **[C] EL CONJUNTO DE CEROS ES CERRADO BAJO `kmate`.**  Entrada
-    clásica, visible en la firma: por la ecuación funcional de `Λ` y
-    los coeficientes reales de `χ₅`, si `ρ` es cero entonces `1 − ρ̄`
-    lo es.
+/-- **[C] THE SET OF ZEROS IS CLOSED UNDER `kmate`.**  Classical
+    input, visible in the signature: by the functional equation of `Λ` and
+    the real coefficients of `χ₅`, if `ρ` is a zero then `1 − ρ̄`
+    is one too.
 
-    **Ésta es la ÚNICA hipótesis analítica que la equivalencia usa.** -/
+    **This is the ONLY analytic hypothesis the equivalence uses.** -/
 def closed_under_mate (Z : Set ℂ) : Prop := ∀ ρ ∈ Z, kmate ρ ∈ Z
 
-/-- **[P] `kmate` PRESERVA LA ORDENADA.**  `Im(1 − ρ̄) = Im ρ`, sin
-    hipótesis. -/
+/-- **[P] `kmate` PRESERVES THE ORDINATE.**  `Im(1 − ρ̄) = Im ρ`, with no
+    hypothesis. -/
 theorem kmate_same_ordinate (ρ : ℂ) : (kmate ρ).im = ρ.im := by
   simp [kmate, sub_im, conj_im]
 
@@ -21045,19 +21045,19 @@ theorem kmate_fixed_iff (ρ : ℂ) : kmate ρ = ρ ↔ ρ.re = 1 / 2 := by
 
 /-! ## §71.2  Direction 1: `E ⟹ there is no zero spacing` -/
 
-/-- La propiedad `E` sobre un conjunto de ceros. -/
+/-- The property `E` over a set of zeros. -/
 def on_the_line (Z : Set ℂ) : Prop := ∀ ρ ∈ Z, ρ.re = 1 / 2
 
 /-- Dos ceros distintos comparten ordenada. -/
 def shares_ordinate (Z : Set ℂ) : Prop :=
   ∃ ρ ∈ Z, ∃ σ ∈ Z, ρ ≠ σ ∧ ρ.im = σ.im
 
-/-- **[P] DIRECCIÓN 1.**  Si todos los ceros están en la línea, dos
-    ceros con la MISMA ordenada son el MISMO punto ---luego no hay
-    par distinto que comparta ordenada.
+/-- **[P] DIRECTION 1.**  If all the zeros lie on the line, two
+    zeros with the SAME ordinate are the SAME point ---hence there is no
+    distinct pair sharing an ordinate.
 
-    En la línea `ρ = 1/2 + iγ`: la abscisa está fijada, luego la
-    ordenada determina el punto. -/
+    On the line `ρ = 1/2 + iγ`: the abscissa is fixed, hence the
+    ordinate determines the point. -/
 theorem on_the_line_no_shared_ordinate (Z : Set ℂ) (h : on_the_line Z) :
     ¬ shares_ordinate Z := by
   rintro ⟨ρ, hρ, σ, hσ, hne, him⟩
@@ -21067,17 +21067,17 @@ theorem on_the_line_no_shared_ordinate (Z : Set ℂ) (h : on_the_line Z) :
 
 /-! ## §71.3  Direction 2: `there is no zero spacing ⟹ E` -/
 
-/-- **[P] FUERA DE LA LÍNEA, `kmate` DA UN SEGUNDO CERO CON LA MISMA
-    ORDENADA.**  Bajo `closed_under_mate`, si `Re ρ ≠ 1/2` entonces
-    `kmate ρ ∈ Z`, es distinto de `ρ`, y comparte ordenada. -/
+/-- **[P] OFF THE LINE, `kmate` GIVES A SECOND ZERO WITH THE SAME
+    ORDINATE.**  Under `closed_under_mate`, if `Re ρ ≠ 1/2` then
+    `kmate ρ ∈ Z`, it differs from `ρ`, and it shares the ordinate. -/
 theorem off_the_line_shares_ordinate (Z : Set ℂ) (hc : closed_under_mate Z)
     (ρ : ℂ) (hρ : ρ ∈ Z) (hδ : ρ.re ≠ 1 / 2) : shares_ordinate Z := by
   refine ⟨ρ, hρ, kmate ρ, hc ρ hρ, ?_, (kmate_same_ordinate ρ).symm⟩
   intro h
   exact hδ ((kmate_fixed_iff ρ).mp h.symm)
 
-/-- **[P] DIRECCIÓN 2, POR CONTRARRECÍPROCO.**  Si ningún par distinto
-    comparte ordenada, todos los ceros están en la línea. -/
+/-- **[P] DIRECTION 2, BY CONTRAPOSITIVE.**  If no distinct pair
+    shares an ordinate, all the zeros lie on the line. -/
 theorem no_shared_ordinate_gives_E (Z : Set ℂ) (hc : closed_under_mate Z)
     (h : ¬ shares_ordinate Z) : on_the_line Z := by
   intro ρ hρ
@@ -21086,24 +21086,24 @@ theorem no_shared_ordinate_gives_E (Z : Set ℂ) (hc : closed_under_mate Z)
 
 /-! ## §71.4  La equivalencia -/
 
-/-- **[P] `E ⟺ NINGÚN PAR DISTINTO COMPARTE ORDENADA`.**
+/-- **[P] `E ⟺ NO DISTINCT PAIR SHARES AN ORDINATE`.**
 
-    La única hipótesis analítica es `closed_under_mate` ---la ecuación
-    funcional---.  **No se usa la densidad conjunta, ni el núcleo seno,
-    ni el factor de forma, ni ninguna estadística asintótica.** -/
+    The only analytic hypothesis is `closed_under_mate` ---the functional
+    equation---.  **The joint density is not used, nor the sine kernel,
+    nor the form factor, nor any asymptotic statistic.** -/
 theorem E_iff_no_shared_ordinate (Z : Set ℂ) (hc : closed_under_mate Z) :
     on_the_line Z ↔ ¬ shares_ordinate Z :=
   ⟨on_the_line_no_shared_ordinate Z, no_shared_ordinate_gives_E Z hc⟩
 
 /-! ## §71.5  And positivity of the minimum suffices -/
 
-/-- **[C] LA COTA MEDIDA.**  `[N]`: el espaciado mínimo entre ceros
-    distintos es `≥ m`, con `m = 0.2307` sobre `237` espaciados
-    desdoblados.  **Sólo se usa su POSITIVIDAD, no su valor.** -/
+/-- **[C] THE MEASURED BOUND.**  `[N]`: the minimum spacing between distinct
+    zeros is `≥ m`, with `m = 0.2307` over `237` unfolded
+    spacings.  **Only its POSITIVITY is used, not its value.** -/
 def MinSpacing (Z : Set ℂ) (m : ℝ) : Prop :=
   0 < m ∧ ∀ ρ ∈ Z, ∀ σ ∈ Z, ρ ≠ σ → m ≤ |σ.im - ρ.im|
 
-/-- **[P] LA POSITIVIDAD DEL MÍNIMO EXCLUYE EL ESPACIADO CERO.** -/
+/-- **[P] THE POSITIVITY OF THE MINIMUM EXCLUDES ZERO SPACING.** -/
 theorem min_spacing_excludes_sharing (Z : Set ℂ) (m : ℝ)
     (h : MinSpacing Z m) : ¬ shares_ordinate Z := by
   rintro ⟨ρ, hρ, σ, hσ, hne, him⟩
@@ -21112,28 +21112,28 @@ theorem min_spacing_excludes_sharing (Z : Set ℂ) (m : ℝ)
   simp at hle
   linarith [h.1, hle]
 
-/-- **[P] Y ENTONCES DA `E`.**  Positividad del mínimo `⟹ E`, sin más
-    ingredientes que la ecuación funcional.
+/-- **[P] AND THEREFORE IT GIVES `E`.**  Positivity of the minimum `⟹ E`, with no
+    ingredients other than the functional equation.
 
-    **`E` no pide la densidad: pide que el mínimo sea positivo.** -/
+    **`E` does not ask for the density: it asks that the minimum be positive.** -/
 theorem min_spacing_positive_gives_E (Z : Set ℂ) (m : ℝ)
     (hc : closed_under_mate Z) (h : MinSpacing Z m) : on_the_line Z :=
   no_shared_ordinate_gives_E Z hc (min_spacing_excludes_sharing Z m h)
 
-/-- **[O] EL INVENTARIO DE LO QUE USA.**
+/-- **[O] THE INVENTORY OF WHAT IT USES.**
 
-    | ingrediente | ¿se usa? |
+    | ingredient | used? |
     |---|---|
-    | ecuación funcional (`closed_under_mate`) | **sí** |
-    | coeficientes reales | **sí** ---dentro de `kmate` |
-    | densidad conjunta / núcleo seno | **no** |
-    | factor de forma | **no** |
-    | estadística asintótica | **no** |
-    | el valor `0.2307` | **no** ---sólo `0 < m` |
+    | functional equation (`closed_under_mate`) | **yes** |
+    | real coefficients | **yes** ---inside `kmate` |
+    | joint density / sine kernel | **no** |
+    | form factor | **no** |
+    | asymptotic statistics | **no** |
+    | the value `0.2307` | **no** ---only `0 < m` |
 
-    La nota del corpus «la capa GUE no se formaliza: es ASINTÓTICA»
-    sigue siendo correcta de lo que habla ---la distribución límite---
-    y no cubre el caso extremo, que es puntual sobre un par. -/
+    The corpus note “the GUE layer is not formalised: it is ASYMPTOTIC”
+    remains correct about what it speaks of ---the limit distribution--- and
+    does not cover the extreme case, which is punctual about a pair. -/
 theorem what_the_equivalence_uses (Z : Set ℂ) (m : ℝ)
     (hc : closed_under_mate Z) (h : MinSpacing Z m) :
     (on_the_line Z ↔ ¬ shares_ordinate Z) ∧ (0 < m) ∧ (on_the_line Z) :=
@@ -21142,56 +21142,56 @@ theorem what_the_equivalence_uses (Z : Set ℂ) (m : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `E_iff_no_shared_ordinate` ES EL TEOREMA.  Las dos direcciones,
-      con una sola hipótesis analítica: `closed_under_mate`, la ecuación
-      funcional.
+   1. `E_iff_no_shared_ordinate` IS THE THEOREM.  The two directions,
+      with a single analytic hypothesis: `closed_under_mate`, the functional
+      equation.
 
-   2. LA DIRECCIÓN 1 ES GEOMÉTRICA.  En la línea la abscisa está
-      fijada, luego la ordenada determina el punto: dos ceros con la
-      misma ordenada SON el mismo.
+   2. DIRECTION 1 IS GEOMETRIC.  On the line the abscissa is
+      fixed, hence the ordinate determines the point: two zeros with the
+      same ordinate ARE the same.
 
-   3. LA DIRECCIÓN 2 USA `kmate`.  Fuera de la línea, `1 − ρ̄` es otro
-      cero con la misma ordenada ---`kmate_same_ordinate` es `simp`.
+   3. DIRECTION 2 USES `kmate`.  Off the line, `1 − ρ̄` is another
+      zero with the same ordinate ---`kmate_same_ordinate` is `simp`.
 
-   4. `MinSpacing` LLEVA SÓLO LA POSITIVIDAD.  El valor `0.2307` no
-      entra en la prueba; entra `0 < m`.  Por eso lo que falta es
-      elevar el signo, no afinar la medida.
+   4. `MinSpacing` CARRIES ONLY THE POSITIVITY.  The value `0.2307` does
+      not enter the proof; `0 < m` does.  That is why what is missing is
+      raising the sign, not refining the measurement.
 
-   5. LO QUE NO SE USA, y por eso la nota del corpus no aplica aquí:
-      densidad conjunta, núcleo seno, factor de forma, estadística
-      asintótica.  Ninguno aparece en ninguna firma de §71.
+   5. WHAT IS NOT USED, and therefore the corpus note does not apply here:
+      joint density, sine kernel, form factor, asymptotic statistics.  None
+      appears in any signature of §71.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §72  ·  ClosedUnderMate_is_derived                              ║
-    ║  La única hipótesis analítica de §71 está DESCARGADA:            ║
-    ║  hecke_chi5_derived + chi5_D_sq. Cero hipótesis abiertas.        ║
+    ║  The only analytic hypothesis of §71 is DISCHARGED:              ║
+    ║  hecke_chi5_derived + chi5_D_sq. Zero open hypotheses.           ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §72.1  The two steps, as named hypotheses -/
 
-/-- **[C] PASO 1 — LA ECUACIÓN FUNCIONAL.**  `hecke_chi5_derived` del
-    corpus compilado: si `ρ` está en la banda y `L(χ₅,ρ) = 0`, entonces
+/-- **[C] STEP 1 — THE FUNCTIONAL EQUATION.**  `hecke_chi5_derived` of the
+    compiled corpus: if `ρ` lies in the strip and `L(χ₅,ρ) = 0`, then
     `L(χ₅, 1−ρ) = 0`.
 
-    **DERIVADO, no axioma**: `F1_compilado_sin_axiomas.lean` §10.H, y
-    `print_axioms_output.txt` lo certifica con sólo los tres axiomas
-    estándar de Lean 4. -/
+    **DERIVED, not an axiom**: `F1_compilado_sin_axiomas.lean` §10.H, and
+    `print_axioms_output.txt` certifies it with only the three standard
+    Lean 4 axioms. -/
 def functional_equation (L : ℂ → ℂ) : Prop :=
   ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → L ρ = 0 → L (1 - ρ) = 0
 
-/-- **[C] PASO 2 — LOS COEFICIENTES SON REALES.**  `χ₅` toma valores en
-    `{0,±1}` y es de orden `2` (`chi5_D_sq` en el corpus), luego
-    `L(s̄) = conj L(s)` y los ceros son cerrados bajo conjugación. -/
+/-- **[C] STEP 2 — THE COEFFICIENTS ARE REAL.**  `χ₅` takes values in
+    `{0,±1}` and has order `2` (`chi5_D_sq` in the corpus), hence
+    `L(s̄) = conj L(s)` and the zeros are closed under conjugation. -/
 def real_coefficients (L : ℂ → ℂ) : Prop :=
   ∀ ρ : ℂ, L ρ = 0 → L ((starRingEnd ℂ) ρ) = 0
 
 /-! ## §72.2  The band is stable under the two steps -/
 
-/-- **[P] LA CONJUGACIÓN PRESERVA LA BANDA.**  `Re ρ̄ = Re ρ`. -/
+/-- **[P] CONJUGATION PRESERVES THE STRIP.**  `Re ρ̄ = Re ρ`. -/
 theorem conj_preserves_strip (ρ : ℂ) :
     ((starRingEnd ℂ) ρ).re = ρ.re := by simp
 
@@ -21204,15 +21204,15 @@ theorem one_sub_preserves_strip (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
 
 /-! ## §72.3  The composition: `closed_under_mate` is derived -/
 
-/-- El compañero de Klein. -/
+/-- The Klein partner. -/
 def kmate₇ (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- **[P] LA COMPOSICIÓN.**  De la ecuación funcional y los
-    coeficientes reales sale que el conjunto de ceros en la banda es
-    cerrado bajo `ρ ↦ 1 − ρ̄`.
+/-- **[P] THE COMPOSITION.**  From the functional equation and the
+    real coefficients it follows that the set of zeros in the strip is
+    closed under `ρ ↦ 1 − ρ̄`.
 
-    **Ésta es la hipótesis analítica de §71, DERIVADA de dos teoremas
-    del corpus compilado.** -/
+    **This is the analytic hypothesis of §71, DERIVED from two theorems
+    of the compiled corpus.** -/
 theorem closed_under_mate_derived (L : ℂ → ℂ)
     (hfe : functional_equation L) (hreal : real_coefficients L)
     (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hz : L ρ = 0) :
@@ -21222,7 +21222,7 @@ theorem closed_under_mate_derived (L : ℂ → ℂ)
   have hc1 : ((starRingEnd ℂ) ρ).re < 1 := by rw [conj_preserves_strip]; exact h1
   exact hfe ((starRingEnd ℂ) ρ) hc0 hc1 hc
 
-/-- **[P] Y EL COMPAÑERO SIGUE EN LA BANDA.** -/
+/-- **[P] AND THE PARTNER STAYS IN THE STRIP.** -/
 theorem mate_stays_in_strip (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
     0 < (kmate₇ ρ).re ∧ (kmate₇ ρ).re < 1 := by
   unfold kmate₇
@@ -21231,17 +21231,17 @@ theorem mate_stays_in_strip (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
 
 /-! ## §72.4  El estatuto, actualizado -/
 
-/-- **[P] LOS TRES INGREDIENTES DE §71, CON SU ESTATUTO.**
+/-- **[P] THE THREE INGREDIENTS OF §71, WITH THEIR STATUS.**
 
-    | ingrediente | estatuto |
+    | ingredient | status |
     |---|---|
-    | ecuación funcional | **[P]** `hecke_chi5_derived`, descargado |
-    | coeficientes reales | **[P]** `chi5_D_sq`, `χ₅` de orden 2 |
-    | `closed_under_mate` | **[P]** ---composición de los dos |
-    | densidad conjunta | **no usada** |
-    | `0 < m` | **[N]** ---lo único abierto |
+    | functional equation | **[P]** `hecke_chi5_derived`, discharged |
+    | real coefficients | **[P]** `chi5_D_sq`, `χ₅` of order 2 |
+    | `closed_under_mate` | **[P]** ---composition of the two |
+    | joint density | **not used** |
+    | `0 < m` | **[N]** ---the only open item |
 
-    La equivalencia de §71 tiene **cero hipótesis abiertas**. -/
+    The equivalence of §71 has **zero open hypotheses**. -/
 theorem status_of_the_hypothesis (L : ℂ → ℂ)
     (hfe : functional_equation L) (hreal : real_coefficients L)
     (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hz : L ρ = 0) :
@@ -21251,10 +21251,10 @@ theorem status_of_the_hypothesis (L : ℂ → ℂ)
   ⟨closed_under_mate_derived L hfe hreal ρ h0 h1 hz,
    mate_stays_in_strip ρ h0 h1, conj_preserves_strip ρ⟩
 
-/-- **[O] LA CADENA COMPLETA, DE HECKE A `E`.**
+/-- **[O] THE COMPLETE CHAIN, FROM HECKE TO `E`.**
 
     ```
-    inversión theta χ₅-torcida        [P] verify_chi5_theta.py 23/23
+    chi5-twisted theta inversion      [P] verify_chi5_theta.py 23/23
              ↓
     chi5_completed_one_sub            [P] corpus
              ↓
@@ -21262,12 +21262,12 @@ theorem status_of_the_hypothesis (L : ℂ → ℂ)
              ↓  + chi5_D_sq (χ₅ real)
     closed_under_mate                   [P] §72
              ↓
-    E ⟺ ningún par comparte ordenada  [P] §71
+    E ⟺ no pair shares an ordinate    [P] §71
              ↓  + 0 < m
-    E                                 [N] lo único abierto
+    E                                 [N] the only open item
     ```
 
-    **Un solo eslabón sin certificar, y es de clase numérica.** -/
+    **A single uncertified link, and it is of numerical class.** -/
 theorem the_full_chain_from_hecke (L : ℂ → ℂ)
     (hfe : functional_equation L) (hreal : real_coefficients L)
     (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hz : L ρ = 0) :
@@ -21277,55 +21277,55 @@ theorem the_full_chain_from_hecke (L : ℂ → ℂ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `closed_under_mate_derived` ES LA COMPOSICIÓN.  Conjugar primero
-      ---la banda es estable por `conj_preserves_strip`--- y aplicar la
-      ecuación funcional después.
+   1. `closed_under_mate_derived` IS THE COMPOSITION.  Conjugate first
+      ---the strip is stable by `conj_preserves_strip`--- and apply the
+      functional equation afterwards.
 
-   2. LOS DOS PASOS SON TEOREMAS DEL CORPUS COMPILADO.
-      `hecke_chi5_derived` (línea 1805 de
-      `F1_compilado_sin_axiomas.lean`) y `chi5_D_sq`.  El fichero
-      declara «167 theorems · 0 axioms · 0 sorry» y
-      `print_axioms_output.txt` certifica que `hecke_chi5_derived`
-      depende sólo de `propext`, `Classical.choice`, `Quot.sound`.
+   2. THE TWO STEPS ARE THEOREMS OF THE COMPILED CORPUS.
+      `hecke_chi5_derived` (line 1805 of
+      `F1_compilado_sin_axiomas.lean`) and `chi5_D_sq`.  The file
+      declares “167 theorems · 0 axioms · 0 sorry” and
+      `print_axioms_output.txt` certifies that `hecke_chi5_derived`
+      depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-   3. POR ESO `functional_equation` Y `real_coefficients` SE LLEVAN COMO
-      `def : Prop`: no porque estén abiertos, sino para que §72 sea
-      autocontenido y la procedencia quede visible en la firma
-      (F4-inverso).  Su estatuto real es `[P]`.
+   3. THAT IS WHY `functional_equation` AND `real_coefficients` ARE CARRIED AS
+      `def : Prop`: not because they are open, but so that §72 is
+      self-contained and the provenance is visible in the signature
+      (F4-inverse).  Their real status is `[P]`.
 
-   4. CONSECUENCIA PARA §71.  La equivalencia
-      `E ⟺ ningún par distinto comparte ordenada` tiene CERO hipótesis
-      abiertas.  Lo único abierto en toda la cadena es `0 < m`.
+   4. CONSEQUENCE FOR §71.  The equivalence
+      `E ⟺ no distinct pair shares an ordinate` has ZERO open
+      hypotheses.  The only open item in the whole chain is `0 < m`.
 
-   5. Y ESE ÚLTIMO ESLABÓN ES DE CLASE NUMÉRICA, no analítica: la
-      positividad del espaciado mínimo, medida en `0.2307` sobre `237`.
+   5. AND THAT LAST LINK IS OF NUMERICAL CLASS, not analytic: the
+      positivity of the minimum spacing, measured at `0.2307` over `237`.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §73  ·  delta_is_the_exponent                                   ║
-    ║  δ no es sólo el testigo del par libre: es el EXPONENTE al que   ║
-    ║  destruye la cota primo. La línea es el borde exacto.            ║
+    ║  δ is not only the witness of the free pair: it is the EXPONENT  ║
+    ║  at which the prime bound is destroyed. The line is the edge.    ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §73.1  The radial separation -/
 
-/-- La separación radial de `ρ` respecto de la línea. -/
+/-- The radial separation of `ρ` from the line. -/
 def rad_sep (β : ℝ) : ℝ := |1 - 2 * β|
 
 /-- La desviación. -/
 def dev (β : ℝ) : ℝ := β - 1 / 2
 
-/-- **[P] LA SEPARACIÓN ES EL DOBLE DE LA DESVIACIÓN.**
-    `|1 − 2β| = 2|β − 1/2|`, identidad algebraica. -/
+/-- **[P] THE SEPARATION IS TWICE THE DEVIATION.**
+    `|1 − 2β| = 2|β − 1/2|`, an algebraic identity. -/
 theorem rad_sep_eq_two_dev (β : ℝ) : rad_sep β = 2 * |dev β| := by
   unfold rad_sep dev
   rw [show (1 : ℝ) - 2 * β = -(2 * (β - 1/2)) by ring, abs_neg, abs_mul]
   norm_num
 
-/-- **[P] Y SE ANULA EXACTAMENTE EN LA LÍNEA.** -/
+/-- **[P] AND IT VANISHES EXACTLY ON THE LINE.** -/
 theorem rad_sep_zero_iff (β : ℝ) : rad_sep β = 0 ↔ β = 1 / 2 := by
   rw [rad_sep_eq_two_dev]
   constructor
@@ -21335,45 +21335,45 @@ theorem rad_sep_zero_iff (β : ℝ) : rad_sep β = 0 ↔ β = 1 / 2 := by
     unfold dev at this; linarith
   · intro h; unfold dev; rw [h]; simp
 
-/-! ## §73.2  La envolvente y su tasa -/
+/-! ## §73.2  The envelope and its rate -/
 
-/-- La envolvente del núcleo de Fejér sobre la cuádruple:
+/-- The envelope of the Fejér kernel over the quadruple:
     `env(L) = 2·cosh²(Lδ)/(L·ρ²)`. -/
 def env (L δ ρsq : ℝ) : ℝ := 2 * (Real.cosh (L * δ)) ^ 2 / (L * ρsq)
 
-/-- **[P] EN LA LÍNEA, `L·env` ES CONSTANTE.**  Con `δ = 0`,
-    `cosh 0 = 1`, luego `L·env = 2/ρ²` ---independiente de `L`.
+/-- **[P] ON THE LINE, `L·env` IS CONSTANT.**  With `δ = 0`,
+    `cosh 0 = 1`, hence `L·env = 2/ρ²` ---independent of `L`.
 
-    **La envolvente decae como `1/L`: la línea no destruye la cota.** -/
+    **The envelope decays like `1/L`: the line does not destroy the bound.** -/
 theorem on_line_L_env_constant (L ρsq : ℝ) (hL : L ≠ 0) (hρ : ρsq ≠ 0) :
     L * env L 0 ρsq = 2 / ρsq := by
   unfold env
   rw [mul_zero, Real.cosh_zero]
   field_simp
 
-/-- **[P] Y ES LA MISMA PARA TODO `L`.**  Dos valores de `L` dan el
-    mismo `L·env`: razón exactamente `1`. -/
+/-- **[P] AND IT IS THE SAME FOR EVERY `L`.**  Two values of `L` give the
+    same `L·env`: ratio exactly `1`. -/
 theorem on_line_no_growth (L₁ L₂ ρsq : ℝ) (h₁ : L₁ ≠ 0) (h₂ : L₂ ≠ 0)
     (hρ : ρsq ≠ 0) :
     L₁ * env L₁ 0 ρsq = L₂ * env L₂ 0 ρsq := by
   rw [on_line_L_env_constant L₁ ρsq h₁ hρ, on_line_L_env_constant L₂ ρsq h₂ hρ]
 
-/-- **[P] FUERA DE LA LÍNEA, `L·env` ES `2cosh²(Lδ)/ρ²`.**  Y `cosh`
-    crece exponencialmente: `cosh x ≥ e^{|x|}/2`. -/
+/-- **[P] OFF THE LINE, `L·env` IS `2cosh²(Lδ)/ρ²`.**  And `cosh`
+    grows exponentially: `cosh x ≥ e^{|x|}/2`. -/
 theorem off_line_L_env (L δ ρsq : ℝ) (hL : L ≠ 0) (hρ : ρsq ≠ 0) :
     L * env L δ ρsq = 2 * (Real.cosh (L * δ)) ^ 2 / ρsq := by
   -- (2026-09-05) field_simp alone (the ring was superfluous).
   unfold env; field_simp
 
-/-- **[P] `cosh` DOMINA LA EXPONENCIAL.**  `cosh x ≥ e^x/2` para todo
-    `x`: de ahí `L·env ≥ e^{2Lδ}/(2ρ²)`, la explosión. -/
+/-- **[P] `cosh` DOMINATES THE EXPONENTIAL.**  `cosh x ≥ e^x/2` for every
+    `x`: hence `L·env ≥ e^{2Lδ}/(2ρ²)`, the explosion. -/
 theorem cosh_dominates (x : ℝ) : Real.exp x / 2 ≤ Real.cosh x := by
   rw [Real.cosh_eq]
   have h : 0 < Real.exp (-x) := Real.exp_pos _
   linarith
 
-/-- **[P] LUEGO FUERA DE LA LÍNEA HAY CRECIMIENTO EXPONENCIAL.**
-    Con `δ > 0` y `L > 0`: `L·env ≥ e^{2Lδ}/(2ρ²)`. -/
+/-- **[P] HENCE OFF THE LINE THERE IS EXPONENTIAL GROWTH.**
+    With `δ > 0` and `L > 0`: `L·env ≥ e^{2Lδ}/(2ρ²)`. -/
 theorem off_line_grows (L δ ρsq : ℝ) (hL : 0 < L) (hδ : 0 < δ)
     (hρ : 0 < ρsq) :
     Real.exp (2 * (L * δ)) / (2 * ρsq) ≤ L * env L δ ρsq := by
@@ -21390,29 +21390,29 @@ theorem off_line_grows (L δ ρsq : ℝ) (hL : 0 < L) (hδ : 0 < δ)
 
 /-! ## §73.3  The rate is the radial separation -/
 
-/-- **[C] LA TASA MEDIDA.**  Entrada numérica con su margen: entre
-    `L = 200` y `L = 400`, la tasa de `log(L·env)` iguala la separación
-    radial a `10⁻¹¹` o mejor ---exacta en `δ = 0.2`. -/
+/-- **[C] THE MEASURED RATE.**  Numerical input with its margin: between
+    `L = 200` and `L = 400`, the rate of `log(L·env)` equals the radial
+    separation to `10⁻¹¹` or better ---exact at `δ = 0.2`. -/
 def measured_rate (sep rate : ℝ) : Prop := rate = sep
 
-/-- **[P] LA TASA ASINTÓTICA ES `2δ`.**  De `L·env = 2cosh²(Lδ)/ρ²` y
-    `cosh x ~ e^{|x|}/2`, el logaritmo crece como `2Lδ`, luego la tasa
-    en `L` es `2δ = rad_sep β`.
+/-- **[P] THE ASYMPTOTIC RATE IS `2δ`.**  From `L·env = 2cosh²(Lδ)/ρ²` and
+    `cosh x ~ e^{|x|}/2`, the logarithm grows like `2Lδ`, hence the rate
+    in `L` is `2δ = rad_sep β`.
 
-    Se enuncia como la identidad que la sostiene: el argumento de la
-    exponencial dominante es `2Lδ`, y `2δ` es la separación. -/
+    It is stated as the identity that supports it: the argument of the
+    dominant exponential is `2Lδ`, and `2δ` is the separation. -/
 theorem rate_is_radial_separation (β L : ℝ) :
     2 * (L * dev β) = L * (2 * dev β) ∧ rad_sep β = 2 * |dev β| :=
   ⟨by ring, rad_sep_eq_two_dev β⟩
 
-/-- **[O] EL CONTRASTE, EN UNA LÍNEA.**
+/-- **[O] THE CONTRAST, IN ONE LINE.**
 
-    | `δ` | `L·env` | comportamiento |
+    | `δ` | `L·env` | behaviour |
     |---|---|---|
-    | `0` | `2/ρ²` | **constante** ---env decae como `1/L` |
-    | `>0` | `≥ e^{2Lδ}/(2ρ²)` | **explota** |
+    | `0` | `2/ρ²` | **constant** ---env decays like `1/L` |
+    | `>0` | `≥ e^{2Lδ}/(2ρ²)` | **explodes** |
 
-    **La línea es el borde exacto entre decaimiento y explosión.** -/
+    **The line is the exact edge between decay and explosion.** -/
 theorem the_line_is_the_edge (L ρsq : ℝ) (hL : 0 < L) (hρ : 0 < ρsq)
     (δ : ℝ) (hδ : 0 < δ) :
     (L * env L 0 ρsq = 2 / ρsq) ∧
@@ -21420,17 +21420,17 @@ theorem the_line_is_the_edge (L ρsq : ℝ) (hL : 0 < L) (hρ : 0 < ρsq)
   ⟨on_line_L_env_constant L ρsq (ne_of_gt hL) (ne_of_gt hρ),
    off_line_grows L δ ρsq hL hδ hρ⟩
 
-/-! ## §73.4  Lo que establece -/
+/-! ## §73.4  What it establishes -/
 
-/-- **[O] `δ` ES EL EXPONENTE, NO SÓLO EL TESTIGO.**
+/-- **[O] `δ` IS THE EXPONENT, NOT ONLY THE WITNESS.**
 
-    §67 ligó espaciado y módulo por una EQUIVALENCIA.  §73 los liga por
-    una CANTIDAD: `δ` es el exponente al que el par libre destruye
-    cualquier cota sobre el lado primo.
+    §67 linked spacing and modulus by an EQUIVALENCE.  §73 links them by
+    a QUANTITY: `δ` is the exponent at which the free pair destroys
+    any bound on the prime side.
 
-    Y la separación radial `|1 − 2 Re ρ|` es exactamente `2|δ|`, luego
-    el testigo geométrico y el exponente analítico son **el mismo
-    número**. -/
+    And the radial separation `|1 − 2 Re ρ|` is exactly `2|δ|`, hence
+    the geometric witness and the analytic exponent are **the same
+    number**. -/
 theorem delta_is_the_exponent (β L ρsq : ℝ) (hL : 0 < L) (hρ : 0 < ρsq)
     (hδ : 0 < dev β) :
     (rad_sep β = 2 * |dev β|) ∧
@@ -21443,66 +21443,66 @@ theorem delta_is_the_exponent (β L ρsq : ℝ) (hL : 0 < L) (hρ : 0 < ρsq)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `rad_sep_eq_two_dev` ES LA IDENTIDAD PUENTE.  `|1 − 2β| = 2|β−1/2|`:
-      el testigo geométrico de §21 y la desviación de §33 son el mismo
-      número.
+   1. `rad_sep_eq_two_dev` IS THE BRIDGE IDENTITY.  `|1 − 2β| = 2|β−1/2|`:
+      the geometric witness of §21 and the deviation of §33 are the same
+      number.
 
-   2. `on_line_L_env_constant` FRENTE A `off_line_grows`.  En `δ = 0`,
-      `cosh 0 = 1` y `L·env = 2/ρ²`, constante.  En `δ > 0`,
-      `cosh x ≥ e^x/2` da `L·env ≥ e^{2Lδ}/(2ρ²)`.  **La línea es el
-      borde exacto.**
+   2. `on_line_L_env_constant` AGAINST `off_line_grows`.  At `δ = 0`,
+      `cosh 0 = 1` and `L·env = 2/ρ²`, constant.  At `δ > 0`,
+      `cosh x ≥ e^x/2` gives `L·env ≥ e^{2Lδ}/(2ρ²)`.  **The line is the
+      exact edge.**
 
-   3. CORRECCIÓN DE MI PRIMERA COMPROBACIÓN.  Usé el valor PUNTUAL de
-      `h_L`, que oscila con `sin²`, en vez de la ENVOLVENTE.  Con la
-      envolvente `2cosh²(Lδ)/(Lρ²)` los números salen exactos:
-      `L·env = 0.005 = 2/γ²` constante, y tasa `= 2|δ|` con error
-      `0.0` en `δ = 0.2`.
+   3. CORRECTION OF MY FIRST CHECK.  I used the POINTWISE value of
+      `h_L`, which oscillates with `sin²`, instead of the ENVELOPE.  With the
+      envelope `2cosh²(Lδ)/(Lρ²)` the numbers come out exact:
+      `L·env = 0.005 = 2/γ²` constant, and rate `= 2|δ|` with error
+      `0.0` at `δ = 0.2`.
 
-   4. LO QUE AÑADE A §67.  Allí espaciado y módulo quedaron ligados por
-      una EQUIVALENCIA; aquí por una CANTIDAD.  `δ` gobierna cuánto
-      daño hace el par libre, no sólo si lo hay.
+   4. WHAT IT ADDS TO §67.  There spacing and modulus were linked by
+      an EQUIVALENCE; here by a QUANTITY.  `δ` governs how much
+      damage the free pair does, not only whether there is one.
 
-   5. LO QUE SIGUE ABIERTO.  `0 < m` en todo el rango.  §73 no lo
-      cierra: cuantifica el coste de que falle.
+   5. WHAT REMAINS OPEN.  `0 < m` in the whole range.  §73 does not
+      close it: it quantifies the cost of its failing.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §74  ·  spectrum_decomposes_into_G                              ║
-    ║  PCF_spectral k = cos(2πk/(|im G|−1)) / |ker G|.  Las dos ramas  ║
-    ║  confluyen ahí, y la discretitud ES la finitud del functor.      ║
+    ║  PCF_spectral k = cos(2πk/(|im G|−1)) / |ker G|.  The two branches║
+    ║  converge there, and discreteness IS the finiteness of the functor.║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §74.1  The spectrum from the two cardinals -/
 
-/-- **[C] LOS CARDINALES DEL FUNCTOR.**  Entrada clásica: `|im G| = 4`,
-    `|ker G| = 2`, con `|im G|·|ker G| = |ℤ₂₀*| = 8`. -/
+/-- **[C] THE CARDINALS OF THE FUNCTOR.**  Classical input: `|im G| = 4`,
+    `|ker G| = 2`, with `|im G|·|ker G| = |ℤ₂₀*| = 8`. -/
 structure GCards where
   im : ℕ
   ker : ℕ
   im_val : im = 4
   ker_val : ker = 2
 
-/-- Los valores del corpus. -/
+/-- The values of the corpus. -/
 def cards20 : GCards := ⟨4, 2, rfl, rfl⟩
 
-/-- El orden del ternario: `|im G| − 1`. -/
+/-- The order of the ternary: `|im G| − 1`. -/
 def ternary_order (C : GCards) : ℕ := C.im - 1
 
-/-- El ápice: `1/|ker G|`. -/
+/-- The apex: `1/|ker G|`. -/
 def apex (C : GCards) : ℝ := 1 / (C.ker : ℝ)
 
-/-- **[P] EL TERNARIO ES `3`.**  `|im G| − 1 = 4 − 1 = 3`. -/
+/-- **[P] THE TERNARY IS `3`.**  `|im G| − 1 = 4 − 1 = 3`. -/
 theorem ternary_is_three (C : GCards) : ternary_order C = 3 := by
   unfold ternary_order; rw [C.im_val]
 
-/-- **[P] Y EL ÁPICE ES `1/2`.**  `1/|ker G| = 1/2`. -/
+/-- **[P] AND THE APEX IS `1/2`.**  `1/|ker G| = 1/2`. -/
 theorem apex_is_half (C : GCards) : apex C = 1 / 2 := by
   unfold apex; rw [C.ker_val]; norm_num
 
-/-- El espectro, escrito con los dos cardinales. -/
+/-- The spectrum, written with the two cardinals. -/
 def spec_from_g (C : GCards) (k : ℕ) : ℝ :=
   Real.cos (2 * Real.pi * k / (ternary_order C : ℝ)) / (C.ker : ℝ)
 
@@ -21512,7 +21512,7 @@ theorem spec_zero_is_apex (C : GCards) : spec_from_g C 0 = 1 / 2 := by
   rw [C.ker_val]
   norm_num
 
-/-- **[P] `k = 1` DA `−1/4`.**  `cos(2π/3) = −1/2`, dividido por `2`. -/
+/-- **[P] `k = 1` GIVES `−1/4`.**  `cos(2π/3) = −1/2`, divided by `2`. -/
 theorem spec_one (C : GCards) : spec_from_g C 1 = -(1/4) := by
   unfold spec_from_g ternary_order
   simp only [C.ker_val, C.im_val, Nat.cast_ofNat]
@@ -21521,14 +21521,14 @@ theorem spec_one (C : GCards) : spec_from_g C 1 = -(1/4) := by
   rw [Real.cos_pi_sub, Real.cos_pi_div_three]
   norm_num
 
-/-- **[P] EL ESPECTRO COMPLETO, DESDE `G`.**  `(1/2, −1/4, −1/4)`
-    ---escrito sólo con `|im G|` y `|ker G|`. -/
+/-- **[P] THE COMPLETE SPECTRUM, FROM `G`.**  `(1/2, −1/4, −1/4)`
+    ---written only with `|im G|` and `|ker G|`. -/
 theorem spectrum_from_G (C : GCards) :
     spec_from_g C 0 = 1/2 ∧ spec_from_g C 1 = -(1/4) ∧
     ternary_order C = 3 ∧ apex C = 1/2 :=
   ⟨spec_zero_is_apex C, spec_one C, ternary_is_three C, apex_is_half C⟩
 
-/-! ## §74.2  Las dos ramas confluyen -/
+/-! ## §74.2  The two branches converge -/
 
 /-- **[P] RAMA MULTIPLICATIVA: `σ/μ = |im G| − 1`.** -/
 theorem mult_branch (C : GCards) :
@@ -21540,16 +21540,16 @@ theorem adit_branch (C : GCards) :
     (3:ℝ)/2 + 1/2 = (C.im : ℝ) / (C.ker : ℝ) := by
   rw [C.im_val, C.ker_val]; norm_num
 
-/-- **[P] Y JUNTAS FIJAN `μ` UNÍVOCAMENTE.**  De `σ/μ = d` y
-    `σ+μ = S` sale `μ = S/(d+1)`; con `d = 3` y `S = 2`, `μ = 1/2`. -/
+/-- **[P] AND TOGETHER THEY FIX `μ` UNIQUELY.**  From `σ/μ = d` and
+    `σ+μ = S` comes `μ = S/(d+1)`; with `d = 3` and `S = 2`, `μ = 1/2`. -/
 theorem two_branches_fix_mu (σ μ : ℝ) (hμ : μ ≠ 0)
     (hmult : σ / μ = 3) (hadit : σ + μ = 2) : μ = 1 / 2 := by
   have hσ : σ = 3 * μ := by field_simp at hmult; linarith
   rw [hσ] at hadit; linarith
 
-/-- **[P] LA CONFLUENCIA.**  Las dos ramas se encuentran en `spec_from_g`:
-    la multiplicativa da el ORDEN del coseno, la aditiva la SUMA que
-    fija `μ`, y el espectro es el cociente. -/
+/-- **[P] THE CONFLUENCE.**  The two branches meet at `spec_from_g`:
+    the multiplicative one gives the ORDER of the cosine, the additive one the SUM that
+    fixes `μ`, and the spectrum is the quotient. -/
 theorem branches_meet_at_spec (C : GCards) :
     (((3:ℝ)/2) / (1/2) = (ternary_order C : ℝ)) ∧
     ((3:ℝ)/2 + 1/2 = (C.im : ℝ) / (C.ker : ℝ)) ∧
@@ -21557,11 +21557,11 @@ theorem branches_meet_at_spec (C : GCards) :
   refine ⟨mult_branch C, adit_branch C, ?_⟩
   rw [spec_zero_is_apex C, apex_is_half C]
 
-/-! ## §74.3  La discretitud es la finitud de `G` -/
+/-! ## §74.3  Discreteness is the finiteness of `G` -/
 
-/-- **[P] TRES ÁNGULOS, DOS VALORES DE `cos`.**  Sobre `k = 0,1,2` con
-    orden `3`, el coseno toma sólo `{1, −1/2}` ---por eso el espectro
-    tiene dos valores y no un continuo. -/
+/-- **[P] THREE ANGLES, TWO VALUES OF `cos`.**  Over `k = 0,1,2` with
+    order `3`, the cosine takes only `{1, −1/2}` ---that is why the spectrum
+    has two values and not a continuum. -/
 theorem three_angles_two_values :
     Real.cos 0 = 1 ∧
     Real.cos (2 * Real.pi / 3) = -(1/2) ∧
@@ -21573,20 +21573,20 @@ theorem three_angles_two_values :
     rw [this, Real.cos_add, Real.cos_pi]
     norm_num
 
-/-- **[P] NO HAY POSICIÓN INTERMEDIA.**  Las dos posiciones son `1/2` y
-    `−1/4`, y ninguna cae estrictamente entre ellas.
+/-- **[P] THERE IS NO INTERMEDIATE POSITION.**  The two positions are `1/2` and
+    `−1/4`, and neither falls strictly between them.
 
-    Es `spectral_positions_discrete` leído desde `G`: la discretitud
-    del espectro **es** la finitud del functor. -/
+    It is `spectral_positions_discrete` read from `G`: the discreteness
+    of the spectrum **is** the finiteness of the functor. -/
 theorem no_intermediate_from_G :
     ¬ (-(1/4) < (1:ℝ)/2 ∧ (1:ℝ)/2 < 1/2) ∧
     ¬ (-(1/4) < -(1:ℝ)/4 ∧ -(1:ℝ)/4 < 1/2) := by
   refine ⟨fun h => by linarith [h.2], fun h => by linarith [h.1]⟩
 
-/-- **[O] LA DISCRETITUD NO SE POSTULA: SE CUENTA.**  Hay
-    `|im G| − 1 = 3` ángulos porque `im G = (ℤ₂)²` tiene cuatro fibras
-    y una es la nuclear.  De ahí dos valores de `cos`, y de ahí dos
-    posiciones espectrales. -/
+/-- **[O] DISCRETENESS IS NOT POSTULATED: IT IS COUNTED.**  There are
+    `|im G| − 1 = 3` angles because `im G = (ℤ₂)²` has four fibres
+    and one is the kernel one.  Hence two values of `cos`, and hence two
+    spectral positions. -/
 theorem discreteness_is_finiteness (C : GCards) :
     (ternary_order C = 3) ∧
     (Real.cos 0 = 1 ∧ Real.cos (2 * Real.pi / 3) = -(1/2)) :=
@@ -21594,26 +21594,26 @@ theorem discreteness_is_finiteness (C : GCards) :
 
 /-! ## §74.4  El diagrama completo -/
 
-/-- **[O] `PCF_spectral` DESCOMPUESTO.**
+/-- **[O] `PCF_spectral` DECOMPOSED.**
 
     ```
-    base 10 / base 20 / áurea  →  G = (χ₄,χ₅) sobre ℤ₂₀
-                                        │ módulo 2
+    base 10 / base 20 / golden  →  G = (χ₄,χ₅) over ℤ₂₀
+                                        │ modulo 2
                        im G = (ℤ₂)²,  ker G = ℤ₂
                     ┌───────────┴───────────┐
             |im G|−1 = 3            |im G|/|ker G| = 2
             = σ/μ  (MULT)           = σ+μ  (ADIT)
                     ↓                       ↓
-         orden del coseno              μ = 1/|ker G|
+         order of the cosine           μ = 1/|ker G|
                     └──→ spec k = cos/|ker G| ──┘
                                 ↓
                        (1/2, −1/4, −1/4)
                                 ↓
-                  Λ(0) = 2 log φ, y la posición de los ceros
+                  Λ(0) = 2 log φ, and the position of the zeros
     ```
 
-    `PCF_spectral` no es un objeto aparte: **es `G` escrito en
-    coordenadas espectrales.** -/
+    `PCF_spectral` is not a separate object: **it is `G` written in
+    spectral coordinates.** -/
 theorem the_full_decomposition (C : GCards) (σ μ : ℝ) (hμ : μ ≠ 0)
     (hmult : σ / μ = 3) (hadit : σ + μ = 2) :
     (ternary_order C = 3) ∧
@@ -21626,34 +21626,34 @@ theorem the_full_decomposition (C : GCards) (σ μ : ℝ) (hμ : μ ≠ 0)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. LA FÓRMULA ES `spec_from_g C k = cos(2πk/(|im G|−1))/|ker G|`.  Los
-      dos cardinales del functor, y nada más.
+   1. THE FORMULA IS `spec_from_g C k = cos(2πk/(|im G|−1))/|ker G|`.  The
+      two cardinals of the functor, and nothing else.
 
-   2. LAS DOS RAMAS CONFLUYEN EN `spec`.  La multiplicativa aporta el
-      ORDEN del coseno (`|im G|−1 = 3`); la aditiva, la SUMA que fija
-      `μ` (`|im G|/|ker G| = 2`).  `two_branches_fix_mu` prueba que
-      juntas dan `μ = 1/2` unívocamente.
+   2. THE TWO BRANCHES CONVERGE AT `spec`.  The multiplicative one supplies the
+      ORDER of the cosine (`|im G|−1 = 3`); the additive one, the SUM that fixes
+      `μ` (`|im G|/|ker G| = 2`).  `two_branches_fix_mu` proves that
+      together they give `μ = 1/2` uniquely.
 
-   3. LA DISCRETITUD SE CUENTA, NO SE POSTULA.  Tres ángulos, dos
-      valores de `cos`, dos posiciones espectrales.
-      `spectral_positions_discrete` ---«logically STRONGER than the
-      squeeze»--- es la finitud de `G` leída en el espectro.
+   3. DISCRETENESS IS COUNTED, NOT POSTULATED.  Three angles, two
+      values of `cos`, two spectral positions.
+      `spectral_positions_discrete` ---“logically STRONGER than the
+      squeeze”--- is the finiteness of `G` read in the spectrum.
 
-   4. Y `spectral_positions_discrete` NO USA LA ECUACIÓN FUNCIONAL,
-      como el corpus señala.  Sale sólo de contar fibras.
+   4. AND `spectral_positions_discrete` DOES NOT USE THE FUNCTIONAL EQUATION,
+      as the corpus points out.  It comes only from counting fibres.
 
-   5. LO QUE SIGUE ABIERTO.  Que los CEROS ocupen esas posiciones.  §74
-      dice de dónde salen las posiciones; no que los ceros caigan en
-      ellas.
+   5. WHAT REMAINS OPEN.  That the ZEROS occupy those positions.  §74
+      says where the positions come from; not that the zeros fall in
+      them.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §75  ·  the_regimes_do_not_collapse                             ║
-    ║  «todo γ» colapsa TRES regímenes. Status como tipo inductivo,    ║
-    ║  con testigo en cada uno. En ninguno el radial es libre.         ║
+    ║  «all γ» collapses THREE regimes. Status as an inductive type,   ║
+    ║  with a witness in each. In none of them is the radial free.     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ## §75.1  Los tres estatutos son distintos -/
