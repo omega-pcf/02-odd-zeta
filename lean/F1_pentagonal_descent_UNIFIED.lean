@@ -27037,15 +27037,15 @@ theorem spectrum_multiplicative_is_false :
 theorem spectrum_additive_is_true :
     (1 / 2 : ℝ) + (-(1 / 4)) + (-(1 / 4)) = 0 := by norm_num
 
-/-- **[O] EL CRUCE, CON SUS TRES ESTADOS.**
+/-- **[O] THE CROSSING, WITH ITS THREE STATES.**
 
-    | | aditiva | multiplicativa |
+    | | additive | multiplicative |
     |---|---|---|
-    | `spec Ω̂` | `0` — **[P] verdadera** | `2⁻⁵ ≠ 1` — **[P] FALSA** |
-    | `{z_ρ}` | `= E` — **[Conj] abierta** | `1` — **[P] verdadera** |
+    | `spec Ω̂` | `0` — **[P] true** | `2⁻⁵ ≠ 1` — **[P] FALSE** |
+    | `{z_ρ}` | `= E` — **[Conj] open** | `1` — **[P] true** |
 
-    La multiplicativa está decidida en los dos niveles; la aditiva
-    sólo arriba. -/
+    The multiplicative one is decided at both levels; the additive one
+    only above. -/
 theorem the_crossing_has_three_states (r : ℝ) (hr : 0 < r) :
     ((1 / 2 : ℝ) + (-(1 / 4)) + (-(1 / 4)) = 0) ∧
     ((1 / 32 : ℝ) ≠ 1) ∧
@@ -27056,26 +27056,26 @@ theorem the_crossing_has_three_states (r : ℝ) (hr : 0 < r) :
 
 /-! ## §98.2  Cancellation above, positivity below -/
 
-/-- **[P] ARRIBA HAY SIGNOS: LA ANULACIÓN ES POR CANCELACIÓN.**
-    Un sumando positivo y dos negativos. -/
+/-- **[P] ABOVE THERE ARE SIGNS: THE ANNULMENT IS BY CANCELLATION.**
+    One positive summand and two negative. -/
 theorem trace_vanishes_by_cancellation :
     (0 : ℝ) < 1 / 2 ∧ (-(1 / 4) : ℝ) < 0 ∧
     (1 / 2 : ℝ) + (-(1 / 4)) + (-(1 / 4)) = 0 := by
   refine ⟨by norm_num, by norm_num, spectrum_additive_is_true⟩
 
-/-- **[P] ABAJO NO HAY SIGNOS: CADA APORTE ES `≥ 0`.**
-    `(r−1)+(1/r−1) = (r−1)²/r ≥ 0` ---`excess_is_a_square` y
+/-- **[P] BELOW THERE ARE NO SIGNS: EACH CONTRIBUTION IS `≥ 0`.**
+    `(r−1)+(1/r−1) = (r−1)²/r ≥ 0` ---`excess_is_a_square` and
     `excess_nonneg`, §31.
 
-    **No hay nada con que cancelar.** -/
+    **There is nothing to cancel with.** -/
 theorem excess_has_no_sign (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1 / r - 1) = (r - 1) ^ 2 / r ∧
     0 ≤ (r - 1) + (1 / r - 1) :=
   ⟨excess_is_a_square r hr, excess_nonneg r hr⟩
 
-/-- **[P] LUEGO UNA SUMA DE APORTES SE ANULA SÓLO SI CADA UNO SE
-    ANULA.**  Es la forma general: suma de no negativos igual a cero
-    ⟹ todos cero. -/
+/-- **[P] HENCE A SUM OF CONTRIBUTIONS VANISHES ONLY IF EACH ONE
+    DOES.**  It is the general form: a sum of non-negatives equal to zero
+    ⟹ all zero. -/
 theorem sum_of_nonneg_zero_iff_all_zero {ι : Type*} (S : Finset ι)
     (f : ι → ℝ) (hnn : ∀ i ∈ S, 0 ≤ f i) (h : S.sum f = 0) :
     ∀ i ∈ S, f i = 0 := by
@@ -27086,14 +27086,14 @@ theorem sum_of_nonneg_zero_iff_all_zero {ι : Type*} (S : Finset ι)
     refine Finset.sum_pos' hnn ⟨i, hi, hpos⟩
   linarith [h, this]
 
-/-- **[O] MISMO VALOR `0`, MECANISMOS DISTINTOS.**
+/-- **[O] SAME VALUE `0`, DIFFERENT MECHANISMS.**
 
-        arriba   `0` = suma con signos      → cancelación
-        abajo    `0` = suma de cuadrados    → anular cada término
+        above   `0` = sum with signs       → cancellation
+        below   `0` = sum of squares       → annul each term
 
-    Pedirle a los ceros «la traza nula que el espectro ya tiene» les
-    pide algo que sólo pueden conseguir de otro modo.  **Por eso `E`
-    es más fuerte que «traza nula».** -/
+    To ask the zeros for “the null trace that the spectrum already has” is to
+    ask them for something they can only obtain otherwise.  **That is why `E`
+    is stronger than “null trace”.** -/
 theorem same_zero_two_mechanisms (r : ℝ) (hr : 0 < r) :
     ((0 : ℝ) < 1 / 2 ∧ (-(1 / 4) : ℝ) < 0) ∧
     (0 ≤ (r - 1) + (1 / r - 1)) ∧
@@ -27103,21 +27103,21 @@ theorem same_zero_two_mechanisms (r : ℝ) (hr : 0 < r) :
 
 /-! ## §98.3  And that is why the route is positivity -/
 
-/-- **[C] EL CRITERIO DE WEIL, COMO PREDICADO.**  Positividad de una
-    forma cuadrática en una familia; `weil_criterion` está en el
-    corpus.  Se lleva en la firma (F4-inverso). -/
+/-- **[C] THE WEIL CRITERION, AS A PREDICATE.**  Positivity of a
+    quadratic form on a family; `weil_criterion` is in the
+    corpus.  It goes in the signature (F4-inverse). -/
 def positivity_route (Q : ℝ → ℝ) (hi : ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → T < hi → 0 < Q T
 
-/-- **[O] LA FORMA DEL PROBLEMA PIDE POSITIVIDAD, NO COTA.**
+/-- **[O] THE SHAPE OF THE PROBLEM ASKS FOR POSITIVITY, NOT A BOUND.**
 
-    El lado aditivo de los ceros es `Σ (r−1)²/r = 0` con términos
-    `≥ 0`: eso es una forma cuadrática que debe anularse, es decir
-    positividad en el borde.  §36 `extended_window` da la porción
-    incondicional `2L < log 64`, y por Weil es porción PROBADA de `E`.
+    The additive side of the zeros is `Σ (r−1)²/r = 0` with terms
+    `≥ 0`: that is a quadratic form that must vanish, that is,
+    positivity at the edge.  §36 `extended_window` gives the
+    unconditional portion `2L < log 64`, and by Weil it is the PROVED portion of `E`.
 
-    **En §95 excluí §36 de la taxonomía por no ser «cota sobre
-    ceros».  Es justamente lo que la forma del problema pide.** -/
+    **In §95 I excluded §36 from the taxonomy for not being a “bound on
+    zeros”.  It is precisely what the shape of the problem asks for.** -/
 theorem positivity_is_the_matching_route (Q : ℝ → ℝ)
     (hW : positivity_route Q (Real.log 64)) (r : ℝ) (hr : 0 < r) :
     (∀ T : ℝ, 0 < T → T < Real.log 64 → 0 < Q T) ∧
@@ -27127,22 +27127,22 @@ theorem positivity_is_the_matching_route (Q : ℝ → ℝ)
 
 /-! ## §98.4  El balance -/
 
-/-- **[O] EL BALANCE DE §98.**
+/-- **[O] THE BALANCE OF §98.**
 
-    | | antes | ahora |
+    | | before | now |
     |---|---|---|
-    | el cruce | «llena / vacía» | **tres estados**: verdadera, falsa, abierta |
-    | el mecanismo | no figuraba | **cancelación arriba, positividad abajo** |
-    | §36 (Weil) | excluido de la taxonomía | **es la ruta que la forma pide** |
+    | the crossing | “full / empty” | **three states**: true, false, open |
+    | the mechanism | did not appear | **cancellation above, positivity below** |
+    | §36 (Weil) | excluded from the taxonomy | **it is the route the shape asks for** |
 
-    El hilo, que estaba en tres piezas sueltas:
+    The thread, which was in three loose pieces:
 
-      §43  el aditivo falta abajo
-      §31  y es suma de cuadrados ---sin signos---
-      §36  luego la ruta es positividad, y hay porción probada
+      §43  the additive one is missing below
+      §31  and it is a sum of squares ---without signs---
+      §36  hence the route is positivity, and there is a proved portion
 
-    **Nada de esto prueba `E`.**  Lo que hace es emparejar la forma
-    del enunciado abierto con el instrumento que le corresponde. -/
+    **None of this proves `E`.**  What it does is pair the shape
+    of the open statement with the instrument that corresponds to it. -/
 theorem the_balance_of_section_98 (r : ℝ) (hr : 0 < r) :
     ((1 / 2 : ℝ) + (-(1 / 4)) + (-(1 / 4)) = 0) ∧
     ((1 / 32 : ℝ) ≠ 1) ∧
@@ -27153,36 +27153,36 @@ theorem the_balance_of_section_98 (r : ℝ) (hr : 0 < r) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `excess_is_a_square`, `excess_nonneg`,
+   1. DEPENDENCIES.  `excess_is_a_square`, `excess_nonneg`,
       `excess_zero_iff` (§31); `crossed_vanishings`,
       `spectrum_value_sum_vanishes`,
       `spectrum_log_sum_does_not_vanish` (§43); `extended_window`,
       `weil_criterion` (§36).
 
-   2. E112 ES MÍA Y ES DOBLE: en §97 escribí «una casilla llena y
-      otra vacía», que borra (a) que una casilla está probada FALSA y
-      (b) que los mecanismos de anulación son distintos.
+   2. E112 IS MINE AND IT IS DOUBLE: in §97 I wrote “one cell full and
+      the other empty”, which erases (a) that one cell is proved FALSE and
+      (b) that the mechanisms of annulment are different.
 
-   3. `sum_of_nonneg_zero_iff_all_zero` ES LA PIEZA FORMAL de por qué
-      abajo no hay cancelación.  Usa `Finset.sum_pos'`; si la firma
-      difiere, `Finset.sum_lt_sum_of_nonempty` o inducción.
+   3. `sum_of_nonneg_zero_iff_all_zero` IS THE FORMAL PIECE of why
+      below there is no cancellation.  It uses `Finset.sum_pos'`; if the signature
+      differs, `Finset.sum_lt_sum_of_nonempty` or induction.
 
-   4. `positivity_route` es PREDICADO y lleva la entrada de §36 en la
-      firma.  NO convertirlo en teorema: la ventana es `[N]` en sus
-      cifras y `[C]` en el criterio de Weil.
+   4. `positivity_route` is a PREDICATE and carries the input of §36 in the
+      signature.  Do NOT turn it into a theorem: the window is `[N]` in its
+      figures and `[C]` in the Weil criterion.
 
-   5. LO QUE §98 CORRIGE DE §95: allí excluí §36 de la taxonomía
-      «por cero / decae / separa / acota» diciendo que era «de otra
-      especie».  Lo es, y esa especie es la que el problema pide.
-      Excluirlo fue el error, no la observación.
+   5. WHAT §98 CORRECTS IN §95: there I excluded §36 from the taxonomy
+      “per zero / decays / separates / bounds” saying it was “of another
+      species”.  It is, and that species is the one the problem asks for.
+      Excluding it was the error, not the observation.
 
-   6. ALCANCE.  NO se prueba `E`.  §98 empareja la forma del
-      enunciado abierto ---suma de cuadrados nula--- con el
-      instrumento ---positividad--- y sitúa §36 como su porción
-      probada.
+   6. SCOPE.  `E` is NOT proved.  §98 pairs the shape of the
+      open statement ---null sum of squares--- with the
+      instrument ---positivity--- and places §36 as its proved
+      portion.
 -/
 
 
@@ -27192,57 +27192,57 @@ theorem the_balance_of_section_98 (r : ℝ) (hr : 0 < r) :
   §99 — the_step_in_centre_radius
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E113).  Presenté `sign_flip_swaps` (§87) como resultado
-  del volteo de signo.  **Es `two_readings_permute` (§77), en otra
-  coordenada.**  Con `c = (a+b)/2` y `r = (a−b)/2`:
+  RETRACTION (E113).  I presented `sign_flip_swaps` (§87) as a result
+  of the sign flip.  **It is `two_readings_permute` (§77), in another
+  coordinate.**  With `c = (a+b)/2` and `r = (a−b)/2`:
 
       e₁ = a + b = 2c        ⟹  e₁²  = 4c²
       disc = (a−b)²          ⟹  disc = 4r²
 
-  luego «`e₁² ↔ disc`» ES «`c ↔ r`».  §77 lo tenía con la coordenada
-  correcta y con mejor nombre.
+  hence “`e₁² ↔ disc`” IS “`c ↔ r`”.  §77 had it with the correct coordinate
+  and a better name.
 
-      par                       c        r        e₁²   disc
+      pair                      c        r        e₁²   disc
       Galois `{φ, 1−φ}`         1/2      φ−1/2     1     5
-      decoración `{φ, 1/φ}`     φ−1/2    1/2       5     1
+      decoration `{φ, 1/φ}`     φ−1/2    1/2       5     1
 
   ────────────────────────────────────────────────────────────────────────
-  Y DE AHÍ LA CONEXIÓN QUE FALTABA.
+  AND FROM THERE THE CONNECTION THAT WAS MISSING.
 
-      `rad(φ, 1/φ) = (φ − 1/φ)/2 = 1/2`     porque `φ − 1/φ = 1`
-      `ctr(ρ, 1−ρ) = 1/2`                    para TODO `ρ`
+      `rad(φ, 1/φ) = (φ − 1/φ)/2 = 1/2`     because `φ − 1/φ = 1`
+      `ctr(ρ, 1−ρ) = 1/2`                    for EVERY `ρ`
 
-  **El mismo `1/2`, permutado: radio arriba, centro abajo.**
+  **The same `1/2`, permuted: radius above, centre below.**
 
-  Y el radio de abajo es `ρ − 1/2 = δ + iγ`, luego
+  And the radius below is `ρ − 1/2 = δ + iγ`, hence
 
-      `E`  ⟺  `Re(radio) = 0`
+      `E`  ⟺  `Re(radius) = 0`
 
-  que es la unicidad que §77 nombra («el centro vale `1/2` para todo
-  `ρ`; ninguna cara deja libre la posición»).
+  which is the uniqueness that §77 names (“the centre is `1/2` for every
+  `ρ`; no face leaves the position free”).
 
   ────────────────────────────────────────────────────────────────────────
-  Y ASÍ SE LEE EL PASO SIN CONECTAR (§86 nota 5).
+  AND THAT IS HOW THE UNCONNECTED STEP READS (§86 note 5).
 
-      `(r − 1/r)²`       = `4·rad²`  del par de MÓDULOS
-      `(φ^k − φ^{−k})²`  = `4·rad²`  del par ÁUREO
+      `(r − 1/r)²`       = `4·rad²`  of the pair of MODULI
+      `(φ^k − φ^{−k})²`  = `4·rad²`  of the GOLDEN pair
 
       k    rad      4·rad²
       0    0        0
       1    1/2      1
       2    φ−φ^{−1}·…  5
 
-  El paso pide **que el radio del par de módulos sea el radio de un
-  par áureo**.  En la coordenada `(c,r)` es una igualdad de radios
-  dentro de una familia, no un salto entre dos expresiones distintas.
+  The step asks **that the radius of the pair of moduli be the radius of a
+  golden pair**.  In the coordinate `(c,r)` it is an equality of radii
+  within a family, not a jump between two different expressions.
 
-  LO QUE ESTO NO HACE.  No prueba que el radio de abajo sea uno de
-  ésos.  Cambia la forma del enunciado abierto ---de «salto entre
-  coordenadas» a «pregunta dentro de una»---, no su estatuto.
+  WHAT THIS DOES NOT DO.  It does not prove that the radius below is one of
+  those.  It changes the form of the open statement ---from “jump between
+  coordinates” to “question within one”---, not its status.
 
-  TIERS.  [P] probado · [R] restatement con cita · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_99_centre_radius.py`, 16 PASS, 0 FAIL.
+  TIERS.  [P] proved · [R] restatement with citation · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_99_centre_radius.py`, 16 PASS, 0 FAIL.
 -/
 
 
@@ -27250,26 +27250,26 @@ theorem the_balance_of_section_98 (r : ℝ) (hr : 0 < r) :
 
 /-! ## §99.1  Centre and radius, and their relation to the symmetric functions -/
 
-/- (2026-09-06) `ctr` y `rad` locales eliminadas: idénticas a las de
-   `PCF_sesion_completa` (que este archivo importa). Todos los usos
-   resuelven por el import; sin cambios semánticos. -/
+/- (2026-09-06) local `ctr` and `rad` deleted: identical to those of
+   `PCF_sesion_completa` (which this file imports). All uses
+   resolve through the import; no semantic changes. -/
 
-/-- **[P] `e₁² = 4c²`.**  La primera simétrica al cuadrado es el
-    centro al cuadrado, por cuatro. -/
+/-- **[P] `e₁² = 4c²`.**  The first symmetric function squared is the
+    centre squared, times four. -/
 theorem e_one_sq_is_four_centre_sq (a b : ℝ) :
     (a + b) ^ 2 = 4 * (ctr a b) ^ 2 := by
   unfold ctr; ring
 
-/-- **[P] `disc = 4r²`.**  El discriminante es el radio al cuadrado,
-    por cuatro. -/
+/-- **[P] `disc = 4r²`.**  The discriminant is the radius squared,
+    times four. -/
 theorem disc_is_four_radius_sq_l818 (a b : ℝ) :
     (a + b) ^ 2 - 4 * (a * b) = 4 * (rad a b) ^ 2 := by
   unfold rad; ring
 
-/-- **[P] LUEGO EL INTERCAMBIO DE §87 ES LA PERMUTACIÓN DE §77.**
-    `e₁² ↔ disc` y `c ↔ r` son el mismo enunciado.
+/-- **[P] HENCE THE EXCHANGE OF §87 IS THE PERMUTATION OF §77.**
+    `e₁² ↔ disc` and `c ↔ r` are the same statement.
 
-    **Ésta es la retracción E113 en forma de teorema.** -/
+    **This is the retraction E113 in the form of a theorem.** -/
 theorem swap_is_the_permutation (a b : ℝ) :
     ((a + b) ^ 2 = 4 * (ctr a b) ^ 2) ∧
     ((a + b) ^ 2 - 4 * (a * b) = 4 * (rad a b) ^ 2) ∧
@@ -27281,41 +27281,41 @@ theorem swap_is_the_permutation (a b : ℝ) :
 
 /-! ## §99.2  El mismo `1/2`, permutado -/
 
-/-- **[P] EL RADIO DE LA DECORACIÓN ES `1/2`.**  Porque
+/-- **[P] THE RADIUS OF THE DECORATION IS `1/2`.**  Because
     `φ − 1/φ = 1` (`decoration_pair_gap_is_one`, §44). -/
 theorem decoration_radius_is_half : rad (φ : ℝ) (1 / φ) = 1 / 2 := by
   unfold rad
   rw [decoration_pair_gap_is_one]
 
-/-- **[P] Y EL CENTRO DE LA REFLEXIÓN ES `1/2`, PARA TODO PUNTO.**
-    `ctr(x, 1−x) = 1/2` sin hipótesis: es la simetría `τ`.
+/-- **[P] AND THE CENTRE OF THE REFLECTION IS `1/2`, FOR EVERY POINT.**
+    `ctr(x, 1−x) = 1/2` without hypothesis: it is the symmetry `τ`.
 
-    Sobre los ceros: `ctr(ρ, 1−ρ) = 1/2` siempre ---§77, «ninguna
-    cara deja libre la posición». -/
+    Over the zeros: `ctr(ρ, 1−ρ) = 1/2` always ---§77, “no
+    face leaves the position free”. -/
 theorem reflection_centre_is_half (x : ℝ) : ctr x (1 - x) = 1 / 2 := by
   unfold ctr; ring
 
-/-- **[O] EL MISMO `1/2`, EN DOS PAPELES.**
+/-- **[O] THE SAME `1/2`, IN TWO ROLES.**
 
-        arriba  (decoración)   `1/2` es el RADIO
-        abajo   (reflexión)    `1/2` es el CENTRO
+        above   (decoration)   `1/2` is the RADIUS
+        below   (reflection)   `1/2` is the CENTRE
 
-    Es la permutación de §77 leída entre niveles, no dentro de uno. -/
+    It is the permutation of §77 read between levels, not within one. -/
 theorem the_same_half_permuted (x : ℝ) :
     (rad (φ : ℝ) (1 / φ) = 1 / 2) ∧ (ctr x (1 - x) = 1 / 2) :=
   ⟨decoration_radius_is_half, reflection_centre_is_half x⟩
 
 /-! ## §99.3  `E` is that the radius below has zero real part -/
 
-/-- **[P] EL RADIO DE LA REFLEXIÓN ES `x − 1/2`.**  Sobre los ceros,
+/-- **[P] THE RADIUS OF THE REFLECTION IS `x − 1/2`.**  Over the zeros,
     `rad(ρ, 1−ρ) = ρ − 1/2 = δ + iγ`. -/
 theorem reflection_radius (x : ℝ) : rad x (1 - x) = x - 1 / 2 := by
   unfold rad; ring
 
-/-- **[P] LUEGO `E` ES RADIO DE PARTE REAL NULA.**  `Re(ρ) = 1/2` si
-    y sólo si el radio del par de reflexión tiene parte real cero.
+/-- **[P] HENCE `E` IS A RADIUS OF VANISHING REAL PART.**  `Re(ρ) = 1/2` if
+    and only if the radius of the reflection pair has zero real part.
 
-    Es la UNICIDAD que §77 nombra. -/
+    It is the UNIQUENESS that §77 names. -/
 theorem E_is_radius_real_part_zero (x : ℝ) :
     rad x (1 - x) = 0 ↔ x = 1 / 2 := by
   rw [reflection_radius]
@@ -27325,22 +27325,22 @@ theorem E_is_radius_real_part_zero (x : ℝ) :
 
 /-! ## §99.4  The step, in the `(c,r)` coordinate -/
 
-/-- **[P] LAS DOS EXPRESIONES DEL PASO SON AMBAS `4·rad²`.**
+/-- **[P] THE TWO EXPRESSIONS OF THE STEP ARE BOTH `4·rad²`.**
 
         `(r − 1/r)²`      = `4·rad(r, 1/r)²`
         `(φ^k − φ^{−k})²` = `4·rad(φ^k, φ^{−k})²`
 
-    **El paso pide una igualdad de radios dentro de una familia**, no
-    un salto entre dos expresiones distintas. -/
+    **The step asks for an equality of radii within a family**, not
+    a jump between two different expressions. -/
 theorem the_step_is_an_equality_of_radii (s : ℝ) (k : ℤ) :
     ((s - 1 / s) ^ 2 = 4 * (rad s (1 / s)) ^ 2) ∧
     (((φ : ℝ) ^ k - (φ : ℝ) ^ (-k)) ^ 2
       = 4 * (rad ((φ : ℝ) ^ k) ((φ : ℝ) ^ (-k))) ^ 2) := by
   constructor <;> · unfold rad; ring
 
-/-- **[P] Y LOS DOS PRIMEROS RADIOS ÁUREOS SON `0` Y `1/2`.**
-    `k = 0` da radio cero ---que es `E`---; `k = 1` da radio `1/2`
-    ---que es el de la decoración. -/
+/-- **[P] AND THE FIRST TWO GOLDEN RADII ARE `0` AND `1/2`.**
+    `k = 0` gives radius zero ---which is `E`---; `k = 1` gives radius `1/2`
+    ---which is the one of the decoration. -/
 theorem the_first_two_golden_radii :
     (rad ((φ : ℝ) ^ (0 : ℤ)) ((φ : ℝ) ^ (-(0 : ℤ))) = 0) ∧
     (rad (φ : ℝ) (1 / φ) = 1 / 2) := by
@@ -27349,18 +27349,18 @@ theorem the_first_two_golden_radii :
 
 /-! ## §99.5  El balance -/
 
-/-- **[O] EL BALANCE DE §99.**
+/-- **[O] THE BALANCE OF §99.**
 
-    | | antes | ahora |
+    | | before | now |
     |---|---|---|
-    | `sign_flip_swaps` | «resultado del volteo» | **es §77 `two_readings_permute`** |
-    | el `1/2` | dos coincidencias | **un número, dos papeles** |
-    | el paso de §86 n.5 | salto entre expresiones | **igualdad de radios** |
-    | estatuto de `(I)` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | `sign_flip_swaps` | “result of the flip” | **it is §77 `two_readings_permute`** |
+    | the `1/2` | two coincidences | **one number, two roles** |
+    | the step of §86 n.5 | jump between expressions | **equality of radii** |
+    | status of `(I)` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Cambia la forma del enunciado abierto, no su estatuto.**  Sigue
-    sin probarse que el radio del par de módulos sea el radio de
-    algún `k`. -/
+    **It changes the form of the open statement, not its status.**  It remains
+    unproved that the radius of the pair of moduli be the radius of
+    some `k`. -/
 theorem the_balance_of_section_99 (x s : ℝ) (k : ℤ) :
     (rad (φ : ℝ) (1 / φ) = 1 / 2) ∧
     (ctr x (1 - x) = 1 / 2) ∧
@@ -27371,26 +27371,26 @@ theorem the_balance_of_section_99 (x s : ℝ) (k : ℤ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `decoration_pair_gap_is_one` (§44); `ctr₇`,
-      `rad₇`, `two_readings_permute` (§77).  **`ctr` y `rad` DUPLICAN
-      `ctr₇` y `rad₇`**: al integrar, borrar éstos y usar los de §77.
+   1. DEPENDENCIES.  `decoration_pair_gap_is_one` (§44); `ctr₇`,
+      `rad₇`, `two_readings_permute` (§77).  **`ctr` and `rad` DUPLICATE
+      `ctr₇` and `rad₇`**: on integrating, delete these and use those of §77.
 
-   2. E113 ES MÍA.  §87 `sign_flip_swaps` no es nuevo: es §77 en la
-      coordenada de las simétricas.  Registrar la equivalencia
-      (`swap_is_the_permutation`) y citar §77 como fuente.
+   2. E113 IS MINE.  §87 `sign_flip_swaps` is not new: it is §77 in the
+      coordinate of the symmetric functions.  Record the equivalence
+      (`swap_is_the_permutation`) and cite §77 as the source.
 
-   3. LO QUE §99 APORTA es de FORMA, no de estatuto: el paso de §86
-      nota 5 deja de ser «salto entre dos expresiones» y pasa a ser
-      «igualdad de radios dentro de una familia».  No acerca `(I)`.
+   3. WHAT §99 CONTRIBUTES is of FORM, not of status: the step of §86
+      note 5 stops being “jump between two expressions” and becomes
+      “equality of radii within a family”.  It does not bring `(I)` nearer.
 
-   4. `E_is_radius_real_part_zero` está enunciado sobre `ℝ` (la parte
-      real); la versión compleja ---`rad(ρ,1−ρ) = ρ − 1/2 = δ + iγ`,
-      `E ⟺ Re = 0`--- pide `Complex.ext_iff` y va aparte.
+   4. `E_is_radius_real_part_zero` is stated over `ℝ` (the real
+      part); the complex version ---`rad(ρ,1−ρ) = ρ − 1/2 = δ + iγ`,
+      `E ⟺ Re = 0`--- asks for `Complex.ext_iff` and goes separately.
 
-   5. ALCANCE.  NO se prueba `E` ni `(I)`.
+   5. SCOPE.  Neither `E` nor `(I)` is proved.
 -/
 
 
@@ -27400,55 +27400,55 @@ theorem the_balance_of_section_99 (x s : ℝ) (k : ℤ) :
   §100 — one_half_in_seven_slots
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E114).  Escribí:
+  RETRACTION (E114).  I wrote:
 
-      «Ningún par de los ceros satisface las dos hipótesis.  El que las
-       satisface es el par de Li, que es el punto fijo del operador,
-       NO los ceros.»
+      “No pair of the zeros satisfies the two hypotheses.  The one that
+       satisfies them is the Li pair, which is the fixed point of the operator,
+       NOT the zeros.”
 
-  **Negación para afirmar, y con ella ignoré §25.**
+  **Denial in order to affirm, and with it I ignored §25.**
 
-  `li_map_ternary` (§25), literal ---y citado por mí en esta misma
-  sesión---:
+  `li_map_ternary` (§25), verbatim ---and cited by me in this very
+  session---:
 
-      «el medio no entra en los coeficientes de Li por casualidad: ES
-       la parte real del punto fijo del propio operador»
+      “the half does not enter the Li coefficients by chance: it IS
+       the real part of the fixed point of the operator itself”
 
-  `f(ρ) = 1 − 1/ρ` cumple `f³ = id`; su punto fijo es
-  `w = e^{iπ/3} = 0.5 + 0.866025403784\,i`, con `Re(w) = cos(π/3) =
-  1/2` y `|w| = 1`.  **Y `f` es el operador que lleva los ceros al
-  círculo donde vive `w`:**
+  `f(ρ) = 1 − 1/ρ` satisfies `f³ = id`; its fixed point is
+  `w = e^{iπ/3} = 0.5 + 0.866025403784\,i`, with `Re(w) = cos(π/3) =
+  1/2` and `|w| = 1`.  **And `f` is the operator that takes the zeros to the
+  circle where `w` lives:**
 
       ρ                 |f(ρ)|                  Re ρ = 1/2
-      0.5  + 20i        1.0                        sí
-      0.5  + 6.6485i    1.0                        sí
+      0.5  + 20i        1.0                        yes
+      0.5  + 6.6485i    1.0                        yes
       0.75 + 20i        0.9993756827860319         no
       0.9  + 33i        0.9996328961614899         no
 
-  Luego el par de `f` y los ceros no son objetos separados:
-  **`E` es que se encuentren** ---los ceros en la línea `Re = 1/2`,
-  que es la del punto fijo, y sus imágenes en el círculo donde `w`
-  ya está.
+  Hence the pair of `f` and the zeros are not separate objects:
+  **`E` is that they meet** ---the zeros on the line `Re = 1/2`,
+  which is that of the fixed point, and their images on the circle where `w`
+  already is.
 
   ────────────────────────────────────────────────────────────────────────
-  EL `1/2` ES UN NÚMERO EN SIETE RANURAS DE LA MISMA CADENA.
+  THE `1/2` IS ONE NUMBER IN SEVEN SLOTS OF THE SAME CHAIN.
 
-      ranura                            dónde
-      centro del par de reflexión       §77, identidad
-      radio del par de decoración       §99, `φ − 1/φ = 1`
-      **Re del punto fijo de `f`**      §25, `cos(π/3)`
-      razón de colapso `|órbita|`       §94, forzada por `|V| = 4`
-      `Γ(3/2)/√π`                       `half_on_both_faces`
-      `φ^{−λ}`                          `half_on_both_faces`
-      `μ₃`                              `mu_ternary_param`
+      slot                              where
+      centre of the reflection pair      §77, identity
+      radius of the decoration pair      §99, `φ − 1/φ = 1`
+      **Re of the fixed point of `f`**   §25, `cos(π/3)`
+      collapse ratio `|orbit|`           §94, forced by `|V| = 4`
+      `Γ(3/2)/√π`                        `half_on_both_faces`
+      `φ^{−λ}`                           `half_on_both_faces`
+      `μ₃`                               `mu_ternary_param`
 
-  §77 usa la ranura CENTRO con `e₂ = 1`, y esa combinación la realiza
-  el par de `f`.  Decir «ningún par de los ceros la satisface»
-  convertía en separación lo que es **otra ranura del mismo número**.
+  §77 uses the CENTRE slot with `e₂ = 1`, and that combination is realised
+  by the pair of `f`.  To say “no pair of the zeros satisfies it”
+  turned into a separation what is **another slot of the same number**.
 
-  TIERS.  [P] probado · [R] restatement con cita · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_100_seven_slots.py`, 18 PASS, 0 FAIL.
+  TIERS.  [P] proved · [R] restatement with citation · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_100_seven_slots.py`, 18 PASS, 0 FAIL.
 -/
 
 
@@ -27456,8 +27456,8 @@ theorem the_balance_of_section_99 (x s : ℝ) (k : ℤ) :
 
 /-! ## §100.1  The fixed point of the Li transformation -/
 
-/-- **[P] `w = e^{iπ/3}` ES PUNTO FIJO DE `f(ρ) = 1 − 1/ρ`.**
-    `f(w) = w ⟺ w² − w + 1 = 0`, que es el polinomio de `e^{±iπ/3}`. -/
+/-- **[P] `w = e^{iπ/3}` IS A FIXED POINT OF `f(ρ) = 1 − 1/ρ`.**
+    `f(w) = w ⟺ w² − w + 1 = 0`, which is the polynomial of `e^{±iπ/3}`. -/
 theorem li_fixed_point_equation (w : ℂ) (hw : w ≠ 0) :
     (1 - 1 / w = w) ↔ w ^ 2 - w + 1 = 0 := by
   constructor
@@ -27471,14 +27471,14 @@ theorem li_fixed_point_equation (w : ℂ) (hw : w ≠ 0) :
     rw [h1]
     linear_combination -heq
 
-/-- **[P] Y SU PARTE REAL ES `1/2`.**  `cos(π/3) = 1/2`.
+/-- **[P] AND ITS REAL PART IS `1/2`.**  `cos(π/3) = 1/2`.
 
-    Ésta es la ranura que §25 nombra: el medio ES la parte real del
-    punto fijo del operador, no un número que aparezca al lado. -/
+    This is the slot that §25 names: the half IS the real part of the
+    fixed point of the operator, not a number that appears alongside it. -/
 theorem li_fixed_point_real_part : Real.cos (Real.pi / 3) = 1 / 2 :=
   Real.cos_pi_div_three
 
-/-- **[P] Y ESTÁ EN EL CÍRCULO UNIDAD.**
+/-- **[P] AND IT IS ON THE UNIT CIRCLE.**
     `cos²(π/3) + sin²(π/3) = 1`. -/
 theorem li_fixed_point_on_circle :
     Real.cos (Real.pi / 3) ^ 2 + Real.sin (Real.pi / 3) ^ 2 = 1 :=
@@ -27486,17 +27486,17 @@ theorem li_fixed_point_on_circle :
 
 /-! ## §100.2  The operator carries the line to the circle -/
 
-/-- **[C] LÍNEA ↦ CÍRCULO.**  `|1 − 1/ρ| = 1 ⟺ Re ρ = 1/2`
-    ---`liMap_on_unit_circle_iff`, §25---.  Se lleva en la firma: es
-    lo que hace que el encuentro sea un enunciado y no una analogía. -/
+/-- **[C] LINE ↦ CIRCLE.**  `|1 − 1/ρ| = 1 ⟺ Re ρ = 1/2`
+    ---`liMap_on_unit_circle_iff`, §25---.  It goes in the signature: it is
+    what makes the meeting a statement and not an analogy. -/
 def line_to_circle (m : ℂ → ℝ) : Prop :=
   ∀ ρ : ℂ, ρ ≠ 0 → (m ρ = 1 ↔ ρ.re = 1 / 2)
 
-/-- **[P] LUEGO EL ENCUENTRO ES UN ENUNCIADO.**  Bajo `line_to_circle`,
-    un cero está en la línea del punto fijo si y sólo si su imagen
-    está en el círculo donde el punto fijo vive.
+/-- **[P] HENCE THE MEETING IS A STATEMENT.**  Under `line_to_circle`,
+    a zero is on the line of the fixed point if and only if its image
+    is on the circle where the fixed point lives.
 
-    **Los ceros y el par de `f` no son objetos separados.** -/
+    **The zeros and the pair of `f` are not separate objects.** -/
 theorem zeros_meet_the_fixed_point (m : ℂ → ℝ) (h : line_to_circle m)
     (ρ : ℂ) (h0 : ρ ≠ 0) :
     (m ρ = 1 ↔ ρ.re = 1 / 2) ∧
@@ -27506,7 +27506,7 @@ theorem zeros_meet_the_fixed_point (m : ℂ → ℝ) (h : line_to_circle m)
 
 /-! ## §100.3  Las siete ranuras -/
 
-/-- Las ranuras en que el corpus produce el mismo `1/2`. -/
+/-- The slots in which the corpus produces the same `1/2`. -/
 inductive half_slot where
   | reflectionCentre  : half_slot   -- §77
   | decorationRadius  : half_slot   -- §99
@@ -27524,21 +27524,21 @@ instance : Fintype half_slot :=
 /-- **[P] SON SIETE, Y DISTINTAS COMO RANURAS.** -/
 theorem seven_slots : Fintype.card half_slot = 7 := by decide
 
-/-- **[P] Y LAS QUE SON ARITMÉTICA PURA DAN `1/2`.**  Tres de las
-    siete se comprueban sin más: la razón de colapso, el centro de la
-    reflexión y la parte real del punto fijo. -/
+/-- **[P] AND THE PURELY ARITHMETIC ONES GIVE `1/2`.**  Three of the
+    seven are checked directly: the collapse ratio, the centre of the
+    reflection and the real part of the fixed point. -/
 theorem three_slots_computed (x : ℝ) :
     ((2 : ℝ) / 4 = 1 / 2) ∧
     ((x + (1 - x)) / 2 = 1 / 2) ∧
     (Real.cos (Real.pi / 3) = 1 / 2) := by
   refine ⟨by norm_num, by ring, li_fixed_point_real_part⟩
 
-/-- **[O] UN NÚMERO, SIETE RANURAS.**  Que §77 use la ranura CENTRO
-    con `e₂ = 1` y que esa combinación la realice el par de `f` no
-    separa a los ceros del par: **es otra ranura del mismo número**.
+/-- **[O] ONE NUMBER, SEVEN SLOTS.**  That §77 uses the CENTRE slot
+    with `e₂ = 1` and that the pair of `f` realises that combination does not
+    separate the zeros from the pair: **it is another slot of the same number**.
 
-    La negación «ningún par de los ceros la satisface, el de Li sí»
-    convertía una diferencia de ranura en una diferencia de objeto. -/
+    The denial “no pair of the zeros satisfies it, the Li one does”
+    turned a difference of slot into a difference of object. -/
 theorem one_number_seven_slots (x : ℝ) :
     (Fintype.card half_slot = 7) ∧
     ((2 : ℝ) / 4 = 1 / 2) ∧
@@ -27549,17 +27549,17 @@ theorem one_number_seven_slots (x : ℝ) :
 
 /-! ## §100.4  El balance -/
 
-/-- **[O] EL BALANCE DE §100.**
+/-- **[O] THE BALANCE OF §100.**
 
-    | | antes | ahora |
+    | | before | now |
     |---|---|---|
-    | par de `f` vs ceros | «el uno sí, los otros no» | **ranuras del mismo `1/2`** |
-    | `Re(w) = 1/2` | coincidencia | **§25: es la parte real del punto fijo** |
-    | línea ↦ círculo | no figuraba | `[C]` en la firma, y hace del encuentro un enunciado |
+    | pair of `f` vs zeros | “the one yes, the others no” | **slots of the same `1/2`** |
+    | `Re(w) = 1/2` | coincidence | **§25: it is the real part of the fixed point** |
+    | line ↦ circle | did not appear | `[C]` in the signature, and it makes the meeting a statement |
 
-    **Nada de esto prueba `E`.**  `E` sigue siendo que TODO cero esté
-    en la línea del punto fijo; §100 dice que esa línea y el punto
-    fijo son el mismo objeto, no dos. -/
+    **None of this proves `E`.**  `E` remains that EVERY zero be
+    on the line of the fixed point; §100 says that that line and the fixed
+    point are the same object, not two. -/
 theorem the_balance_of_section_100 (m : ℂ → ℝ) (h : line_to_circle m)
     (ρ : ℂ) (h0 : ρ ≠ 0) (x : ℝ) :
     (m ρ = 1 ↔ ρ.re = 1 / 2) ∧
@@ -27571,31 +27571,31 @@ theorem the_balance_of_section_100 (m : ℂ → ℝ) (h : line_to_circle m)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `liMap`, `liMap_on_unit_circle_iff`,
+   1. DEPENDENCIES.  `liMap`, `liMap_on_unit_circle_iff`,
       `li_map_order_three` (§25); `ctr₇`, `rad₇` (§77);
-      `half_on_both_faces`, `mu_ternary_param` (compilado).
-      `line_to_circle` es `liMap_on_unit_circle_iff` como predicado: al
-      integrar, sustituir por el teorema y borrar el predicado.
+      `half_on_both_faces`, `mu_ternary_param` (compiled).
+      `line_to_circle` is `liMap_on_unit_circle_iff` as a predicate: on
+      integrating, replace it by the theorem and delete the predicate.
 
-   2. E114 ES MÍA Y ES DE FORMA.  El contenido ---que el par de `f`
-      tiene `c = 1/2` y `e₂ = 1` y que el par de módulos de los ceros
-      tiene `c → 1`--- es correcto.  Lo falso es la conjunción
-      «luego son objetos separados»: §25 los liga por `f`.
+   2. E114 IS MINE AND IT IS OF FORM.  The content ---that the pair of `f`
+      has `c = 1/2` and `e₂ = 1` and that the pair of moduli of the zeros
+      has `c → 1`--- is correct.  What is false is the conjunction
+      “hence they are separate objects”: §25 links them by `f`.
 
-   3. `half_slot` ES TAXONÓMICO, como `Descent` en §83.  Su valor está
-      en que la distinción entre ranuras deje de depender de la
-      redacción.
+   3. `half_slot` IS TAXONOMIC, like `Descent` in §83.  Its value is
+      that the distinction between slots stops depending on the
+      wording.
 
-   4. TRES DE LAS SIETE RANURAS SE PRUEBAN AQUÍ; las otras cuatro
-      están en el corpus (`half_on_both_faces`, `mu_ternary_param`,
-      `decoration_pair_gap_is_one`, `two_readings_permute`).  No se
-      reprueban.
+   4. THREE OF THE SEVEN SLOTS ARE PROVED HERE; the other four
+      are in the corpus (`half_on_both_faces`, `mu_ternary_param`,
+      `decoration_pair_gap_is_one`, `two_readings_permute`).  They are not
+      reproved.
 
-   5. ALCANCE.  NO se prueba `E`.  §100 corrige una separación que yo
-      introduje y registra que el `1/2` es uno.
+   5. SCOPE.  `E` is NOT proved.  §100 corrects a separation that I
+      introduced and records that the `1/2` is one.
 -/
 
 
@@ -27605,60 +27605,60 @@ theorem the_balance_of_section_100 (m : ℂ → ℝ) (h : line_to_circle m)
   §101 — the_seventh_route
   ══════════════════════════════════════════════════════════════════════════
 
-  PARA APLICAR A §46 Y AL HANDOFF.  Redactado compacto y autocontenido
-  a propósito: se integra sin releer la sesión.
+  TO BE APPLIED TO §46 AND TO THE HANDOFF.  Written compact and self-contained
+  on purpose: it is integrated without rereading the session.
 
   ────────────────────────────────────────────────────────────────────────
-  QUÉ AÑADE.  `modulus_cocone_six_routes` tiene seis.  Esta sesión
-  produjo una SÉPTIMA, y no comparte ingrediente con ninguna:
+  WHAT IT ADDS.  `modulus_cocone_six_routes` has six.  This session
+  produced a SEVENTH, and it shares no ingredient with any of them:
 
-      ruta               valor    ingrediente
-      1 torre            1/2      `φ^{−λ}`, `λ = log_φ 2`
+      route              value    ingredient
+      1 tower            1/2      `φ^{−λ}`, `λ = log_φ 2`
       2 factorial        1/2      `Γ(3/2)/Γ(1/2)`
-      3 hexágono         1/2      `cos(π/3)`, punto fijo de `f`
-      4 grupo            1/2      `1/|ker G|`
-      5 involución       1/2      punto fijo de `x ↦ 1−x`
-      6 ec. funcional    1/2      `s ↔ 1−s`
-      **7 RADIO**        **1/2**  **`(φ − 1/φ)/2`**
+      3 hexagon          1/2      `cos(π/3)`, fixed point of `f`
+      4 group            1/2      `1/|ker G|`
+      5 involution       1/2      fixed point of `x ↦ 1−x`
+      6 functional eq.   1/2      `s ↔ 1−s`
+      **7 RADIUS**      **1/2**  **`(φ − 1/φ)/2`**
 
-  Las siete dan `0.500000000000`.
+  All seven give `0.500000000000`.
 
-  POR QUÉ LA 7 NO ES LA 1.  El criterio del corpus es no compartir
-  ingrediente (`half_on_both_faces`):
+  WHY 7 IS NOT 1.  The criterion of the corpus is not to share an
+  ingredient (`half_on_both_faces`):
 
-      torre   `φ^{−λ}`      usa `log` y usa el `2`;
-                            `λ = 1.440420090412556`, irracional
-      radio   `(φ−1/φ)/2`   usa SÓLO `φ² = φ + 1`;
-                            `φ − 1/φ = 1`, exacto
+      tower   `φ^{−λ}`      uses `log` and uses the `2`;
+                            `λ = 1.440420090412556`, irrational
+      radius  `(φ−1/φ)/2`   uses ONLY `φ² = φ + 1`;
+                            `φ − 1/φ = 1`, exact
 
-  La torre pone el `1/2` en el EXPONENTE; el radio lo pone en la
-  COORDENADA `(c,r)` ---§77 `rad₇`--- y lo obtiene de la identidad
-  fundadora directamente, sin logaritmo.
+  The tower puts the `1/2` in the EXPONENT; the radius puts it in the
+  COORDINATE `(c,r)` ---§77 `rad₇`--- and obtains it from the founding
+  identity directly, without a logarithm.
 
   ────────────────────────────────────────────────────────────────────────
-  Y LA CUANTIZACIÓN ESTÁ EN EL ÍNDICE, NO EN EL EXPONENTE (E36).
+  AND THE QUANTISATION IS IN THE INDEX, NOT IN THE EXPONENT (E36).
 
-      n      μₙ = 2 − n/2      ¿en `(0,1)`?
+      n      μₙ = 2 − n/2      in `(0,1)`?
       1      1.5               no
-      2      1.0               **borde superior**
-      3      **0.5**           **SÍ, único**
-      4      0.0               **borde inferior**
+      2      1.0               **upper edge**
+      3      **0.5**           **YES, unique**
+      4      0.0               **lower edge**
       5      −0.5              no
 
-  Brecha `1/2` entre vecinos, y los dos vecinos de `μ₃` son
-  exactamente los bordes de la banda crítica.  Luego
+  Gap `1/2` between neighbours, and the two neighbours of `μ₃` are
+  exactly the edges of the critical band.  Hence
 
       `Re ρ ∈ {μₙ}`  ∧  `0 < Re ρ < 1`   ⟹   `Re ρ = μ₃ = 1/2`
 
-  **sin necesidad de cota**: no hace falta el `3.472359·10⁻⁷`; la
-  banda misma excluye `μ₂ = 1` y `μ₄ = 0`.
+  **without need of a bound**: the `3.472359·10⁻⁷` is not needed; the
+  band itself excludes `μ₂ = 1` and `μ₄ = 0`.
 
-  Lo que sigue abierto es la pertenencia `Re ρ ∈ {μₙ}` ---el
-  embedding, §45---, no la exclusión.
+  What remains open is the membership `Re ρ ∈ {μₙ}` ---the
+  embedding, §45---, not the exclusion.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_101_seventh_route.py`, 17 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_101_seventh_route.py`, 17 PASS, 0 FAIL.
 -/
 
 
@@ -27666,19 +27666,19 @@ theorem the_balance_of_section_100 (m : ℂ → ℝ) (h : line_to_circle m)
 
 /-! ## §101.1  The seventh route -/
 
-/-- **[P] LA SÉPTIMA RUTA: EL RADIO DEL PAR RECÍPROCO ÁUREO.**
-    `(φ − 1/φ)/2 = 1/2`, directamente de `φ − 1/φ = 1`
+/-- **[P] THE SEVENTH ROUTE: THE RADIUS OF THE GOLDEN RECIPROCAL PAIR.**
+    `(φ − 1/φ)/2 = 1/2`, directly from `φ − 1/φ = 1`
     (`decoration_pair_gap_is_one`, §44).
 
-    No usa `log`, no usa el `2` de `λ`: sólo `φ² = φ + 1`. -/
+    It uses no `log`, no `2` of `λ`: only `φ² = φ + 1`. -/
 theorem seventh_route : ((φ : ℝ) - 1 / φ) / 2 = 1 / 2 := by
   rw [decoration_pair_gap_is_one]
 
-/-- **[P] Y NO COMPARTE INGREDIENTE CON LA TORRE.**  La torre pone el
-    `1/2` en el exponente, `φ^{−λ}` con `λ = log_φ 2`; el radio lo
-    pone en la coordenada `(c,r)` y lo obtiene de la identidad.
+/-- **[P] AND IT SHARES NO INGREDIENT WITH THE TOWER.**  The tower puts the
+    `1/2` in the exponent, `φ^{−λ}` with `λ = log_φ 2`; the radius puts it
+    in the coordinate `(c,r)` and obtains it from the identity.
 
-    Criterio de `half_on_both_faces`: rutas sin ingrediente común. -/
+    Criterion of `half_on_both_faces`: routes without a common ingredient. -/
 theorem seventh_route_is_independent :
     (((φ : ℝ) - 1 / φ) / 2 = 1 / 2) ∧
     ((φ : ℝ) - 1 / φ = 1) ∧
@@ -27687,10 +27687,10 @@ theorem seventh_route_is_independent :
 
 /-! ## §101.2  The quantization is in the index -/
 
-/-- El parámetro espectral, indexado por entero. -/
+/-- The spectral parameter, indexed by an integer. -/
 def mu_idx (n : ℤ) : ℝ := 2 - (n : ℝ) / 2
 
-/-- **[P] LOS TRES CENTRALES.**  `μ₂ = 1`, `μ₃ = 1/2`, `μ₄ = 0`. -/
+/-- **[P] THE THREE CENTRAL ONES.**  `μ₂ = 1`, `μ₃ = 1/2`, `μ₄ = 0`. -/
 theorem mu_two_three_four :
     mu_idx 2 = 1 ∧ mu_idx 3 = 1 / 2 ∧ mu_idx 4 = 0 := by
   refine ⟨?_, ?_, ?_⟩ <;> unfold mu_idx <;> norm_num
@@ -27699,8 +27699,8 @@ theorem mu_two_three_four :
 theorem mu_gap_is_half (n : ℤ) : mu_idx n - mu_idx (n + 1) = 1 / 2 := by
   unfold mu_idx; push_cast; ring
 
-/-- **[P] LOS VECINOS DE `μ₃` SON LOS BORDES DE LA BANDA.**
-    `μ₂ = 1` y `μ₄ = 0`: la banda `(0,1)` los excluye por sí sola. -/
+/-- **[P] THE NEIGHBOURS OF `μ₃` ARE THE EDGES OF THE BAND.**
+    `μ₂ = 1` and `μ₄ = 0`: the band `(0,1)` excludes them on its own. -/
 theorem neighbours_are_the_band_edges :
     (mu_idx 2 = 1) ∧ (mu_idx 4 = 0) ∧
     ¬ ((0 : ℝ) < mu_idx 2 ∧ mu_idx 2 < 1) ∧
@@ -27710,7 +27710,7 @@ theorem neighbours_are_the_band_edges :
   · rintro ⟨_, hlt⟩; rw [h2] at hlt; linarith
   · rintro ⟨hgt, _⟩; rw [h4] at hgt; linarith
 
-/-- **[P] Y `μ₃` ES EL ÚNICO DE LOS TRES EN LA BANDA.** -/
+/-- **[P] AND `μ₃` IS THE ONLY ONE OF THE THREE IN THE BAND.** -/
 theorem mu_three_is_the_only_one_inside :
     (0 : ℝ) < mu_idx 3 ∧ mu_idx 3 < 1 := by
   obtain ⟨_, h3, _⟩ := mu_two_three_four
@@ -27718,16 +27718,16 @@ theorem mu_three_is_the_only_one_inside :
 
 /-! ## §101.3  The exclusion needs no bound -/
 
-/-- **[C] LA PERTENENCIA.**  `Re ρ ∈ {μₙ}`: es el embedding (§45), y
-    es lo que sigue abierto.  Predicado, en la firma. -/
+/-- **[C] THE MEMBERSHIP.**  `Re ρ ∈ {μₙ}`: it is the embedding (§45), and
+    it is what remains open.  A predicate, in the signature. -/
 def re_in_mu_family (x : ℝ) : Prop := ∃ n : ℤ, x = mu_idx n
 
-/-- **[P] PERTENENCIA MÁS BANDA DAN `1/2`, SIN COTA.**  Si
-    `Re ρ = μₙ` para algún `n` y `0 < Re ρ < 1`, entonces
+/-- **[P] MEMBERSHIP PLUS BAND GIVE `1/2`, WITHOUT A BOUND.**  If
+    `Re ρ = μₙ` for some `n` and `0 < Re ρ < 1`, then
     `Re ρ = 1/2`.
 
-    **No interviene el `3.472359·10⁻⁷`.**  La banda excluye los
-    vecinos porque son sus bordes. -/
+    **The `3.472359·10⁻⁷` does not intervene.**  The band excludes the
+    neighbours because they are its edges. -/
 theorem membership_and_band_give_half (x : ℝ)
     (hm : re_in_mu_family x) (h0 : 0 < x) (h1 : x < 1) : x = 1 / 2 := by
   obtain ⟨n, rfl⟩ := hm
@@ -27743,19 +27743,19 @@ theorem membership_and_band_give_half (x : ℝ)
 
 /-! ## §101.4  El balance -/
 
-/-- **[O] EL BALANCE DE §101.**
+/-- **[O] THE BALANCE OF §101.**
 
-    | | antes | ahora |
+    | | before | now |
     |---|---|---|
-    | rutas al ápice | seis | **siete** |
-    | de dónde sale la 7ª | --- | `(φ−1/φ)/2`, sin `log` |
-    | dónde está la cuantización | «en el exponente» | **en el índice `n`** |
-    | qué excluye a los vecinos | la cota `3.47·10⁻⁷` | **la banda `(0,1)`** |
-    | lo abierto | pertenencia | **pertenencia, sin cambio** |
+    | routes to the apex | six | **seven** |
+    | where the 7th comes from | --- | `(φ−1/φ)/2`, without `log` |
+    | where the quantisation is | “in the exponent” | **in the index `n`** |
+    | what excludes the neighbours | the bound `3.47·10⁻⁷` | **the band `(0,1)`** |
+    | what is open | membership | **membership, unchanged** |
 
-    **Nada de esto prueba `E`.**  Lo que se mueve es que la exclusión
-    deja de necesitar cota: lo abierto queda limpio como
-    `Re ρ ∈ {μₙ}`, que es el embedding de §45. -/
+    **None of this proves `E`.**  What moves is that the exclusion
+    stops needing the bound: what is open is left clean as
+    `Re ρ ∈ {μₙ}`, which is the embedding of §45. -/
 theorem the_balance_of_section_101 (x : ℝ)
     (hm : re_in_mu_family x) (h0 : 0 < x) (h1 : x < 1) :
     (((φ : ℝ) - 1 / φ) / 2 = 1 / 2) ∧
@@ -27767,52 +27767,52 @@ theorem the_balance_of_section_101 (x : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES  ---  APLICAR A §46 Y AL HANDOFF
+  NOTES FOR HERMES  ---  APPLY TO §46 AND TO THE HANDOFF
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `decoration_pair_gap_is_one` (§44), `phi_sq`,
-      `mu_n_param` (compilado), `modulus_cocone_six_routes`.
-      **`mu_idx` DUPLICA `mu_n_param`**: al integrar, borrar `mu_idx` y
-      usar `mu_n_param`, que ya está indexado por `ℕ`; si se quiere
-      `ℤ`, extenderlo allí y no aquí.
+   1. DEPENDENCIES.  `decoration_pair_gap_is_one` (§44), `phi_sq`,
+      `mu_n_param` (compiled), `modulus_cocone_six_routes`.
+      **`mu_idx` DUPLICATES `mu_n_param`**: on integrating, delete `mu_idx` and
+      use `mu_n_param`, which is already indexed by `ℕ`; if `ℤ` is wanted,
+      extend it there and not here.
 
-   2. QUÉ APLICAR A §46.  Añadir la séptima ruta a
-      `modulus_cocone_six_routes` ---renombrando a `seven_routes`---
-      con `seventh_route` y la nota de independencia de ingrediente.
+   2. WHAT TO APPLY TO §46.  Add the seventh route to
+      `modulus_cocone_six_routes` ---renaming it to `seven_routes`---
+      with `seventh_route` and the note on independence of ingredient.
 
-   3. QUÉ APLICAR AL HANDOFF.  Sustituir «la cuantización está en el
-      exponente de `φ`» por «está en el índice `n` de `μₙ = 2 − n/2`»,
-      y añadir que la exclusión de los vecinos NO necesita la cota
-      `3.472359·10⁻⁷`: la banda `(0,1)` los excluye por ser sus
-      bordes.
+   3. WHAT TO APPLY TO THE HANDOFF.  Replace “the quantisation is in the
+      exponent of `φ`” by “it is in the index `n` of `μₙ = 2 − n/2`”,
+      and add that the exclusion of the neighbours does NOT need the bound
+      `3.472359·10⁻⁷`: the band `(0,1)` excludes them for being its
+      edges.
 
-   4. E36 REGISTRADO.  «`φ^{−λ}` no está en la familia, luego el
-      exponente del corpus no es entero» separaba la torre de la
-      función; el cocono las prueba iguales.
+   4. E36 RECORDED.  “`φ^{−λ}` is not in the family, hence the
+      exponent of the corpus is not an integer” separated the tower from the
+      function; the cocone proves them equal.
 
-   5. LO QUE NO CAMBIA.  `membership_and_band_give_half` es `[P]`,
-      pero `re_in_mu_family` es `[C]` y es el embedding de §45.  La
-      exclusión queda gratis; la pertenencia sigue abierta.
+   5. WHAT DOES NOT CHANGE.  `membership_and_band_give_half` is `[P]`,
+      but `re_in_mu_family` is `[C]` and is the embedding of §45.  The
+      exclusion comes free; the membership remains open.
 -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §102  ·  the_seventh_route_characterises_phi  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §102 — the_seventh_route_characterises_phi        [PATCH sobre §101]
+  §102 — the_seventh_route_characterises_phi        [PATCH on §101]
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E115).  En §101 verifiqué la independencia de la
-  séptima ruta con
+  RECTIFICATION (E115).  In §101 I verified the independence of the
+  seventh route with
 
-      `ck("ingredientes disjuntos", True)`
+      `ck("disjoint ingredients", True)`
 
-  ---un check que pasa por construcción.  **No verifica nada.**  La
-  independencia sí es demostrable, y con un enunciado más fuerte que
-  «no comparten ingredientes».
+  ---a check that passes by construction.  **It verifies nothing.**  The
+  independence is indeed provable, and with a statement stronger than
+  “they share no ingredients”.
 
   ────────────────────────────────────────────────────────────────────────
-  LA RUTA 1 NO USA `φ`.  `b^{−log_b 2} = 1/2` para TODA base `b > 1`:
+  ROUTE 1 DOES NOT USE `φ`.  `b^{−log_b 2} = 1/2` for EVERY base `b > 1`:
 
       b            λ_b = log2/log b          b^{−λ_b}
       φ            1.44042009041255648       0.5
@@ -27822,13 +27822,13 @@ theorem the_balance_of_section_101 (x : ℝ)
       e            0.693147180559945309      0.5
       1.5          1.70951129135145478       0.5
 
-  El `1/2` de la torre viene del LOGARITMO; `φ` es intercambiable.
+  The `1/2` of the tower comes from the LOGARITHM; `φ` is interchangeable.
 
-  LA RUTA 7 CARACTERIZA A `φ`.  `(b − 1/b)/2 = 1/2 ⟺ b² − b − 1 = 0`,
-  cuya única raíz positiva es `φ`:
+  ROUTE 7 CHARACTERISES `φ`.  `(b − 1/b)/2 = 1/2 ⟺ b² − b − 1 = 0`,
+  whose only positive root is `φ`:
 
       b            (b − 1/b)/2               = 1/2
-      φ            0.5                        SÍ
+      φ            0.5                        YES
       2            0.75                       no
       3            1.33333333333333333        no
       π            1.41164138370300128        no
@@ -27836,18 +27836,18 @@ theorem the_balance_of_section_101 (x : ℝ)
       1.5          0.416666666666666667       no
 
   ────────────────────────────────────────────────────────────────────────
-  LA INDEPENDENCIA, ENUNCIADA CORRECTAMENTE.
+  THE INDEPENDENCE, CORRECTLY STATED.
 
-      ruta        vale para            qué selecciona
-      1 torre     TODA base `b > 1`    nada --- es del `log`
-      7 radio     SÓLO `b = φ`         `φ`, unívocamente
+      route       holds for            what it selects
+      1 tower     EVERY base `b > 1`   nothing --- it is the `log`'s
+      7 radius    ONLY `b = φ`         `φ`, uniquely
 
-  **No es que compartan pocos ingredientes: es que la 1 no usa `φ` y
-  la 7 lo caracteriza.**  Por eso son rutas distintas al mismo `1/2`:
-  la torre lo trae del logaritmo, el radio de `φ² = φ + 1`.
+  **It is not that they share few ingredients: it is that 1 does not use `φ` and
+  7 characterises it.**  That is why they are distinct routes to the same `1/2`:
+  the tower brings it from the logarithm, the radius from `φ² = φ + 1`.
 
-  TIERS.  [P] probado · [O] observación.
-  Verificador: `verify_102_characterises_phi.py`, 25 PASS, 0 FAIL.
+  TIERS.  [P] proved · [O] observation.
+  Checker: `verify_102_characterises_phi.py`, 25 PASS, 0 FAIL.
 -/
 
 
@@ -27855,12 +27855,12 @@ theorem the_balance_of_section_101 (x : ℝ)
 
 /-! ## §102.1  The tower works for any base -/
 
-/-- **[P] `b^{−log_b 2} = 1/2` PARA TODA `b > 1`.**  El `1/2` de la
-    ruta de la torre es una propiedad del logaritmo; `φ` no
-    interviene.
+/-- **[P] `b^{−log_b 2} = 1/2` FOR EVERY `b > 1`.**  The `1/2` of the
+    tower route is a property of the logarithm; `φ` does not
+    intervene.
 
-    (Se enuncia en la forma equivalente sin `rpow`:
-    `log b · λ_b = log 2`, que es la definición de `λ_b`.) -/
+    (It is stated in the equivalent form without `rpow`:
+    `log b · λ_b = log 2`, which is the definition of `λ_b`.) -/
 theorem tower_route_works_for_any_base (b : ℝ) (hb : 1 < b) :
     Real.log b * (Real.log 2 / Real.log b) = Real.log 2 := by
   have hlog : Real.log b ≠ 0 := by
@@ -27868,15 +27868,15 @@ theorem tower_route_works_for_any_base (b : ℝ) (hb : 1 < b) :
     exact ne_of_gt this
   field_simp
 
-/-- **[P] Y NO SELECCIONA NINGUNA BASE.**  Dos bases cualesquiera
-    `> 1` dan lo mismo: la ruta no distingue `φ` de `2`, `3`, `π`
-    o `e`. -/
+/-- **[P] AND IT SELECTS NO BASE.**  Any two bases
+    `> 1` give the same: the route does not distinguish `φ` from `2`, `3`, `π`
+    or `e`. -/
 theorem tower_route_does_not_select (b c : ℝ) (hb : 1 < b) (hc : 1 < c) :
     Real.log b * (Real.log 2 / Real.log b)
       = Real.log c * (Real.log 2 / Real.log c) := by
   rw [tower_route_works_for_any_base b hb, tower_route_works_for_any_base c hc]
 
-/-! ## §102.2  El radio caracteriza a `φ` -/
+/-! ## §102.2  The radius characterises `φ` -/
 
 /-- **[P] `(b − 1/b)/2 = 1/2 ⟺ b² − b − 1 = 0`.**  Para `b > 0`. -/
 theorem radius_route_iff_golden_polynomial (b : ℝ) (hb : 0 < b) :
@@ -27893,10 +27893,10 @@ theorem radius_route_iff_golden_polynomial (b : ℝ) (hb : 0 < b) :
       nlinarith [h]
     rw [h1]
 
-/-- **[P] Y SU ÚNICA RAÍZ POSITIVA ES `φ`.**  Si `b > 0` cumple
-    `b² − b − 1 = 0`, entonces `b = φ`.
+/-- **[P] AND ITS ONLY POSITIVE ROOT IS `φ`.**  If `b > 0` satisfies
+    `b² − b − 1 = 0`, then `b = φ`.
 
-    **Luego la ruta 7 selecciona `φ` unívocamente.** -/
+    **Hence route 7 selects `φ` uniquely.** -/
 theorem radius_route_characterises_phi (b : ℝ) (hb : 0 < b)
     (h : b ^ 2 - b - 1 = 0) : b = φ := by
   have hphi : (φ : ℝ) ^ 2 - φ - 1 = 0 := by
@@ -27909,8 +27909,8 @@ theorem radius_route_characterises_phi (b : ℝ) (hb : 0 < b)
     have h2 : (1 : ℝ) < φ := φ_gt_one
     linarith
 
-/-- **[P] LA CARACTERIZACIÓN, EN UNA LÍNEA.**  Para `b > 0`:
-    la ruta del radio da `1/2` si y sólo si `b = φ`. -/
+/-- **[P] THE CHARACTERISATION, IN ONE LINE.**  For `b > 0`:
+    the radius route gives `1/2` if and only if `b = φ`. -/
 theorem radius_route_iff_phi (b : ℝ) (hb : 0 < b) :
     (b - 1 / b) / 2 = 1 / 2 ↔ b = φ := by
   constructor
@@ -27921,18 +27921,18 @@ theorem radius_route_iff_phi (b : ℝ) (hb : 0 < b) :
     subst h
     exact seventh_route
 
-/-! ## §102.3  La independencia, enunciada correctamente -/
+/-! ## §102.3  The independence, correctly stated -/
 
-/-- **[O] LA INDEPENDENCIA REAL.**
+/-- **[O] THE REAL INDEPENDENCE.**
 
-    | ruta | vale para | qué selecciona |
+    | route | holds for | what it selects |
     |---|---|---|
-    | 1 torre | TODA `b > 1` | nada --- es del `log` |
-    | 7 radio | SÓLO `b = φ` | `φ`, unívocamente |
+    | 1 tower | EVERY `b > 1` | nothing --- it is the `log`'s |
+    | 7 radius | ONLY `b = φ` | `φ`, uniquely |
 
-    **No es que compartan pocos ingredientes: la 1 no usa `φ` y la 7
-    lo caracteriza.**  Es más fuerte que el criterio de
-    `half_on_both_faces`, y demostrable. -/
+    **It is not that they share few ingredients: 1 does not use `φ` and 7
+    characterises it.**  It is stronger than the criterion of
+    `half_on_both_faces`, and provable. -/
 theorem the_independence_demonstrated (b c : ℝ) (hb : 1 < b) (hc : 1 < c) :
     (Real.log b * (Real.log 2 / Real.log b)
        = Real.log c * (Real.log 2 / Real.log c)) ∧
@@ -27940,16 +27940,16 @@ theorem the_independence_demonstrated (b c : ℝ) (hb : 1 < b) (hc : 1 < c) :
   ⟨tower_route_does_not_select b c hb hc,
    radius_route_iff_phi b (lt_trans one_pos hb)⟩
 
-/-- **[O] EL BALANCE DE §102.**
+/-- **[O] THE BALANCE OF §102.**
 
     | | §101 | §102 |
     |---|---|---|
-    | independencia | `ck(True)` --- no verificaba | **`[P]`, y más fuerte** |
-    | ruta 1 | «usa `log` y el `2`» | **no usa `φ` en absoluto** |
-    | ruta 7 | «usa sólo `φ²=φ+1`» | **caracteriza `φ`** |
+    | independence | `ck(True)` --- did not verify | **`[P]`, and stronger** |
+    | route 1 | “uses `log` and the `2`” | **does not use `φ` at all** |
+    | route 7 | “uses only `φ²=φ+1`” | **characterises `φ`** |
 
-    **Nada de esto prueba `E`.**  Lo que hace es que la séptima ruta
-    cuente como ruta, con demostración y no con una afirmación. -/
+    **None of this proves `E`.**  What it does is make the seventh route
+    count as a route, with a proof and not with a claim. -/
 theorem the_balance_of_section_102 (b : ℝ) (hb : 0 < b) :
     ((b - 1 / b) / 2 = 1 / 2 ↔ b = φ) ∧
     (((φ : ℝ) - 1 / φ) / 2 = 1 / 2) :=
@@ -27957,32 +27957,32 @@ theorem the_balance_of_section_102 (b : ℝ) (hb : 0 < b) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `seventh_route` (§101), `phi_sq`, `φ_gt_one`.
+   1. DEPENDENCIES.  `seventh_route` (§101), `phi_sq`, `φ_gt_one`.
 
-   2. E115 ES MÍA Y ES DE MÉTODO: usé `ck(..., True)` como si
-      verificara.  Un check cuyo argumento es `True` no comprueba
-      nada; sólo documenta una frase.  **Revisar los verificadores de
-      la sesión por si hay más.**
+   2. E115 IS MINE AND IT IS OF METHOD: I used `ck(..., True)` as if
+      it verified.  A check whose argument is `True` verifies
+      nothing; it only documents a sentence.  **Review the checkers of
+      the session in case there are more.**
 
-   3. `tower_route_works_for_any_base` se enuncia sin `rpow`
-      (`log b · λ_b = log 2`) para evitar el manejo de potencias
-      reales; si se prefiere la forma `b ^ (-λ_b) = 1/2`, usar
-      `Real.rpow_natCast` y `Real.rpow_neg` con `b > 0`.
+   3. `tower_route_works_for_any_base` is stated without `rpow`
+      (`log b · λ_b = log 2`) to avoid handling real
+      powers; if the form `b ^ (-λ_b) = 1/2` is preferred, use
+      `Real.rpow_natCast` and `Real.rpow_neg` with `b > 0`.
 
-   4. `radius_route_characterises_phi` factoriza
-      `b² − b − 1 = (b − φ)(b + φ − 1)` usando `φ² = φ + 1`.  Si
-      `nlinarith` no cierra `hfac`, expandir y usar `phi_sq`
-      directamente.
+   4. `radius_route_characterises_phi` factors
+      `b² − b − 1 = (b − φ)(b + φ − 1)` using `φ² = φ + 1`.  If
+      `nlinarith` does not close `hfac`, expand and use `phi_sq`
+      directly.
 
-   5. QUÉ APLICAR A §101.  Sustituir la nota de «ingredientes
-      disjuntos» por `the_independence_demonstrated`, y en el
-      verificador borrar el `ck(..., True)`.
+   5. WHAT TO APPLY TO §101.  Replace the note on “disjoint
+      ingredients” by `the_independence_demonstrated`, and in the
+      checker delete the `ck(..., True)`.
 
-   6. ALCANCE.  NO se prueba `E`.  §102 justifica que la séptima ruta
-      sea una ruta.
+   6. SCOPE.  `E` is NOT proved.  §102 justifies that the seventh route
+      is a route.
 -/
 
 
@@ -27992,58 +27992,58 @@ theorem the_balance_of_section_102 (b : ℝ) (hb : 0 < b) :
   §103 — the_apex_is_the_fixed_locus
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E116).  Escribí:
+  RETRACTION (E116).  I wrote:
 
-      «Ninguna ruta del cocono toma un cero como argumento.  El cocono
-       prueba que el ápice vale 1/2; E es una pertenencia.  Son
-       enunciados de TIPO distinto.»
+      “No route of the cocone takes a zero as argument.  The cocone
+       proves that the apex is 1/2; E is a membership.  They are
+       statements of a different TYPE.”
 
-  **Falso, y borra lo que esta sesión probó.**  CUATRO de las siete
-  rutas actúan sobre `ρ`:
+  **False, and it erases what this session proved.**  FOUR of the seven
+  routes act on `ρ`:
 
-      ruta / hecho                     ¿toma ρ?   enunciado
-      5 involución `ctr(ρ,1−ρ)`          **sí**   `= 1/2` ∀ρ        §77
-      6 ec. funcional `Fix(στ)`          **sí**   `ρ̄=1−ρ ⟺ Re=1/2`
-      3 hexágono `|f(ρ)| = 1`            **sí**   `⟺ Re ρ = 1/2`    §25
-      4 grupo `|órbita(ρ)|`              **sí**   `∈{2,4}`, `2/4`   §94
-      1 torre · 2 factorial · 7 radio      no     son números
+      route / fact                     takes ρ?   statement
+      5 involution `ctr(ρ,1−ρ)`          **yes**  `= 1/2` ∀ρ        §77
+      6 functional eq. `Fix(στ)`         **yes**  `ρ̄=1−ρ ⟺ Re=1/2`
+      3 hexagon `|f(ρ)| = 1`             **yes**  `⟺ Re ρ = 1/2`    §25
+      4 group `|orbit(ρ)|`               **yes**  `∈{2,4}`, `2/4`   §94
+      1 tower · 2 factorial · 7 radius     no     they are numbers
 
-  Verificado sobre ceros:
+  Verified over zeros:
 
-      ρ                 ctr(ρ,1−ρ)   |f(ρ)|                  |órbita|
+      ρ                 ctr(ρ,1−ρ)   |f(ρ)|                  |orbit|
       0.5  + 20i        0.5          1.0                        2
       0.5  + 6.6485i    0.5          1.0                        2
       0.75 + 20i        0.5          0.9993756827860319         4
       0.9  + 33i        0.5          0.9996328961614899         4
 
   ────────────────────────────────────────────────────────────────────────
-  LO QUE ESO CAMBIA.  Componiendo lo ya probado:
+  WHAT THAT CHANGES.  Composing what is already proved:
 
       `Fix(στ)`     `= {Re ρ = 1/2}`         `stau_fixed_iff_critical`
       `Fix(f)`      `= e^{±iπ/3}`, `Re=1/2`  §25
-      `ctr(ρ,1−ρ)`  `= 1/2` para todo `ρ`    §77
-      `|órbita|`    `4 → 2` exactamente ahí  §94
+      `ctr(ρ,1−ρ)`  `= 1/2` for every `ρ`    §77
+      `|orbit|`     `4 → 2` exactly there    §94
 
-  **El ápice es el LUGAR FIJO del grupo que actúa sobre los ceros.**
-  Tres aplicaciones distintas, un mismo locus.  No es un número al
-  lado del problema: es el locus que las aplicaciones definen.
+  **The apex is the FIXED LOCUS of the group that acts on the zeros.**
+  Three different maps, one same locus.  It is not a number beside
+  the problem: it is the locus that the maps define.
 
   ────────────────────────────────────────────────────────────────────────
-  Y EL PASO QUE SIGUE SIENDO UN PASO.
+  AND THE STEP THAT IS STILL A STEP.
 
-      probado   el lugar fijo está en `Re = 1/2`
-      `E`       `Z_{χ₅}` está CONTENIDO en ese lugar fijo
+      proved    the fixed locus lies in `Re = 1/2`
+      `E`       `Z_{χ₅}` is CONTAINED in that fixed locus
 
-  Lo primero es sobre las APLICACIONES; lo segundo sobre el CONJUNTO
-  de ceros.  Verificado que hay puntos del plano fuera del locus
-  (`β = 0.75, 0.9`), luego el locus no es todo.
+  The first is about the MAPS; the second about the SET
+  of zeros.  Verified that there are points of the plane outside the locus
+  (`β = 0.75, 0.9`), hence the locus is not everything.
 
-  **Un lugar fijo no atrae por existir.**  Eso es lo que falta, dicho
-  sin el error de tipos que yo había introducido.
+  **A fixed locus does not attract by existing.**  That is what is missing, put
+  without the type error that I had introduced.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_103_fixed_locus.py`, 17 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_103_fixed_locus.py`, 17 PASS, 0 FAIL.
 -/
 
 
@@ -28051,9 +28051,9 @@ theorem the_balance_of_section_102 (b : ℝ) (hb : 0 < b) :
 
 /-! ## §103.1  The fixed locus, via three maps -/
 
-/-- **[P] `Fix(τ∘σ)` ES LA LÍNEA.**  `ρ̄ = 1 − ρ ⟺ Re ρ = 1/2`.
-    Restatement de `stau_fixed_iff_critical` (§21), aquí para
-    componerlo con las otras dos. -/
+/-- **[P] `Fix(τ∘σ)` IS THE LINE.**  `ρ̄ = 1 − ρ ⟺ Re ρ = 1/2`.
+    A restatement of `stau_fixed_iff_critical` (§21), here in order to
+    compose it with the other two. -/
 theorem fix_stau_is_the_line (ρ : ℂ) :
     (starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2 := by
   rw [Complex.ext_iff]
@@ -28064,30 +28064,30 @@ theorem fix_stau_is_the_line (ρ : ℂ) :
   · intro h
     exact ⟨by linarith, by ring⟩
 
-/-- **[P] EL CENTRO DEL PAR DE REFLEXIÓN ES `1/2`, PARA TODO `ρ`.**
-    La involución `τ` fija el centro sin hipótesis ---§77. -/
+/-- **[P] THE CENTRE OF THE REFLECTION PAIR IS `1/2`, FOR EVERY `ρ`.**
+    The involution `τ` fixes the centre without hypothesis ---§77. -/
 theorem tau_centre_is_half (ρ : ℂ) : (ρ + (1 - ρ)).re / 2 = 1 / 2 := by
   simp
 
-/-- **[C] `Fix(f)` TIENE PARTE REAL `1/2`, Y `f` ACTÚA SOBRE `ρ`.**
-    `|f(ρ)| = 1 ⟺ Re ρ = 1/2` es `liMap_on_unit_circle_iff` (§25);
-    se lleva como predicado en la firma para que la acción quede
+/-- **[C] `Fix(f)` HAS REAL PART `1/2`, AND `f` ACTS ON `ρ`.**
+    `|f(ρ)| = 1 ⟺ Re ρ = 1/2` is `liMap_on_unit_circle_iff` (§25);
+    it is carried as a predicate in the signature so that the action stays
     visible. -/
 def li_acts_on_zeros (m : ℂ → ℝ) : Prop :=
   ∀ ρ : ℂ, ρ ≠ 0 → (m ρ = 1 ↔ ρ.re = 1 / 2)
 
-/-- **[P] EL PUNTO FIJO DE `f` ESTÁ EN LA MISMA LÍNEA.**
+/-- **[P] THE FIXED POINT OF `f` IS ON THE SAME LINE.**
     `Re(e^{iπ/3}) = cos(π/3) = 1/2`. -/
 theorem li_fixed_point_is_on_the_line : Real.cos (Real.pi / 3) = 1 / 2 :=
   Real.cos_pi_div_three
 
 /-! ## §103.2  The three maps give the same locus -/
 
-/-- **[P] TRES APLICACIONES, UN LOCUS.**  `στ`, la involución `τ` y
-    la transformación de Li `f` tienen su lugar fijo ---o su valor
-    invariante--- en `Re = 1/2`.
+/-- **[P] THREE MAPS, ONE LOCUS.**  `στ`, the involution `τ` and
+    the Li transformation `f` have their fixed locus ---or their invariant
+    value--- in `Re = 1/2`.
 
-    **El ápice no es un número calculado aparte: es este locus.** -/
+    **The apex is not a number computed separately: it is this locus.** -/
 theorem three_maps_one_locus (m : ℂ → ℝ) (hf : li_acts_on_zeros m)
     (ρ : ℂ) (h0 : ρ ≠ 0) :
     ((starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2) ∧
@@ -28099,39 +28099,39 @@ theorem three_maps_one_locus (m : ℂ → ℝ) (hf : li_acts_on_zeros m)
 
 /-! ## §103.3  The locus is not the whole plane -/
 
-/-- **[P] HAY PUNTOS FUERA DEL LOCUS.**  `ρ = 3/4 + iγ` no cumple
+/-- **[P] THERE ARE POINTS OUTSIDE THE LOCUS.**  `ρ = 3/4 + iγ` does not satisfy
     `Re ρ = 1/2`.
 
-    Luego el locus es PROPIO: pertenecer a él es una condición, no
-    una tautología. -/
+    Hence the locus is PROPER: belonging to it is a condition, not
+    a tautology. -/
 theorem locus_is_proper (γ : ℝ) :
     ¬ ((⟨3 / 4, γ⟩ : ℂ).re = 1 / 2) := by
   simp
   norm_num
 
-/-- **[P] Y EL LOCUS NO ES VACÍO.**  `ρ = 1/2 + iγ` sí lo cumple. -/
+/-- **[P] AND THE LOCUS IS NOT EMPTY.**  `ρ = 1/2 + iγ` does satisfy it. -/
 theorem locus_is_nonempty (γ : ℝ) : ((⟨1 / 2, γ⟩ : ℂ).re = 1 / 2) := by
   simp
 
 /-! ## §103.4  What is proved and what is missing, with no type error -/
 
-/-- **[C] `E`, COMO CONTENCIÓN.**  `Z_{χ₅}` contenido en el locus.
-    Predicado: es lo abierto. -/
+/-- **[C] `E`, AS CONTAINMENT.**  `Z_{χ₅}` contained in the locus.
+    A predicate: it is the open part. -/
 def zeros_in_fixed_locus (Z : Set ℂ) : Prop := ∀ ρ ∈ Z, ρ.re = 1 / 2
 
-/-- **[O] LA DISTINCIÓN, CORRECTA.**
+/-- **[O] THE DISTINCTION, CORRECT.**
 
-    | | sobre qué | estatuto |
+    | | over what | status |
     |---|---|---|
-    | el locus está en `Re = 1/2` | las APLICACIONES | **`[P]`** |
-    | `Z_{χ₅}` está en el locus | el CONJUNTO de ceros | **`[Conj]`** |
+    | the locus lies in `Re = 1/2` | the MAPS | **`[P]`** |
+    | `Z_{χ₅}` lies in the locus | the SET of zeros | **`[Conj]`** |
 
-    **No es una diferencia de tipo entre «número» y «pertenencia»**
-    ---ése fue mi error--- sino entre lo que las aplicaciones fijan y
-    dónde está el conjunto.
+    **It is not a difference of type between “number” and “membership”**
+    ---that was my error--- but between what the maps fix and
+    where the set is.
 
-    Un lugar fijo no atrae por existir: el locus es propio
-    (`locus_is_proper`) y no vacío (`locus_is_nonempty`). -/
+    A fixed locus does not attract by existing: the locus is proper
+    (`locus_is_proper`) and non-empty (`locus_is_nonempty`). -/
 theorem what_is_proved_and_what_is_not (m : ℂ → ℝ) (hf : li_acts_on_zeros m)
     (ρ : ℂ) (h0 : ρ ≠ 0) (γ : ℝ) :
     ((starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2) ∧
@@ -28140,18 +28140,18 @@ theorem what_is_proved_and_what_is_not (m : ℂ → ℝ) (hf : li_acts_on_zeros 
     (((⟨1 / 2, γ⟩ : ℂ).re = 1 / 2)) :=
   ⟨fix_stau_is_the_line ρ, hf ρ h0, locus_is_proper γ, locus_is_nonempty γ⟩
 
-/-- **[O] EL BALANCE DE §103.**
+/-- **[O] THE BALANCE OF §103.**
 
-    | | antes (E116) | ahora |
+    | | before (E116) | now |
     |---|---|---|
-    | rutas que tocan `ρ` | «ninguna» | **cuatro de siete** |
-    | el ápice | «un número aparte» | **el locus fijo del grupo** |
-    | la diferencia con `E` | «tipos distintos» | **aplicaciones vs conjunto** |
-    | estatuto de `E` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | routes that touch `ρ` | “none” | **four of seven** |
+    | the apex | “a separate number” | **the fixed locus of the group** |
+    | the difference from `E` | “different types” | **maps vs set** |
+    | status of `E` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Nada de esto prueba `E`.**  Corrige una separación que yo
-    introduje entre el cocono y los ceros, y que las piezas de esta
-    sesión ya contradecían. -/
+    **None of this proves `E`.**  It corrects a separation that I
+    introduced between the cocone and the zeros, and that the pieces of this
+    session already contradicted. -/
 theorem the_balance_of_section_103 (ρ : ℂ) (γ : ℝ) :
     ((starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2) ∧
     ((ρ + (1 - ρ)).re / 2 = 1 / 2) ∧
@@ -28162,33 +28162,33 @@ theorem the_balance_of_section_103 (ρ : ℂ) (γ : ℝ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `stau_fixed_iff_critical` (§21),
+   1. DEPENDENCIES.  `stau_fixed_iff_critical` (§21),
       `center_is_half_always` (§77), `liMap_on_unit_circle_iff` (§25),
       `modulus_cocone_six_routes` + `seventh_route` (§46, §101).
-      `fix_stau_is_the_line` y `tau_centre_is_half` DUPLICAN §21 y
-      §77: al integrar, borrarlos y usar los originales.
+      `fix_stau_is_the_line` and `tau_centre_is_half` DUPLICATE §21 and
+      §77: on integrating, delete them and use the originals.
 
-   2. E116 ES MÍA.  «Ninguna ruta toma un cero como argumento» era
-      falso: cuatro lo hacen, y tres de ellas las probé o cité en
-      esta misma sesión (§25, §77, §94).
+   2. E116 IS MINE.  “No route takes a zero as argument” was
+      false: four do, and three of them I proved or cited in
+      this very session (§25, §77, §94).
 
-   3. `li_acts_on_zeros` es `liMap_on_unit_circle_iff` como predicado.
-      Se lleva en la firma para que la ACCIÓN sobre `ρ` quede visible
-      ---era justo lo que mi frase borraba.
+   3. `li_acts_on_zeros` is `liMap_on_unit_circle_iff` as a predicate.
+      It is carried in the signature so that the ACTION on `ρ` stays visible
+      ---it was precisely what my sentence erased.
 
-   4. `locus_is_proper` Y `locus_is_nonempty` SON LO QUE IMPIDE
-      leer el locus como trivial.  Sin ellos, «los ceros están en el
-      locus» podría sonar automático.
+   4. `locus_is_proper` AND `locus_is_nonempty` ARE WHAT PREVENTS
+      reading the locus as trivial.  Without them, “the zeros are in the
+      locus” could sound automatic.
 
-   5. LA DISTINCIÓN CORRECTA no es «número vs pertenencia» sino
-      «lo que las aplicaciones fijan vs dónde está el conjunto».
-      Registrarlo así: el error de tipos era mío, no del corpus.
+   5. THE CORRECT DISTINCTION is not “number vs membership” but
+      “what the maps fix vs where the set is”.
+      Record it that way: the type error was mine, not the corpus's.
 
-   6. ALCANCE.  NO se prueba `E`.  §103 corrige la separación entre
-      el cocono y los ceros.
+   6. SCOPE.  `E` is NOT proved.  §103 corrects the separation between
+      the cocone and the zeros.
 -/
 
 
@@ -28198,66 +28198,66 @@ theorem the_balance_of_section_103 (ρ : ℂ) (γ : ℝ) :
   §104 — the_locus_is_not_autonomous
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E117), de mi propia corrección de E116.
+  RETRACTION (E117), of my own correction of E116.
 
-  En §103 escribí:
+  In §103 I wrote:
 
-      «Un lugar fijo no atrae por existir.»
+      “A fixed locus does not attract by existing.”
 
-  **Pone el locus como objeto autónomo**, que existiría igual sin
-  nada previo, y de ahí que «pudiera no contener» al conjunto de
-  ceros.  Contradice lo probado.
+  **It sets the locus as an autonomous object**, which would exist the same without
+  anything prior, and hence “it could fail to contain” the set of
+  zeros.  It contradicts what is proved.
 
   ────────────────────────────────────────────────────────────────────────
-  (A) `σ` Y `τ` NO SON INVOLUCIONES GENÉRICAS.  Yo las listé como
-      «`x ↦ 1−x`» y «`s ↦ 1−s`».  El corpus las deriva de `χ₅`:
+  (A) `σ` AND `τ` ARE NOT GENERIC INVOLUTIONS.  I listed them as
+      “`x ↦ 1−x`” and “`s ↦ 1−s`”.  The corpus derives them from `χ₅`:
 
-      `inversion_gives_sigma`  `χ₅(a⁻¹) = χ₅(a)`  ---la REALIDAD de
-                               `χ₅`, y es lo que cierra `Z_{χ₅}` bajo
+      `inversion_gives_sigma`  `χ₅(a⁻¹) = χ₅(a)`  ---the REALITY of
+                               `χ₅`, and it is what closes `Z_{χ₅}` under
                                `σ : ρ ↦ ρ̄`
 
-      `negation_gives_tau`     `χ₅(−a) = χ₅(a)`   ---la PARIDAD de
-                               `χ₅`; `χ(−1)=+1` selecciona `Γ(s/2)` y
-                               con ello la ecuación funcional, que
-                               cierra `Z_{χ₅}` bajo `τ : ρ ↦ 1−ρ`
+      `negation_gives_tau`     `χ₅(−a) = χ₅(a)`   ---the PARITY of
+                               `χ₅`; `χ(−1)=+1` selects `Γ(s/2)` and
+                               with it the functional equation, which
+                               closes `Z_{χ₅}` under `τ : ρ ↦ 1−ρ`
 
-      Verificado en las ocho unidades de `ℤ₂₀*`, ambas.
+      Verified on the eight units of `ℤ₂₀*`, both of them.
 
-  (B) Y LAS DOS SON DE `V = im G`.  Literal (§ del corpus):
+  (B) AND BOTH ARE FROM `V = im G`.  Verbatim (§ of the corpus):
 
-      «NO ES COINCIDENCIA: ES EL MISMO GRUPO. […] Las dos acciones son
-       de `V = ℤ/2 × ℤ/2`, la imagen de `G`, cuyo `|ker G| = 2` es el
-       factor del colapso y `1/μ₃` su recíproco.»
+      “IT IS NO COINCIDENCE: IT IS THE SAME GROUP. […] The two actions are
+       of `V = ℤ/2 × ℤ/2`, the image of `G`, whose `|ker G| = 2` is the
+       collapse factor and `1/μ₃` its reciprocal.”
 
-      Cuatro fibras, dos unidades cada una:
+      Four fibres, two units each:
       `(0,0)↔{1,9}`, `(1,0)↔{11,19}`, `(0,1)↔{13,17}`, `(1,1)↔{3,7}`.
 
-  (C) LUEGO LOS DOS OBJETOS SALEN DE `φ`:
+  (C) HENCE THE TWO OBJECTS COME FROM `φ`:
 
-      φ ──Fibonacci──▶ χ₅ ──realidad/paridad──▶ σ, τ
+      φ ──Fibonacci──▶ χ₅ ──reality/parity──▶ σ, τ
                        │                         │
                        ▼                         ▼
                    `Z_{χ₅}`                  `V = im G`
-                  determinado               `Fix(στ)` = el locus
+                  determined               `Fix(στ)` = the locus
 
-      **No son objetos independientes de los cuales uno podría no
-      contener al otro.**
+      **They are not objects independent of each other, one of which could fail
+      to contain the other.**
 
   ────────────────────────────────────────────────────────────────────────
-  LO QUE SÍ SEPARA, SIN AUTONOMÍA FALSA ---`routes:rmk-independence`:
+  WHAT DOES SEPARATE, WITHOUT FALSE AUTONOMY ---`routes:rmk-independence`:
 
-      determinación   `Z_{χ₅} = Z_{χ₅}(φ)`   PROBADO, incondicional
-      localización    `Re ρ = 1/2`           es `E`
+      determination   `Z_{χ₅} = Z_{χ₅}(φ)`   PROVED, unconditional
+      localisation    `Re ρ = 1/2`           it is `E`
 
-  El mismo `φ` determina el conjunto y el locus; que COINCIDAN es `E`.
-  No es que pudieran no tocarse: es una función de `φ` cuya
-  evaluación no está probada.
+  The same `φ` determines the set and the locus; that they COINCIDE is `E`.
+  It is not that they could fail to touch: it is a function of `φ` whose
+  evaluation is not proved.
 
-  **Corregí E116 introduciendo E117.**  Queda registrado así.
+  **I corrected E116 by introducing E117.**  It is recorded as such.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_104_not_autonomous.py`, 12 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_104_not_autonomous.py`, 12 PASS, 0 FAIL.
 -/
 
 
@@ -28265,31 +28265,31 @@ theorem the_balance_of_section_103 (ρ : ℂ) (γ : ℝ) :
 
 /-! ## §104.1  `σ` y `τ` vienen de `χ₅` -/
 
-/-- **[P] `σ` VIENE DE LA REALIDAD DE `χ₅`.**  `χ₅(a⁻¹) = χ₅(a)` en
-    las ocho unidades ---restatement de `inversion_gives_sigma`, aquí
-    para componerlo con `τ`.
+/-- **[P] `σ` COMES FROM THE REALITY OF `χ₅`.**  `χ₅(a⁻¹) = χ₅(a)` on
+    the eight units ---a restatement of `inversion_gives_sigma`, here
+    in order to compose it with `τ`.
 
-    **No es la involución genérica `x ↦ x̄`: es la que `χ₅` cierra.** -/
+    **It is not the generic involution `x ↦ x̄`: it is the one `χ₅` closes.** -/
 theorem sigma_comes_from_chi_five :
     ∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a :=
   inversion_gives_sigma
 
-/-- **[P] Y `τ` DE LA PARIDAD.**  `χ₅(−a) = χ₅(a)`; `χ(−1) = +1`
-    selecciona `Γ(s/2)` y con ello la ecuación funcional.
+/-- **[P] AND `τ` FROM THE PARITY.**  `χ₅(−a) = χ₅(a)`; `χ(−1) = +1`
+    selects `Γ(s/2)` and with it the functional equation.
 
-    **No es `s ↦ 1−s` sin más: es la que la paridad de `χ₅` da.** -/
+    **It is not `s ↦ 1−s` and nothing more: it is the one the parity of `χ₅` gives.** -/
 theorem tau_comes_from_chi_five :
     ∀ a : ZMod 20, chi5at (-a) = chi5at a :=
   negation_gives_tau
 
-/-- **[P] LAS DOS, DEL MISMO CARÁCTER.**  Ninguna es una involución
-    suelta que casualmente dé `1/2`. -/
+/-- **[P] BOTH, FROM THE SAME CHARACTER.**  Neither is a loose
+    involution that happens to give `1/2`. -/
 theorem both_actions_from_one_character :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) :=
   ⟨sigma_comes_from_chi_five, tau_comes_from_chi_five⟩
 
-/-! ## §104.2  Y las dos son de `V = im G` -/
+/-! ## §104.2  And both are from `V = im G` -/
 
 /-- **[P] `G` ES SOBREYECTIVO Y SU NÚCLEO TIENE DOS ELEMENTOS.**
     `|im G| = 4`, `|ker G| = 2`.  Restatement de `G_surj`,
@@ -28299,25 +28299,25 @@ theorem V_is_the_image_of_G :
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (0, 0) ↔ a = 1 ∨ a = 9)) :=
   ⟨G_surj, G_kernel⟩
 
-/-- **[P] Y `1/μ₃ = |ker G| = 2`.**  El factor del colapso es el
-    cardinal del núcleo ---`contraction_is_kernel`. -/
+/-- **[P] AND `1/μ₃ = |ker G| = 2`.**  The collapse factor is the
+    cardinality of the kernel ---`contraction_is_kernel`. -/
 theorem collapse_factor_is_the_kernel : (1 : ℝ) / mu3 = 2 :=
   contraction_is_kernel
 
-/-! ## §104.3  Los dos objetos salen de `φ` -/
+/-! ## §104.3  The two objects come from `φ` -/
 
-/-- **[C] LA DETERMINACIÓN.**  `Z_{χ₅} = Z_{χ₅}(φ)`
-    ---`routes:prop-determination`, probada e incondicional.  Se lleva
-    en la firma para que la procedencia común quede visible. -/
+/-- **[C] THE DETERMINATION.**  `Z_{χ₅} = Z_{χ₅}(φ)`
+    ---`routes:prop-determination`, proved and unconditional.  It goes
+    in the signature so that the common provenance stays visible. -/
 def zero_set_determined_by_phi (Z : Set ℂ) : Prop :=
   ∃ g : ℝ → Set ℂ, Z = g φ
 
-/-- **[P] LOS DOS OBJETOS TIENEN LA MISMA PROCEDENCIA.**  El conjunto
-    de ceros está determinado por `φ`; el locus es `Fix(στ)` con
-    `σ, τ` derivadas de `χ₅`, que sale de `φ` por Fibonacci.
+/-- **[P] THE TWO OBJECTS HAVE THE SAME PROVENANCE.**  The set
+    of zeros is determined by `φ`; the locus is `Fix(στ)` with
+    `σ, τ` derived from `χ₅`, which comes from `φ` by Fibonacci.
 
-    **Luego no son independientes**, y «el locus existiría igual sin
-    lo previo» es falso. -/
+    **Hence they are not independent**, and “the locus would exist the same without
+    what is prior” is false. -/
 theorem both_come_from_phi (Z : Set ℂ) (hZ : zero_set_determined_by_phi Z) :
     (∃ g : ℝ → Set ℂ, Z = g φ) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
@@ -28328,40 +28328,40 @@ theorem both_come_from_phi (Z : Set ℂ) (hZ : zero_set_determined_by_phi Z) :
 
 /-! ## §104.4  Determination is not localization -/
 
-/-- **[C] LA LOCALIZACIÓN.**  `Re ρ = 1/2` para todo cero: es `E`. -/
+/-- **[C] THE LOCALISATION.**  `Re ρ = 1/2` for every zero: it is `E`. -/
 def Localised (Z : Set ℂ) : Prop := ∀ ρ ∈ Z, ρ.re = 1 / 2
 
-/-- **[O] LA SEPARACIÓN CORRECTA.**
+/-- **[O] THE CORRECT SEPARATION.**
 
-    | | enunciado | estatuto |
+    | | statement | status |
     |---|---|---|
-    | determinación | `Z_{χ₅} = Z_{χ₅}(φ)` | **[P]** incondicional |
-    | localización | `Re ρ = 1/2` | **[Conj]**, es `E` |
+    | determination | `Z_{χ₅} = Z_{χ₅}(φ)` | **[P]** unconditional |
+    | localisation | `Re ρ = 1/2` | **[Conj]**, it is `E` |
 
-    El mismo `φ` determina el conjunto y el locus; que coincidan es
-    `E`.  **No es que pudieran no tocarse**: es una función de `φ`
-    cuya evaluación no está probada.
+    The same `φ` determines the set and the locus; that they coincide is
+    `E`.  **It is not that they could fail to touch**: it is a function of `φ`
+    whose evaluation is not proved.
 
-    Mi frase «un lugar fijo no atrae por existir» convertía una
-    determinación no evaluada en una independencia. -/
+    My sentence “a fixed locus does not attract by existing” turned an
+    unevaluated determination into an independence. -/
 theorem determination_is_not_localisation (Z : Set ℂ)
     (hZ : zero_set_determined_by_phi Z) :
     (zero_set_determined_by_phi Z) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) :=
   ⟨hZ, sigma_comes_from_chi_five⟩
 
-/-- **[O] EL BALANCE DE §104.**
+/-- **[O] THE BALANCE OF §104.**
 
     | | §103 (E116) | §104 (E117) |
     |---|---|---|
-    | rutas 5 y 6 | «`x↦1−x`», «`s↦1−s`» | **`σ`, `τ` de `χ₅`, en `V = im G`** |
-    | el locus | «existe; no atrae» | **determinado por `φ`, como los ceros** |
-    | la separación | «podrían no tocarse» | **determinación ≠ localización** |
-    | estatuto de `E` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | routes 5 and 6 | “`x↦1−x`”, “`s↦1−s`” | **`σ`, `τ` from `χ₅`, in `V = im G`** |
+    | the locus | “exists; does not attract” | **determined by `φ`, like the zeros** |
+    | the separation | “they could fail to touch” | **determination ≠ localisation** |
+    | status of `E` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Corregí E116 introduciendo E117.**  El patrón ---dar autonomía
-    a una parte para separarla del resto--- es el mismo que llevo
-    corrigiendo toda la sesión, ahora aplicado al locus. -/
+    **I corrected E116 by introducing E117.**  The pattern ---granting autonomy
+    to a part in order to separate it from the rest--- is the same one I have been
+    correcting all session, now applied to the locus. -/
 theorem the_balance_of_section_104 (Z : Set ℂ) (hZ : zero_set_determined_by_phi Z) :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) ∧
@@ -28372,33 +28372,33 @@ theorem the_balance_of_section_104 (Z : Set ℂ) (hZ : zero_set_determined_by_ph
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `inversion_gives_sigma`, `negation_gives_tau`,
+   1. DEPENDENCIES.  `inversion_gives_sigma`, `negation_gives_tau`,
       `G_surj`, `G_kernel`, `contraction_is_kernel`, `chi5at`,
-      `ztwenty_star`, `mu3` ---todos del corpus.  §104 no introduce
-      matemática nueva: **compone** y corrige una frase mía.
+      `ztwenty_star`, `mu3` ---all from the corpus.  §104 introduces no
+      new mathematics: it **composes** and corrects a sentence of mine.
 
-   2. E117 ES RETRACCIÓN DE UNA CORRECCIÓN.  Al corregir E116 escribí
-      «un lugar fijo no atrae por existir», que da autonomía al locus.
-      Registrar las dos juntas: E116 separaba el cocono de los ceros;
-      E117 separaba el locus de su procedencia.
+   2. E117 IS A RETRACTION OF A CORRECTION.  On correcting E116 I wrote
+      “a fixed locus does not attract by existing”, which grants autonomy to the locus.
+      Record the two together: E116 separated the cocone from the zeros;
+      E117 separated the locus from its provenance.
 
-   3. `zero_set_determined_by_phi` ES PREDICADO y `[C]`: la
-      determinación está probada en `routes:prop-determination`, no
-      aquí.  Se lleva en la firma para que la procedencia común sea
-      visible (F4-inverso).
+   3. `zero_set_determined_by_phi` IS A PREDICATE and `[C]`: the
+      determination is proved in `routes:prop-determination`, not
+      here.  It is carried in the signature so that the common provenance is
+      visible (F4-inverse).
 
-   4. LAS RUTAS 5 Y 6 DEL COCONO deben citarse como `σ` y `τ` de
-      `V = im G`, con `inversion_gives_sigma` y `negation_gives_tau`,
-      NO como «la involución» y «la ecuación funcional» sueltas.
-      Escritas así parecen dos rutas independientes; son dos
-      componentes de un grupo.
+   4. ROUTES 5 AND 6 OF THE COCONE must be cited as `σ` and `τ` of
+      `V = im G`, with `inversion_gives_sigma` and `negation_gives_tau`,
+      NOT as the loose “the involution” and “the functional equation”.
+      Written that way they look like two independent routes; they are two
+      components of a group.
 
-   5. ALCANCE.  NO se prueba `E`.  §104 restituye la procedencia
-      común y deja la separación donde el corpus la tiene:
-      determinación probada, localización abierta.
+   5. SCOPE.  `E` is NOT proved.  §104 restores the common
+      provenance and leaves the separation where the corpus has it:
+      determination proved, localisation open.
 -/
 
 
