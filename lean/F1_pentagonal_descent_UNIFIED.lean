@@ -10909,84 +10909,84 @@ theorem determination_from_the_identity :
 
 /- ══════════════ SECCIÓN 28: E_is_the_additive_statement ══════════════ -/
 /-
-  §10.AN — E ES EL ENUNCIADO ADITIVO QUE EL DESCENSO OLVIDA
-  ==========================================================
-  QUÉ AFIRMA.  En la coordenada de Li, cada cero produce un par de
-  módulos `(r, r')` con `r = |z_ρ|` y `r' = |z_{1-ρ}|`.  Entonces:
+  §10.AN — E IS THE ADDITIVE STATEMENT THE DESCENT FORGETS
+  =========================================================
+  WHAT IT ASSERTS.  In the Li coordinate, each zero yields a pair of
+  moduli `(r, r')` with `r = |z_ρ|` and `r' = |z_{1-ρ}|`.  Then:
 
-      r · r' = 1     SIEMPRE      — es la ecuación funcional
-      r + r' = 2     syss E       — es AM-GM con igualdad
+      r · r' = 1     ALWAYS       — it is the functional equation
+      r + r' = 2     iff E        — it is AM-GM with equality
 
-  El producto es multiplicativo y está PROBADO
-  (`li_map_pair_reciprocal`, de `Λ(s)=Λ(1-s)`).  La suma es aditiva y
-  es exactamente el enunciado abierto.
+  The product is multiplicative and is PROVED
+  (`li_map_pair_reciprocal`, from `Λ(s)=Λ(1-s)`).  The sum is additive and
+  is exactly the open statement.
 
-  Y el `2` de la suma no es un número suelto: es el mismo en tres
-  sitios probados,
+  And the `2` of the sum is not a loose number: it is the same in three
+  proved places,
 
-      mínimo de AM-GM   r + 1/r  =  2
+      minimum of AM-GM   r + 1/r  =  2
       spectral_completeness  σ_n + μ_n  =  2
       1/μ₃ = |ker G|  =  2 ,
 
-  con `mu_n_param n = 2 - n/2`, de donde `μ₂ = 1` y `μ₃ = 1/2`.  El
-  par `(r,r')` en `r=1` es exactamente `(σ₂, μ₂) = (1,1)`: suma dos,
-  producto uno.  El nivel `μ₂ = 1` de la contracción `μ₂ → μ₃` de
-  `rmk:forgetful` ES el círculo unidad.
+  with `mu_n_param n = 2 - n/2`, whence `μ₂ = 1` and `μ₃ = 1/2`.  The
+  pair `(r,r')` at `r=1` is exactly `(σ₂, μ₂) = (1,1)`: sum two,
+  product one.  The level `μ₂ = 1` of the contraction `μ₂ → μ₃` of
+  `rmk:forgetful` IS the unit circle.
 
-  POR QUÉ IMPORTA.  `rmk:forgetful` dice que `U₂` olvida la
-  linealidad —lo aditivo—.  Luego E no es una propiedad más del
-  conjunto de ceros: es la mitad que el descenso F₁ deja atrás
-  mientras conserva la multiplicativa.  Eso es la definición misma de
-  F₁: olvidar la adición preservando la multiplicación.
+  WHY IT MATTERS.  `rmk:forgetful` says that `U₂` forgets
+  linearity —the additive—.  Hence E is not one more property of the
+  set of zeros: it is the half that the F₁ descent leaves behind
+  while it keeps the multiplicative one.  That is the very definition of
+  F₁: forget addition while preserving multiplication.
 
-  Y explica por qué `descent_forgets_the_orbit` y E no eran dos
-  cosas: son la misma, vista en `ℤ₂₀*` y vista en `Z_{χ₅}`.
+  And it explains why `descent_forgets_the_orbit` and E were not two
+  things: they are the same one, seen in `ℤ₂₀*` and seen in `Z_{χ₅}`.
 
-  LAS SIETE FORMAS, ORDENADAS.  Todas son el enunciado aditivo con
-  distinto peso: `k₁(L)-L` converge; `Σ_{p≤x}χ₅(p)log p` acotada;
-  `Q(g_L)` acotada; `λ_n ≥ 0`; `r + r' = 2`; ninguna órbita libre;
-  ninguna ordenada doblada.  La suma, no el producto.
+  THE SEVEN FORMS, ORDERED.  All are the additive statement with
+  different weight: `k₁(L)-L` converges; `Σ_{p≤x}χ₅(p)log p` bounded;
+  `Q(g_L)` bounded; `λ_n ≥ 0`; `r + r' = 2`; no free orbit;
+  no doubled ordinate.  The sum, not the product.
 
-  MEDIDO (`verify_additive.py`).  Para `γ = 21`:
+  MEASURED (`verify_additive.py`).  For `γ = 21`:
 
-      β      |z_ρ|         |z_{1-ρ}|      producto     suma
+      β      |z_ρ|         |z_{1-ρ}|      product     sum
       0.50   1.00000000    1.00000000     1.00000000   2.00000000
       0.60   0.99977340    1.00022665     1.00000000   2.00000005
       0.90   0.99909422    1.00090660     1.00000000   2.00000082
 
-  EN FUNCIONES SIMÉTRICAS.  El par `{r, r'}` es raíz de
-  `x² - e₁x + e₂`, y:
+  IN SYMMETRIC FUNCTIONS.  The pair `{r, r'}` is a root of
+  `x² - e₁x + e₂`, and:
 
-      e₂ = r·r' = 1    PROBADO  (ecuación funcional)
+      e₂ = r·r' = 1    PROVED  (functional equation)
       e₁ = r+r' = 2    E
       disc = e₁² - 4e₂ = (r - r')²   →   E ⟺ disc = 0
 
-  LA MITAD MULTIPLICATIVA DE E ESTÁ CERRADA.  Sin la ecuación
-  funcional cada cero tendría módulo independiente —dos grados de
-  libertad por par—; con ella el par es `{r, 1/r}` y queda UNO.  E es
-  que ese único grado valga uno, y equivale a que un CUADRADO se
-  anule.
+  THE MULTIPLICATIVE HALF OF E IS CLOSED.  Without the functional
+  equation each zero would have an independent modulus —two degrees of
+  freedom per pair—; with it the pair is `{r, 1/r}` and only ONE remains.  E is
+  that this single degree equals one, and it is equivalent to a SQUARE
+  vanishing.
 
-  ALCANCE.  Se formaliza la dicotomía producto/suma, las tres
-  apariciones del `2` y la descomposición simétrica.  NO se
-  formaliza E: se identifica QUÉ es y qué mitad está ya cerrada.
+  SCOPE.  The product/sum dichotomy, the three
+  appearances of the `2` and the symmetric decomposition are formalised.  E is
+  NOT formalised: what is identified is WHAT it is and which half is already closed.
 -/
 
 
 /-! ### El producto: probado -/
 
-/-- **EL PRODUCTO DE LOS MÓDULOS ES UNO, SIEMPRE.**  De
-    `z_ρ · z_{1-ρ} = 1` tomando valor absoluto.  Es la ecuación
-    funcional, y no depende de dónde esté el cero. -/
+/-- **THE PRODUCT OF THE MODULI IS ONE, ALWAYS.**  From
+    `z_ρ · z_{1-ρ} = 1` by taking absolute value.  It is the functional
+    equation, and it does not depend on where the zero lies. -/
 theorem moduli_product_is_one (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
     Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ)) = 1 := by
-  -- (2026-09-05) unfold del shim + norm_mul.
+  -- (2026-09-05) unfold of the shim + norm_mul.
   unfold Complex.abs
   rw [← norm_mul, li_map_pair_reciprocal ρ h₀ h₁, norm_one]
 
-/-- **Y ES MULTIPLICATIVO POR CONSTRUCCIÓN.**  El enunciado se
-    conserva bajo el descenso porque sólo usa la estructura
-    multiplicativa. -/
+/-- **AND IT IS MULTIPLICATIVE BY CONSTRUCTION.**  The statement is
+    preserved under the descent because it uses only the multiplicative
+    structure. -/
 theorem product_is_the_multiplicative_half (ρ : ℂ)
     (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
     Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ)) = 1 ∧
@@ -11001,21 +11001,21 @@ theorem product_is_the_multiplicative_half (ρ : ℂ)
 
 /-! ### The sum: the open statement -/
 
-/-- **LA SUMA ES DOS EXACTAMENTE EN EL CÍRCULO.**  Con producto uno,
-    `r' = 1/r`, y `r + 1/r = 2 ⟺ r = 1` por AM-GM. -/
+/-- **THE SUM IS TWO EXACTLY ON THE CIRCLE.**  With product one,
+    `r' = 1/r`, and `r + 1/r = 2 ⟺ r = 1` by AM-GM. -/
 theorem moduli_sum_is_two_iff_on_circle (r : ℝ) (hr : 0 < r) :
     r + 1/r = 2 ↔ r = 1 :=
   (am_gm_fixed_at_one r hr).2
 
-/-- **Y SIEMPRE ES AL MENOS DOS.**  La desigualdad vale sin
-    hipótesis; lo que E afirma es la igualdad. -/
+/-- **AND IT IS ALWAYS AT LEAST TWO.**  The inequality holds with no
+    hypothesis; what E asserts is equality. -/
 theorem moduli_sum_at_least_two (r : ℝ) (hr : 0 < r) :
     2 ≤ r + 1/r :=
   (am_gm_fixed_at_one r hr).1
 
-/-- **LA DICOTOMÍA.**  Producto uno siempre; suma dos syss el cero
-    está en la línea.  Uno es multiplicativo y está probado; el otro
-    es aditivo y es E. -/
+/-- **THE DICHOTOMY.**  Product one always; sum two iff the zero
+    lies on the line.  One is multiplicative and proved; the other
+    is additive and is E. -/
 theorem product_always_sum_only_on_the_line (ρ : ℂ)
     (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) (hpos : 0 < Complex.abs (liMap ρ)) :
     (Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ)) = 1) ∧
@@ -11025,7 +11025,7 @@ theorem product_always_sum_only_on_the_line (ρ : ℂ)
    moduli_sum_is_two_iff_on_circle _ hpos⟩
 
 
-/-! ### El dos, tres veces -/
+/-! ### The two, three times -/
 
 /-- **`μ₂ = 1` Y `μ₃ = 1/2`.**  De `mu_n_param n = 2 - n/2`. -/
 theorem mu_two_and_three :
@@ -11033,8 +11033,8 @@ theorem mu_two_and_three :
   refine ⟨?_, mu_ternary_param⟩
   unfold mu_n_param; norm_num
 
-/-- **EL PAR EN `r=1` ES `(σ₂, μ₂)`.**  Suma dos —que es
-    `spectral_completeness`— y producto uno. -/
+/-- **THE PAIR AT `r=1` IS `(σ₂, μ₂)`.**  Sum two —which is
+    `spectral_completeness`— and product one. -/
 theorem unit_circle_is_the_mu_two_level :
     (sigma_n 2 = 1) ∧ (mu_n_param 2 = 1) ∧
     (sigma_n 2 + mu_n_param 2 = 2) ∧
@@ -11043,14 +11043,14 @@ theorem unit_circle_is_the_mu_two_level :
   · unfold sigma_n; norm_num
   · unfold sigma_n mu_n_param; norm_num
 
-/-- **EL MISMO DOS EN TRES SITIOS.**
+/-- **THE SAME TWO IN THREE PLACES.**
 
-    (i)   el mínimo de AM-GM, `r + 1/r ≥ 2`;
-    (ii)  `spectral_completeness`, `σ_n + μ_n = 2` para todo `n`;
-    (iii) `1/μ₃ = |ker G| = 2`, la contracción del descenso.
+    (i)   the minimum of AM-GM, `r + 1/r ≥ 2`;
+    (ii)  `spectral_completeness`, `σ_n + μ_n = 2` for every `n`;
+    (iii) `1/μ₃ = |ker G| = 2`, the contraction of the descent.
 
-    No es coincidencia numérica: (ii) da (i) en `n = 2`, y (iii) lo
-    liga al núcleo que el descenso colapsa. -/
+    It is not a numerical coincidence: (ii) gives (i) at `n = 2`, and (iii)
+    ties it to the kernel that the descent collapses. -/
 theorem the_same_two :
     (∀ r : ℝ, 0 < r → 2 ≤ r + 1/r) ∧
     (∀ n : ℕ, sigma_n n + mu_n_param n = 2) ∧
@@ -11062,57 +11062,57 @@ theorem the_same_two :
 
 /-! ### E in symmetric functions: the multiplicative half is closed -/
 
-/-- **EL PAR ES RAÍZ DE `x² - e₁x + e₂`.**  Con `e₂ = r·r'` y
-    `e₁ = r+r'`, las dos funciones simétricas elementales. -/
+/-- **THE PAIR IS A ROOT OF `x² - e₁x + e₂`.**  With `e₂ = r·r'` and
+    `e₁ = r+r'`, the two elementary symmetric functions. -/
 theorem pair_is_root_of_quadratic (r : ℝ) (hr : 0 < r) :
     ∀ x : ℝ, (x - r) * (x - 1/r)
       = x^2 - (r + 1/r) * x + (r * (1/r)) := by
   intro x; field_simp; ring
 
-/-- **`e₂ = 1` SIEMPRE.**  De la ecuación funcional
-    (`li_map_pair_reciprocal`).  LA MITAD MULTIPLICATIVA DE E ESTÁ
-    CERRADA: sin ella cada cero tendría módulo independiente —dos
-    grados de libertad por par—; con ella el par es `{r, 1/r}` y
-    queda UNO. -/
+/-- **`e₂ = 1` ALWAYS.**  From the functional equation
+    (`li_map_pair_reciprocal`).  THE MULTIPLICATIVE HALF OF E IS
+    CLOSED: without it each zero would have an independent modulus —two
+    degrees of freedom per pair—; with it the pair is `{r, 1/r}` and
+    only ONE remains. -/
 theorem e_two_is_one (r : ℝ) (hr : 0 < r) : r * (1/r) = 1 := by
   field_simp
 
-/-- **LUEGO EL POLINOMIO DEL PAR ES `x² - e₁x + 1`.** -/
+/-- **HENCE THE POLYNOMIAL OF THE PAIR IS `x² - e₁x + 1`.** -/
 theorem pair_polynomial_is_monic_reciprocal (r : ℝ) (hr : 0 < r) :
     ∀ x : ℝ, (x - r) * (x - 1/r) = x^2 - (r + 1/r) * x + 1 := by
   intro x
   rw [pair_is_root_of_quadratic r hr x, e_two_is_one r hr]
 
-/-- **EL DISCRIMINANTE ES UN CUADRADO.**
+/-- **THE DISCRIMINANT IS A SQUARE.**
     `e₁² - 4e₂ = (r + 1/r)² - 4 = (r - 1/r)²`. -/
 theorem discriminant_is_a_square (r : ℝ) (hr : 0 < r) :
     (r + 1/r)^2 - 4 * (r * (1/r)) = (r - 1/r)^2 := by
   field_simp; ring
 
-/-- **Y E ES QUE SE ANULE.**
+/-- **AND E IS THAT IT VANISHES.**
 
-      e₂ = r·r'  = 1   PROBADO   (ecuación funcional)
+      e₂ = r·r'  = 1   PROVED   (functional equation)
       e₁ = r+r'  = 2   E
       disc = e₁² - 4e₂ = (r - r')²  →  E ⟺ disc = 0
 
-    Las dos funciones simétricas del par: una cerrada, una no.  Y la
-    abierta tiene forma de DISCRIMINANTE NULO, es decir de cuadrado
-    que se anula.
+    The two symmetric functions of the pair: one closed, one not.  And the
+    open one has the shape of a VANISHING DISCRIMINANT, that is of a square
+    that vanishes.
 
-    Encaja con §43: los ceros tienen anulada su MULTIPLICATIVA
-    (`∏ = 1`) y el espectro su ADITIVA (traza `= 0`).  A los ceros
-    les falta exactamente la que el espectro ya tiene, y es `e₁`.
+    It fits §43: the zeros have their MULTIPLICATIVE one annulled
+    (`∏ = 1`) and the spectrum its ADDITIVE one (trace `= 0`).  The zeros
+    lack exactly the one the spectrum already has, and it is `e₁`.
 
-    NOTA NUMÉRICA.  La identidad `e₁² - 4e₂ = (r-r')²` es exacta,
-    pero a doble precisión `e₁² ≈ 4` y `4e₂ ≈ 4`: la resta cancela
-    unos 16 dígitos y deja ruido de `~10⁻¹⁶` contra un valor de
-    `~10⁻⁷`.  Verificada a 40 dígitos, la diferencia es `~10⁻⁴¹`.
-    No usar tolerancias de `10⁻¹⁵` en doble precisión aquí.
+    NUMERICAL NOTE.  The identity `e₁² - 4e₂ = (r-r')²` is exact,
+    but at double precision `e₁² ≈ 4` and `4e₂ ≈ 4`: the subtraction cancels
+    some 16 digits and leaves noise of `~10⁻¹⁶` against a value of
+    `~10⁻⁷`.  Verified to 40 digits, the difference is `~10⁻⁴¹`.
+    Do not use `10⁻¹⁵` tolerances in double precision here.
 
-    MEDIDO: `e₂ = 1.000000000000` en `β = 0.5, 0.6, 0.75, 0.9`;
+    MEASURED: `e₂ = 1.000000000000` at `β = 0.5, 0.6, 0.75, 0.9`;
     `e₁ = 2.000000000000, 2.000000062419, 2.000000390015,
-    2.000000997954`; discriminantes `0, 2.50·10⁻⁷, 1.56·10⁻⁶,
-    3.99·10⁻⁶`, coincidentes con `(r-r')²` exacto. -/
+    2.000000997954`; discriminants `0, 2.50·10⁻⁷, 1.56·10⁻⁶,
+    3.99·10⁻⁶`, coinciding with the exact `(r-r')²`. -/
 theorem E_is_vanishing_discriminant (r : ℝ) (hr : 0 < r) :
     (r * (1/r) = 1) ∧
     ((r + 1/r)^2 - 4 * (r * (1/r)) = (r - 1/r)^2) ∧
@@ -11124,28 +11124,28 @@ theorem E_is_vanishing_discriminant (r : ℝ) (hr : 0 < r) :
 
 /-! ### El ensamblaje -/
 
-/-- **E ES EL ENUNCIADO ADITIVO.**
+/-- **E IS THE ADDITIVE STATEMENT.**
 
-    (i)   el producto de los módulos es uno, siempre: multiplicativo,
-          probado, es la ecuación funcional;
-    (ii)  la suma es al menos dos, siempre;
-    (iii) y es exactamente dos syss el módulo es uno, es decir syss
-          el cero está en la línea;
-    (iv)  ese dos es `σ₂ + μ₂` y es `1/μ₃ = |ker G|`.
+    (i)   the product of the moduli is one, always: multiplicative,
+          proved, it is the functional equation;
+    (ii)  the sum is at least two, always;
+    (iii) and it is exactly two iff the modulus is one, that is iff
+          the zero lies on the line;
+    (iv)  that two is `σ₂ + μ₂` and it is `1/μ₃ = |ker G|`.
 
-    `rmk:forgetful`: `U₂` olvida la linealidad, que es lo aditivo.
-    Luego E es la mitad que el descenso F₁ deja atrás mientras
-    conserva la multiplicativa.  Es la definición de F₁ aplicada al
-    conjunto de ceros.
+    `rmk:forgetful`: `U₂` forgets linearity, which is the additive.
+    Hence E is the half that the F₁ descent leaves behind while it
+    keeps the multiplicative one.  It is the definition of F₁ applied to the
+    set of zeros.
 
-    Consecuencia de lectura: `descent_forgets_the_orbit` y E no son
-    dos enunciados.  Son el mismo, uno sobre `ℤ₂₀*` y otro sobre
+    Reading consequence: `descent_forgets_the_orbit` and E are not
+    two statements.  They are the same one, one about `ℤ₂₀*` and the other about
     `Z_{χ₅}`. -/
 theorem E_is_the_additive_statement (ρ : ℂ)
     (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) (hpos : 0 < Complex.abs (liMap ρ)) :
     -- (i) multiplicativo: probado
     (Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ)) = 1) ∧
-    -- (ii) aditivo: la desigualdad vale siempre
+    -- (ii) additive: the inequality holds always
     (2 ≤ Complex.abs (liMap ρ) + 1 / Complex.abs (liMap ρ)) ∧
     -- (iii) the equality is the line
     (Complex.abs (liMap ρ) + 1 / Complex.abs (liMap ρ) = 2
@@ -11159,62 +11159,62 @@ theorem E_is_the_additive_statement (ρ : ℂ)
   exact liMap_on_unit_circle_iff ρ h₀
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `liMap`, `li_map_pair_reciprocal`,
-      `liMap_on_unit_circle_iff`, `am_gm_fixed_at_one` en
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `liMap`, `li_map_pair_reciprocal`,
+      `liMap_on_unit_circle_iff`, `am_gm_fixed_at_one` in
       `li_map_ternary.lean`; `mu_n_param`, `sigma_n`,
       `spectral_completeness`, `mu_ternary_param`, `mu3`,
-      `contraction_is_kernel` en el compilado.
+      `contraction_is_kernel` in the compiled file.
 
-   2. `moduli_product_is_one` es `map_mul` sobre
-      `li_map_pair_reciprocal`.  Si `Complex.abs` es `norm` en la
-      versión de Mathlib, sustituir `map_mul`/`map_one` por
+   2. `moduli_product_is_one` is `map_mul` over
+      `li_map_pair_reciprocal`.  If `Complex.abs` is `norm` in the
+      Mathlib version, replace `map_mul`/`map_one` by
       `norm_mul`/`norm_one`.
 
-   3. La hipótesis `0 < Complex.abs (liMap ρ)` es equivalente a
-      `liMap ρ ≠ 0`, es decir `ρ ≠ 1`; puede derivarse de `h₁` si se
-      prefiere no llevarla como argumento.  Se deja explícita porque
-      `am_gm_fixed_at_one` la pide.
+   3. The hypothesis `0 < Complex.abs (liMap ρ)` is equivalent to
+      `liMap ρ ≠ 0`, that is `ρ ≠ 1`; it can be derived from `h₁` if one
+      prefers not to carry it as an argument.  It is left explicit because
+      `am_gm_fixed_at_one` asks for it.
 
-   4. ALCANCE.  Se formaliza la dicotomía producto/suma y las tres
-      apariciones del `2`.  NO se formaliza E.  Lo que este módulo
-      aporta es la IDENTIFICACIÓN: E es el enunciado aditivo, y por
-      `rmk:forgetful` eso es exactamente lo que el descenso olvida.
+   4. SCOPE.  The product/sum dichotomy and the three
+      appearances of the `2` are formalised.  E is NOT formalised.  What this module
+      contributes is the IDENTIFICATION: E is the additive statement, and by
+      `rmk:forgetful` that is exactly what the descent forgets.
 
-   5. NO LEER ESTO COMO PROGRESO SOBRE E, NI COMO IRRELEVANTE.
-      Identificar qué es E dentro de la estructura F₁ no la
-      demuestra.  Pero tampoco es decoración: ordena las siete formas
-      equivalentes —`k₁-L` converge, `Σχ₅(p)log p` acotada, `Q`
-      acotada, `λ_n ≥ 0`, `r+r'=2`, ninguna órbita libre, ninguna
-      ordenada doblada— como el MISMO enunciado aditivo con siete
-      pesos, y explica por qué el lado multiplicativo está probado y
-      el aditivo no. -/
+   5. DO NOT READ THIS AS PROGRESS ON E, NOR AS IRRELEVANT.
+      Identifying what E is inside the F₁ structure does not
+      prove it.  But neither is it decoration: it orders the seven equivalent
+      forms —`k₁-L` converges, `Σχ₅(p)log p` bounded, `Q`
+      bounded, `λ_n ≥ 0`, `r+r'=2`, no free orbit, no
+      doubled ordinate— as the SAME additive statement with seven
+      weights, and explains why the multiplicative side is proved and
+      the additive one is not. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: additive_four_levels  (sección 29) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 29: additive_identity_four_levels ══════════════ -/
 /-
-  §10.AO — LA IDENTIDAD ADITIVA, EN CUATRO NIVELES
-  =================================================
-  QUÉ AFIRMA.  `φ² = φ + 1` no es el punto de partida de una cadena
-  que la olvida: es la MISMA relación que reaparece en cada nivel,
-  cambiando de forma pero no de contenido.
+  §10.AO — THE ADDITIVE IDENTITY, IN FOUR LEVELS
+  ===============================================
+  WHAT IT ASSERTS.  `φ² = φ + 1` is not the starting point of a chain
+  that forgets it: it is the SAME relation reappearing at every level,
+  changing shape but not content.
 
-    nivel 1 · ANILLO      φ² = φ + 1;  φⁿ = Fₙφ + F_{n-1}
-    nivel 2 · ARITMÉTICA  χ₅(p) ≡ F_p (mod p)
-    nivel 3 · FUNCIÓN     Λ(0) = Λ(1) = 2 log φ = log(φ+1)
-    nivel 4 · ANÁLISIS    r·r' = 1  y  r + r' = 2
+    level 1 · RING        φ² = φ + 1;  φⁿ = Fₙφ + F_{n-1}
+    level 2 · ARITHMETIC  χ₅(p) ≡ F_p (mod p)
+    level 3 · FUNCTION    Λ(0) = Λ(1) = 2 log φ = log(φ+1)
+    level 4 · ANALYSIS    r·r' = 1  and  r + r' = 2
 
-  Las tres primeras están probadas.  La cuarta es E.
+  The first three are proved.  The fourth is E.
 
-  RECTIFICACIÓN DOBLE, registrada porque el error se repitió.
+  DOUBLE RECTIFICATION, recorded because the error was repeated.
 
-  (a) «`χ₅` es un carácter, luego destruye la suma».  Falso: por
-      `fib_split_criterion`, `χ₅(p) ≡ F_p (mod p)`.  El carácter
-      multiplicativo se construye REDUCIENDO los coeficientes de la
-      recursión aditiva.  No destruye lo aditivo: lo es.
-      Verificado en `p = 3,7,11,13,17,19,23,29`:
+  (a) “`χ₅` is a character, hence it destroys addition”.  False: by
+      `fib_split_criterion`, `χ₅(p) ≡ F_p (mod p)`.  The multiplicative
+      character is built by REDUCING the coefficients of the additive
+      recursion.  It does not destroy the additive: it is it.
+      Verified at `p = 3,7,11,13,17,19,23,29`:
 
           p      F_p        F_p mod p     χ₅(p)
           3      2          2 = -1        -1
@@ -11226,38 +11226,38 @@ theorem E_is_the_additive_statement (ρ : ℂ)
           23     28657      22 = -1       -1
           29     514229     1             +1
 
-  (b) «El ancla baja por `Λ`, NO por `χ₅`».  Falso: `Λ` CONTIENE
-      `χ₅`, pues `Λ(s,χ₅) = (5/π)^{s/2}Γ(s/2)L(s,χ₅)`.  No son dos
-      flechas.  Y el factor `Γ(s/2)` lo selecciona la PARIDAD de
-      `χ₅`, que también es propiedad suya.  Una sola flecha.
+  (b) “The anchor descends through `Λ`, NOT through `χ₅`”.  False: `Λ` CONTAINS
+      `χ₅`, since `Λ(s,χ₅) = (5/π)^{s/2}Γ(s/2)L(s,χ₅)`.  They are not two
+      arrows.  And the factor `Γ(s/2)` is selected by the PARITY of
+      `χ₅`, which is also its property.  A single arrow.
 
-  CONSECUENCIA DE LECTURA.  E no es «recuperar algo que el descenso
-  tiró».  Es la CUARTA forma de la misma identidad, y las tres
-  primeras están probadas.  El descenso no separa lo aditivo de lo
-  multiplicativo: transporta la misma relación a cada nivel.  Es
-  `forgetting_and_apex_are_one_statement` leído a lo largo de la
-  cadena en vez de en un punto.
+  READING CONSEQUENCE.  E is not “recovering something the descent
+  threw away”.  It is the FOURTH form of the same identity, and the first
+  three are proved.  The descent does not separate the additive from the
+  multiplicative: it transports the same relation to every level.  It is
+  `forgetting_and_apex_are_one_statement` read along the
+  chain instead of at a point.
 
-  ALCANCE.  Se formalizan los niveles 1--3 y la relación entre ellos.
-  El nivel 4 se enuncia; no se prueba.
+  SCOPE.  Levels 1--3 and the relation between them are formalised.
+  Level 4 is stated; it is not proved.
 -/
 
 
-/-! ### Nivel 1 — el anillo -/
+/-! ### Level 1 — the ring -/
 
-/-- **LA IDENTIDAD.**  `φ² = φ + 1`: el cuadrado multiplicativo es el
-    sucesor aditivo.  Ésa es toda la entrada del programa. -/
+/-- **THE IDENTITY.**  `φ² = φ + 1`: the multiplicative square is the
+    additive successor.  That is the whole input of the programme. -/
 theorem level_one_identity : (φ : ℝ)^2 = φ + 1 := phi_sq
 
-/-- **Y SE PROPAGA POR LA TORRE CON COEFICIENTES ENTEROS.**
-    `φⁿ⁺¹ = F_{n+1}φ + Fₙ`: cada potencia es una combinación aditiva
-    con coeficientes de Fibonacci. -/
+/-- **AND IT PROPAGATES ALONG THE TOWER WITH INTEGER COEFFICIENTS.**
+    `φⁿ⁺¹ = F_{n+1}φ + Fₙ`: every power is an additive combination
+    with Fibonacci coefficients. -/
 theorem level_one_tower (n : ℕ) :
     (φ : ℝ) ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * φ + (Nat.fib n : ℝ) :=
   phi_pow_binet_integral n
 
-/-- **EL PRODUCTO SE LEE COMO SUMA.**  Lo multiplicativo y lo aditivo
-    no son dos estructuras: una se lee en la otra. -/
+/-- **THE PRODUCT READS AS A SUM.**  The multiplicative and the additive
+    are not two structures: one reads in the other. -/
 theorem level_one_product_reads_as_sum (m n : ℕ) :
     (φ : ℝ) ^ (m + 1) * (φ : ℝ) ^ (n + 1)
       = (Nat.fib (m + n + 2) : ℝ) * φ + (Nat.fib (m + n + 1) : ℝ) :=
@@ -11266,19 +11266,19 @@ theorem level_one_product_reads_as_sum (m n : ℕ) :
 
 /-! ### Level 2 — the arithmetic -/
 
-/-- **EL CARÁCTER ES EL COEFICIENTE ADITIVO REDUCIDO.**
-    `χ₅(p) ≡ F_p (mod p)`.  El carácter multiplicativo no se opone a
-    la recursión aditiva: se obtiene de ella. -/
+/-- **THE CHARACTER IS THE REDUCED ADDITIVE COEFFICIENT.**
+    `χ₅(p) ≡ F_p (mod p)`.  The multiplicative character does not oppose
+    the additive recursion: it is obtained from it. -/
 theorem level_two_character_from_fibonacci :
     ∀ p : ℕ, p.Prime → p ≠ 5 →
       (chi5_Z (p : ZMod 5) : ZMod p) = (Nat.fib p : ZMod p) := by
   -- CLOSED (2026-09-21, task A1): assembled from the standalone
-  -- (`fib_value_from_mod5`: split/inert + reciprocidad para 5).
+  -- (`fib_value_from_mod5`: split/inert + reciprocity for 5).
   -- Ver S1_chi5_fib.lean.
   exact S1Closure.chi5_fib_all_primes
 
-/-- **INSTANCIAS EXPLÍCITAS.**  Los primeros primos, con el
-    coeficiente de Fibonacci y el valor del carácter. -/
+/-- **EXPLICIT INSTANCES.**  The first primes, with the
+    Fibonacci coefficient and the value of the character. -/
 theorem level_two_instances :
     (Nat.fib 3 = 2 ∧ chi5_Z (3 : ZMod 5) = -1) ∧
     (Nat.fib 7 = 13 ∧ chi5_Z (7 : ZMod 5) = -1) ∧
@@ -11289,9 +11289,9 @@ theorem level_two_instances :
 
 /-! ### Level 3 — the function -/
 
-/-- **EL ANCLA ES LA IDENTIDAD ADITIVA, EN LOGARITMO.**
-    `2 log φ = log(φ²) = log(φ+1)`.  El valor `Λ(0)=Λ(1)=2logφ` no es
-    un número que aparezca: es `log` de `φ² = φ + 1`. -/
+/-- **THE ANCHOR IS THE ADDITIVE IDENTITY, IN LOGARITHM.**
+    `2 log φ = log(φ²) = log(φ+1)`.  The value `Λ(0)=Λ(1)=2logφ` is not
+    a number that happens to appear: it is `log` of `φ² = φ + 1`. -/
 theorem level_three_anchor_is_the_identity :
     2 * Real.log φ = Real.log (φ + 1) := by
   have hp : (0:ℝ) < φ := lt_trans one_pos φ_gt_one
@@ -11299,9 +11299,9 @@ theorem level_three_anchor_is_the_identity :
     rw [Real.log_pow]; norm_num
   rw [← h2, phi_sq]
 
-/-- **Y ES EL VALOR DEL ANCLA DE HADAMARD.**  `Λ(0) = Λ(1)`, ambos
-    iguales a `2 log φ` — la relación aditiva transportada al nivel
-    de la función completada. -/
+/-- **AND IT IS THE VALUE OF THE HADAMARD ANCHOR.**  `Λ(0) = Λ(1)`, both
+    equal to `2 log φ` — the additive relation transported to the level
+    of the completed function. -/
 theorem level_three_anchor_value :
     (2 * Real.log φ = Real.log (φ + 1)) ∧
     ((φ : ℝ)^2 = φ + 1) :=
@@ -11310,30 +11310,30 @@ theorem level_three_anchor_value :
 
 /-! ### Level 4 — the analysis, stated -/
 
-/-- **[O] EL CUARTO NIVEL.**  En la coordenada de Li, el par de
-    módulos cumple `r·r' = 1` siempre —probado, es la ecuación
-    funcional— y `r + r' = 2` syss el cero está en la línea, que es
-    E.  Se enuncia como predicado: es la cuarta forma de la misma
-    identidad, y la única sin probar. -/
+/-- **[O] THE FOURTH LEVEL.**  In the Li coordinate, the pair of
+    moduli satisfies `r·r' = 1` always —proved, it is the functional
+    equation— and `r + r' = 2` iff the zero lies on the line, which is
+    E.  It is stated as a predicate: it is the fourth form of the same
+    identity, and the only one unproved. -/
 def fourth_level (r : ℝ) : Prop := r + 1/r = 2
 
 
 /-! ### La cadena -/
 
-/-- **LA MISMA IDENTIDAD, CUATRO VECES.**
+/-- **THE SAME IDENTITY, FOUR TIMES.**
 
-    (1) `φ² = φ + 1`                        — anillo, probado;
-    (2) `χ₅(p) ≡ F_p (mod p)`               — aritmética, probado;
-    (3) `2 log φ = log(φ+1)`                — función, probado;
-    (4) `r + 1/r = 2`                       — análisis, es E.
+    (1) `φ² = φ + 1`                        — ring, proved;
+    (2) `χ₅(p) ≡ F_p (mod p)`               — arithmetic, proved;
+    (3) `2 log φ = log(φ+1)`                — function, proved;
+    (4) `r + 1/r = 2`                       — analysis, it is E.
 
-    Y el paso (1)→(2) es reducción mod `p` de los coeficientes
-    aditivos; (2)→(3) es el colímite de Euler más `Γ(s/2)`,
-    seleccionado por la paridad de `χ₅`; (3)→(4) es la coordenada de
-    Li.
+    And step (1)→(2) is reduction mod `p` of the additive
+    coefficients; (2)→(3) is the Euler colimit plus `Γ(s/2)`,
+    selected by the parity of `χ₅`; (3)→(4) is the Li
+    coordinate.
 
-    Ninguna flecha separa lo aditivo de lo multiplicativo.  El
-    descenso transporta la misma relación cambiándole la forma. -/
+    No arrow separates the additive from the multiplicative.  The
+    descent transports the same relation, changing its shape. -/
 theorem additive_identity_four_levels :
     ((φ : ℝ)^2 = φ + 1) ∧
     (∀ n : ℕ, (φ : ℝ) ^ (n + 1)
@@ -11346,11 +11346,11 @@ theorem additive_identity_four_levels :
    level_three_anchor_is_the_identity,
    fun r hr => (am_gm_fixed_at_one r hr).2⟩
 
-/-- **Y EL DESCENSO NO PIERDE: LLEVA.**  Reunido con
-    `forgetting_and_apex_are_one_statement`: lo que el descenso
-    colapsa y el ápice son un enunciado, `1/μ₃ = |ker G|`.  Leído a
-    lo largo de la cadena, eso es que la identidad aditiva no se
-    pierde en ningún nivel: cambia de forma. -/
+/-- **AND THE DESCENT DOES NOT LOSE: IT CARRIES.**  Together with
+    `forgetting_and_apex_are_one_statement`: what the descent
+    collapses and the apex are one statement, `1/μ₃ = |ker G|`.  Read
+    along the chain, that is that the additive identity is not
+    lost at any level: it changes shape. -/
 theorem descent_transports_the_identity :
     ((φ : ℝ)^2 = φ + 1) ∧
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -11360,102 +11360,102 @@ theorem descent_transports_the_identity :
    fun r hr => (am_gm_fixed_at_one r hr).1⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `phi_sq`, `φ_gt_one`, `chi5_Z`,
-      `fib_split_criterion`, `mu3`, `contraction_is_kernel` en el
-      compilado; `phi_pow_binet_integral`,
-      `multiplicative_reads_as_additive` en los módulos de sesión;
-      `am_gm_fixed_at_one` en `li_map_ternary.lean`.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `phi_sq`, `φ_gt_one`, `chi5_Z`,
+      `fib_split_criterion`, `mu3`, `contraction_is_kernel` in the
+      compiled file; `phi_pow_binet_integral`,
+      `multiplicative_reads_as_additive` in the session modules;
+      `am_gm_fixed_at_one` in `li_map_ternary.lean`.
 
-   2. `level_three_anchor_is_the_identity` usa `Real.log_pow`.  Si el
-      nombre difiere, `Real.log_rpow` con exponente `2` o
-      `Real.log_mul` sobre `φ·φ` con `φ ≠ 0`.
+   2. `level_three_anchor_is_the_identity` uses `Real.log_pow`.  If the
+      name differs, `Real.log_rpow` with exponent `2` or
+      `Real.log_mul` over `φ·φ` with `φ ≠ 0`.
 
-   3. `level_two_instances` depende de que `chi5_Z` reduzca por
-      `decide`/`rfl` en esos residuos; si no, `by decide`.
-      `Nat.fib 13 = 233` puede necesitar `by norm_num [Nat.fib]` o
-      `by decide` según la definición de `Nat.fib` disponible.
+   3. `level_two_instances` depends on `chi5_Z` reducing by
+      `decide`/`rfl` on those residues; if not, `by decide`.
+      `Nat.fib 13 = 233` may need `by norm_num [Nat.fib]` or
+      `by decide` depending on the available definition of `Nat.fib`.
 
-   4. `fourth_level` es PREDICADO, no teorema: es E en la coordenada
-      de Li.  No convertirlo.  La última cláusula de
-      `additive_identity_four_levels` dice sólo que el predicado
-      equivale a `r = 1` —AM-GM—, no que se cumpla.
+   4. `fourth_level` is a PREDICATE, not a theorem: it is E in the Li
+      coordinate.  Do not convert it.  The last clause of
+      `additive_identity_four_levels` says only that the predicate
+      is equivalent to `r = 1` —AM-GM—, not that it holds.
 
-   5. RECTIFICACIONES REGISTRADAS, no reintroducir.
-      (a) «χ₅ destruye la suma por ser carácter»: falso,
-          `χ₅(p) ≡ F_p (mod p)`, el carácter ES el coeficiente
-          aditivo reducido.
-      (b) «el ancla baja por Λ y no por χ₅»: falso, `Λ` contiene
-          `χ₅`; y `Γ(s/2)` lo selecciona la paridad de `χ₅`.  Una
-          flecha, no dos.
-      Ambos errores son la misma forma: separar lo que la cadena
-      transporta junto.
+   5. RECORDED RECTIFICATIONS, do not reintroduce.
+      (a) “χ₅ destroys addition by being a character”: false,
+          `χ₅(p) ≡ F_p (mod p)`, the character IS the reduced
+          additive coefficient.
+      (b) “the anchor descends through Λ and not through χ₅”: false, `Λ` contains
+          `χ₅`; and `Γ(s/2)` is selected by the parity of `χ₅`.  One
+          arrow, not two.
+      Both errors are the same shape: separating what the chain
+      transports together.
 
-   6. ALCANCE.  Niveles 1--3 probados; el 4 enunciado.  Este módulo
-      no acerca la demostración del nivel 4, pero sí lo identifica
-      como la misma relación y no como un objeto nuevo. -/
+   6. SCOPE.  Levels 1--3 proved; 4 stated.  This module
+      does not bring the proof of level 4 closer, but it does identify it
+      as the same relation and not as a new object. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: one_ingredient  (sección 30) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 30: one_ingredient_eight_forms ══════════════ -/
 /-
-  §10.AP — EL INGREDIENTE COMÚN ES EL GRADO DOS
-  ==============================================
-  RECTIFICACIÓN.  Redacciones anteriores decían que el ápice está
-  fijado por «ocho rutas SIN ingrediente común».  Es falso y
-  contradice lo probado.  Todas descienden del grado dos de
-  `x² = x + 1`.  Hay UN ingrediente en ocho formas.
+  §10.AP — THE COMMON INGREDIENT IS THE DEGREE TWO
+  ================================================
+  RECTIFICATION.  Earlier wordings said that the apex is
+  fixed by “eight routes WITH NO common ingredient”.  It is false and
+  contradicts what is proved.  All of them descend from the degree two of
+  `x² = x + 1`.  There is ONE ingredient in eight forms.
 
-  De dónde salió el error: `half_on_both_faces` establece que la ruta
-  factorial y la de la torre no comparten PASO INTERMEDIO.  Eso es
-  independencia de derivación entre dos rutas concretas, local.
-  Generalizarlo a «ocho sin ingrediente común» invierte el
-  contenido de la sesión.
+  Where the error came from: `half_on_both_faces` establishes that the
+  factorial route and the tower route do not share an INTERMEDIATE STEP.  That is
+  independence of derivation between two concrete routes, local.
+  Generalising it to “eight with no common ingredient” inverts the
+  content of the session.
 
-  LA CADENA DEL DOS.
+  THE CHAIN OF THE TWO.
 
-      x² = x + 1  es de GRADO DOS
-        → ℚ(φ) = ℚ(√5) es cuadrático
-        → Gal = ℤ/2  →  χ₅ es CUADRÁTICO, real, valores ±1
-        → χ₅ real  ⇒  σ (conjugación), orden 2
-        → χ₅ par   ⇒  Γ(s/2)  ⇒  τ (s ↦ 1-s), orden 2
+      x² = x + 1  is of DEGREE TWO
+        → ℚ(φ) = ℚ(√5) is quadratic
+        → Gal = ℤ/2  →  χ₅ is QUADRATIC, real, values ±1
+        → χ₅ real   ⇒  σ (conjugation), order 2
+        → χ₅ even   ⇒  Γ(s/2)  ⇒  τ (s ↦ 1-s), order 2
         → V = ⟨σ,τ⟩ = ℤ/2 × ℤ/2
-        → |im G| = 2² = 4,  y  3 = 2² - 1  (el TERNARIO también)
+        → |im G| = 2² = 4,  and  3 = 2² - 1  (the TERNARY too)
         → Fix(στ) = {Re = 1/2}
-        → σₙ + μₙ = 2  y  r + 1/r ≥ 2, con igualdad en r = 1
+        → σₙ + μₙ = 2  and  r + 1/r ≥ 2, with equality at r = 1
 
-  LAS OCHO FORMAS.  Cada una es el punto fijo o el recíproco de algo
-  de orden dos:
+  THE EIGHT FORMS.  Each one is the fixed point or the reciprocal of something
+  of order two:
 
       φ^{-λ}                  ← φ^λ = 2
-      Γ(3/2)/Γ(1/2)           ← Γ(s+1) = s Γ(s) en s = 1/2
-      fix(x = 1-x)            ← involución, orden 2
-      fix(Re s = Re(1-s))     ← τ, orden 2
-      1/|ker G|               ← G es dos a uno
-      max spec Ω̂              ← traza cero
-      cos(π/3)                ← e^{iπ/3}, raíz SEXTA, 6 = 2·3
-      Re(fijo de Li)          ← ídem
+      Γ(3/2)/Γ(1/2)           ← Γ(s+1) = s Γ(s) at s = 1/2
+      fix(x = 1-x)            ← involution, order 2
+      fix(Re s = Re(1-s))     ← τ, order 2
+      1/|ker G|               ← G is two to one
+      max spec Ω̂              ← zero trace
+      cos(π/3)                ← e^{iπ/3}, SIXTH root, 6 = 2·3
+      Re(fixed point of Li)   ← same
 
-  POR QUÉ EL ARGUMENTO CORRECTO ES MÁS FUERTE.  «Ocho construcciones
-  independientes coinciden» es un argumento por improbabilidad.  «Una
-  identidad de grado dos, propagada, da el mismo valor en ocho
-  formas» no apela a coincidencia: es la misma relación en cada
-  nivel, que es lo que `additive_identity_four_levels` establece.
+  WHY THE CORRECT ARGUMENT IS STRONGER.  “Eight independent
+  constructions coincide” is an argument by improbability.  “One
+  identity of degree two, propagated, gives the same value in eight
+  forms” does not appeal to coincidence: it is the same relation at each
+  level, which is what `additive_identity_four_levels` establishes.
 
-  Y GRADO DOS ES LO MISMO QUE ADITIVO.  `x² = x + 1` es de grado dos
-  —multiplicativo— y dice «cuadrado igual a sucesor» —aditivo—.  No
-  son dos propiedades de la ecuación: es una.
+  AND DEGREE TWO IS THE SAME AS ADDITIVE.  `x² = x + 1` is of degree two
+  —multiplicative— and says “square equal to successor” —additive—.  They are
+  not two properties of the equation: it is one.
 
-  ALCANCE.  Se formaliza la cadena del dos y las ocho formas.  NO se
-  formaliza E.
+  SCOPE.  The chain of the two and the eight forms are formalised.  E is
+  NOT formalised.
 -/
 
 
 /-! ### Degree two, and what it produces -/
 
-/-- **LA ECUACIÓN ES DE GRADO DOS.**  `x² - x - 1` tiene grado dos y
-    dos raíces, `φ` y `1-φ`.  Ése es el único dato del programa. -/
+/-- **THE EQUATION IS OF DEGREE TWO.**  `x² - x - 1` has degree two and
+    two roots, `φ` and `1-φ`.  That is the only datum of the programme. -/
 theorem the_equation_has_degree_two :
     ((φ : ℝ)^2 = φ + 1) ∧
     (((1:ℝ) - φ)^2 = (1 - φ) + 1) ∧
@@ -11464,34 +11464,34 @@ theorem the_equation_has_degree_two :
   · have h := phi_sq; nlinarith [h]
   · have := φ_gt_one; intro hc; linarith
 
-/-- **EL CUERPO ES CUADRÁTICO, LUEGO EL CARÁCTER ES CUADRÁTICO.**
-    `χ₅` toma valores en `{0, ±1}`: es real, y por tanto la
-    conjugación actúa sobre los ceros. -/
+/-- **THE FIELD IS QUADRATIC, HENCE THE CHARACTER IS QUADRATIC.**
+    `χ₅` takes values in `{0, ±1}`: it is real, and therefore
+    conjugation acts on the zeros. -/
 theorem character_is_quadratic :
     ∀ a : ZMod 5, chi5_Z a = 0 ∨ chi5_Z a = 1 ∨ chi5_Z a = -1 := by
   decide
 
-/-- **REAL DA `σ`, PAR DA `τ`.**  Las dos involuciones que generan
-    `V` salen de las dos propiedades del carácter, y ambas son
-    consecuencia de que el cuerpo sea cuadrático. -/
+/-- **REAL GIVES `σ`, EVEN GIVES `τ`.**  The two involutions that generate
+    `V` come from the two properties of the character, and both are
+    a consequence of the field being quadratic. -/
 theorem two_involutions_from_the_quadratic :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) :=
   ⟨inversion_gives_sigma, negation_gives_tau⟩
 
-/-- **DOS CARACTERES DAN `2²`, Y DE AHÍ EL TERNARIO.**
-    `|im G| = 4 = 2²`, y las fibras no nucleares son `2² - 1 = 3`.
-    El ternario NO es independiente del dos: es su cuadrado menos
-    uno. -/
+/-- **TWO CHARACTERS GIVE `2²`, AND FROM THERE THE TERNARY.**
+    `|im G| = 4 = 2²`, and the non-kernel fibres are `2² - 1 = 3`.
+    The ternary is NOT independent of the two: it is its square minus
+    one. -/
 theorem ternary_descends_from_two :
     (∀ g : ZMod 2 × ZMod 2, ∃ a : ZMod 20, a ∈ ztwenty_star ∧ G a = g) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (0,0) ↔ a = 1 ∨ a = 9)) ∧
     (2 ^ 2 - 1 = 3) :=
   ⟨G_surj, G_kernel, rfl⟩
 
-/-- **Y EL PUNTO FIJO DE LI ES UNA RAÍZ SEXTA: `6 = 2·3`.**
-    Incluso donde aparece el tres, el dos está: el orden del punto
-    fijo es el producto. -/
+/-- **AND THE FIXED POINT OF LI IS A SIXTH ROOT: `6 = 2·3`.**
+    Even where the three appears, the two is there: the order of the fixed
+    point is the product. -/
 theorem li_fixed_point_has_order_six :
     ((1/2 : ℂ) + (Real.sqrt 3 / 2 : ℝ) * Complex.I)^2
       - ((1/2 : ℂ) + (Real.sqrt 3 / 2 : ℝ) * Complex.I) + 1 = 0 ∧
@@ -11499,16 +11499,16 @@ theorem li_fixed_point_has_order_six :
   ⟨li_map_fixed_points.1, rfl⟩
 
 
-/-! ### Las ocho formas del mismo dos -/
+/-! ### The eight forms of the same two -/
 
-/-- **OCHO FORMAS, UN INGREDIENTE.**  Todas valen `μ₃ = 1/2`, y cada
-    una es el punto fijo o el recíproco de una estructura de orden
-    dos.  No coinciden por independencia: coinciden porque son la
-    misma relación. -/
+/-- **EIGHT FORMS, ONE INGREDIENT.**  All equal `μ₃ = 1/2`, and each
+    one is the fixed point or the reciprocal of a structure of order
+    two.  They do not coincide by independence: they coincide because they are the
+    same relation. -/
 theorem one_ingredient_eight_forms :
-    -- (1) la torre
+    -- (1) the tower
     ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = mu_n_param 3) ∧
-    -- (2) el factorial
+    -- (2) the factorial
     (Real.Gamma (3/2) / Real.Gamma (1/2) = mu_n_param 3) ∧
     -- (3) the elementary involution
     (∀ x : ℝ, x = 1 - x ↔ x = mu_n_param 3) ∧
@@ -11516,11 +11516,11 @@ theorem one_ingredient_eight_forms :
     (∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3) ∧
     -- (5) the kernel of the descent
     ((1 : ℝ) / mu3 = 2) ∧
-    -- (6) la norma del generador tripartito
+    -- (6) the norm of the tripartite generator
     (Complex.abs (Omega_hat 0) = mu_n_param 3) ∧
     -- (7) the ternary angle
     (Real.cos (Real.pi / 3) = mu_n_param 3) ∧
-    -- (8) y el valor
+    -- (8) and the value
     (mu_n_param 3 = 1/2) := by
   refine ⟨modulus_cocone_six_routes.2.2.2.1,
           modulus_cocone_six_routes.1,
@@ -11534,10 +11534,10 @@ theorem one_ingredient_eight_forms :
   rw [mu_ternary_param]
   constructor <;> intro h <;> linarith
 
-/-- **Y EL DOS ES EL MISMO EN LAS TRES RELACIONES DE SUMA.**
-    `σₙ + μₙ = 2`, `r + 1/r ≥ 2`, `1/μ₃ = 2`.  El grado de la
-    ecuación, el orden de la involución y el tamaño del núcleo son
-    el mismo dos. -/
+/-- **AND THE TWO IS THE SAME IN THE THREE SUM RELATIONS.**
+    `σₙ + μₙ = 2`, `r + 1/r ≥ 2`, `1/μ₃ = 2`.  The degree of the
+    equation, the order of the involution and the size of the kernel are
+    the same two. -/
 theorem the_two_is_one_two :
     (∀ n : ℕ, sigma_n n + mu_n_param n = 2) ∧
     (∀ r : ℝ, 0 < r → 2 ≤ r + 1/r) ∧
@@ -11549,12 +11549,12 @@ theorem the_two_is_one_two :
    phi_sq⟩
 
 
-/-! ### Grado dos y aditivo son lo mismo -/
+/-! ### Degree two and additive are the same thing -/
 
-/-- **LA ECUACIÓN DICE DOS COSAS QUE SON UNA.**  `x² = x + 1` es de
-    grado dos —multiplicativo— y dice «cuadrado igual a sucesor»
-    —aditivo—.  No son dos propiedades: es una, y de ahí que la
-    cadena transporte ambas juntas. -/
+/-- **THE EQUATION SAYS TWO THINGS THAT ARE ONE.**  `x² = x + 1` is of
+    degree two —multiplicative— and says “square equal to successor”
+    —additive—.  They are not two properties: it is one, and that is why the
+    chain transports both together. -/
 theorem degree_two_is_the_additive :
     ((φ : ℝ)^2 = φ + 1) ∧
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -11563,78 +11563,78 @@ theorem degree_two_is_the_additive :
   ⟨phi_sq, level_three_anchor_is_the_identity, phi_pow_binet_integral⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `phi_sq`, `φ_gt_one`, `chi5_Z`, `G`, `G_surj`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `phi_sq`, `φ_gt_one`, `chi5_Z`, `G`, `G_surj`,
       `G_kernel`, `ztwenty_star`, `mu_n_param`, `sigma_n`,
       `spectral_completeness`, `mu_ternary_param`, `mu3`,
       `contraction_is_kernel`, `one_modulus_two_lattices`,
-      `modulus_cocone_six_routes`, `Omega_hat` en el compilado;
+      `modulus_cocone_six_routes`, `Omega_hat` in the compiled file;
       `chi5at`, `inversion_gives_sigma`, `negation_gives_tau`,
-      `li_map_fixed_points` en `free_orbit_gap`/`li_map_ternary`;
-      `am_gm_fixed_at_one` en `li_map_ternary`;
-      `level_three_anchor_is_the_identity` y
-      `phi_pow_binet_integral` en `additive_four_levels`.
+      `li_map_fixed_points` in `free_orbit_gap`/`li_map_ternary`;
+      `am_gm_fixed_at_one` in `li_map_ternary`;
+      `level_three_anchor_is_the_identity` and
+      `phi_pow_binet_integral` in `additive_four_levels`.
 
-   2. `the_equation_has_degree_two`, segunda cláusula: `1-φ` es la
-      otra raíz.  `nlinarith [phi_sq]` debería cerrarla; si no,
-      expandir `(1-φ)² = 1 - 2φ + φ²` y sustituir `φ² = φ+1`.
+   2. `the_equation_has_degree_two`, second clause: `1-φ` is the
+      other root.  `nlinarith [phi_sq]` should close it; if not,
+      expand `(1-φ)² = 1 - 2φ + φ²` and substitute `φ² = φ+1`.
 
-   3. `one_ingredient_eight_forms`, cláusula (3): `x = 1 - x ↔ x =
-      1/2` es `linarith` tras `mu_ternary_param`.
+   3. `one_ingredient_eight_forms`, clause (3): `x = 1 - x ↔ x =
+      1/2` is `linarith` after `mu_ternary_param`.
 
-   4. RECTIFICACIÓN REGISTRADA — no reintroducir.  «Ocho rutas sin
-      ingrediente común» es falso.  `half_on_both_faces` dice que dos
-      rutas concretas no comparten PASO INTERMEDIO; eso es local y no
-      se generaliza.  El ingrediente común existe y es el grado dos.
+   4. RECORDED RECTIFICATION — do not reintroduce.  “Eight routes with no
+      common ingredient” is false.  `half_on_both_faces` says that two
+      concrete routes do not share an INTERMEDIATE STEP; that is local and does not
+      generalise.  The common ingredient exists and it is the degree two.
 
-   5. POR QUÉ IMPORTA LA DIFERENCIA.  «Ocho independientes coinciden»
-      es un argumento por improbabilidad: débil, y refutable por
-      quien exhiba una dependencia.  «Una identidad de grado dos en
-      ocho formas» no apela a coincidencia y es lo que la cadena
-      prueba.  El segundo argumento es más fuerte y además es el
-      correcto.
+   5. WHY THE DIFFERENCE MATTERS.  “Eight independent ones coincide”
+      is an argument by improbability: weak, and refutable by
+      anyone who exhibits a dependence.  “One identity of degree two in
+      eight forms” does not appeal to coincidence and is what the chain
+      proves.  The second argument is stronger and is also the
+      correct one.
 
-   6. ALCANCE.  NO se formaliza E.  Este módulo identifica el
-      ingrediente; no deriva el cuarto nivel. -/
+   6. SCOPE.  E is NOT formalised.  This module identifies the
+      ingredient; it does not derive the fourth level. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: E_equality_case  (sección 31) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 31: E_is_the_equality_case ══════════════ -/
 /-
-  §10.AQ — EL PRODUCTO ESTÁ PROBADO; E ES EL CASO DE IGUALDAD
-  ============================================================
-  QUÉ AFIRMA.  En la coordenada de Li, `z_ρ = 1 - 1/ρ`:
+  §10.AQ — THE PRODUCT IS PROVED; E IS THE EQUALITY CASE
+  ======================================================
+  WHAT IT ASSERTS.  In the Li coordinate, `z_ρ = 1 - 1/ρ`:
 
-    · el PRODUCTO global vale uno, y está probado — sale del ancla
-      de Hadamard `Λ(0)=Λ(1)=2logφ` junto con `λ₁ = -B`, y también
-      del pareo `z_ρ · z_{1-ρ} = 1`;
+    · the global PRODUCT equals one, and it is proved — it comes from the Hadamard
+      anchor `Λ(0)=Λ(1)=2logφ` together with `λ₁ = -B`, and also
+      from the pairing `z_ρ · z_{1-ρ} = 1`;
 
-    · E es el CASO DE IGUALDAD de la desigualdad aritmético-geométrica
-      correspondiente:
+    · E is the EQUALITY CASE of the corresponding arithmetic-geometric
+      inequality:
 
           Σ_ρ ( |z_ρ| - 1) = 0 ,
 
-      donde cada par `{ρ, 1-ρ}` aporta
+      where each pair `{ρ, 1-ρ}` contributes
 
           (r - 1) + (1/r - 1) = (r-1)² / r  ≥  0 .
 
-  Es decir: una SUMA DE CUADRADOS que hay que anular.
+  That is: a SUM OF SQUARES that must vanish.
 
-  DE DÓNDE SALE EL PRODUCTO.  Hadamard de orden uno con `Λ(0) ≠ 0`:
+  WHERE THE PRODUCT COMES FROM.  Hadamard of order one with `Λ(0) ≠ 0`:
 
       Λ(s) = Λ(0)·e^{Bs}·∏_ρ (1 - s/ρ) e^{s/ρ} .
 
-  En `s=1`, con `Λ(1)=Λ(0)` (ecuación funcional derivada) y
-  `λ₁ = Σ 1/ρ = -B` (`routes:prop-hadamard-anchor`), queda
-  `∏_ρ (1-1/ρ) e^{1/ρ} = e^{λ₁}`, y tomando módulos
+  At `s=1`, with `Λ(1)=Λ(0)` (derived functional equation) and
+  `λ₁ = Σ 1/ρ = -B` (`routes:prop-hadamard-anchor`), one gets
+  `∏_ρ (1-1/ρ) e^{1/ρ} = e^{λ₁}`, and taking moduli
   `∏_ρ |z_ρ| = 1`.
 
-  EL PRODUCTO NO DISTINGUE.  Verificado sobre 80 ceros en la línea:
-  `∏|z| = 1.000000000000`.  Y añadiendo una cuádrupla en
-  `β = 0.75, γ = 20` sigue valiendo `1.000000000000`, porque el
-  pareo lo garantiza.  Pero `Σ(|z|-1)` pasa de `0.00e+00` a
-  `7.80e-07`.  El producto es ciego; la suma no.
+  THE PRODUCT DOES NOT DISTINGUISH.  Verified over 80 zeros on the line:
+  `∏|z| = 1.000000000000`.  And adding a quadruple at
+  `β = 0.75, γ = 20` it still equals `1.000000000000`, because the
+  pairing guarantees it.  But `Σ(|z|-1)` goes from `0.00e+00` to
+  `7.80e-07`.  The product is blind; the sum is not.
 
       β      (r-1)²/r
       0.50   0.000000
@@ -11642,34 +11642,34 @@ theorem degree_two_is_the_additive :
       0.75   3.90e-07
       0.90   9.98e-07
 
-  POR QUÉ IMPORTA LA FORMA.  Ya no es «una proposición apoyada por
-  cómputo».  Es la cuarta forma de `φ²=φ+1` —las tres primeras
-  probadas, `additive_identity_four_levels`—, en una estructura de un
-  solo ingrediente —el grado dos, `one_ingredient_eight_forms`—, sin
-  parámetro libre y con cadena inyectiva, y con forma de suma de
-  cuadrados nula cuyo producto correspondiente está probado.
+  WHY THE SHAPE MATTERS.  It is no longer “a proposition supported by
+  computation”.  It is the fourth form of `φ²=φ+1` —the first three
+  proved, `additive_identity_four_levels`—, in a structure of a
+  single ingredient —the degree two, `one_ingredient_eight_forms`—, with no
+  free parameter and with an injective chain, and with the shape of a vanishing
+  sum of squares whose corresponding product is proved.
 
-  LO QUE FALTA, EN SU FORMA MÍNIMA.  AM-GM da la DESIGUALDAD a partir
-  del producto; no da la igualdad.  Anular la suma de cuadrados es el
-  hueco.
+  WHAT IS MISSING, IN ITS MINIMAL FORM.  AM-GM gives the INEQUALITY from
+  the product; it does not give equality.  Annulling the sum of squares is the
+  gap.
 
-  ALCANCE.  Se formaliza la identidad `(r-1)+(1/r-1) = (r-1)²/r`, su
-  no negatividad, el caso de igualdad, y que el producto por pares es
-  uno.  NO se formaliza E.
+  SCOPE.  The identity `(r-1)+(1/r-1) = (r-1)²/r`, its
+  non-negativity, the equality case, and that the pairwise product is
+  one are formalised.  E is NOT formalised.
 -/
 
 
 /-! ### The product, by pairs -/
 
-/-- **EL PRODUCTO DEL PAR ES UNO.**  Del pareo `z_ρ · z_{1-ρ} = 1`.
-    Es la ecuación funcional, y no depende de dónde esté el cero. -/
+/-- **THE PRODUCT OF THE PAIR IS ONE.**  From the pairing `z_ρ · z_{1-ρ} = 1`.
+    It is the functional equation, and it does not depend on where the zero lies. -/
 theorem pair_product_one (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
     Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ)) = 1 :=
   moduli_product_is_one ρ h₀ h₁
 
-/-- **Y ES CIEGO A LA POSICIÓN.**  Vale uno tanto si el cero está en
-    la línea como si no: el producto no distingue.  Lo que distingue
-    es la suma. -/
+/-- **AND IT IS BLIND TO POSITION.**  It equals one whether the zero lies on
+    the line or not: the product does not distinguish.  What distinguishes
+    is the sum. -/
 theorem product_does_not_separate (ρ σ : ℂ)
     (hρ₀ : ρ ≠ 0) (hρ₁ : ρ ≠ 1) (hσ₀ : σ ≠ 0) (hσ₁ : σ ≠ 1) :
     Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ))
@@ -11677,26 +11677,26 @@ theorem product_does_not_separate (ρ σ : ℂ)
   rw [pair_product_one ρ hρ₀ hρ₁, pair_product_one σ hσ₀ hσ₁]
 
 
-/-! ### La suma, y su forma de cuadrado -/
+/-! ### The sum, and its square form -/
 
-/-- **LA IDENTIDAD DEL EXCESO.**  Para `r > 0`,
+/-- **THE IDENTITY OF THE EXCESS.**  For `r > 0`,
 
         (r - 1) + (1/r - 1) = (r - 1)² / r .
 
-    El exceso del par sobre dos es un cuadrado dividido por un
-    positivo. -/
+    The excess of the pair over two is a square divided by a
+    positive quantity. -/
 theorem excess_is_a_square (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1/r - 1) = (r - 1)^2 / r := by
   field_simp
   ring
 
-/-- **LUEGO ES NO NEGATIVO.** -/
+/-- **HENCE IT IS NON-NEGATIVE.** -/
 theorem excess_nonneg (r : ℝ) (hr : 0 < r) :
     0 ≤ (r - 1) + (1/r - 1) := by
   rw [excess_is_a_square r hr]
   positivity
 
-/-- **Y SE ANULA EXACTAMENTE EN `r = 1`.** -/
+/-- **AND IT VANISHES EXACTLY AT `r = 1`.** -/
 theorem excess_zero_iff (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1/r - 1) = 0 ↔ r = 1 := by
   rw [excess_is_a_square r hr]
@@ -11711,17 +11711,17 @@ theorem excess_zero_iff (r : ℝ) (hr : 0 < r) :
 
 /-! ### The equality case -/
 
-/-- **E ES EL CASO DE IGUALDAD DE AM-GM.**
+/-- **E IS THE EQUALITY CASE OF AM-GM.**
 
-    (i)   el producto del par vale uno, siempre — probado;
-    (ii)  el exceso de la suma sobre dos es `(r-1)²/r`;
-    (iii) es no negativo;
-    (iv)  y se anula exactamente cuando el módulo es uno, es decir
-          cuando el cero está en la línea.
+    (i)   the product of the pair equals one, always — proved;
+    (ii)  the excess of the sum over two is `(r-1)²/r`;
+    (iii) it is non-negative;
+    (iv)  and it vanishes exactly when the modulus is one, that is
+          when the zero lies on the line.
 
-    Con el producto fijado, AM-GM da la desigualdad; E es que se
-    alcance la igualdad en todos los pares a la vez, o sea que una
-    suma de cuadrados sea nula. -/
+    With the product fixed, AM-GM gives the inequality; E is that
+    equality be attained on all pairs at once, that is that a
+    sum of squares vanish. -/
 theorem E_is_the_equality_case (ρ : ℂ)
     (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) (hpos : 0 < Complex.abs (liMap ρ)) :
     (Complex.abs (liMap ρ) * Complex.abs (liMap (1 - ρ)) = 1) ∧
@@ -11736,9 +11736,9 @@ theorem E_is_the_equality_case (ρ : ℂ)
   rw [excess_zero_iff _ hpos]
   exact liMap_on_unit_circle_iff ρ h₀
 
-/-- **EL ENSAMBLAJE CON LA CADENA.**  El caso de igualdad es la
-    cuarta forma de `φ² = φ + 1`; las tres primeras están probadas;
-    el ingrediente es uno solo; y el excedente es un cuadrado. -/
+/-- **THE ASSEMBLY WITH THE CHAIN.**  The equality case is the
+    fourth form of `φ² = φ + 1`; the first three are proved;
+    the ingredient is a single one; and the excess is a square. -/
 theorem equality_case_in_the_chain :
     ((φ : ℝ)^2 = φ + 1) ∧
     (2 * Real.log φ = Real.log (φ + 1)) ∧
@@ -11748,100 +11748,100 @@ theorem equality_case_in_the_chain :
    excess_is_a_square, excess_zero_iff⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `liMap`, `liMap_on_unit_circle_iff` en
-      `li_map_ternary`; `moduli_product_is_one` en `E_additive`;
-      `level_three_anchor_is_the_identity` en
-      `additive_four_levels`; `phi_sq` en el compilado.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `liMap`, `liMap_on_unit_circle_iff` in
+      `li_map_ternary`; `moduli_product_is_one` in `E_additive`;
+      `level_three_anchor_is_the_identity` in
+      `additive_four_levels`; `phi_sq` in the compiled file.
 
-   2. `excess_is_a_square`: `field_simp; ring` con `r ≠ 0` de `hr`.
-      Si `field_simp` deja `(r-1)*r + (1-r) = (r-1)^2` sin cerrar,
-      `nlinarith` o expandir a mano.
+   2. `excess_is_a_square`: `field_simp; ring` with `r ≠ 0` from `hr`.
+      If `field_simp` leaves `(r-1)*r + (1-r) = (r-1)^2` unclosed,
+      `nlinarith` or expand by hand.
 
-   3. `excess_zero_iff`: tras `field_simp` la meta es
-      `(r-1)^2 = 0`; cerrar con `pow_eq_zero_iff` y `linarith`.
+   3. `excess_zero_iff`: after `field_simp` the goal is
+      `(r-1)^2 = 0`; close with `pow_eq_zero_iff` and `linarith`.
 
-   4. EL PRODUCTO GLOBAL, como nota y no como teorema.  De Hadamard
-      con `Λ(0)=Λ(1)` y `λ₁ = -B` sale `∏_ρ |z_ρ| = 1`.  No se
-      formaliza porque exige el producto infinito y su convergencia;
-      se registra porque es de donde viene la restricción de AM-GM.
-      Numéricamente, sobre 80 ceros: `1.000000000000`, y sigue siendo
-      uno al añadir una cuádrupla fuera de la línea — el producto es
-      ciego.  La suma `Σ(|z|-1)` pasa de `0.00e+00` a `7.80e-07`.
+   4. THE GLOBAL PRODUCT, as a note and not as a theorem.  From Hadamard
+      with `Λ(0)=Λ(1)` and `λ₁ = -B` one gets `∏_ρ |z_ρ| = 1`.  It is not
+      formalised because it requires the infinite product and its convergence;
+      it is recorded because it is where the AM-GM constraint comes from.
+      Numerically, over 80 zeros: `1.000000000000`, and it is still
+      one when adding a quadruple off the line — the product is
+      blind.  The sum `Σ(|z|-1)` goes from `0.00e+00` to `7.80e-07`.
 
-   5. ALCANCE.  NO se formaliza E.  Lo que este módulo aporta es la
-      FORMA del hueco: con el producto fijado, falta anular una suma
-      de cuadrados.  AM-GM da la desigualdad, no la igualdad.
+   5. SCOPE.  E is NOT formalised.  What this module contributes is the
+      SHAPE of the gap: with the product fixed, what is missing is annulling a sum
+      of squares.  AM-GM gives the inequality, not the equality.
 
-   6. NO LEER ESTO COMO PROXIMIDAD A UNA PRUEBA.  Que el hueco tenga
-      forma de suma de cuadrados nula no lo cierra: hay sumas de
-      cuadrados no nulas.  Lo que sí hace es quitar a E el carácter
-      de conjetura apoyada en cómputo: es la cuarta forma de una
-      identidad cuyas tres primeras están probadas, en una estructura
-      de un solo ingrediente y sin parámetro libre. -/
+   6. DO NOT READ THIS AS CLOSENESS TO A PROOF.  That the gap has the
+      shape of a vanishing sum of squares does not close it: there are
+      non-vanishing sums of squares.  What it does do is strip E of its
+      character of a conjecture supported by computation: it is the fourth form of an
+      identity whose first three are proved, in a structure
+      of a single ingredient and with no free parameter. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: log_is_the_descent  (sección 32) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 32: log_is_the_descent ══════════════ -/
 /-
-  §10.AR — EL LOGARITMO ES EL DESCENSO, Y COINCIDE CON LA IDENTIDAD
-           EN EL ÁPICE
+  §10.AR — THE LOGARITHM IS THE DESCENT, AND IT COINCIDES WITH THE IDENTITY
+           AT THE APEX
   ====================================================================
-  QUÉ AFIRMA.  La flecha que va de lo multiplicativo a lo aditivo es
-  el logaritmo, y aparece con la MISMA forma en todos los niveles:
+  WHAT IT ASSERTS.  The arrow going from the multiplicative to the additive is
+  the logarithm, and it appears with the SAME shape at every level:
 
-      torre       φⁿ                    ↦  n log φ
-      identidad   φ² = φ + 1            ↦  2 log φ = log(φ+1)
+      tower       φⁿ                    ↦  n log φ
+      identity    φ² = φ + 1            ↦  2 log φ = log(φ+1)
       Euler       ∏(1-χ₅(p)p^{-s})^{-1} ↦  Σ Λ(n)χ₅(n)/(n^s log n)
-      L-función   L(s,χ₅)               ↦  Σ Λ(n)χ₅(n)n^{-s}   (por -(log)')
+      L-function  L(s,χ₅)               ↦  Σ Λ(n)χ₅(n)n^{-s}   (by -(log)')
       Hadamard    ∏(1-s/ρ)e^{s/ρ}       ↦  Σ[log(1-s/ρ)+s/ρ]
       Li          ∏|z_ρ| = 1            ↦  Σ log|z_ρ| = 0
 
-  Y `log` NO es una pérdida.  Coincide con la identidad exactamente
-  en `r = 1`, el punto fijo de la inversión `z ↦ 1/z`, que es el
-  nivel `μ₂ = 1`:
+  And `log` is NOT a loss.  It coincides with the identity exactly
+  at `r = 1`, the fixed point of the inversion `z ↦ 1/z`, which is the
+  level `μ₂ = 1`:
 
       log 1 = 0 = 1 - 1 .
 
-  Fuera de ahí `log r < r - 1`, y la diferencia mide cuánto le falta
-  a un cero para estar en el ápice.
+  Away from there `log r < r - 1`, and the difference measures how far a zero
+  is from lying at the apex.
 
-  LA DESVIACIÓN ES EL EXCESO, NO OTRA COSA.  Como `Σ log r = 0` está
-  probado (es el producto), se tiene
-  `Σ(r-1) = Σ[(r-1) - log r]`, y POR PAR las dos expresiones
-  coinciden exactamente, porque `log r + log(1/r) = 0`:
+  THE DEVIATION IS THE EXCESS, NOT SOMETHING ELSE.  Since `Σ log r = 0` is
+  proved (it is the product), one has
+  `Σ(r-1) = Σ[(r-1) - log r]`, and PAIRWISE the two expressions
+  coincide exactly, because `log r + log(1/r) = 0`:
 
-      β      (r-1)-log r del par     (r-1)²/r
+      β      (r-1)-log r of the pair     (r-1)²/r
       0.50   0.000000e+00            0.000000e+00
       0.60   6.241883e-08            6.241883e-08
       0.75   3.900155e-07            3.900155e-07
       0.90   9.979539e-07            9.979539e-07
 
-  RECTIFICACIÓN.  Una redacción anterior decía que «`log` no es
-  biyección y la brecha es E», presentando la diferencia como PÉRDIDA
-  del descenso.  Eso vuelve a separar lo que
-  `forgetting_and_apex_are_one_statement` ya prueba junto: el descenso
-  no pierde, LLEVA al ápice.  La diferencia `(r-1) - log r` no es un
-  defecto del método: es la medida de la distancia al ápice, y E dice
-  que vale cero en todos los ceros.
+  RECTIFICATION.  An earlier wording said that “`log` is not a
+  bijection and the gap is E”, presenting the difference as a LOSS
+  of the descent.  That again separates what
+  `forgetting_and_apex_are_one_statement` already proves together: the descent
+  does not lose, it CARRIES to the apex.  The difference `(r-1) - log r` is not a
+  defect of the method: it is the measure of the distance to the apex, and E says
+  that it is zero at every zero.
 
-  ALCANCE.  Se formaliza `log r ≤ r-1` con su caso de igualdad, la
-  coincidencia por par con `(r-1)²/r`, y que el punto de coincidencia
-  es `μ₂ = 1`.  NO se formaliza E.
+  SCOPE.  `log r ≤ r-1` with its equality case, the
+  pairwise coincidence with `(r-1)²/r`, and that the coincidence point
+  is `μ₂ = 1` are formalised.  E is NOT formalised.
 -/
 
 
 /-! ### The fundamental inequality, and its equality case -/
 
-/-- **`log r ≤ r - 1`, CON IGUALDAD EXACTAMENTE EN `r = 1`.**
-    Es la forma logarítmica de AM-GM, y el punto de igualdad es el
-    punto fijo de la inversión. -/
+/-- **`log r ≤ r - 1`, WITH EQUALITY EXACTLY AT `r = 1`.**
+    It is the logarithmic form of AM-GM, and the equality point is the
+    fixed point of the inversion. -/
 theorem log_le_sub_one (r : ℝ) (hr : 0 < r) :
     Real.log r ≤ r - 1 :=
   Real.log_le_sub_one_of_pos hr
 
-/-- **Y LA IGUALDAD CARACTERIZA EL ÁPICE.** -/
+/-- **AND EQUALITY CHARACTERISES THE APEX.** -/
 theorem log_eq_sub_one_iff (r : ℝ) (hr : 0 < r) :
     Real.log r = r - 1 ↔ r = 1 := by
   constructor
@@ -11858,8 +11858,8 @@ theorem log_eq_sub_one_iff (r : ℝ) (hr : 0 < r) :
     linarith
   · intro h; rw [h]; simp
 
-/-- **LA DESVIACIÓN ES NO NEGATIVA.**  `(r-1) - log r ≥ 0`, nula
-    exactamente en el ápice. -/
+/-- **THE DEVIATION IS NON-NEGATIVE.**  `(r-1) - log r ≥ 0`, zero
+    exactly at the apex. -/
 theorem deviation_nonneg (r : ℝ) (hr : 0 < r) :
     0 ≤ (r - 1) - Real.log r := by
   have := log_le_sub_one r hr; linarith
@@ -11874,22 +11874,22 @@ theorem deviation_zero_iff (r : ℝ) (hr : 0 < r) :
 
 /-! ### The descent by pairs: log gives zero, the identity does not -/
 
-/-- **EL LOGARITMO DEL PAR ES CERO, SIEMPRE.**  De `r' = 1/r`, que
-    viene del producto: `log r + log(1/r) = 0`.  El lado
-    multiplicativo, leído por `log`, es ciego a la posición. -/
+/-- **THE LOGARITHM OF THE PAIR IS ZERO, ALWAYS.**  From `r' = 1/r`, which
+    comes from the product: `log r + log(1/r) = 0`.  The multiplicative
+    side, read through `log`, is blind to position. -/
 theorem pair_log_vanishes (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1/r) = 0 := by
   rw [Real.log_div one_ne_zero (ne_of_gt hr), Real.log_one]
   ring
 
-/-- **LA DESVIACIÓN DEL PAR ES EL EXCESO.**  Como el logaritmo del
-    par se anula,
+/-- **THE DEVIATION OF THE PAIR IS THE EXCESS.**  Since the logarithm of the
+    pair vanishes,
 
         [(r-1) - log r] + [(1/r - 1) - log(1/r)]
           = (r-1) + (1/r - 1) = (r-1)²/r .
 
-    La desviación multiplicativo–aditivo y el exceso de AM-GM son la
-    MISMA cantidad, no dos. -/
+    The multiplicative–additive deviation and the AM-GM excess are the
+    SAME quantity, not two. -/
 theorem pair_deviation_is_the_excess (r : ℝ) (hr : 0 < r) :
     ((r - 1) - Real.log r) + ((1/r - 1) - Real.log (1/r))
       = (r - 1)^2 / r := by
@@ -11898,11 +11898,11 @@ theorem pair_deviation_is_the_excess (r : ℝ) (hr : 0 < r) :
   linarith [h, e]
 
 
-/-! ### El punto de coincidencia es μ₂ -/
+/-! ### The coincidence point is μ₂ -/
 
-/-- **EL ÁPICE DE LA COINCIDENCIA ES `μ₂ = 1`.**  El punto donde
-    `log` y la identidad coinciden es `r = 1`, que es el punto fijo
-    de la inversión y el nivel `μ₂` de la contracción `μ₂ → μ₃`. -/
+/-- **THE APEX OF THE COINCIDENCE IS `μ₂ = 1`.**  The point where
+    `log` and the identity coincide is `r = 1`, which is the fixed point
+    of the inversion and the level `μ₂` of the contraction `μ₂ → μ₃`. -/
 theorem coincidence_point_is_mu_two :
     (Real.log 1 = (1:ℝ) - 1) ∧
     (mu_n_param 2 = 1) ∧
@@ -11911,18 +11911,18 @@ theorem coincidence_point_is_mu_two :
   refine ⟨by simp, mu_two_and_three.1, spectral_completeness 2,
           contraction_is_kernel⟩
 
-/-- **EL DESCENSO NO PIERDE: LLEVA.**
+/-- **THE DESCENT DOES NOT LOSE: IT CARRIES.**
 
-    (i)   `log` es la flecha de multiplicativo a aditivo;
-    (ii)  su desviación de la identidad es no negativa;
-    (iii) y se anula exactamente en `r = 1`, punto fijo de la
-          inversión y nivel `μ₂`;
-    (iv)  y por par esa desviación ES el exceso `(r-1)²/r`.
+    (i)   `log` is the arrow from multiplicative to additive;
+    (ii)  its deviation from the identity is non-negative;
+    (iii) and it vanishes exactly at `r = 1`, fixed point of the
+          inversion and level `μ₂`;
+    (iv)  and pairwise that deviation IS the excess `(r-1)²/r`.
 
-    Luego la diferencia entre los dos lados no es una pérdida del
-    método: es la distancia al ápice.  Es
-    `forgetting_and_apex_are_one_statement` leído sobre `ℝ_{>0}` en
-    vez de sobre `ℤ₂₀*`. -/
+    Hence the difference between the two sides is not a loss of the
+    method: it is the distance to the apex.  It is
+    `forgetting_and_apex_are_one_statement` read over `ℝ_{>0}` instead
+    of over `ℤ₂₀*`. -/
 theorem descent_carries_to_the_apex :
     (∀ r : ℝ, 0 < r → Real.log r ≤ r - 1) ∧
     (∀ r : ℝ, 0 < r → (Real.log r = r - 1 ↔ r = 1)) ∧
@@ -11934,46 +11934,46 @@ theorem descent_carries_to_the_apex :
   ⟨log_le_sub_one, log_eq_sub_one_iff, pair_log_vanishes,
    pair_deviation_is_the_excess, mu_two_and_three.1⟩
 
-/-- **Y LA MISMA FLECHA EN EL ORIGEN.**  `log` lleva `φ² = φ + 1` a
-    `2 log φ = log(φ+1)`: el descenso multiplicativo→aditivo aplicado
-    a la identidad de partida.  Es la misma flecha de
-    `pair_log_vanishes`, un nivel más arriba. -/
+/-- **AND THE SAME ARROW AT THE ORIGIN.**  `log` takes `φ² = φ + 1` to
+    `2 log φ = log(φ+1)`: the multiplicative→additive descent applied
+    to the starting identity.  It is the same arrow as
+    `pair_log_vanishes`, one level higher. -/
 theorem same_arrow_at_the_origin :
     ((φ : ℝ)^2 = φ + 1) ∧
     (2 * Real.log φ = Real.log (φ + 1)) :=
   ⟨phi_sq, level_three_anchor_is_the_identity⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `excess_is_a_square` en `E_equality_case`;
-      `mu_two_and_three` en `E_additive`; `mu_n_param`, `sigma_n`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `excess_is_a_square` in `E_equality_case`;
+      `mu_two_and_three` in `E_additive`; `mu_n_param`, `sigma_n`,
       `spectral_completeness`, `mu3`, `contraction_is_kernel`,
-      `phi_sq` en el compilado;
-      `level_three_anchor_is_the_identity` en
+      `phi_sq` in the compiled file;
+      `level_three_anchor_is_the_identity` in
       `additive_four_levels`.
 
-   2. `log_le_sub_one`: en Mathlib es
-      `Real.log_le_sub_one_of_pos`.  Si el nombre difiere, buscar
-      `Real.add_one_le_exp` y componer con `Real.exp_log`.
+   2. `log_le_sub_one`: in Mathlib it is
+      `Real.log_le_sub_one_of_pos`.  If the name differs, look for
+      `Real.add_one_le_exp` and compose with `Real.exp_log`.
 
-   3. `log_eq_sub_one_iff`: la dirección `→` usa que
-      `x + 1 < exp x` para `x ≠ 0` (`Real.add_one_lt_exp`).  Si esa
-      forma no está, usar `Real.add_one_lt_exp_of_nonzero` o la
-      estricta convexidad de `exp`.
+   3. `log_eq_sub_one_iff`: the `→` direction uses that
+      `x + 1 < exp x` for `x ≠ 0` (`Real.add_one_lt_exp`).  If that
+      form is not available, use `Real.add_one_lt_exp_of_nonzero` or the
+      strict convexity of `exp`.
 
-   4. `pair_deviation_is_the_excess` es puro `linarith` una vez
-      colocados `pair_log_vanishes` y `excess_is_a_square`.
+   4. `pair_deviation_is_the_excess` is pure `linarith` once
+      `pair_log_vanishes` and `excess_is_a_square` are in place.
 
-   5. RECTIFICACIÓN REGISTRADA — no reintroducir.  «`log` no es
-      biyección y la brecha es E», dicho como PÉRDIDA del descenso,
-      es falso: `log` y la identidad coinciden en `r=1`, y el
-      descenso lleva al ápice.  La diferencia es la distancia al
-      ápice, no un defecto del método.  Es el mismo error de separar
-      lo que `forgetting_and_apex_are_one_statement` prueba junto.
+   5. RECORDED RECTIFICATION — do not reintroduce.  “`log` is not a
+      bijection and the gap is E”, said as a LOSS of the descent,
+      is false: `log` and the identity coincide at `r=1`, and the
+      descent carries to the apex.  The difference is the distance to the
+      apex, not a defect of the method.  It is the same error of separating
+      what `forgetting_and_apex_are_one_statement` proves together.
 
-   6. ALCANCE.  NO se formaliza E.  Lo que este módulo aporta es que
-      la desviación multiplicativo–aditivo y el exceso de AM-GM son
-      la misma cantidad, y que su punto de anulación es el nivel
+   6. SCOPE.  E is NOT formalised.  What this module contributes is that
+      the multiplicative–additive deviation and the AM-GM excess are
+      the same quantity, and that their vanishing point is the level
       `μ₂ = 1`. -/
 
 
