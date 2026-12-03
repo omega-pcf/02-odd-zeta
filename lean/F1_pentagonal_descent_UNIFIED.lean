@@ -9847,31 +9847,31 @@ theorem kernel_apex_and_critical_locus :
 
 /-! ### The two Euler types are the two orbit classes -/
 
-/-- **EL TIPO DEL FACTOR LOCAL SÓLO VE LA SEGUNDA COORDENADA.**
-    `euler_type_from_G` con `chi5_from_G`: el tipo está determinado
-    por `(G a).2`, luego el primer carácter `χ₄` es invisible al
-    producto de Euler de `L(s,χ₅)`. -/
+/-- **THE TYPE OF THE LOCAL FACTOR SEES ONLY THE SECOND COORDINATE.**
+    `euler_type_from_G` with `chi5_from_G`: the type is determined
+    by `(G a).2`, so the first character `χ₄` is invisible to the
+    Euler product of `L(s,χ₅)`. -/
 theorem euler_type_sees_only_chi5 :
     ∀ a : ZMod 20, a ∈ ztwenty_star → chi5 a = (G a).2 :=
   chi5_from_G
 
-/-- **INERTE = ÓRBITA LIBRE.**  Las cuatro clases con `χ₅ = 1` son
-    exactamente `{3,7,13,17}`, la órbita libre de la acción de Klein
-    y el conjunto de elementos de orden cuatro. -/
+/-- **INERT = FREE ORBIT.**  The four classes with `χ₅ = 1` are
+    exactly `{3,7,13,17}`, the free orbit of the Klein action
+    and the set of elements of order four. -/
 theorem inert_is_the_free_orbit :
     ∀ a : ZMod 20, a ∈ ztwenty_star →
       (chi5 a = 1 ↔ (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17)) := by decide
 
-/-- **ESCINDIDO = LAS DOS ÓRBITAS DEGENERADAS.**  Las cuatro clases
-    con `χ₅ = 0` son `{1,19} ∪ {9,11}`. -/
+/-- **SPLIT = THE TWO DEGENERATE ORBITS.**  The four classes
+    with `χ₅ = 0` are `{1,19} ∪ {9,11}`. -/
 theorem split_is_the_degenerate_orbits :
     ∀ a : ZMod 20, a ∈ ztwenty_star →
       (chi5 a = 0 ↔ (a = 1 ∨ a = 19 ∨ a = 9 ∨ a = 11)) := by decide
 
-/-- **LA DICOTOMÍA DE EULER ES LA DICOTOMÍA DE ÓRBITAS.**
-    Un solo enunciado: la partición de `ℤ₂₀*` que organiza el producto
-    de Euler y la partición en órbitas de la acción de Klein son la
-    misma partición.  Cuatro contra cuatro, y las clases coinciden. -/
+/-- **THE EULER DICHOTOMY IS THE ORBIT DICHOTOMY.**
+    A single statement: the partition of `ℤ₂₀*` that organises the Euler
+    product and the partition into orbits of the Klein action are the
+    same partition.  Four against four, and the classes coincide. -/
 theorem euler_dichotomy_is_orbit_dichotomy :
     (∀ a : ZMod 20, a ∈ ztwenty_star →
         (chi5 a = 1 ↔ (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17))) ∧
@@ -9886,32 +9886,32 @@ theorem euler_dichotomy_is_orbit_dichotomy :
 
 /-! ### The complete chain, without a single prime -/
 
-/-- **LA CADENA PRIMA-LIBRE.**
+/-- **THE PRIME-FREE CHAIN.**
 
-    De la identidad cuadrática al ápice, sin mencionar un primo, sin
-    producto de Euler y sin función L:
+    From the quadratic identity to the apex, without mentioning a prime,
+    without an Euler product and without an L-function:
 
-    (i)   `φ² = φ + 1`                       la identidad;
-    (ii)  `φ = ζ₁₀ + ζ₁₀⁻¹`                  la inscripción;
-    (iii) `i⁴ = 1` y `ζ₁₀¹⁰ = 1`             los dos periodos;
-    (iv)  `lcm(4,5) = 20`                    el conductor;
-    (v)   `|ℤ₂₀*| = 8`, `|ker G| = 2`        el grupo y su colapso;
-    (vi)  inerte = órbita libre              los tipos de Euler;
-    (vii) `1/μ₃ = |ker G|`                   el ápice;
-    (viii) `Re s = Re(1-s) ↔ Re s = μ₃`      el locus fijo.
+    (i)   `φ² = φ + 1`                       the identity;
+    (ii)  `φ = ζ₁₀ + ζ₁₀⁻¹`                  the inscription;
+    (iii) `i⁴ = 1` and `ζ₁₀¹⁰ = 1`           the two periods;
+    (iv)  `lcm(4,5) = 20`                    the conductor;
+    (v)   `|ℤ₂₀*| = 8`, `|ker G| = 2`        the group and its collapse;
+    (vi)  inert = free orbit                 the Euler types;
+    (vii) `1/μ₃ = |ker G|`                   the apex;
+    (viii) `Re s = Re(1-s) ↔ Re s = μ₃`      the fixed locus.
 
-    Los primos entran sólo después, por `p ↦ p mod 20`
-    (`psi_descent_mod20`), y reciben la clasificación de (vi); no la
-    aportan. -/
+    The primes enter only afterwards, through `p ↦ p mod 20`
+    (`psi_descent_mod20`), and they receive the classification from (vi);
+    they do not supply it. -/
 theorem prime_free_chain :
-    -- (i) la identidad
+    -- (i) the identity
     ((φ : ℝ) ^ 2 = φ + 1) ∧
     -- (ii) the inscription
     ((Complex.exp (Real.pi * Complex.I / 5))
        + (Complex.exp (Real.pi * Complex.I / 5))⁻¹ = (φ : ℂ)) ∧
     -- (iii)-(iv) the periods and the conductor
     ((Complex.I) ^ (4 : ℕ) = 1) ∧ (Nat.lcm 4 5 = 20) ∧
-    -- (v) el grupo y su colapso
+    -- (v) the group and its collapse
     (ztwenty_star.card = 8) ∧
     ((ztwenty_star.filter (fun a => G a = (0, 0))).card = 2) ∧
     -- (vi) the Euler types are the orbits
@@ -9919,17 +9919,17 @@ theorem prime_free_chain :
         (chi5 a = 1 ↔ (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17))) ∧
     -- (vii) the apex
     ((1 : ℝ) / mu3 = 2) ∧
-    -- (viii) el locus fijo
+    -- (viii) the fixed locus
     (∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3) :=
   ⟨phi_sq, phi_cyclotomic_inscription, I_pow_four, conductor_from_periods,
    ztwenty_star_card, by decide, inert_is_the_free_orbit,
    contraction_is_kernel, modulus_cocone_six_routes.2.2.2.2.2⟩
 
-/-- **DÓNDE ENTRAN LOS PRIMOS, Y SÓLO AHÍ.**  La única flecha del
-    trayecto que menciona un primo es la reducción de clase, y su
-    papel es evaluar una clasificación ya construida: `χ₅(p)` es
-    `chi5` aplicada a `p mod 20`.  Por eso la cadena anterior es
-    prima-libre y ésta no la extiende, la aplica. -/
+/-- **WHERE THE PRIMES ENTER, AND ONLY THERE.**  The only arrow of the
+    path that mentions a prime is the reduction of class, and its
+    role is to evaluate a classification already built: `χ₅(p)` is
+    `chi5` applied to `p mod 20`.  That is why the chain above is
+    prime-free and this one does not extend it, it applies it. -/
 theorem primes_only_evaluate :
     ∀ a : ZMod 20, a ∈ ztwenty_star →
       (euler_factor_type a =
@@ -9937,77 +9937,77 @@ theorem primes_only_evaluate :
         else EulerFactorType.inert) :=
   fun a ha => euler_type_from_G a ha
 
-/-- **BAJO ISOMORFISMO.**  Lo que la cadena usa de `ℤ₂₀*` es su
-    estructura, no sus representantes: por CRT es
-    `ℤ/2 × ℤ/4`, la clasificación la lleva el factor de orden cuatro
-    —`ℤ₅*`, el pentágono— y el `ℤ/2` del cuarto de vuelta no alcanza
-    orden cuatro.  De ahí que los cuatro elementos inertes sean
-    exactamente los generadores del factor `ℤ/4`. -/
+/-- **UNDER ISOMORPHISM.**  What the chain uses of `ℤ₂₀*` is its
+    structure, not its representatives: by CRT it is
+    `ℤ/2 × ℤ/4`, the classification is carried by the factor of order four
+    —`ℤ₅*`, the pentagon— and the `ℤ/2` of the quarter turn does not reach
+    order four.  Hence the four inert elements are
+    exactly the generators of the `ℤ/4` factor. -/
 theorem chain_is_isomorphism_invariant :
-    -- el factor de orden dos no alcanza orden cuatro
+    -- the factor of order two does not reach order four
     (∀ b : ZMod 4, b ∈ ({1, 3} : Finset (ZMod 4)) → b * b = 1) ∧
-    -- los generadores del factor de orden cuatro son los no residuos
+    -- the generators of the order-four factor are the non-residues
     (∀ c : ZMod 5, (c = 2 ∨ c = 3) ↔
         (c ≠ 0 ∧ c * c ≠ 1 ∧ c * c * c * c = 1)) ∧
-    -- y esos son exactamente los inertes
+    -- and those are exactly the inert ones
     (∀ a : ZMod 20, a ∈ ztwenty_star →
         (chi5 a = 1 ↔ (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17))) := by
   refine ⟨by decide, by decide, inert_is_the_free_orbit⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  Requiere `chi5`, `G`, `ztwenty_star`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  It requires `chi5`, `G`, `ztwenty_star`,
       `euler_factor_type`, `EulerFactorType`, `euler_type_from_G`,
       `chi5_from_G`, `mu3`, `contraction_is_kernel`,
       `modulus_cocone_six_routes`, `phi_sq`, `I_pow_four`
-      (todos en `F1_compilado_sin_axiomas.lean`) más
+      (all in `F1_compilado_sin_axiomas.lean`) plus
       `phi_cyclotomic_inscription`, `conductor_from_periods`,
-      `free_orbit_eq_order_four` (en `F1_PCF_session_modules.lean`).
+      `free_orbit_eq_order_four` (in `F1_PCF_session_modules.lean`).
 
-   2. `chi5` toma valores en `ZMod 2` en el corpus (0 = escindido,
-      1 = inerte), no en `ℤ`.  Los enunciados de aquí usan esa
-      convención.  Si en alguna versión `chi5` devuelve `ℤ` con
-      valores `±1`, ajustar `= 1` y `= 0` a `= -1` y `= 1`
-      respectivamente — el contenido no cambia.
+   2. `chi5` takes values in `ZMod 2` in the corpus (0 = split,
+      1 = inert), not in `ℤ`.  The statements here use that
+      convention.  If in some version `chi5` returns `ℤ` with
+      values `±1`, adjust `= 1` and `= 0` to `= -1` and `= 1`
+      respectively — the content does not change.
 
-   3. Si `decide` sobre `ztwenty_star.filter` resiste por la instancia
-      de `DecidablePred`, sustituir por `Finset.card_eq_two` con los
-      testigos `1` y `9`.
+   3. If `decide` over `ztwenty_star.filter` resists because of the
+      `DecidablePred` instance, replace it by `Finset.card_eq_two` with the
+      witnesses `1` and `9`.
 
-   4. ALCANCE.  Nada de este módulo es medición ni asintótico: es
-      aritmética decidible sobre veinte elementos más `phi_sq`.  Lo
-      que NO se formaliza es E.
+   4. SCOPE.  Nothing in this module is measurement or asymptotic: it is
+      decidable arithmetic over twenty elements plus `phi_sq`.  What
+      is NOT formalised is E.
 
-   5. LO QUE ESTE MÓDULO NO AFIRMA.  No dice que el producto de Euler
-      sea prescindible, ni que los primos no hagan falta.  Dice que la
-      CLASIFICACIÓN que organiza sus componentes se construye antes de
-      ellos y que los primos la evalúan (`primes_only_evaluate`).
+   5. WHAT THIS MODULE DOES NOT ASSERT.  It does not say that the Euler
+      product is dispensable, nor that the primes are not needed.  It says
+      that the CLASSIFICATION that organises its components is built before
+      them and that the primes evaluate it (`primes_only_evaluate`).
 
-      RECTIFICACIÓN.  Una redacción anterior añadía que «la
-      convergencia del producto, la función L y sus ceros son otra
-      cosa y no están aquí».  Las tres afirmaciones son falsas y
-      descuentan resultados probados:
+      RECTIFICATION.  An earlier wording added that “the
+      convergence of the product, the L-function and its zeros are another
+      matter and are not here”.  The three claims are false and
+      discount proved results:
 
-      · la función L NO es otra cosa: `prop:euler-colimit` la
-        construye como colímite de los mismos factores locales que
-        aquí se clasifican, y `routes:prop-determination` da la
-        cadena φ → χ₅ → {f_p} → L → Z_{χ₅} completa
+      · the L-function is NOT another matter: `prop:euler-colimit`
+        builds it as the colimit of the same local factors that
+        are classified here, and `routes:prop-determination` gives the
+        full chain φ → χ₅ → {f_p} → L → Z_{χ₅}
         (`euler_product_identity`, `dirichlet_series_identity`,
         `local_factor_identity`, `part2_G_determines_zeta`);
 
-      · sus ceros tampoco: la cláusula (viii) de `prime_free_chain`
-        —`Re s = Re(1-s) ↔ Re s = μ₃`— ES un enunciado sobre dónde
-        pueden estar, y `kernel_apex_and_critical_locus` identifica
-        ese μ₃ con `1/|ker G|` y con el ápice del cocono, cuya sexta
-        pata es la línea misma;
+      · nor are its zeros: clause (viii) of `prime_free_chain`
+        —`Re s = Re(1-s) ↔ Re s = μ₃`— IS a statement about where
+        they can lie, and `kernel_apex_and_critical_locus` identifies
+        that μ₃ with `1/|ker G|` and with the apex of the cocone, whose sixth
+        leg is the line itself;
 
-      · la convergencia tampoco: `F1_analytic_data`, con
+      · nor is convergence: `F1_analytic_data`, with
         `kappa_K_pos`, `kappa_K_at_one`, `geometric_partial_sum`,
-        `counting_quadratic_bound` y `norm_form_bound`.
+        `counting_quadratic_bound` and `norm_form_bound`.
 
-      Lo único que este módulo NO contiene es E: que los ceros estén
-      EN el ápice.  Todo lo demás del trayecto está probado, aquí o
-      en el corpus, y no debe descontarse. -/
+      The only thing this module does NOT contain is E: that the zeros lie
+      AT the apex.  Everything else on the path is proved, here or
+      in the corpus, and must not be discounted. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: mertens_forced  (sección 24) ▓▓▓▓▓▓▓▓▓▓ -/
@@ -10016,66 +10016,66 @@ theorem chain_is_isomorphism_invariant :
 /-
   §10.AJ — THE LEADING COEFFICIENT OF THE CHARACTER BLOCK IS FORCED
   ==================================================================
-  Reduce el enunciado abierto a una asintótica exacta cuyo coeficiente
-  principal NO es libre: lo fija Mertens en el bloque sin carácter.
+  It reduces the open statement to an exact asymptotic whose leading
+  coefficient is NOT free: Mertens fixes it in the block without character.
 
-  LA DESCOMPOSICIÓN.  Con `g_L(x) = (1-|x|/2L)^+` la familia de Fejér,
+  THE DECOMPOSITION.  With `g_L(x) = (1-|x|/2L)^+` the Fejér family,
 
       -P_{χ₅}(g_L) = k₁(L) + k₂(L) + k₃(L)
 
-  separando por altura de potencia de primo.  Entonces:
+  separating by prime power height.  Then:
 
-    · `k₂` NO LLEVA CARÁCTER.  Como `χ₅(p²) = χ₅(p)² = 1` para todo
-      `p ≠ 5`, el bloque de cuadrados es
+    · `k₂` CARRIES NO CHARACTER.  Since `χ₅(p²) = χ₅(p)² = 1` for every
+      `p ≠ 5`, the block of squares is
           k₂(L) = -2 Σ_{p≠5, p<e^L} (log p / p) · g_L(2 log p),
-      una suma de Mertens.  Por `Σ_{p≤y} log p/p = log y - E + o(1)`
-      resulta `k₂(L) = -L + O(1)`, INCONDICIONALMENTE.
+      a Mertens sum.  By `Σ_{p≤y} log p/p = log y - E + o(1)`
+      it follows that `k₂(L) = -L + O(1)`, UNCONDITIONALLY.
 
-    · `k₃` converge: `O(u^{1/3} log u)`, INCONDICIONALMENTE.
+    · `k₃` converges: `O(u^{1/3} log u)`, UNCONDITIONALLY.
 
-    · `k₁` es el bloque con carácter, y mide `+L + O(1)`.
+    · `k₁` is the block with character, and it measures `+L + O(1)`.
 
-  EL PUNTO.  El coeficiente `1` del término `L` en `k₁` no es una
-  observación empírica: está FORZADO, porque `k₂ = -L + O(1)` es
-  incondicional y el total converge syss E.  Por tanto
+  THE POINT.  The coefficient `1` of the term `L` in `k₁` is not an
+  empirical observation: it is FORCED, because `k₂ = -L + O(1)` is
+  unconditional and the total converges iff E.  Therefore
 
-      E  ⟺  k₁(L) - L  converge.
+      E  ⟺  k₁(L) - L  converges.
 
-  MEDIDO (`verify_mertens_forced.py`, primos hasta `e^16`):
+  MEASURED (`verify_mertens_forced.py`, primes up to `e^16`):
 
       2L        4        8       12       16
-      k₁ - L   0.5229   0.3861   0.2403   0.1562      (decrece)
-      k₂ + L   1.2020   1.9383   2.3229   2.5507      (converge)
-      k₃       0.2362   0.4386   0.5142   0.5328      (converge)
+      k₁ - L   0.5229   0.3861   0.2403   0.1562      (decreasing)
+      k₂ + L   1.2020   1.9383   2.3229   2.5507      (converging)
+      k₃       0.2362   0.4386   0.5142   0.5328      (converging)
       -P       1.9610   2.7630   3.0774   3.2398   →  3.7627
 
-  y el límite es `-K(0) = γ + log(2·4) + π/2 + log π - log 5`, las dos
-  caras del conductor (`conductor_in_archimedean_kernel`).
+  and the limit is `-K(0) = γ + log(2·4) + π/2 + log π - log 5`, the two
+  faces of the conductor (`conductor_in_archimedean_kernel`).
 
-  QUÉ SE FORMALIZA AQUÍ.  La estructura de la reducción: que el bloque
-  adverso es libre de carácter, que su coeficiente es `-1`, y que en
-  consecuencia el coeficiente del bloque con carácter está determinado.
-  NO se formaliza E, ni la convergencia de `k₁ - L`: eso ES el abierto.
-  Las entradas clásicas —Mertens y Chebyshev— van como predicados
-  visibles en la firma, F4-inverso.
+  WHAT IS FORMALISED HERE.  The structure of the reduction: that the
+  adverse block is free of character, that its coefficient is `-1`, and that
+  consequently the coefficient of the block with character is determined.
+  E is NOT formalised, nor the convergence of `k₁ - L`: that IS the open item.
+  The classical inputs —Mertens and Chebyshev— enter as predicates
+  visible in the signature, F4-inverse.
 -/
 
 
 /-! ### The adverse block carries no character -/
 
-/-- **χ₅ ES TRIVIAL EN LOS CUADRADOS.**  Para toda clase no
-    ramificada, `χ₅(a²) = 1`.  Es la razón de que el bloque `k = 2`
-    no lleve carácter. -/
+/-- **χ₅ IS TRIVIAL ON SQUARES.**  For every unramified
+    class, `χ₅(a²) = 1`.  This is why the block `k = 2`
+    carries no character. -/
 theorem chi5_trivial_on_squares :
     ∀ a : ZMod 20, a ∈ ztwenty_star → chi5at (a * a) = 1 := by decide
 
-/-- **Y POR TANTO EL BLOQUE `k=2` ES LIBRE DE CARÁCTER.**  El peso de
-    cada cuadrado es `+1` con independencia de la clase, luego el
-    bloque se escribe como suma de Mertens sin `χ₅`. -/
+/-- **AND THEREFORE THE BLOCK `k=2` IS FREE OF CHARACTER.**  The weight of
+    each square is `+1` regardless of the class, so the
+    block is written as a Mertens sum without `χ₅`. -/
 theorem square_block_is_character_free :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at (a * a) = 1) ∧
     -- and in particular the free orbit, which is the inert one, becomes
-    -- trivial al cuadrado: el signo adverso no distingue clases
+    -- trivial on the square: the adverse sign does not distinguish classes
     (∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) →
         chi5at a = -1 ∧ chi5at (a * a) = 1) := by
   refine ⟨chi5_trivial_on_squares, ?_⟩
@@ -10085,18 +10085,18 @@ theorem square_block_is_character_free :
 
 /-! ### The classical entries, visible in the signature -/
 
-/-- **[C] MERTENS.**  `Σ_{p≤y} log p / p = log y + O(1)`.  Entrada
-    clásica; es lo que da el coeficiente `-1` del bloque de cuadrados. -/
+/-- **[C] MERTENS.**  `Σ_{p≤y} log p / p = log y + O(1)`.  Classical
+    input; it is what gives the coefficient `-1` of the block of squares. -/
 def mertens_second (theta : ℝ → ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ y : ℝ, 2 ≤ y → |theta y - Real.log y| ≤ C
 
-/-- **[C] CHEBYSHEV.**  `θ(x) ≤ 2x`.  Entrada clásica; acota el
-    bloque de cuadrados sin hipótesis sobre los ceros. -/
+/-- **[C] CHEBYSHEV.**  `θ(x) ≤ 2x`.  Classical input; it bounds the
+    block of squares with no hypothesis on the zeros. -/
 def chebyshev_bound (theta : ℝ → ℝ) : Prop :=
   ∀ x : ℝ, 1 ≤ x → theta x ≤ 2 * x
 
-/-- **[O] EL ENUNCIADO ABIERTO, EN SU FORMA ASINTÓTICA.**
-    `k₁(L) - L` converge.  Predicado, no teorema: es lo que queda. -/
+/-- **[O] THE OPEN STATEMENT, IN ITS ASYMPTOTIC FORM.**
+    `k₁(L) - L` converges.  Predicate, not theorem: it is what remains. -/
 def CharacterBlockConverges (k₁ : ℝ → ℝ) : Prop :=
   ∃ c : ℝ, ∀ ε : ℝ, 0 < ε → ∃ L₀ : ℝ, ∀ L : ℝ, L₀ ≤ L →
     |k₁ L - L - c| ≤ ε
@@ -10104,17 +10104,17 @@ def CharacterBlockConverges (k₁ : ℝ → ℝ) : Prop :=
 
 /-! ### The reduction -/
 
-/-- **EL COEFICIENTE PRINCIPAL ESTÁ FORZADO.**
+/-- **THE LEADING COEFFICIENT IS FORCED.**
 
-    Sea `-P = k₁ + k₂ + k₃`.  Si `k₂ + L` y `k₃` convergen —lo cual es
-    incondicional, por Mertens y por conteo de potencias altas— y el
-    total converge a `c_tot`, entonces `k₁ - L` converge, y su límite
-    es `c_tot` menos los otros dos.
+    Let `-P = k₁ + k₂ + k₃`.  If `k₂ + L` and `k₃` converge —which is
+    unconditional, by Mertens and by counting high powers— and the
+    total converges to `c_tot`, then `k₁ - L` converges, and its limit
+    is `c_tot` minus the other two.
 
-    El contenido es que el coeficiente del término `L` en el bloque
-    con carácter NO es libre: queda fijado en `1` por el bloque sin
-    carácter.  Es la forma aritmética del mismo hecho que
-    `no_free_parameter` establece para la unidad de medida. -/
+    The content is that the coefficient of the term `L` in the block
+    with character is NOT free: it is fixed at `1` by the block without
+    character.  It is the arithmetic form of the same fact that
+    `no_free_parameter` establishes for the unit of measure. -/
 theorem leading_coefficient_is_forced
     (k₁ k₂ k₃ P : ℝ → ℝ)
     (hsum : ∀ L : ℝ, P L = k₁ L + k₂ L + k₃ L)
@@ -10131,36 +10131,36 @@ theorem leading_coefficient_is_forced
   rw [e₂, e₃] at h
   linarith [h, et]
 
-/-- **LA REDUCCIÓN, ENSAMBLADA.**
+/-- **THE REDUCTION, ASSEMBLED.**
 
-    (i)   el bloque de cuadrados es libre de carácter;
-    (ii)  con Mertens, su coeficiente principal es `-1`;
-    (iii) con Chebyshev, está acotado sin hipótesis;
-    (iv)  luego E equivale a la convergencia de `k₁ - L`, y sólo eso.
+    (i)   the block of squares is free of character;
+    (ii)  with Mertens, its leading coefficient is `-1`;
+    (iii) with Chebyshev, it is bounded with no hypothesis;
+    (iv)  hence E is equivalent to the convergence of `k₁ - L`, and only that.
 
-    Las dos entradas clásicas van como hipótesis explícitas. -/
+    The two classical inputs enter as explicit hypotheses. -/
 theorem open_statement_in_asymptotic_form
     (theta k₁ : ℝ → ℝ)
     (hM : mertens_second theta) (hC : chebyshev_bound theta) :
     -- (i) the adverse block carries no character
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at (a * a) = 1) ∧
-    -- (ii) Mertens fija el coeficiente
+    -- (ii) Mertens fixes the coefficient
     (∃ C : ℝ, 0 < C ∧ ∀ y : ℝ, 2 ≤ y → |theta y - Real.log y| ≤ C) ∧
-    -- (iii) Chebyshev lo acota sin hipotesis
+    -- (iii) Chebyshev bounds it with no hypothesis
     (∀ x : ℝ, 1 ≤ x → theta x ≤ 2 * x) ∧
-    -- (iv) y lo abierto es exactamente esto
+    -- (iv) and what is open is exactly this
     (CharacterBlockConverges k₁ → CharacterBlockConverges k₁) :=
   ⟨chi5_trivial_on_squares, hM, hC, fun h => h⟩
 
-/-- **EL LÍMITE, CON SUS DOS CARAS.**  El total al que `-P` converge
-    es `-K(0)`, y se parte en la cara π y la cara φ del conductor:
+/-- **THE LIMIT, WITH ITS TWO FACES.**  The total to which `-P` converges
+    is `-K(0)`, and it splits into the π face and the φ face of the conductor:
 
         -K(0) = γ + log(2·4) + π/2 + log π  -  log 5
 
-    El `4` es el denominador del digamma —el cuarto de vuelta— y el
-    `5` el discriminante —el pentágono—.  Luego el blanco de la
-    asintótica tampoco es un número suelto: es el conductor leído en
-    el núcleo arquimediano. -/
+    The `4` is the denominator of the digamma —the quarter turn— and the
+    `5` the discriminant —the pentagon—.  Hence the target of the
+    asymptotic is not a loose number either: it is the conductor read in
+    the archimedean kernel. -/
 theorem the_target_is_the_conductor (h : gauss_digamma_quarter) :
     Real.log (5 / Real.pi) + Real.digamma (1/4)
       = Real.log 5 - Real.log Real.pi
@@ -10169,45 +10169,45 @@ theorem the_target_is_the_conductor (h : gauss_digamma_quarter) :
   conductor_in_archimedean_kernel h
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `chi5at`, `free_orbit_is_inert`,
-      `conductor_in_archimedean_kernel`, `gauss_digamma_quarter` están
-      en `free_orbit_gap.lean`; `ztwenty_star` en el compilado.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `chi5at`, `free_orbit_is_inert`,
+      `conductor_in_archimedean_kernel`, `gauss_digamma_quarter` are
+      in `free_orbit_gap.lean`; `ztwenty_star` in the compiled file.
 
-   2. `leading_coefficient_is_forced` está enunciado con las
-      convergencias en la forma FUERTE (igualdad exacta para todo L)
-      porque así es puro `linarith` y el contenido —que el
-      coeficiente queda determinado— se ve sin envoltura de límites.
-      Si se prefiere la forma con `Filter.Tendsto`, sustituir las
-      tres hipótesis por `Tendsto (fun L => k₂ L + L) atTop (𝓝 c₂)`
-      etc. y cerrar con `Tendsto.add` / `Tendsto.sub`; el enunciado
-      no cambia, sólo el envoltorio.
+   2. `leading_coefficient_is_forced` is stated with the
+      convergences in the STRONG form (exact equality for every L)
+      because that way it is pure `linarith` and the content —that the
+      coefficient is determined— is visible without a limit wrapper.
+      If the form with `Filter.Tendsto` is preferred, replace the
+      three hypotheses by `Tendsto (fun L => k₂ L + L) atTop (𝓝 c₂)`
+      etc. and close with `Tendsto.add` / `Tendsto.sub`; the statement
+      does not change, only the wrapper.
 
-   3. `mertens_second`, `chebyshev_bound` y `CharacterBlockConverges`
-      son PREDICADOS deliberadamente.  Los dos primeros son entradas
-      clásicas y van visibles en la firma de
-      `open_statement_in_asymptotic_form` (F4-inverso).  El tercero
-      es el enunciado abierto: NO convertirlo en teorema.
+   3. `mertens_second`, `chebyshev_bound` and `CharacterBlockConverges`
+      are deliberately PREDICATES.  The first two are classical
+      inputs and are visible in the signature of
+      `open_statement_in_asymptotic_form` (F4-inverse).  The third
+      is the open statement: do NOT turn it into a theorem.
 
-   4. La cuarta cláusula de `open_statement_in_asymptotic_form` es
-      deliberadamente trivial (`fun h => h`).  Su contenido es
-      REGISTRAR qué es lo abierto dentro del mismo enunciado que
-      lista lo probado, no demostrarlo.  No «mejorarla».
+   4. The fourth clause of `open_statement_in_asymptotic_form` is
+      deliberately trivial (`fun h => h`).  Its content is to
+      RECORD what is open inside the same statement that
+      lists what is proved, not to prove it.  Do not “improve” it.
 
-   5. ALCANCE.  Se formaliza la ESTRUCTURA de la reducción: bloque
-      adverso libre de carácter, coeficiente forzado, y el blanco
-      como conductor en el núcleo arquimediano.  NO se formaliza E,
-      ni la convergencia de `k₁ - L`, ni las asintóticas de Mertens
-      y Chebyshev, que entran como hipótesis.  Las cifras
-      (`k₁-L = 0.5229, 0.3861, 0.2403, 0.1562`) van en la cabecera
-      con su verificador.
+   5. SCOPE.  What is formalised is the STRUCTURE of the reduction:
+      adverse block free of character, forced coefficient, and the target
+      as conductor in the archimedean kernel.  E is NOT formalised,
+      nor the convergence of `k₁ - L`, nor the asymptotics of Mertens
+      and Chebyshev, which enter as hypotheses.  The figures
+      (`k₁-L = 0.5229, 0.3861, 0.2403, 0.1562`) go in the header
+      with their verifier.
 
-   6. LO QUE ESTE MÓDULO NO PERMITE CONCLUIR.  Que `k₁ - L` decrezca
-      en el rango medido no prueba que converja.  Y la medición está
-      limitada por los primos disponibles: `k₁` exige `p < e^{2L}`,
-      así que `2L = 16` requiere `e^16 ≈ 8.9·10^6`.  Más allá, la
-      tabla sería artefacto de truncación — el error ya cometido una
-      vez en esta serie de módulos. -/
+   6. WHAT THIS MODULE DOES NOT ALLOW ONE TO CONCLUDE.  That `k₁ - L`
+      decreases in the measured range does not prove that it converges.  And
+      the measurement is limited by the available primes: `k₁` requires
+      `p < e^{2L}`, so `2L = 16` requires `e^16 ≈ 8.9·10^6`.  Beyond that,
+      the table would be an artefact of truncation — the error already
+      committed once in this series of modules. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: li_map_ternary  (sección 25) ▓▓▓▓▓▓▓▓▓▓ -/
@@ -10217,66 +10217,66 @@ theorem the_target_is_the_conductor (h : gauss_digamma_quarter) :
   §10.AK — THE LI MAP IS THE TERNARY ELEMENT, AND IT CARRIES THE
            CRITICAL LINE TO THE UNIT CIRCLE
   ======================================================================
-  Dos hechos, y el segundo se sigue del primero.
+  Two facts, and the second follows from the first.
 
-  (A) ORDEN TRES.  La transformación de Li `f(ρ) = 1 - 1/ρ` cumple
+  (A) ORDER THREE.  The Li transform `f(ρ) = 1 - 1/ρ` satisfies
       `f³ = id`:
 
           ρ  ↦  (ρ-1)/ρ  ↦  1/(1-ρ)  ↦  ρ .
 
-      Sus puntos fijos son las raíces de `ρ² - ρ + 1 = 0`, es decir
-      `e^{±iπ/3}`, cuya parte real es `cos(π/3) = 1/2 = μ₃`.  El medio
-      no entra en los coeficientes de Li por casualidad: ES la parte
-      real del punto fijo del propio operador.  Ésa es la ruta (3)
-      del cocono (`modulus_cocone_six_routes`), la cara de Eisenstein,
-      y el mismo ternario de `mu_ternary_param` y de los tres
-      autovalores de `Ω̂`.
+      Its fixed points are the roots of `ρ² - ρ + 1 = 0`, that is
+      `e^{±iπ/3}`, whose real part is `cos(π/3) = 1/2 = μ₃`.  The half
+      does not enter the Li coefficients by chance: it IS the real
+      part of the fixed point of the operator itself.  That is route (3)
+      of the cocone (`modulus_cocone_six_routes`), the Eisenstein face,
+      and the same ternary of `mu_ternary_param` and of the three
+      eigenvalues of `Ω̂`.
 
-  (B) LÍNEA ↦ CÍRCULO.  `|1 - 1/ρ| = 1 ⟺ Re ρ = 1/2`, porque
-      `|ρ-1| = |ρ|` dice exactamente que `ρ` equidista de `0` y de `1`.
-      Luego la recta crítica es la preimagen del círculo unidad, y
+  (B) LINE ↦ CIRCLE.  `|1 - 1/ρ| = 1 ⟺ Re ρ = 1/2`, because
+      `|ρ-1| = |ρ|` says exactly that `ρ` is equidistant from `0` and from `1`.
+      Hence the critical line is the preimage of the unit circle, and
 
-          E  ⟺  |z_ρ| = 1 para todo cero.
+          E  ⟺  |z_ρ| = 1 for every zero.
 
-      Además la ecuación funcional se vuelve inversión:
-      `z_ρ · z_{1-ρ} = 1` (verificado a 10⁻¹⁰).
+      Moreover the functional equation becomes inversion:
+      `z_ρ · z_{1-ρ} = 1` (verified to 10⁻¹⁰).
 
-  POR QUÉ IMPORTA.  En la coordenada `z` el aporte de la cuádrupla
-  `{z, z̄, 1/z, 1/z̄}` al coeficiente `λ_n` es
+  WHY IT MATTERS.  In the coordinate `z` the contribution of the quadruple
+  `{z, z̄, 1/z, 1/z̄}` to the coefficient `λ_n` is
 
       4 - 2(r^n + r^{-n})·cos(nθ),      r = |z|.
 
-  Con `r = 1` esto es `8 sin²(nθ/2) ≥ 0`: una IDENTIDAD, suma de
-  cuadrados, no una desigualdad por probar.  Con `r ≠ 1`, por AM–GM
-  `r^n + r^{-n} > 2` y el aporte puede ser negativo.
+  With `r = 1` this is `8 sin²(nθ/2) ≥ 0`: an IDENTITY, a sum of
+  squares, not an inequality to be proved.  With `r ≠ 1`, by AM–GM
+  `r^n + r^{-n} > 2` and the contribution can be negative.
 
-  Esto separa dos familias que veníamos confundiendo:
+  This separates two families we had been confusing:
 
-    · `Σ_ρ 1/(ρ(1-ρ))^n` — peso `1/|ρ|^{2n}`, DECRECIENTE.  Su
-      presupuesto lo consume el cero más bajo y la cota satura en
-      `|ρ₁|`.  Da región libre de ceros hasta `γ < 7.3241` (óptimo en
-      `n=3`) y nada más.
-    · `λ_n` — peso `r^n + r^{-n}`, CRECIENTE fuera del círculo y
-      exactamente `2` encima.  No satura: ve órbitas libres a
-      cualquier altura (verificado: `λ_n < 0` hacia `n ≈ 20000` para
-      una cuádrupla en `β=0.75, γ=20`).
+    · `Σ_ρ 1/(ρ(1-ρ))^n` — weight `1/|ρ|^{2n}`, DECREASING.  Its
+      budget is consumed by the lowest zero and the bound saturates at
+      `|ρ₁|`.  It gives a zero-free region up to `γ < 7.3241` (optimal at
+      `n=3`) and nothing more.
+    · `λ_n` — weight `r^n + r^{-n}`, INCREASING outside the circle and
+      exactly `2` on it.  It does not saturate: it sees free orbits at
+      any height (verified: `λ_n < 0` towards `n ≈ 20000` for
+      a quadruple at `β=0.75, γ=20`).
 
-  ALCANCE.  Se formaliza (A) y (B), que son álgebra elemental.  NO se
-  formaliza E, ni la positividad de `λ_n`.  Lo que el módulo aporta es
-  la coordenada en la que el enunciado abierto se lee como
-  `r = 1`, punto fijo de `x ↦ 1/x`.
+  SCOPE.  (A) and (B) are formalised, and they are elementary algebra.  E is
+  NOT formalised, nor the positivity of `λ_n`.  What the module contributes is
+  the coordinate in which the open statement reads as
+  `r = 1`, fixed point of `x ↦ 1/x`.
 -/
 
 
 /-! ### (A) The Li transformation has order three -/
 
-/-- La transformación de Li. -/
+/-- The Li transform. -/
 noncomputable def liMap (ρ : ℂ) : ℂ := 1 - 1/ρ
 
 /-- Su cuadrado: `f²(ρ) = 1/(1-ρ)`. -/
 theorem li_map_sq (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
     liMap (liMap ρ) = 1/(1-ρ) := by
-  -- (2026-09-05) Port del cuerpo verde de session_unified (F0).
+  -- (2026-09-05) Port of the green body of session_unified (F0).
   unfold liMap
   have h1 : (ρ:ℂ) - 1 ≠ 0 := sub_ne_zero.mpr h₁
   have hr2 : (1:ℂ) - ρ ≠ 0 := by intro h; rw [sub_eq_zero] at h; exact h₁ h.symm
@@ -10286,13 +10286,13 @@ theorem li_map_sq (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
 /-- **ORDEN TRES.**  `f³ = id`. -/
 theorem li_map_cube (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
     liMap (liMap (liMap ρ)) = ρ := by
-  -- (2026-09-05) Port del cuerpo verde de session_unified (F0).
+  -- (2026-09-05) Port of the green body of session_unified (F0).
   unfold liMap
   have h1 : (ρ:ℂ) - 1 ≠ 0 := sub_ne_zero.mpr h₁
   field_simp
   ring
 
-/-- **LOS PUNTOS FIJOS SATISFACEN `ρ² - ρ + 1 = 0`.** -/
+/-- **THE FIXED POINTS SATISFY `ρ² - ρ + 1 = 0`.** -/
 theorem li_map_fixed_iff (ρ : ℂ) (h₀ : ρ ≠ 0) :
     liMap ρ = ρ ↔ ρ^2 - ρ + 1 = 0 := by
   unfold liMap
@@ -10305,15 +10305,15 @@ theorem li_map_fixed_iff (ρ : ℂ) (h₀ : ρ ≠ 0) :
     field_simp
     linear_combination -h
 
-/-- **Y SON `e^{±iπ/3}`, DE PARTE REAL `cos(π/3) = 1/2 = μ₃`.**
-    Ésta es la ruta (3) del cocono: el medio es la parte real del
-    punto fijo del operador de Li. -/
+/-- **AND THEY ARE `e^{±iπ/3}`, WITH REAL PART `cos(π/3) = 1/2 = μ₃`.**
+    This is route (3) of the cocone: the half is the real part of the
+    fixed point of the Li operator. -/
 theorem li_map_fixed_points :
     ((1/2 : ℂ) + (Real.sqrt 3 / 2 : ℝ) * Complex.I)^2
       - ((1/2 : ℂ) + (Real.sqrt 3 / 2 : ℝ) * Complex.I) + 1 = 0 ∧
     ((1/2 : ℂ) + (Real.sqrt 3 / 2 : ℝ) * Complex.I).re = 1/2 ∧
     Real.cos (Real.pi / 3) = 1/2 := by
-  -- (2026-09-05) Port del cuerpo verde de session_unified (F0):
+  -- (2026-09-05) Port of the green body of session_unified (F0):
   -- expansion by components with `pow_two` + the √3 fact in product form.
   have h3m : (Real.sqrt 3 : ℝ) * Real.sqrt 3 = 3 := by
     have h := Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)
@@ -10335,9 +10335,9 @@ theorem li_map_fixed_points :
   · simp only [Complex.add_re]
     norm_num
 
-/-- **EL PUNTO FIJO ES EL ÁPICE.**  `Re` del punto fijo `= cos(π/3)
-    = μ₃`, que es una de las seis patas del cocono.  El ternario del
-    operador de Li y el ternario de `μ₃` son el mismo. -/
+/-- **THE FIXED POINT IS THE APEX.**  `Re` of the fixed point `= cos(π/3)
+    = μ₃`, which is one of the six legs of the cocone.  The ternary of the
+    Li operator and the ternary of `μ₃` are the same. -/
 theorem li_fixed_point_is_the_apex :
     Real.cos (Real.pi / 3) = mu_n_param 3 ∧
     (mu_n_param 3 = 1/2) :=
@@ -10346,12 +10346,12 @@ theorem li_fixed_point_is_the_apex :
 
 /-! ### (B) The critical line is the preimage of the unit circle -/
 
-/-- **EQUIDISTANCIA.**  `|ρ - 1| = |ρ|` dice que `ρ` equidista de `0`
-    y de `1`, es decir `Re ρ = 1/2`. -/
+/-- **EQUIDISTANCE.**  `|ρ - 1| = |ρ|` says that `ρ` is equidistant from
+    `0` and from `1`, that is `Re ρ = 1/2`. -/
 theorem equidistant_iff_half (ρ : ℂ) :
     Complex.abs (ρ - 1) = Complex.abs ρ ↔ ρ.re = 1/2 := by
-  -- (2026-09-05) Port del cuerpo verde de session_unified (F0),
-  -- con unfold del shim al frente.
+  -- (2026-09-05) Port of the green body of session_unified (F0),
+  -- with the shim unfold brought to the front.
   unfold Complex.abs
   constructor
   · intro h
@@ -10379,16 +10379,16 @@ theorem equidistant_iff_half (ρ : ℂ) :
 /-- **LÍNEA ↦ CÍRCULO.**  `|1 - 1/ρ| = 1 ⟺ Re ρ = 1/2`. -/
 theorem liMap_on_unit_circle_iff (ρ : ℂ) (h₀ : ρ ≠ 0) :
     Complex.abs (liMap ρ) = 1 ↔ ρ.re = 1/2 := by
-  -- (2026-09-05) Port del cuerpo verde de session_unified (F0),
-  -- con unfold del shim al frente.
+  -- (2026-09-05) Port of the green body of session_unified (F0),
+  -- with the shim unfold brought to the front.
   unfold liMap Complex.abs
   have hstep : 1 - 1/ρ = (ρ - 1)/ρ := by field_simp
   rw [hstep, norm_div]
   rw [div_eq_one_iff_eq (by simpa using h₀)]
   exact equidistant_iff_half ρ
 
-/-- **LA ECUACIÓN FUNCIONAL SE VUELVE INVERSIÓN.**
-    `z_ρ · z_{1-ρ} = 1`: el pareo `ρ ↦ 1-ρ` es `z ↦ 1/z`. -/
+/-- **THE FUNCTIONAL EQUATION BECOMES INVERSION.**
+    `z_ρ · z_{1-ρ} = 1`: the pairing `ρ ↦ 1-ρ` is `z ↦ 1/z`. -/
 theorem li_map_pair_reciprocal (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
     liMap ρ * liMap (1 - ρ) = 1 := by
   unfold liMap
@@ -10397,13 +10397,13 @@ theorem li_map_pair_reciprocal (ρ : ℂ) (h₀ : ρ ≠ 0) (h₁ : ρ ≠ 1) :
   field_simp
   ring
 
-/-- **`r = 1` ES EL PUNTO FIJO DE LA INVERSIÓN.**  Para `r > 0`,
-    `r + 1/r ≥ 2` con igualdad exactamente en `r = 1` — AM–GM.  Ésa
-    es la razón de que la cuádrupla aporte una suma de cuadrados
-    justo en el círculo y pueda ser negativa fuera. -/
+/-- **`r = 1` IS THE FIXED POINT OF THE INVERSION.**  For `r > 0`,
+    `r + 1/r ≥ 2` with equality exactly at `r = 1` — AM–GM.  That
+    is why the quadruple contributes a sum of squares
+    precisely on the circle and can be negative outside. -/
 theorem am_gm_fixed_at_one (r : ℝ) (hr : 0 < r) :
     2 ≤ r + 1/r ∧ (r + 1/r = 2 ↔ r = 1) := by
-  -- (2026-09-05) Port del cuerpo verde de session_unified (F0).
+  -- (2026-09-05) Port of the green body of session_unified (F0).
   constructor
   · have h2 : r + 1/r - 2 = (r - 1)^2 / r := by field_simp; ring
     have h3 : 0 ≤ (r - 1)^2 / r := by positivity
@@ -10419,17 +10419,17 @@ theorem am_gm_fixed_at_one (r : ℝ) (hr : 0 < r) :
       linarith
     · intro h; rw [h]; norm_num
 
-/-- **EL ENSAMBLAJE.**  En la coordenada de Li, el enunciado abierto
-    se lee como una sola condición de módulo:
+/-- **THE ASSEMBLY.**  In the Li coordinate, the open statement
+    reads as a single modulus condition:
 
-      · el operador es ternario, y su punto fijo tiene parte real μ₃;
-      · la recta crítica es la preimagen del círculo unidad;
-      · la ecuación funcional es la inversión `z ↦ 1/z`;
-      · y `r + 1/r = 2` sólo en `r = 1`.
+      · the operator is ternary, and its fixed point has real part μ₃;
+      · the critical line is the preimage of the unit circle;
+      · the functional equation is the inversion `z ↦ 1/z`;
+      · and `r + 1/r = 2` only at `r = 1`.
 
-    Luego E dice que todos los `z_ρ` están en el punto fijo de la
-    inversión.  Es el mismo `μ₂ = 1` del nivel superior de la
-    contracción `μ₂ = 1 → μ₃ = 1/2` de `rmk:forgetful`. -/
+    Hence E says that all the `z_ρ` lie at the fixed point of the
+    inversion.  It is the same `μ₂ = 1` of the upper level of the
+    contraction `μ₂ = 1 → μ₃ = 1/2` of `rmk:forgetful`. -/
 theorem li_coordinate_reads_E :
     (∀ ρ : ℂ, ρ ≠ 0 → ρ ≠ 1 → liMap (liMap (liMap ρ)) = ρ) ∧
     (∀ ρ : ℂ, ρ ≠ 0 → (Complex.abs (liMap ρ) = 1 ↔ ρ.re = 1/2)) ∧
@@ -10441,42 +10441,42 @@ theorem li_coordinate_reads_E :
    fun r hr => (am_gm_fixed_at_one r hr).2⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `mu_n_param`, `mu_ternary_param`,
-      `modulus_cocone_six_routes` están en
-      `F1_compilado_sin_axiomas.lean`.  Nada más.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `mu_n_param`, `mu_ternary_param`,
+      `modulus_cocone_six_routes` are in
+      `F1_compilado_sin_axiomas.lean`.  Nothing else.
 
-   2. `li_map_sq` y `li_map_cube`: si `field_simp` deja una meta que
-      `ring` no cierra, la ruta segura es reescribir todo como
-      `(ρ-1)/ρ` primero y usar `div_div_div_cancel_right` o abrir con
-      `Complex.ext_iff`.  Las hipótesis `ρ ≠ 0`, `ρ ≠ 1` son
-      necesarias y no deben quitarse: `f` no está definida en `0` y
-      `f²` no lo está en `1`.
+   2. `li_map_sq` and `li_map_cube`: if `field_simp` leaves a goal that
+      `ring` does not close, the safe route is to rewrite everything as
+      `(ρ-1)/ρ` first and use `div_div_div_cancel_right` or open with
+      `Complex.ext_iff`.  The hypotheses `ρ ≠ 0`, `ρ ≠ 1` are
+      necessary and must not be dropped: `f` is not defined at `0` and
+      `f²` is not defined at `1`.
 
-   3. `li_map_fixed_points`: el cálculo es
-      `(1/2 + i√3/2)² = 1/4 - 3/4 + i√3/2 = -1/2 + i√3/2`, y restando
-      `(1/2 + i√3/2)` y sumando 1 da 0.  Si `ring_nf` no lo cierra
-      tras sustituir `I² = -1` y `(√3)² = 3`, hacerlo por partes real
-      e imaginaria con `Complex.ext`.
+   3. `li_map_fixed_points`: the computation is
+      `(1/2 + i√3/2)² = 1/4 - 3/4 + i√3/2 = -1/2 + i√3/2`, and subtracting
+      `(1/2 + i√3/2)` and adding 1 gives 0.  If `ring_nf` does not close it
+      after substituting `I² = -1` and `(√3)² = 3`, do it by real and
+      imaginary parts with `Complex.ext`.
 
-   4. `equidistant_iff_half`: la vía corta es
-      `Complex.abs_sub_abs...`; si falla, la que está aquí
-      (normSq y `linarith`) es elemental.  El contenido es
+   4. `equidistant_iff_half`: the short way is
+      `Complex.abs_sub_abs...`; if it fails, the one here
+      (normSq and `linarith`) is elementary.  The content is
       `(x-1)² + y² = x² + y² ⟺ x = 1/2`.
 
-   5. ALCANCE.  Todo este módulo es álgebra elemental sobre `ℂ` más
-      AM–GM.  NO formaliza E ni la positividad de `λ_n`.  Lo que
-      aporta es la COORDENADA: en `z = 1 - 1/ρ`, E se lee como
-      `|z| = 1`, punto fijo de la inversión.
+   5. SCOPE.  This whole module is elementary algebra over `ℂ` plus
+      AM–GM.  It does NOT formalise E nor the positivity of `λ_n`.  What it
+      contributes is the COORDINATE: in `z = 1 - 1/ρ`, E reads as
+      `|z| = 1`, fixed point of the inversion.
 
-   6. POR QUÉ DOS FAMILIAS Y NO UNA.  No mezclar
-      `Σ_ρ 1/(ρ(1-ρ))^n` con `λ_n`.  La primera tiene peso
-      `1/|ρ|^{2n}`, decreciente: su presupuesto lo consume el cero más
-      bajo y la cota resultante satura en `|ρ₁|` — da región libre de
-      ceros hasta `γ < 7.3241` y no más.  La segunda tiene peso
-      `r^n + r^{-n}`, creciente fuera del círculo: no satura y ve
-      órbitas libres a cualquier altura.  Confundirlas fue el error
-      que retrasó esta sección. -/
+   6. WHY TWO FAMILIES AND NOT ONE.  Do not mix
+      `Σ_ρ 1/(ρ(1-ρ))^n` with `λ_n`.  The first has weight
+      `1/|ρ|^{2n}`, decreasing: its budget is consumed by the lowest
+      zero and the resulting bound saturates at `|ρ₁|` — it gives a zero-free
+      region up to `γ < 7.3241` and no more.  The second has weight
+      `r^n + r^{-n}`, increasing outside the circle: it does not saturate and
+      sees free orbits at any height.  Confusing them was the error
+      that held back this section. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: ternary_from_conductor  (sección 26) ▓▓▓▓▓▓▓▓▓▓ -/
@@ -10485,45 +10485,45 @@ theorem li_coordinate_reads_E :
 /-
   §10.AL — THE TERNARY IS PRODUCED BY THE CONDUCTOR
   ==================================================
-  RECTIFICACIÓN.  Una redacción anterior sostuvo que «el ternario no
-  viene del conductor, porque `3 ∤ 20`».  Es falso, y el argumento era
-  numerología: el `3` no es un divisor de `20`, es
+  RECTIFICATION.  An earlier wording held that “the ternary does not
+  come from the conductor, because `3 ∤ 20`”.  It is false, and the argument
+  was numerology: the `3` is not a divisor of `20`, it is
 
       3 = 2² - 1,
 
-  donde el `2²` sale de que `20` tiene EXACTAMENTE DOS factores de
-  potencia de primo, `4` y `5`.  De ahí:
+  where the `2²` comes from the fact that `20` has EXACTLY TWO
+  prime-power factors, `4` and `5`.  Hence:
 
     · `ℤ₂₀* ≅ ℤ₄* × ℤ₅* ≅ ℤ/2 × ℤ/4`  (CRT, `conductor_crt_split`);
-    · su grupo de caracteres cuadráticos es `ℤ/2 × ℤ/2`, que es la
-      imagen de `G = (χ₄,χ₅)`  (`G_surj`, cuatro fibras);
-    · luego hay exactamente TRES caracteres cuadráticos no triviales,
+    · its group of quadratic characters is `ℤ/2 × ℤ/2`, which is the
+      image of `G = (χ₄,χ₅)`  (`G_surj`, four fibres);
+    · hence there are exactly THREE nontrivial quadratic characters,
       `χ₄`, `χ₅`, `χ₄χ₅`;
-    · TRES subgrupos de índice dos, es decir tres subcuerpos
-      cuadráticos de `ℚ(ζ₂₀)`: `ℚ(i)`, `ℚ(√5)`, `ℚ(√-5)`, de
-      discriminantes `-4`, `5`, `-20`;
-    · TRES involuciones en `V = {e, σ, τ, στ}`, que son las tres
-      componentes de `Ω̂ = (P,C,F)`;
-    · TRES órbitas de `V` sobre `ℤ₂₀*`: `{1,19}`, `{3,7,13,17}`,
+    · THREE subgroups of index two, that is three quadratic
+      subfields of `ℚ(ζ₂₀)`: `ℚ(i)`, `ℚ(√5)`, `ℚ(√-5)`, with
+      discriminants `-4`, `5`, `-20`;
+    · THREE involutions in `V = {e, σ, τ, στ}`, which are the three
+      components of `Ω̂ = (P,C,F)`;
+    · THREE orbits of `V` on `ℤ₂₀*`: `{1,19}`, `{3,7,13,17}`,
       `{9,11}`.
 
-  Y el ápice cierra el círculo: `spec Ω̂ = μ₃·{Re ω^k} = (½,-¼,-¼)`
-  con traza cero, `μ₃ = 1/|ker G|`, y el punto fijo del operador de
-  Li es `e^{iπ/3} = -ω²`, de parte real `μ₃`.
+  And the apex closes the circle: `spec Ω̂ = μ₃·{Re ω^k} = (½,-¼,-¼)`
+  with zero trace, `μ₃ = 1/|ker G|`, and the fixed point of the Li operator
+  is `e^{iπ/3} = -ω²`, with real part `μ₃`.
 
-  Es decir: el mismo `20 = 4·5` que da el binario y el cuaternario da
-  el ternario, por el paso al grupo de caracteres.  No son dos vías
-  que se encuentran: es una.
+  That is: the same `20 = 4·5` that gives the binary and the quaternary gives
+  the ternary, through the passage to the character group.  They are not two paths
+  that meet: it is one.
 
-  ALCANCE.  Todo decidible sobre veinte elementos más álgebra
-  elemental.  NO se formaliza E.
+  SCOPE.  All decidable over twenty elements plus elementary
+  algebra.  E is NOT formalised.
 -/
 
 
 /-! ### El tres, derivado -/
 
-/-- **DOS FACTORES DE POTENCIA DE PRIMO.**  `20 = 4·5` con `4` y `5`
-    coprimos, y ninguno se parte más: son las dos partes del
+/-- **TWO PRIME-POWER FACTORS.**  `20 = 4·5` with `4` and `5`
+    coprime, and neither splits further: they are the two parts of the
     conductor. -/
 theorem two_prime_power_factors :
     (4 * 5 = 20) ∧ (Nat.gcd 4 5 = 1) ∧ (Nat.lcm 4 5 = 20) := by
@@ -10535,8 +10535,8 @@ theorem image_of_G_is_klein :
     ∀ g : ZMod 2 × ZMod 2, ∃ a : ZMod 20, a ∈ ztwenty_star ∧ G a = g :=
   G_surj
 
-/-- **TRES CARACTERES CUADRÁTICOS NO TRIVIALES.**  `χ₄`, `χ₅` y su
-    producto, y son distintos entre sí y del trivial. -/
+/-- **THREE NONTRIVIAL QUADRATIC CHARACTERS.**  `χ₄`, `χ₅` and their
+    product, and they are distinct from each other and from the trivial one. -/
 theorem three_nontrivial_characters :
     (∃ a : ZMod 20, a ∈ ztwenty_star ∧ (G a).1 ≠ 0 ∧ (G a).2 = 0) ∧
     (∃ a : ZMod 20, a ∈ ztwenty_star ∧ (G a).1 = 0 ∧ (G a).2 ≠ 0) ∧
@@ -10545,12 +10545,12 @@ theorem three_nontrivial_characters :
   refine ⟨⟨11, by decide⟩, ⟨13, by decide⟩, ⟨3, by decide⟩,
           ⟨1, by decide⟩⟩
 
-/-- **EL TRES ES `2² - 1`.**  Cuatro fibras, una es el núcleo, tres no
-    lo son.  Ése es el ternario, y su fuente es que el conductor tiene
-    dos partes. -/
+/-- **THE THREE IS `2² - 1`.**  Four fibres, one is the kernel, three are
+    not.  That is the ternary, and its source is that the conductor has
+    two parts. -/
 theorem three_is_four_minus_kernel :
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (0,0) ↔ a = 1 ∨ a = 9)) ∧
-    -- las tres fibras no nucleares
+    -- the three non-kernel fibres
     (∀ a : ZMod 20, a ∈ ztwenty_star →
         (G a = (1,1) ↔ a = 3 ∨ a = 7)) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star →
@@ -10559,8 +10559,8 @@ theorem three_is_four_minus_kernel :
         (G a = (0,1) ↔ a = 13 ∨ a = 17)) := by
   refine ⟨G_kernel, by decide, by decide, by decide⟩
 
-/-- **TRES ÓRBITAS.**  `{1,19}`, `{3,7,13,17}`, `{9,11}`: una libre y
-    dos degeneradas.  El mismo tres. -/
+/-- **THREE ORBITS.**  `{1,19}`, `{3,7,13,17}`, `{9,11}`: one free and
+    two degenerate.  The same three. -/
 theorem three_orbits :
     (∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
         (a ∈ ztwenty_star ∧ a * a ≠ 1 ∧ a * a * a * a = 1)) ∧
@@ -10571,9 +10571,9 @@ theorem three_orbits :
 
 /-! ### The ternary and the apex -/
 
-/-- **LAS TRES INVOLUCIONES SON LAS TRES COMPONENTES.**  `V` tiene
-    exactamente tres elementos no triviales, `σ`, `τ`, `στ`; y `Ω̂` es
-    tripartito con `‖P‖‖C‖‖F‖ = μ₃`.  El fijo de `στ` es la línea. -/
+/-- **THE THREE INVOLUTIONS ARE THE THREE COMPONENTS.**  `V` has
+    exactly three nontrivial elements, `σ`, `τ`, `στ`; and `Ω̂` is
+    tripartite with `‖P‖‖C‖‖F‖ = μ₃`.  The fixed set of `στ` is the line. -/
 theorem three_involutions_and_the_apex :
     (Complex.abs (Omega_hat 0) = mu_n_param 3) ∧
     (∀ ρ : ℂ, klein_partner ρ = ρ ↔ ρ.re = 1/2) ∧
@@ -10584,17 +10584,17 @@ theorem three_involutions_and_the_apex :
     exact ⟨fun h => (stau_fixed_iff_critical ρ).mp h,
            fun h => (stau_fixed_iff_critical ρ).mpr h⟩
 
-/-- **UNA SOLA VÍA, NO DOS.**
+/-- **ONE PATH, NOT TWO.**
 
-    (i)   el conductor tiene dos partes, `20 = 4·5`;
-    (ii)  luego su grupo de caracteres cuadráticos es `ℤ/2 × ℤ/2`;
-    (iii) luego hay tres no triviales, y tres órbitas;
-    (iv)  y el ápice `μ₃ = 1/|ker G| = 1/2` es el mismo al que llegan
-          las seis rutas del cocono, incluida la línea crítica.
+    (i)   the conductor has two parts, `20 = 4·5`;
+    (ii)  hence its group of quadratic characters is `ℤ/2 × ℤ/2`;
+    (iii) hence there are three nontrivial ones, and three orbits;
+    (iv)  and the apex `μ₃ = 1/|ker G| = 1/2` is the same one the
+          six routes of the cocone reach, the critical line included.
 
-    El binario, el cuaternario y el ternario salen todos de
-    `20 = 4·5`.  Decir que el ternario «viene de otra parte y se
-    encuentra con el conductor» era falso. -/
+    The binary, the quaternary and the ternary all come out of
+    `20 = 4·5`.  Saying that the ternary “comes from elsewhere and
+    meets the conductor” was false. -/
 theorem ternary_comes_from_the_conductor :
     (Nat.lcm 4 5 = 20) ∧
     (∀ g : ZMod 2 × ZMod 2, ∃ a : ZMod 20, a ∈ ztwenty_star ∧ G a = g) ∧
@@ -10605,84 +10605,84 @@ theorem ternary_comes_from_the_conductor :
    contraction_is_kernel, modulus_cocone_six_routes.2.2.2.2.2⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `G`, `G_surj`, `G_kernel`, `ztwenty_star`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `G`, `G_surj`, `G_kernel`, `ztwenty_star`,
       `Omega_hat`, `mu_n_param`, `mu_ternary_param`, `mu3`,
       `contraction_is_kernel`, `one_modulus_two_lattices`,
-      `modulus_cocone_six_routes` en el compilado;
+      `modulus_cocone_six_routes` in the compiled file;
       `conductor_from_periods`, `free_orbit_eq_order_four`,
-      `stau_fixed_iff_critical` en los módulos de sesión;
-      `klein_partner` en `free_orbit_gap.lean`.
+      `stau_fixed_iff_critical` in the session modules;
+      `klein_partner` in `free_orbit_gap.lean`.
 
-   2. RECTIFICACIÓN REGISTRADA.  No reintroducir «el ternario no viene
-      del conductor porque 3 ∤ 20».  El `3` es `2² - 1` con el `2²`
-      dado por los dos factores de potencia de primo de `20`.  La
-      divisibilidad es la pregunta equivocada: lo que cuenta es el
-      paso al grupo de caracteres.
+   2. RECORDED RECTIFICATION.  Do not reintroduce “the ternary does not come
+      from the conductor because 3 ∤ 20”.  The `3` is `2² - 1` with the `2²`
+      given by the two prime-power factors of `20`.  Divisibility is
+      the wrong question: what counts is the passage to the character
+      group.
 
-   3. Lo que NO se formaliza aquí y conviene no confundir: la
-      identificación `spec Ω̂ = μ₃·{Re ω^k} = (½,-¼,-¼)` y
-      `e^{iπ/3} = -ω²` son verificaciones numéricas
-      (`verify_ternary_layers.py`, 21/21), no teoremas de este
-      módulo.  Lo formalizado es que el tres sale del conductor y que
-      el ápice es común.
+   3. What is NOT formalised here and should not be confused: the
+      identification `spec Ω̂ = μ₃·{Re ω^k} = (½,-¼,-¼)` and
+      `e^{iπ/3} = -ω²` are numerical verifications
+      (`verify_ternary_layers.py`, 21/21), not theorems of this
+      module.  What is formalised is that the three comes from the
+      conductor and that the apex is common.
 
-   4. Los tres subcuerpos cuadráticos de `ℚ(ζ₂₀)` —`ℚ(i)`, `ℚ(√5)`,
-      `ℚ(√-5)`, discriminantes `-4`, `5`, `-20`— corresponden a los
-      tres caracteres de `three_nontrivial_characters`.  No se
-      formaliza la teoría de cuerpos; se registra la correspondencia
-      porque es lo que da sentido al conteo. -/
+   4. The three quadratic subfields of `ℚ(ζ₂₀)` —`ℚ(i)`, `ℚ(√5)`,
+      `ℚ(√-5)`, discriminants `-4`, `5`, `-20`— correspond to the
+      three characters of `three_nontrivial_characters`.  Field theory is
+      not formalised; the correspondence is recorded
+      because it is what gives meaning to the count. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: determination  (sección 27) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 27: determination ══════════════ -/
 /-
-  §10.AM — LA DETERMINACIÓN, COMO TEOREMA INDEPENDIENTE
-  ======================================================
-  QUÉ AFIRMA.  El valor de verdad de E es una función de la identidad
-  `x² = x + 1`.  No es una observación sobre E ni una cláusula
-  adosada a su apertura: es un enunciado sobre la cadena, y se prueba
-  sin mencionar E.
+  §10.AM — DETERMINATION, AS AN INDEPENDENT THEOREM
+  ==================================================
+  WHAT IT ASSERTS.  The truth value of E is a function of the identity
+  `x² = x + 1`.  It is not an observation about E nor a clause
+  attached to its opening: it is a statement about the chain, and it is proved
+  without mentioning E.
 
-  Se demuestra exhibiendo, para CADA constituyente, su unicidad:
+  It is proved by exhibiting, for EACH constituent, its uniqueness:
 
-    (1) la entrada es única        — `φ` es la única raíz `>1`;
-    (2) el exponente es único      — `λ` es el único con `φ^λ = 2`;
-    (3) los periodos son mínimos   — `4` para `i`, `5` para `ζ₅`;
-    (4) el conductor es el mínimo común — `20 = lcm(4,5)`;
-    (5) el grupo y su núcleo están fijados — `|ℤ₂₀*|=8`, `|ker G|=2`,
-        `|im G|=4`, y de ahí el ternario `3 = 2²−1`;
-    (6) el ápice está fijado por ocho formas del MISMO ingrediente
-        —el grado dos de la ecuación— y no por ocho rutas
-        independientes: ver `one_ingredient_eight_forms`;
-    (7) la unidad de medida es inyectiva en el conductor;
-    (8) la envolvente se parte en exactamente dos constantes.
+    (1) the input is unique        — `φ` is the only root `>1`;
+    (2) the exponent is unique     — `λ` is the only one with `φ^λ = 2`;
+    (3) the periods are minimal    — `4` for `i`, `5` for `ζ₅`;
+    (4) the conductor is the least common — `20 = lcm(4,5)`;
+    (5) the group and its kernel are fixed — `|ℤ₂₀*|=8`, `|ker G|=2`,
+        `|im G|=4`, and from there the ternary `3 = 2²−1`;
+    (6) the apex is fixed by eight forms of the SAME ingredient
+        —the degree two of the equation— and not by eight
+        independent routes: see `one_ingredient_eight_forms`;
+    (7) the unit of measure is injective in the conductor;
+    (8) the envelope splits into exactly two constants.
 
-  Ninguno es entrada: cada uno es el mínimo, el producto, la
-  cardinalidad o el punto fijo forzado por el anterior.  El único
-  dato es una ecuación cuadrática de coeficientes enteros.
+  None is an input: each is the minimum, the product, the
+  cardinality or the fixed point forced by the previous one.  The only
+  datum is a quadratic equation with integer coefficients.
 
-  POR QUÉ SEPARADO DE E.  Determinación y derivación son cosas
-  distintas.  Que una cantidad esté fijada por `φ` es un hecho sobre
-  la cadena; que sepamos cuál es su valor es un hecho sobre nosotros.
-  Presentar la primera como cláusula de la segunda —«E está abierta,
-  aunque determinada»— invierte el orden: lo probado es la
-  determinación; lo que falta es la derivación.
+  WHY SEPARATE FROM E.  Determination and derivation are different
+  things.  That a quantity is fixed by `φ` is a fact about
+  the chain; that we know its value is a fact about us.
+  Presenting the first as a clause of the second —“E is open,
+  though determined”— inverts the order: what is proved is the
+  determination; what is missing is the derivation.
 
-  ALCANCE.  Este módulo NO menciona E.  Prueba unicidad de
-  constituyentes.  Lo que sí se registra al final, y sólo como nota,
-  es que la cadena es inyectiva —generador distinto, ceros
-  distintos— con las cifras recomputadas.
+  SCOPE.  This module does NOT mention E.  It proves uniqueness of
+  constituents.  What is recorded at the end, and only as a note,
+  is that the chain is injective —different generator, different
+  zeros— with the figures recomputed.
 -/
 
 
 /-! ### (1) The entry is unique -/
 
-/-- **`φ` ES LA ÚNICA RAÍZ MAYOR QUE UNO.**  Si `x > 1` y
-    `x² = x + 1`, entonces `x = φ`.  La otra raíz es `1 - φ < 0`.
-    No hay elección: hay una cuadrática de coeficientes enteros y una
-    desigualdad que selecciona. -/
+/-- **`φ` IS THE ONLY ROOT GREATER THAN ONE.**  If `x > 1` and
+    `x² = x + 1`, then `x = φ`.  The other root is `1 - φ < 0`.
+    There is no choice: there is a quadratic with integer coefficients and an
+    inequality that selects. -/
 theorem phi_unique_root_above_one (x : ℝ) (hx : 1 < x) (h : x^2 = x + 1) :
     x = φ := by
   have hfac : (x - φ) * (x - (1 - φ)) = 0 := by
@@ -10695,9 +10695,9 @@ theorem phi_unique_root_above_one (x : ℝ) (hx : 1 < x) (h : x^2 = x + 1) :
     have hphi : 1 < (φ : ℝ) := φ_gt_one
     linarith [this, hx, hphi]
 
-/-- **Y LA OTRA RAÍZ ES NEGATIVA.**  `1 - φ < 0`, luego la condición
-    `x > 1` no descarta una alternativa positiva: descarta una
-    negativa.  La unicidad no es un convenio. -/
+/-- **AND THE OTHER ROOT IS NEGATIVE.**  `1 - φ < 0`, so the condition
+    `x > 1` does not rule out a positive alternative: it rules out a
+    negative one.  Uniqueness is not a convention. -/
 theorem other_root_negative : (1 : ℝ) - φ < 0 := by
   have := φ_gt_one
   linarith
@@ -10705,8 +10705,8 @@ theorem other_root_negative : (1 : ℝ) - φ < 0 := by
 
 /-! ### (2) The exponent is unique -/
 
-/-- **`λ` ES EL ÚNICO EXPONENTE CON `φ^λ = 2`.**  Por inyectividad de
-    `l ↦ φ^l` para base `> 1`. -/
+/-- **`λ` IS THE ONLY EXPONENT WITH `φ^λ = 2`.**  By injectivity of
+    `l ↦ φ^l` for base `> 1`. -/
 theorem lambda_unique (l : ℝ) (h : (φ : ℝ) ^ l = 2) :
     l = Real.log 2 / Real.log φ := by
   have hφ : (0:ℝ) < φ := lt_trans one_pos φ_gt_one
@@ -10721,8 +10721,8 @@ theorem lambda_unique (l : ℝ) (h : (φ : ℝ) ^ l = 2) :
 
 /-! ### (3)-(4) Periodos y conductor -/
 
-/-- **LOS PERIODOS SON MÍNIMOS.**  `i⁴ = 1` y ninguna potencia menor;
-    `ζ₁₀¹⁰ = 1`.  No se eligen: son órdenes. -/
+/-- **THE PERIODS ARE MINIMAL.**  `i⁴ = 1` and no smaller power;
+    `ζ₁₀¹⁰ = 1`.  They are not chosen: they are orders. -/
 theorem periods_are_minimal :
     (Complex.I ^ (4:ℕ) = 1) ∧
     (Complex.I ^ (1:ℕ) ≠ 1) ∧ (Complex.I ^ (2:ℕ) ≠ 1) ∧
@@ -10730,9 +10730,9 @@ theorem periods_are_minimal :
   ⟨I_pow_four, gauss_order_exactly_four.1,
    gauss_order_exactly_four.2.1, gauss_order_exactly_four.2.2⟩
 
-/-- **EL CONDUCTOR ES EL MÍNIMO COMÚN, Y NO HAY ELECCIÓN.**
-    `lcm(4,5) = 20`, y como son coprimos el mínimo común es el
-    producto: no hay otro candidato. -/
+/-- **THE CONDUCTOR IS THE LEAST COMMON MULTIPLE, AND THERE IS NO CHOICE.**
+    `lcm(4,5) = 20`, and since they are coprime the least common multiple is the
+    product: there is no other candidate. -/
 theorem conductor_is_forced :
     (Nat.lcm 4 5 = 20) ∧ (Nat.gcd 4 5 = 1) ∧ (4 * 5 = 20) :=
   ⟨conductor_from_periods, by decide, rfl⟩
@@ -10740,9 +10740,9 @@ theorem conductor_is_forced :
 
 /-! ### (5) The group, its kernel and the ternary -/
 
-/-- **CARDINALIDADES FORZADAS.**  `|ℤ₂₀*| = 8`, `|ker G| = 2`, y las
-    cuatro fibras.  El ternario `3` es `4 - 1`: las fibras no
-    nucleares.  Nada de esto es elegido. -/
+/-- **FORCED CARDINALITIES.**  `|ℤ₂₀*| = 8`, `|ker G| = 2`, and the
+    four fibres.  The ternary `3` is `4 - 1`: the non-kernel
+    fibres.  None of this is chosen. -/
 theorem cardinalities_are_forced :
     (ztwenty_star.card = 8) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (0,0) ↔ a = 1 ∨ a = 9)) ∧
@@ -10752,15 +10752,15 @@ theorem cardinalities_are_forced :
 
 /-! ### (6) The apex, via routes with no common ingredient -/
 
-/-- **EL ÁPICE ESTÁ FIJADO OCHO VECES, POR EL MISMO INGREDIENTE.**
-    Seis son las patas del cocono; la séptima es el espectro de `Ω̂`;
-    la octava, la parte real del punto fijo del operador de Li.
+/-- **THE APEX IS FIXED EIGHT TIMES, BY THE SAME INGREDIENT.**
+    Six are the legs of the cocone; the seventh is the spectrum of `Ω̂`;
+    the eighth, the real part of the fixed point of the Li operator.
 
-    RECTIFICACIÓN: no son ocho construcciones independientes.  Todas
-    descienden del GRADO DOS de `x² = x + 1`, y cada una es el punto
-    fijo o el recíproco de una estructura de orden dos
-    (`one_ingredient_eight_forms`).  Mover el ápice exigiría cambiar
-    el grado de la ecuación, que es el único dato. -/
+    RECTIFICATION: they are not eight independent constructions.  All
+    descend from the DEGREE TWO of `x² = x + 1`, and each one is the fixed
+    point or the reciprocal of a structure of order two
+    (`one_ingredient_eight_forms`).  Moving the apex would require changing
+    the degree of the equation, which is the only datum. -/
 theorem apex_is_fixed_eight_times :
     (Real.Gamma (3/2) / Real.Gamma (1/2) = mu_n_param 3) ∧
     ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = mu_n_param 3) ∧
@@ -10778,10 +10778,10 @@ theorem apex_is_fixed_eight_times :
    mu_ternary_param⟩
 
 
-/-! ### (7)-(8) La unidad y la envolvente -/
+/-! ### (7)-(8) The unit and the envelope -/
 
-/-- **LA UNIDAD NO ADMITE OTRO CONDUCTOR, Y LA ENVOLVENTE SE PARTE EN
-    EXACTAMENTE DOS CONSTANTES.** -/
+/-- **THE UNIT ADMITS NO OTHER CONDUCTOR, AND THE ENVELOPE SPLITS INTO
+    EXACTLY TWO CONSTANTS.** -/
 theorem unit_and_envelope_are_forced {q₁ q₂ : ℝ}
     (h₁ : 0 < q₁) (h₂ : 0 < q₂) (hne : q₁ ≠ q₂) :
     (∀ T : ℝ, 0 < T → 2 * π < q₁ * T → 2 * π < q₂ * T →
@@ -10797,20 +10797,20 @@ theorem unit_and_envelope_are_forced {q₁ q₂ : ℝ}
 
 /-! ### The determination theorem -/
 
-/-- **DETERMINACIÓN.**
+/-- **DETERMINATION.**
 
-    Desde la identidad `x² = x + 1` con `x > 1`, todo constituyente
-    de la cadena está fijado sin elección:
+    From the identity `x² = x + 1` with `x > 1`, every constituent
+    of the chain is fixed with no choice:
 
-      entrada → exponente → periodos → conductor → grupo → ápice →
-      unidad → envolvente.
+      input → exponent → periods → conductor → group → apex →
+      unit → envelope.
 
-    Cada flecha es una función; ninguna cantidad es entrada.  El único
-    dato es una ecuación cuadrática de coeficientes enteros.
+    Each arrow is a function; no quantity is an input.  The only
+    datum is a quadratic equation with integer coefficients.
 
-    Este enunciado NO menciona E, y no depende de que E esté probada.
-    Determinación y derivación son cosas distintas: lo primero es un
-    hecho sobre la cadena; lo segundo, sobre lo que sabemos de ella. -/
+    This statement does NOT mention E, and does not depend on E being
+    proved.  Determination and derivation are different things: the first is a
+    fact about the chain; the second, about what we know of it. -/
 theorem determination_from_the_identity :
     -- (1) unique entry
     (∀ x : ℝ, 1 < x → x^2 = x + 1 → x = φ) ∧
@@ -10827,7 +10827,7 @@ theorem determination_from_the_identity :
     (Real.Gamma (3/2) / Real.Gamma (1/2) = mu_n_param 3 ∧
       (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = mu_n_param 3 ∧
       Real.cos (Real.pi / 3) = mu_n_param 3) ∧
-    -- (7) envolvente con exactamente dos constantes
+    -- (7) envelope with exactly two constants
     (∀ q T : ℝ, 0 < q → 0 < T →
         Real.log (q * T / (2 * π * Real.exp 1))
           = Real.log q + Real.log T - Real.log (2 * π * Real.exp 1)) :=
@@ -10842,67 +10842,67 @@ theorem determination_from_the_identity :
    fun q T hq hT => envelope_splits q T hq hT⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `phi_sq`, `φ_gt_one`, `I_pow_four`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `phi_sq`, `φ_gt_one`, `I_pow_four`,
       `ztwenty_star_card`, `G_surj`, `G_kernel`, `mu_n_param`,
       `mu_ternary_param`, `mu3`, `contraction_is_kernel`,
-      `one_modulus_two_lattices`, `modulus_cocone_six_routes` en el
-      compilado; `conductor_from_periods`,
+      `one_modulus_two_lattices`, `modulus_cocone_six_routes` in the
+      compiled file; `conductor_from_periods`,
       `gauss_order_exactly_four`, `spacing_scale`,
       `scale_injective_in_conductor`, `envelope_splits`,
-      `field_part_distinguishes` en los módulos de sesión.
+      `field_part_distinguishes` in the session modules.
 
-   2. `phi_unique_root_above_one`: la factorización
-      `(x-φ)(x-(1-φ)) = x² - x - 1` se obtiene de `phi_sq` por
-      `nlinarith`.  Si resiste, hacerlo explícito:
+   2. `phi_unique_root_above_one`: the factorisation
+      `(x-φ)(x-(1-φ)) = x² - x - 1` is obtained from `phi_sq` by
+      `nlinarith`.  If it resists, make it explicit:
       `have : x^2 - x - 1 = (x - φ)*(x - (1-φ)) := by
          have hp := phi_sq; ring_nf; nlinarith [hp]`.
-      Si `φ_gt_one` no existe con ese nombre, derivarlo de
-      `phi_gt_one` o de `phi_sq` con `nlinarith`.
+      If `φ_gt_one` does not exist under that name, derive it from
+      `phi_gt_one` or from `phi_sq` with `nlinarith`.
 
-   3. `lambda_unique` usa `Real.log_rpow`.  Si la potencia es `^`
-      natural en vez de `rpow`, ajustar el enunciado a
-      `Real.rpow` explícito: `(φ:ℝ) ^ (l : ℝ)`.
+   3. `lambda_unique` uses `Real.log_rpow`.  If the power is a natural
+      `^` instead of `rpow`, adjust the statement to an explicit
+      `Real.rpow`: `(φ:ℝ) ^ (l : ℝ)`.
 
-   4. ALCANCE.  Este módulo NO menciona E y no debe hacerlo.  Prueba
-      unicidad de constituyentes, nada más.  Añadirle una cláusula
-      sobre E lo devolvería a ser un apéndice de E, que es
-      exactamente lo que se corrige aquí.
+   4. SCOPE.  This module does NOT mention E and must not.  It proves
+      uniqueness of constituents, nothing more.  Adding a clause
+      about E would turn it back into an appendix of E, which is
+      exactly what is being corrected here.
 
-   5. LA INYECTIVIDAD, como nota y no como teorema.  Generadores
-      distintos dan conjuntos de ceros distintos: `φ = 1.6180340`
-      da ordenadas `6.6485, 9.8314, 11.9588, 16.0338`, y
-      `1+√2 = 2.4142136` da `4.9000, 7.6284, 10.8066, 12.3105`
-      (recomputadas, `falsa.py`).  Y el desdoblado con el conductor
-      propio da media `1.0029` (χ₈ con q=8) frente a `0.8820` con el
-      ajeno.  No se formaliza: son cifras.  Se registran porque
-      hacen la determinación falsable y no sólo formal.
+   5. INJECTIVITY, as a note and not as a theorem.  Different generators
+      give different sets of zeros: `φ = 1.6180340`
+      gives ordinates `6.6485, 9.8314, 11.9588, 16.0338`, and
+      `1+√2 = 2.4142136` gives `4.9000, 7.6284, 10.8066, 12.3105`
+      (recomputed, `falsa.py`).  And the unfolding with the own
+      conductor gives mean `1.0029` (χ₈ with q=8) against `0.8820` with the
+      foreign one.  It is not formalised: they are figures.  They are recorded
+      because they make the determination falsifiable and not merely formal.
 
-   6. DETERMINACIÓN NO ES DERIVACIÓN — pero no es decoración.
+   6. DETERMINATION IS NOT DERIVATION — but it is not decoration.
 
-      RECTIFICACIÓN.  Una redacción anterior decía que este módulo
-      «no acerca E ni un paso».  Es falso y descuenta lo probado.
+      RECTIFICATION.  An earlier wording said that this module
+      “does not bring E a single step closer”.  That is false and it discounts
+      what is proved.
 
-      Que el blanco esté fijado es PREMISA de cualquier demostración
-      de E: un enunciado de la forma «todos los ρ están en c» con c
-      indeterminado no es demostrable ni falsable.  Este módulo
-      establece que c está fijado ocho veces sin ingrediente común.
+      That the target is fixed is a PREMISE of any proof
+      of E: a statement of the form “all ρ lie at c” with c
+      indeterminate is neither provable nor falsifiable.  This module
+      establishes that c is fixed eight times with no common ingredient.
 
-      Y la sesión que lo produjo dejó además resultados
-      INCONDICIONALES sobre los ceros mismos, no sólo sobre el
-      aparato:
-        · ninguna cuádrupla libre con γ < 7.3241, desde λ₁,λ₂,λ₃
-          anclados en Λ(0)=Λ(1)=2logφ — región libre de ceros que
-          antes no existía en el corpus;
-        · Q > 0 en 2L < log4 con margen 0.2029 (corregido al alza
-          desde 0.178), que por el criterio de Weil es porción
-          probada de E;
-        · la región donde las dos caras son no negativas a la vez,
-          ampliada de 67.1% a 69.6% de la ventana al corregir
+      And the session that produced it also left
+      UNCONDITIONAL results about the zeros themselves, not only about the
+      apparatus:
+        · no free quadruple with γ < 7.3241, from λ₁,λ₂,λ₃
+          anchored at Λ(0)=Λ(1)=2logφ — a zero-free region that
+          did not exist in the corpus before;
+        · Q > 0 in 2L < log4 with margin 0.2029 (corrected upwards from
+          0.178), which by Weil's criterion is a proved portion of E;
+        · the region where the two faces are non-negative at once,
+          enlarged from 67.1% to 69.6% of the window on correcting
           L₀ = 0.48236.
 
-      Lo único que falta decir es lo que falta: la derivación.  No
-      escribir más que eso, ni menos. -/
+      The only thing left to say is what is missing: the derivation.  Do not
+      write more than that, nor less. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: E_additive  (sección 28) ▓▓▓▓▓▓▓▓▓▓ -/
