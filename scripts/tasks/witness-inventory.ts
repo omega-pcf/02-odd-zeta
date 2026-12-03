@@ -79,9 +79,11 @@ function corpus(): Source[] {
  * the class.  One name, one optional argument since the F1-A unification: the
  * position of the call in the source picks the own-line block or the inline
  * mark (contract §6.12 S7), and this census measures that position, so the
- * two renderings are counted apart.
+ * two renderings are counted apart.  `\\witnessblock[ids]{X}{note}` is that
+ * same mark with its scope note folded into the box (§6.12 S7), so it is the
+ * same mark here and is counted with it.
  */
-const WITNESS = /\\witness\s*(?:\[([^\]]*)\])?\s*\{([^{}]*)\}/g;
+const WITNESS = /\\witness(?:block)?\s*(?:\[([^\]]*)\])?\s*\{([^{}]*)\}/g;
 
 /**
  * Is the call at `lines[index]` in vertical mode, i.e. does the source place
@@ -274,7 +276,7 @@ function census(): Census {
     .map(([id, count]) => ({ id, count }))
     .sort((a, b) => (b.count - a.count) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
-  const macroNames = ['LeanInline', 'LeanStar', 'LeanTally', 'LeanCW', 'leanline', 'code', 'testref', 'witness'];
+  const macroNames = ['LeanInline', 'LeanStar', 'LeanTally', 'LeanCW', 'leanline', 'code', 'testref', 'witness', 'witnessblock'];
 
   return {
     repo: basename(resolve('.')),

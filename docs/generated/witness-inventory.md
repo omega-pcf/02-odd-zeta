@@ -33,7 +33,8 @@ Ids carried by `N` marks: **52 ids over 40 distinct**.
 | `\leanline` | 0 |
 | `\code` | 163 |
 | `\testref` | 107 |
-| `\witness` | 480 |
+| `\witness` | 452 |
+| `\witnessblock` | 28 |
 
 ## Gates measured here
 
@@ -116,8 +117,8 @@ Ids carried by `N` marks: **52 ids over 40 distinct**.
 
 Open sites:
 
-- `src/chapters/04-bridges.tex:1014`
-- `src/chapters/04-bridges.tex:1146`
+- `src/chapters/04-bridges.tex:1010`
+- `src/chapters/04-bridges.tex:1142`
 
 ## Per-file marks
 

@@ -84,13 +84,7 @@ $2\cos(2\pi/n)$ is quadratic, are the orders with Euler's function $\phi(n)=4$, 
 $5,8,10,12$; they give the three fields $\Q(\zeta_5)=\Q(\zeta_{10})$, $\Q(\zeta_8)$,
 $\Q(\zeta_{12})$.
 \end{proposition}
-\witness[trZeta\_crystallographic\_values, tr\_zeta\_not\_integer\_of\_ge\_seven, twenty\_divisor\_lattice\_splits, three\_conductors\_are\_the\_minimal\_failure]{P}
-each taking the
-relevant cosine values as hypotheses; the hypotheses are proved and the lemmas
-instantiated in \code{F1v2.cosineWindow\_holds},
-\code{F1v2.trZeta\_not\_integer\_unconditional},
-\code{F1v2.trZeta\_crystallographic\_unconditional},
-\code{F1v2.three\_conductors\_unconditional}.
+\witnessblock[trZeta\_crystallographic\_values, tr\_zeta\_not\_integer\_of\_ge\_seven, twenty\_divisor\_lattice\_splits, three\_conductors\_are\_the\_minimal\_failure]{P}{each taking the relevant cosine values as hypotheses; the hypotheses are proved and the lemmas instantiated in \code{F1v2.cosineWindow\_holds}, \code{F1v2.trZeta\_not\_integer\_unconditional}, \code{F1v2.trZeta\_crystallographic\_unconditional}, \code{F1v2.three\_conductors\_unconditional}.}
 \begin{proof}
 For $n\ge3$, $2\cos(2\pi/n)=\zeta_n+\zeta_n^{-1}$ generates the real subfield of $\Q(\zeta_n)$, of degree
 $\phi(n)/2$ over $\Q$; it is an algebraic integer, so it lies in $\Z$ exactly when that degree is $1$,
@@ -272,21 +266,13 @@ $\OK=\Zphi$: an element $(a+b\sqrt5)/2$ with $a\equiv b\pmod2$ is
 $c+b\golden$ with $c=(a-b)/2\in\Z$, and conversely $c+b\golden$ has
 $a=2c+b\equiv b\pmod2$.
 \end{proposition}
-\witness[quadratic\_ring\_is\_Z\_phi, the\_rule\_is\_proved]{P}
-for the
-rewriting; the description of $\OK$ as $\{(a+b\sqrt5)/2 : a\equiv b\ (2)\}$ is classical
-.  For the elements the paper uses --- roots of $x^2-tx+1$ with $t\in\Z$ --- the
-inclusion in $\Zphi$ is certified directly (\code{F1v2.arrowB\_Q}).
+\witnessblock[quadratic\_ring\_is\_Z\_phi, the\_rule\_is\_proved]{P}{for the rewriting; the description of $\OK$ as $\{(a+b\sqrt5)/2 : a\equiv b\ (2)\}$ is classical .  For the elements the paper uses --- roots of $x^2-tx+1$ with $t\in\Z$ --- the inclusion in $\Zphi$ is certified directly (\code{F1v2.arrowB\_Q}).}
 
 \begin{theorem}[The tower is the unit group, without Dirichlet]\label{thm:units}
 There is no unit in the interval $(1,\golden)$; consequently every unit $u>0$ is
 $u=\golden^{k}$ for some $k\in\Z$.
 \end{theorem}
-\witness[no\_unit\_below\_phi\_universal, unit\_is\_a\_power\_of\_phi, unit\_structure\_no\_dirichlet]{P}
-the last two for an abstract unit
-predicate with three structural inputs; for the units of $\Zphi$ the inputs are
-proved and the descent instantiated in \code{F1v2.floorLogφ0},
-\code{F1v2.noUnitBelowφ0}, \code{F1v2.unitsZφ\_group}, \code{F1v2.arrowB}.
+\witnessblock[no\_unit\_below\_phi\_universal, unit\_is\_a\_power\_of\_phi, unit\_structure\_no\_dirichlet]{P}{the last two for an abstract unit predicate with three structural inputs; for the units of $\Zphi$ the inputs are proved and the descent instantiated in \code{F1v2.floorLogφ0}, \code{F1v2.noUnitBelowφ0}, \code{F1v2.unitsZφ\_group}, \code{F1v2.arrowB}.}
 \begin{proof}
 Let $u\in(1,\golden)$ be a unit with conjugate $\bar u$ and trace
 $a=u+\bar u\in\Z$.  If $N(u)=+1$ then $\bar u=1/u$ and
@@ -421,10 +407,7 @@ half-side; and $\norm{\Omega}=\norm{P}\cdot\norm{C}\cdot\norm{F}$.
 \end{equation}
 which is also the common modulus $|\lambda_k|=|2|_2$ of the triad.
 \end{proposition}
-\witness[norm\_Omega\_is\_half, F1PCFUnified.Omega\_eigenvalues]{P}
-The remaining three names are those of the companion work:
-\code{normP\_eq\_tan}, \code{normF\_eq\_cos},
-\code{Omega\_eigenvalues}~\cite{gonzalez26cw}.
+\witnessblock[norm\_Omega\_is\_half, F1PCFUnified.Omega\_eigenvalues]{P}{The remaining three names are those of the companion work: \code{normP\_eq\_tan}, \code{normF\_eq\_cos}, \code{Omega\_eigenvalues}~\cite{gonzalez26cw}.}
 
 \begin{proof}
 $\norm{C}=|\lambda_0|/R=1$.  $\norm{F}=\tfrac12|\zeta_3-1|=\sin(\pi/3)=\tfrac{\sqrt3}2$.  The apothem is
@@ -607,10 +590,7 @@ $\sigma = \lambda_{\log}$ in the integer tower, between
 levels $\sigma=1$ and $\sigma=2$, and analogously
 $\log_\golden p\notin\mathbb{Q}$ for every prime $p$.
 \end{proposition}
-\witness[mersenne\_bridge, lambda\_is\_not\_an\_integer]{P}
-for
-$p=2$; for every rational $r>0$, $r\ne1$, so for
-every prime,
+\witnessblock[mersenne\_bridge, lambda\_is\_not\_an\_integer]{P}{for $p=2$; for every rational $r>0$, $r\ne1$, so for every prime,}
 
 \witness[M12F1Circle.logphi\_rat\_irrational]{P}
 
@@ -905,9 +885,7 @@ construction --- which is exactly what \cref{rmk:monoid-not-ring} says the monoi
 $\Frob_m\circ\Frob_n=\Frob_{mn}$ and $\varepsilon(mn)=\varepsilon(m)\varepsilon(n)$ for $m,n$
 prime to $5$; in particular the $\Frob_p$ commute.
 \end{proposition}
-\witness[ψ\_comp, ψ\_commute]{P}
-stated with
-$\chiv$ in place of $\varepsilon$ (\cref{thm:sign-is-chi5}).
+\witnessblock[ψ\_comp, ψ\_commute]{P}{stated with $\chiv$ in place of $\varepsilon$ (\cref{thm:sign-is-chi5}).}
 \begin{proof}
 The $\Frob_p$ lie in the group $\{\mathrm{id},\sigma\}$ of order two, which is commutative, so the
 products in \cref{def:artin-frob} do not depend on the order, and $\Frob_n=\sigma^{k}$ with $k$ the
@@ -1073,8 +1051,7 @@ and a principal unit $\langle\golden\rangle\equiv1\pmod p$.  No real or complex 
     Gauss integers.
 \end{enumerate}
 \end{proposition}
-\witness[F1PaperPadic.polar\_at\_two, F1PaperPadic.polar\_at\_three, F1PaperPadic.angular\_parts\_give\_twelve, F1PaperPadic.minus\_fifteen\_is\_a\_two\_adic\_square]{P}
-at precision $2^8$ and $3^5$, the Teichm\"uller lift itself by Hensel's lemma;
+\witnessblock[F1PaperPadic.polar\_at\_two, F1PaperPadic.polar\_at\_three, F1PaperPadic.angular\_parts\_give\_twelve, F1PaperPadic.minus\_fifteen\_is\_a\_two\_adic\_square]{P}{at precision $2^8$ and $3^5$, the Teichm\"uller lift itself by Hensel's lemma;}
 
 \witness[PCFGranularity.conjugate\_reduces\_to\_other\_generator, PCFGranularity.ord\_phi\_bar\_mod\_two, PCFGranularity.ord\_phi\_bar\_mod\_three, PCFGranularity.colour\_order\_even, PCFGranularity.six\_is\_the\_least\_over\_the\_colour\_order, PCFGranularity.counterexample\_order\_four, PCFGranularity.det\_plus\_one\_breaks\_the\_dichotomy]{P}
 
@@ -1093,9 +1070,7 @@ first point of the section at which $\chiv$ enters.
 For every prime $p\ne5$, $\varepsilon(p)=\chiv(p)$; hence $\varepsilon(n)=\chiv(n)$ for every $n$ prime to
 $5$, and $\Frob_n=\mathrm{id}$ or $\sigma$ according as $\chiv(n)=+1$ or $-1$.
 \end{theorem}
-\witness[frobenius\_unique.has\_root\_iff\_sq, frobenius\_unique.has\_root\_iff\_mod5, frobenius\_unique.sign\_eq\_chi5]{P}
-the reciprocity step by Mathlib's
-\texttt{ZMod.exists\_sq\_eq\_prime\_iff\_of\_mod\_four\_eq\_one};
+\witnessblock[frobenius\_unique.has\_root\_iff\_sq, frobenius\_unique.has\_root\_iff\_mod5, frobenius\_unique.sign\_eq\_chi5]{P}{the reciprocity step by Mathlib's \texttt{ZMod.exists\_sq\_eq\_prime\_iff\_of\_mod\_four\_eq\_one};}
 
 \witness[chi5\_is\_the\_mod5\_component, five\_sq\_iff\_mod5, root\_x2mx1\_iff\_five\_sq]{P}
 \witness[ψ\_of\_split, ψ\_of\_inert]{P}
@@ -1476,11 +1451,9 @@ splits, $\Zphi/p\cong\F_p\times\F_p$; if $p$ is inert, $\golden_p^{\,p+1}=N(\gol
     $\golden^{m}\not\equiv1\pmod p$.
 \end{enumerate}
 \end{proposition}
-\witness[F1PaperPadic.inert\_norm\_is\_minus\_one, F1PaperPadic.split\_three\_mod\_four\_two\_part, F1PaperPadic.kernel\_classes\_do\_not\_fix\_it]{P}
-on the primes listed; (i)--(ii) for every prime,
+\witnessblock[F1PaperPadic.inert\_norm\_is\_minus\_one, F1PaperPadic.split\_three\_mod\_four\_two\_part, F1PaperPadic.kernel\_classes\_do\_not\_fix\_it]{P}{on the primes listed; (i)--(ii) for every prime,}
 
-\witness[steps\_of\_the\_text.inert\_pow\_succ, steps\_of\_the\_text.inert\_two\_part, steps\_of\_the\_text.two\_part\_inert\_one\_mod\_four, steps\_of\_the\_text.split\_three\_mod\_four]{P}
-(iv)
+\witnessblock[steps\_of\_the\_text.inert\_pow\_succ, steps\_of\_the\_text.inert\_two\_part, steps\_of\_the\_text.two\_part\_inert\_one\_mod\_four, steps\_of\_the\_text.split\_three\_mod\_four]{P}{(iv)}
 
 \witness[clock\_three.three\_not\_dvd\_order\_iff, clock\_three.three\_dvd\_of\_three\_dvd\_order]{P}
 over the
@@ -1592,12 +1565,7 @@ So each layer of the index is read by a
 power-residue symbol of $\golden$: the quadratic for
 $d=2$, the cubic for $d=3$, the quintic for $d=5$.
 \end{proposition}
-\witness[w4\_isometry.split\_layer\_law, w4\_isometry.inert\_layer\_law, w4\_isometry.even\_index\_iff\_squares, w4\_isometry.even\_index\_indicator]{P}
-(iii), stated as \code{w4\_isometry.KernelLaw}, open, follows from (ii) since $p\equiv1\pmod4$ there: $x^4-x^2-1$ generates the ring class field of
-$\Z[\sqrt{-20}]$, and $p=a^2+20b^2$ exactly when
-$p$ splits completely in it
-\cite[Thm.~9.2, Thm.~9.4]{cox13}; checked on
-the $555$ primes below $20000$ in those classes.
+\witnessblock[w4\_isometry.split\_layer\_law, w4\_isometry.inert\_layer\_law, w4\_isometry.even\_index\_iff\_squares, w4\_isometry.even\_index\_indicator]{P}{(iii), stated as \code{w4\_isometry.KernelLaw}, open, follows from (ii) since $p\equiv1\pmod4$ there: $x^4-x^2-1$ generates the ring class field of $\Z[\sqrt{-20}]$, and $p=a^2+20b^2$ exactly when $p$ splits completely in it \cite[Thm.~9.2, Thm.~9.4]{cox13}; checked on the $555$ primes below $20000$ in those classes.}
 
 \begin{proposition}[The golden ratio names the fifth roots of unity]\label{prop:phi-names-mu5}
 Let $p\equiv1\pmod5$ and let $\mathfrak p=(p,\golden-r)$ be a prime of $\Zphi$ above $p$.
@@ -1617,11 +1585,7 @@ Let $p\equiv1\pmod5$ and let $\mathfrak p=(p,\golden-r)$ be a prime of $\Zphi$ a
 \end{proposition}
 (i), (iii)
 
-\witness[steps\_of\_the\_text.fifth\_root\_trace, steps\_of\_the\_text.second\_trace, steps\_of\_the\_text.pair\_from\_trace, steps\_of\_the\_text.conjugation\_swaps]{P}
-(ii) Chebotarev in the layer of group $F_{20}$
-(\cref{prop:phi-layers}); over the $39\,234$ prime ideals of norm $p\equiv1\pmod5$ below $10^6$
-the classes have frequencies $0.2003$, $0.3999$, $0.3999$, the identification is unambiguous at every one,
-and the two exchanged parts of the prime side coincide (\testref{test\_retro78\_ideal\_count\_and\_class\_frequencies\_match\_the\_manuscript}).
+\witnessblock[steps\_of\_the\_text.fifth\_root\_trace, steps\_of\_the\_text.second\_trace, steps\_of\_the\_text.pair\_from\_trace, steps\_of\_the\_text.conjugation\_swaps]{P}{(ii) Chebotarev in the layer of group $F_{20}$ (\cref{prop:phi-layers}); over the $39\,234$ prime ideals of norm $p\equiv1\pmod5$ below $10^6$ the classes have frequencies $0.2003$, $0.3999$, $0.3999$, the identification is unambiguous at every one, and the two exchanged parts of the prime side coincide (\testref{test\_retro78\_ideal\_count\_and\_class\_frequencies\_match\_the\_manuscript}).}
 
 This is where the two faces of $\golden$ meet at the primes: $\golden=2\cos(\pi/5)$ names the angle, and
 with it the root of unity in which the symbol of $\golden$ is read.  Two involutions act here, and they are
@@ -1822,8 +1786,7 @@ $\mathrm{eval}\colon\Omega\otimes\Omega\to\Omega$ is contractive, and in particu
 $\Delta\colon\Omega\to\Omega\otimes\Omega$ is split, $\mathrm{eval}\circ\Delta=\mathrm{id}_\Omega$, by a contractive
 evaluation.  This is the No-Diagonal theorem of the Primitive Structure~\cite{gonzalez25hp}.
 \end{theorem}
-\witness[analytic\_side.contractive\_iff, analytic\_side.no\_contractive\_eval, diagonal\_blocked, F1v2.sq\_lt\_self\_on\_unit\_interval, contraction\_is\_kernel]{P}
-of the category the proof uses the multiplicativity of the norm.
+\witnessblock[analytic\_side.contractive\_iff, analytic\_side.no\_contractive\_eval, diagonal\_blocked, F1v2.sq\_lt\_self\_on\_unit\_interval, contraction\_is\_kernel]{P}{of the category the proof uses the multiplicativity of the norm.}
 \begin{proof}
 $\mathrm{eval}$ is contractive when $\norm{\Omega}\le\norm{\Omega\otimes\Omega}=\norm{\Omega}^2$, that is, $t\le t^2$.
 For $t>0$ this is $1\le t$; for $t\le\tfrac12$ it is \cref{lem:diagonal-contraction}.  If $\mathrm{eval}\circ\Delta=
@@ -2004,10 +1967,7 @@ The four characters $\{1,\chi_4,\chi_5,\chi_4\chi_5\}$ are exactly
 the four characters of $\mathbb{Z}_2\times\mathbb{Z}_2$
 \textup{(\cref{prop:G})}; as $G$ has four fibres, the image has four characters.
 \end{theorem}
-\witness[dedekind\_factorisation, local\_factor\_identity]{P}
-for $\Q(\sqrt5)$;
-for every quadratic character, the Euler product with the local factors of its field equals $\zeta\cdot L(\cdot,\chi_K)$,
-with the split, inert and ramified shapes:
+\witnessblock[dedekind\_factorisation, local\_factor\_identity]{P}{for $\Q(\sqrt5)$; for every quadratic character, the Euler product with the local factors of its field equals $\zeta\cdot L(\cdot,\chi_K)$, with the split, inert and ramified shapes:}
 
 \witness[all\_in\_lean.dedekind\_factorisation\_any, all\_in\_lean.f\_ded\_shapes]{P}
 that these local factors are those of $\Q(i)$ and $\Q(\sqrt{-5})$ is the
@@ -2170,11 +2130,7 @@ pentagonal points,
   \qquad(\Re s>1).
 \]
 \end{theorem}
-\witness[zeta\_odd\_pentagonal\_determination, dedekind\_factorisation, hurwitz\_representation\_L\_chi5]{P}
-with axioms
-\texttt{[propext, Classical.choice, Quot.sound]} only, the first under the hypothesis
-$L(2k+1,\chiv)\neq0$; the hypothesis is discharged from Mathlib's non-vanishing of $L(s,\chiv)$ on
-$\Re s\ge1$ in
+\witnessblock[zeta\_odd\_pentagonal\_determination, dedekind\_factorisation, hurwitz\_representation\_L\_chi5]{P}{with axioms \texttt{[propext, Classical.choice, Quot.sound]} only, the first under the hypothesis $L(2k+1,\chiv)\neq0$; the hypothesis is discharged from Mathlib's non-vanishing of $L(s,\chiv)$ on $\Re s\ge1$ in}
 
 \witness[F1PaperNew.zeta\_odd\_pentagonal\_determination\_unconditional]{P}
 
@@ -2686,8 +2642,7 @@ For $\mathrm{Re}(s)>1$,
   \;=\; \int_1^\infty u^{-s}\,d\psi_K(u).
 \end{equation}
 \end{proposition}
-\witness[F1v2.local\_log\_deriv, F1v2.local\_dirichlet\_expansion]{P}
-the values of $\Lambda_K$:
+\witnessblock[F1v2.local\_log\_deriv, F1v2.local\_dirichlet\_expansion]{P}{the values of $\Lambda_K$:}
 
 \witness[F1CW.von\_mangoldt\_k\_values]{P}
 
@@ -2774,8 +2729,7 @@ determines the residue of $\zeta_K$ at $s=1$, whose value is given by the class-
 \end{equation}
 with $r_1=2$, $r_2=0$, $h_K=1$, $R_K=\log\golden$, $w_K=2$ and $|\Delta_K|=5$, the value of \cref{thm:L1}.
 \end{corollary}
-\witness[all\_in\_lean.same\_log\_deriv\_proportional, all\_in\_lean.constant\_is\_one, all\_in\_lean.zeta\_k\_tendsto\_one, anchor\_is\_a\_crossed\_identity, dedekind\_factorisation, F1CW.class\_number\_one\_K]{P}
-given the class-number formula.
+\witnessblock[all\_in\_lean.same\_log\_deriv\_proportional, all\_in\_lean.constant\_is\_one, all\_in\_lean.zeta\_k\_tendsto\_one, anchor\_is\_a\_crossed\_identity, dedekind\_factorisation, F1CW.class\_number\_one\_K]{P}{given the class-number formula.}
 \begin{proof}
 Two functions holomorphic and without zeros on the half-plane $\Re s>1$ with the same logarithmic derivative have
 a quotient of derivative zero, hence constant on that connected open set.  The Dirichlet series of $\zeta_K$ has
@@ -2986,10 +2940,7 @@ Let $\Lambda(s,\chiv)=(5/\pi)^{s/2}\,\Gamma(s/2)\,L(s,\chiv)$ be the completed $
     pentagonal points $a/5$, where $|2\cos(\pi a/5)|$ is $\golden$ or $\golden^{-1}$.
 \end{enumerate}
 \end{proposition}
-\witness[F1v2.zeta\_values\_in\_base\_phi, F1v2.anchor\_in\_phi, F1v2.sqrt5\_in\_phi, F1v2.pi\_and\_two\_in\_phi, F1v2.zeta\_zero\_in\_phi, F1v2.even\_zeta\_in\_phi, F1v2.even\_L\_in\_phi, F1v2.L2\_L4\_in\_phi]{P}
-the
-anchor \code{anchor\_is\_a\_crossed\_identity} (given the values of the anchor,
-stated as \code{LOneIsTheAnchor}),
+\witnessblock[F1v2.zeta\_values\_in\_base\_phi, F1v2.anchor\_in\_phi, F1v2.sqrt5\_in\_phi, F1v2.pi\_and\_two\_in\_phi, F1v2.zeta\_zero\_in\_phi, F1v2.even\_zeta\_in\_phi, F1v2.even\_L\_in\_phi, F1v2.L2\_L4\_in\_phi]{P}{the anchor \code{anchor\_is\_a\_crossed\_identity} (given the values of the anchor, stated as \code{LOneIsTheAnchor}),}
 
 \witness[sqrt\_five\_from\_phi, F1CW.pi\_eq\_five\_arccos, mersenne\_bridge, F1CW.even\_zeta\_bernoulli, F1CW.norm\_cosine\_phi]{P}
 the class-number formula and the closed forms of
@@ -3475,13 +3426,7 @@ Let $M$ act on the torus $\mathbb T=\R^2/\Z^2$.
     $\log\golden$, the regulator.
 \end{enumerate}
 
-\witness[fibonacci\_two\_faces.m\_pow, fibonacci\_two\_faces.period\_iff, fibonacci\_two\_faces.torsion\_is\_periodic, fibonacci\_two\_faces.periodic\_is\_torsion, fibonacci\_two\_faces.cassini, fibonacci\_two\_faces.det\_pow\_sub\_one\_ne\_zero, fibonacci\_two\_faces.no\_periodic\_vector, fibonacci\_two\_faces.orbit\_injective, periodic\_solutions.lefschetz\_counts, periodic\_solutions.wall\_samples, periodic\_solutions.ramified\_five, periodic\_solutions.split\_eleven, periodic\_solutions.inert\_three, periodic\_solutions.five\_tower]{P}
-
-in (i), that the kernel of an
-endomorphism of the torus of nonzero determinant has $|\det|$ points, counted in Lean for $n<20$ and by
-enumeration for $n\le8$; in (ii), the divisibility for every prime, Wall's law, in Lean on eleven primes and
-by \testref{test\_retro109\_wall\_law\_holds\_for\_every\_prime\_below\_the\_stated\_bound} for the primes below $400$; in (iii), the passage from trigonometric polynomials to
-$L^2$, by density
+\witnessblock[fibonacci\_two\_faces.m\_pow, fibonacci\_two\_faces.period\_iff, fibonacci\_two\_faces.torsion\_is\_periodic, fibonacci\_two\_faces.periodic\_is\_torsion, fibonacci\_two\_faces.cassini, fibonacci\_two\_faces.det\_pow\_sub\_one\_ne\_zero, fibonacci\_two\_faces.no\_periodic\_vector, fibonacci\_two\_faces.orbit\_injective, periodic\_solutions.lefschetz\_counts, periodic\_solutions.wall\_samples, periodic\_solutions.ramified\_five, periodic\_solutions.split\_eleven, periodic\_solutions.inert\_three, periodic\_solutions.five\_tower]{P}{in (i), that the kernel of an endomorphism of the torus of nonzero determinant has $|\det|$ points, counted in Lean for $n<20$ and by enumeration for $n\le8$; in (ii), the divisibility for every prime, Wall's law, in Lean on eleven primes and by \testref{test\_retro109\_wall\_law\_holds\_for\_every\_prime\_below\_the\_stated\_bound} for the primes below $400$; in (iii), the passage from trigonometric polynomials to $L^2$, by density}
 \end{proposition}
 
 \begin{proof}
@@ -3532,10 +3477,7 @@ $|\Oone|=\operatorname{diag}(m_0\golden^{\sigma})$ and the ordinate operator $\o
     normal and not self-adjoint.
 \end{enumerate}
 
-\witness[PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.level\_hom\_trivial, PCFGranularity.mu6\_is\_not\_absorbable\_into\_the\_level, PCFGranularity.H\_not\_complete, PCFGranularity.H\_degeneracy\_six, PCFGranularity.joint\_separates, PCFGranularity.ccso\_unconditional, observables\_of\_the\_level.commute\_poly, observables\_of\_the\_level.weyl\_not\_commute, observables\_of\_the\_level.zeta3\_not\_real, fibre\_and\_clock.deck\_weyl, fibre\_and\_clock.y\_diag\_injective, fibre\_and\_clock.det\_m\_sub\_one]{P}
-
-(i) for Borel
-functions, the spectral theorem; in (iii), that a unitary character factors through the abelianisation; (iv) also \testref{test\_retro104\_the\_deck\_step\_conjugates\_colour\_and\_orientation}
+\witnessblock[PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.level\_hom\_trivial, PCFGranularity.mu6\_is\_not\_absorbable\_into\_the\_level, PCFGranularity.H\_not\_complete, PCFGranularity.H\_degeneracy\_six, PCFGranularity.joint\_separates, PCFGranularity.ccso\_unconditional, observables\_of\_the\_level.commute\_poly, observables\_of\_the\_level.weyl\_not\_commute, observables\_of\_the\_level.zeta3\_not\_real, fibre\_and\_clock.deck\_weyl, fibre\_and\_clock.y\_diag\_injective, fibre\_and\_clock.det\_m\_sub\_one]{P}{(i) for Borel functions, the spectral theorem; in (iii), that a unitary character factors through the abelianisation; (iv) also \testref{test\_retro104\_the\_deck\_step\_conjugates\_colour\_and\_orientation}}
 \end{proposition}
 
 \begin{proof}
@@ -3581,10 +3523,7 @@ Let $H$ be a self-adjoint operator on a finite-dimensional complex Hilbert space
   \item An operator of the level has every eigenvalue of multiplicity at least six.
 \end{enumerate}
 
-\witness[structure\_in\_gue.sector\_invariant, structure\_in\_gue.skew\_quadratic\_zero, structure\_in\_gue.antiunitary\_sq\_neg\_one\_no\_fixed\_ray]{P}
-
-the commutants of (i) and the doublets of
-(ii) also \testref{test\_retro105\_commutants\_have\_the\_dimensions\_the\_manuscript\_states}; the classes of (ii) are Dyson's \cite{dyson62threefold}
+\witnessblock[structure\_in\_gue.sector\_invariant, structure\_in\_gue.skew\_quadratic\_zero, structure\_in\_gue.antiunitary\_sq\_neg\_one\_no\_fixed\_ray]{P}{the commutants of (i) and the doublets of (ii) also \testref{test\_retro105\_commutants\_have\_the\_dimensions\_the\_manuscript\_states}; the classes of (ii) are Dyson's \cite{dyson62threefold}}
 \end{proposition}
 
 \begin{proof}
