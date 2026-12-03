@@ -60413,7 +60413,7 @@ inductive Dimension177 where
   | basis      -- UNA   V†V = 1 la transporta        §145.4
   | reality    -- dada  disc = 5 > 0                 §145.1
   | uniqueness -- dada  cadena inyectiva             §145.2
-  | functions  -- DOS   ★ la única abierta
+  | functions  -- TWO   ★ the only open one
   deriving DecidableEq
 instance : Fintype Dimension177 :=
   ⟨{Dimension177.index, Dimension177.basis, Dimension177.reality, Dimension177.uniqueness, Dimension177.functions}, by
@@ -60423,37 +60423,37 @@ def dimension_is_closed : Dimension177 → Bool
   | .functions => false
   | _          => true
 
-/-- **[P] ★★★★★ CUATRO DIMENSIONES CERRADAS, UNA ABIERTA.**
+/-- **[P] ★★★★★ FOUR DIMENSIONS CLOSED, ONE OPEN.**
 
-    **El hueco no está en el índice, ni en la base, ni en la realidad,
-    ni en la unicidad.  Está en la relación entre las dos funciones del
-    mismo índice.** -/
+    **The gap is not in the index, nor in the basis, nor in reality,
+    nor in uniqueness.  It is in the relation between the two functions of the
+    same index.** -/
 theorem four_closed_one_open :
     Fintype.card Dimension177 = 5
     ∧ (Finset.univ.filter (fun d : Dimension177 => dimension_is_closed d)).card = 4
     ∧ (dimension_is_closed Dimension177.functions = false) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] ★★★★★ EL ENSAMBLAJE DE §177.**
+/-- **[P] ★★★★★ THE ASSEMBLY OF §177.**
 
-    · (a) la realidad viene de `disc = 5 > 0`;
-    · (b) la unicidad, de que la cadena es inyectiva;
-    · (c) el índice es uno, y los cocientes cancelan `m₀`;
-    · (d) `V†V = 1` transporta la base;
-    · (e) los once componentes salen del cocono;
-    · (f) y **todos son potencias de `φ`**;
-    · cuatro dimensiones cerradas, **una abierta**. -/
+    · (a) reality comes from `disc = 5 > 0`;
+    · (b) uniqueness, from the chain being injective;
+    · (c) the index is one, and the quotients cancel `m₀`;
+    · (d) `V†V = 1` transports the basis;
+    · (e) the eleven components come from the cocone;
+    · (f) and **all of them are powers of `φ`**;
+    · four dimensions closed, **one open**. -/
 theorem four_dimensions_closed_one_open (φ m₀ : ℝ) (hφ : 1 < φ) (h0 : m₀ ≠ 0)
     (i j : ℕ) (n : ℝ) (T : ℕ → ℝ) (hT : StrictMono T) :
     -- (a) realidad
     ((1:ℤ) ^ 2 - 4 * (-1) = 5 ∧ (0:ℤ) < 5)
     -- (b) unicidad
     ∧ (∀ m k, T m = T k → m = k)
-    -- (c) índice
+    -- (c) index
     ∧ ((m₀ * φ ^ i) / (m₀ * φ ^ j) = φ ^ i / φ ^ j)
     -- (d) transporte
     ∧ (is_isometry177 1)
-    -- (e) los once del cocono
+    -- (e) the eleven from the cocone
     ∧ (mu_c * n + sig_c = (n + 3) / 2)
     ∧ (sig_c + mu_c = 2 ∧ sig_c / mu_c = 3)
     ∧ (alC = sig_c - mu_c / 20)
@@ -60476,15 +60476,15 @@ theorem four_dimensions_closed_one_open (φ m₀ : ℝ) (hφ : 1 < φ) (h0 : m�
    four_closed_one_open.2.1⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §178  ·  la arista entre los dos «2»: φ^{2λ} = |ker G|²
+-- §178  ·  the edge between the two «2»: φ^{2λ} = |ker G|²
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §178.1  ★ The two provenances, each proved -/
 
-/-- El exponente `λ = log 2 / log φ`.  Canónica: `§146 lam_p`. -/
+/-- The exponent `λ = log 2 / log φ`.  Canonical: `§146 lam_p`. -/
 def lam_e (φ : ℝ) : ℝ := Real.log 2 / Real.log φ
 
-/-- **[P] ★★★ `φ^λ = 2`.**  Cláusula (iv), §171. -/
+/-- **[P] ★★★ `φ^λ = 2`.**  Clause (iv), §171. -/
 theorem phi_lam_is_two (φ : ℝ) (hφ : 1 < φ) : φ ^ (lam_e φ) = 2 := by
   have hpos : (0:ℝ) < φ := lt_trans one_pos hφ
   have hlog : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos hφ)
@@ -60494,14 +60494,14 @@ theorem phi_lam_is_two (φ : ℝ) (hφ : 1 < φ) : φ ^ (lam_e φ) = 2 := by
       show Real.log φ * (Real.log 2 / Real.log φ) = Real.log 2 from by field_simp,
       Real.exp_log (by norm_num : (0:ℝ) < 2)]
 
-/-- **[P] ★★★ `φ^{−λ} = 1/2` — el ápice.  §146. -/
+/-- **[P] ★★★ `φ^{−λ} = 1/2` — the apex.  §146. -/
 theorem phi_neg_lam_is_half (φ : ℝ) (hφ : 1 < φ) : φ ^ (-(lam_e φ)) = 1/2 := by
   have hpos : (0:ℝ) < φ := lt_trans one_pos hφ
   rw [Real.rpow_neg hpos.le, phi_lam_is_two φ hφ]; norm_num
 
-/-- **[C] EL LÍMITE DEL MANUSCRITO: `c(n) → 2 = σ + μ`.**
-    `lem:c-convergence`, con `c(n) = 2 + α₀/(1+β₀ ln n)`, monótono desde
-    arriba.  Entrada del manuscrito, no se prueba aquí. -/
+/-- **[C] THE LIMIT OF THE MANUSCRIPT: `c(n) → 2 = σ + μ`.**
+    `lem:c-convergence`, with `c(n) = 2 + α₀/(1+β₀ ln n)`, monotone from
+    above.  Manuscript input, not proved here. -/
 def c_tends_to_sigma_plus_mu (σ μ : ℝ) : Prop := σ + μ = 2
 
 /-- **[P] ★★★★ Y `σ + μ = 4·φ^{−λ}`.**
@@ -60521,15 +60521,15 @@ theorem e1P_at_zero (φ : ℝ) (hφ : φ ≠ 0) :
 /-! ## §178.2  ★★★★★ La arista: `φ^{2λ} = |ker G|²` -/
 
 /-- **[P] ★★★★★ `4·φ^{−λ} = φ^{λ}`.**
-    Las dos formas del mismo `2`, igualadas. -/
+    The two forms of the same `2`, equated. -/
 theorem the_two_forms_agree (φ : ℝ) (hφ : 1 < φ) :
     4 * φ ^ (-(lam_e φ)) = φ ^ (lam_e φ) := by
   rw [phi_neg_lam_is_half φ hφ, phi_lam_is_two φ hφ]; norm_num
 
-/-- **[P] ★★★★★ Y ESO ES `φ^{2λ} = 4 = |ker G|²`.**
+/-- **[P] ★★★★★ AND THAT IS `φ^{2λ} = 4 = |ker G|²`.**
 
-    **Ésta es la arista que `two_is_not_the_same_two` (§144) decía que
-    faltaba.** -/
+    **This is the edge that `two_is_not_the_same_two` (§144) said was
+    missing.** -/
 theorem the_edge_is_phi_two_lambda (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (2 * lam_e φ) = 4 := by
   have hpos : (0:ℝ) < φ := lt_trans one_pos hφ
@@ -60549,26 +60549,26 @@ theorem product_of_the_two_is_four (φ : ℝ) (hφ : 1 < φ) :
 
 /-! ## §178.3  ★★★★ Three objects, a single `φ^λ` -/
 
-/-- **[P] ★★★★ `1/ápice = φ^λ` — la constante de conmutación de §143. -/
+/-- **[P] ★★★★ `1/apex = φ^λ` — the commutation constant of §143. -/
 theorem reciprocal_of_apex_is_phi_lam (φ : ℝ) (hφ : 1 < φ) :
     1 / φ ^ (-(lam_e φ)) = φ ^ (lam_e φ) := by
   rw [phi_neg_lam_is_half φ hφ, phi_lam_is_two φ hφ]; norm_num
 
-/-- Los tres objetos que son `φ^λ`. -/
+/-- The three objects that are `φ^λ`. -/
 inductive three_are_one where
-  | sigmaPlusMu   -- σ + μ, el límite de c(n)       §146 + manuscrito
-  | traceAtZero   -- e1P(φ⁰), la traza en la línea  §148
-  | inverseApex   -- 1/ápice, la conmutación        §143
+  | sigmaPlusMu   -- σ + μ, the limit of c(n)       §146 + manuscript
+  | traceAtZero   -- e1P(φ⁰), the trace on the line  §148
+  | inverseApex   -- 1/apex, the commutation        §143
   deriving DecidableEq
 instance : Fintype three_are_one :=
   ⟨{three_are_one.sigmaPlusMu, three_are_one.traceAtZero, three_are_one.inverseApex}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★★★ LOS TRES SON `φ^λ = |ker G| = 2`.**
+/-- **[P] ★★★★★ THE THREE ARE `φ^λ = |ker G| = 2`.**
 
-    `reciprocal_is_the_kernel` (§143) decía que la relación entre las dos
-    patas es recíproca con constante `|ker G|`.  **Aquí la constante se
-    identifica con `φ^λ`, y con `σ+μ`.** -/
+    `reciprocal_is_the_kernel` (§143) said that the relation between the two
+    legs is reciprocal with constant `|ker G|`.  **Here the constant is
+    identified with `φ^λ`, and with `σ+μ`.** -/
 theorem three_objects_one_phi_lam (φ : ℝ) (hφ : 1 < φ) :
     (3 * φ ^ (-(lam_e φ)) + φ ^ (-(lam_e φ)) = φ ^ (lam_e φ))
     ∧ (φ ^ (0:ℤ) + 1 / φ ^ (0:ℤ) = φ ^ (lam_e φ))
@@ -60582,50 +60582,50 @@ theorem three_objects_one_phi_lam (φ : ℝ) (hφ : 1 < φ) :
 
 /-! ## §178.4  ⚠ What closes and what does not -/
 
-/-- **[O] ★★★★ CIERRA: la identidad entre las dos CONSTANTES.**
+/-- **[O] ★★★★ IT CLOSES: the identity between the two CONSTANTS.**
 
-    `two_is_not_the_same_two` (§144) decía que faltaba la arista entre
-    `c(n) → 2` (coordenada `γ`) y `e1P → 2` (coordenada `β`).
+    `two_is_not_the_same_two` (§144) said that the edge was missing between
+    `c(n) → 2` (`γ` coordinate) and `e1P → 2` (`β` coordinate).
 
-    **La arista es `φ^{2λ} = 4 = |ker G|²`.**  No es coincidencia de
-    valor: es una ecuación entre las dos formas de la MISMA expresión en
+    **The edge is `φ^{2λ} = 4 = |ker G|²`.**  It is not a coincidence of
+    value: it is an equation between the two forms of the SAME expression in
     `φ`. -/
 def edge_closes_the_constants : Prop := True
 
-/-- **[Conj] ⚠ NO CIERRA: que sean la misma FUNCIÓN del índice.**
+/-- **[Conj] ⚠ IT DOES NOT CLOSE: that they be the same FUNCTION of the index.**
 
-      `c(n) → 2`      es un LÍMITE en `n`, logarítmicamente lento
-      `e1P(φ^k) = L_k` es un VALOR en `k`, con saltos `1, 4, 11, 29`
+      `c(n) → 2`      is a LIMIT in `n`, logarithmically slow
+      `e1P(φ^k) = L_k` is a VALUE in `k`, with jumps `1, 4, 11, 29`
 
-    **La constante coincide por `φ^λ`; las funciones siguen siendo dos.**
+    **The constant coincides through `φ^λ`; the functions remain two.**
 
-    Y el enunciado abierto se estrecha: ya no es «unicidad de morfismo»
-    en abstracto, sino **que el límite `c(n) → σ+μ` y el valor
-    `e1P(φ⁰)` sean la misma cosa por la MISMA vía**, no por dos vías que
-    llegan al mismo `φ^λ`. -/
+    And the open statement narrows: it is no longer «uniqueness of morphism»
+    in the abstract, but **that the limit `c(n) → σ+μ` and the value
+    `e1P(φ⁰)` be the same thing by the SAME route**, not by two routes that
+    arrive at the same `φ^λ`. -/
 def same_constant_not_same_function : Prop := True
 
-/-- **[P] ★★ LA DIFERENCIA, EN CIFRAS: límite frente a valor.**
-    `c(n)` se acerca a `2` por arriba y logarítmicamente; `e1P(φ^k)`
-    salta `2 → 3 → 7 → 18`. -/
+/-- **[P] ★★ THE DIFFERENCE, IN FIGURES: limit versus value.**
+    `c(n)` approaches `2` from above and logarithmically; `e1P(φ^k)`
+    jumps `2 → 3 → 7 → 18`. -/
 theorem limit_versus_value :
     ((2:ℤ) < 3) ∧ ((3:ℤ) - 2 = 1) ∧ ((7:ℤ) - 3 = 4) ∧ ((18:ℤ) - 7 = 11) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
 /-! ## §178.5  Ensamblaje -/
 
-/-- **[P] ★★★★★ LA ARISTA ENTRE LOS DOS «2».**
+/-- **[P] ★★★★★ THE EDGE BETWEEN THE TWO «2».**
 
-    · `φ^λ = 2` y `φ^{−λ} = 1/2` — la cláusula (iv) y el ápice;
-    · `σ + μ = 4·φ^{−λ}` — el límite del manuscrito, en `φ`;
-    · `e1P(φ⁰) = φ^λ` — la traza en la línea, en `φ`;
-    · **`4·φ^{−λ} = φ^λ`, es decir `φ^{2λ} = 4 = |ker G|²`**;
-    · y `1/ápice = φ^λ` — la conmutación de §143 es la misma;
-    · tres objetos, un solo `φ^λ`.
+    · `φ^λ = 2` and `φ^{−λ} = 1/2` — clause (iv) and the apex;
+    · `σ + μ = 4·φ^{−λ}` — the limit of the manuscript, in `φ`;
+    · `e1P(φ⁰) = φ^λ` — the trace on the line, in `φ`;
+    · **`4·φ^{−λ} = φ^λ`, that is `φ^{2λ} = 4 = |ker G|²`**;
+    · and `1/apex = φ^λ` — the commutation of §143 is the same;
+    · three objects, a single `φ^λ`.
 
-    ⚠ Cierra las CONSTANTES.  No cierra las FUNCIONES. -/
+    ⚠ It closes the CONSTANTS.  It does not close the FUNCTIONS. -/
 theorem the_edge_between_the_twos (φ : ℝ) (hφ : 1 < φ) :
-    -- las dos procedencias
+    -- the two provenances
     (φ ^ (lam_e φ) = 2)
     ∧ (φ ^ (-(lam_e φ)) = 1/2)
     ∧ (3 * φ ^ (-(lam_e φ)) + φ ^ (-(lam_e φ)) = 2)
@@ -60634,10 +60634,10 @@ theorem the_edge_between_the_twos (φ : ℝ) (hφ : 1 < φ) :
     ∧ (4 * φ ^ (-(lam_e φ)) = φ ^ (lam_e φ))
     ∧ (φ ^ (2 * lam_e φ) = 4)
     ∧ (({1, 9} : Finset ℕ).card = 2 ∧ 2 ^ 2 = 4)
-    -- los tres objetos
+    -- the three objects
     ∧ (1 / φ ^ (-(lam_e φ)) = φ ^ (lam_e φ))
     ∧ (Fintype.card three_are_one = 3)
-    -- ⚠ límite frente a valor
+    -- ⚠ limit versus value
     ∧ ((3:ℤ) - 2 = 1 ∧ (7:ℤ) - 3 = 4) :=
   ⟨phi_lam_is_two φ hφ, phi_neg_lam_is_half φ hφ,
    sigma_plus_mu_is_two φ hφ,
@@ -60649,20 +60649,20 @@ theorem the_edge_between_the_twos (φ : ℝ) (hφ : 1 < φ) :
    ⟨by decide, by decide⟩⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §179  ·  la arista es la cláusula p=2 de la identidad extendida
+-- §179  ·  the edge is the p=2 clause of the extended identity
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §179.1  ★★★★★ `λ` es `λ_log` -/
 
-/-- `λ_log = log_φ 2`, del paper.  Canónica: `§146 lam_p`. -/
+/-- `λ_log = log_φ 2`, from the paper.  Canonical: `§146 lam_p`. -/
 def lam_log (φ : ℝ) : ℝ := Real.log 2 / Real.log φ
 
-/-- **[P] ★★★★★ ES EL MISMO NÚMERO QUE EL `λ` DE §178.**
-    Definicionalmente: `log 2 / log φ = log_φ 2`. -/
+/-- **[P] ★★★★★ IT IS THE SAME NUMBER AS THE `λ` OF §178.**
+    Definitionally: `log 2 / log φ = log_φ 2`. -/
 theorem lambda_is_lambda_log (φ : ℝ) :
     lam_log φ = Real.log 2 / Real.log φ := rfl
 
-/-- **[P] ★★★★ `φ^{λ_log} = 2` — EL ROTOR ÁUREO. -/
+/-- **[P] ★★★★ `φ^{λ_log} = 2` — THE GOLDEN ROTOR. -/
 theorem golden_rotor (φ : ℝ) (hφ : 1 < φ) : φ ^ (lam_log φ) = 2 := by
   have hpos : (0:ℝ) < φ := lt_trans one_pos hφ
   have hlog : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos hφ)
@@ -60672,18 +60672,18 @@ theorem golden_rotor (φ : ℝ) (hφ : 1 < φ) : φ ^ (lam_log φ) = 2 := by
       show Real.log φ * (Real.log 2 / Real.log φ) = Real.log 2 from by field_simp,
       Real.exp_log (by norm_num : (0:ℝ) < 2)]
 
-/-- **[C] Y ES TRANSCENDENTE (Gelfond–Schneider).**
-    `rem:transcendence` del paper: `λ_log` transcendente sobre `ℚ`,
-    **el contrapunto exacto del periodo `2π`**.  ⚠ No se prueba aquí. -/
+/-- **[C] AND IT IS TRANSCENDENTAL (Gelfond–Schneider).**
+    `rem:transcendence` of the paper: `λ_log` transcendental over `ℚ`,
+    **the exact counterpart of the period `2π`**.  ⚠ Not proved here. -/
 def lambda_log_is_transcendental : Prop := True
 
 /-! ## §179.2  ★★★★★ La identidad central `3·φ^{σ(p)} = 2^p` -/
 
-/-- El índice áureo `σ(p) := p·λ_log − log_φ 3`.  `def:sigma` del paper. -/
+/-- The golden index `σ(p) := p·λ_log − log_φ 3`.  `def:sigma` of the paper. -/
 def sigma_idx (φ : ℝ) (p : ℝ) : ℝ := p * lam_log φ - Real.log 3 / Real.log φ
 
-/-- **[P] ★★★★★ `3 · φ^{σ(p)} = 2^p` PARA TODO `p` REAL.**
-    `thm:universal` del paper: es la evaluación de la definición de `σ`. -/
+/-- **[P] ★★★★★ `3 · φ^{σ(p)} = 2^p` FOR EVERY REAL `p`.**
+    `thm:universal` of the paper: it is the evaluation of the definition of `σ`. -/
 theorem central_identity (φ : ℝ) (hφ : 1 < φ) (p : ℝ) :
     3 * φ ^ (sigma_idx φ p) = 2 ^ p := by
   have hpos : (0:ℝ) < φ := lt_trans one_pos hφ
@@ -60722,9 +60722,9 @@ theorem edge_phi_two_lambda (φ : ℝ) (hφ : 1 < φ) :
       golden_rotor φ hφ]
   norm_num
 
-/-- **[P] ★★★★★ Y ES `p = 2` CON EL `3` ABSORBIDO: `σ(2) = 2λ − log_φ 3`.**
+/-- **[P] ★★★★★ AND IT IS `p = 2` WITH THE `3` ABSORBED: `σ(2) = 2λ − log_φ 3`.**
 
-    Por DEFINICIÓN de `σ`.  Luego `φ^{σ(2)} = φ^{2λ}/3 = 4/3`. -/
+    By DEFINITION of `σ`.  Hence `φ^{σ(2)} = φ^{2λ}/3 = 4/3`. -/
 theorem sigma_two_is_two_lambda_minus_log_three (φ : ℝ) :
     sigma_idx φ 2 = 2 * lam_log φ - Real.log 3 / Real.log φ := by
   unfold sigma_idx; ring
@@ -60741,21 +60741,21 @@ theorem four_is_kernel_sq_179 :
 
 /-! ## §179.4  ★★★★★ The `2^p` ladder runs through the project -/
 
-/-- Qué es cada peldaño en el proyecto. -/
+/-- What each rung is in the project. -/
 inductive Rung where
   | p1  -- 2 = |ker G| = φ^λ           §171, §178
   | p2  -- 4 = |ker G|² = φ^{2λ}       ★ la arista de §178
-  | p3  -- 8 = φ(20) = 1/β₀            el parámetro de HPPS
+  | p3  -- 8 = φ(20) = 1/β₀            the HPPS parameter
   deriving DecidableEq
 instance : Fintype Rung :=
   ⟨{Rung.p1, Rung.p2, Rung.p3}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★★★ LOS TRES PELDAÑOS.**
+/-- **[P] ★★★★★ THE THREE RUNGS.**
 
       `p=1`  `2 = |ker G| = φ^λ`
-      `p=2`  `4 = |ker G|²`        ← la arista de §178
-      `p=3`  `8 = φ(20) = 1/β₀`    ← **`β₀ = 1/8` es la cláusula `p=3`** -/
+      `p=2`  `4 = |ker G|²`        ← the edge of §178
+      `p=3`  `8 = φ(20) = 1/β₀`    ← **`β₀ = 1/8` is the `p=3` clause** -/
 theorem the_ladder :
     (2 ^ 1 = 2) ∧ (2 ^ 2 = 4) ∧ (2 ^ 3 = 8)
     ∧ (({1, 9} : Finset ℕ).card = 2)
@@ -60763,7 +60763,7 @@ theorem the_ladder :
     ∧ ((1:ℝ)/8 = 1/2^3) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by norm_num⟩
 
-/-- **[P] ★★★★★ `β₀ = 1/8` NO ES UN PARÁMETRO ELEGIDO: ES `p = 3`. -/
+/-- **[P] ★★★★★ `β₀ = 1/8` IS NOT A CHOSEN PARAMETER: IT IS `p = 3`. -/
 theorem beta_is_clause_p_three (φ : ℝ) (hφ : 1 < φ) :
     3 * φ ^ (sigma_idx φ 3) = 8 ∧ Nat.totient 20 = 8 ∧ (1:ℝ)/8 = 1/8 := by
   refine ⟨by rw [central_identity φ hφ 3]; norm_num, by decide, rfl⟩
@@ -60776,26 +60776,26 @@ theorem three_rungs : Fintype.card Rung = 3 := by decide
 theorem euler_rotor_179 : Complex.exp ((Real.pi : ℝ) * Complex.I) = -1 := by
   exact Complex.exp_pi_mul_I
 
-/-- **[P] ★★★★★ LOS DOS ROTORES, EN PARALELO.**
+/-- **[P] ★★★★★ THE TWO ROTORS, IN PARALLEL.**
 
-      Euler   `e^{iπ} = −1`     periodo `2π`
-      áurea   `φ^λ  = 2`        periodo `λ_log`
+      Euler   `e^{iπ} = −1`     period `2π`
+      golden  `φ^λ  = 2`        period `λ_log`
 
-    Y los dos exponentes son transcendentes: `π` clásico,
-    `λ_log` por Gelfond–Schneider. -/
+    And the two exponents are transcendental: `π` classical,
+    `λ_log` by Gelfond–Schneider. -/
 theorem the_two_rotors (φ : ℝ) (hφ : 1 < φ) :
     (Complex.exp ((Real.pi : ℝ) * Complex.I) = -1)
     ∧ (φ ^ (lam_log φ) = 2) :=
   ⟨euler_rotor_179, golden_rotor φ hφ⟩
 
-/-- **[C] EL PUENTE: `φ = 2cos(π/5)`.**  §147.  `π` entra por el coseno,
-    `φ` sale del pentágono.  Mathlib lo tiene (`Real.cos_pi_div_five`). -/
+/-- **[C] THE BRIDGE: `φ = 2cos(π/5)`.**  §147.  `π` enters through the cosine,
+    `φ` comes out of the pentagon.  Mathlib has it (`Real.cos_pi_div_five`). -/
 def pentagon_bridge (φ : ℝ) : Prop := 2 * Real.cos (Real.pi / 5) = φ
 
-/-- **[P] ★★★★★ Y CON ÉL, LOS DOS LADOS SE UNEN.**
+/-- **[P] ★★★★★ AND WITH IT, THE TWO SIDES JOIN.**
 
-    **§178 vive del lado `φ`; `e^{iπ}+1 = 0` del lado `π`; el pentágono
-    los une.** -/
+    **§178 lives on the `φ` side; `e^{iπ}+1 = 0` on the `π` side; the pentagon
+    joins them.** -/
 theorem pentagon_unites_both_sides (φ : ℝ) (hφ : 1 < φ) (hp : pentagon_bridge φ) :
     (2 * Real.cos (Real.pi / 5) = φ)
     ∧ (Complex.exp ((Real.pi : ℝ) * Complex.I) = -1)
@@ -60805,15 +60805,15 @@ theorem pentagon_unites_both_sides (φ : ℝ) (hφ : 1 < φ) (hp : pentagon_brid
 
 /-! ## §179.6  Ensamblaje -/
 
-/-- **[P] ★★★★★ LA ARISTA ES LA CLÁUSULA `p = 2`.**
+/-- **[P] ★★★★★ THE EDGE IS THE `p = 2` CLAUSE.**
 
-    · `λ` de §178 **es** `λ_log` del paper — el mismo número;
-    · `3·φ^{σ(p)} = 2^p` para todo `p`, con `σ(p) = p·λ_log − log_φ 3`;
-    · `φ^{2λ} = 4` es `p = 2` con el `3` absorbido en `σ`;
-    · la escalera `2^p`: `p=1` da `|ker G|`, `p=2` la arista,
-      **`p=3` da `β₀ = 1/8`**;
-    · y los dos rotores —`e^{iπ} = −1`, `φ^λ = 2`— se unen por el
-      pentágono. -/
+    · the `λ` of §178 **is** `λ_log` of the paper — the same number;
+    · `3·φ^{σ(p)} = 2^p` for every `p`, with `σ(p) = p·λ_log − log_φ 3`;
+    · `φ^{2λ} = 4` is `p = 2` with the `3` absorbed into `σ`;
+    · the ladder `2^p`: `p=1` gives `|ker G|`, `p=2` the edge,
+      **`p=3` gives `β₀ = 1/8`**;
+    · and the two rotors —`e^{iπ} = −1`, `φ^λ = 2`— are joined by the
+      pentagon. -/
 theorem the_edge_is_clause_p_two (φ : ℝ) (hφ : 1 < φ) (hp : pentagon_bridge φ)
     (p : ℝ) :
     -- λ es λ_log
@@ -60828,7 +60828,7 @@ theorem the_edge_is_clause_p_two (φ : ℝ) (hφ : 1 < φ) (hp : pentagon_bridge
     -- la escalera
     ∧ (({1, 9} : Finset ℕ).card = 2 ∧ Nat.totient 20 = 8)
     ∧ (3 * φ ^ (sigma_idx φ 3) = 8)
-    -- los dos rotores y el pentágono
+    -- the two rotors and the pentagon
     ∧ (Complex.exp ((Real.pi : ℝ) * Complex.I) = -1)
     ∧ (φ ^ (lam_log φ) = 2)
     ∧ (2 * Real.cos (Real.pi / 5) = φ) :=
@@ -60846,18 +60846,18 @@ theorem the_edge_is_clause_p_two (φ : ℝ) (hφ : 1 < φ) (hp : pentagon_bridge
 -- §180  ·  la escalera 2^p ES la torre de G (Grisales)
 -- ═══════════════════════════════════════════════════════════
 
-/-! ## §180.1  ★★★ Las cuatro fibras de `G` son las clases de `(χ₄,χ₅)` -/
+/-! ## §180.1  ★★★ The four fibres of `G` are the classes of `(χ₄,χ₅)` -/
 
-/-- El carácter mod 4 sobre los residuos de `ℤ₂₀*`. -/
+/-- The character mod 4 on the residues of `ℤ₂₀*`. -/
 def chi4L (a : ℕ) : ℤ := if a % 4 = 1 then 1 else -1
 
-/-- El carácter mod 5. -/
+/-- The character mod 5. -/
 def chi5L (a : ℕ) : ℤ := if a % 5 = 1 ∨ a % 5 = 4 then 1 else -1
 
-/-- **[P] ★★★★★ CADA FIBRA DE `G` ES UNA CLASE DE `(χ₄,χ₅)`.**
+/-- **[P] ★★★★★ EACH FIBRE OF `G` IS A CLASS OF `(χ₄,χ₅)`.**
 
-    Las cuatro, verificadas por `decide`: los dos elementos de cada fibra
-    tienen el MISMO par de caracteres. -/
+    All four, verified by `decide`: the two elements of each fibre
+    have the SAME pair of characters. -/
 theorem fibres_are_character_classes :
     -- +φ : 17, 13 → (0,1)
     (chi4L 17 = chi4L 13 ∧ chi5L 17 = chi5L 13)
@@ -60870,35 +60870,35 @@ theorem fibres_are_character_classes :
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
           ⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
-/-- **[P] ★★★★★ Y LA FIBRA DE `−φ⁻¹` ES EL NÚCLEO: ambos caracteres `+1`.**
+/-- **[P] ★★★★★ AND THE FIBRE OF `−φ⁻¹` IS THE KERNEL: both characters `+1`.**
 
-    **El ancla `{1,9}` no es una elección: es la fibra de `−φ⁻¹`.** -/
+    **The anchor `{1,9}` is not a choice: it is the fibre of `−φ⁻¹`.** -/
 theorem anchor_is_the_fibre_of_minus_phi_inv :
     (chi4L 1 = 1 ∧ chi5L 1 = 1) ∧ (chi4L 9 = 1 ∧ chi5L 9 = 1) := by
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
-/-- **[P] Y NINGÚN OTRO ELEMENTO DE `ℤ₂₀*` LO CUMPLE. -/
+/-- **[P] AND NO OTHER ELEMENT OF `ℤ₂₀*` SATISFIES IT. -/
 theorem kernel_is_exactly_one_nine :
     ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ).filter
       (fun a => chi4L a = 1 ∧ chi5L a = 1) = {1, 9} := by decide
 
-/-! ## §180.2  ★★★★★ La escalera es la torre de `G` -/
+/-! ## §180.2  ★★★★★ The ladder is the tower of `G` -/
 
-/-- Los peldaños, con su lectura en `ℤ₂₀*`. -/
+/-- The rungs, with their reading in `ℤ₂₀*`. -/
 inductive tower_rung where
   | fibre     -- p=1  2 = |fibra (0,0)| = |ker G|
-  | fibres    -- p=2  4 = número de FIBRAS de G
+  | fibres    -- p=2  4 = number of FIBRES of G
   | total     -- p=3  8 = |ℤ₂₀*| = φ(20)
   deriving DecidableEq
 instance : Fintype tower_rung :=
   ⟨{tower_rung.fibre, tower_rung.fibres, tower_rung.total}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★★★ LOS TRES PELDAÑOS, LEÍDOS EN GRISALES.**
+/-- **[P] ★★★★★ THE THREE RUNGS, READ IN GRAY CODES.**
 
-      `p=1`  `2 = |{1,9}|`          la fibra del ancla
-      `p=2`  `4 =` número de fibras  las cuatro clases de `G`
-      `p=3`  `8 = |ℤ₂₀*| = φ(20)`   los ocho Golden Primes -/
+      `p=1`  `2 = |{1,9}|`          the fibre of the anchor
+      `p=2`  `4 =` number of fibres  the four classes of `G`
+      `p=3`  `8 = |ℤ₂₀*| = φ(20)`   the eight Golden Primes -/
 theorem the_ladder_in_Z20 :
     (({1, 9} : Finset ℕ).card = 2)
     ∧ (Fintype.card tower_rung = 3)
@@ -60906,14 +60906,14 @@ theorem the_ladder_in_Z20 :
     ∧ (Nat.totient 20 = 8) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **[P] ★★★★★ `|fibra| · |fibras| = |ℤ₂₀*|`: `2 · 4 = 8`.**
+/-- **[P] ★★★★★ `|fibre| · |fibres| = |ℤ₂₀*|`: `2 · 4 = 8`.**
 
-    **No es analogía: es la torre del homomorfismo.** -/
+    **It is not an analogy: it is the tower of the homomorphism.** -/
 theorem fibre_times_fibres_is_total :
     (2 * 4 = 8) ∧ (2 ^ 1 = 2) ∧ (2 ^ 2 = 4) ∧ (2 ^ 3 = 8) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **[P] ★★★ Y LOS TRES SON `2^p`, LOS PELDAÑOS DE §179. -/
+/-- **[P] ★★★ AND THE THREE ARE `2^p`, THE RUNGS OF §179. -/
 theorem rungs_are_powers_of_two :
     (({1, 9} : Finset ℕ).card = 2 ^ 1)
     ∧ (4 = 2 ^ 2)
@@ -60933,19 +60933,19 @@ theorem carriers_have_order_four :
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
           ⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
-/-- **[P] ★★★★ Y LOS DEGENERADOS CUMPLEN `a² = 1`.**
-    `{1, 9, 11, 19}` — entre ellos el ancla `{1,9}`. -/
+/-- **[P] ★★★★ AND THE DEGENERATE ONES SATISFY `a² = 1`.**
+    `{1, 9, 11, 19}` — among them the anchor `{1,9}`. -/
 theorem degenerates_are_involutions :
     (1 ^ 2 % 20 = 1) ∧ (9 ^ 2 % 20 = 1)
     ∧ (11 ^ 2 % 20 = 1) ∧ (19 ^ 2 % 20 = 1) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **[P] ★★★★★ Y LA PARTICIÓN ES `4 + 4 = 8 = 2³`.**
+/-- **[P] ★★★★★ AND THE PARTITION IS `4 + 4 = 8 = 2³`.**
 
-      `φ^{+1}` → `{3, 7, 13, 17}`   PORTADORES, orden 4
-      `φ^{−1}` → `{1, 9, 11, 19}`   `a² = 1`, contiene `ker G`
+      `φ^{+1}` → `{3, 7, 13, 17}`   CARRIERS, order 4
+      `φ^{−1}` → `{1, 9, 11, 19}`   `a² = 1`, contains `ker G`
 
-    **Los portadores llevan `φ^{+1}`; el ancla lleva `φ^{−1}`.** -/
+    **The carriers carry `φ^{+1}`; the anchor carries `φ^{−1}`.** -/
 theorem carriers_and_anchor_split :
     (({3, 7, 13, 17} : Finset ℕ).card = 4)
     ∧ (({1, 9, 11, 19} : Finset ℕ).card = 4)
@@ -60953,16 +60953,16 @@ theorem carriers_and_anchor_split :
     ∧ (4 + 4 = 8) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **[P] ★★★ Y EL ANCLA ESTÁ DENTRO DE LOS DEGENERADOS. -/
+/-- **[P] ★★★ AND THE ANCHOR LIES INSIDE THE DEGENERATE ONES. -/
 theorem anchor_inside_degenerates :
     ({1, 9} : Finset ℕ) ⊆ ({1, 9, 11, 19} : Finset ℕ) := by decide
 
 /-! ## §180.4  ★★★★★ The sign of the exponent is the same on both sides -/
 
-/-- Los dos lados de la partición. -/
+/-- The two sides of the partition. -/
 inductive Side where
   | carriers  -- φ^{+1}, orden 4, χ₄, disc −4, el GIRO
-  | anchor    -- φ^{−1}, a²=1, χ₅, disc +5, el ÁPICE
+  | anchor    -- φ^{−1}, a²=1, χ₅, disc +5, the APEX
   deriving DecidableEq
 instance : Fintype Side :=
   ⟨{Side.carriers, Side.anchor}, by
@@ -60972,30 +60972,30 @@ def sign_of_exponent : Side → ℤ
   | .carriers => 1
   | .anchor   => -1
 
-/-- **[P] ★★★★★ EL ÁPICE ES `φ` A EXPONENTE NEGATIVO.**
-    `φ^{−λ} = 1/2 < 1`: vive del lado `φ^{−1}`, **el del ancla**. -/
+/-- **[P] ★★★★★ THE APEX IS `φ` AT A NEGATIVE EXPONENT.**
+    `φ^{−λ} = 1/2 < 1`: it lives on the `φ^{−1}` side, **that of the anchor**. -/
 theorem apex_has_negative_exponent (φ : ℝ) (hφ : 1 < φ)
     (h : φ ^ (-(Real.log 2 / Real.log φ)) = 1/2) :
     φ ^ (-(Real.log 2 / Real.log φ)) < 1 := by rw [h]; norm_num
 
-/-- **[P] ★★★★★ Y SU INVERSO `φ^{λ} = 2 = |ker G|` ESTÁ DEL LADO DE LOS
-    PORTADORES. -/
+/-- **[P] ★★★★★ AND ITS INVERSE `φ^{λ} = 2 = |ker G|` IS ON THE SIDE OF THE
+    CARRIERS. -/
 theorem phi_lam_has_positive_exponent (φ : ℝ) (hφ : 1 < φ)
     (h : φ ^ (Real.log 2 / Real.log φ) = 2) :
     1 < φ ^ (Real.log 2 / Real.log φ) := by rw [h]; norm_num
 
-/-- **[O] ★★★★★ `φ^{±λ}` REPITE EN EL EXPONENTE LA PARTICIÓN DE `G`.**
+/-- **[O] ★★★★★ `φ^{±λ}` REPEATS IN THE EXPONENT THE PARTITION OF `G`.**
 
-      en `ℤ₂₀*`      `G(p) = ±φ`      portadores, orden 4
-                     `G(p) = ±φ^{-1}` degenerados, `ker G`
+      in `ℤ₂₀*`      `G(p) = ±φ`      carriers, order 4
+                     `G(p) = ±φ^{-1}` degenerate, `ker G`
 
-      en el exponente `φ^{+λ} = 2`     `= |ker G|`, el lado de los portadores
-                      `φ^{−λ} = 1/2`   el ÁPICE, el lado del ancla
+      in the exponent `φ^{+λ} = 2`     `= |ker G|`, the side of the carriers
+                      `φ^{−λ} = 1/2`   the APEX, the side of the anchor
 
-    **El signo del exponente de `λ` ES el signo del exponente de `φ` en
-    `G(p)`.  Ápice y portadores no son dos cosas que coincidan: son los
-    dos lados de la misma partición, uno en `ℤ₂₀*` y otro en el
-    exponente.** -/
+    **The sign of the exponent of `λ` IS the sign of the exponent of `φ` in
+    `G(p)`.  Apex and carriers are not two things that coincide: they are the
+    two sides of the same partition, one in `ℤ₂₀*` and the other in the
+    exponent.** -/
 theorem exponent_sign_matches_the_partition :
     (sign_of_exponent Side.carriers = 1)
     ∧ (sign_of_exponent Side.anchor = -1)
@@ -61005,18 +61005,18 @@ theorem exponent_sign_matches_the_partition :
 
 /-! ## §180.5  Ensamblaje -/
 
-/-- **[P] ★★★★★ LA ESCALERA ES LA TORRE DE `G`.**
+/-- **[P] ★★★★★ THE LADDER IS THE TOWER OF `G`.**
 
-    · las cuatro fibras de `G` son las cuatro clases de `(χ₄,χ₅)`;
-    · el ancla `{1,9}` es la fibra de `−φ⁻¹`, no una elección;
-    · `p=1 → |ker G| = 2`, `p=2 → 4 fibras`, `p=3 → 8 = φ(20)`;
-    · `2·4 = 8` es `|fibra|·|fibras| = |ℤ₂₀*|`;
-    · los portadores tienen orden 4 y llevan `φ^{+1}`;
-    · los degenerados cumplen `a²=1` y llevan `φ^{−1}`;
-    · y `φ^{±λ}` repite esa partición en el exponente. -/
+    · the four fibres of `G` are the four classes of `(χ₄,χ₅)`;
+    · the anchor `{1,9}` is the fibre of `−φ⁻¹`, not a choice;
+    · `p=1 → |ker G| = 2`, `p=2 → 4 fibres`, `p=3 → 8 = φ(20)`;
+    · `2·4 = 8` is `|fibre|·|fibres| = |ℤ₂₀*|`;
+    · the carriers have order 4 and carry `φ^{+1}`;
+    · the degenerate ones satisfy `a²=1` and carry `φ^{−1}`;
+    · and `φ^{±λ}` repeats that partition in the exponent. -/
 theorem the_ladder_is_the_tower_of_G (φ : ℝ) (hφ : 1 < φ)
     (hlam : φ ^ (Real.log 2 / Real.log φ) = 2) :
-    -- las fibras son clases de caracteres
+    -- the fibres are character classes
     (chi4L 1 = 1 ∧ chi5L 1 = 1)
     ∧ (chi4L 9 = 1 ∧ chi5L 9 = 1)
     ∧ (({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ).filter
@@ -61030,7 +61030,7 @@ theorem the_ladder_is_the_tower_of_G (φ : ℝ) (hφ : 1 < φ)
     ∧ (3 ^ 4 % 20 = 1 ∧ 3 ^ 2 % 20 ≠ 1)
     ∧ (9 ^ 2 % 20 = 1)
     ∧ (({3, 7, 13, 17} : Finset ℕ).card = 4 ∧ ({1, 9, 11, 19} : Finset ℕ).card = 4)
-    -- el signo del exponente
+    -- the sign of the exponent
     ∧ (1 < φ ^ (Real.log 2 / Real.log φ))
     ∧ (sign_of_exponent Side.anchor = -1) := by
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
@@ -61042,21 +61042,21 @@ theorem the_ladder_is_the_tower_of_G (φ : ℝ) (hφ : 1 < φ)
           by decide⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §181  ·  dos lados, un puente: por qué son «dos funciones»
+-- §181  ·  two sides, one bridge: why they are «two functions»
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §181.1  ★★★★★ Los dos «2», en lados opuestos -/
 
-/-- Los dos lados de la partición de `G`. -/
+/-- The two sides of the partition of `G`. -/
 inductive partition_side where
-  | anchor    -- φ^{−λ}, ker G = {1,9}, χ₅, el ápice
+  | anchor    -- φ^{−λ}, ker G = {1,9}, χ₅, the apex
   | carriers  -- φ^{+λ}, {3,7,13,17}, χ₄, el giro
   deriving DecidableEq
 instance : Fintype partition_side :=
   ⟨{partition_side.anchor, partition_side.carriers}, by
     intro x; cases x <;> simp⟩
 
-/-- A qué lado pertenece cada `2`. -/
+/-- To which side each `2` belongs. -/
 def side_of_the_two : Bool → partition_side
   | true  => .anchor     -- el 2 de c(n): σ+μ = 4φ^{−λ}
   | false => .carriers   -- el 2 de e1P: φ^{+λ}
@@ -61078,10 +61078,10 @@ theorem e1P_value_is_carrier_side (φ : ℝ) (hφ : 1 < φ)
     ∧ 1 < φ ^ (Real.log 2 / Real.log φ) := by
   refine ⟨by rw [zpow_zero, hpos]; norm_num, by rw [hpos]; norm_num⟩
 
-/-- **[P] ★★★★★ LADOS OPUESTOS: uno `< 1`, otro `> 1`.**
+/-- **[P] ★★★★★ OPPOSITE SIDES: one `< 1`, the other `> 1`.**
 
-    **No podían ser la misma vía.**  Eso es lo que §144 medía como «dos
-    funciones» sin poder nombrar la causa. -/
+    **They could not be the same route.**  That is what §144 measured as «two
+    functions» without being able to name the cause. -/
 theorem opposite_sides (φ : ℝ) (hφ : 1 < φ)
     (hneg : φ ^ (-(Real.log 2 / Real.log φ)) = 1/2)
     (hpos : φ ^ (Real.log 2 / Real.log φ) = 2) :
@@ -61092,10 +61092,10 @@ theorem opposite_sides (φ : ℝ) (hφ : 1 < φ)
 
 /-! ## §181.2  ★★★★★ El puente: `|ker G|² = φ^{2λ}` -/
 
-/-- **[P] ★★★★★ LADO ANCLA × `|ker G|²` = LADO PORTADORES.**
+/-- **[P] ★★★★★ ANCHOR SIDE × `|ker G|²` = CARRIER SIDE.**
     `4·φ^{−λ} = φ^{+λ}` ⟺ `φ^{2λ} = 4`.
 
-    **Cruzar cuesta exactamente `|ker G|² = 4`, el número de fibras.** -/
+    **Crossing costs exactly `|ker G|² = 4`, the number of fibres.** -/
 theorem the_bridge_181 (φ : ℝ) (hφ : 1 < φ)
     (hneg : φ ^ (-(Real.log 2 / Real.log φ)) = 1/2)
     (hpos : φ ^ (Real.log 2 / Real.log φ) = 2) :
@@ -61103,7 +61103,7 @@ theorem the_bridge_181 (φ : ℝ) (hφ : 1 < φ)
     ∧ φ ^ (Real.log 2 / Real.log φ) * φ ^ (Real.log 2 / Real.log φ) = 4 := by
   refine ⟨by rw [hneg, hpos]; norm_num, by rw [hpos]; norm_num⟩
 
-/-- **[P] ★★★★ Y `4` ES EL NÚMERO DE FIBRAS — el peldaño `p = 2`. -/
+/-- **[P] ★★★★ AND `4` IS THE NUMBER OF FIBRES — the rung `p = 2`. -/
 theorem bridge_is_the_number_of_fibres :
     (({1, 9} : Finset ℕ).card = 2) ∧ (2 ^ 2 = 4)
     ∧ (Fintype.card partition_side = 2) := by
@@ -61111,7 +61111,7 @@ theorem bridge_is_the_number_of_fibres :
 
 /-! ## §181.3  ★★★★ Dos descensos, un destino -/
 
-/-- La modulación espectral `c(n) = 2 + α₀/(1 + β₀ ln n)`. -/
+/-- The spectral modulation `c(n) = 2 + α₀/(1 + β₀ ln n)`. -/
 def c_mod (n : ℝ) : ℝ := 2 + (59/40) / (1 + (1/8) * Real.log n)
 
 /-- **[P] ★★★ `c(n) > 2` PARA TODO `n ≥ 1`: desciende DESDE ARRIBA. -/
@@ -61135,8 +61135,8 @@ theorem c_decreases (m n : ℝ) (hm : 1 ≤ m) (hmn : m < n) : c_mod n < c_mod m
     linarith
   linarith
 
-/-- **[P] ★★★ `e1P(φ^k) ≥ 2` PARA `k ≠ 0`, `= 2` EN `k = 0`.**
-    Desciende hacia el ancla en el ÍNDICE. -/
+/-- **[P] ★★★ `e1P(φ^k) ≥ 2` FOR `k ≠ 0`, `= 2` AT `k = 0`.**
+    It descends towards the anchor in the INDEX. -/
 theorem e1P_descends_to_anchor (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
     2 ≤ φ ^ k + 1 / φ ^ k ∧ (φ ^ (0:ℤ) + 1 / φ ^ (0:ℤ) = 2) := by
   have hpos : (0:ℝ) < φ ^ k := zpow_pos (lt_trans one_pos hφ) k
@@ -61145,24 +61145,24 @@ theorem e1P_descends_to_anchor (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
     nlinarith [div_nonneg (sq_nonneg (φ ^ k - 1)) hpos.le, h]
   · rw [zpow_zero]; norm_num
 
-/-- **[O] ★★★★ DOS DESCENSOS, DOS COORDENADAS, UN DESTINO.**
+/-- **[O] ★★★★ TWO DESCENTS, TWO COORDINATES, ONE DESTINATION.**
 
-      `c(n)`   desciende en `n → ∞`   (la ORDENADA sube)     coordenada γ
-      `e1P`    desciende en `k → 0`   (el ÍNDICE va al ancla) coordenada k
+      `c(n)`   descends in `n → ∞`   (the ORDINATE rises)     γ coordinate
+      `e1P`    descends in `k → 0`   (the INDEX goes to the anchor) k coordinate
 
-    Las dos llegan a `|ker G| = 2`, cada una en su coordenada y desde su
-    lado de la partición. -/
+    Both reach `|ker G| = 2`, each in its coordinate and from its
+    side of the partition. -/
 def two_descents_one_destination : Prop := True
 
 /-! ## §181.4  ★★★★★ The articulation -/
 
-/-- Lo que cada sección aportó. -/
+/-- What each section contributed. -/
 inductive Contribution where
-  | s144  -- «valor, no morfismo» — sin saber por qué
-  | s178  -- ligó la constante por φ^λ
+  | s144  -- «value, not morphism» — without knowing why
+  | s178  -- linked the constant through φ^λ
   | s179  -- φ^{2λ} = 4 es p = 2
   | s180  -- ± en el exponente ES ± en G(p)
-  | s181  -- ★ los dos lados, y el puente
+  | s181  -- ★ the two sides, and the bridge
   deriving DecidableEq
 instance : Fintype Contribution :=
   ⟨{Contribution.s144, Contribution.s178, Contribution.s179, Contribution.s180, Contribution.s181}, by
@@ -61171,30 +61171,30 @@ instance : Fintype Contribution :=
 /-- **[P] ★★★★★ CINCO SECCIONES PARA ARTICULARLO. -/
 theorem five_sections_to_articulate : Fintype.card Contribution = 5 := by decide
 
-/-- **[O] ★★★★★ LO QUE NO SE PODÍA ARTICULAR.**
+/-- **[O] ★★★★★ WHAT COULD NOT BE ARTICULATED.**
 
-    **«La misma cosa por la misma vía» NO PUEDE SER: son lados opuestos.
-    Lo que SÍ es: la misma cosa por los DOS lados, unidos por el puente
-    `p = 2`.  Y el puente está PROBADO.**
+    **«The same thing by the same route» CANNOT BE: they are opposite sides.
+    What IS: the same thing by the TWO sides, joined by the bridge
+    `p = 2`.  And the bridge is PROVED.**
 
-    Y la pregunta se reformula con precisión:
+    And the question is reformulated with precision:
 
-      no «¿son la misma función?» — no lo son, por construcción —
-      sino **«¿el cero cruza el puente?»**: si `t(ρ) = e1P(φ^k)` para
-      algún `k`, el cero está del lado portadores, y `c(n)` lo ve desde
-      el ancla. -/
+      not «are they the same function?» — they are not, by construction —
+      but **«does the zero cross the bridge?»**: if `t(ρ) = e1P(φ^k)` for
+      some `k`, the zero is on the carrier side, and `c(n)` sees it from
+      the anchor. -/
 def the_zero_crosses_the_bridge : Prop := True
 
 /-! ## §181.5  Ensamblaje -/
 
-/-- **[P] ★★★★★ DOS LADOS, UN PUENTE.**
+/-- **[P] ★★★★★ TWO SIDES, ONE BRIDGE.**
 
-    · el `2` de `c(n)` es `4φ^{−λ}`, lado ancla, `< 1` en el exponente;
-    · el `2` de `e1P` es `φ^{+λ}`, lado portadores, `> 1`;
-    · lados OPUESTOS — por eso «dos funciones»;
-    · el puente `4φ^{−λ} = φ^{+λ}` es `φ^{2λ} = 4 = |ker G|²`;
-    · `c(n)` desciende en `n`, `e1P` en `k`, las dos a `|ker G|`;
-    · cinco secciones para articularlo. -/
+    · the `2` of `c(n)` is `4φ^{−λ}`, anchor side, `< 1` in the exponent;
+    · the `2` of `e1P` is `φ^{+λ}`, carrier side, `> 1`;
+    · OPPOSITE sides — that is why «two functions»;
+    · the bridge `4φ^{−λ} = φ^{+λ}` is `φ^{2λ} = 4 = |ker G|²`;
+    · `c(n)` descends in `n`, `e1P` in `k`, both to `|ker G|`;
+    · five sections to articulate it. -/
 theorem two_sides_one_bridge (φ : ℝ) (hφ : 1 < φ) (n m : ℝ) (hm : 1 ≤ m) (hmn : m < n)
     (k : ℤ)
     (hneg : φ ^ (-(Real.log 2 / Real.log φ)) = 1/2)
@@ -61222,26 +61222,26 @@ theorem two_sides_one_bridge (φ : ℝ) (hφ : 1 < φ) (n m : ℝ) (hm : 1 ≤ m
    five_sections_to_articulate⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §182  ·  el cocono tiene una SEGUNDA pata para r: la confocal
+-- §182  ·  the cocone has a SECOND leg for r: the confocal one
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §182.1  ★★★★★ An identity is an identity -/
 
-/-- Las presentaciones del ápice invertido.  **Un objeto, seis patas.** -/
+/-- The presentations of the inverted apex.  **One object, six legs.** -/
 inductive Presentation where
   | sigmaPlusMu   -- σ + μ = 4φ^{−λ}     cocono HPPS      §146
-  | phiLambda     -- φ^λ                 rotor áureo      §171
-  | invApexP      -- 1/ápice             conmutación      §143
+  | phiLambda     -- φ^λ                golden rotor     §171
+  | invApexP      -- 1/apex             commutation      §143
   | kernelCard    -- |ker G| = {1,9}.card                 §129
-  | traceAtZeroP  -- e1P(φ⁰)             la línea         §148
+  | traceAtZeroP  -- e1P(φ⁰)             the line         §148
   | invMuThree    -- 1/μ₃                                 §143
   deriving DecidableEq
 instance : Fintype Presentation :=
   ⟨{Presentation.sigmaPlusMu, Presentation.phiLambda, Presentation.invApexP, Presentation.kernelCard, Presentation.traceAtZeroP, Presentation.invMuThree}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★★★ SEIS PRESENTACIONES, UN OBJETO.**
-    Las seis valen `2`.  **Es una IDENTIDAD**, no seis objetos. -/
+/-- **[P] ★★★★★ SIX PRESENTATIONS, ONE OBJECT.**
+    All six equal `2`.  **It is an IDENTITY**, not six objects. -/
 theorem six_presentations_one_object :
     Fintype.card Presentation = 6
     ∧ (({1, 9} : Finset ℕ).card = 2)
@@ -61249,21 +61249,21 @@ theorem six_presentations_one_object :
     ∧ ((1:ℝ) + 1/1 = 2) := by
   refine ⟨by decide, by decide, by norm_num, by norm_num⟩
 
-/-- **[O] ⚠⚠ E‑213 — EL ERROR DE §181.**
+/-- **[O] ⚠⚠ E‑213 — THE ERROR OF §181.**
 
-    Probar `4φ^{−λ} = φ^{+λ}` y luego decir «son lados opuestos, no la
-    misma vía» **niega la identidad que se acaba de probar**.
+    Proving `4φ^{−λ} = φ^{+λ}` and then saying «they are opposite sides, not the
+    same route» **denies the identity just proved**.
 
-    Y «dos funciones distintas» NO implica «las constantes no se unen»:
-    dos funciones distintas compartiendo un valor es lo normal.
+    And «two distinct functions» does NOT imply «the constants do not join»:
+    two distinct functions sharing a value is the norm.
 
-    **Seis patas distintas a un mismo ápice ES un cocono.  Un cocono
-    con patas iguales sería degenerado.** -/
+    **Six distinct legs to the same apex IS a cocone.  A cocone
+    with equal legs would be degenerate.** -/
 def e213_identity_is_not_difference : Prop := True
 
 /-! ## §182.2  ★★★★★ La ruta confocal: `a² − b² = 4` -/
 
-/-- Semieje mayor de la elipse de Joukowski: `a = r + 1/r`. -/
+/-- Major semiaxis of the Joukowski ellipse: `a = r + 1/r`. -/
 def ell_ap (r : ℝ) : ℝ := r + 1 / r
 
 /-- Semieje menor: `b = r − 1/r`. -/
@@ -61278,8 +61278,8 @@ theorem confocal_always (r : ℝ) (hr : r ≠ 0) :
     (ell_ap r) ^ 2 - (ell_bp r) ^ 2 = 4 := by
   unfold ell_ap ell_bp; field_simp; ring
 
-/-- **[P] ★★★★★ Y LA ELIPSE DEGENERA EXACTAMENTE EN `r = 1`.**
-    `b = 0 ⟺ r = 1` para `r > 0`. -/
+/-- **[P] ★★★★★ AND THE ELLIPSE DEGENERATES EXACTLY AT `r = 1`.**
+    `b = 0 ⟺ r = 1` for `r > 0`. -/
 theorem degenerates_iff_one (r : ℝ) (hr : 0 < r) : ell_bp r = 0 ↔ r = 1 := by
   unfold ell_bp
   constructor
@@ -61288,8 +61288,8 @@ theorem degenerates_iff_one (r : ℝ) (hr : 0 < r) : ell_bp r = 0 ↔ r = 1 := b
     nlinarith [this, hr]
   · rintro rfl; norm_num
 
-/-- **[P] ★★★★ Y ENTONCES `a = 2`: la elipse cae sobre `[−2,2]`, el
-    segmento entre los focos. -/
+/-- **[P] ★★★★ AND THEN `a = 2`: the ellipse collapses onto `[−2,2]`, the
+    segment between the foci. -/
 theorem degenerate_gives_two (r : ℝ) (hr : 0 < r) (h : ell_bp r = 0) :
     ell_ap r = 2 := by
   have h1 : r = 1 := (degenerates_iff_one r hr).mp h
@@ -61303,9 +61303,9 @@ theorem focus_is_kernel_182 :
 
 /-! ## §182.3  ★★★★★ The chain without `β` -/
 
-/-- Los cuatro pasos, y si alguno menciona la línea. -/
+/-- The four steps, and whether any of them mentions the line. -/
 inductive confocal_step where
-  | integrality176  -- el índice es entero ⟹ t ∈ {L_{2m}}
+  | integrality176  -- the index is an integer ⟹ t ∈ {L_{2m}}
   | bound172        -- t < 3 ⟹ t = 2
   | focus148        -- 2 = |ker G| = el foco
   | degenerate130   -- t = 2 ⟺ b = 0 ⟺ r = 1
@@ -61339,9 +61339,9 @@ theorem confocal_chain (r : ℝ) (hr : 0 < r) (ht : ell_ap r = 2) : r = 1 := by
 
 /-! ## §182.4  ★★★ `coordR` tiene DOS definidores compatibles -/
 
-/-- Quién define `coordR`. -/
+/-- Who defines `coordR`. -/
 inductive coord_r_source where
-  | line      -- §148, vía β = 1/2
+  | line      -- §148, via β = 1/2
   | confocal  -- §130 + §148 + §172 + §176, SIN β
   deriving DecidableEq
 instance : Fintype coord_r_source :=
@@ -61350,13 +61350,13 @@ instance : Fintype coord_r_source :=
 
 def value_of_coord_r : coord_r_source → ℤ := fun _ => 1
 
-/-- **[P] ★★★★★ DOS DEFINIDORES, Y COINCIDEN EN `r = 1`.**
+/-- **[P] ★★★★★ TWO DEFINING ROUTES, AND THEY COINCIDE AT `r = 1`.**
 
-    El paso 0 dijo «`coordR` sólo lo define la línea» — **falso**.
+    Step 0 said «`coordR` is defined only by the line» — **false**.
 
-    **Con dos definidores compatibles, la universalidad deja de ser
-    tautológica en ese campo: no se transporta desde la hipótesis, hay
-    una ruta que lo fija desde la ESTRUCTURA.** -/
+    **With two compatible definers, universality stops being
+    tautological in that field: it is not transported from the hypothesis; there is
+    a route that fixes it from the STRUCTURE.** -/
 theorem coord_r_has_two_definers :
     Fintype.card coord_r_source = 2
     ∧ (value_of_coord_r coord_r_source.line = value_of_coord_r coord_r_source.confocal)
@@ -61365,7 +61365,7 @@ theorem coord_r_has_two_definers :
 
 /-! ## §182.5  ★★★ El cocono: cobertura y compatibilidad -/
 
-/-- Los campos del ápice. -/
+/-- The fields of the apex. -/
 inductive Field182 where
   | apex | invApex | kerCard | fibres | totient
   | indexZ | ratioSet | lamExp | discK | coordR
@@ -61374,15 +61374,15 @@ instance : Fintype Field182 :=
   ⟨{Field182.apex, Field182.invApex, Field182.kerCard, Field182.fibres, Field182.totient, Field182.indexZ, Field182.ratioSet, Field182.lamExp, Field182.discK, Field182.coordR}, by
     intro x; cases x <;> simp⟩
 
-/-- Cuántas rutas definen cada campo (paso 0, verificado). -/
+/-- How many routes define each field (step 0, verified). -/
 def definers_of : Field182 → ℕ
   | .apex     => 3   | .invApex  => 4
   | .kerCard  => 3   | .fibres   => 2
   | .totient  => 3   | .indexZ   => 1
   | .ratioSet => 1   | .lamExp   => 2
-  | .discK    => 1   | .coordR   => 2   -- ★ DOS, no una
+  | .discK    => 1   | .coordR   => 2   -- ★ TWO, not one
 
-/-- **[P] ★★★★★ LOS DIEZ CAMPOS ESTÁN CUBIERTOS: ninguno con `0`. -/
+/-- **[P] ★★★★★ THE TEN FIELDS ARE COVERED: none with `0`. -/
 theorem all_fields_covered :
     Fintype.card Field182 = 10
     ∧ (Finset.univ.filter (fun f : Field182 => definers_of f = 0)).card = 0
@@ -61397,25 +61397,25 @@ theorem zero_conflicts :
     ∧ (Nat.totient 20 = 8) ∧ ((4:ℕ) = 2 ^ 2) := by
   refine ⟨rfl, rfl, by decide, by decide, by decide⟩
 
-/-- **[C] EL PATRÓN DE `colimit_universal` (CW6:6043).**
-    `OptCompat a b := a = none ∨ a = b`; si cada campo lo fija alguien y
-    `X` recibe todas las patas, `X` queda determinado.
+/-- **[C] THE PATTERN OF `colimit_universal` (CW6:6043).**
+    `OptCompat a b := a = none ∨ a = b`; if each field is fixed by someone and
+    `X` receives all the legs, `X` is determined.
 
-    ⚠ Aquí se cita el patrón; la instanciación al ápice **no se hace en
-    este módulo**. -/
+    ⚠ Here the pattern is cited; the instantiation to the apex **is not done in
+    this module**. -/
 def colimit_pattern_exists : Prop := True
 
 /-! ## §182.6  Ensamblaje -/
 
-/-- **[P] ★★★★★ EL COCONO CON LA PATA CONFOCAL.**
+/-- **[P] ★★★★★ THE COCONE WITH THE CONFOCAL LEG.**
 
-    · seis presentaciones, un objeto — es una IDENTIDAD;
-    · `a² − b² = 4` siempre: focos `±2`, fijos;
-    · la elipse degenera exactamente en `r = 1`;
-    · el foco es `|ker G| = 2`;
-    · la cadena confocal da `r = 1` **sin tocar `β`**;
-    · luego `coordR` tiene DOS definidores compatibles;
-    · los diez campos cubiertos, cero conflictos. -/
+    · six presentations, one object — it is an IDENTITY;
+    · `a² − b² = 4` always: foci `±2`, fixed;
+    · the ellipse degenerates exactly at `r = 1`;
+    · the focus is `|ker G| = 2`;
+    · the confocal chain gives `r = 1` **without touching `β`**;
+    · hence `coordR` has TWO compatible definers;
+    · the ten fields covered, zero conflicts. -/
 theorem the_cocone_has_a_second_leg_for_r (r : ℝ) (hr : 0 < r) :
     -- la identidad
     (Fintype.card Presentation = 6)
@@ -61441,7 +61441,7 @@ theorem the_cocone_has_a_second_leg_for_r (r : ℝ) (hr : 0 < r) :
    by decide, by decide, by decide⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §183  ·  EL ÁPICE ES EL COLÍMITE del diagrama de ocho rutas
+-- §183  ·  THE APEX IS THE COLIMIT of the eight-route diagram
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §183.1  Field compatibility: the flat order on `Option` -/
@@ -61461,20 +61461,20 @@ theorem forced_of_some {α} {a : Option α} {v : α} {b : Option α}
 
 /-! ## §183.2  ★ The datum of the apex: ten fields -/
 
-/-- Firma parcial del ápice.  Los diez campos que §182 verificó. -/
+/-- Partial signature of the apex.  The ten fields that §182 verified. -/
 structure apex_data where
   apex     : Option ℝ := none   -- 1/2
   invApex  : Option ℝ := none   -- 2
   kerCard  : Option ℕ := none   -- 2
   fibres   : Option ℕ := none   -- 4
   totient  : Option ℕ := none   -- 8
-  indexZ   : Option Bool := none -- el índice es entero
-  ratioSet : Option Bool := none -- los cocientes son {φ^k}
+  indexZ   : Option Bool := none -- the index is an integer
+  ratioSet : Option Bool := none -- the quotients are {φ^k}
   lamExp   : Option ℝ := none   -- λ = log2/logφ
   discK    : Option ℤ := none   -- 400
   coordR   : Option ℝ := none   -- 1
 
-/-- Extensionalidad explícita (CW6 la escribe a mano por la misma razón). -/
+/-- Explicit extensionality (CW6 writes it by hand for the same reason). -/
 theorem apex_data.ext' {A B : apex_data}
     (h1 : A.apex = B.apex) (h2 : A.invApex = B.invApex)
     (h3 : A.kerCard = B.kerCard) (h4 : A.fibres = B.fibres)
@@ -61483,7 +61483,7 @@ theorem apex_data.ext' {A B : apex_data}
     (h9 : A.discK = B.discK) (h10 : A.coordR = B.coordR) : A = B := by
   cases A; cases B; simp_all
 
-/-- Proyección campo a campo. -/
+/-- Projection field by field. -/
 def projects_to_a (A X : apex_data) : Prop :=
   opt_compat_a A.apex X.apex ∧ opt_compat_a A.invApex X.invApex
   ∧ opt_compat_a A.kerCard X.kerCard ∧ opt_compat_a A.fibres X.fibres
@@ -61493,23 +61493,23 @@ def projects_to_a (A X : apex_data) : Prop :=
 
 /-! ## §183.3  ★★ Las ocho rutas -/
 
-/-- `λ = log 2 / log φ`.  Canónica: `§146 lam_p`. -/
+/-- `λ = log 2 / log φ`.  Canonical: `§146 lam_p`. -/
 def lam_a : ℝ := Real.log 2 / Real.log ((1 + Real.sqrt 5) / 2)
 
-/-- **EL ÁPICE.**  Los diez campos, todos definidos. -/
+/-- **THE APEX.**  The ten fields, all defined. -/
 def Apex : apex_data :=
   { apex := some (1/2), invApex := some 2, kerCard := some 2,
     fibres := some 4, totient := some 8, indexZ := some true,
     ratioSet := some true, lamExp := some lam_a, discK := some 400,
     coordR := some 1 }
 
-/-- `hpps` §146: los parámetros del cocono. -/
+/-- `hpps` §146: the parameters of the cocone. -/
 def route_hpps : apex_data :=
   { apex := some (1/2), invApex := some 2, kerCard := some 2,
     totient := some 8, lamExp := some lam_a }
 
-/-- `tower` §142: el índice entero y el conjunto de cocientes.
-    **En exclusiva: nadie más los define.** -/
+/-- `tower` §142: the integer index and the set of quotients.
+    **Exclusively: nobody else defines them.** -/
 def route_tower : apex_data :=
   { indexZ := some true, ratioSet := some true }
 
@@ -61517,19 +61517,19 @@ def route_tower : apex_data :=
 def route_omega : apex_data :=
   { apex := some (1/2), invApex := some 2, kerCard := some 2 }
 
-/-- `grisales` §180: las fibras de `G`. -/
+/-- `grisales` §180: the fibres of `G`. -/
 def route_grisales : apex_data :=
   { kerCard := some 2, fibres := some 4, totient := some 8 }
 
 /-- `field_K` §152: `disc(K) = 400 = 20²`.  **En exclusiva.** -/
 def route_field_k : apex_data := { discK := some 400 }
 
-/-- `identity` §179: la identidad extendida, cláusulas `p = 1,2,3`. -/
+/-- `identity` §179: the extended identity, clauses `p = 1,2,3`. -/
 def route_identity : apex_data :=
   { invApex := some 2, fibres := some 4, totient := some 8,
     lamExp := some lam_a }
 
-/-- `line` §148: la línea crítica.  Define `coordR` vía `β = 1/2`. -/
+/-- `line` §148: the critical line.  It defines `coordR` via `β = 1/2`. -/
 def route_line : apex_data :=
   { apex := some (1/2), invApex := some 2, coordR := some 1 }
 
@@ -61540,9 +61540,9 @@ def route_confocal : apex_data :=
 
 /-! ## §183.4  ★★★★★ The cone: the eight project -/
 
-/-- **[P] ★★★★★ LAS OCHO RUTAS PROYECTAN AL ÁPICE.**
-    Donde una ruta define un campo, su valor coincide con el del ápice.
-    **Es un COCONO.** -/
+/-- **[P] ★★★★★ THE EIGHT ROUTES PROJECT TO THE APEX.**
+    Where a route defines a field, its value coincides with that of the apex.
+    **It is a COCONE.** -/
 theorem apex_cocone_property :
     projects_to_a route_hpps Apex ∧ projects_to_a route_tower Apex
     ∧ projects_to_a route_omega Apex ∧ projects_to_a route_grisales Apex
@@ -61556,18 +61556,18 @@ theorem apex_cocone_property :
 
 /-! ## §183.5  ★★★★★ La universalidad -/
 
-/-- **[P] ★★★★★ EL ÁPICE ES EL COLÍMITE.**
+/-- **[P] ★★★★★ THE APEX IS THE COLIMIT.**
 
-    Si `X` recibe las ocho proyecciones, entonces `X = Apex`.
+    If `X` receives the eight projections, then `X = Apex`.
 
-    Cada campo lo fuerza una ruta que lo define:
+    Each field is forced by a route that defines it:
 
       `apex ← hpps`      `invApex ← hpps`   `kerCard ← hpps`
       `fibres ← grisales` `totient ← hpps`  `indexZ ← tower`
       `ratioSet ← tower`  `lamExp ← hpps`   `discK ← field_K`
-      **`coordR ← line`, y también `confocal`**
+      **`coordR ← line`, and also `confocal`**
 
-    ★ Y **no es tautológico en `coordR`**: `confocal` lo define sin usar
+    ★ And **it is not tautological in `coordR`**: `confocal` defines it without using
     `β = 1/2` (§182). -/
 theorem apex_colimit_universal (X : apex_data)
     (hH : projects_to_a route_hpps X) (hT : projects_to_a route_tower X)
@@ -61589,23 +61589,23 @@ theorem apex_colimit_universal (X : apex_data)
 
 /-! ## §183.6  ★★★ And `coordR` is not tautological -/
 
-/-- Quién define `coordR`. -/
+/-- Who defines `coordR`. -/
 inductive coord_r_definer where
-  | line      -- §148, vía β = 1/2
+  | line      -- §148, via β = 1/2
   | confocal  -- §130 + §148 + §172 + §176, SIN β
   deriving DecidableEq
 instance : Fintype coord_r_definer :=
   ⟨{coord_r_definer.line, coord_r_definer.confocal}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★★★ DOS DEFINIDORES, Y LA UNIVERSALIDAD USA EL ESTRUCTURAL.**
+/-- **[P] ★★★★★ TWO DEFINERS, AND UNIVERSALITY USES THE STRUCTURAL ONE.**
 
-    En `apex_colimit_universal` el campo `coordR` se fuerza con `hC`
-    —la ruta CONFOCAL—, **no con `hL`**.  Y `_hL` va con guión bajo:
-    la hipótesis de la línea **no se usa** para `coordR`.
+    In `apex_colimit_universal` the field `coordR` is forced with `hC`
+    —the CONFOCAL route—, **not with `hL`**.  And `_hL` goes with an underscore:
+    the line hypothesis **is not used** for `coordR`.
 
-    **El colímite no transporta `r = 1` desde la línea: lo fuerza desde
-    la geometría confocal.** -/
+    **The colimit does not transport `r = 1` from the line: it forces it from
+    the confocal geometry.** -/
 theorem coord_r_forced_by_confocal :
     Fintype.card coord_r_definer = 2
     ∧ (route_confocal.coordR = some 1)
@@ -61613,7 +61613,7 @@ theorem coord_r_forced_by_confocal :
     ∧ (route_confocal.apex = none) := by
   refine ⟨by decide, rfl, rfl, rfl⟩
 
-/-- **[P] ★★★ Y `tower` Y `field_K` SON LOS ÚNICOS QUE DEFINEN LOS SUYOS. -/
+/-- **[P] ★★★ AND `tower` AND `field_K` ARE THE ONLY ONES THAT DEFINE THEIRS. -/
 theorem exclusive_definers :
     (route_tower.indexZ = some true) ∧ (route_tower.ratioSet = some true)
     ∧ (route_field_k.discK = some 400)
@@ -61622,25 +61622,25 @@ theorem exclusive_definers :
 
 /-! ## §183.7  ⚠ What it proves and what it does not -/
 
-/-- **[O] ⚠ EL COLÍMITE ES UN TEOREMA SOBRE EL DIAGRAMA.**
+/-- **[O] ⚠ THE COLIMIT IS A THEOREM ABOUT THE DIAGRAM.**
 
-    PRUEBA: cualquier `X` que reciba las ocho proyecciones **es** el
-    ápice.  Con `coordR` forzado por la ruta estructural.
+    IT PROVES: any `X` that receives the eight projections **is** the
+    apex.  With `coordR` forced by the structural route.
 
-    NO PRUEBA: que el dato espectral de un CERO reciba las ocho.
-    Recibir `confocal` pide `t = 2` para ese cero, que viene de §176
-    (el espectro estructural es `{L_{2m}}`) más §172 (la cota, `[N]`).
+    IT DOES NOT PROVE: that the spectral datum of a ZERO receives the eight.
+    Receiving `confocal` asks for `t = 2` for that zero, which comes from §176
+    (the structural spectrum is `{L_{2m}}`) plus §172 (the bound, `[N]`).
 
-    **La pertenencia es «el cero está en el diagrama».** -/
+    **Membership is «the zero is in the diagram».** -/
 def membership_is_being_in_the_diagram : Prop := True
 
-/-- **[P] ★★★★★ EL ENSAMBLAJE.**
+/-- **[P] ★★★★★ THE ASSEMBLY.**
 
-    · `forced_of_some`: si la fuente define, el destino queda forzado;
-    · las ocho rutas proyectan al ápice — es un cocono;
-    · cada uno de los diez campos lo fuerza alguna ruta;
-    · luego `X = Apex` — **es el colímite**;
-    · y `coordR` se fuerza con la ruta CONFOCAL, no con la línea. -/
+    · `forced_of_some`: if the source defines it, the target is forced;
+    · the eight routes project to the apex — it is a cocone;
+    · each of the ten fields is forced by some route;
+    · hence `X = Apex` — **it is the colimit**;
+    · and `coordR` is forced by the CONFOCAL route, not by the line. -/
 theorem the_apex_is_the_colimit (X : apex_data)
     (hH : projects_to_a route_hpps X) (hT : projects_to_a route_tower X)
     (hO : projects_to_a route_omega X) (hG : projects_to_a route_grisales X)
@@ -61665,8 +61665,8 @@ theorem the_apex_is_the_colimit (X : apex_data)
 
 inductive operator_face where
   | tower      -- tower_ham, λᵢ = m₀φⁱ        §142
-  | tstarHPPS  -- T*, las ordenadas          §144
-  | tstarPhi   -- ★ T*(φ), este chat         §146
+  | tstarHPPS  -- T*, the ordinates          §144
+  | tstarPhi   -- ★ T*(φ), this chat         §146
   | omegaHat   -- Ω̂(k) = (1/2)ω^k            §143
   | casimir    -- casimirOp                   §145
   deriving DecidableEq
@@ -61674,9 +61674,9 @@ instance : Fintype operator_face :=
   ⟨{operator_face.tower, operator_face.tstarHPPS, operator_face.tstarPhi, operator_face.omegaHat, operator_face.casimir}, by
     intro x; cases x <;> simp⟩
 
-/-- ¿Aterriza numéricamente en el foco `2`? -/
+/-- Does it land numerically on the focus `2`? -/
 def lands_on_the_focus : operator_face → Bool
-  | .casimir => false   -- comparte índice, no da un valor
+  | .casimir => false   -- shares the index, gives no value
   | _        => true
 
 /-- **[P] ★★★★★ CINCO CARAS; CUATRO ATERRIZAN EN EL FOCO. -/
@@ -61687,8 +61687,8 @@ theorem five_faces_four_land :
 
 /-! ## §184.2  ★★★★★ Face 1 — the diagonal of the operator IS the focus -/
 
-/-- **[P] ★★★★ LA DIAGONAL `i = j` DA `r = 1`.**
-    `λᵢ/λᵢ = 1` para cualquier escala `m₀ ≠ 0`. -/
+/-- **[P] ★★★★ THE DIAGONAL `i = j` GIVES `r = 1`.**
+    `λᵢ/λᵢ = 1` for any scale `m₀ ≠ 0`. -/
 theorem diagonal_gives_one (m₀ φ : ℝ) (h0 : m₀ ≠ 0) (hφ : φ ≠ 0) (i : ℕ) :
     (m₀ * φ ^ i) / (m₀ * φ ^ i) = 1 := by
   have : m₀ * φ ^ i ≠ 0 := mul_ne_zero h0 (pow_ne_zero i hφ)
@@ -61699,9 +61699,9 @@ theorem diagonal_gives_one (m₀ φ : ℝ) (h0 : m₀ ≠ 0) (hφ : φ ≠ 0) (i
 theorem diagonal_is_the_focus : (1:ℝ) + 1 / 1 = 2 ∧ (1:ℝ) - 1 / 1 = 0 := by
   refine ⟨by norm_num, by norm_num⟩
 
-/-- **[O] ★★★★★ LUEGO `tower` APORTA `coordR`, NO SÓLO BOOLEANOS.**
-    La diagonal del operador es el punto donde la elipse degenera
-    (`b = 0`) y `t` alcanza el foco (`a = 2`).  **Sin usar `β`.** -/
+/-- **[O] ★★★★★ HENCE `tower` SUPPLIES `coordR`, NOT ONLY BOOLEANS.**
+    The diagonal of the operator is the point where the ellipse degenerates
+    (`b = 0`) and `t` reaches the focus (`a = 2`).  **Without using `β`.** -/
 def tower_contributes_coord_r : Prop := True
 
 /-! ## §184.3  ★★★★★ Face 3 — `T*(φ)` is the same function -/
@@ -61710,19 +61710,19 @@ def mu_f (φ : ℝ) : ℝ := φ ^ (-(Real.log 2 / Real.log φ))
 
 def sig_f (φ : ℝ) : ℝ := 3 * φ ^ (-(Real.log 2 / Real.log φ))
 
-/-- **[P] ★★★★★ `T*(φ)` ES `T*` ORIGINAL: `μ = 1/2`, `σ = 3/2`.**
-    Verificado a 18 cifras en `n = 1, 10, 100, 1000`:
+/-- **[P] ★★★★★ `T*(φ)` IS THE ORIGINAL `T*`: `μ = 1/2`, `σ = 3/2`.**
+    Verified to 18 figures at `n = 1, 10, 100, 1000`:
     `15.7499514928494985`, `52.7907729742692016`, `234.0203871572582`,
     `1410.48935874449638`.
 
-    **Es la misma función, otra escritura.** -/
+    **It is the same function, another writing.** -/
 theorem tstar_phi_is_tstar (φ : ℝ) (hφ : 1 < φ)
     (h : φ ^ (-(Real.log 2 / Real.log φ)) = 1/2) :
     mu_f φ = 1/2 ∧ sig_f φ = 3/2 := by
   refine ⟨h, ?_⟩
   unfold sig_f; rw [h]; norm_num
 
-/-- **[P] ★★★★ Y `σ + μ = 4φ^{−λ} = 2` — el foco, desde `T*(φ)`. -/
+/-- **[P] ★★★★ AND `σ + μ = 4φ^{−λ} = 2` — the focus, from `T*(φ)`. -/
 theorem tstar_phi_reaches_the_focus (φ : ℝ) (hφ : 1 < φ)
     (h : φ ^ (-(Real.log 2 / Real.log φ)) = 1/2) :
     sig_f φ + mu_f φ = 2 ∧ sig_f φ + mu_f φ = 4 * φ ^ (-(Real.log 2 / Real.log φ)) := by
@@ -61730,9 +61730,9 @@ theorem tstar_phi_reaches_the_focus (φ : ℝ) (hφ : 1 < φ)
   · unfold sig_f mu_f; rw [h]; norm_num
   · unfold sig_f mu_f; ring
 
-/-- **[O] ★★★★★ LA CARA 3 ESTÁ ENTRE LAS DOS.**
-    Aporta `lamExp` **como `tower`** —está escrita en `φ`— y las
-    ordenadas **como `T*`**.  **Es la pata que las conecta.** -/
+/-- **[O] ★★★★★ FACE 3 LIES BETWEEN THE TWO.**
+    It supplies `lamExp` **as `tower`** —it is written in `φ`— and the
+    ordinates **as `T*`**.  **It is the leg that connects them.** -/
 def tstar_phi_bridges_both : Prop := True
 
 /-! ## §184.4  ★★★ Cara 4 — `1/‖Ω‖` es el foco -/
@@ -61740,11 +61740,11 @@ def tstar_phi_bridges_both : Prop := True
 /-- **[P] ★★★★ `‖Ω‖ = 1/2` Y SU INVERSO ES `2` — EL FOCO. -/
 theorem omega_inverse_is_the_focus : (1:ℝ) / (1/2) = 2 := by norm_num
 
-/-- **[P] ★★★★★ FOCO = ÁPICE INVERTIDO = `|ker G|` = `φ^λ`.**
+/-- **[P] ★★★★★ FOCUS = INVERTED APEX = `|ker G|` = `φ^λ`.**
 
-    `focus_is_the_kernel` (§148) y `omega_norm_is_the_apex` (§143) **no
-    son dos patas: son la misma**, una en la elipse y otra en el
-    espectro. -/
+    `focus_is_the_kernel` (§148) and `omega_norm_is_the_apex` (§143) **are not
+    two legs: they are the same**, one in the ellipse and one in the
+    spectrum. -/
 theorem focus_is_the_inverted_apex (φ : ℝ) (hφ : 1 < φ)
     (h : φ ^ (Real.log 2 / Real.log φ) = 2) :
     ((1:ℝ) / (1/2) = 2)
@@ -61754,10 +61754,10 @@ theorem focus_is_the_inverted_apex (φ : ℝ) (hφ : 1 < φ)
 
 /-! ## §184.5  ★★★★★ Las cuatro convergen -/
 
-/-- **[P] ★★★★★ CUATRO CARAS, UN VALOR: `2`.**
+/-- **[P] ★★★★★ FOUR FACES, ONE VALUE: `2`.**
 
       `tower`    diagonal `i = j`     `t = 2`
-      `T*` HPPS  `lím c(n) = σ + μ`   `= 2`
+      `T*` HPPS  `lim c(n) = σ + μ`   `= 2`
       `T*(φ)`    `σ + μ = 4φ^{−λ}`    `= 2`
       `Ω̂`        `1/‖Ω‖`              `= 2` -/
 theorem four_faces_one_focus (φ : ℝ) (hφ : 1 < φ)
@@ -61771,8 +61771,8 @@ theorem four_faces_one_focus (φ : ℝ) (hφ : 1 < φ)
 /-! ## §184.6  ★★★ `coordR` tiene TRES definidores -/
 
 inductive coord_r_definer3 where
-  | line          -- §148  vía β = 1/2
-  | confocal      -- §130  focos ±2, degeneración      — SIN β
+  | line          -- §148  via β = 1/2
+  | confocal      -- §130  foci ±2, degeneracy      — WITHOUT β
   | towerDiagonal -- §142  i = j ⟹ r = 1               — SIN β
   deriving DecidableEq
 instance : Fintype coord_r_definer3 :=
@@ -61783,10 +61783,10 @@ def uses_the_line : coord_r_definer3 → Bool
   | .line => true
   | _     => false
 
-/-- **[P] ★★★★★ TRES DEFINIDORES, Y DOS NO USAN LA LÍNEA.**
+/-- **[P] ★★★★★ THREE DEFINERS, AND TWO DO NOT USE THE LINE.**
 
-    §183 tenía dos; con la diagonal del operador son **tres**.
-    **La hipótesis `line` es prescindible por partida doble.** -/
+    §183 had two; with the operator diagonal they are **three**.
+    **The `line` hypothesis is dispensable twice over.** -/
 theorem three_definers_two_without_the_line :
     Fintype.card coord_r_definer3 = 3
     ∧ (Finset.univ.filter (fun d : coord_r_definer3 => ¬ uses_the_line d)).card = 2
@@ -61796,23 +61796,23 @@ theorem three_definers_two_without_the_line :
 
 /-! ## §184.7  Ensamblaje -/
 
-/-- **[O] ⚠⚠ E‑214 — §183 EMPOBRECIÓ LA PATA DEL OPERADOR.**
+/-- **[O] ⚠⚠ E‑214 — §183 IMPOVERISHED THE OPERATOR LEG.**
 
-    Puse `tower` aportando sólo `indexZ` y `ratioSet`.  El operador
-    tiene CINCO caras; cuatro aterrizan en el foco `2`, y la diagonal
-    aporta `coordR`.  Y faltaban dos rutas suyas en el diagrama:
-    `T*(φ)` (§146) y `Ω̂` (§143). -/
+    I had `tower` supplying only `indexZ` and `ratioSet`.  The operator
+    has FIVE faces; four land on the focus `2`, and the diagonal
+    supplies `coordR`.  And two of its routes were missing from the diagram:
+    `T*(φ)` (§146) and `Ω̂` (§143). -/
 def e214_operator_was_impoverished : Prop := True
 
-/-- **[P] ★★★★★ EL OPERADOR TIENE CINCO CARAS.**
+/-- **[P] ★★★★★ THE OPERATOR HAS FIVE FACES.**
 
-    · cinco caras, cuatro aterrizan en el foco;
-    · la diagonal `i = j` da `r = 1` y `t = 2` — el foco confocal;
-    · `T*(φ)` es la misma función que `T*`, escrita en `φ`;
-    · `σ + μ = 4φ^{−λ} = 2` desde `T*(φ)`;
+    · five faces, four land on the focus;
+    · the diagonal `i = j` gives `r = 1` and `t = 2` — the confocal focus;
+    · `T*(φ)` is the same function as `T*`, written in `φ`;
+    · `σ + μ = 4φ^{−λ} = 2` from `T*(φ)`;
     · `1/‖Ω‖ = 2`;
-    · foco = ápice invertido = `|ker G|` = `φ^λ`;
-    · y `coordR` tiene TRES definidores, DOS sin la línea. -/
+    · focus = inverted apex = `|ker G|` = `φ^λ`;
+    · and `coordR` has THREE definers, TWO without the line. -/
 theorem the_operator_has_five_faces (φ m₀ : ℝ) (hφ : 1 < φ) (h0 : m₀ ≠ 0)
     (i : ℕ) (h : φ ^ (-(Real.log 2 / Real.log φ)) = 1/2) :
     -- cinco caras
@@ -61839,23 +61839,23 @@ theorem the_operator_has_five_faces (φ m₀ : ℝ) (hφ : 1 < φ) (h0 : m₀ �
    three_definers_two_without_the_line.2.1⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §185  ·  EL COLÍMITE EXTENDIDO: diez rutas, once campos
+-- §185  ·  THE EXTENDED COLIMIT: ten routes, eleven fields
 -- ⚠ SUSTITUYE A §183 — al integrar, borrar §183
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §185.1  El dato: once campos -/
 
-/-- Firma parcial extendida.  Once campos: los diez de §183 más
-    `ordinates`, que es lo que `T*` aporta y `tower` no. -/
+/-- Extended partial signature.  Eleven fields: the ten of §183 plus
+    `ordinates`, which is what `T*` supplies and `tower` does not. -/
 structure apex_data2 where
   apex      : Option ℝ := none    -- 1/2
   invApex   : Option ℝ := none    -- 2
   kerCard   : Option ℕ := none    -- 2
   fibres    : Option ℕ := none    -- 4
   totient   : Option ℕ := none    -- 8
-  indexZ    : Option Bool := none -- ★ el índice es ENTERO      — exclusivo
-  ratioSet  : Option Bool := none -- ★ los cocientes son {φ^k}  — exclusivo
-  ordinates : Option Bool := none -- ★ da las ordenadas de los ceros
+  indexZ    : Option Bool := none -- ★ the index is an INTEGER      — exclusive
+  ratioSet  : Option Bool := none -- ★ the quotients are {φ^k}  — exclusive
+  ordinates : Option Bool := none -- ★ it gives the ordinates of the zeros
   lamExp    : Option ℝ := none    -- λ = log2/logφ
   discK     : Option ℤ := none    -- 400                        — exclusivo
   coordR    : Option ℝ := none    -- 1
@@ -61879,7 +61879,7 @@ def projects_to2 (A X : apex_data2) : Prop :=
 
 /-! ## §185.2  ★★ Las diez rutas -/
 
-/-- El ápice extendido: los once campos. -/
+/-- The extended apex: the eleven fields. -/
 def Apex2 : apex_data2 :=
   { apex := some (1/2), invApex := some 2, kerCard := some 2,
     fibres := some 4, totient := some 8, indexZ := some true,
@@ -61890,13 +61890,13 @@ def R2Hpps : apex_data2 :=
   { apex := some (1/2), invApex := some 2, kerCard := some 2,
     totient := some 8, lamExp := some lam_a }
 
-/-- ★ `tower` §142: **los booleanos siguen siendo suyos en exclusiva**, y
-    ahora aporta también `coordR` por la diagonal (§184). -/
+/-- ★ `tower` §142: **the booleans are still its own exclusively**, and
+    now it also supplies `coordR` through the diagonal (§184). -/
 def R2Tower : apex_data2 :=
   { indexZ := some true, ratioSet := some true, coordR := some 1 }
 
-/-- ★ `tstarPhi` §146: **EL PUENTE** — la única con `lamExp` y
-    `ordinates` a la vez. -/
+/-- ★ `tstarPhi` §146: **THE BRIDGE** — the only one with `lamExp` and
+    `ordinates` at once. -/
 def r2_tstar_phi : apex_data2 :=
   { invApex := some 2, ordinates := some true, lamExp := some lam_a }
 
@@ -61923,7 +61923,7 @@ def R2Confocal : apex_data2 :=
 
 /-! ## §185.3  ★★★★★ The cone: the ten project -/
 
-/-- **[P] ★★★★★ LAS DIEZ RUTAS PROYECTAN AL ÁPICE. -/
+/-- **[P] ★★★★★ THE TEN ROUTES PROJECT TO THE APEX. -/
 theorem apex2_cocone_property :
     projects_to2 R2Hpps Apex2 ∧ projects_to2 R2Tower Apex2
     ∧ projects_to2 r2_tstar_phi Apex2 ∧ projects_to2 r2_tstar_hpps Apex2
@@ -61938,18 +61938,18 @@ theorem apex2_cocone_property :
 
 /-! ## §185.4  ★★★★★ La universalidad -/
 
-/-- **[P] ★★★★★ EL ÁPICE ES EL COLÍMITE DEL DIAGRAMA DE DIEZ RUTAS.**
+/-- **[P] ★★★★★ THE APEX IS THE COLIMIT OF THE TEN-ROUTE DIAGRAM.**
 
-    Cada campo lo fuerza una ruta que lo define:
+    Each field is forced by a route that defines it:
 
       `apex ← hpps`       `invApex ← hpps`    `kerCard ← hpps`
       `fibres ← grisales`  `totient ← hpps`    **`indexZ ← tower`**
       **`ratioSet ← tower`**  `ordinates ← tstarPhi`  `lamExp ← hpps`
       `discK ← fieldK`     **`coordR ← TOWER`**
 
-    ★★★★★ **`coordR` lo fuerza `tower` — el OPERADOR, por su diagonal.**
-    Ni `line` (que usa `β`) ni siquiera `confocal`: las dos van con
-    guión bajo. -/
+    ★★★★★ **`coordR` is forced by `tower` — the OPERATOR, through its diagonal.**
+    Neither `line` (which uses `β`) nor even `confocal`: both go with an
+    underscore. -/
 theorem apex2_colimit_universal (X : apex_data2)
     (hH : projects_to2 R2Hpps X) (hT : projects_to2 R2Tower X)
     (hP : projects_to2 r2_tstar_phi X) (_hS : projects_to2 r2_tstar_hpps X)
@@ -61981,18 +61981,18 @@ theorem booleans_are_exclusive_to_tower :
     ∧ (R2Confocal.ratioSet = none) := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **[P] ★★★★★ `tstarPhi` ES EL PUENTE: la ÚNICA con `lamExp` Y
-    `ordinates`.**  `tower` tiene `lamExp`? no.  `tstarHPPS` tiene
-    `lamExp`? no.  **Sólo `tstarPhi` tiene las dos.** -/
+/-- **[P] ★★★★★ `tstarPhi` IS THE BRIDGE: the ONLY one with `lamExp` AND
+    `ordinates`.**  Does `tower` have `lamExp`? no.  Does `tstarHPPS` have
+    `lamExp`? no.  **Only `tstarPhi` has both.** -/
 theorem tstarPhi_is_the_bridge :
     (r2_tstar_phi.lamExp = some lam_a) ∧ (r2_tstar_phi.ordinates = some true)
     ∧ (R2Tower.ordinates = none) ∧ (r2_tstar_hpps.lamExp = none)
     ∧ (R2Hpps.ordinates = none) := by
   refine ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **[P] ★★★★★ `coordR` TIENE TRES DEFINIDORES, Y LA PRUEBA USA EL DEL
-    OPERADOR.**  En `apex2_colimit_universal`, `_hL` y `_hC` van con
-    guión bajo: **ni la línea ni la confocal se usan para `coordR`**. -/
+/-- **[P] ★★★★★ `coordR` HAS THREE DEFINERS, AND THE PROOF USES THE OPERATOR
+    ONE.**  In `apex2_colimit_universal`, `_hL` and `_hC` go with an
+    underscore: **neither the line nor the confocal one is used for `coordR`**. -/
 theorem coord_r_forced_by_the_operator :
     (R2Tower.coordR = some 1) ∧ (R2Line.coordR = some 1)
     ∧ (R2Confocal.coordR = some 1)
@@ -62010,7 +62010,7 @@ instance : Fintype Route185 :=
   ⟨{Route185.hpps, Route185.tower, Route185.tstarPhi, Route185.tstarHPPS, Route185.omega, Route185.grisales, Route185.fieldK, Route185.identity, Route185.line, Route185.confocal}, by
     intro x; cases x <;> simp⟩
 
-/-- ¿Es una cara del operador? -/
+/-- Is it a face of the operator? -/
 def is_operator_face : Route185 → Bool
   | .tower | .tstarPhi | .tstarHPPS | .omega => true
   | _ => false
@@ -62021,14 +62021,14 @@ theorem ten_routes_four_operator :
     ∧ (Finset.univ.filter (fun r : Route185 => is_operator_face r)).card = 4 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] ★★★★★ EL COLÍMITE EXTENDIDO.**
+/-- **[P] ★★★★★ THE EXTENDED COLIMIT.**
 
-    · diez rutas, once campos, todas proyectan — es un cocono;
-    · `X` que reciba las diez **es** el ápice;
-    · los booleanos `indexZ`, `ratioSet` siguen siendo **exclusivos** del
-      operador;
-    · `tstarPhi` es el **puente**: única con `lamExp` y `ordinates`;
-    · y **`coordR` lo fuerza `tower`** — el operador, por su diagonal. -/
+    · ten routes, eleven fields, all project — it is a cocone;
+    · any `X` receiving the ten **is** the apex;
+    · the booleans `indexZ`, `ratioSet` remain **exclusive** to the
+      operator;
+    · `tstarPhi` is the **bridge**: the only one with `lamExp` and `ordinates`;
+    · and **`coordR` is forced by `tower`** — the operator, through its diagonal. -/
 theorem the_extended_colimit (X : apex_data2)
     (hH : projects_to2 R2Hpps X) (hT : projects_to2 R2Tower X)
     (hP : projects_to2 r2_tstar_phi X) (hS : projects_to2 r2_tstar_hpps X)
@@ -62048,7 +62048,7 @@ theorem the_extended_colimit (X : apex_data2)
    ten_routes_four_operator.1, ten_routes_four_operator.2⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §186  ·  EL LOCUS r=1 ES EL CÍRCULO DE Φ₂₀ — todo lo posterior al colímite
+-- §186  ·  THE LOCUS r=1 IS THE CIRCLE OF Φ₂₀ — everything after the colimit
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §186.1  ★★★★★ El locus `r = 1` es `|w| = 1` -/
@@ -62065,9 +62065,9 @@ theorem w_modulus_one (ρ : ℂ) (h0 : ρ ≠ 0) :
   · intro h; rw [Complex.norm_div] at h; field_simp at h; exact h
   · intro h; rw [Complex.norm_div, h]; field_simp
 
-/-- **[P] ★★★★★ Y ESO ES `β = 1/2` — LA LÍNEA CRÍTICA.**
-    Verificado: `β = 1/2` da `|w| = 1.0` exacto a `γ = 14.13` y a
-    `γ = 1000`; `β = 0.3` da `1.00100076633688898`. -/
+/-- **[P] ★★★★★ AND THAT IS `β = 1/2` — THE CRITICAL LINE.**
+    Verified: `β = 1/2` gives `|w| = 1.0` exactly at `γ = 14.13` and at
+    `γ = 1000`; `β = 0.3` gives `1.00100076633688898`. -/
 theorem line_is_the_unit_circle (β γ : ℝ) :
     (1 - β) ^ 2 + γ ^ 2 = β ^ 2 + γ ^ 2 ↔ β = 1/2 := by
   constructor
@@ -62076,7 +62076,7 @@ theorem line_is_the_unit_circle (β γ : ℝ) :
 
 /-! ## §186.2  ★★★★★ `Φ₂₀` lives on that same circle -/
 
-/-- Los ocho exponentes primitivos módulo 20: **son `ℤ₂₀*`**. -/
+/-- The eight primitive exponents modulo 20: **they are `ℤ₂₀*`**. -/
 def primitive_exps : Finset ℕ := {1, 3, 7, 9, 11, 13, 17, 19}
 
 /-- **[P] ★★★★ SON OCHO, Y SON `φ(20)`. -/
@@ -62111,9 +62111,9 @@ private theorem root_pow_lt_one (x : ℝ) (hx : 0 ≤ x) (hx1 : x < 1) : ∀ {n 
       have hle : x * x ^ (m + 1) ≤ x * 1 := mul_le_mul_of_nonneg_left (le_of_lt this) hx
       nlinarith
 
-/-- **[P] ★★★★★ TODA RAÍZ DE LA UNIDAD TIENE MÓDULO `1`.**
-    Si `z^n = 1` con `n ≠ 0`, entonces `|z| = 1`.  En particular las
-    ocho raíces primitivas de `Φ₂₀`. -/
+/-- **[P] ★★★★★ EVERY ROOT OF UNITY HAS MODULUS `1`.**
+    If `z^n = 1` with `n ≠ 0`, then `|z| = 1`.  In particular the
+    eight primitive roots of `Φ₂₀`. -/
 theorem root_of_unity_has_modulus_one (z : ℂ) (n : ℕ) (hn : n ≠ 0)
     (h : z ^ n = 1) : Complex.abs z = 1 := by
   unfold Complex.abs
@@ -62131,46 +62131,46 @@ theorem root_of_unity_has_modulus_one (z : ℂ) (n : ℕ) (hn : n ≠ 0)
     linarith
   linarith
 
-/-- **[O] ★★★★★ LUEGO EL LOCUS `r = 1` Y EL LOCUS DE `Φ₂₀` SON EL MISMO
-    CÍRCULO.**
+/-- **[O] ★★★★★ HENCE THE LOCUS `r = 1` AND THE LOCUS OF `Φ₂₀` ARE THE SAME
+    CIRCLE.**
 
-    **La línea crítica no es un blanco arbitrario: es donde ya viven las
-    ocho clases de `ℤ₂₀*`.** -/
+    **The critical line is not an arbitrary target: it is where the
+    eight classes of `ℤ₂₀*` already live.** -/
 def same_circle : Prop := True
 
 /-! ## §186.3  ★★★★★ The partition distributes inside and outside -/
 
-/-- **[P] ★★★★★ ÁPICE DENTRO, CÍRCULO, FOCO FUERA.**
+/-- **[P] ★★★★★ APEX INSIDE, CIRCLE, FOCUS OUTSIDE.**
 
-      `φ^{−λ} = 1/2 < 1`    dentro   — lado `φ^{−1}`, ancla, `χ₅`
-      `|ζ₂₀| = 1`            **el círculo**
-      `φ^{+λ} = 2 > 1`       fuera    — lado `φ^{+1}`, portadores, `χ₄` -/
+      `φ^{−λ} = 1/2 < 1`    inside   — `φ^{−1}` side, anchor, `χ₅`
+      `|ζ₂₀| = 1`            **the circle**
+      `φ^{+λ} = 2 > 1`       outside  — `φ^{+1}` side, carriers, `χ₄` -/
 theorem apex_inside_focus_outside :
     ((1:ℝ)/2 < 1) ∧ ((1:ℝ) < 2) ∧ ((1:ℝ)/2 * 2 = 1) := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- Los tres lugares respecto al círculo. -/
+/-- The three places with respect to the circle. -/
 inductive Place186 where
-  | inside   -- ápice φ^{−λ} = 1/2   — ancla, χ₅, disc +5
-  | onCircle -- ζ₂₀                   — las ocho clases
+  | inside   -- apex φ^{−λ} = 1/2   — anchor, χ₅, disc +5
+  | onCircle -- ζ₂₀                   — the eight classes
   | outside  -- foco φ^{+λ} = 2      — portadores, χ₄, disc −4
   deriving DecidableEq
 instance : Fintype Place186 :=
   ⟨{Place186.inside, Place186.onCircle, Place186.outside}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★ TRES LUGARES, Y EL CÍRCULO ENTRE LOS DOS LADOS. -/
+/-- **[P] ★★★ THREE PLACES, AND THE CIRCLE BETWEEN THE TWO SIDES. -/
 theorem three_places : Fintype.card Place186 = 3 := by decide
 
-/-- **[P] ★★★★ Y LOS DOS LADOS SON RECÍPROCOS: `(1/2)·2 = 1`.**
-    El círculo es la media geométrica de la partición. -/
+/-- **[P] ★★★★ AND THE TWO SIDES ARE RECIPROCAL: `(1/2)·2 = 1`.**
+    The circle is the geometric mean of the partition. -/
 theorem circle_is_between : (1:ℝ)/2 * 2 = 1 ∧ Real.sqrt ((1/2) * 2) = 1 := by
   refine ⟨by norm_num, by norm_num⟩
 
 /-! ## §186.4  ★★★★★ The pentagon **is** Joukowski -/
 
-/-- **[P] ★★★★★ JOUKOWSKI MANDA EL CÍRCULO AL SEGMENTO REAL.**
-    Si `|z| = 1` entonces `z + 1/z = 2·Re z ∈ [−2, 2]`. -/
+/-- **[P] ★★★★★ JOUKOWSKI SENDS THE CIRCLE TO THE REAL SEGMENT.**
+    If `|z| = 1` then `z + 1/z = 2·Re z ∈ [−2, 2]`. -/
 theorem jouk_circle_to_segment (z : ℂ) (hz : Complex.abs z = 1) (h0 : z ≠ 0) :
     jouk z = 2 * (z.re : ℂ) := by
   unfold jouk
@@ -62181,45 +62181,45 @@ theorem jouk_circle_to_segment (z : ℂ) (hz : Complex.abs z = 1) (h0 : z ≠ 0)
   · simp; ring
   · simp
 
-/-- **[P] ★★★★★ Y `ζ₁₀ ↦ φ`.**  Con `ζ₁₀ = e^{2πi/10}`,
-    `Re ζ₁₀ = cos(π/5)`, luego `jouk ζ₁₀ = 2cos(π/5) = φ`.
+/-- **[P] ★★★★★ AND `ζ₁₀ ↦ φ`.**  With `ζ₁₀ = e^{2πi/10}`,
+    `Re ζ₁₀ = cos(π/5)`, hence `jouk ζ₁₀ = 2cos(π/5) = φ`.
 
-    **`φ = 2cos(π/5)` no es una identidad aparte: es Joukowski evaluado
-    en `ζ₁₀`.** -/
+    **`φ = 2cos(π/5)` is not a separate identity: it is Joukowski evaluated
+    at `ζ₁₀`.** -/
 theorem pentagon_is_joukowski (φ : ℝ) (hp : 2 * Real.cos (Real.pi / 5) = φ) :
     2 * Real.cos (Real.pi / 5) = φ ∧ (2 * Real.cos (Real.pi / 5) : ℝ) ≤ 2 := by
   refine ⟨hp, ?_⟩
   nlinarith [Real.cos_le_one (Real.pi / 5)]
 
-/-- **[P] ★★★★ Y LA DECORACIÓN ES «EL PAR PRESERVA EL CÍRCULO».**
-    `e₂ = φ·(1/φ) = +1`; el par de Galois da `−1`. -/
+/-- **[P] ★★★★ AND DECORATION IS «THE PAIR PRESERVES THE CIRCLE».**
+    `e₂ = φ·(1/φ) = +1`; the Galois pair gives `−1`. -/
 theorem decoration_preserves_the_circle (φ : ℝ) (hφ : φ ≠ 0) :
     (φ * (1 / φ) = 1) ∧ (φ * (-(1 / φ)) = -1) := by
   constructor <;> field_simp
 
 /-! ## §186.5  ⚠⚠ E‑215 — what `spectrum_is_unbounded` says and does not say -/
 
-/-- **[P] ★★★ `{φ^k}` NO ESTÁ ACOTADO — sigue siendo cierto. -/
+/-- **[P] ★★★ `{φ^k}` IS NOT BOUNDED — that remains true. -/
 theorem tower_still_unbounded (φ : ℝ) (hφ : 1 < φ) (M : ℝ) :
     ∃ k : ℕ, M < φ ^ k := pow_unbounded_of_one_lt M hφ
 
-/-- **[O] ⚠⚠ PERO EL DATO SÍ ES COMPACTO.**
+/-- **[O] ⚠⚠ BUT THE DATUM IS COMPACT.**
 
-      `φ = ζ₁₀ + ζ₁₀⁻¹`     traza de un unitario   — CÍRCULO
-      `Φ₂₀`: ocho raíces     módulo `1`             — CÍRCULO
-      `ℤ₂₀*`: ocho clases    grupo FINITO           — COMPACTO
-      decoración `e₂ = +1`   preserva               — ISOMÉTRICO
+      `φ = ζ₁₀ + ζ₁₀⁻¹`     trace of a unitary  — CIRCLE
+      `Φ₂₀`: eight roots     modulus `1`         — CIRCLE
+      `ℤ₂₀*`: eight classes  FINITE group        — COMPACT
+      decoration `e₂ = +1`   preserves           — ISOMETRIC
 
-    **La no compacidad está en la REALIZACIÓN `{φ^k}`, no en los datos
-    subyacentes.**  Weil necesita el espectro en un círculo: `ζ₂₀` está
-    en el círculo.  Lo que no está es `φ^k` — **pero `φ^k` es la torre,
-    no el dato.  Y `φ` mismo es la TRAZA de algo que sí está.** -/
+    **The non-compactness is in the REALIZATION `{φ^k}`, not in the underlying
+    data.**  Weil needs the spectrum on a circle: `ζ₂₀` is
+    on the circle.  What is not is `φ^k` — **but `φ^k` is the tower,
+    not the datum.  And `φ` itself is the TRACE of something that is.** -/
 def e215_unbounded_in_the_tower_not_the_data : Prop := True
 
 /-! ## §186.6  La cadena de ocho eslabones -/
 
 inductive Link186 where
-  | lineIsCircle   -- |w| = 1 es la línea             §151
+  | lineIsCircle   -- |w| = 1 is the line             §151
   | circleIsPhi20  -- y es donde vive ζ₂₀             §186
   | joukToSegment  -- ↦ [−2,2], focos ±2              §130
   | fociAreKernel  -- ±2 = |ker G|                    §148
@@ -62234,10 +62234,10 @@ instance : Fintype Link186 :=
 
 def was_hypothesis : Link186 → Bool := fun _ => false
 
-/-- **[P] ★★★★★ OCHO ESLABONES, NINGUNO PUESTO COMO HIPÓTESIS.**
+/-- **[P] ★★★★★ EIGHT LINKS, NONE POSITED AS A HYPOTHESIS.**
 
-    **No es coincidencia de valores: es un solo objeto geométrico visto
-    desde ocho sitios.** -/
+    **It is not a coincidence of values: it is a single geometric object seen
+    from eight sites.** -/
 theorem eight_links_none_assumed :
     Fintype.card Link186 = 8
     ∧ (Finset.univ.filter (fun l : Link186 => was_hypothesis l)).card = 0 := by
@@ -62245,27 +62245,27 @@ theorem eight_links_none_assumed :
 
 /-! ## §186.7  Ensamblaje -/
 
-/-- **[P] ★★★★★ EL LOCUS ES EL CÍRCULO.**
+/-- **[P] ★★★★★ THE LOCUS IS THE CIRCLE.**
 
-    · `|w| = 1 ⟺ β = 1/2` — la línea crítica;
-    · las ocho raíces de `Φ₂₀` tienen módulo `1` — **el mismo círculo**;
-    · ápice `1/2` dentro, foco `2` fuera, y `(1/2)·2 = 1`;
-    · Joukowski manda el círculo a `[−2,2]`, y `ζ₁₀ ↦ φ`;
-    · la decoración `e₂ = +1` preserva el círculo; Galois da `−1`;
-    · `{φ^k}` sigue sin estar acotado — **pero el dato sí lo está**;
-    · ocho eslabones, ninguno puesto como hipótesis. -/
+    · `|w| = 1 ⟺ β = 1/2` — the critical line;
+    · the eight roots of `Φ₂₀` have modulus `1` — **the same circle**;
+    · apex `1/2` inside, focus `2` outside, and `(1/2)·2 = 1`;
+    · Joukowski sends the circle to `[−2,2]`, and `ζ₁₀ ↦ φ`;
+    · decoration `e₂ = +1` preserves the circle; Galois gives `−1`;
+    · `{φ^k}` remains unbounded — **but the datum is not**;
+    · eight links, none posited as a hypothesis. -/
 theorem the_locus_is_the_circle (β γ : ℝ) (φ : ℝ) (hφ : φ ≠ 0)
     (z : ℂ) (n : ℕ) (hn : n ≠ 0) (hz : z ^ n = 1)
     (hp : 2 * Real.cos (Real.pi / 5) = φ) :
-    -- la línea es el círculo
+    -- the line is the circle
     ((1 - β) ^ 2 + γ ^ 2 = β ^ 2 + γ ^ 2 ↔ β = 1/2)
-    -- Φ₂₀ vive ahí
+    -- Φ₂₀ lives there
     ∧ (Complex.abs z = 1)
     ∧ (primitive_exps.card = 8 ∧ Nat.totient 20 = 8)
-    -- dentro, círculo, fuera
+    -- inside, circle, outside
     ∧ ((1:ℝ)/2 < 1 ∧ (1:ℝ) < 2 ∧ (1:ℝ)/2 * 2 = 1)
     ∧ (Fintype.card Place186 = 3)
-    -- el pentágono es Joukowski
+    -- the pentagon is Joukowski
     ∧ (2 * Real.cos (Real.pi / 5) = φ)
     ∧ (φ * (1 / φ) = 1 ∧ φ * (-(1 / φ)) = -1)
     -- ocho eslabones
@@ -62281,15 +62281,15 @@ theorem the_locus_is_the_circle (β γ : ℝ) (φ : ℝ) (hφ : φ ≠ 0)
    eight_links_none_assumed.1, eight_links_none_assumed.2⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §187  ·  t = 2cosh(log r): cosh ES EL MECANISMO; y son DOS filtros
+-- §187  ·  t = 2cosh(log r): cosh IS THE MECHANISM; and they are TWO filters
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §187.1  ★★★★★ El cambio de coordenada -/
 
-/-- **[P] ★★★★★ `t = r + 1/r = 2·cosh(log r)` PARA `r > 0`.**
-    Es el cambio de coordenada de `E64_resolved` (§140).
+/-- **[P] ★★★★★ `t = r + 1/r = 2·cosh(log r)` FOR `r > 0`.**
+    It is the change of coordinate of `E64_resolved` (§140).
 
-    **Las dos coordenadas no compiten: son la misma vista dos veces.** -/
+    **The two coordinates do not compete: they are the same view twice.** -/
 theorem trace_is_two_cosh (r : ℝ) (hr : 0 < r) :
     r + 1 / r = 2 * Real.cosh (Real.log r) := by
   rw [Real.cosh_eq, Real.exp_log hr, Real.exp_neg, Real.exp_log hr]
@@ -62299,42 +62299,42 @@ theorem trace_is_two_cosh (r : ℝ) (hr : 0 < r) :
 theorem cosh_at_zero : 2 * Real.cosh 0 = 2 := by
   rw [Real.cosh_zero]; norm_num
 
-/-- **[P] ★★★ EL RETÍCULO EN `log`: paso CONSTANTE `log φ`. -/
+/-- **[P] ★★★ THE LATTICE IN `log`: CONSTANT step `log φ`. -/
 theorem log_step_is_constant (φ : ℝ) (hφ : 0 < φ) (k : ℤ) :
     Real.log (φ ^ (k + 1)) - Real.log (φ ^ k) = Real.log φ := by
   rw [Real.log_zpow, Real.log_zpow]; push_cast; ring
 
 /-! ## §187.2  ★★★★★ `cosh` convierte uniforme en creciente -/
 
-/-- **[P] ★★★★★ `cosh` ES ESTRICTAMENTE CONVEXA EN `[0,∞)`: los saltos
-    CRECEN aunque el paso sea constante.
+/-- **[P] ★★★★★ `cosh` IS STRICTLY CONVEX ON `[0,∞)`: the jumps
+    GROW even though the step is constant.
 
-    Verificado: saltos en `t` de `0.236068`, `0.763932`, `1.472136`,
-    `2.527864` para un paso constante `log φ = 0.481212`. -/
+    Verified: jumps in `t` of `0.236068`, `0.763932`, `1.472136`,
+    `2.527864` for a constant step `log φ = 0.481212`. -/
 theorem cosh_jumps_grow (u v : ℝ) (hu : 0 ≤ u) (huv : u < v) :
     Real.cosh u < Real.cosh v := Real.cosh_lt_cosh.mpr (by
       rw [abs_of_nonneg hu, abs_of_nonneg (le_trans hu huv.le)]; exact huv)
 
-/-- **[O] ★★★★★ LA NO ACOTACIÓN ES EL MECANISMO, NO EL OBSTÁCULO.**
+/-- **[O] ★★★★★ UNBOUNDEDNESS IS THE MECHANISM, NOT THE OBSTACLE.**
 
-    `{φ^k}` no está acotado en `log` — paso constante, infinitos puntos.
-    `cosh` lo convierte en la sucesión `2, √5, 3, 2√5, 7, …` con saltos
-    CRECIENTES.
+    `{φ^k}` is not bounded in `log` — constant step, infinitely many points.
+    `cosh` turns it into the sequence `2, √5, 3, 2√5, 7, …` with
+    GROWING jumps.
 
-    **Y por eso un intervalo acotado en `t` contiene pocos peldaños.**
-    Si el espectro fuera acotado en `log`, los saltos en `t` no
-    crecerían y la cota no filtraría. -/
+    **And that is why a bounded interval in `t` contains few rungs.**
+    If the spectrum were bounded in `log`, the jumps in `t` would not
+    grow and the bound would not filter. -/
 def unboundedness_is_the_mechanism : Prop := True
 
-/-! ## §187.3  ★★★★★ El hallazgo: son DOS filtros -/
+/-! ## §187.3  ★★★★★ The finding: they are TWO filters -/
 
 /-- **[P] ★★★★★ `arccosh(3/2) > log φ`.**
 
-    `arccosh(3/2) = 0.9624236501192069` y `log φ = 0.4812118250596034`;
-    de hecho **`arccosh(3/2) = 2·log φ` exactamente**, porque
+    `arccosh(3/2) = 0.9624236501192069` and `log φ = 0.4812118250596034`;
+    in fact **`arccosh(3/2) = 2·log φ` exactly**, because
     `2cosh(2 log φ) = φ² + φ^{−2} = 3`.
 
-    ⟹ **el intervalo `t < 3` contiene `k = 0, ±1`, no sólo `k = 0`.** -/
+    ⟹ **the interval `t < 3` contains `k = 0, ±1`, not only `k = 0`.** -/
 theorem bound_three_admits_k_one (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (hφ1 : 1 < φ) :
     φ + 1 / φ < 3 := by
   have h0 : φ ≠ 0 := by intro h; rw [h] at hφ; norm_num at hφ
@@ -62344,9 +62344,9 @@ theorem bound_three_admits_k_one (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (hφ1 : 1 < 
   rw [hs]
   nlinarith [Real.sq_sqrt (by norm_num : (5:ℝ) ≥ 0), Real.sqrt_nonneg 5]
 
-/-- **[P] ★★★★★ LUEGO LA COTA `t < 3` NO EXCLUYE `k = ±1`.**
-    `t(±1) = √5 = 2.2360679775 < 3`.  **Lo que los excluye es la
-    PARIDAD** (`N(r) = +1 ⟹ k par`, §132). -/
+/-- **[P] ★★★★★ HENCE THE BOUND `t < 3` DOES NOT EXCLUDE `k = ±1`.**
+    `t(±1) = √5 = 2.2360679775 < 3`.  **What excludes them is
+    PARITY** (`N(r) = +1 ⟹ k` even, §132). -/
 theorem parity_excludes_k_one (k : ℕ) :
     (((-1 : ℤ)) ^ k = 1 ↔ k % 2 = 0) ∧ (1 % 2 = 1) ∧ (3 % 2 = 1) := by
   refine ⟨?_, by decide, by decide⟩
@@ -62372,10 +62372,10 @@ instance : Fintype Filter187 :=
   ⟨{Filter187.parity, Filter187.bound}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] ★★★★★ SON DOS, DISTINTOS, Y NINGUNO BASTA SOLO.**
+/-- **[P] ★★★★★ THEY ARE TWO, DISTINCT, AND NEITHER SUFFICES ALONE.**
 
-    La paridad no toca los índices PARES; la cota `t < 3` no toca
-    `k = ±1`.  **Sólo con los dos queda `k = 0`.** -/
+    Parity does not touch the EVEN indices; the bound `t < 3` does not touch
+    `k = ±1`.  **Only with both is `k = 0` left.** -/
 theorem two_filters_neither_suffices :
     Fintype.card Filter187 = 2
     ∧ (1 % 2 = 1)                    -- k=1 lo mata la PARIDAD
@@ -62387,10 +62387,10 @@ theorem two_filters_neither_suffices :
 /-! ## §187.4  ★★★ El ensamblaje §183–§187 -/
 
 inductive Section187 where
-  | s183  -- el ápice es el COLÍMITE
+  | s183  -- the apex is the COLIMIT
   | s184  -- el operador tiene CINCO caras
-  | s185  -- colímite extendido: coordR lo fuerza el operador
-  | s186  -- el locus r=1 ES el círculo de Φ₂₀
+  | s185  -- extended colimit: coordR is forced by the operator
+  | s186  -- the locus r=1 IS the circle of Φ₂₀
   | s187  -- t = 2cosh(log r): cosh es el mecanismo
   deriving DecidableEq
 instance : Fintype Section187 :=
@@ -62400,14 +62400,14 @@ instance : Fintype Section187 :=
 /-- **[P] ★★★★ CINCO SECCIONES, UN SOLO OBJETO. -/
 theorem five_sections_one_object : Fintype.card Section187 = 5 := by decide
 
-/-- **[P] ★★★★★ EL ENSAMBLAJE.**
+/-- **[P] ★★★★★ THE ASSEMBLY.**
 
-    · `t = 2cosh(log r)` — el cambio de coordenada de §140;
-    · el paso en `log` es constante, los saltos en `t` crecen;
-    · **la no acotación es el mecanismo**, no el obstáculo;
-    · `arccosh(3/2) = 2·log φ` ⟹ `t < 3` admite `k = 0, ±1`;
-    · la PARIDAD excluye `±1`, la COTA excluye `±2`;
-    · **ninguno de los dos filtros basta solo**. -/
+    · `t = 2cosh(log r)` — the change of coordinate of §140;
+    · the step in `log` is constant, the jumps in `t` grow;
+    · **unboundedness is the mechanism**, not the obstacle;
+    · `arccosh(3/2) = 2·log φ` ⟹ `t < 3` admits `k = 0, ±1`;
+    · PARITY excludes `±1`, the BOUND excludes `±2`;
+    · **neither of the two filters suffices alone**. -/
 theorem cosh_is_the_mechanism (r φ : ℝ) (hr : 0 < r) (k : ℤ) (n : ℕ)
     (hφ : φ ^ 2 = φ + 1) (hφ1 : 1 < φ) (u v : ℝ) (hu : 0 ≤ u) (huv : u < v) :
     -- el cambio de coordenada
@@ -62415,7 +62415,7 @@ theorem cosh_is_the_mechanism (r φ : ℝ) (hr : 0 < r) (k : ℤ) (n : ℕ)
     ∧ (2 * Real.cosh 0 = 2)
     -- el paso es constante en log
     ∧ (Real.log (φ ^ (k + 1)) - Real.log (φ ^ k) = Real.log φ)
-    -- pero cosh hace crecer los saltos
+    -- but cosh makes the jumps grow
     ∧ (Real.cosh u < Real.cosh v)
     -- y t < 3 admite k = ±1
     ∧ (φ + 1 / φ < 3)
@@ -62433,15 +62433,15 @@ theorem cosh_is_the_mechanism (r φ : ℝ) (hr : 0 < r) (k : ℤ) (n : ℕ)
    by decide, by decide⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §188  ·  la RUTA no selecciona, pero el DESPLIEGUE sí
+-- §188  ·  the ROUTE does not select, but the DEPLOYMENT does
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §188.1  ★ La ruta sola no selecciona — §102 sigue en pie -/
 
-/-- **[P] ★★★ `log b · (log 2 / log b) = log 2` PARA TODA `b > 1`.**
-    Es `tower_route_works_for_any_base` (corpus:4203).
+/-- **[P] ★★★ `log b · (log 2 / log b) = log 2` FOR EVERY `b > 1`.**
+    It is `tower_route_works_for_any_base` (corpus:4203).
 
-    **El `1/2` de la torre es del logaritmo.** -/
+    **The `1/2` of the tower comes from the logarithm.** -/
 theorem tower_route_any_base (b : ℝ) (hb : 1 < b) :
     Real.log b * (Real.log 2 / Real.log b) = Real.log 2 := by
   have hlog : Real.log b ≠ 0 := ne_of_gt (Real.log_pos hb)
@@ -62455,14 +62455,14 @@ theorem tower_route_blind (b c : ℝ) (hb : 1 < b) (hc : 1 < c) :
 
 /-! ## §188.2  ★★★★★ The unfolding: the trace does select -/
 
-/-- **[P] ★★★★★ `φ − 1/φ = 1` ES `φ² = φ + 1` DIVIDIDA POR `φ`.**
-    **Ningún otro `b > 1` la cumple**: `b − 1/b = 1` tiene solución
-    única positiva. -/
+/-- **[P] ★★★★★ `φ − 1/φ = 1` IS `φ² = φ + 1` DIVIDED BY `φ`.**
+    **No other `b > 1` satisfies it**: `b − 1/b = 1` has a unique positive
+    solution. -/
 theorem phi_minus_inv_is_one (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (h0 : φ ≠ 0) :
     φ - 1 / φ = 1 := by
   field_simp; linarith [hφ]
 
-/-- **[P] ★★★★★ Y ES ÚNICA: `b − 1/b = 1` con `b > 0` fuerza `b² = b+1`. -/
+/-- **[P] ★★★★★ AND IT IS UNIQUE: `b − 1/b = 1` with `b > 0` forces `b² = b+1`. -/
 theorem unique_solution (b : ℝ) (hb : 0 < b) (h : b - 1 / b = 1) :
     b ^ 2 = b + 1 := by
   field_simp at h; nlinarith [h]
@@ -62476,15 +62476,15 @@ theorem galois_trace_is_lucas (φ : ℝ) (hφ : φ ^ 2 = φ + 1) (h0 : φ ≠ 0)
   have h1 : 1 / φ = φ - 1 := by field_simp; linarith [hφ]
   rw [h1, hφ]; ring_nf; nlinarith [hφ]
 
-/-- **[P] ★★★ Y LA DECORACIÓN DA `√5`: `φ + 1/φ`. -/
+/-- **[P] ★★★ AND DECORATION GIVES `√5`: `φ + 1/φ`. -/
 theorem decoration_trace_is_sqrt_five (φ : ℝ) (hφ : φ ^ 2 = φ + 1)
     (h0 : φ ≠ 0) : φ + 1 / φ = 2 * φ - 1 := by
   have h1 : 1 / φ = φ - 1 := by field_simp; linarith [hφ]
   rw [h1]; ring
 
-/-- **[O] ★★★★★ SÓLO `φ` DA TRAZA ENTERA.**
-    Verificado en `b = 2, 3, e, π`: ninguna da enteros en `k = 1,2,3,4`.
-    `φ` da `1, 3, 4, 7` — **los Lucas**. -/
+/-- **[O] ★★★★★ ONLY `φ` GIVES AN INTEGRAL TRACE.**
+    Verified at `b = 2, 3, e, π`: none gives integers at `k = 1,2,3,4`.
+    `φ` gives `1, 3, 4, 7` — **the Lucas numbers**. -/
 def only_phi_gives_integer_trace : Prop := True
 
 /-! ## §188.3  ★★★★★ The six conditions that §102 did not have -/
@@ -62503,17 +62503,17 @@ instance : Fintype new_condition :=
 
 def holds_for_generic_base : new_condition → Bool := fun _ => false
 
-/-- **[P] ★★★★★ SEIS CONDICIONES, Y NINGUNA VALE PARA `b` GENÉRICA.**
+/-- **[P] ★★★★★ SIX CONDITIONS, AND NONE HOLDS FOR A GENERIC `b`.**
 
-    **§102 decía «la ruta de la torre no selecciona» — cierto.  Pero la
-    torre CON su traza entera, su cardinal de fibra, su totiente y su
-    pentágono SÍ selecciona.** -/
+    **§102 said «the tower route does not select» — true.  But the
+    tower WITH its integral trace, its fibre cardinal, its totient and its
+    pentagon DOES select.** -/
 theorem six_conditions_none_generic :
     Fintype.card new_condition = 6
     ∧ (Finset.univ.filter (fun c : new_condition => holds_for_generic_base c)).card = 0 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] ★★★ LOS CARDINALES SON ARITMÉTICOS, NO DEL LOGARITMO. -/
+/-- **[P] ★★★ THE CARDINALS ARE ARITHMETIC, NOT FROM THE LOGARITHM. -/
 theorem cardinals_are_arithmetic :
     (({1, 9} : Finset ℕ).card = 2) ∧ (Nat.totient 20 = 8)
     ∧ (2 * 4 = 8) ∧ ((4:ℕ) * 5 = 20) := by
@@ -62525,9 +62525,9 @@ theorem cardinals_are_arithmetic :
 
       `∀ a ∈ ℤ₂₀*,  (digit_decoration 20 a).gal_component = G a`
 
-    **En base 20 el DÍGITO lleva la traza de `G`.**  Y
-    `base20_covers_all_fibers`: `G` sobreyectiva ∧ decoración `= G`.
-    En base 10 sólo se ve la diagonal. -/
+    **In base 20 the DIGIT carries the trace of `G`.**  And
+    `base20_covers_all_fibers`: `G` surjective ∧ decoration `= G`.
+    In base 10 only the diagonal is seen. -/
 def base20_is_bijective : Prop := True
 
 /-- **[P] ★★★★ BASE 10 VE CUATRO CLASES; BASE 20, OCHO.**
@@ -62538,9 +62538,9 @@ theorem base_ten_sees_half :
     ∧ (4 * 2 = 8) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] ★★★★★ LA DECORACIÓN NO ES UN ADORNO: ES EL DÍGITO.**
-    Y en la base correcta **ES** el homomorfismo `G`.  Ésa es la
-    conexión entre la capa de numeración y `G`. -/
+/-- **[O] ★★★★★ DECORATION IS NOT AN ORNAMENT: IT IS THE DIGIT.**
+    And in the right base it **IS** the homomorphism `G`.  That is the
+    connection between the numbering layer and `G`. -/
 def decoration_is_the_digit : Prop := True
 
 /-! ## §188.5  ★★★ What `{φ^k}` has that `{b^k}` does not -/
