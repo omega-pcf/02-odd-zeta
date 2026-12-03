@@ -6,7 +6,7 @@
       "Odd Zeta Values from Pentagonal F₁-Descent" (v2)
 
   It contains the whole Lean development the paper cites, and at the end the paper
-  itself as a namespace tree (`Paper.P<part>.S<section>_<title>`) in which every
+  itself as a namespace tree (`Paper.P<part>.S<section>`) in which every
   declaration cited in the text is an `alias` of a declaration of this file.  If the
   file compiles, every Lean name in the paper is kernel-checked.
 
@@ -74140,10 +74140,10 @@ section PaperInOrderLayer
   F1Paper/Layer.lean — the paper, in the paper's order.
 
   Every declaration the paper cites, aliased under a namespace tree that mirrors
-  the paper: Paper.P<section>.S<subsection>_<title>.  Proofs are not restated: each alias
+  the paper: Paper.P<section>.S<subsection>.  Proofs are not restated: each alias
   points at the kernel-checked declaration of the corpus (or of the new
-  files of this version).  Generated from F1_pentagonal_descent_skeleton.tex by
-  gen_layer.py; regenerate after editing the paper.
+  files of this version).  Kept in the paper's order by hand; update the aliases
+  whenever the paper's text changes.
 -/
 
 
@@ -74153,7 +74153,7 @@ set_option linter.all false
 
 -- ════════ Section 1: Introduction ════════
 
-namespace Paper.P1.S01_Objective
+namespace Paper.P1.S01
 /-! ## §1 Objective -/
 -- F1_compilado_sin_axiomas.lean
 alias positive_spectral_half := _root_.F1PCFUnified.positive_spectral_half
@@ -74163,35 +74163,35 @@ alias G_hom := _root_.F1PCFUnified.G_hom
 alias G_surj := _root_.F1PCFUnified.G_surj
 -- F1_compilado_sin_axiomas.lean
 alias G_kernel := _root_.F1PCFUnified.G_kernel
-end Paper.P1.S01_Objective
+end Paper.P1.S01
 
-namespace Paper.P1.S02_Context
+namespace Paper.P1.S02
 /-! ## §2 Context -/
-end Paper.P1.S02_Context
+end Paper.P1.S02
 
-namespace Paper.P1.S03_Organisation
+namespace Paper.P1.S03
 /-! ## §3 Organisation -/
-end Paper.P1.S03_Organisation
+end Paper.P1.S03
 
-namespace Paper.P1.S04_Protocol
+namespace Paper.P1.S04
 /-! ## §4 Protocol -/
-end Paper.P1.S04_Protocol
+end Paper.P1.S04
 
 -- ════════ Section 2: Background what is and where it comes from ════════
 
-namespace Paper.P2.S05_The_circularity_problem_and_Hi
+namespace Paper.P2.S05
 /-! ## §5 The circularity problem and Hilbert--P\'olya -/
 /-! ### Why the zeros cannot be referred to -/
-end Paper.P2.S05_The_circularity_problem_and_Hi
+end Paper.P2.S05
 
-namespace Paper.P2.S06_Weil_s_letter_and_the_Rosetta_
+namespace Paper.P2.S06
 /-! ## §6 Weil's letter and the Rosetta stone -/
 /-! ### The letter of 1940 and the three columns -/
 /-! ### RH for curves over finite fields -/
 /-! ### The Weil template -/
-end Paper.P2.S06_Weil_s_letter_and_the_Rosetta_
+end Paper.P2.S06
 
-namespace Paper.P2.S07_The_programme
+namespace Paper.P2.S07
 /-! ## §7 The $\Fone$ programme -/
 /-! ### Tits and the limit $q\to1$ -/
 /-! ### The obstruction the programme addresses -/
@@ -74210,9 +74210,9 @@ condition -/
 /-! ### Connes--Consani's distributional extension -/
 /-! ### Other approaches and the position of this paper -/
 /-! ### Surveys of $\Fone$-geometries -/
-end Paper.P2.S07_The_programme
+end Paper.P2.S07
 
-namespace Paper.P2.S08_Manin_s_two_programmes
+namespace Paper.P2.S08
 /-! ## §8 Manin's two programmes -/
 /-! ### \emph{Numbers as Functions -/
 /-! ### Real multiplication and noncommutative tori -/
@@ -74268,11 +74268,11 @@ alias ψ_fixes_int := _root_.F1Lawvere.ψ_fixes_int
 alias zeta_two_over_pi_third_sq := _root_.F1PCFUnified.zeta_two_over_pi_third_sq
 -- [remark rmk:F1n] F1Paper/New.lean
 alias triad_isometry := _root_.F1PaperNew.triad_isometry
-end Paper.P2.S08_Manin_s_two_programmes
+end Paper.P2.S08
 
 -- ════════ Section 3: Methods ════════
 
-namespace Paper.P3.S09_The_choice_cyclotomic_instead_
+namespace Paper.P3.S09
 /-! ## §9 The choice: cyclotomic instead of $p$-adic -/
 /-! ### $\golden$ inscribed in the pentagon -/
 -- [remark rmk:F1n] PCF_unificado.lean
@@ -74317,9 +74317,9 @@ alias branches_are_the_unit_groups := _root_.branches_are_the_unit_groups
 -- [proposition prop:unit-ranks] PCF_sesion_M12_unificado.lean
 alias dirichlet_ranks_arithmetic := _root_.dirichlet_ranks_arithmetic
 /-! ### Why this route is finitely formalizable -/
-end Paper.P3.S09_The_choice_cyclotomic_instead_
+end Paper.P3.S09
 
-namespace Paper.P3.S10_The_ring_and_its_arithmetic
+namespace Paper.P3.S10
 /-! ## §10 The ring $\Zphi$ and its arithmetic -/
 /-! ### Definition, domain, endomorphisms -/
 -- [proposition prop:unit-ranks] F1_pendientes.lean
@@ -74396,9 +74396,9 @@ alias φ_nested_ref := _root_.F1PCFUnified.φ_nested_ref
 alias golden_fixed_point_unique := _root_.F1PCFUnified.golden_fixed_point_unique
 -- [lemma thm:norm-Omega-half] F1_compilado_sin_axiomas.lean
 alias norm_Omega_is_half := _root_.F1PCFUnified.norm_Omega_is_half
-end Paper.P3.S10_The_ring_and_its_arithmetic
+end Paper.P3.S10
 
-namespace Paper.P3.S11_The_monoid_on_the_golden_tower
+namespace Paper.P3.S11
 /-! ## §11 The $\Lambda$-monoid on the golden tower -/
 -- [theorem thm:lambda-monoid] F1_compilado_sin_axiomas.lean
 alias F1_monoidal_descent_data := _root_.F1PCFUnified.F1_monoidal_descent_data
@@ -74472,9 +74472,9 @@ alias component_one_denominator := _root_.F1PCFUnified.component_one_denominator
 -- [remark rmk:why-monoidal] F1_pendientes.lean
 alias frobenius_congruence := _root_.F1Pendientes.frobenius_congruence
 /-! ### Cyclotomic descent and pentagonal descent -/
-end Paper.P3.S11_The_monoid_on_the_golden_tower
+end Paper.P3.S11
 
-namespace Paper.P3.S12_The_Artin_structure_on_away_fr
+namespace Paper.P3.S12
 /-! ## §12 The Artin $\Lambda$-structure on $\Zphi$ away from $5$ -/
 /-! ### Conjugation and the Artin Frobenius -/
 -- [definition def:artin-frob] F1_pendientes.lean
@@ -74561,9 +74561,9 @@ alias six_is_the_least_over_the_colour_order := _root_.PCFGranularity.six_is_the
 alias counterexample_order_four := _root_.PCFGranularity.counterexample_order_four
 -- [proposition prop:polar] PCF_granularity_UNIFIED_with_mathlib_verified.lean
 alias det_plus_one_breaks_the_dichotomy := _root_.PCFGranularity.det_plus_one_breaks_the_dichotomy
-end Paper.P3.S12_The_Artin_structure_on_away_fr
+end Paper.P3.S12
 
-namespace Paper.P3.S13_The_Fibonacci_character
+namespace Paper.P3.S13
 /-! ## §13 The Fibonacci character -/
 -- [theorem thm:s1] S1_chi5_fib.lean
 alias chi5_fib_all_primes := _root_.S1Closure.chi5_fib_all_primes
@@ -74591,9 +74591,9 @@ alias ramified_factor_trivial := _root_.F1PCFUnified.ramified_factor_trivial
 alias fib_convolution := _root_.F1PCFUnified.fib_convolution
 -- [proposition prop:two-periods] PCF_unificado.lean
 alias disc_survives_the_norm_sign := _root_.F1PCFUnified.disc_survives_the_norm_sign
-end Paper.P3.S13_The_Fibonacci_character
+end Paper.P3.S13
 
-namespace Paper.P3.S14_The_Golden_Prime_classificatio
+namespace Paper.P3.S14
 /-! ## §14 The Golden Prime classification -/
 /-! ### The homomorphism and its fibres -/
 -- [proposition prop:G] F1_compilado_sin_axiomas.lean
@@ -74655,9 +74655,9 @@ alias units_pow_iff := _root_.F1PaperNew.units_pow_iff
 alias phi_residue_symbol := _root_.F1PaperNew.phi_residue_symbol
 alias phi_fifth_power_instances := _root_.F1PaperNew.phi_fifth_power_instances
 alias phi_residue_not_class_function := _root_.F1PaperNew.phi_residue_not_class_function
-end Paper.P3.S14_The_Golden_Prime_classificatio
+end Paper.P3.S14
 
-namespace Paper.P3.S15_From_the_character_to_the_Eule
+namespace Paper.P3.S15
 /-! ## §15 From the character to the Euler factors -/
 /-! ### Splitting types and local factors -/
 -- [proposition prop:class-angular] F1_cw_equivalents.lean
@@ -74678,9 +74678,9 @@ alias euler_factor_split := _root_.F1FrobeniusEigen.euler_factor_split
 alias euler_factor_inert := _root_.F1FrobeniusEigen.euler_factor_inert
 -- [theorem thm:frob-eigen] F1_frobenius_eigenvalue.lean
 alias trace_minus_one_is_chi5 := _root_.F1FrobeniusEigen.trace_minus_one_is_chi5
-end Paper.P3.S15_From_the_character_to_the_Eule
+end Paper.P3.S15
 
-namespace Paper.P3.S16_The_Euler_product_as_a_categor
+namespace Paper.P3.S16
 /-! ## §16 The Euler product as a categorical colimit -/
 /-! ### Preliminaries -/
 -- [lemma lem:diagonal-contraction] F1_compilado_sin_axiomas.lean
@@ -74717,9 +74717,9 @@ alias four_fibres_are_sign_pairs := _root_.F1v2.four_fibres_are_sign_pairs
 /-! ### The fundamental formula and the regulator $R_K = \log\golden$ -/
 -- [theorem thm:L1] PCF_sesion_completa.lean
 alias anchor_is_a_crossed_identity := _root_.F1PCFUnified.anchor_is_a_crossed_identity
-end Paper.P3.S16_The_Euler_product_as_a_categor
+end Paper.P3.S16
 
-namespace Paper.P3.S17_The_factorisation_and_the_odd_
+namespace Paper.P3.S17
 /-! ## §17 The factorisation and the odd zeta values -/
 /-! ### The factorisation -/
 -- [remark rmk:regulator] F1_cw_equivalents.lean
@@ -74765,9 +74765,9 @@ alias local_factor_identity := _root_.F1PCFUnified.local_factor_identity
 -- [corollary thm:pentagon-odd] F1_compilado_sin_axiomas.lean
 alias chi5_structural_eq_analytic := _root_.F1PCFUnified.chi5_structural_eq_analytic
 /-! ### What the chain proves, and over what -/
-end Paper.P3.S17_The_factorisation_and_the_odd_
+end Paper.P3.S17
 
-namespace Paper.P3.S18_The_counting_function_from_Sou
+namespace Paper.P3.S18
 /-! ## §18 The counting function: from Soul\'e to Connes--Consani -/
 /-! ### Why $\zeta_{\mathbb{Q -/
 -- [proposition prop:not-soule] F1_v2_formalizations.lean
@@ -74803,9 +74803,9 @@ alias class_number_one_K := _root_.F1CW.class_number_one_K
 alias functionalEquation_chi5_discharged := _root_.F1PCFUnified.functionalEquation_chi5_discharged
 -- [remark rmk:remains-analytic] F1_compilado_sin_axiomas.lean
 alias hecke_chi5_derived := _root_.F1PCFUnified.hecke_chi5_derived
-end Paper.P3.S18_The_counting_function_from_Sou
+end Paper.P3.S18
 
-namespace Paper.P3.S19_The_Mersenne_bridge
+namespace Paper.P3.S19
 /-! ## §19 The Mersenne bridge -/
 -- [proposition prop:mersenne-bridge] F1_compilado_sin_axiomas.lean
 alias mersenne_bridge := _root_.F1PCFUnified.mersenne_bridge
@@ -74847,9 +74847,9 @@ alias mersenne_frobenius_three_lattices := _root_.F1PaperPadic.mersenne_frobeniu
 alias mersenne_mod_four := _root_.F1PCFUnified.mersenne_mod_four
 -- [proposition prop:mersenne-exponent] PCF_unificado.lean
 alias mersenne_concentration_general := _root_.F1PCFUnified.mersenne_concentration_general
-end Paper.P3.S19_The_Mersenne_bridge
+end Paper.P3.S19
 
-namespace Paper.P3.S20_The_values_in_base_from_the_an
+namespace Paper.P3.S20
 /-! ## §20 The values in base $\golden$, from the anchor -/
 -- [theorem thm:base-phi] F1_v2_formalizations.lean
 alias zeta_values_in_base_phi := _root_.F1v2.zeta_values_in_base_phi
@@ -74883,9 +74883,9 @@ alias even_zeta_bernoulli := _root_.F1CW.even_zeta_bernoulli
 alias norm_cosine_phi := _root_.F1CW.norm_cosine_phi
 -- [remark rmk:base-phi] PCF_sesion_M12_unificado.lean
 alias denominators_are_conductor_and_ternary := _root_.denominators_are_conductor_and_ternary
-end Paper.P3.S20_The_values_in_base_from_the_an
+end Paper.P3.S20
 
-namespace Paper.P3.S21_The_thread_from
+namespace Paper.P3.S21
 /-! ## §21 The thread from $\golden$ -/
 /-! ### Stage 0. The axiom: $\golden$ -/
 -- [remark rmk:base-phi] F1_compilado_sin_axiomas.lean
@@ -74978,9 +74978,9 @@ alias everything_descends_but_the_verdict := _root_.everything_descends_but_the_
 alias MonomialHalfP := _root_.MonomialHalfP
 -- [remark rmk:left-to-close] PCF_sesion_M12_unificado.lean
 alias monomial_is_in_image_of_realiseP := _root_.monomial_is_in_image_of_realiseP
-end Paper.P3.S21_The_thread_from
+end Paper.P3.S21
 
-namespace Paper.P3.S22_The_operator_of_Stage_5
+namespace Paper.P3.S22
 /-! ## §22 The operator of Stage 5 -/
 /-! ### The operator $\OmH$ and its exact spectrum -/
 -- [proposition prop:omega-spectrum] PCF_unificado.lean
@@ -75157,9 +75157,9 @@ alias covariance := _root_.F1PrimonSpace.covariance
 alias twist_is_frobenius := _root_.F1PrimonSpace.twist_is_frobenius
 -- [proposition prop:primon-space] F1_primon_space.lean
 alias twisted_trace := _root_.F1PrimonSpace.twisted_trace
-end Paper.P3.S22_The_operator_of_Stage_5
+end Paper.P3.S22
 
-namespace Paper.P3.S23_The_structure_used_in_Stages_6
+namespace Paper.P3.S23
 /-! ## §23 The structure used in Stages 6 and 7 -/
 /-! ### Setting -/
 -- [remark rmk:space-gives] F1_compilado_sin_axiomas.lean
@@ -75546,11 +75546,11 @@ alias BridgeIsCToP := _root_.BridgeIsCToP
 alias bridge_components := _root_.F1PCFUnified.bridge_components
 -- [proposition prop:bridge-links] F1_compilado_sin_axiomas.lean
 alias bridge_assembled := _root_.F1PCFUnified.bridge_assembled
-end Paper.P3.S23_The_structure_used_in_Stages_6
+end Paper.P3.S23
 
 -- ════════ Section 4: Results ════════
 
-namespace Paper.P4.S24_What_is_proved_about_the_zero_
+namespace Paper.P4.S24
 /-! ## §24 What is proved about the zero set -/
 /-! ### Three regimes -/
 -- [proposition prop:three-regimes] PCF_sesion_completa.lean
@@ -75612,9 +75612,9 @@ alias doubled_ordinate_reflects := _root_.F1PCFUnified.doubled_ordinate_reflects
 alias separations_are_complementary := _root_.F1PCFUnified.separations_are_complementary
 -- [proposition prop:envelope-edge] PCF_sesion_completa.lean
 alias deviation_bounded := _root_.F1PCFUnified.deviation_bounded
-end Paper.P4.S24_What_is_proved_about_the_zero_
+end Paper.P4.S24
 
-namespace Paper.P4.S25_The_Weil_analogy_over
+namespace Paper.P4.S25
 /-! ## §25 The Weil analogy over $\Z$ -/
 /-! ### The Weil analogy, and where it stops -/
 -- [proposition prop:envelope-edge] F1_compilado_sin_axiomas.lean
@@ -75653,9 +75653,9 @@ alias split_is_the_degenerate_orbits := _root_.F1PCFUnified.split_is_the_degener
 alias inert_is_the_free_orbit := _root_.F1PCFUnified.inert_is_the_free_orbit
 -- [proposition prop:split-inert-orbits] PCF_sesion_completa.lean
 alias chi5_trivial_on_squares := _root_.F1PCFUnified.chi5_trivial_on_squares
-end Paper.P4.S25_The_Weil_analogy_over
+end Paper.P4.S25
 
-namespace Paper.P4.S26_The_Weil_route_positivity_in_w
+namespace Paper.P4.S26
 /-! ## §26 The Weil route: positivity in windows -/
 -- [proposition prop:split-inert-orbits] PCF_unificado.lean
 alias the_available_mechanisms_are_of_order_two := _root_.F1PCFUnified.the_available_mechanisms_are_of_order_two
@@ -75683,9 +75683,9 @@ alias potential_integral_bound := _root_.F1v2.potential_integral_bound
 alias absorption := _root_.F1v2.absorption
 -- [theorem thm:first-window] PCF_sesion_2026_08_18_unificado.lean
 alias digamma_half_is_negative := _root_.F1PCFUnified.digamma_half_is_negative
-end Paper.P4.S26_The_Weil_route_positivity_in_w
+end Paper.P4.S26
 
-namespace Paper.P4.S27_The_verdict_that_remains
+namespace Paper.P4.S27
 /-! ## §27 The verdict that remains -/
 /-! ### The core, and its equivalent forms -/
 -- [remark] PCF_unificado.lean
@@ -76024,11 +76024,11 @@ alias OrbitDetectsOffLine := _root_.F1PaperTorus.OrbitDetectsOffLine
 -- [theorem thm:weil-closure] F1Paper/FluctuationTorus.lean
 alias dominant_plus_tail_unbounded := _root_.F1PaperTorus.dominant_plus_tail_unbounded
 /-! ### Scope: from $L(s,\chiv)$ to $\zeta(s)$ -/
-end Paper.P4.S27_The_verdict_that_remains
+end Paper.P4.S27
 
 -- ════════ Section 5: Discussion ════════
 
-namespace Paper.P5.S28_What_has_been_demonstrated
+namespace Paper.P5.S28
 /-! ## §28 What has been demonstrated -/
 /-! ### What the paper achieves, and how it leads to the closure -/
 /-! ### Relation to the $\Fone$ programme -/
@@ -76038,13 +76038,13 @@ namespace Paper.P5.S28_What_has_been_demonstrated
 /-! ### Position within the $\mathbb{F -/
 /-! ### The non-toric character of pentagonal $\mathbb{F -/
 /-! ### Formalization: Lean versus the $p$-adic route -/
-end Paper.P5.S28_What_has_been_demonstrated
+end Paper.P5.S28
 
-namespace Paper.P5.S29_Connection_with_CR_the_unit_an
+namespace Paper.P5.S29
 /-! ## §29 Connection with CR: the unit and the module -/
-end Paper.P5.S29_Connection_with_CR_the_unit_an
+end Paper.P5.S29
 
-namespace Paper.P5.S30_Connection_with_the_Primitive_
+namespace Paper.P5.S30
 /-! ## §30 Connection with the Primitive Structure -/
 /-! ### What the Primitive Structure declared, and what is settled here -/
 -- [theorem thm:weil-closure] F1_compilado_sin_axiomas.lean
@@ -76061,9 +76061,9 @@ alias four_fibres_four_characters := _root_.F1PCFUnified.four_fibres_four_charac
 alias carriers_have_order_four := _root_.carriers_have_order_four
 -- [theorem thm:weil-closure] F1_spectra_anchor_G_standalone.lean
 alias Z20star_pi2_fiber_is_mod5 := _root_.F1SpectraAnchorG.Z20star_pi2_fiber_is_mod5
-end Paper.P5.S30_Connection_with_the_Primitive_
+end Paper.P5.S30
 
-namespace Paper.P5.S31_Connection_with_the_Crystallin
+namespace Paper.P5.S31
 /-! ## §31 Connection with the Crystalline Worldsheet -/
 /-! ### The problem: holography without an operator -/
 /-! ### The bridge: a ring inside a torus -/
@@ -76193,13 +76193,13 @@ alias minkowski_bound_lt_two := _root_.F1CW.minkowski_bound_lt_two
 alias class_number_one_K := _root_.F1CW.class_number_one_K
 /-! ### Degrees of freedom: the three faces -/
 /-! ### What the Crystalline Worldsheet defers to this paper, and scope -/
-end Paper.P5.S31_Connection_with_the_Crystallin
+end Paper.P5.S31
 
-namespace Paper.P5.S32_Limitations_and_future_work
+namespace Paper.P5.S32
 /-! ## §32 Limitations and future work -/
 /-! ### Limitations -/
 /-! ### Future work -/
-end Paper.P5.S32_Limitations_and_future_work
+end Paper.P5.S32
 
 -- ════════ Section 6: Conclusions ════════
 end PaperInOrderLayer
