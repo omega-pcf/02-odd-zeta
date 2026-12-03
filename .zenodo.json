@@ -113,12 +113,12 @@
     "Giansiracusa, Jeffrey; Giansiracusa, Noah (2016). Equations of tropical varieties. Duke Mathematical Journal. 165(18), 3379–3433. https://doi.org/10.1215/00127094-3645544",
     "GIMPS (2026). The Great Internet Mersenne Prime Search: list of known Mersenne prime exponents. https://www.mersenne.org/primes/",
     "Gonek, Steven M.; Hughes, Christopher P.; Keating, Jonathan P. (2007). A hybrid Euler–Hadamard product for the Riemann zeta function. Duke Mathematical Journal. 136(3), 507–549. https://doi.org/10.1215/s0012-7094-07-13634-2",
-    "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (2026). One object instead of a choice of vacuum to put the observer in de Sitter space. Zenodo.",
+    "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (2026). One object instead of a choice of vacuum to put the observer in de Sitter space. Zenodo. https://doi.org/10.5281/zenodo.24635463",
     "González García, Jorge Armando (2026). ?`Cómo representar un agujero de gusano? Presentación de un programa de investigación sobre modelos de juguete en gravedad cuántica desde una perspectiva de tendencia realista crítica.",
     "González García, Jorge Armando (2026). Representación y representado en la física teórica. Planteamiento de un programa de investigación sobre el problema de la unificación.",
     "González García, Jorge Armando (2026). The transform matched to the golden mapping torus: μ₆-Fourier, and the classical decomposition as its trivial character. Zenodo.",
     "González García, Jorge Armando; González García, Víctor Manuel; Dressler Pérez, Itzel Marion; García Ordóñez, Luz María (2026). Odd Zeta Values from Pentagonal 𝔽₁-Descent. Zenodo. https://doi.org/10.5281/zenodo.19492791",
-    "González García, Jorge Armando; González García, Víctor Manuel; Dressler Pérez, Itzel Marion; García Ordóñez, Luz María (2026). Simultaneous Identities of the Golden Ratio and Euler's Identity, Formally Verified in Lean 4 over the Known Mersenne Prime Exponents. Zenodo. https://doi.org/10.5281/zenodo.21731878",
+    "González García, Jorge Armando; González García, Víctor Manuel; Dressler Pérez, Itzel Marion; García Ordóñez, Luz María (2026). Simultaneous Identities of the Golden Ratio and Euler's Identity, Formally Verified in Lean 4 over the Known Mersenne Prime Exponents. Zenodo. https://doi.org/10.5281/zenodo.21681394",
     "González García, Jorge Armando; González García, Víctor Manuel; Dressler Pérez, Itzel Marion; García Ordóñez, Luz María; Moreno, M. (2026). The Hilbert–Pólya Operator and the Primitive Structure of the Complex Plane: Between 𝔽₁, String Theory, and Ancient Geometry. Zenodo. https://doi.org/10.5281/zenodo.17619486",
     "González García, Jorge Armando; González García, Víctor Manuel; García Ordóñez, Luz María; Dressler Pérez, Itzel Marion (2026). The Crystalline Worldsheet: A String Theoretical Framework Based on 𝔽₁, for the de Sitter Observer Problem. Zenodo. https://doi.org/10.5281/zenodo.21343602",
     "Grisales Herrera, Javier (2024). Simetría Áurea Prima. https://repository.ut.edu.co/entities/publication/8f90e22e-d00a-4341-ac57-651b89ae0f01",
@@ -244,7 +244,7 @@
       "resource_type": "publication-article"
     },
     {
-      "identifier": "10.5281/zenodo.21731878",
+      "identifier": "10.5281/zenodo.21681394",
       "relation": "cites",
       "resource_type": "publication-article"
     },
@@ -695,6 +695,11 @@
     },
     {
       "identifier": "10.4310/atmp.2021.v25.n3.a2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.24635463",
       "relation": "cites",
       "resource_type": "publication-article"
     },

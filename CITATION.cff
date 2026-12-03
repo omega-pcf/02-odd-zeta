@@ -94,10 +94,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: "Concept DOI; v1.4.10 (17 April 2026) appeared as <i>Odd Zeta Values from
-      the PCF Torus: φ and π as Arithmetic-Geometric Sources</i>,
-      10.5281/zenodo.19636252. The present paper is its successor version. Code:
-      github.com/omega-pcf/02-odd-zeta. Preprint, version 2.0.2"
+    notes: Preprint, version 2.0.2
     publisher:
       name: Preprint, Zenodo
     type: article
@@ -119,7 +116,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Concept DOI (all versions); cited in its version 1.0.4
+    notes: Preprint
     publisher:
       name: Preprint, Zenodo
     type: article
@@ -132,15 +129,16 @@ references:
         given-names: Itzel Marion
       - family-names: García Ordóñez
         given-names: Luz María
-    doi: 10.5281/zenodo.21731878
+    doi: 10.5281/zenodo.21681394
     identifiers:
       - type: doi
-        value: 10.5281/zenodo.21731878
+        value: 10.5281/zenodo.21681394
     title: Simultaneous Identities of the Golden Ratio and Euler's Identity,
       Formally Verified in Lean 4 over the Known Mersenne Prime Exponents
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
+    notes: Preprint
     publisher:
       name: Preprint, Zenodo
     type: article
@@ -2436,11 +2434,16 @@ references:
         given-names: I. M.
       - family-names: García Ordóñez
         given-names: L. M.
+    doi: 10.5281/zenodo.24635463
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.24635463
     title: One object instead of a choice of vacuum to put the observer in de Sitter
       space
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
+    notes: Preprint
     publisher:
       name: Preprint
     type: article
