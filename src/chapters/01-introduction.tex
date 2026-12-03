@@ -100,7 +100,7 @@ distribution, nor the zeros, nor the Euler product is an input.  \emph{PCF} stan
 Precedent--Current--Forthcoming, the three consecutive terms that the Fibonacci recurrence binds
 (\cref{ssec:tripartite}).
 
-\leavevmode\witness{P}\ marks a statement proved in Lean~4~\cite{demoura21} with Mathlib~\cite{mathlib20};
+\leavevmode\witness{P}\ marks a certificate of derivation: a Lean~4 declaration~\cite{demoura21}, built on Mathlib~\cite{mathlib20}, checked by the kernel of its module against the hypotheses it declares.
 \witness{N}\ marks a statement verified numerically, with the test named in the mark.  The protocol
 they follow is \cref{ssec:protocol}.
 
@@ -198,8 +198,8 @@ three is involved.
 
 The proof of the Primitive Structure that $\mathrm{Re}(\rho)=1/2$ is a squeeze (Theorem~10
 of~\cite{gonzalez25hp}): two independent bounds, both derived from the arithmetic of $\Ztwenty$ and of
-$G$ (Definition~5 of~\cite{gonzalez25hp}), force equality at~$1/2$, and the squeeze itself is verified
-in Lean~4.  The first bound, Premise~A (Proposition~3 of~\cite{gonzalez25hp}), is
+$G$ (Definition~5 of~\cite{gonzalez25hp}), force equality at~$1/2$, and the squeeze itself is formalised
+in Lean~4, its declarations checked by the modules' kernels.  The first bound, Premise~A (Proposition~3 of~\cite{gonzalez25hp}), is
 $\mathrm{Re}(\rho)\le\mu_3=1/2$.  It is the hypothesis \texttt{bridge\_axiom} of \cref{sec:objective}, and in
 that paper it remains an axiom (the field \texttt{bounded\_by\_mu} of the structure \texttt{TernaryLZero},
 Definition~7 of~\cite{gonzalez25hp}).  The second bound, Premise~B, is $1-\mathrm{Re}(\rho)\le\mu_3$: once

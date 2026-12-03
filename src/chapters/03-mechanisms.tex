@@ -133,7 +133,7 @@ taken as classical in the limit, the product formula of
 \cref{prop:clock-cyclotomic}, which is classical, and the
 archimedean estimates of \cref{prop:clock-cyclotomic}(iii),(vi)
 and \cref{prop:index-ngon}(i)--(ii), elementary real
-inequalities proved in Lean ---, which is why it is formalised in Lean~4 with
+inequalities that carry certificates of derivation ---, which is why it is formalised in Lean~4 with
 Mathlib as it stands, and why the evidence marks of \cref{ssec:protocol} can be assigned
 statement by statement.
 
@@ -423,8 +423,8 @@ which is also the common modulus $|\lambda_k|=|2|_2$ of the triad.
 \end{proposition}
 \witness[norm\_Omega\_is\_half, F1PCFUnified.Omega\_eigenvalues]{P}
 The remaining three names are those of the companion work:
-normP\_eq\_tan, normF\_eq\_cos,
-Omega\_eigenvalues~\cite{gonzalez26cw}.
+\code{normP\_eq\_tan}, \code{normF\_eq\_cos},
+\code{Omega\_eigenvalues}~\cite{gonzalez26cw}.
 
 \begin{proof}
 $\norm{C}=|\lambda_0|/R=1$.  $\norm{F}=\tfrac12|\zeta_3-1|=\sin(\pi/3)=\tfrac{\sqrt3}2$.  The apothem is
@@ -794,7 +794,7 @@ statement about the ring $\Zphi$ reduced modulo $p$, and it is proved there
 monoid alone.  The monoidal lift is not additive (\cref{rmk:monoid-not-ring};
 \witness[add\_destroyed, F1CW.psi\_not\_additive]{P}): the
 additive half of Borger's datum is the Artin $\Lambda$-structure of \cref{sec:lambda-ring},
-which lives inside each level.  The collected statement for the monoid is proved in Lean (\witness[F1\_monoidal\_descent\_data]{P}), with the three standard axioms only.
+which lives inside each level.  The collected statement for the monoid carries a certificate of derivation (\witness[F1\_monoidal\_descent\_data]{P}), with the three standard axioms only.
 \end{remark}
 
 \begin{remark}[Why both halves are needed]\label{rmk:why-monoidal}
@@ -955,7 +955,7 @@ makes the condition at $5$ vacuous, and \cref{thm:frobenius-congruence} gives th
 structure on $\Rloc$.
 \end{corollary}
 
-The congruence at each $p\ne5$ is proved in Lean~4 (\witness[frobenius\_unique.frob\_congruence]{P}, \cref{thm:frobenius-congruence}); the
+The congruence at each $p\ne5$ carries a certificate of derivation (\witness[frobenius\_unique.frob\_congruence]{P}, \cref{thm:frobenius-congruence}); the
 localisation itself is not formalised and remains open.
 \begin{proof}
 The nilpotent argument of \cref{thm:obstruction-five} applies to $\Z[\golden,\golden^{-1},\tfrac12]$,
@@ -972,7 +972,6 @@ according to the roots of $x^2-x-1$ modulo $p$.  It carries no $\Lambda$-structu
 extends to $\Rloc$, on which the condition at $5$ is empty.
 \end{theorem}
 \witness[frobenius\_unique.lambda\_structure\_away\_from\_five, frobenius\_unique.frob\_commute, frobenius\_unique.frobenius\_exists\_unique, no\_frobenius\_lift\_at\_five]{P}
-the localisation remains open.
 \begin{proof}
 $\Zphi$ is torsion-free, and for a torsion-free ring a $\Lambda_{\Z,E}$-structure is a family of commuting
 ring endomorphisms, one for each $p\in E$, each congruent to the $p$-th power modulo $p$
@@ -1180,7 +1179,7 @@ lift decides $\varepsilon(p)$, which is read in the coordinates $F_p$, $F_{p-1}$
 The Fibonacci sequence modulo $5$ has period $20$, the conductor of \cref{sec:choice}.
 \end{proposition}
 \witness[pisano\_five\_is\_twenty]{P}
-the period is classical~\cite{wall60}.
+\emph{The period is classical}~\cite{wall60}.
 \begin{proof}
 Modulo $5$ the sequence is $0,1,1,2,3,0,3,3,1,4,0,4,4,3,2,0,2,2,4,1,0,1$: the pair $(0,1)$ first
 returns at index $20$.
@@ -1487,7 +1486,7 @@ on the primes listed; (i)--(ii) for every prime,
 over the
 primes $7\le p<6000$, (i)--(ii) hold in every case, (iv) holds at every prime, and of the primes that meet the
 condition of (iv) $185$ split and $197$ inert, $42$ and $52$ of them have $e_p$ prime to $3$
-(\testref{test\_retro119\_counts\_of\_primes\_meeting\_the\_condition\_match\_the\_manuscript}); the first two, $47$ inert and $139$ split, are proved in Lean
+(\testref{test\_retro119\_counts\_of\_primes\_meeting\_the\_condition\_match\_the\_manuscript}); the first two, $47$ inert and $139$ split, carry certificates of derivation
 (\witness[all\_in\_lean.witness\_47, all\_in\_lean.witness\_139]{P})
 \begin{proof}[Proof of \textup{(iv)}]
 $e_p\mid N_p$.  If $3\mid e_p$ then $3\mid N_p$, which is $3\mid p-1$ for $p$ split and $3\mid p+1$ for $p$ inert.
@@ -1807,7 +1806,7 @@ For $0<t\le\mu_3=\tfrac12$ the inequality $t\le t^2$ fails.
 
 \begin{proof}
 $t\le t^2$ with $t>0$ gives $1\le t$, against $t\le\tfrac12$.  (The same argument
-gives $t^2<t$ on all of $(0,1)$, proved in Lean (\witness[F1v2.sq\_lt\_self\_on\_unit\_interval]{P}).)
+gives $t^2<t$ on all of $(0,1)$, which carries a certificate of derivation (\witness[F1v2.sq\_lt\_self\_on\_unit\_interval]{P}).)
 \end{proof}
 
 \begin{definition}[Normed monoidal category; contractive morphism]\label{def:normed-monoidal}
@@ -1968,7 +1967,7 @@ $\mathbb{Q}\hookrightarrow K$.  For each $K$ let $\chi_K$ be its quadratic chara
 
 The three quadratic fields of the conductor have discriminants $-4$, $5$ and $-20$: the
 two imaginary ones are negative and the real one positive, and their product is
-$400=20^2$, the square of the conductor, which is proved in Lean (\witness[three\_subfield\_discs, disc\_K\_is\_conductor\_squared]{P}) for the arithmetic of the classical values.
+$400=20^2$, the square of the conductor, which carries a certificate of derivation (\witness[three\_subfield\_discs, disc\_K\_is\_conductor\_squared]{P}) for the arithmetic of the classical values.
 
 \begin{theorem}[Dedekind factorisation as natural isomorphism]
 \label{thm:dedekind-natural}
@@ -2012,7 +2011,7 @@ with the split, inert and ramified shapes:
 
 \witness[all\_in\_lean.dedekind\_factorisation\_any, all\_in\_lean.f\_ded\_shapes]{P}
 that these local factors are those of $\Q(i)$ and $\Q(\sqrt{-5})$ is the
-splitting law of those fields, and the classes on which each character is $+1$ are proved in Lean
+splitting law of those fields, and the classes on which each character is $+1$ carry certificates of derivation
 (\witness[three\_quadratic\_subfields]{P}); the morphisms of $\mathbf{DirSer}$ are unique
 (\witness[all\_in\_lean.dirser\_morphism\_unique]{P}).
 
@@ -2031,8 +2030,8 @@ $1\cdot L(\cdot,\chi_K)$, which are equal.
 The identity
 $\zeta(s) = \zeta_{\mathbb{Q}(\sqrt{5})}(s)/L(s,\chi_5)$ is the
 $K = \mathbb{Q}(\sqrt{5})$ component of a natural isomorphism~$\eta$
-defined on all of $\mathbf{QuadExt}_{20}$.  What is proved in Lean is the local
-statement: for each of the four characters the local factor of $\zeta_K$ is the
+defined on all of $\mathbf{QuadExt}_{20}$.  The local statement carries a certificate of derivation:
+for each of the four characters the local factor of $\zeta_K$ is the
 product of those of $\zeta$ and $L$, uniformly in the character value $0,\pm1$.
 \end{corollary}
 \witness[F1v2.factorisation\_natural, F1v2.local\_dedekind\_uniform, F1v2.four\_fibres\_are\_sign\_pairs]{P}
@@ -2210,7 +2209,7 @@ $\log\golden$ is transcendental --- were it algebraic and nonzero, $\golden=e^{\
 would be transcendental by Lindemann's theorem~\cite{lindemann1882}; and
 transcendental at $s=2k$, where it is a nonzero element of $\sqrt5\,\pi^{2k}\Q$, by Lindemann's
 theorem for $\pi$; the step from that form to transcendence, for $L(2k,\chiv)$ and for
-$\sqrt5\,L(2k,\chiv)=\sum_{a=1}^{4}\chiv(a)\,\mathrm{Li}_{2k}(\zeta_5^{\,a})$ alike, is proved in Lean (\witness[F1OZ.even\_value\_transcendental]{P}), whose inputs are the transcendence of $\pi$
+$\sqrt5\,L(2k,\chiv)=\sum_{a=1}^{4}\chiv(a)\,\mathrm{Li}_{2k}(\zeta_5^{\,a})$ alike, carries a certificate of derivation (\witness[F1OZ.even\_value\_transcendental]{P}), whose inputs are the transcendence of $\pi$
 \cite{lindemann1882}\ and $L(2k,\chiv)\ne0$ (Mathlib's
 \texttt{DirichletCharacter.LFunction\_ne\_zero\_of\_one\_le\_re}).  At
 the odd $s=2k+1\ge3$ it is open.  For $s\ge2$ three statements are equivalent:
@@ -2347,7 +2346,7 @@ digamma function, combined with $\sum_{a=1}^{4}\chi_5(a) = 0$ (so the $1/(s-1)$ 
 cancel, and so does the term $\log 5$ from $5^{-s}$).  This yields
 $L(1,\chi_5) = -\sum_a\chi_5(a)\psi(a/5)/5$, which by Gauss's digamma theorem\ produces
 $2\log\golden/\sqrt{5}$, matching \cref{thm:L1}; equivalently
-$\sum_{a=1}^{4}\chi_5(a)\psi(a/5)=-2\sqrt5\log\golden$, which is proved in Lean (\witness[F1OZ.digamma\_sum]{P}) from the
+$\sum_{a=1}^{4}\chi_5(a)\psi(a/5)=-2\sqrt5\log\golden$, which carries a certificate of derivation (\witness[F1OZ.digamma\_sum]{P}) from the
 two values of $L(1,\chiv)$.
 
 The kernel at even $s=2k$ uses
@@ -2734,7 +2733,7 @@ primes above $p$.
 for the weights at the prime-power norms,
 
 \witness[F1v2.pcf\_counting\_local, F1v2.local\_log\_deriv]{P}
-for the local assembly, the global identity being the Connes--Consani integral formula; its components are proved in Lean
+for the local assembly, the global identity being the Connes--Consani integral formula; its components carry certificates of derivation
 (\witness[F1CW.von\_mangoldt\_k\_values]{P}): the weights $\log N\mathfrak p$, F1CW.kappa\_k\_two\_real\_places, F1CW.kappa\_k\_simple\_pole, F1CW.kappa\_per\_real\_place (the archimedean density and its principal value).
 
 \begin{proof}
@@ -2847,7 +2846,7 @@ $\mathrm{Spec}\,\Z$.
 
 \begin{remark}[What remains analytic]\label{rmk:remains-analytic}
 What is proved and what is classical here, exactly.  For $L(s,\chiv)$ the
-continuation and the functional equation are proved in Lean from Mathlib's Dirichlet
+continuation and the functional equation carry certificates of derivation from Mathlib's Dirichlet
 $L$-functions (\witness[functionalEquation\_chi5\_discharged, hecke\_chi5\_derived]{P}); for $\Re s>1$ the Euler products of $\zeta$
 and $L(s,\chiv)$ and the factorisation $\zeta_K=\zeta\cdot L(\cdot,\chiv)$ are proved
 (\witness[dedekind\_factorisation]{P}).  The meromorphic continuation of
@@ -3020,7 +3019,7 @@ $\zeta_K/L$ and the pentagonal points.  The rational coefficients $B_{2k}$ and $
 are untouched: $r_1=4/5^3$ and $r_2=8/(3\cdot5^4)$, and written against
 $\pi^{2k}/\sqrt5$ instead, $L(2,\chiv)=\tfrac4{25}\pi^2/\sqrt5$ and
 $L(4,\chiv)=\tfrac8{375}\pi^4/\sqrt5$, whose denominators $5^2$ and $3\cdot5^3$ can be read as carrying the
-conductor and the ternary, which is proved in Lean (\witness[denominators\_are\_conductor\_and\_ternary]{P}) for the factorisations.
+conductor and the ternary, which carries a certificate of derivation (\witness[denominators\_are\_conductor\_and\_ternary]{P}) for the factorisations.
 \end{remark}
 
 % =====================================================================
@@ -3140,9 +3139,9 @@ with the domain of $H$, is \emph{the operator}.
 
 \witness[one\_operator.spec\_injective, one\_operator.norm\_spec, one\_operator.spec\_polar, one\_operator.norm\_y\_diag, one\_operator.forms\_from\_spec, fibre\_and\_clock.y\_diag\_pow\_three, fibre\_and\_clock.y\_diag\_pow\_four, fibre\_and\_clock.y\_diag\_injective, fibre\_and\_clock.deck\_weyl]{P}
 
-on the eigenvalues; the
-operator statements: \witness[all\_in\_lean.diagonal\_normal, all\_in\_lean.commute\_diag\_offdiag, all\_in\_lean.commute\_diag\_is\_function, all\_in\_lean.polar\_unique, all\_in\_lean.y\_diag\_order\_six, all\_in\_lean.spec\_deck, all\_in\_lean.function\_commutes\_with\_deck\_iff, all\_in\_lean.modulus\_deck\_invariant]{P},
-the commutant on every finite set of levels, and entrywise on $\ell^2(\mathcal J)$ by the proof below
+The first group of statements holds on the eigenvalues; the operator statements
+\witness[all\_in\_lean.diagonal\_normal, all\_in\_lean.commute\_diag\_offdiag, all\_in\_lean.commute\_diag\_is\_function, all\_in\_lean.polar\_unique, all\_in\_lean.y\_diag\_order\_six, all\_in\_lean.spec\_deck, all\_in\_lean.function\_commutes\_with\_deck\_iff, all\_in\_lean.modulus\_deck\_invariant]{P}
+on the commutant at every finite set of levels, and entrywise on $\ell^2(\mathcal J)$, are proved below.
 \end{theorem}
 
 \begin{proof}
@@ -3367,20 +3366,21 @@ Let $\Oone=HY$ be the operator of \cref{def:operators-J}.
 Of the faces that give a value --- tower, $T^*$ in its two writings, and $\OmH$ ---
 all land on the value $2$ of the trace $t=r+1/r$ of a ratio $r>0$, the only value at which $r=1$ (it is the focus of the
 confocal pencil of \cref{ssec:joukowski}); the fifth face counted in the tally \code{five\_faces\_four\_land} gives no value.
-\witness[eigenvalue\_half, F1PCFUnified.spectrum\_is\_anchor\_times\_orbit, F1PCFUnified.operator\_is\_tied\_to\_the\_cocone, F1PCFUnified.operator\_is\_made\_of\_the\_group, F1PCFUnified.V\_unitary, F1PaperNew.triad\_isometry, PCFGranularity.chaotic\_to\_fourier\_periodic\_in\_arithmetic, PCFGranularity.blindness\_is\_irrationality, PCFGranularity.the\_deck\_group\_is\_the\_eisenstein\_unit\_group, PCFGranularity.H\_not\_complete, PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.dual\_and\_fibre\_have\_the\_same\_size, F1CW.tower\_ham\_is\_hermitian, diagonal\_gives\_one, hpps\_parameters\_are\_the\_cocone, four\_parameters\_in\_phi, Tstar\_rewritten\_in\_phi, eleven\_components\_anchored, Tstar\_carries\_both\_faces, Tstar\_in\_connector\_clauses, Tstar\_rewritten\_in\_phi]{P}; the comparison of the faces is recorded as
-\code{tstarPhi\_is\_the\_bridge}, \code{five\_faces\_four\_land};
-the identification of the components with the involutions in (iii), which the corpus takes as the hypothesis
-of \code{F1PCFUnified.operator\_is\_made\_of\_the\_group}, is proved in
+\witness[eigenvalue\_half, F1PCFUnified.spectrum\_is\_anchor\_times\_orbit, F1PCFUnified.operator\_is\_tied\_to\_the\_cocone, F1PCFUnified.operator\_is\_made\_of\_the\_group, F1PCFUnified.V\_unitary, F1PaperNew.triad\_isometry, PCFGranularity.chaotic\_to\_fourier\_periodic\_in\_arithmetic, PCFGranularity.blindness\_is\_irrationality, PCFGranularity.the\_deck\_group\_is\_the\_eisenstein\_unit\_group, PCFGranularity.H\_not\_complete, PCFGranularity.deck\_invariant\_is\_level\_function, PCFGranularity.dual\_and\_fibre\_have\_the\_same\_size, F1CW.tower\_ham\_is\_hermitian, diagonal\_gives\_one, hpps\_parameters\_are\_the\_cocone, four\_parameters\_in\_phi, Tstar\_rewritten\_in\_phi, eleven\_components\_anchored, Tstar\_carries\_both\_faces, Tstar\_in\_connector\_clauses, Tstar\_rewritten\_in\_phi]{P}
+
+The comparison of the faces is recorded as
+\code{tstarPhi\_is\_the\_bridge}, \code{five\_faces\_four\_land}.  The
+identification of the components with the involutions in (iii), which the corpus takes as the hypothesis
+of \code{F1PCFUnified.operator\_is\_made\_of\_the\_group}, has its certificate of derivation in
 \witness[components\_involutions.components\_are\_the\_involutions]{P}, and the
-descent of the involutions from $\chiv$ is proved in Lean (\witness[inversion\_gives\_sigma, negation\_gives\_tau]{P}); the third writing of (vii) is proved
-given the Mersenne clause as hypothesis (\code{Tstar\_in\_connector\_clauses});
-the agreement of $T^*(n)$ with $\gamma_n$ (\witness[\testref{test\_tstar\_agrees\_with\_the\_zeta\_zero\_ordinates}]{N})%
+descent of the involutions from $\chiv$ carries one (\witness[inversion\_gives\_sigma, negation\_gives\_tau]{P}).  The third writing of (vii) is proved
+given the Mersenne clause as hypothesis (\code{Tstar\_in\_connector\_clauses}); the agreement of $T^*(n)$ with $\gamma_n$ (\witness[\testref{test\_tstar\_agrees\_with\_the\_zeta\_zero\_ordinates}]{N}).
 \end{theorem}
 
 \begin{remark}[Why the ordinate form is the bridge]\label{rmk:tstar-bridge}
 Among the forms, only $T^*$ written in $\golden$ carries both the exponent $\lambda$ of the
 anchor and the ordinates of the zeros (recorded as \code{tstarPhi\_is\_the\_bridge}; the
-rewriting itself is proved in Lean (\witness[Tstar\_rewritten\_in\_phi]{P}): the
+rewriting itself carries a certificate of derivation (\witness[Tstar\_rewritten\_in\_phi]{P}): the
 tower has the exponent but not the ordinates, the numerical form of
 \cite{gonzalez25hp} the ordinates but not the exponent.  Rewriting the operator of the Primitive Structure in base $\golden$ is therefore not a change of notation: it is what connects
 the operator of \cite{gonzalez25hp} with the tower of this paper, and through the tower
@@ -3657,7 +3657,7 @@ $\overline{L(\bar s)}=L(s)$ & \code{hconj\_discharged}\\
 Closure under the mate; real coefficients & \code{closedUnderMate\_chi5}, \code{realCoefficients\_chi5}\\
 $|\gamma|\ge2$ for the zeros used & \code{discBound\_discharged\_high}\\
 \texttt{hmate}: each zero has a zero $\rho'$ with $|1-1/\rho'|=|1-1/\rho|^{-1}$; \texttt{hcoord}: for $\Re\rho>0$, $|1-1/\rho|=1\iff\Re\rho=\tfrac12$ & \code{mate\_hypothesis\_discharged}, \code{hcoord\_discharged}\\
-First zero at $\gamma\approx6.6485$ (\code{NoLowZeros}) & not proved in Lean\\
+First zero at $\gamma\approx6.6485$ (\code{NoLowZeros}) & no certificate of derivation\\
 \bottomrule\end{longtable}
 The root number of the functional equation is $+1$: the Gauss sum of $\chiv$ is $\tau(\chiv)=+\sqrt5$,
 by Gauss's determination of the sign of the quadratic Gauss sum (\cref{rmk:nature-L}).
@@ -3967,9 +3967,9 @@ and the strip bound of \cref{prop:rbound} lands inside its first gap.
 \begin{proposition}\label{prop:lucas-spectrum}
 For even index the trace of the $k$-th power of the Fibonacci matrix is the Lucas
 number $L_k$: the structural spectrum is $\{L_{2m}\}=\{2,3,7,18,47,\dots\}$, the
-first jump is $L_2-L_0=1$, and the only value below $3$ is $L_0=2$, proved in Lean
-(\witness[even\_index\_gives\_integer\_trace, target\_set\_is\_derived, spectrum\_jumps, bound\_selects\_one]{P}) for the first five values;
-for every $m$ it is proved in Lean (\witness[F1PaperNew.even\_lucas\_below\_three\_iff]{P})%
+first jump is $L_2-L_0=1$, and the only value below $3$ is $L_0=2$, certified for the first five values
+(\witness[even\_index\_gives\_integer\_trace, target\_set\_is\_derived, spectrum\_jumps, bound\_selects\_one]{P});
+for every $m$ it carries a certificate of derivation (\witness[F1PaperNew.even\_lucas\_below\_three\_iff]{P})%
 \end{proposition}
 
 \begin{corollary}\label{cor:value-is-kernel}
@@ -4187,8 +4187,6 @@ $r(\rho)=|1-1/\rho|$ its coordinate.
 \end{enumerate}
 
 \witness[functionalEquation\_chi5\_discharged, realCoefficients\_chi5, closedUnderMate\_chi5, F1PaperNew.zIsAVSet\_chi5, the\_orbit\_embedding\_is\_unconditional, orbit\_card\_upstairs, where\_the\_chain\_breaks, rSq\_le\_in\_strip, trace\_ge\_two\_by\_triangle, liMap\_on\_unit\_circle\_iff]{P}
-
-the height of the first zero
 \end{proposition}
 
 What these facts do not give is that the zero is a member of the structure and not
@@ -4249,8 +4247,8 @@ $r=1=\golden^0$ lies in the golden tower.
 \witness[the\_membership\_derived]{P}%
 \end{theorem}
 
-The corpus tallies eight ingredients of the derivation, five proved in Lean and three
-not: the bridge, Hecke's companion and the strip
+The corpus tallies eight ingredients of the derivation, five with a certificate of derivation and three
+without: the bridge, Hecke's companion and the strip
 (\witness[five\_proved\_three\_classical]{P}).  The last two have since been proved
 (\witness[hecke\_chi5\_derived, Chi5Zero]{P}), so the bridge is the only one
 left.  The earlier statement \code{MembershipStillOpen} is therefore superseded:
@@ -4287,7 +4285,7 @@ In \cref{sec:primon} the identity of the first piece is read as the entropy $S_{
 Neither \cref{prop:span} nor \cref{prop:bridge-pieces} identifies the two traces.
 In the corpus the identification is a marker, \code{TheSpanIdentifiesThem},
 defined as \texttt{True}, and so is the label \code{BridgeIsCToP}: the
-spectral mapping theorem is not proved in Lean.  The three pieces speak of
+spectral mapping theorem has no certificate of derivation in the corpus.  The three pieces speak of
 $L(1,\chiv)$, of constants and of $G$; none speaks of a zero.  The claim of the
 earlier manuscript that they discharge \code{BridgeAxiom} is not sustained
 by the corpus, and this paper does not make it (\cref{app:superseded}).

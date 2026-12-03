@@ -317,7 +317,7 @@ except the Teichm\"uller lift of \cref{ssec:delta-polar}
 (classical in the limit), the product formula of
 \cref{prop:clock-cyclotomic} (classical), and the
 elementary real estimates on the clock and the index
-(proved in Lean), is either a computation in a finite ring
+(each with a certificate of derivation), is either a computation in a finite ring
 (\texttt{ZMod 20}, \texttt{ZMod p}) or elementary algebra in
 $\Zphi=\Z[X]/(X^2-X-1)$, which is why Mathlib suffices.  The $p$-adic route would
 require perfectoid spaces, of which only the definition has been formalised
@@ -430,7 +430,7 @@ $DY=\zeta_6\,YD$, and not $\mathbb H$ or $\mathbb O$; the colour operator $\hat\
 class at one level; the zeros computed show none (\cref{ssec:envelope-fluctuation}), and that no zero shows it is form~(iv) of \cref{thm:topological-proof}.  In the tower the binary is the orientation, and it
 enters with the colour in an operator that does not commute with the deck step, which is why no sector and no doublet
 appear.  In the tower the circularity of the diagonal argument and the binary of a spectrum meet at one point, the passage of $\alpha$ from $\{0,1\}$ to
-a ring in which $2$ is invertible, where the missing fixed point appears and, through the mate, becomes the line.  This last reading joins facts, one proved in Lean and one verified numerically.
+a ring in which $2$ is invertible, where the missing fixed point appears and, through the mate, becomes the line.  This last reading joins facts, one certified by a declaration of the corpus and one verified numerically.
 
 \subsubsection{The operator and the envelope}\label{ssec:disc-hp-operator}
 
@@ -793,7 +793,7 @@ does the individual determine, and where does the ensemble still enter?
     \cref{thm:topological-proof}: the individual, one-bit form of the level repulsion
     the ensemble describes, and strictly weaker than any metric bound on the spacings.
 \end{enumerate}
-the four items are proved in Lean (\witness[extreme\_case\_is\_binary, E\_iff\_no\_shared\_ordinate, repulsion\_excludes\_zero\_spacing, F1CW.sineKernel\_at\_nonzero\_integer]{P}); (i) is verified numerically in its measurement,
+the four items carry certificates of derivation (\witness[extreme\_case\_is\_binary, E\_iff\_no\_shared\_ordinate, repulsion\_excludes\_zero\_spacing, F1CW.sineKernel\_at\_nonzero\_integer]{P}); (i) is verified numerically in its measurement,
 and proved in the injectivity of the scale (\witness[scale\_injective\_in\_conductor]{P}); (ii) the kernel
 \end{proposition}
 
@@ -830,7 +830,7 @@ same apex --- among them the half-factorial $\Gamma(3/2)/\sqrt\pi$, the product 
 the three component norms of the eigenvalue triangle, $\cos(\pi/3)$, the inverse
 binary turn $\golden^{-\lng}$, the midpoint of the Galois pair
 $(\golden+\bar\golden)/2$, and the fixed set of $x\mapsto1-x$
-(proved in Lean \witness[modulus\_cocone\_six\_routes]{P} for the six routes of \cref{prop:cocone}; the eight routes are \witness{P}~(\texttt{mu\_diagram\_commutes}, in~\cite{gonzalez26cw})).  And it is the value the
+(certified by \witness[modulus\_cocone\_six\_routes]{P} for the six routes of \cref{prop:cocone}; the eight routes are \witness{P}~(\texttt{mu\_diagram\_commutes}, in~\cite{gonzalez26cw})).  And it is the value the
 functional equation fixes, since $s$ and $1-s$ have the same real part exactly on
 $\Re s=\tfrac12$ (\witness[functional\_equation\_fixed\_line, face\_apex]{P}) --- which is the point of contact
 between the physical construction and \cref{prop:stau}.
@@ -888,7 +888,7 @@ which the construction meets them, not implications between them:
   \underbrace{E^3,\ c=3.}_{\text{geometry}}
 \]
 \leavevmode\witness[F1v2.S3\_E3\_c3\_from\_the\_euler\_product]{P}, which states the whole display; the three of this
-statement are proved in Lean (\witness[F1CW.s\_duality\_fixes\_i, selfdual\_fixed\_point, F1CW.hinge\_central\_charge]{P})%
+statement carry certificates of derivation (\witness[F1CW.s\_duality\_fixes\_i, selfdual\_fixed\_point, F1CW.hinge\_central\_charge]{P})%
 \end{proposition}
 
 \begin{proof}

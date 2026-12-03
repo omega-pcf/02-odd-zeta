@@ -27,7 +27,7 @@ statement in the text), not its status; the four tables below carry no status co
 $\chi_5(p)\equiv F_p\pmod p$, all $p\ne5$ & Lean & \texttt{S1Closure.chi5\_fib\_all\_primes}; \texttt{lambda\_structure\_gives\_chi5}; \texttt{frobenius\_unique.fib\_eq\_sign} & Supersedes the tabulation over six primes (\texttt{fib\_split\_criterion}).\\
 $F_{p-1}\bmod p$ & Lean & \texttt{F1Pendientes.fib\_pred\_from\_mod5} & New.\\
 Pisano period $\pi(5)=20$ & Lean & \texttt{pisano\_five\_is\_twenty} & Closes a gap of the compiled file (modular step).\\
-$\zeta(2k+1)=\zeta_K(2k+1)/L(2k+1,\chi_5)$, every $k\ge1$ & Lean & \texttt{F1PaperNew.zeta\_odd\_pentagonal\_determination\_unconditional} & Discharges the hypothesis $L(2k+1,\chi_5)\ne0$, proved in Lean (\witness[zeta\_odd\_pentagonal\_determination]{P}) from Mathlib's non-vanishing on $\Re s\ge1$.\\
+$\zeta(2k+1)=\zeta_K(2k+1)/L(2k+1,\chi_5)$, every $k\ge1$ & Lean & \texttt{F1PaperNew.zeta\_odd\_pentagonal\_determination\_unconditional} & Discharges the hypothesis $L(2k+1,\chi_5)\ne0$, which carries a certificate of derivation (\witness[zeta\_odd\_pentagonal\_determination]{P}) from Mathlib's non-vanishing on $\Re s\ge1$.\\
 $L_{2m}<3\iff m=0$, every $m$ & Lean & \texttt{F1PaperNew.even\_lucas\_below\_three\_iff} & Extends \texttt{bound\_selects\_one}, which checks the first five values.\\
 The clock as cyclotomic polynomials & Lean & \texttt{w4\_isometry.cyclotomic\_clock.clock\_iff\_cyclotomic\_root}, \texttt{prod\_ncyc}, \texttt{log\_ncyc\_bound}, \texttt{clock\_sum\_mertens} & New (\cref{prop:clock-cyclotomic}); product formula.\\
 The index by layers & Lean & \texttt{w4\_isometry.split\_layer\_law}, \texttt{even\_index\_indicator} & New (\cref{prop:phi-layers}); \texttt{KernelLaw} (open).\\
@@ -54,7 +54,7 @@ Hecke's companion zero & Lean & \texttt{hecke\_chi5\_derived} & The axiom \textt
 $L(\bar s)=\overline{L(s)}$ & Lean & \texttt{hconj\_discharged} & Previously conditional on four pieces; all four proved.\\
 Closure under the mate; real coefficients & Lean & \texttt{closedUnderMate\_chi5}, \texttt{realCoefficients\_chi5} & The conjugation is no longer a hypothesis.\\
 Disc bound for $|\gamma|\ge2$ & Lean & \texttt{discBound\_discharged\_high} & \\
-First zero at $\gamma\approx6.6485$ & Stmt & \texttt{NoLowZeros} (definition) & Classical; not proved in Lean.  Not equivalent to \Ecore.\\
+First zero at $\gamma\approx6.6485$ & Stmt & \texttt{NoLowZeros} (definition) & Classical; no certificate of derivation.  Not equivalent to \Ecore.\\
 \texttt{hmate}, \texttt{hcoord} & Lean & \texttt{mate\_hypothesis\_discharged}, \texttt{hcoord\_discharged} & \\
 Strip bound on $r$ (link 6) & Lean & \texttt{rSq\_le\_in\_strip} & Previously a numerical observation.\\
 The eight links of the operator chain & Lean & \witness[the\_chain\_is\_now\_all\_P, eight\_links\_none\_from\_E]{P} & They describe the operator; that one speaks of a zero is the core.\\
