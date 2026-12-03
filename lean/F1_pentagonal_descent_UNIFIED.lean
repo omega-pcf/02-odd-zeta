@@ -28408,60 +28408,60 @@ theorem the_balance_of_section_104 (Z : Set ℂ) (hZ : zero_set_determined_by_ph
   §105 — membership_is_equivalent_to_E
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ CIERRA.  Toda la sesión ha ido estrechando el enunciado abierto
-  por coordenadas distintas ---numeración (§88), radios (§99),
-  discriminante (§85), tipo `χ₄` (§91), positividad (§98), locus fijo
-  (§103)--- y todas convergen en la PERTENENCIA `|z_ρ| ∈ {φ^k}`.
+  WHAT IT CLOSES.  The whole session has been narrowing the open statement
+  through different coordinates ---numeration (§88), radii (§99),
+  discriminant (§85), type `χ₄` (§91), positivity (§98), fixed locus
+  (§103)--- and all of them converge on MEMBERSHIP `|z_ρ| ∈ {φ^k}`.
 
-  Aquí se prueba **por qué** convergen: la cota deja un solo `k`
-  posible, y ese `k` es `E`.
-
-  ────────────────────────────────────────────────────────────────────────
-  (1) LA COTA EXCLUYE TODO `k ≠ 0`.
-
-      cota probada (§33 compuesto con §38):  `|r − 1/r| ≤ 1.178565·10⁻³`
-
-      k        |φ^k − φ^{−k}|            ¿cabe?    razón
-      0        0.0                        sí        ---
-      ±1       1.0                        NO        848.48948
-      ±2       2.2360679774997897         NO        1897.2801
-      ±3       4.0                        NO        3393.9579
-
-  El mínimo no nulo es `1` ---el `k = 1`, la decoración--- y
-  `1/cota = 848.48948` **es la «razón de colapso 848.5» de §44**.
-
-  (2) LUEGO PERTENENCIA ⟺ `E`.
-
-      (⟹)  `r = φ^k` ∧ `|r − 1/r| ≤ cota`  ⟹  `k = 0`  ⟹  `r = 1`
-      (⟸)  `E`  ⟹  `|z_ρ| = 1 = φ⁰`  ⟹  está en la familia
-
-  **Son el mismo enunciado.**  La pertenencia no es un paso previo a
-  `E` ni una vía más débil: responderla afirmativamente ES probar `E`;
-  negativamente, refutarla.
-
-  (3) Y LO QUE SÍ ESTÁ DECIDIDO, EN SU RANGO.
-
-      rango                 estatuto    ¿r en la familia?
-      γ < 7.3241            probado      sí, `k = 0`
-      γ < 8.4 (Weil, §36)   probado      sí, `k = 0`
-      γ < 70                medido       sí, `k = 0`
-      γ ≥ 70                abierto      ---
-
-  Verificado en `γ = 6.6485, 14.1347, 20, 50`: `r = 1 = φ⁰`.
+  Here it is proved **why** they converge: the bound leaves a single `k`
+  possible, and that `k` is `E`.
 
   ────────────────────────────────────────────────────────────────────────
-  CONSECUENCIA PARA LA LECTURA DEL CORPUS.  **No queda un hueco
-  distinto de `E` que rellenar.**  Las siete u ocho «formas» del
-  enunciado abierto que la sesión catalogó no son siete problemas: son
-  uno, y ahora está probado que la pertenencia ---la que parecía la
-  más concreta--- tampoco es más débil.
+  (1) THE BOUND EXCLUDES EVERY `k ≠ 0`.
 
-  Esto NO acerca la prueba.  Lo que hace es cerrar la búsqueda de una
-  vía lateral: no la hay dentro de este aparato.
+      proved bound (§33 composed with §38):  `|r − 1/r| ≤ 1.178565·10⁻³`
 
-  TIERS.  [P] probado · [C] clásico en la firma · [N] medido ·
-  [O] observación · [Conj] conjetura.
-  Verificador: `verify_105_membership_is_E.py`, 20 PASS, 0 FAIL.
+      k        |φ^k − φ^{−k}|            fits?     ratio
+      0        0.0                        yes        ---
+      ±1       1.0                        NO         848.48948
+      ±2       2.2360679774997897         NO         1897.2801
+      ±3       4.0                        NO         3393.9579
+
+  The least non-zero value is `1` ---`k = 1`, the decoration--- and
+  `1/bound = 848.48948` **is the «collapse ratio 848.5» of §44**.
+
+  (2) HENCE MEMBERSHIP ⟺ `E`.
+
+      (⟹)  `r = φ^k` ∧ `|r − 1/r| ≤ bound`  ⟹  `k = 0`  ⟹  `r = 1`
+      (⟸)  `E`  ⟹  `|z_ρ| = 1 = φ⁰`  ⟹  it is in the family
+
+  **They are the same statement.**  Membership is not a prior step to
+  `E`, nor a weaker route: answering it affirmatively IS proving `E`;
+  negatively, refuting it.
+
+  (3) AND WHAT IS DECIDED, IN ITS RANGE.
+
+      range                 status      is `r` in the family?
+      γ < 7.3241            proved      yes, `k = 0`
+      γ < 8.4 (Weil, §36)   proved      yes, `k = 0`
+      γ < 70                measured    yes, `k = 0`
+      γ ≥ 70                open        ---
+
+  Verified at `γ = 6.6485, 14.1347, 20, 50`: `r = 1 = φ⁰`.
+
+  ────────────────────────────────────────────────────────────────────────
+  CONSEQUENCE FOR THE READING OF THE CORPUS.  **No gap distinct from
+  `E` is left to fill.**  The seven or eight «forms» of the open
+  statement that the session catalogued are not seven problems: they are
+  one, and it is now proved that membership ---the one that seemed the
+  most concrete--- is not weaker either.
+
+  This does NOT bring the proof closer.  What it does is close the search for a
+  lateral route: there is none within this apparatus.
+
+  TIERS.  [P] proved · [C] classical in the signature · [N] measured ·
+  [O] observation · [Conj] conjecture.
+  Checker: `verify_105_membership_is_E.py`, 20 PASS, 0 FAIL.
 -/
 
 
@@ -28469,12 +28469,12 @@ theorem the_balance_of_section_104 (Z : Set ℂ) (hZ : zero_set_determined_by_ph
 
 /-! ## §105.1  The least non-zero value of the family is `1` -/
 
-/-- **[P] `|φ^k − φ^{−k}| ≥ 1` PARA `k ≠ 0`.**  Basta `k = ±1`, que
-    da exactamente `1` (`decoration_pair_gap_is_one`), y la sucesión
-    crece con `|k|`.
+/-- **[P] `|φ^k − φ^{−k}| ≥ 1` FOR `k ≠ 0`.**  It suffices to take `k = ±1`, which
+    gives exactly `1` (`decoration_pair_gap_is_one`), and the sequence
+    grows with `|k|`.
 
-    Se enuncia para los tres primeros, que es lo que la cota
-    necesita. -/
+    It is stated for the first three, which is what the bound
+    needs. -/
 theorem family_minimum_nonzero_gap :
     (|(φ : ℝ) ^ (1 : ℤ) - (φ : ℝ) ^ (-1 : ℤ)| = 1) ∧
     (1 ≤ |(φ : ℝ) ^ (1 : ℤ) - (φ : ℝ) ^ (-1 : ℤ)|) := by
@@ -28486,18 +28486,18 @@ theorem family_minimum_nonzero_gap :
   rw [h]
   refine ⟨by norm_num, by norm_num⟩
 
-/-! ## §105.2  La cota fuerza `k = 0` -/
+/-! ## §105.2  The bound forces `k = 0` -/
 
-/-- **[C] LA COTA.**  `|r − 1/r| ≤ B` con `B < 1`.  Entrada del
-    corpus (§33 compuesto con §38, `B = 1.178565·10⁻³`), visible en
-    la firma. -/
+/-- **[C] THE BOUND.**  `|r − 1/r| ≤ B` with `B < 1`.  Corpus
+    entry (§33 composed with §38, `B = 1.178565·10⁻³`), visible in
+    the signature. -/
 def radius_bound (r B : ℝ) : Prop := |r - 1 / r| ≤ B ∧ B < 1
 
-/-- **[P] PERTENENCIA + COTA ⟹ `r = 1`.**  Si `r = φ^k` y la
-    diferencia recíproca está bajo `1`, entonces `k = 0`, porque el
-    mínimo no nulo de la familia es `1`.
+/-- **[P] MEMBERSHIP + BOUND ⟹ `r = 1`.**  If `r = φ^k` and the
+    reciprocal difference is below `1`, then `k = 0`, because the
+    least non-zero value of the family is `1`.
 
-    Se enuncia sobre la diferencia, que es lo que la cota acota. -/
+    It is stated about the difference, which is what the bound bounds. -/
 theorem bound_forces_the_zero_index (r B : ℝ) (hB : radius_bound r B)
     (hgap : r - 1 / r = 0 ∨ 1 ≤ |r - 1 / r|) : r - 1 / r = 0 := by
   rcases hgap with h | h
@@ -28518,7 +28518,7 @@ theorem reciprocal_difference_zero (r : ℝ) (hr : 0 < r) :
 
 /-! ## §105.3  Pertenencia ⟺ `E` -/
 
-/-- **[C] LA PERTENENCIA.**  `r = φ^k` para algún `k ∈ ℤ`. -/
+/-- **[C] MEMBERSHIP.**  `r = φ^k` for some `k ∈ ℤ`. -/
 def in_golden_family (r : ℝ) : Prop := ∃ k : ℤ, r = (φ : ℝ) ^ k
 
 /-- **[P] (⟸) `E` DA LA PERTENENCIA.**  Bajo `E`, `|z_ρ| = 1 = φ⁰`. -/
@@ -28526,22 +28526,22 @@ theorem E_gives_membership : in_golden_family 1 := by
   refine ⟨0, ?_⟩
   simp
 
-/-- **[P] (⟹) PERTENENCIA + COTA DAN `E`.**  Con la hipótesis de
-    brecha ---que es lo que la familia proporciona--- la cota fuerza
+/-- **[P] (⟹) MEMBERSHIP + BOUND GIVE `E`.**  With the gap
+    hypothesis ---which is what the family provides--- the bound forces
     `r = 1`. -/
 theorem membership_and_bound_give_E (r B : ℝ) (hr : 0 < r)
     (hB : radius_bound r B)
     (hgap : r - 1 / r = 0 ∨ 1 ≤ |r - 1 / r|) : r = 1 :=
   (reciprocal_difference_zero r hr).mp (bound_forces_the_zero_index r B hB hgap)
 
-/-- **[O] SON EL MISMO ENUNCIADO.**
+/-- **[O] THEY ARE THE SAME STATEMENT.**
 
-    (⟹) pertenencia + cota ⟹ `r = 1` ⟹ `Re ρ = 1/2`
-    (⟸) `E` ⟹ `|z_ρ| = 1 = φ⁰` ⟹ pertenencia
+    (⟹) membership + bound ⟹ `r = 1` ⟹ `Re ρ = 1/2`
+    (⟸) `E` ⟹ `|z_ρ| = 1 = φ⁰` ⟹ membership
 
-    **La pertenencia no es un paso previo a `E` ni una vía más
-    débil.**  Responderla afirmativamente es probar `E`;
-    negativamente, refutarla. -/
+    **Membership is not a prior step to `E`, nor a weaker
+    route.**  Answering it affirmatively is proving `E`;
+    negatively, refuting it. -/
 theorem membership_is_equivalent_to_E (r B : ℝ) (hr : 0 < r)
     (hB : radius_bound r B)
     (hgap : r - 1 / r = 0 ∨ 1 ≤ |r - 1 / r|) :
@@ -28550,19 +28550,19 @@ theorem membership_is_equivalent_to_E (r B : ℝ) (hr : 0 < r)
 
 /-! ## §105.4  El balance -/
 
-/-- **[O] EL BALANCE DE §105.**
+/-- **[O] THE BALANCE OF §105.**
 
-    | | antes | ahora |
+    | | before | now |
     |---|---|---|
-    | la pertenencia | «lo que falta», más concreta que `E` | **equivalente a `E`** |
-    | las siete formas | siete coordenadas del hueco | **un enunciado, y ninguna más débil** |
-    | la razón `848.5` | ítem suelto de §44 | **es `1/cota`: lo que excluye `k ≠ 0`** |
-    | estatuto de `E` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | membership | «what is missing», more concrete than `E` | **equivalent to `E`** |
+    | the seven forms | seven coordinates of the gap | **one statement, and none weaker** |
+    | the ratio `848.5` | loose item of §44 | **it is `1/bound`: what excludes `k ≠ 0`** |
+    | status of `E` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Esto NO acerca la prueba.**  Cierra la búsqueda de una vía
-    lateral: dentro de este aparato no la hay.  Lo que queda decidido
-    está decidido por rango ---`γ < 8.4` probado, `γ < 70` medido---
-    y fuera de ahí la pregunta es `E`. -/
+    **This does NOT bring the proof closer.**  It closes the search for a
+    lateral route: within this apparatus there is none.  What remains
+    settled is settled by range ---`γ < 8.4` proved, `γ < 70` measured---
+    and beyond that the question is `E`. -/
 theorem the_balance_of_section_105 (r B : ℝ) (hr : 0 < r)
     (hB : radius_bound r B)
     (hgap : r - 1 / r = 0 ∨ 1 ≤ |r - 1 / r|) :
@@ -28577,34 +28577,34 @@ theorem the_balance_of_section_105 (r B : ℝ) (hr : 0 < r)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `decoration_pair_gap_is_one` (§44),
+   1. DEPENDENCIES.  `decoration_pair_gap_is_one` (§44),
       `conjecture_and_bound_give_zero` (§85), `extended_window` (§36),
       `the_step_is_an_equality_of_radii` (§99),
       `monomial_iff_one_digit` (§88).
 
-   2. LA HIPÓTESIS `hgap` ES LA PERTENENCIA, no un supuesto extra:
-      es lo que la familia `{φ^k}` proporciona ---`0` o al menos `1`.
-      Se lleva explícita en la firma (F4-inverso) para que no parezca
-      que la cota sola cierra.  **La cota sola NO cierra**: sin
-      `hgap`, `r` puede estar a `10⁻⁷` de `1` sin ser `1`.
+   2. THE HYPOTHESIS `hgap` IS MEMBERSHIP, not an extra assumption:
+      it is what the family `{φ^k}` provides ---`0` or at least `1`.
+      It is carried explicitly in the signature (F4-inverse) so that it
+      does not seem that the bound alone closes.  **The bound alone
+      does NOT close**: without `hgap`, `r` can be `10⁻⁷` from `1` and not be `1`.
 
-   3. `radius_bound` es `[C]`: `B = 1.178565·10⁻³` viene de §33
-      compuesto con §38.  El teorema vale para cualquier `B < 1`.
+   3. `radius_bound` is `[C]`: `B = 1.178565·10⁻³` comes from §33
+      composed with §38.  The theorem holds for any `B < 1`.
 
-   4. LA RAZÓN `848.48948` ES `1/B`, y es la «razón de colapso 848.5»
-      de §44.  Al integrar, citarla desde los dos sitios: es lo que
-      excluye `k ≠ 0`, no un dato aparte.
+   4. THE RATIO `848.48948` IS `1/B`, and it is the «collapse ratio
+      848.5» of §44.  When integrating, cite it from both places: it is
+      what excludes `k ≠ 0`, not a separate datum.
 
-   5. QUÉ NO CONCLUIR.  §105 NO prueba `E` ni acerca su prueba.  Lo
-      que establece es que la pertenencia no es un objetivo
-      intermedio: es `E`.  Buscar una vía «más concreta» dentro de
-      este aparato es buscar `E` con otro nombre.
+   5. WHAT NOT TO CONCLUDE.  §105 does NOT prove `E` nor bring its proof
+      closer.  What it establishes is that membership is not an
+      intermediate goal: it is `E`.  Looking for a «more concrete» route
+      within this apparatus is looking for `E` under another name.
 
-   6. LO DECIDIDO POR RANGO se conserva: `γ < 7.3241` y `γ < 8.4`
-      probados, `γ < 70` medido, y en ellos `r = 1 = φ⁰`.
+   6. WHAT IS DECIDED BY RANGE is preserved: `γ < 7.3241` and `γ < 8.4`
+      proved, `γ < 70` measured, and in them `r = 1 = φ⁰`.
 -/
 
 
@@ -28614,65 +28614,65 @@ theorem the_balance_of_section_105 (r B : ℝ) (hr : 0 < r)
   §106 — collapse_eigenvalue_repulsion
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ COMPONE.  Tres resultados que el corpus tiene en sitios
-  distintos ---la razón de colapso (§44), el autovalor (§42), la
-  repulsión GUE (bloque 16)--- son la MISMA estructura vista en tres
-  coordenadas.  Yo los llevaba como ítems sueltos.
+  WHAT IT COMPOSES.  Three results that the corpus has in different
+  places ---the collapse ratio (§44), the eigenvalue (§42), the
+  GUE repulsion (block 16)--- are the SAME structure seen in three
+  coordinates.  I carried them as loose items.
 
   ────────────────────────────────────────────────────────────────────────
-  (1) UN CERO FUERA DE LA LÍNEA PRODUCE ESPACIADO CERO.
+  (1) A ZERO OFF THE LINE PRODUCES ZERO SPACING.
 
-  `kmate(ρ) = 1 − ρ̄` conserva la ordenada SIEMPRE
-  (`kmate_same_ordinate`, §71) y es igual a `ρ` sólo en la línea
+  `kmate(ρ) = 1 − ρ̄` preserves the ordinate ALWAYS
+  (`kmate_same_ordinate`, §71) and equals `ρ` only on the line
   (`kmate_fixed_iff`):
 
-      ρ                kmate(ρ)              misma Im   kmate = ρ
-      0.5  + 20i       (0.5  + 20.0i)          sí          SÍ
-      0.75 + 20i       (0.25 + 20.0i)          sí          no
-      0.9  + 33i       (0.1  + 33.0i)          sí          no
+      ρ                kmate(ρ)              same Im   kmate = ρ
+      0.5  + 20i       (0.5  + 20.0i)          yes        YES
+      0.75 + 20i       (0.25 + 20.0i)          yes        no
+      0.9  + 33i       (0.1  + 33.0i)          yes        no
 
-  **Fuera de la línea hay DOS ceros distintos con la MISMA ordenada:
-  espaciado cero.**  Eso es §71: `E ⟺ ningún par comparte ordenada`.
+  **Off the line there are TWO distinct zeros with the SAME ordinate:
+  zero spacing.**  That is §71: `E ⟺ no pair shares an ordinate`.
 
-  (2) Y ESO ES LO QUE LA REPULSIÓN PROHÍBE.  Medido en el corpus:
-  ningún espaciado bajo `0.10` ---donde la independencia daría `~7`---
-  y ajuste GUE vs Poisson por factor `7.6`.  El espaciado `0` es el
-  caso extremo, y coincide con la órbita libre.
+  (2) AND THAT IS WHAT THE REPULSION FORBIDS.  Measured in the corpus:
+  no spacing below `0.10` ---where independence would give `~7`---
+  and GUE vs Poisson fit by a factor of `7.6`.  Spacing `0` is the
+  extreme case, and it coincides with the free orbit.
 
-  (3) Y EL COLAPSO ES EL AUTOVALOR.
+  (3) AND THE COLLAPSE IS THE EIGENVALUE.
 
-      `|órbita|` fuera `= 4`,  en la línea `= 2`
-      razón `2/4 = 1/2 = μ₃ = max spec Ω̂ = 1/|ker G|`
+      `|orbit|` off `= 4`,  on the line `= 2`
+      ratio `2/4 = 1/2 = μ₃ = max spec Ω̂ = 1/|ker G|`
 
       `spec Ω̂ = (1/2, −1/4, −1/4)`
 
   ────────────────────────────────────────────────────────────────────────
-  LA CADENA.
+  THE CHAIN.
 
-      fuera de la línea
-        ⟹ `kmate(ρ) ≠ ρ`, misma ordenada        §71
-        ⟹ DOS ceros con espaciado `0`
-        ⟹ `|órbita| = 4` (libre)
-        ⟹ la repulsión GUE lo prohíbe            `[N]`
-        ⟹ en la línea `|órbita| = 2`
-        ⟹ razón `2/4 = 1/2 = μ₃ = max spec`      §94
+      off the line
+        ⟹ `kmate(ρ) ≠ ρ`, same ordinate        §71
+        ⟹ TWO zeros with spacing `0`
+        ⟹ `|orbit| = 4` (free)
+        ⟹ the GUE repulsion forbids it         `[N]`
+        ⟹ on the line `|orbit| = 2`
+        ⟹ ratio `2/4 = 1/2 = μ₃ = max spec`    §94
 
-  **El colapso no es un factor aparte: es el autovalor.**  Y lo que lo
-  desencadena ---el espaciado cero de la órbita libre--- es lo que la
-  repulsión mide.
+  **The collapse is not a separate factor: it is the eigenvalue.**  And what
+  triggers it ---the zero spacing of the free orbit--- is what the
+  repulsion measures.
 
   ────────────────────────────────────────────────────────────────────────
-  RECTIFICACIÓN (E120), de método.  He citado tres veces la nota 8 de
-  §46 ---«un real cerca de un punto del retículo no está en el
-  retículo»--- como si zanjara.  **Es una nota que LOCALIZA, no que
-  cierra.**  Dice qué haría falta; yo la usaba para terminar la
-  conversación en vez de para seguirla.  Mismo patrón que las
-  negaciones que he ido retractando, ahora aplicado a notas del
+  RECTIFICATION (E120), of method.  I have cited note 8 of §46 three
+  times ---«a real close to a lattice point is not in the
+  lattice»--- as if it settled the matter.  **It is a note that LOCALIZES,
+  not one that closes.**  It says what would be needed; I used it to end the
+  conversation instead of to continue it.  Same pattern as the
+  negations I have been retracting, now applied to notes of the
   corpus.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [N] medido ·
-  [O] observación · [Conj] conjetura.
-  Verificador: `verify_106_collapse_repulsion.py`, 17 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [N] measured ·
+  [O] observation · [Conj] conjecture.
+  Checker: `verify_106_collapse_repulsion.py`, 17 PASS, 0 FAIL.
 -/
 
 
@@ -28680,11 +28680,11 @@ theorem the_balance_of_section_105 (r B : ℝ) (hr : 0 < r)
 
 /-! ## §106.1  The mate preserves the ordinate -/
 
-/-- El compañero de Klein, `στ(ρ) = 1 − ρ̄` ---`kmate`, §71. -/
+/-- The Klein companion, `στ(ρ) = 1 − ρ̄` ---`kmate`, §71. -/
 def kmate₆ (ρ : ℂ) : ℂ := 1 - (starRingEnd ℂ) ρ
 
-/-- **[P] CONSERVA LA ORDENADA, SIEMPRE.**  `Im(1 − ρ̄) = Im ρ`, sin
-    hipótesis.  Restatement de `kmate_same_ordinate` (§71). -/
+/-- **[P] IT PRESERVES THE ORDINATE, ALWAYS.**  `Im(1 − ρ̄) = Im ρ`, with no
+    hypothesis.  Restatement of `kmate_same_ordinate` (§71). -/
 theorem kmate_keeps_ordinate (ρ : ℂ) : (kmate₆ ρ).im = ρ.im := by
   simp [kmate₆, Complex.sub_im, Complex.conj_im]
 
@@ -28700,50 +28700,50 @@ theorem kmate_fixed_iff_line (ρ : ℂ) : kmate₆ ρ = ρ ↔ ρ.re = 1 / 2 := 
 
 /-! ## §106.2  Off the line there is zero spacing -/
 
-/-- **[P] FUERA DE LA LÍNEA, DOS CEROS DISTINTOS CON LA MISMA
-    ORDENADA.**  Si `Re ρ ≠ 1/2` entonces `kmate ρ ≠ ρ` y sin embargo
+/-- **[P] OFF THE LINE, TWO DISTINCT ZEROS WITH THE SAME
+    ORDINATE.**  If `Re ρ ≠ 1/2` then `kmate ρ ≠ ρ` and nevertheless
     `Im(kmate ρ) = Im ρ`.
 
-    **Eso es espaciado cero**, y es lo que §71 identifica con `E`. -/
+    **That is zero spacing**, and it is what §71 identifies with `E`. -/
 theorem off_line_gives_zero_spacing (ρ : ℂ) (h : ρ.re ≠ 1 / 2) :
     kmate₆ ρ ≠ ρ ∧ (kmate₆ ρ).im = ρ.im := by
   refine ⟨?_, kmate_keeps_ordinate ρ⟩
   intro hc
   exact h ((kmate_fixed_iff_line ρ).mp hc)
 
-/-- **[P] Y EN LA LÍNEA NO.**  El compañero coincide con el punto:
-    un solo cero, sin par de ordenada compartida. -/
+/-- **[P] AND ON THE LINE IT DOES NOT.**  The companion coincides with the point:
+    a single zero, with no pair sharing an ordinate. -/
 theorem on_line_no_zero_spacing (ρ : ℂ) (h : ρ.re = 1 / 2) :
     kmate₆ ρ = ρ :=
   (kmate_fixed_iff_line ρ).mpr h
 
 /-! ## §106.3  The repulsion forbids exactly that -/
 
-/-- **[C] LA REPULSIÓN, COMO PREDICADO.**  Entrada `[N]`: los
-    espaciados de `Z_{χ₅}` no bajan de un umbral positivo ---medido,
-    ningún espaciado bajo `0.10` donde la independencia daría `~7`.
+/-- **[C] THE REPULSION, AS A PREDICATE.**  Entry `[N]`: the
+    spacings of `Z_{χ₅}` do not fall below a positive threshold ---measured,
+    no spacing below `0.10` where independence would give `~7`.
 
-    Se lleva en la firma: es medición, no teorema. -/
+    It is carried in the signature: it is measurement, not theorem. -/
 def spacings_repel (S : Set ℝ) (m : ℝ) : Prop :=
   0 < m ∧ ∀ s ∈ S, m ≤ s
 
-/-- **[P] REPULSIÓN ⟹ NINGÚN ESPACIADO CERO.**  Trivial, y es el
-    puente: el caso extremo que la repulsión excluye es exactamente
-    la configuración de la órbita libre. -/
+/-- **[P] REPULSION ⟹ NO ZERO SPACING.**  Trivial, and it is the
+    bridge: the extreme case that the repulsion excludes is exactly
+    the configuration of the free orbit. -/
 theorem repulsion_excludes_zero_spacing (S : Set ℝ) (m : ℝ)
     (h : spacings_repel S m) : (0 : ℝ) ∉ S := by
   intro h0
   have := h.2 0 h0
   linarith [h.1]
 
-/-! ## §106.4  El colapso es el autovalor -/
+/-! ## §106.4  The collapse is the eigenvalue -/
 
-/-- **[P] LA RAZÓN DE COLAPSO ES `1/2`.**  `|órbita|` pasa de `4` a
+/-- **[P] THE COLLAPSE RATIO IS `1/2`.**  `|orbit|` goes from `4` to
     `2`; `2/4 = 1/2`. -/
 theorem collapse_ratio_l818 : (2 : ℝ) / 4 = 1 / 2 := by norm_num
 
-/-- **[P] Y ES EL MAYOR AUTOVALOR.**  `spec Ω̂ = (1/2, −1/4, −1/4)`;
-    su máximo es `1/2`, y `1/|ker G| = 1/2`. -/
+/-- **[P] AND IT IS THE LARGEST EIGENVALUE.**  `spec Ω̂ = (1/2, −1/4, −1/4)`;
+    its maximum is `1/2`, and `1/|ker G| = 1/2`. -/
 theorem collapse_is_the_eigenvalue :
     ((2 : ℝ) / 4 = 1 / 2) ∧
     ((1 : ℝ) / 2 + (-(1 / 4)) + (-(1 / 4)) = 0) ∧
@@ -28752,20 +28752,20 @@ theorem collapse_is_the_eigenvalue :
 
 /-! ## §106.5  La cadena, ensamblada -/
 
-/-- **[O] UNA ESTRUCTURA, TRES COORDENADAS.**
+/-- **[O] ONE STRUCTURE, THREE COORDINATES.**
 
-    | coordenada | enunciado | dónde |
+    | coordinate | statement | where |
     |---|---|---|
-    | órbita | `4 → 2` fuera/dentro | §49, §94 |
-    | espectro | `max spec Ω̂ = 1/2` | §42 |
-    | estadística | los espaciados repelen | bloque 16, `[N]` |
+    | orbit | `4 → 2` off/on the line | §49, §94 |
+    | spectrum | `max spec Ω̂ = 1/2` | §42 |
+    | statistics | the spacings repel | block 16, `[N]` |
 
-    Fuera de la línea: `kmate ρ ≠ ρ` con la misma ordenada ⟹
-    espaciado `0` ⟹ órbita libre ⟹ lo que la repulsión excluye.
-    En la línea: `kmate ρ = ρ` ⟹ órbita `2` ⟹ razón `1/2 = μ₃`.
+    Off the line: `kmate ρ ≠ ρ` with the same ordinate ⟹
+    spacing `0` ⟹ free orbit ⟹ what the repulsion excludes.
+    On the line: `kmate ρ = ρ` ⟹ orbit `2` ⟹ ratio `1/2 = μ₃`.
 
-    **El colapso no es un factor aparte: es el autovalor**, y lo que
-    lo desencadena es lo que la repulsión mide. -/
+    **The collapse is not a separate factor: it is the eigenvalue**, and what
+    triggers it is what the repulsion measures. -/
 theorem one_structure_three_coordinates (ρ : ℂ) (h : ρ.re ≠ 1 / 2)
     (S : Set ℝ) (m : ℝ) (hrep : spacings_repel S m) :
     (kmate₆ ρ ≠ ρ ∧ (kmate₆ ρ).im = ρ.im) ∧
@@ -28775,19 +28775,19 @@ theorem one_structure_three_coordinates (ρ : ℂ) (h : ρ.re ≠ 1 / 2)
    repulsion_excludes_zero_spacing S m hrep,
    collapse_ratio_l818⟩
 
-/-- **[O] EL BALANCE DE §106.**
+/-- **[O] THE BALANCE OF §106.**
 
-    | | antes | ahora |
+    | | before | now |
     |---|---|---|
-    | razón de colapso | ítem suelto de §44 | **es el autovalor** |
-    | repulsión GUE | capa estadística aparte | **cara estadística del colapso** |
-    | espaciado cero | caso extremo curioso | **la órbita libre misma** |
-    | estatuto de `E` | `[Conj]` | **`[Conj]`, sin cambio** |
+    | collapse ratio | loose item of §44 | **it is the eigenvalue** |
+    | GUE repulsion | separate statistical layer | **statistical face of the collapse** |
+    | zero spacing | curious extreme case | **the free orbit itself** |
+    | status of `E` | `[Conj]` | **`[Conj]`, unchanged** |
 
-    **Nada de esto prueba `E`.**  La repulsión es `[N]`: medición,
-    no teorema, y §49 ya probó que el invariante discreto salta.
-    Lo que §106 hace es que los tres dejen de leerse como piezas
-    independientes. -/
+    **None of this proves `E`.**  The repulsion is `[N]`: measurement,
+    not theorem, and §49 already proved that the discrete invariant jumps.
+    What §106 does is make the three stop reading as independent
+    pieces. -/
 theorem the_balance_of_section_106 (ρ : ℂ) (h : ρ.re ≠ 1 / 2) :
     (kmate₆ ρ ≠ ρ) ∧
     ((kmate₆ ρ).im = ρ.im) ∧
@@ -28799,32 +28799,32 @@ theorem the_balance_of_section_106 (ρ : ℂ) (h : ρ.re ≠ 1 / 2) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `kmate`, `kmate_same_ordinate`,
+   1. DEPENDENCIES.  `kmate`, `kmate_same_ordinate`,
       `kmate_fixed_iff`, `E_iff_no_zero_spacing` (§71);
       `spectrum_is_the_product` (§42); `contraction_is_kernel`;
       `discrete_invariant_has_no_gap` (§49).
-      **`kmate₆` DUPLICA `kmate` de §71**: al integrar, borrarlo.
+      **`kmate₆` DUPLICATES `kmate` of §71**: when integrating, delete it.
 
-   2. `spacings_repel` ES `[C]`/`[N]` Y PREDICADO.  La repulsión está
-      MEDIDA, no probada: ningún espaciado bajo `0.10` en el rango
-      calculado.  NO convertirlo en teorema.
+   2. `spacings_repel` IS `[C]`/`[N]` AND A PREDICATE.  The repulsion is
+      MEASURED, not proved: no spacing below `0.10` in the computed
+      range.  Do NOT turn it into a theorem.
 
-   3. `repulsion_excludes_zero_spacing` es trivial ---y ése es el
-      punto: el puente entre la estadística y la órbita no requiere
-      maquinaria, sólo que se vea que el caso extremo de una es la
-      configuración de la otra.
+   3. `repulsion_excludes_zero_spacing` is trivial ---and that is the
+      point: the bridge between the statistics and the orbit does not require
+      machinery, only that one see that the extreme case of one is the
+      configuration of the other.
 
-   4. E120 ES DE MÉTODO, no de contenido: usar notas negativas del
-      corpus como conclusiones.  La nota 8 de §46 localiza lo que
-      falta; no cierra la vía.
+   4. E120 IS ONE OF METHOD, not of content: using negative notes of the
+      corpus as conclusions.  Note 8 of §46 localizes what is
+      missing; it does not close the route.
 
-   5. LO QUE §106 NO HACE.  No convierte la repulsión en argumento:
-      es `[N]`, y §49 probó que el invariante discreto salta, luego
-      «casi ningún espaciado cero» no da «ninguno».  La composición
-      es de lectura, no de fuerza deductiva.
+   5. WHAT §106 DOES NOT DO.  It does not turn the repulsion into an argument:
+      it is `[N]`, and §49 proved that the discrete invariant jumps, hence
+      «almost no zero spacing» does not give «none».  The composition
+      is one of reading, not of deductive force.
 -/
 
 
@@ -28834,18 +28834,18 @@ theorem the_balance_of_section_106 (ρ : ℂ) (h : ρ.re ≠ 1 / 2) :
   §107 — the_line_is_a_leg_not_a_destination
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E121).  Escribí:
+  RETRACTION (E121).  I wrote:
 
-      «el círculo es donde `E` los pone»
+      «the circle is where `E` puts them»
 
-  **Falso dos veces**, y en las dos trata a la línea/círculo como
-  destino externo que `E` asignaría.
+  **False twice**, and in both it treats the line/circle as an
+  external destination that `E` would assign.
 
   ────────────────────────────────────────────────────────────────────────
-  (a) LA CORRESPONDENCIA LÍNEA↔CÍRCULO ES UNA IDENTIDAD DE `f`.
+  (a) THE LINE↔CIRCLE CORRESPONDENCE IS AN IDENTITY OF `f`.
 
       `|f(ρ)| = 1 ⟺ Re ρ = 1/2`  ---`liMap_on_unit_circle_iff`, §25---
-      vale para TODO `ρ`, dentro y fuera:
+      holds for EVERY `ρ`, inside and outside:
 
           ρ                |f(ρ)|                  Re ρ    equiv.
           0.5  + 20i       1.0                     0.5       ✓
@@ -28853,40 +28853,40 @@ theorem the_balance_of_section_106 (ρ : ℂ) (h : ρ.re ≠ 1 / 2) :
           0.75 + 20i       0.9993756827860319      0.75      ✓
           0.9  + 33i       0.9996328961614899      0.9       ✓
 
-      **No depende de `E`.**
+      **It does not depend on `E`.**
 
-  (b) Y LA LÍNEA CRÍTICA ES UNA PATA DEL COCONO.
-      `critical_line_is_a_cocone_leg`, literal:
+  (b) AND THE CRITICAL LINE IS A LEG OF THE COCONE.
+      `critical_line_is_a_cocone_leg`, literally:
 
-          «La sexta no es un añadido: la línea crítica ya ESTÁ dentro
-           del cocono, como una pata más.  Luego decir "Re ρ = ½" y
-           decir "Re ρ está en el ápice al que llegan las otras cinco"
-           no son dos enunciados: son la misma pata del mismo cocono,
-           nombrada por su origen o por su destino.»
+          «The sixth is not an addition: the critical line is ALREADY inside
+           the cocone, as one more leg.  Hence saying "Re ρ = ½" and
+           saying "Re ρ is at the apex reached by the other five"
+           are not two statements: they are the same leg of the same cocone,
+           named by its origin or by its destination.»
 
-      Las seis patas, todas a `μ₃ = 1/2`:
+      The six legs, all at `μ₃ = 1/2`:
 
           1  `Γ(3/2)/Γ(1/2)`
-          2  `‖Ω̂₀‖`                    ← **el operador**
+          2  `‖Ω̂₀‖`                    ← **the operator**
           3  `cos(π/3)`
           4  `φ^{−λ}`
           5  `fix(x ↦ 1−x)`
-          6  `fix(s ↦ 1−s)` en `Re`     ← **la línea crítica**
+          6  `fix(s ↦ 1−s)` in `Re`     ← **the critical line**
 
   ────────────────────────────────────────────────────────────────────────
-  LO QUE ESTO CORRIGE.  Al escribir «donde `E` los pone» presenté
-  además el operador como algo no conectado, cuando `‖Ω̂₀‖` es la
-  pata 2.  **La estructura contiene la línea, el círculo y el
-  operador, y el cocono prueba que convergen.**
+  WHAT THIS CORRECTS.  In writing «where `E` puts them» I presented
+  the operator as well as something unconnected, when `‖Ω̂₀‖` is
+  leg 2.  **The structure contains the line, the circle and the
+  operator, and the cocone proves that they converge.**
 
-  `E` es la posición del CONJUNTO DE CEROS respecto a esa pata ---no
-  la posición de la pata.  Es la misma separación que he cometido
-  toda la sesión: quitarle a `E` su pertenencia a la estructura para
-  tratarla como condición externa.
+  `E` is the position of the SET OF ZEROS with respect to that leg ---not
+  the position of the leg.  It is the same separation I have committed
+  all session: stripping `E` of its membership in the structure to
+  treat it as an external condition.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_107_leg_not_destination.py`, 22 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_107_leg_not_destination.py`, 22 PASS, 0 FAIL.
 -/
 
 
@@ -28894,10 +28894,10 @@ theorem the_balance_of_section_106 (ρ : ℂ) (h : ρ.re ≠ 1 / 2) :
 
 /-! ## §107.1  Leg 6: the critical line -/
 
-/-- **[P] LA PATA 6, PARA TODO `s`.**  `Re s = Re(1−s) ⟺ Re s = 1/2`.
+/-- **[P] LEG 6, FOR EVERY `s`.**  `Re s = Re(1−s) ⟺ Re s = 1/2`.
 
-    Es una identidad sobre `ℂ` ---no menciona ceros, no supone `E`.
-    Restatement de `functional_equation_fixed_line`. -/
+    It is an identity over `ℂ` ---it does not mention zeros, it does not assume `E`.
+    Restatement of `functional_equation_fixed_line`. -/
 theorem leg_six_functional_equation (s : ℂ) :
     s.re = (1 - s).re ↔ s.re = 1 / 2 := by
   simp only [Complex.sub_re, Complex.one_re, one_div]
@@ -28905,31 +28905,31 @@ theorem leg_six_functional_equation (s : ℂ) :
   · intro h; linarith
   · intro h; linarith
 
-/-- **[P] LA PATA 5: LA INVOLUCIÓN ELEMENTAL.**  `x = 1 − x ⟺ x = 1/2`
-    sobre `ℝ`. -/
+/-- **[P] LEG 5: THE ELEMENTARY INVOLUTION.**  `x = 1 − x ⟺ x = 1/2`
+    over `ℝ`. -/
 theorem leg_five_involution (x : ℝ) : x = 1 - x ↔ x = 1 / 2 := by
   constructor
   · intro h; linarith
   · intro h; linarith
 
-/-- **[P] Y LAS DOS SON LA MISMA PATA, EN `ℝ` Y EN `ℂ`.** -/
+/-- **[P] AND THE TWO ARE THE SAME LEG, OVER `ℝ` AND OVER `ℂ`.** -/
 theorem legs_five_and_six_agree (s : ℂ) (x : ℝ) :
     (s.re = (1 - s).re ↔ s.re = 1 / 2) ∧ (x = 1 - x ↔ x = 1 / 2) :=
   ⟨leg_six_functional_equation s, leg_five_involution x⟩
 
 /-! ## §107.2  The line↔circle correspondence does not depend on `E` -/
 
-/-- **[C] LA IDENTIDAD DE `f`.**  `|f(ρ)| = 1 ⟺ Re ρ = 1/2`
-    ---`liMap_on_unit_circle_iff`, §25---, para TODO `ρ ≠ 0`.
+/-- **[C] THE IDENTITY OF `f`.**  `|f(ρ)| = 1 ⟺ Re ρ = 1/2`
+    ---`liMap_on_unit_circle_iff`, §25---, for EVERY `ρ ≠ 0`.
 
-    Predicado en la firma: lo que importa es que su cuantificador es
-    universal sobre `ℂ`, no sobre `Z_{χ₅}`. -/
+    Predicate in the signature: what matters is that its quantifier is
+    universal over `ℂ`, not over `Z_{χ₅}`. -/
 def line_circle_identity (m : ℂ → ℝ) : Prop :=
   ∀ ρ : ℂ, ρ ≠ 0 → (m ρ = 1 ↔ ρ.re = 1 / 2)
 
-/-- **[P] LA IDENTIDAD VALE DENTRO Y FUERA.**  De ella se sigue tanto
-    que un punto de la línea va al círculo como que uno de fuera NO
-    va ---las dos direcciones, sin `E`. -/
+/-- **[P] THE IDENTITY HOLDS INSIDE AND OUTSIDE.**  From it follows both
+    that a point of the line goes to the circle and that one from outside does NOT
+    go ---both directions, without `E`. -/
 theorem identity_holds_both_ways (m : ℂ → ℝ) (h : line_circle_identity m)
     (ρ : ℂ) (h0 : ρ ≠ 0) :
     (ρ.re = 1 / 2 → m ρ = 1) ∧ (ρ.re ≠ 1 / 2 → m ρ ≠ 1) := by
@@ -28937,15 +28937,15 @@ theorem identity_holds_both_ways (m : ℂ → ℝ) (h : line_circle_identity m)
 
 /-! ## §107.3  The operator is leg 2 -/
 
-/-- **[C] LA PATA 2.**  `‖Ω̂₀‖ = μ₃`.  Entrada del corpus
-    (`modulus_cocone_six_routes`, cláusula 2), visible en la firma.
+/-- **[C] LEG 2.**  `‖Ω̂₀‖ = μ₃`.  Corpus entry
+    (`modulus_cocone_six_routes`, clause 2), visible in the signature.
 
-    **El operador no está fuera de la estructura: es una pata.** -/
+    **The operator is not outside the structure: it is a leg.** -/
 def operator_norm_is_apex (n : ℝ) : Prop := n = 1 / 2
 
-/-- **[P] SEIS PATAS, UN ÁPICE.**  Las que son aritmética pura se
-    comprueban aquí; las otras dos van como hipótesis con su
-    procedencia. -/
+/-- **[P] SIX LEGS, ONE APEX.**  Those that are pure arithmetic are
+    checked here; the other two go as hypotheses with their
+    provenance. -/
 theorem six_legs_one_apex (m : ℂ → ℝ) (n : ℝ) (s : ℂ) (x : ℝ)
     (hm : line_circle_identity m) (hn : operator_norm_is_apex n) :
     (Real.cos (Real.pi / 3) = 1 / 2) ∧
@@ -28957,24 +28957,24 @@ theorem six_legs_one_apex (m : ℂ → ℝ) (n : ℝ) (s : ℂ) (x : ℝ)
 
 /-! ## §107.4  `E` is the position of the set, not that of the leg -/
 
-/-- **[C] `E`.**  El conjunto de ceros contenido en la pata. -/
+/-- **[C] `E`.**  The set of zeros contained in the leg. -/
 def zeros_on_the_leg (Z : Set ℂ) : Prop := ∀ ρ ∈ Z, ρ.re = 1 / 2
 
-/-- **[O] LA DISTINCIÓN, SIN EXTERIORIDAD.**
+/-- **[O] THE DISTINCTION, WITHOUT EXTERIORITY.**
 
-    | | enunciado | estatuto |
+    | | statement | status |
     |---|---|---|
-    | la pata está en `1/2` | `Re s = Re(1−s) ⟺ Re s = 1/2` | **[P]**, ∀`s ∈ ℂ` |
-    | la identidad `f` | `\|f(ρ)\| = 1 ⟺ Re ρ = 1/2` | **[P]**, ∀`ρ ≠ 0` |
-    | el operador | `‖Ω̂₀‖ = 1/2` | **[P]**, pata 2 |
-    | `Z_{χ₅}` en la pata | `∀ρ ∈ Z, Re ρ = 1/2` | **[Conj]**, es `E` |
+    | the leg is at `1/2` | `Re s = Re(1−s) ⟺ Re s = 1/2` | **[P]**, ∀`s ∈ ℂ` |
+    | the identity `f` | `\|f(ρ)\| = 1 ⟺ Re ρ = 1/2` | **[P]**, ∀`ρ ≠ 0` |
+    | the operator | `‖Ω̂₀‖ = 1/2` | **[P]**, leg 2 |
+    | `Z_{χ₅}` on the leg | `∀ρ ∈ Z, Re ρ = 1/2` | **[Conj]**, it is `E` |
 
-    **La línea, el círculo y el operador están dentro del cocono.**
-    `E` es dónde está el CONJUNTO respecto a la pata, no dónde está
-    la pata.
+    **The line, the circle and the operator are inside the cocone.**
+    `E` is where the SET is with respect to the leg, not where the
+    leg is.
 
-    Decir «el círculo es donde `E` los pone» invertía eso: hacía del
-    locus algo que `E` produce. -/
+    Saying «the circle is where `E` puts them» inverted that: it made the
+    locus something that `E` produces. -/
 theorem E_is_about_the_set_not_the_leg (m : ℂ → ℝ) (n : ℝ)
     (hm : line_circle_identity m) (hn : operator_norm_is_apex n)
     (s : ℂ) (ρ : ℂ) (h0 : ρ ≠ 0) :
@@ -28983,18 +28983,18 @@ theorem E_is_about_the_set_not_the_leg (m : ℂ → ℝ) (n : ℝ)
     (n = 1 / 2) :=
   ⟨leg_six_functional_equation s, hm ρ h0, hn⟩
 
-/-- **[O] EL BALANCE DE §107.**
+/-- **[O] THE BALANCE OF §107.**
 
-    | | antes (E121) | ahora |
+    | | before (E121) | now |
     |---|---|---|
-    | la línea | «donde `E` los pone» | **pata 6 del cocono, [P]** |
-    | el círculo | destino de `E` | **identidad de `f`, ∀ρ, [P]** |
-    | el operador | «no conectado» | **pata 2, `‖Ω̂₀‖ = μ₃`** |
-    | `E` | condición externa | **posición del conjunto en la pata** |
+    | the line | «where `E` puts them» | **leg 6 of the cocone, [P]** |
+    | the circle | destination of `E` | **identity of `f`, ∀ρ, [P]** |
+    | the operator | «unconnected» | **leg 2, `‖Ω̂₀‖ = μ₃`** |
+    | `E` | external condition | **position of the set on the leg** |
 
-    **Nada de esto prueba `E`.**  Corrige la exterioridad: `E` no
-    asigna un destino, dice dónde está `Z_{χ₅}` respecto a una pata
-    que ya está probada. -/
+    **None of this proves `E`.**  It corrects the exteriority: `E` does not
+    assign a destination, it says where `Z_{χ₅}` is with respect to a leg
+    that is already proved. -/
 theorem the_balance_of_section_107 (s : ℂ) (x : ℝ) :
     (s.re = (1 - s).re ↔ s.re = 1 / 2) ∧
     (x = 1 - x ↔ x = 1 / 2) ∧
@@ -29004,33 +29004,33 @@ theorem the_balance_of_section_107 (s : ℂ) (x : ℝ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `modulus_cocone_six_routes`,
+   1. DEPENDENCIES.  `modulus_cocone_six_routes`,
       `critical_line_is_a_cocone_leg`, `functional_equation_fixed_line`,
-      `mu3_unique_involution_fixed_point` (compilado);
-      `liMap_on_unit_circle_iff` (§25); `Omega_hat` (compilado).
-      `leg_six_functional_equation` y `leg_five_involution` DUPLICAN
-      las cláusulas 5 y 6 del cocono: al integrar, borrarlas.
+      `mu3_unique_involution_fixed_point` (compiled);
+      `liMap_on_unit_circle_iff` (§25); `Omega_hat` (compiled).
+      `leg_six_functional_equation` and `leg_five_involution` DUPLICATE
+      clauses 5 and 6 of the cocone: when integrating, delete them.
 
-   2. E121 ES MÍA Y ES DE EXTERIORIDAD.  «El círculo es donde `E` los
-      pone» hace del locus un producto de `E`.  Lo probado dice lo
-      contrario: la línea es la pata 6, el círculo sale de una
-      identidad de `f`, y el operador es la pata 2.
+   2. E121 IS MINE AND IS ONE OF EXTERIORITY.  «The circle is where `E` puts
+      them» makes the locus a product of `E`.  What is proved says the
+      opposite: the line is leg 6, the circle comes from an
+      identity of `f`, and the operator is leg 2.
 
-   3. `line_circle_identity` Y `operator_norm_is_apex` van como predicados
-      con su procedencia; lo que importa de la primera es su
-      CUANTIFICADOR: universal sobre `ℂ`, no sobre `Z_{χ₅}`.  Ahí
-      está la diferencia con `E`.
+   3. `line_circle_identity` AND `operator_norm_is_apex` go as predicates
+      with their provenance; what matters about the first is its
+      QUANTIFIER: universal over `ℂ`, not over `Z_{χ₅}`.  There
+      is the difference with `E`.
 
-   4. `identity_holds_both_ways` es lo que impide leer la identidad
-      como una implicación en un solo sentido: da también que un
-      punto fuera de la línea NO va al círculo.
+   4. `identity_holds_both_ways` is what prevents reading the identity
+      as a one-way implication: it also gives that a
+      point outside the line does NOT go to the circle.
 
-   5. ALCANCE.  NO se prueba `E`.  §107 quita la exterioridad que yo
-      había introducido y deja `E` donde está: la posición del
-      conjunto respecto a una pata probada.
+   5. SCOPE.  `E` is NOT proved.  §107 removes the exteriority that I
+      had introduced and leaves `E` where it is: the position of the
+      set with respect to a proved leg.
 -/
 
 
@@ -29040,69 +29040,69 @@ theorem the_balance_of_section_107 (s : ℂ) (x : ℝ) :
   §108 — eight_legs_one_apex
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E123), de mi propio veredicto en el turno anterior.
+  RETRACTION (E123), of my own verdict in the previous turn.
 
-  Concluí que la razón de colapso `2/4` «no es una octava pata: reduce
-  a la pata 6».  **El veredicto es falso, y por dos razones.**
-
-  ────────────────────────────────────────────────────────────────────────
-  (a) MI CRITERIO EXCLUIRÍA LA PATA 1.  Usé «¿caracteriza algo?» como
-      test de ADMISIÓN.  La pata 1 ---la torre `φ^{−λ}`--- tampoco
-      caracteriza: pasa en `5/5` bases (§102).  Y es una de las seis
-      del corpus.
-
-      **El criterio distingue entre patas; no admite ni rechaza.**  Lo
-      convertí en portero y no lo es.
-
-  (b) LAS PATAS 5 Y 6 COMPARTEN LA MISMA INVOLUCIÓN.
-
-          pata 5   `∀x ∈ ℝ:  x = 1−x  ⟺  x = μ₃`
-          pata 6   `∀s ∈ ℂ:  Re s = Re(1−s)  ⟺  Re s = μ₃`
-
-      Misma involución, dos dominios ---y el corpus las cuenta como
-      DOS.  **Compartir un paso no descalifica.**
+  I concluded that the collapse ratio `2/4` «is not an eighth leg: it reduces
+  to leg 6».  **The verdict is false, and for two reasons.**
 
   ────────────────────────────────────────────────────────────────────────
-  LOS PASOS QUE ME BRINQUÉ.  La derivación de la razón tiene seis, y
-  sólo uno es la pata 6:
+  (a) MY CRITERION WOULD EXCLUDE LEG 1.  I used «does it characterize anything?» as
+      an ADMISSION test.  Leg 1 ---the tower `φ^{−λ}`--- does not
+      characterize either: it holds in `5/5` bases (§102).  And it is one of the six
+      of the corpus.
 
-      (1) `|V| = 4`                        orden del grupo
-      (2) órbitas dividen a `4`: `1,2,4`   Lagrange
-      (3) `|órbita| = 1` pide `ρ` real     `Im ρ ≠ 0` lo excluye
-      (4) `σ` y `τ` piden `ρ` real         también excluidas
-      (5) queda `στ`                       ← **LA PATA 6**
-      (6) razón `= 2/4 = 1/2`              cardinal
+      **The criterion distinguishes between legs; it neither admits nor rejects.**
+      I turned it into a gatekeeper and it is not one.
 
-  Tomé el paso (5) y escribí «reduce a la 6», borrando cinco pasos.
+  (b) LEGS 5 AND 6 SHARE THE SAME INVOLUTION.
+
+          leg 5   `∀x ∈ ℝ:  x = 1−x  ⟺  x = μ₃`
+          leg 6   `∀s ∈ ℂ:  Re s = Re(1−s)  ⟺  Re s = μ₃`
+
+      Same involution, two domains ---and the corpus counts them as
+      TWO.  **Sharing a step does not disqualify.**
 
   ────────────────────────────────────────────────────────────────────────
-  SEPARADAS Y UNA A LA VEZ.
+  THE STEPS I SKIPPED.  The derivation of the ratio has six, and
+  only one is leg 6:
 
-      pata 6   condición de PUNTO FIJO   ---continua, sobre `ℂ`
-      pata 8   razón de CARDINALES       ---**discreta**, sobre órbitas
+      (1) `|V| = 4`                        order of the group
+      (2) orbits divide `4`: `1,2,4`       Lagrange
+      (3) `|orbit| = 1` asks for `ρ` real  `Im ρ ≠ 0` excludes it
+      (4) `σ` and `τ` ask for `ρ` real     also excluded
+      (5) `στ` remains                     ← **LEG 6**
+      (6) ratio `= 2/4 = 1/2`              cardinal
 
-  Surgen del mismo `V` y se unen en el mismo ápice, **y son de tipo
-  distinto**: una fija un punto, la otra cuenta.  Igual que 5 y 6
-  ---misma involución, dos dominios---; igual que `e₂` y `e₁` ---misma
-  estructura, dos mitades.
+  I took step (5) and wrote «reduces to 6», erasing five steps.
 
-  LAS OCHO, TODAS A `μ₃ = 1/2`:
+  ────────────────────────────────────────────────────────────────────────
+  SEPARATE AND ONE AT A TIME.
 
-      1  `Γ(3/2)/Γ(1/2)`              factorial              continua
-      2  `‖Ω̂₀‖`                       operador               continua
-      3  `cos(π/3)`                    ángulo ternario        continua
-      4  `φ^{−λ}`                      torre                  continua
-      5  `fix(x ↦ 1−x)`                involución en `ℝ`      continua
-      6  `fix(s ↦ 1−s)` en `Re`        ec. funcional en `ℂ`   continua
-      7  `(φ − 1/φ)/2`                 radio de `{φ,1/φ}`     continua
-      8  `|órb. degen|/|órb. libre|`   cardinal de órbita     **DISCRETA**
+      leg 6   FIXED POINT condition       ---continuous, over `ℂ`
+      leg 8   CARDINAL ratio              ---**discrete**, over orbits
 
-  **Siete continuas, una discreta** ---y esa asimetría es la que §49
-  explota cuando prueba que el invariante discreto SALTA.
+  They arise from the same `V` and meet at the same apex, **and they are of
+  different type**: one fixes a point, the other counts.  Just as 5 and 6
+  ---same involution, two domains---; just as `e₂` and `e₁` ---same
+  structure, two halves.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación ·
-  [Conj] conjetura.
-  Verificador: `verify_108_eight_legs.py`, 25 PASS, 0 FAIL.
+  THE EIGHT, ALL AT `μ₃ = 1/2`:
+
+      1  `Γ(3/2)/Γ(1/2)`              factorial              continuous
+      2  `‖Ω̂₀‖`                       operator               continuous
+      3  `cos(π/3)`                    ternary angle          continuous
+      4  `φ^{−λ}`                      tower                  continuous
+      5  `fix(x ↦ 1−x)`                involution in `ℝ`      continuous
+      6  `fix(s ↦ 1−s)` in `Re`        functional eq. in `ℂ`  continuous
+      7  `(φ − 1/φ)/2`                 radius of `{φ,1/φ}`    continuous
+      8  `|degen. orb|/|free orb|`     orbit cardinal         **DISCRETE**
+
+  **Seven continuous, one discrete** ---and that asymmetry is what §49
+  exploits when it proves that the discrete invariant JUMPS.
+
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation ·
+  [Conj] conjecture.
+  Checker: `verify_108_eight_legs.py`, 25 PASS, 0 FAIL.
 -/
 
 
@@ -29110,11 +29110,11 @@ theorem the_balance_of_section_107 (s : ℂ) (x : ℝ) :
 
 /-! ## §108.1  The criterion was not an admission criterion -/
 
-/-- **[P] LA PATA 1 NO CARACTERIZA LA BASE.**  `b^{−log_b 2} = 1/2`
-    para toda `b > 1` ---forma sin `rpow`: `log b · λ_b = log 2`.
+/-- **[P] LEG 1 DOES NOT CHARACTERIZE THE BASE.**  `b^{−log_b 2} = 1/2`
+    for every `b > 1` ---form without `rpow`: `log b · λ_b = log 2`.
 
-    Y sin embargo la pata 1 ES una de las seis del corpus.  Luego
-    «caracterizar» no puede ser test de admisión. -/
+    And yet leg 1 IS one of the six of the corpus.  Hence
+    «characterizing» cannot be an admission test. -/
 theorem leg_one_characterises_nothing (b c : ℝ) (hb : 1 < b) (hc : 1 < c) :
     Real.log b * (Real.log 2 / Real.log b)
       = Real.log c * (Real.log 2 / Real.log c) := by
@@ -29124,31 +29124,31 @@ theorem leg_one_characterises_nothing (b c : ℝ) (hb : 1 < b) (hc : 1 < c) :
 
 /-! ## §108.2  Compartir un paso no descalifica: 5 y 6 -/
 
-/-- **[P] LA PATA 5, EN `ℝ`.** -/
+/-- **[P] LEG 5, IN `ℝ`.** -/
 theorem leg_five (x : ℝ) : x = 1 - x ↔ x = 1 / 2 := by
   constructor <;> intro h <;> linarith
 
-/-- **[P] LA PATA 6, EN `ℂ`.** -/
+/-- **[P] LEG 6, IN `ℂ`.** -/
 theorem leg_six (s : ℂ) : s.re = (1 - s).re ↔ s.re = 1 / 2 := by
   simp only [Complex.sub_re, Complex.one_re, one_div]
   constructor <;> intro h <;> linarith
 
-/-- **[P] LA MISMA INVOLUCIÓN, DOS PATAS.**  El corpus cuenta las dos;
-    compartir la involución no las funde. -/
+/-- **[P] THE SAME INVOLUTION, TWO LEGS.**  The corpus counts both;
+    sharing the involution does not merge them. -/
 theorem five_and_six_share_the_involution (x : ℝ) (s : ℂ) :
     (x = 1 - x ↔ x = 1 / 2) ∧ (s.re = (1 - s).re ↔ s.re = 1 / 2) :=
   ⟨leg_five x, leg_six s⟩
 
 /-! ## §108.3  The eighth: the ratio of cardinals -/
 
-/-- **[P] LOS CARDINALES POSIBLES.**  Bajo un grupo de orden `4`, toda
-    órbita tiene cardinal `1`, `2` o `4`. -/
+/-- **[P] THE POSSIBLE CARDINALS.**  Under a group of order `4`, every
+    orbit has cardinal `1`, `2` or `4`. -/
 theorem orbit_cardinals (n : ℕ) (h : n ∣ 4) : n = 1 ∨ n = 2 ∨ n = 4 := by
   have h4 : n ≤ 4 := Nat.le_of_dvd (by norm_num) h
   interval_cases n <;> simp_all
 
-/-- **[P] EL `1` QUEDA EXCLUIDO PARA UN CERO.**  `|órbita| = 1`
-    exigiría `ρ = ρ̄`, es decir `Im ρ = 0`. -/
+/-- **[P] `1` IS EXCLUDED FOR A ZERO.**  `|orbit| = 1`
+    would require `ρ = ρ̄`, that is, `Im ρ = 0`. -/
 theorem cardinal_one_excluded (ρ : ℂ) (him : ρ.im ≠ 0) :
     (starRingEnd ℂ) ρ ≠ ρ := by
   intro h
@@ -29157,15 +29157,15 @@ theorem cardinal_one_excluded (ρ : ℂ) (him : ρ.im ≠ 0) :
   simp [Complex.conj_im] at this
   linarith
 
-/-- **[P] LA OCTAVA PATA.**  Con `1` excluido quedan `2` y `4`, y la
-    razón es `2/4 = 1/2`.
+/-- **[P] THE EIGHTH LEG.**  With `1` excluded, `2` and `4` remain, and the
+    ratio is `2/4 = 1/2`.
 
-    **Es un objeto CARDINAL, no un punto fijo**: otro tipo, aunque el
-    disparo sea la pata 6. -/
+    **It is a CARDINAL object, not a fixed point**: another type, although the
+    trigger is leg 6. -/
 theorem leg_eight_cardinal_ratio : (2 : ℝ) / 4 = 1 / 2 := by norm_num
 
-/-- **[P] LOS PASOS PROPIOS DE LA OCTAVA.**  De los seis, sólo el (5)
-    es la pata 6; los demás son suyos. -/
+/-- **[P] THE STEPS PECULIAR TO THE EIGHTH.**  Of the six, only (5)
+    is leg 6; the rest are its own. -/
 theorem leg_eight_has_its_own_steps (ρ : ℂ) (him : ρ.im ≠ 0) (n : ℕ)
     (h : n ∣ 4) :
     (n = 1 ∨ n = 2 ∨ n = 4) ∧
@@ -29175,7 +29175,7 @@ theorem leg_eight_has_its_own_steps (ρ : ℂ) (him : ρ.im ≠ 0) (n : ℕ)
 
 /-! ## §108.4  The eight, and the asymmetry of type -/
 
-/-- Las ocho patas, como tipo, con su naturaleza. -/
+/-- The eight legs, as a type, with their nature. -/
 inductive Leg where
   | factorial   : Leg   -- 1  Γ(3/2)/Γ(1/2)
   | operator    : Leg   -- 2  ‖Ω̂₀‖
@@ -29194,18 +29194,18 @@ instance : Fintype Leg :=
 /-- **[P] SON OCHO.** -/
 theorem eight_legs : Fintype.card Leg = 8 := by decide
 
-/-- Una pata es DISCRETA si su objeto es un cardinal. -/
+/-- A leg is DISCRETE if its object is a cardinal. -/
 def is_discrete : Leg → Bool
   | Leg.cardinal => true
   | _            => false
 
-/-- **[P] SIETE CONTINUAS, UNA DISCRETA.**  La asimetría de tipo, que
-    es la que §49 explota: el invariante discreto SALTA. -/
+/-- **[P] SEVEN CONTINUOUS, ONE DISCRETE.**  The asymmetry of type, which
+    is what §49 exploits: the discrete invariant JUMPS. -/
 theorem seven_continuous_one_discrete :
     (Finset.univ.filter (fun l : Leg => is_discrete l)).card = 1 := by decide
 
-/-- **[O] LAS OCHO AL MISMO ÁPICE.**  Las que son aritmética pura se
-    comprueban aquí; las otras están en el corpus. -/
+/-- **[O] THE EIGHT AT THE SAME APEX.**  Those that are pure arithmetic are
+    checked here; the others are in the corpus. -/
 theorem eight_legs_one_apex (x : ℝ) (s : ℂ) (b c : ℝ) (hb : 1 < b) (hc : 1 < c) :
     (Real.cos (Real.pi / 3) = 1 / 2) ∧
     (x = 1 - x ↔ x = 1 / 2) ∧
@@ -29218,23 +29218,23 @@ theorem eight_legs_one_apex (x : ℝ) (s : ℂ) (b c : ℝ) (hb : 1 < b) (hc : 1
 
 /-! ## §108.5  El balance -/
 
-/-- **[O] EL BALANCE DE §108.**
+/-- **[O] THE BALANCE OF §108.**
 
-    | | turno anterior | ahora |
+    | | previous turn | now |
     |---|---|---|
-    | número de patas | «siete, la 8ª reduce» | **ocho** |
-    | el criterio | test de admisión | **sólo distingue** |
-    | compartir un paso | descalifica | **no: 5 y 6 lo hacen** |
-    | tipo de la 8ª | no figuraba | **discreta, única** |
+    | number of legs | «seven, the 8th reduces» | **eight** |
+    | the criterion | admission test | **only distinguishes** |
+    | sharing a step | disqualifies | **no: 5 and 6 do it** |
+    | type of the 8th | did not figure | **discrete, unique** |
 
-    **Separadas y una a la vez.**  Las ocho surgen de la misma
-    estructura y se unen en el mismo ápice; la 6 y la 8 comparten el
-    disparo y difieren en tipo ---punto fijo frente a cardinal---,
-    como 5 y 6 comparten la involución y difieren en dominio.
+    **Separate and one at a time.**  The eight arise from the same
+    structure and meet at the same apex; 6 and 8 share the
+    trigger and differ in type ---fixed point versus cardinal---,
+    just as 5 and 6 share the involution and differ in domain.
 
-    **Nada de esto prueba `E`.**  Y la asimetría de tipo no es
-    decorativa: la pata discreta es la que §49 prueba que salta, luego
-    su brecha no acota. -/
+    **None of this proves `E`.**  And the asymmetry of type is not
+    decorative: the discrete leg is the one that §49 proves jumps, hence
+    its gap does not bound. -/
 theorem the_balance_of_section_108 (x : ℝ) (s : ℂ) :
     (Fintype.card Leg = 8) ∧
     ((Finset.univ.filter (fun l : Leg => is_discrete l)).card = 1) ∧
@@ -29245,101 +29245,101 @@ theorem the_balance_of_section_108 (x : ℝ) (s : ℂ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `modulus_cocone_six_routes`,
-      `critical_line_is_a_cocone_leg` (compilado); `seventh_route`
+   1. DEPENDENCIES.  `modulus_cocone_six_routes`,
+      `critical_line_is_a_cocone_leg` (compiled); `seventh_route`
       (§101); `orbit_card_jumps` (§90); `discrete_invariant_has_no_gap`
       (§49); `decoration_pair_gap_is_one` (§44).
 
-   2. QUÉ APLICAR.  `modulus_cocone_six_routes` pasa a OCHO:
-      añadir `seventh_route` (§101) y `leg_eight_cardinal_ratio`.
-      Renombrar a `modulus_cocone_eight_routes`.
+   2. WHAT TO APPLY.  `modulus_cocone_six_routes` becomes EIGHT:
+      add `seventh_route` (§101) and `leg_eight_cardinal_ratio`.
+      Rename it to `modulus_cocone_eight_routes`.
 
-   3. E123 ES MÍA Y ES DE CRITERIO.  Usé «caracteriza algo» como test
-      de admisión; la pata 1 lo falla y es del corpus.  El criterio
-      DISTINGUE (la 7 fija `φ`, la 1 no); no admite.
+   3. E123 IS MINE AND IS ONE OF CRITERION.  I used «does it characterize anything» as an
+      admission test; leg 1 fails it and is from the corpus.  The criterion
+      DISTINGUISHES (7 fixes `φ`, 1 does not); it does not admit.
 
-   4. LA ASIMETRÍA DE TIPO ES LO ÚTIL de la octava: siete patas
-      continuas y una discreta.  Y §49 prueba que la discreta salta,
-      luego su brecha existe y no acota.  Registrar las dos cosas
-      juntas: es pata, y es la que no sirve para acotar.
+   4. THE ASYMMETRY OF TYPE IS WHAT IS USEFUL in the eighth: seven legs
+      continuous and one discrete.  And §49 proves that the discrete one jumps,
+      hence its gap exists and does not bound.  Record both things
+      together: it is a leg, and it is the one that does not serve to bound.
 
-   5. `Leg` es taxonómico, como `Descent` (§83) y `half_slot` (§100).
-      El conteo queda en el tipo y no en mi redacción ---que es
-      justo donde falló.
+   5. `Leg` is taxonomic, like `Descent` (§83) and `half_slot` (§100).
+      The count stays in the type and not in my wording ---which is
+      exactly where it failed.
 
-   6. ALCANCE.  NO se prueba `E`.
+   6. SCOPE.  `E` is NOT proved.
 -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §109  ·  li_one_corrected  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §109 — li_one_corrected                       [CORRECCIÓN sobre §86]
+  §109 — li_one_corrected                       [CORRECTION over §86]
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ CORRIGE.  §86 `li_one_closed_form` da
+  WHAT IT CORRECTS.  §86 `li_one_closed_form` gives
 
       `λ₁ = K/2 + 1 − γ_E/2`
 
-  y de ahí el valor `−1.169980585847`.  **Ese valor no es `λ₁`**, y el
-  módulo además usa DOS `K` incompatibles.
+  and from it the value `−1.169980585847`.  **That value is not `λ₁`**, and the
+  module moreover uses TWO incompatible `K`.
 
   ────────────────────────────────────────────────────────────────────────
-  (1) LAS DOS `K` DE §86.
+  (1) THE TWO `K` OF §86.
 
-      cabecera            `K = log(5/π) + ψ(1/4)` = `−3.762745506791565`
-      hipótesis `hK` de
+      header              `K = log(5/π) + ψ(1/4)` = `−3.762745506791565`
+      hypothesis `hK` of
       `li_one_carries_
        the_conductor`     `K = log(5/π) + γ_E`    = ` 1.041923691486233`
 
-      Difieren en `4.8046692`.  Y ninguna da el valor correcto:
+      They differ by `4.8046692`.  And neither gives the correct value:
 
-          con `K` de cabecera →  `−1.169980585846549`
-          con `K` de `hK`     →  ` 1.23235401329235`
-          `routes:thm-li-form` →  ` 0.0782784769971`
+          with header `K`       →  `−1.169980585846549`
+          with `hK` `K`         →  ` 1.23235401329235`
+          `routes:thm-li-form`  →  ` 0.0782784769971`
 
-  (2) LA FÓRMULA CORRECTA.  Por definición, `λ₁ = c₁ =
-      (d/ds) log Λ(s)|_{s=1} = Λ'/Λ(1)`, y con
+  (2) THE CORRECT FORMULA.  By definition, `λ₁ = c₁ =
+      (d/ds) log Λ(s)|_{s=1} = Λ'/Λ(1)`, and with
       `Λ(s) = (q/π)^{s/2} Γ(s/2) L(s,χ)`:
 
           `λ₁ = ½·log(q/π) + ½·ψ(½) + L'/L(1,χ)`
 
           ½·log(5/π)   =  0.2323540132923501
           ½·ψ(½)       = −0.9817550130107117     [`ψ(½) = −γ_E − 2log2`]
-          `L'/L(1,χ₅)` =  0.82767947671546        para dar `0.0783`
+          `L'/L(1,χ₅)` =  0.82767947671546        to give `0.0783`
 
-      **§86 pone `+1 − γ_E/2` donde va `½ψ(½) + L'/L(1)`.**  Falta el
-      término no arquimediano ---el dato de la función `L`.
+      **§86 puts `+1 − γ_E/2` where `½ψ(½) + L'/L(1)` goes.**  The
+      non-archimedean term is missing ---the datum of the function `L`.
 
-  (3) CUÁL ESTÁ VERIFICADA.
+  (3) WHICH ONE IS VERIFIED.
 
       `routes:prop-hadamard-anchor`  `−B = +0.0782784769970`
-                                     contra 90 ceros, `|γ| ≤ 150`
+                                     against 90 zeros, `|γ| ≤ 150`
       `routes:thm-li-form`           `λ₁ = 0.0782784769971 = −B`
-                                     a `10⁻¹¹`; `29/29`
+                                     to `10⁻¹¹`; `29/29`
       §86 `li_one_closed_form`          `−1.169980585847`
-                                     **ninguna** ---es `[C]`, predicado
+                                     **none** ---it is `[C]`, predicate
 
-  (4) LA RECENCIA NO DECIDE.  §86 es posterior a `pcf_F1_unified.tex`,
-      pero su valor no se comprueba en ningún sitio y su módulo usa
-      dos `K`.  **Decide la verificación contra ceros.**
+  (4) RECENCY DOES NOT DECIDE.  §86 is later than `pcf_F1_unified.tex`,
+      but its value is not checked anywhere and its module uses
+      two `K`.  **Verification against zeros decides.**
 
   ────────────────────────────────────────────────────────────────────────
-  VEREDICTO.  `λ₁ = +0.0782784769971 = −B`.
+  VERDICT.  `λ₁ = +0.0782784769971 = −B`.
 
-  El `−1.169980585847` es `θ'(0) + 1 − γ_E/2`, mal etiquetado.  Y
-  `θ'(0) = K(0)/2 = −1.881372753395783` **sí se sostiene**.
+  The `−1.169980585847` is `θ'(0) + 1 − γ_E/2`, mislabelled.  And
+  `θ'(0) = K(0)/2 = −1.881372753395783` **does hold**.
 
-  LO QUE NO SE VE AFECTADO.  La estructura de §86 ---el ancla da tres
-  cosas, un solo `K(0)` para `θ'(0)` y el conteo--- no depende del
-  valor.  Cae el valor de `λ₁`, no el módulo.
+  WHAT IS NOT AFFECTED.  The structure of §86 ---the anchor gives three
+  things, a single `K(0)` for `θ'(0)` and the count--- does not depend on the
+  value.  What falls is the value of `λ₁`, not the module.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [N] medido ·
-  [O] observación.
-  Verificador: `verify_109_li_one.py`, 17 PASS, 0 FAIL.
+  TIERS.  [P] proved · [C] classical in the signature · [N] measured ·
+  [O] observation.
+  Checker: `verify_109_li_one.py`, 17 PASS, 0 FAIL.
 -/
 
 
@@ -29347,12 +29347,12 @@ theorem the_balance_of_section_108 (x : ℝ) (s : ℂ) :
 
 /-! ## §109.1  The two `K`s cannot be the same -/
 
-/-- **[P] `ψ(1/4) ≠ γ_E`.**  Luego `log(q/π) + ψ(1/4)` y
-    `log(q/π) + γ_E` son distintas: §86 no puede usar las dos como
+/-- **[P] `ψ(1/4) ≠ γ_E`.**  Hence `log(q/π) + ψ(1/4)` and
+    `log(q/π) + γ_E` are distinct: §86 cannot use the two as
     «`K`».
 
-    Se enuncia por la vía de `ψ(1/2) = −γ_E − 2log2 < 0 < γ_E`, que
-    basta para el contraste y evita evaluar `ψ(1/4)`. -/
+    It is stated via `ψ(1/2) = −γ_E − 2log2 < 0 < γ_E`, which
+    suffices for the contrast and avoids evaluating `ψ(1/4)`. -/
 theorem digamma_half_is_negative :
     Real.digamma (1 / 2) = -Real.eulerMascheroniConstant - 2 * Real.log 2 := by
   unfold Real.digamma
@@ -29374,27 +29374,27 @@ theorem digamma_half_ne_euler :
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   linarith
 
-/-! ## §109.2  La forma correcta de `λ₁` -/
+/-! ## §109.2  The correct form of `λ₁` -/
 
-/-- **[C] LA DEFINICIÓN.**  `λ₁ = Λ'/Λ(1)`, la derivada logarítmica
-    de la función completada en el punto de simetría.  Entrada
-    clásica, visible en la firma. -/
+/-- **[C] THE DEFINITION.**  `λ₁ = Λ'/Λ(1)`, the logarithmic derivative
+    of the completed function at the point of symmetry.  Classical
+    entry, visible in the signature. -/
 def li_one_is_log_derivative (lam LambdaPrimeOverLambda : ℝ) : Prop :=
   lam = LambdaPrimeOverLambda
 
-/-- **[C] Y SU DESARROLLO.**  Con
+/-- **[C] AND ITS EXPANSION.**  With
     `Λ(s) = (q/π)^{s/2} Γ(s/2) L(s,χ)`:
 
         `Λ'/Λ(1) = ½log(q/π) + ½ψ(½) + L'/L(1,χ)`
 
-    **Tres términos**, y el tercero NO es arquimediano: es el dato de
-    la función `L`.  §86 lo omitía. -/
+    **Three terms**, and the third is NOT archimedean: it is the datum of
+    the function `L`.  §86 omitted it. -/
 def lambda_log_derivative_at_one (v q psiHalf LprimeOverL : ℝ) : Prop :=
   v = Real.log (q / Real.pi) / 2 + psiHalf / 2 + LprimeOverL
 
-/-- **[P] LA FORMA CORREGIDA TIENE TRES TÉRMINOS, NO DOS.**  Bajo las
-    dos entradas, `λ₁` queda expresado con el término de `L`
-    explícito ---que es lo que `§86` sustituía por `1 − γ_E/2`. -/
+/-- **[P] THE CORRECTED FORM HAS THREE TERMS, NOT TWO.**  Under the
+    two entries, `λ₁` is expressed with the term of `L`
+    explicit ---which is what `§86` replaced with `1 − γ_E/2`. -/
 theorem li_one_has_three_terms (lam v q psiHalf LprimeOverL : ℝ)
     (h₁ : li_one_is_log_derivative lam v)
     (h₂ : lambda_log_derivative_at_one v q psiHalf LprimeOverL) :
@@ -29403,32 +29403,32 @@ theorem li_one_has_three_terms (lam v q psiHalf LprimeOverL : ℝ)
   unfold lambda_log_derivative_at_one at h₂
   rw [h₁, h₂]
 
-/-- **[P] Y EL CONDUCTOR SIGUE DENTRO.**  `log(q/π) = log q − log π`:
-    el `log q` es la cara `φ`.  Esto de §86 SE CONSERVA ---es lo único
-    que su `li_one_carries_the_conductor` establecía. -/
+/-- **[P] AND THE CONDUCTOR REMAINS INSIDE.**  `log(q/π) = log q − log π`:
+    the `log q` is the `φ` face.  This from §86 IS PRESERVED ---it is the only
+    thing its `li_one_carries_the_conductor` established. -/
 theorem conductor_survives_the_correction (q : ℝ) (hq : 0 < q) :
     Real.log (q / Real.pi) = Real.log q - Real.log Real.pi :=
   Real.log_div (ne_of_gt hq) (ne_of_gt Real.pi_pos)
 
 /-! ## §109.3  The correct value, and where it comes from -/
 
-/-- **[C] EL ANCLA DE HADAMARD.**  `λ₁ = Σ_ρ 1/ρ = −B`, con
-    `B = Λ'(0)/Λ(0)`.  Verificado contra 90 ceros con `|γ| ≤ 150`
+/-- **[C] THE HADAMARD ANCHOR.**  `λ₁ = Σ_ρ 1/ρ = −B`, with
+    `B = Λ'(0)/Λ(0)`.  Verified against 90 zeros with `|γ| ≤ 150`
     (`routes:prop-hadamard-anchor`). -/
 def hadamard_anchor_value (lam B : ℝ) : Prop := lam = -B
 
-/-- **[P] `λ₁` ES POSITIVO SI TODOS LOS CEROS ESTÁN EN LA LÍNEA.**
-    Cada aporte a `Σ Re(1/ρ)` es `2β/|ρ|² > 0` con `β = 1/2`.
+/-- **[P] `λ₁` IS POSITIVE IF ALL THE ZEROS ARE ON THE LINE.**
+    Each contribution to `Σ Re(1/ρ)` is `2β/|ρ|² > 0` with `β = 1/2`.
 
-    **Esto descarta el `−1.169980585847` como `Σ 1/ρ`**, sin necesidad
-    de calcular la suma. -/
+    **This rules out `−1.169980585847` as `Σ 1/ρ`**, without any need
+    to compute the sum. -/
 theorem li_one_is_positive_on_the_line (γ : ℝ) (hγ : γ ≠ 0) :
     0 < (1 / 2 : ℝ) / ((1 / 2) ^ 2 + γ ^ 2) := by
   have h : (0 : ℝ) < (1 / 2) ^ 2 + γ ^ 2 := by positivity
   positivity
 
-/-- **[P] EL VEREDICTO.**  `λ₁ = −B > 0`; el valor de §86 es negativo,
-    luego no es `λ₁`.  Y `θ'(0) = K/2` se conserva. -/
+/-- **[P] THE VERDICT.**  `λ₁ = −B > 0`; the value of §86 is negative,
+    hence it is not `λ₁`.  And `θ'(0) = K/2` is preserved. -/
 theorem the_verdict (lam B thetaPrime K γ : ℝ) (hγ : γ ≠ 0)
     (hA : hadamard_anchor_value lam B) (hB : B < 0)
     (hθ : thetaPrime = K / 2) :
@@ -29439,22 +29439,22 @@ theorem the_verdict (lam B thetaPrime K γ : ℝ) (hγ : γ ≠ 0)
 
 /-! ## §109.4  El balance -/
 
-/-- **[O] EL BALANCE DE §109.**
+/-- **[O] THE BALANCE OF §109.**
 
     | | §86 | §109 |
     |---|---|---|
-    | `K` | dos, incompatibles | **una, a fijar** |
+    | `K` | two, incompatible | **one, to be fixed** |
     | `λ₁` | `K/2 + 1 − γ_E/2` = `−1.16998` | **`−B` = `+0.0782784769971`** |
-    | términos de `λ₁` | dos, arquimedianos | **tres, con `L'/L(1)`** |
-    | `θ'(0) = K/2` | `[C]` | **se conserva** |
-    | el conductor en `λ₁` | `log q` | **se conserva** |
+    | terms of `λ₁` | two, archimedean | **three, with `L'/L(1)`** |
+    | `θ'(0) = K/2` | `[C]` | **preserved** |
+    | the conductor in `λ₁` | `log q` | **preserved** |
 
-    **Cae el valor, no el módulo.**  La estructura de §86 ---el ancla
-    da tres cosas--- no depende de la constante.
+    **The value falls, not the module.**  The structure of §86 ---the anchor
+    gives three things--- does not depend on the constant.
 
-    Y el criterio que decide no es la recencia: §86 es posterior, pero
-    su valor no está verificado en ningún sitio y el de `routes` lo
-    está contra 90 ceros. -/
+    And the criterion that decides is not recency: §86 is later, but
+    its value is not verified anywhere and that of `routes` is
+    verified against 90 zeros. -/
 theorem the_balance_of_section_109 (q γ : ℝ) (hq : 0 < q) (hγ : γ ≠ 0) :
     (Real.log (q / Real.pi) = Real.log q - Real.log Real.pi) ∧
     (Real.digamma (1 / 2) ≠ Real.eulerMascheroniConstant) ∧
@@ -29464,38 +29464,38 @@ theorem the_balance_of_section_109 (q γ : ℝ) (hq : 0 < q) (hγ : γ ≠ 0) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES  ---  APLICAR A §86
+  NOTES FOR HERMES  ---  APPLY TO §86
   ══════════════════════════════════════════════════════════════════════════
 
-   1. QUÉ CAMBIAR EN §86.
-      (a) Unificar `K`: la cabecera usa `log(5/π) + ψ(1/4)`, la
-          hipótesis `hK` usa `log(5/π) + γ_E`.  Elegir una.
-      (b) Sustituir `li_one_closed_form` por `lambda_log_derivative_at_one`:
-          `λ₁ = ½log(q/π) + ½ψ(½) + L'/L(1,χ)`, con TRES términos.
-      (c) Corregir el valor: `λ₁ = +0.0782784769971`, no
+   1. WHAT TO CHANGE IN §86.
+      (a) Unify `K`: the header uses `log(5/π) + ψ(1/4)`, the
+          hypothesis `hK` uses `log(5/π) + γ_E`.  Choose one.
+      (b) Replace `li_one_closed_form` with `lambda_log_derivative_at_one`:
+          `λ₁ = ½log(q/π) + ½ψ(½) + L'/L(1,χ)`, with THREE terms.
+      (c) Correct the value: `λ₁ = +0.0782784769971`, not
           `−1.169980585847`.
-      (d) CONSERVAR `θ'(0) = K/2 = −1.881372753395783` y
-          `li_one_carries_the_conductor` ---el `log q` sigue dentro.
+      (d) PRESERVE `θ'(0) = K/2 = −1.881372753395783` and
+          `li_one_carries_the_conductor` ---the `log q` remains inside.
 
-   2. `Real.digamma_one_half` y `Real.eulerMascheroniConstant_pos`:
-      si los nombres difieren en la versión de Mathlib, sustituir por
-      la cota numérica `0.577 < γ_E < 0.578` y `ψ(1/2) < -1`.
+   2. `Real.digamma_one_half` and `Real.eulerMascheroniConstant_pos`:
+      if the names differ in the version of Mathlib, replace them with
+      the numerical bound `0.577 < γ_E < 0.578` and `ψ(1/2) < -1`.
 
-   3. `lambda_log_derivative_at_one` es `[C]` y PREDICADO: el desarrollo
-      de `Λ'/Λ(1)` es análisis clásico, no se prueba aquí.  Lo que sí
-      se prueba es que tiene TRES términos y que el tercero no es
-      arquimediano.
+   3. `lambda_log_derivative_at_one` is `[C]` AND A PREDICATE: the expansion
+      of `Λ'/Λ(1)` is classical analysis, it is not proved here.  What is
+      proved is that it has THREE terms and that the third is not
+      archimedean.
 
-   4. `li_one_is_positive_on_the_line` ES EL ARGUMENTO BARATO que
-      descarta el valor de §86 sin calcular ninguna suma: si los ceros
-      están en la línea, cada `Re(1/ρ) > 0`.
+   4. `li_one_is_positive_on_the_line` IS THE CHEAP ARGUMENT that
+      rules out the value of §86 without computing any sum: if the zeros
+      are on the line, each `Re(1/ρ) > 0`.
 
-   5. LA RECENCIA NO ES CRITERIO.  Registrarlo: §86 es posterior y
-      está mal en este punto; `routes` es anterior y está verificado
-      contra ceros.  Lo que decide es la verificación.
+   5. RECENCY IS NOT A CRITERION.  Record it: §86 is later and
+      is wrong at this point; `routes` is earlier and is verified
+      against zeros.  What decides is verification.
 
-   6. ALCANCE.  Corrección de una constante y de una definición
-      duplicada.  NO toca `E` ni la estructura de §86.
+   6. SCOPE.  Correction of a constant and of a duplicated definition.
+      It does NOT touch `E` nor the structure of §86.
 -/
 
 
