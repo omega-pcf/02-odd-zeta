@@ -2222,27 +2222,6 @@
     "volume": "196"
   },
   {
-    "author": [
-      {
-        "given": "Jorge Armando",
-        "family": "González García"
-      }
-    ],
-    "type": "article",
-    "id": "gonzalez26granularity",
-    "citation-key": "gonzalez26granularity",
-    "issued": {
-      "date-parts": [
-        [
-          2026
-        ]
-      ]
-    },
-    "publisher": "Companion note, with Lean 4 development",
-    "title": "The transform matched to the golden mapping torus: μ₆-Fourier, and the classical decomposition as its trivial character",
-    "container-title": "Zenodo"
-  },
-  {
     "container-title": "Publications Mathématiques de l'IHÉS",
     "author": [
       {

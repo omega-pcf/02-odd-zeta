@@ -1389,17 +1389,6 @@ references:
     type: article
     volume: "196"
   - authors:
-      - family-names: González García
-        given-names: Jorge Armando
-    title: "The transform matched to the golden mapping torus: μ₆-Fourier, and the
-      classical decomposition as its trivial character"
-    date-published: 2026-01-01
-    year: 2026
-    journal: Zenodo
-    publisher:
-      name: Companion note, with Lean 4 development
-    type: article
-  - authors:
       - family-names: Scholze
         given-names: Peter
     title: Perfectoid spaces
