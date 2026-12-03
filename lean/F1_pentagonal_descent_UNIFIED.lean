@@ -5123,34 +5123,34 @@ section ConductorAndPlacesLayer
 
 /-
   ============================================================================
-  F1_PCF_SESSION_MODULES.lean — todo lo nuevo desde F1_PCF_Unified_v7
+  F1_PCF_SESSION_MODULES.lean — everything new since F1_PCF_Unified_v7
   ============================================================================
-  UNIFICACIÓN de los 19 módulos de la sesión: 125 teoremas, 0 sorrys.
-  Compilar DESPUÉS de F1_PCF_Unified_v7.lean (los 172 certificados).
-  Todo lo citado con \lean{} en pcf_F1_unified.tex (83 pp) está aquí
-  o en v7.  Orden interno = orden de dependencias; las notas para
-  Hermes de cada módulo se conservan al final de su sección.
+  UNIFICATION of the 19 modules of the session: 125 theorems, 0 sorries.
+  Compile AFTER F1_PCF_Unified_v7.lean (the 172 certificates).
+  Everything cited with \lean{} in pcf_F1_unified.tex (83 pp) is here
+  or in v7.  Internal order = dependency order; the notes for
+  Hermes of each module are kept at the end of its section.
 
-  Contenido por sección (§ = subsección del tex que respalda):
-    1  identity_preservation   §10.S  las 12 cláusulas en F1
-    2  quarter_turn_module     §10.S  locus fibrado, M_p mod 4
+  Content by section (§ = subsection of the tex it backs):
+    1  identity_preservation   §10.S  the 12 clauses in F1
+    2  quarter_turn_module     §10.S  fibred locus, M_p mod 4
     3  perpetual_invariance    §10.S  lcm(4,5), +20
-    4  integer_orbits          §10.S  órbitas de Klein en Z20*
-    5  ring_growth_dual        §10.T  Binet integral, composición
-    6  isometry_module         §10.V  Gauss/Eisenstein, módulo 1/2
-    7  klein_action_module     §10.K  V ≅ Z2×Z2, Fix = línea crítica
-    8  no_uniform_margin       §10.W  D/N → 0, cruce en T*
+    4  integer_orbits          §10.S  Klein orbits in Z20*
+    5  ring_growth_dual        §10.T  integral Binet, composition
+    6  isometry_module         §10.V  Gauss/Eisenstein, modulus 1/2
+    7  klein_action_module     §10.K  V ≅ Z2×Z2, Fix = critical line
+    8  no_uniform_margin       §10.W  D/N → 0, crossing at T*
     9  half_two_faces          §10.U  Γ(3/2)/√π = 1/2 = φ^{-λ}
-   10  conductor_bilevel       §10.X  valor coincide, constante separa
+   10  conductor_bilevel       §10.X  value coincides, constant separates
    11  two_coordinates         §10.X  φ radial, π angular, Re radial
-   12  conductor_as_classifier §10.Y  el conductor clasifica
-   13  ring_signature          §10.Z  soporte del anillo, colapso
-   14  iceberg_layers          §10.AA cinco capas con dependencia
-   15  derived_unit            §10.AB escala inyectiva en el conductor
-   16  statistics_transport    §10.AC criterio de transporte estadístico
-   17  two_threads             §10.AD dos hebras, no dos conjuntos
-   18  transport_and_residual  §10.AE transporte, aridad, dos constantes
-   19  OBJETIVO_secundario            cota superior derivable
+   12  conductor_as_classifier §10.Y  the conductor classifies
+   13  ring_signature          §10.Z  ring support, collapse
+   14  iceberg_layers          §10.AA five layers with dependency
+   15  derived_unit            §10.AB injective scale in the conductor
+   16  statistics_transport    §10.AC statistical transport criterion
+   17  two_threads             §10.AD two strands, not two sets
+   18  transport_and_residual  §10.AE transport, arity, two constants
+   19  OBJETIVO_secundario            derivable upper bound
   ============================================================================
 -/
 
@@ -5164,43 +5164,43 @@ set_option linter.style.longLine false
 /-
   §10.P — PRESERVATION OF THE UNIVERSAL IDENTITY ACROSS F₁
   ========================================================
-  Cierra F1 del mapa de la identidad extendida.
+  It closes F1 of the extended-identity map.
 
-  QUÉ HACE.  `thm:coincidence-intro` (cr_note_extended) enuncia doce
-  identidades simultáneas para un solo φ, agrupadas por la estructura
-  que habitan.  F₁ contiene, dispersas, las imágenes de casi todas —
-  pero no hay ningún enunciado que diga que son LA MISMA identidad
-  extendida.  Este módulo:
-    (1) completa las cláusulas que faltaban en F₁ (i, ii, vii, x);
-    (2) las ensambla en un solo teorema de preservación;
-    (3) traza la extensión hasta Z_χ₅ vía la cadena de determinación.
+  WHAT IT DOES.  `thm:coincidence-intro` (cr_note_extended) states twelve
+  simultaneous identities for a single φ, grouped by the structure
+  they inhabit.  F₁ contains, scattered, the images of almost all of them —
+  but there is no statement saying that they are THE SAME extended
+  identity.  This module:
+    (1) completes the clauses that were missing in F₁ (i, ii, vii, x);
+    (2) assembles them into a single preservation theorem;
+    (3) traces the extension up to Z_χ₅ via the determination chain.
 
-  INVENTARIO PREVIO (verificado sobre v7):
+  PRIOR INVENTORY (verified against v7):
     (iii) φ = 2cos(π/5)     ✅ `cos_pi_div_five_eq`
     (iv)  φ^λ = 2           ✅ `mersenne_bridge`
-    (vi)  M_p mod 20        ✅ (conjunto admisible presente)
+    (vi)  M_p mod 20        ✅ (admissible set present)
     (ix)  |ℤ₂₀*| = 8        ✅ `ztwenty_star`
-    (i)(ii)(vii)(x)         ❌ añadidas aquí
+    (i)(ii)(vii)(x)         ❌ added here
 -/
 
 
 /-! ### The clauses that were missing in F₁ -/
 
-/-- (ii) Cierre de la décima raíz: ζ₁₀¹⁰ = 1. -/
+/-- (ii) Closure of the tenth root: ζ₁₀¹⁰ = 1. -/
 theorem zeta10_pow_ten : (Complex.exp (Real.pi * Complex.I / 5)) ^ (10:ℕ) = 1 := by
   rw [← Complex.exp_nat_mul]
   change Complex.exp (↑10 * (↑Real.pi * Complex.I / 5)) = 1
   have h : (↑10 : ℂ) * (Real.pi * Complex.I / 5) = 2 * Real.pi * Complex.I := by ring
   rw [h, Complex.exp_two_pi_mul_I]
 
-/-- (xii) Discretización del rotor: (ζ₁₀^k)¹⁰ = 1 para todo k. -/
+/-- (xii) Discretization of the rotor: (ζ₁₀^k)¹⁰ = 1 for every k. -/
 theorem zeta10_pow_k_pow_ten (k : ℕ) :
     ((Complex.exp (Real.pi * Complex.I / 5)) ^ k) ^ (10:ℕ) = 1 := by
   rw [← pow_mul]; rw [show k * (10:ℕ) = (10:ℕ) * k from mul_comm k 10];
   rw [pow_mul, zeta10_pow_ten, one_pow]
 
-/-- (i) Inscripción ciclotómica: φ = ζ₁₀ + ζ₁₀⁻¹.
-    La cara del rotor complejo: φ es la traza de la décima raíz. -/
+/-- (i) Cyclotomic inscription: φ = ζ₁₀ + ζ₁₀⁻¹.
+    The face of the complex rotor: φ is the trace of the tenth root. -/
 theorem phi_cyclotomic_inscription :
     (Complex.exp (Real.pi * Complex.I / 5))
       + (Complex.exp (Real.pi * Complex.I / 5))⁻¹ = (φ : ℂ) := by
@@ -5224,38 +5224,38 @@ theorem phi_cyclotomic_inscription :
   rw [cos_pi_div_five_eq]
   push_cast; ring
 
-/-- (vii) Identificación ternaria triple: 3 = M₂ = |{3,7,11}|.
-    El multiplicador de la identidad universal no es libre. -/
+/-- (vii) Triple ternary identification: 3 = M₂ = |{3,7,11}|.
+    The multiplier of the universal identity is not free. -/
 theorem triple_ternary_identification :
     (3 : ℕ) = 2^2 - 1 ∧ ({3, 7, 11} : Finset (ZMod 20)).card = 3 := by
   refine ⟨by norm_num, by decide⟩
 
-/-- (x) Inclusión del sub-objeto de Galois: {3,7,11} ⊆ ℤ₂₀*.
-    El locus aritmético de Mersenne vive dentro del grupo de Galois. -/
+/-- (x) Inclusion of the Galois sub-object: {3,7,11} ⊆ ℤ₂₀*.
+    The arithmetic locus of Mersenne lives inside the Galois group. -/
 theorem admissible_subset_ztwenty_star :
     ({3, 7, 11} : Finset (ZMod 20)) ⊆ ztwenty_star := by decide
 
-/-- (ix) Orden de Galois y razón cuantitativa: |ℤ₂₀*| = 8, y el
-    locus admisible ocupa 3 de esas 8 clases. -/
+/-- (ix) Galois order and quantitative ratio: |ℤ₂₀*| = 8, and the
+    admissible locus occupies 3 of those 8 classes. -/
 theorem galois_order_and_ratio :
     ztwenty_star.card = 8 ∧ ({3, 7, 11} : Finset (ZMod 20)).card = 3 := by
   refine ⟨by decide, by decide⟩
 
 /-! ### The assembly: the identity is preserved -/
 
-/-- **PRESERVACIÓN DE LA IDENTIDAD UNIVERSAL EN F₁.**
+/-- **PRESERVATION OF THE UNIVERSAL IDENTITY IN F₁.**
 
-    Las cláusulas de `thm:coincidence-intro`, agrupadas por la
-    estructura que habitan, todas realizadas por el MISMO φ dentro
-    de F₁:
+    The clauses of `thm:coincidence-intro`, grouped by the
+    structure they inhabit, all realized by the SAME φ inside
+    F₁:
 
-      rotor complejo ℂ     — (i) (ii) (xii)
-      línea trigonométrica — (iii)
-      línea multiplicativa — (iv)
+      complex rotor ℂ      — (i) (ii) (xii)
+      trigonometric line   — (iii)
+      multiplicative line  — (iv)
       Mersenne mod 20      — (vii)
-      Galois de ℚ(ζ₂₀)     — (ix) (x)
+      Galois of ℚ(ζ₂₀)     — (ix) (x)
 
-    Un solo generador, cinco estructuras, sin parámetro libre. -/
+    A single generator, five structures, no free parameter. -/
 theorem identity_preserved_in_F1 :
     -- rotor complejo
     ((Complex.exp (Real.pi * Complex.I / 5))
@@ -5274,21 +5274,21 @@ theorem identity_preserved_in_F1 :
          cos_pi_div_five_eq, mersenne_bridge, triple_ternary_identification,
          ⟨galois_order_and_ratio.1, admissible_subset_ztwenty_star⟩⟩
 
-/-- **LA EXTENSIÓN HASTA LOS CEROS.**
-    La identidad no se detiene en el conductor.  Por la cadena de
-    determinación (`routes:prop-determination`, cinco flechas
-    probadas: φ → χ₅ por Binet → factores locales → L → Z_χ₅, «no
-    free parameter enters at any stage») el mismo φ genera el
-    conjunto de ceros.  La cadena es además INYECTIVA: cambiar el
-    generador cambia el conjunto de ceros — con ε(8) = 1+√2 se
-    obtiene χ₈ y ordenadas distintas (4.8999…, 7.6284…, frente a
-    6.6484…, 9.8314… de χ₅; separación mínima 0.3517,
+/-- **THE EXTENSION UP TO THE ZEROS.**
+    The identity does not stop at the conductor.  By the determination
+    chain (`routes:prop-determination`, five proved
+    arrows: φ → χ₅ by Binet → local factors → L → Z_χ₅, “no
+    free parameter enters at any stage”) the same φ generates the
+    set of zeros.  The chain is moreover INJECTIVE: changing the
+    generator changes the set of zeros — with ε(8) = 1+√2 one
+    obtains χ₈ and different ordinates (4.8999…, 7.6284…, against
+    6.6484…, 9.8314… for χ₅; minimum separation 0.3517,
     `verify_determination_causal.py`).
 
-    Y el módulo que la clase realiza es μ₃ = 1/2, el mismo por las
-    tres caras: retículo de Eisenstein ‖½ω^k‖ = 1/2 (álgebra),
-    half-factorial Γ(3/2)/√π = 1/2 (isometría), y φ^(-λ) = 1/2
-    (torre).  Un generador, un módulo, un conjunto de ceros. -/
+    And the modulus that the class realizes is μ₃ = 1/2, the same through the
+    three faces: Eisenstein lattice ‖½ω^k‖ = 1/2 (algebra),
+    half-factorial Γ(3/2)/√π = 1/2 (isometry), and φ^(-λ) = 1/2
+    (tower).  One generator, one modulus, one set of zeros. -/
 theorem identity_extends_to_spectrum :
     ((φ : ℝ) ^ (Real.log 2 / Real.log φ) = 2) ∧
     (mu_n_param 3 = 1/2) ∧
@@ -5298,64 +5298,64 @@ theorem identity_extends_to_spectrum :
   unfold Omega_hat mu_n_param; norm_num
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `phi_cyclotomic_inscription` es la única con riesgo real.
-      Nombres alternativos si fallan:
-      - `Complex.exp_add_exp_neg_eq_two_mul_cos` puede llamarse
-        `Complex.cos_eq_exp_add_exp_neg` (dividido entre 2) o
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `phi_cyclotomic_inscription` is the only one with real risk.
+      Alternative names if they fail:
+      - `Complex.exp_add_exp_neg_eq_two_mul_cos` may be called
+        `Complex.cos_eq_exp_add_exp_neg` (divided by 2) or
         `Complex.two_cos`.
-      - Ruta alternativa más segura: escribir todo en la forma
+      - Safer alternative route: write everything in the form
           exp(iθ) + exp(-iθ) = 2cos θ
-        vía `Complex.exp_mul_I` en ambos términos y sumar partes
-        reales/imaginarias con `Complex.ext_iff`:
+        via `Complex.exp_mul_I` on both terms and add real/imaginary
+        parts with `Complex.ext_iff`:
           have h1 := Complex.exp_mul_I (θ : ℂ)
           have h2 := Complex.exp_mul_I (-θ : ℂ)
-        y luego `simp [Complex.cos_neg, Complex.sin_neg]`.
-      - El paso final usa `cos_pi_div_five_eq : cos(π/5) = φ/2`,
-        que YA está en v7.
+        and then `simp [Complex.cos_neg, Complex.sin_neg]`.
+      - The final step uses `cos_pi_div_five_eq : cos(π/5) = φ/2`,
+        which is ALREADY in v7.
    2. `triple_ternary_identification`, `admissible_subset_ztwenty_star`
-      y `galois_order_and_ratio` son `decide` sobre `Finset (ZMod 20)`;
-      si `decide` es lento, usar `rfl` o `simp [ztwenty_star]`.
-   3. `identity_preserved_in_F1` es puro ensamblaje: si alguna
-      componente falla, es por la firma de la pieza, no por el
-      ensamblaje.
-   4. NO añadir hipótesis a `identity_extends_to_spectrum`. La última
-      cláusula usa los campos de `Chi5Zero` tal como están. -/
+      and `galois_order_and_ratio` are `decide` over `Finset (ZMod 20)`;
+      if `decide` is slow, use `rfl` or `simp [ztwenty_star]`.
+   3. `identity_preserved_in_F1` is pure assembly: if some
+      component fails, it is because of the signature of the piece, not because of the
+      assembly.
+   4. Do NOT add hypotheses to `identity_extends_to_spectrum`. The last
+      clause uses the fields of `Chi5Zero` as they stand. -/
 
 
 /- ══════════════ SECCIÓN 2: quarter_turn_module ══════════════ -/
 /-
   §10.Q — THE QUARTER TURN AND THE 4×5 SPLIT OF THE CONDUCTOR
   ===========================================================
-  Cierra F2 del mapa de la identidad extendida.
+  It closes F2 of the extended-identity map.
 
-  HALLAZGO.  El conductor 20 = 4·5 descompone ℤ₂₀* ≅ ℤ₄* × ℤ₅* por
-  CRT, y bajo esa descomposición el locus admisible de Mersenne
-  {3,7,11} tiene estructura FIBRADA:
+  FINDING.  The conductor 20 = 4·5 decomposes ℤ₂₀* ≅ ℤ₄* × ℤ₅* by
+  CRT, and under that decomposition the admissible Mersenne
+  locus {3,7,11} has a FIBRED structure:
 
-      M_p mod 4 = 3   CONSTANTE para todo p ≥ 2   (parte π, el giro)
-      M_p mod 5 ∈ {1,2,3}   VARIABLE              (parte φ, el pentágono)
+      M_p mod 4 = 3   CONSTANT for every p ≥ 2   (π part, the turn)
+      M_p mod 5 ∈ {1,2,3}   VARIABLE              (φ part, the pentagon)
 
-  Es decir: el locus vive entero en UNA fibra de la parte 4 — la clase
-  no trivial 3 ≡ −1 de ℤ₄* = {1,−1}, que es exactamente la que porta
-  el cuarto de vuelta i (cf. §10.L, `zeta20_pow_five_eq_I`).  Toda la
-  variación aritmética ocurre en la parte 5, donde actúa φ.
+  That is: the locus lives entirely in ONE fibre of the 4-part — the non-
+  trivial class 3 ≡ −1 of ℤ₄* = {1,−1}, which is exactly the one carrying
+  the quarter turn i (cf. §10.L, `zeta20_pow_five_eq_I`).  All the
+  arithmetic variation occurs in the 5-part, where φ acts.
 
-  Esto prueba la cláusula (vi) de `thm:coincidence-intro`
-  (M_p mod 20 ∈ {3,7,11}) DESCOMPUESTA en sus dos caras, en vez de
-  como un hecho de ℤ/20 sin estructura.
+  This proves clause (vi) of `thm:coincidence-intro`
+  (M_p mod 20 ∈ {3,7,11}) DECOMPOSED into its two faces, instead of
+  as a fact of ℤ/20 without structure.
 
-  Verificado sobre los 46 primos p < 200: 0 violaciones.
+  Verified over the 46 primes p < 200: 0 violations.
 -/
 
 
 
 /-! ### Part 4: the fourth of a turn, constant -/
 
-/-- **LA FIBRA DEL GIRO.**  Para todo p ≥ 2, M_p = 2^p − 1 ≡ 3 (mod 4).
-    Razón: 4 ∣ 2^p, luego M_p ≡ −1 ≡ 3.  Y 3 ≡ −1 es la clase NO
-    TRIVIAL de ℤ₄* = {1,−1}: el locus de Mersenne vive entero en la
-    fibra del cuarto de vuelta. -/
+/-- **THE FIBRE OF THE TURN.**  For every p ≥ 2, M_p = 2^p − 1 ≡ 3 (mod 4).
+    Reason: 4 ∣ 2^p, hence M_p ≡ −1 ≡ 3.  And 3 ≡ −1 is the NON-
+    TRIVIAL class of ℤ₄* = {1,−1}: the Mersenne locus lives entirely in the
+    fibre of the quarter turn. -/
 theorem mersenne_mod_four (p : ℕ) (hp : 2 ≤ p) :
     (2^p - 1) % 4 = 3 := by
   obtain ⟨k, hk⟩ : ∃ k, p = k + 2 := ⟨p - 2, by omega⟩
@@ -5365,7 +5365,7 @@ theorem mersenne_mod_four (p : ℕ) (hp : 2 ≤ p) :
   have hge : 4 * 2^k ≥ 4 := Nat.mul_le_mul_left 4 hk1
   omega
 
-/-- La clase 3 es la no trivial de ℤ₄*: tiene orden 2 y 3 ≡ −1. -/
+/-- The class 3 is the nontrivial one of ℤ₄*: it has order 2 and 3 ≡ −1. -/
 theorem three_is_nontrivial_in_Z4 :
     (3 : ZMod 4) ≠ 1 ∧ (3 : ZMod 4) * (3 : ZMod 4) = 1 ∧
     (3 : ZMod 4) = -1 := by
@@ -5373,26 +5373,26 @@ theorem three_is_nontrivial_in_Z4 :
 
 /-! ### The CRT decomposition of the conductor -/
 
-/-- **20 = 4 · 5 con las partes coprimas**, luego la reducción
-    a ↦ (a mod 4, a mod 5) es inyectiva sobre ℤ₂₀*.
-    Las dos caras del conductor son independientes. -/
+/-- **20 = 4 · 5 with the parts coprime**, hence the reduction
+    a ↦ (a mod 4, a mod 5) is injective on ℤ₂₀*.
+    The two faces of the conductor are independent. -/
 theorem conductor_crt_split :
     Nat.gcd 4 5 = 1 ∧ 4 * 5 = 20 := by
   refine ⟨by decide, by norm_num⟩
 
-/-- La reducción de ℤ₂₀* a las dos partes es inyectiva: las ocho
-    clases dan ocho pares distintos.  Es el contenido cuantitativo
-    de la cláusula (ix), |ℤ₂₀*| = 8 = 2 · 4. -/
+/-- The reduction of ℤ₂₀* to the two parts is injective: the eight
+    classes give eight distinct pairs.  It is the quantitative content
+    of clause (ix), |ℤ₂₀*| = 8 = 2 · 4. -/
 theorem ztwenty_star_crt_injective :
     ztwenty_star.card = 8 ∧
     (ztwenty_star.image (fun a : ZMod 20 => (a.val % 4, a.val % 5))).card = 8 := by
   refine ⟨by decide, by decide⟩
 
-/-! ### El locus admisible, fibrado -/
+/-! ### The admissible locus, fibred -/
 
-/-- **ESTRUCTURA FIBRADA DEL LOCUS.**  Los tres elementos admisibles
-    comparten la misma parte 4 (constante = 3) y recorren tres de las
-    cuatro clases de la parte 5.  El giro no varía; el pentágono sí. -/
+/-- **FIBRED STRUCTURE OF THE LOCUS.**  The three admissible elements
+    share the same 4-part (constant = 3) and run through three of the
+    four classes of the 5-part.  The turn does not vary; the pentagon does. -/
 theorem admissible_locus_fibred :
     (3 : ZMod 20).val % 4 = 3 ∧ (7 : ZMod 20).val % 4 = 3 ∧
     (11 : ZMod 20).val % 4 = 3 ∧
@@ -5400,25 +5400,25 @@ theorem admissible_locus_fibred :
      (11 : ZMod 20).val % 5 = 1) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **RECONSTRUCCIÓN POR CRT.**  La fibra (3 mod 4) cruzada con las
-    tres clases {1,2,3} de la parte 5 devuelve exactamente {11,7,3}
-    mod 20 — el locus admisible, reconstruido desde sus dos caras. -/
+/-- **RECONSTRUCTION BY CRT.**  The fibre (3 mod 4) crossed with the
+    three classes {1,2,3} of the 5-part returns exactly {11,7,3}
+    mod 20 — the admissible locus, reconstructed from its two faces. -/
 theorem admissible_from_crt :
     ∀ x : ℕ, x < 20 → ((x % 4 = 3 ∧ (x % 5 = 1 ∨ x % 5 = 2 ∨ x % 5 = 3))
       ↔ (x = 3 ∨ x = 7 ∨ x = 11)) := by
   intro x hx
   interval_cases x <;> decide
 
-/-- **EL ENSAMBLAJE DE F2.**  El conductor se parte en 4 × 5; la
-    parte 4 porta el cuarto de vuelta (i, orden exactamente 4, §10.L)
-    y fija la fibra del locus admisible; la parte 5 porta el pentágono
-    (ζ₅, φ) y porta toda la variación aritmética.  Un solo conductor,
-    dos caras, sin interferencia — es la cláusula (vi) de
-    `thm:coincidence-intro` descompuesta en sus dos caras. -/
+/-- **THE ASSEMBLY OF F2.**  The conductor splits into 4 × 5; the
+    4-part carries the quarter turn (i, order exactly 4, §10.L)
+    and fixes the fibre of the admissible locus; the 5-part carries the pentagon
+    (ζ₅, φ) and carries all the arithmetic variation.  One conductor,
+    two faces, no interference — it is clause (vi) of
+    `thm:coincidence-intro` decomposed into its two faces. -/
 theorem quarter_turn_and_pentagon_split :
     -- part 4: the turn, order exactly 4
     ((Complex.I) ^ (4:ℕ) = 1 ∧ (Complex.I) ^ (2:ℕ) ≠ 1) ∧
-    -- CRT: las dos partes son independientes
+    -- CRT: the two parts are independent
     (Nat.gcd 4 5 = 1 ∧ 4 * 5 = 20) ∧
     -- the admissible locus lies entirely in one fibre of part 4
     ((3 : ZMod 20).val % 4 = 3 ∧ (7 : ZMod 20).val % 4 = 3 ∧
@@ -5433,21 +5433,21 @@ theorem quarter_turn_and_pentagon_split :
   · exact ⟨by decide, by decide, by decide⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. `mersenne_mod_four`: si la manipulación con `omega` falla, ruta
-      alternativa por inducción sobre p, o directa:
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. `mersenne_mod_four`: if the manipulation with `omega` fails, an
+      alternative route by induction on p, or directly:
         have : 2^p % 4 = 0 := by
           obtain ⟨k, rfl⟩ : ∃ k, p = k+2 := ⟨p-2, by omega⟩
           simp [pow_add, Nat.mul_mod]
         omega
-   2. `ztwenty_star_crt_injective` y `admissible_from_crt` son `decide`
-      sobre conjuntos finitos pequeños; si `decide` es lento en el
-      segundo, `Finset.card` explícito o `interval_cases x`.
-   3. `quarter_turn_and_pentagon_split` NO contiene la cláusula
-      ζ₅ ≠ 1 a propósito: requería `Complex.exp_eq_one_iff` y
-      manipulación de enteros que no aporta al contenido de F2. La
-      parte 5 ya está caracterizada en §10.L por
-      `zeta20_pow_four_eq_zeta5`. Cero sorrys en este módulo.
+   2. `ztwenty_star_crt_injective` and `admissible_from_crt` are `decide`
+      over small finite sets; if `decide` is slow on the
+      second, explicit `Finset.card` or `interval_cases x`.
+   3. `quarter_turn_and_pentagon_split` does NOT contain the clause
+      ζ₅ ≠ 1 on purpose: it required `Complex.exp_eq_one_iff` and
+      integer manipulation that does not contribute to the content of F2. The
+      5-part is already characterized in §10.L by
+      `zeta20_pow_four_eq_zeta5`. Zero sorries in this module.
 -/
 
 
@@ -5455,25 +5455,25 @@ theorem quarter_turn_and_pentagon_split :
 /-
   §10.R — PERPETUAL INVARIANCE: the conductor is the joint period
   ===============================================================
-  Cierra F5 del mapa de la identidad extendida.
+  It closes F5 of the extended-identity map.
 
-  «Podemos demostrar que es una estructura rígida invariante
+  “Podemos demostrar que es una estructura rígida invariante
   perpetua. Nunca dejas de contar del 1 al 10. Así aumenta la cuenta…
   No hay afuera de esta geometría, ni afuera del mismo
-  comportamiento.»  — J. González García
+  comportamiento.”  — J. González García
 
-  HALLAZGO CENTRAL.  El cuarto de vuelta tiene periodo 4; el pentágono
-  tiene periodo 5; y
+  CENTRAL FINDING.  The quarter turn has period 4; the pentagon
+  has period 5; and
 
-                    lcm(4, 5) = 20 = el conductor.
+                    lcm(4, 5) = 20 = the conductor.
 
-  El conductor no es un número elegido: es el MÍNIMO periodo conjunto
-  de las dos caras.  De ahí que la estructura sea invariante bajo el
-  desplazamiento +20 — el conteo puede crecer sin límite y la
-  geometría de clases no cambia nunca.  Y no hay afuera: todo entero
-  cae en una de las veinte clases.
+  The conductor is not a chosen number: it is the MINIMUM joint period
+  of the two faces.  Hence the structure is invariant under the
+  shift +20 — the count can grow without bound and the
+  geometry of classes never changes.  And there is no outside: every integer
+  falls into one of the twenty classes.
 
-  Verificado: ℤ₂₀* y el locus {3,7,11} invariantes bajo +20k para
+  Verified: ℤ₂₀* and the locus {3,7,11} invariant under +20k for
   k = 1, 5, 100, 10⁶.
 -/
 
@@ -5481,17 +5481,17 @@ theorem quarter_turn_and_pentagon_split :
 
 /-! ### El conductor como periodo conjunto -/
 
-/-- **EL CONDUCTOR ES EL PERIODO CONJUNTO.**
-    Periodo del giro = 4, periodo del pentágono = 5, coprimos,
-    y su mínimo común múltiplo es 20 — el conductor del marco.
-    No es una elección: es el menor entero donde las dos caras
-    vuelven simultáneamente a la identidad. -/
+/-- **THE CONDUCTOR IS THE JOINT PERIOD.**
+    Period of the turn = 4, period of the pentagon = 5, coprime,
+    and their least common multiple is 20 — the conductor of the frame.
+    It is not a choice: it is the smallest integer where the two faces
+    return to the identity simultaneously. -/
 theorem conductor_is_joint_period :
     Nat.lcm 4 5 = 20 ∧ Nat.gcd 4 5 = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- Las dos caras alcanzan la identidad en sus periodos propios,
-    y solo coinciden en múltiplos de 20. -/
+/-- The two faces reach the identity at their own periods,
+    and they coincide only at multiples of 20. -/
 theorem faces_periods :
     (Complex.I) ^ (4:ℕ) = 1 ∧
     (Complex.exp (2 * Real.pi * Complex.I / 5)) ^ (5:ℕ) = 1 ∧
@@ -5514,24 +5514,24 @@ theorem faces_periods :
 
 /-! ### Invariancia perpetua bajo el desplazamiento -/
 
-/-- **PERIODICIDAD DEL CONTEO.**  En ℤ/20, sumar 20 no cambia nada:
-    n y n + 20k son la misma clase para todo k.  El conteo crece sin
-    límite; la clase no. -/
+/-- **PERIODICITY OF THE COUNT.**  In ℤ/20, adding 20 changes nothing:
+    n and n + 20k are the same class for every k.  The count grows without
+    bound; the class does not. -/
 theorem shift_invariance (n : ZMod 20) (k : ℕ) :
     n + (20 : ZMod 20) * (k : ZMod 20) = n := by
   have : (20 : ZMod 20) = 0 := by decide
   rw [this, zero_mul, add_zero]
 
-/-- **EL GRUPO DE UNIDADES ES INVARIANTE.**  ℤ₂₀* no cambia bajo el
-    desplazamiento: la estructura multiplicativa se repite idéntica
-    en cada bloque de veinte. -/
+/-- **THE UNIT GROUP IS INVARIANT.**  ℤ₂₀* does not change under the
+    shift: the multiplicative structure repeats identically
+    in each block of twenty. -/
 theorem ztwenty_star_shift_invariant (a : ZMod 20) :
     a ∈ ztwenty_star ↔ (a + (20 : ZMod 20)) ∈ ztwenty_star := by
   have h : (20 : ZMod 20) = 0 := by decide
   rw [h, add_zero]
 
-/-- **EL LOCUS ADMISIBLE ES INVARIANTE.**  {3,7,11} tampoco cambia:
-    el locus de Mersenne se repite perpetuamente. -/
+/-- **THE ADMISSIBLE LOCUS IS INVARIANT.**  {3,7,11} does not change either:
+    the Mersenne locus repeats perpetually. -/
 theorem admissible_shift_invariant (a : ZMod 20) :
     a ∈ ({3, 7, 11} : Finset (ZMod 20)) ↔
     (a + (20 : ZMod 20)) ∈ ({3, 7, 11} : Finset (ZMod 20)) := by
@@ -5540,10 +5540,10 @@ theorem admissible_shift_invariant (a : ZMod 20) :
 
 /-! ### No hay afuera -/
 
-/-- **NO HAY AFUERA.**  ℤ/20 tiene exactamente veinte clases y todo
-    entero cae en una de ellas; las unidades son ocho, y
-    8 = φ(20) = φ(4)·φ(5) = 2·4 — el conteo de unidades también se
-    parte por caras. -/
+/-- **THERE IS NO OUTSIDE.**  ℤ/20 has exactly twenty classes and every
+    integer falls into one of them; the units are eight, and
+    8 = φ(20) = φ(4)·φ(5) = 2·4 — the unit count also
+    splits by faces. -/
 theorem no_outside :
     Fintype.card (ZMod 20) = 20 ∧
     ztwenty_star.card = 8 ∧
@@ -5551,12 +5551,12 @@ theorem no_outside :
     Nat.totient 4 * Nat.totient 5 = 8 := by
   refine ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **EL ENSAMBLAJE DE F5.**  Estructura rígida invariante perpetua:
-    el conductor es el periodo conjunto de las dos caras; el
-    desplazamiento no altera ni las unidades ni el locus; y no hay
-    afuera — el conteo crece indefinidamente sin salir de las veinte
-    clases.  Es la forma precisa de «nunca dejas de contar del 1 al
-    10; así aumenta la cuenta». -/
+/-- **THE ASSEMBLY OF F5.**  Rigid perpetual invariant structure:
+    the conductor is the joint period of the two faces; the
+    shift alters neither the units nor the locus; and there is no
+    outside — the count grows indefinitely without leaving the twenty
+    classes.  It is the precise form of “you never stop counting from 1 to
+    10; that is how the count grows”. -/
 theorem perpetual_invariance :
     (Nat.lcm 4 5 = 20) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star ↔ (a + (20 : ZMod 20)) ∈ ztwenty_star) ∧
@@ -5567,60 +5567,60 @@ theorem perpetual_invariance :
    ⟨by decide, by decide⟩⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Todos los `decide` son sobre ℤ/20 y ℕ pequeños; deberían ser
-      inmediatos. Si `Nat.totient 20 = 8` no cierra con `decide`,
-      usar `Nat.totient_prime_pow` + `Nat.totient_mul` (coprimos),
-      o simplemente `norm_num [Nat.totient]`.
-   2. `Fintype.card (ZMod 20) = 20`: el nombre canónico es
-      `ZMod.card` (con `NeZero 20`), i.e. `ZMod.card 20`. Si `decide`
-      es lento, usar `simp [ZMod.card]`.
-   3. `shift_invariance`, `ztwenty_star_shift_invariant` y
-      `admissible_shift_invariant` dependen todos de
-      `(20 : ZMod 20) = 0`, que es `decide` o `rfl`.
-   4. El contenido matemático está en `conductor_is_joint_period`:
-      lcm(4,5)=20 dice que el conductor ES el mínimo periodo conjunto
-      de las dos caras. Ese es el teorema; el resto es su
-      consecuencia. -/
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. All the `decide`s are over ℤ/20 and small ℕ; they should be
+      immediate. If `Nat.totient 20 = 8` does not close with `decide`,
+      use `Nat.totient_prime_pow` + `Nat.totient_mul` (coprime),
+      or simply `norm_num [Nat.totient]`.
+   2. `Fintype.card (ZMod 20) = 20`: the canonical name is
+      `ZMod.card` (with `NeZero 20`), i.e. `ZMod.card 20`. If `decide`
+      is slow, use `simp [ZMod.card]`.
+   3. `shift_invariance`, `ztwenty_star_shift_invariant` and
+      `admissible_shift_invariant` all depend on
+      `(20 : ZMod 20) = 0`, which is `decide` or `rfl`.
+   4. The mathematical content is in `conductor_is_joint_period`:
+      lcm(4,5)=20 says that the conductor IS the minimum joint period
+      of the two faces. That is the theorem; the rest is its
+      consequence. -/
 
 
 /- ══════════════ SECCIÓN 4: integer_orbits ══════════════ -/
 /-
   §10.S — THE KLEIN ORBITS ON ℤ/20
   ================================
-  Cierra F3 del mapa: la geometría de los enteros bajo la misma
-  acción de Klein que actúa sobre el conjunto de ceros.
+  It closes F3 of the map: the geometry of the integers under the same
+  Klein action that acts on the set of zeros.
 
-  EL PARALELO.  §10.N probó que V = {id, σ, τ, στ} ≅ ℤ₂×ℤ₂ actúa
-  sobre Z_χ₅ con σ: s ↦ s̄ y τ: s ↦ 1−s.  El MISMO grupo actúa sobre
-  ℤ₂₀* con las dos involuciones aritméticas:
+  THE PARALLEL.  §10.N proved that V = {id, σ, τ, στ} ≅ ℤ₂×ℤ₂ acts
+  on Z_χ₅ with σ: s ↦ s̄ and τ: s ↦ 1−s.  The SAME group acts on
+  ℤ₂₀* with the two arithmetic involutions:
 
-      ι : a ↦ a⁻¹    (inversión — análogo multiplicativo de σ)
-      ν : a ↦ −a     (negación  — análogo aditivo de τ)
+      ι : a ↦ a⁻¹    (inversion — multiplicative analogue of σ)
+      ν : a ↦ −a     (negation  — additive analogue of τ)
 
-  y aquí la estructura de órbitas es COMPLETAMENTE CALCULABLE:
+  and here the orbit structure is COMPLETELY COMPUTABLE:
 
-      {1, 19}          órbita degenerada  (|orb| = 2)
-      {9, 11}          órbita degenerada  (|orb| = 2)
-      {3, 7, 13, 17}   órbita LIBRE       (|orb| = 4)
+      {1, 19}          degenerate orbit  (|orb| = 2)
+      {9, 11}          degenerate orbit  (|orb| = 2)
+      {3, 7, 13, 17}   FREE orbit        (|orb| = 4)
 
-  con Fix(ι) = {1,9,11,19} = el subgrupo de 2-torsión (orden 4,
-  consistente con ℤ₂₀* ≅ ℤ₂×ℤ₄).
+  with Fix(ι) = {1,9,11,19} = the 2-torsion subgroup (order 4,
+  consistent with ℤ₂₀* ≅ ℤ₂×ℤ₄).
 
-  DOS OBSERVACIONES ESTRUCTURALES.
-  (a) La órbita libre {3,7,13,17} es EXACTAMENTE el conjunto de
-      elementos de orden 4 — los portadores del cuarto de vuelta
-      (§10.Q).  El giro y la libertad de órbita coinciden.
-  (b) El locus admisible {3,7,11} NO es cerrado bajo la acción: 3 y 7
-      están en la órbita libre, 11 en una degenerada.  El locus de
-      Mersenne corta las órbitas en vez de respetarlas.
+  TWO STRUCTURAL OBSERVATIONS.
+  (a) The free orbit {3,7,13,17} is EXACTLY the set of
+      elements of order 4 — the carriers of the quarter turn
+      (§10.Q).  The turn and orbit freedom coincide.
+  (b) The admissible locus {3,7,11} is NOT closed under the action: 3 and 7
+      are in the free orbit, 11 in a degenerate one.  The Mersenne
+      locus cuts across the orbits instead of respecting them.
 -/
 
 
 
 /-! ### The two arithmetic involutions -/
 
-/-- ι: la inversión es involutiva sobre las unidades de ℤ/20. -/
+/-- ι: inversion is involutive on the units of ℤ/20. -/
 theorem inv_involutive_Z20 (a : ZMod 20) (h : a ∈ ztwenty_star) :
     a⁻¹⁻¹ = a := by
   have hu : IsUnit a := by
@@ -5629,11 +5629,11 @@ theorem inv_involutive_Z20 (a : ZMod 20) (h : a ∈ ztwenty_star) :
       exact (ZMod.isUnit_iff_coprime _ 20).mpr (by decide)
   exact ZMod.inv_eq_of_mul_eq_one 20 a⁻¹ a (ZMod.inv_mul_of_unit a hu)
 
-/-- ν: la negación es involutiva. -/
+/-- ν: negation is involutive. -/
 theorem neg_involutive_Z20 (a : ZMod 20) : -(-a) = a := neg_neg a
 
-/-- ι y ν conmutan: (−a)⁻¹ = −(a⁻¹) sobre ℤ₂₀*.
-    Juntas generan ℤ₂×ℤ₂ — el mismo grupo de §10.N. -/
+/-- ι and ν commute: (−a)⁻¹ = −(a⁻¹) on ℤ₂₀*.
+    Together they generate ℤ₂×ℤ₂ — the same group of §10.N. -/
 theorem inv_neg_commute (a : ZMod 20) (h : a ∈ ztwenty_star) :
     (-a)⁻¹ = -(a⁻¹) := by
   have hu : IsUnit a := by
@@ -5646,33 +5646,33 @@ theorem inv_neg_commute (a : ZMod 20) (h : a ∈ ztwenty_star) :
 
 /-! ### The fixed points: the 2-torsion subgroup -/
 
-/-- **Fix(ι) = 2-torsión.**  a = a⁻¹ ⟺ a² = 1, y ese conjunto es
-    {1, 9, 11, 19}: cuatro elementos, consistente con
-    ℤ₂₀* ≅ ℤ₂×ℤ₄ cuya 2-torsión tiene orden 2·2 = 4. -/
+/-- **Fix(ι) = 2-torsion.**  a = a⁻¹ ⟺ a² = 1, and that set is
+    {1, 9, 11, 19}: four elements, consistent with
+    ℤ₂₀* ≅ ℤ₂×ℤ₄ whose 2-torsion has order 2·2 = 4. -/
 theorem fixed_points_are_two_torsion :
     ∀ a : ZMod 20, a ∈ ztwenty_star →
       (a * a = 1 ↔ a = 1 ∨ a = 9 ∨ a = 11 ∨ a = 19) := by decide
 
-/-- El conjunto de puntos fijos tiene exactamente cuatro elementos. -/
+/-- The set of fixed points has exactly four elements. -/
 theorem two_torsion_card :
     (ztwenty_star.filter (fun a => a * a = 1)).card = 4 := by decide
 
 /-! ### Multiplicative closure and additive destruction
 
-    Respaldo de `prop:Z20-arithmetic`, que el paper citaba sin que
-    los teoremas existieran en ningún archivo del corpus. -/
+    Backup of `prop:Z20-arithmetic`, which the paper cited while
+    the theorems did not exist in any file of the corpus. -/
 
-/-- **CLAUSURA MULTIPLICATIVA.**  ℤ₂₀* es cerrado bajo producto:
-    para todos a, b unidades, el producto es unidad.  Verificación
-    exhaustiva sobre los 64 = 8×8 pares. -/
+/-- **MULTIPLICATIVE CLOSURE.**  ℤ₂₀* is closed under product:
+    for all units a, b, the product is a unit.  Exhaustive
+    verification over the 64 = 8×8 pairs. -/
 theorem mul_closed :
     ∀ a ∈ ztwenty_star, ∀ b ∈ ztwenty_star, a * b ∈ ztwenty_star := by
   decide
 
 -- `add_destroyed` already imported from F1_compilado_sin_axiomas
 
-/-- El contraste, en un solo enunciado: el fragmento es
-    multiplicativo y solo multiplicativo. -/
+/-- The contrast, in a single statement: the fragment is
+    multiplicative and only multiplicative. -/
 theorem Ztwenty_multiplicative_fragment :
     (∀ a ∈ ztwenty_star, ∀ b ∈ ztwenty_star, a * b ∈ ztwenty_star) ∧
     (∀ a ∈ ztwenty_star, ∀ b ∈ ztwenty_star, a + b ∉ ztwenty_star) :=
@@ -5680,42 +5680,42 @@ theorem Ztwenty_multiplicative_fragment :
 
 /-! ### The orbit dichotomy over ℤ/20 -/
 
-/-- **LA ÓRBITA LIBRE.**  {3, 7, 13, 17} tiene cuatro elementos
-    distintos bajo la acción: ninguno es su propio inverso ni su
-    propio negativo.  Es la única órbita libre. -/
+/-- **THE FREE ORBIT.**  {3, 7, 13, 17} has four distinct
+    elements under the action: none is its own inverse nor its
+    own negative.  It is the only free orbit. -/
 theorem free_orbit_Z20 :
     ∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) →
       (a * a ≠ 1 ∧ a ≠ -a) := by decide
 
-/-- **LAS ÓRBITAS DEGENERADAS.**  {1,19} y {9,11}: cada elemento es
-    su propio inverso, así que la órbita colapsa a un par. -/
+/-- **THE DEGENERATE ORBITS.**  {1,19} and {9,11}: each element is
+    its own inverse, so the orbit collapses to a pair. -/
 theorem degenerate_orbits_Z20 :
     ∀ a : ZMod 20, (a = 1 ∨ a = 9 ∨ a = 11 ∨ a = 19) → a * a = 1 := by
   decide
 
-/-- **LA ÓRBITA LIBRE SON LOS ELEMENTOS DE ORDEN 4.**
-    Coincidencia estructural: los cuatro elementos que forman la
-    órbita libre son exactamente los portadores del cuarto de vuelta
-    (§10.Q, `quarter_turn_and_pentagon_split`).  Libertad de órbita y
-    giro son el mismo conjunto. -/
+/-- **THE FREE ORBIT IS THE SET OF ELEMENTS OF ORDER 4.**
+    Structural coincidence: the four elements forming the
+    free orbit are exactly the carriers of the quarter turn
+    (§10.Q, `quarter_turn_and_pentagon_split`).  Orbit freedom and
+    turn are the same set. -/
 theorem free_orbit_eq_order_four :
     ∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
       (a ∈ ztwenty_star ∧ a * a ≠ 1 ∧ a * a * a * a = 1) := by decide
 
-/-- **EL LOCUS ADMISIBLE CORTA LAS ÓRBITAS.**  {3,7,11} no es cerrado
-    bajo la acción: 3 y 7 viven en la órbita libre, 11 en una
-    degenerada.  El locus de Mersenne no respeta la partición en
-    órbitas — selecciona a través de ella. -/
+/-- **THE ADMISSIBLE LOCUS CUTS ACROSS THE ORBITS.**  {3,7,11} is not closed
+    under the action: 3 and 7 live in the free orbit, 11 in a
+    degenerate one.  The Mersenne locus does not respect the partition into
+    orbits — it selects across it. -/
 theorem admissible_cuts_orbits :
     ((3 : ZMod 20) * 3 ≠ 1) ∧ ((7 : ZMod 20) * 7 ≠ 1) ∧
     ((11 : ZMod 20) * 11 = 1) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **EL ENSAMBLAJE DE F3.**  La acción de Klein sobre ℤ₂₀* tiene
-    estructura de órbitas completamente determinada: dos degeneradas
-    y una libre, con los puntos fijos formando el subgrupo de
-    2-torsión.  Es el mismo grupo de §10.N actuando sobre los enteros
-    en vez de sobre los ceros. -/
+/-- **THE ASSEMBLY OF F3.**  The Klein action on ℤ₂₀* has a
+    completely determined orbit structure: two degenerate
+    and one free, with the fixed points forming the 2-torsion
+    subgroup.  It is the same group of §10.N acting on the integers
+    instead of on the zeros. -/
 theorem integer_orbit_structure :
     (ztwenty_star.card = 8) ∧
     ((ztwenty_star.filter (fun a => a * a = 1)).card = 4) ∧
@@ -5724,65 +5724,65 @@ theorem integer_orbit_structure :
   refine ⟨by decide, two_torsion_card, free_orbit_Z20⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. Todo es `decide` sobre ℤ/20 (20 elementos). Si algún `decide`
-      con `revert` es lento, sustituir por `Finset.forall_mem` +
-      `decide`, o enumerar con `fin_cases`.
-   2. `inv_involutive_Z20` e `inv_neg_commute` usan `a⁻¹` en `ZMod 20`,
-      que está definido para todo elemento (0 si no es unidad). Sobre
-      ztwenty_star el inverso es el genuino, y `decide` lo verifica
-      caso por caso.
-   3. `free_orbit_eq_order_four` es la observación estructural del
-      módulo: la órbita libre coincide con los elementos de orden 4.
-      Si `decide` resiste por la cuádruple multiplicación, partir en
-      dos lemas (orden divide 4, orden ≠ 2).
-   4. NO extender esto a un enunciado sobre Z_χ₅ sin prueba. Que el
-      mismo grupo actúe sobre ambos está probado; que las estructuras
-      de órbita se correspondan NO lo está, y sobre ℤ/20 sí hay
-      órbita libre. -/
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. Everything is `decide` over ℤ/20 (20 elements). If some `decide`
+      with `revert` is slow, replace it with `Finset.forall_mem` +
+      `decide`, or enumerate with `fin_cases`.
+   2. `inv_involutive_Z20` and `inv_neg_commute` use `a⁻¹` in `ZMod 20`,
+      which is defined for every element (0 if it is not a unit). On
+      ztwenty_star the inverse is the genuine one, and `decide` verifies it
+      case by case.
+   3. `free_orbit_eq_order_four` is the structural observation of the
+      module: the free orbit coincides with the elements of order 4.
+      If `decide` resists because of the quadruple multiplication, split into
+      two lemmas (order divides 4, order ≠ 2).
+   4. Do NOT extend this to a statement about Z_χ₅ without proof. That the
+      same group acts on both is proved; that the orbit
+      structures correspond is NOT, and on ℤ/20 there is indeed a
+      free orbit. -/
 
 
 /- ══════════════ SECCIÓN 5: ring_growth_dual ══════════════ -/
 /-
   §10.T — RING GROWTH AND THE SIMULTANEITY OF THE TWO OPERATIONS
   ==============================================================
-  Cierra F6 y F4 del mapa de la identidad extendida.
+  It closes F6 and F4 of the extended-identity map.
 
-  «Todo el crecimiento de los anillos, la descomposición en φ
-  aritmética y de Mersenne, todo desde una estructura única.»
-  «Bajo la relación conjunta de φ y π, multiplicación y adición
-  preservan la misma estructura.»   — J. González García
+  “Todo el crecimiento de los anillos, la descomposición en φ
+  aritmética y de Mersenne, todo desde una estructura única.”
+  “Bajo la relación conjunta de φ y π, multiplicación y adición
+  preservan la misma estructura.”   — J. González García
 
-  F6.  El anillo ℤ[φ] crece con coeficientes ENTEROS:
+  F6.  The ring ℤ[φ] grows with INTEGER coefficients:
            φ^n = F_n·φ + F_{n-1}
-       La recursión sale de φ² = φ + 1 (`phi_sq`, ya en v7); los
-       coeficientes son de Fibonacci — los mismos que en
-       `prop:fib-split` dictan χ₅.  El crecimiento del anillo y el
-       criterio de escisión tienen la misma fuente.
+       The recursion comes from φ² = φ + 1 (`phi_sq`, already in v7); the
+       coefficients are Fibonacci — the same ones that in
+       `prop:fib-split` dictate χ₅.  The growth of the ring and the
+       splitting criterion have the same source.
 
-  F4.  Y la simultaneidad de las dos operaciones:
+  F4.  And the simultaneity of the two operations:
            φ^m · φ^n  =  φ^{m+n}  =  F_{m+n}·φ + F_{m+n-1}
-       con la ley de composición
+       with the composition law
            F_{m+n} = F_m·F_{n+1} + F_{m-1}·F_n
-       El PRODUCTO en la torre se lee como composición bilineal de
-       los coeficientes ENTEROS en la base {1, φ}.  Un generador
-       realiza la estructura aditiva y la multiplicativa sin que
-       haya que elegir cuál.
+       The PRODUCT in the tower reads as a bilinear composition of
+       the INTEGER coefficients in the basis {1, φ}.  One generator
+       realizes both the additive and the multiplicative structure without
+       having to choose which.
 
-       Por qué importa: la fórmula explícita es producto sobre
-       primos ↔ suma sobre ceros.  Que un solo generador preserve
-       ambas operaciones es el mecanismo que el marco aporta a esa
-       correspondencia.
+       Why it matters: the explicit formula is product over
+       primes ↔ sum over zeros.  That a single generator preserves
+       both operations is the mechanism that the frame contributes to that
+       correspondence.
 
-  Verificado: n = 1..24 para la forma de Binet; m,n = 1..9 para la
-  ley de composición; φ^{pλ} = 2^p para p = 2,3,5,7,11,13.
+  Verified: n = 1..24 for the Binet form; m,n = 1..9 for the
+  composition law; φ^{pλ} = 2^p for p = 2,3,5,7,11,13.
 -/
 
 
 
-/-! ### F6 — El crecimiento del anillo -/
+/-! ### F6 — The growth of the ring -/
 
-/-- La recursión del anillo, desde φ² = φ + 1. -/
+/-- The recursion of the ring, from φ² = φ + 1. -/
 theorem phi_pow_recursion (n : ℕ) :
     (φ : ℝ) ^ (n + 2) = φ ^ (n + 1) + φ ^ n := by
   have h : (φ : ℝ) ^ 2 = φ + 1 := phi_sq
@@ -5790,14 +5790,14 @@ theorem phi_pow_recursion (n : ℕ) :
     _ = φ ^ n * (φ + 1) := by rw [h]
     _ = φ ^ (n + 1) + φ ^ n := by ring
 
-/-- **CRECIMIENTO CON COEFICIENTES ENTEROS.**
-    φ^n = F_n·φ + F_{n-1}: el anillo ℤ[φ] crece en la base {1, φ}
-    con coeficientes de Fibonacci — los mismos que gobiernan el
-    criterio de escisión (`prop:fib-split`).  El crecimiento del
-    anillo y la escisión de primos tienen la misma fuente.
+/-- **GROWTH WITH INTEGER COEFFICIENTS.**
+    φ^n = F_n·φ + F_{n-1}: the ring ℤ[φ] grows in the basis {1, φ}
+    with Fibonacci coefficients — the same ones governing the
+    splitting criterion (`prop:fib-split`).  The growth of the
+    ring and the splitting of primes have the same source.
 
-    Prueba por recursión bien fundada de dos pasos: la recursión
-    φ^(n+2) = φ^(n+1) + φ^n replica exactamente F_{n+2} = F_{n+1} + F_n. -/
+    Proof by two-step well-founded recursion: the recursion
+    φ^(n+2) = φ^(n+1) + φ^n replicates exactly F_{n+2} = F_{n+1} + F_n. -/
 theorem phi_pow_binet_integral : ∀ n : ℕ,
     (φ : ℝ) ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * φ + (Nat.fib n : ℝ) := by
   have hsq : (φ : ℝ) ^ 2 = φ + 1 := phi_sq
