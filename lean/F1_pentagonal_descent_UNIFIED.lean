@@ -15284,15 +15284,15 @@ theorem register_is_not_a_proof : measurement_register := trivial
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §47  ·  center_radius_and_the_ten_faces                    ║
-    ║  El par en coordenadas (c,r); las diez caras de E; las tres lec ║
+    ║  The pair in coordinates (c,r); the ten faces of E; the three rea║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §47.1  Centro y radio, y el invariante -/
+/-! ## §47.1  Centre and radius, and the invariant -/
 
-/-- El centro de un par: la semisuma. -/
+/-- The centre of a pair: the half-sum. -/
 def ctr (a b : ℝ) : ℝ := (a + b) / 2
 
-/-- El radio de un par: la semidiferencia. -/
+/-- The radius of a pair: the half-difference. -/
 def rad (a b : ℝ) : ℝ := (a - b) / 2
 
 /-- Primera función simétrica. -/
@@ -15301,17 +15301,17 @@ def e₁ (a b : ℝ) : ℝ := a + b
 /-- Segunda función simétrica. -/
 def e₂ (a b : ℝ) : ℝ := a * b
 
-/-- Discriminante del par. -/
+/-- Discriminant of the pair. -/
 def disc (a b : ℝ) : ℝ := (a - b) ^ 2
 
-/-- **[P] EL PAR SE RECONSTRUYE DESDE `(c,r)`.**  `a = c + r` y
-    `b = c - r`: las coordenadas centro–radio no pierden información. -/
+/-- **[P] THE PAIR IS RECONSTRUCTED FROM `(c,r)`.**  `a = c + r` and
+    `b = c - r`: the centre–radius coordinates lose no information. -/
 theorem pair_from_center_radius (a b : ℝ) :
     a = ctr a b + rad a b ∧ b = ctr a b - rad a b := by
   unfold ctr rad; constructor <;> ring
 
-/-- **[P] EL INVARIANTE.**  `c² - r² = e₂`, identicamente.  Es la
-    identidad que acompaña al par en todos los niveles del framework. -/
+/-- **[P] THE INVARIANT.**  `c² - r² = e₂`, identically.  It is the
+    identity that accompanies the pair at every level of the framework. -/
 theorem center_sq_sub_radius_sq (a b : ℝ) :
     ctr a b ^ 2 - rad a b ^ 2 = e₂ a b := by
   unfold ctr rad e₂; ring
@@ -15320,12 +15320,12 @@ theorem center_sq_sub_radius_sq (a b : ℝ) :
 theorem e_one_is_twice_center (a b : ℝ) : e₁ a b = 2 * ctr a b := by
   unfold e₁ ctr; ring
 
-/-- **[P] `disc = 4r²`.**  De aquí: radio nulo ↔ discriminante nulo. -/
+/-- **[P] `disc = 4r²`.**  Hence: zero radius ↔ zero discriminant. -/
 theorem disc_is_four_radius_sq (a b : ℝ) : disc a b = 4 * rad a b ^ 2 := by
   unfold disc rad; ring
 
-/-- **[P] RADIO CERO ↔ DISCRIMINANTE CERO ↔ LOS DOS COINCIDEN.**
-    Las tres formas del par degenerado. -/
+/-- **[P] ZERO RADIUS ↔ ZERO DISCRIMINANT ↔ THE TWO COINCIDE.**
+    The three forms of the degenerate pair. -/
 theorem radius_zero_iff (a b : ℝ) :
     rad a b = 0 ↔ disc a b = 0 := by
   unfold rad disc
@@ -15338,24 +15338,24 @@ theorem radius_zero_iff (a b : ℝ) :
     have hab : a - b = 0 := by nlinarith [sq_nonneg (a - b)]
     rw [hab]; ring
 
-/-! ## §47.2  Los dos lemas, y `ν` -/
+/-! ## §47.2  The two lemmas, and `ν` -/
 
-/-- **[P] LEMA 1.**  `c = 1/2` ↔ el par es de REFLEXIÓN: `a + b = 1`.
-    Es una BIYECCIÓN — no una explicación que sustituya a la otra
-    coordenada. -/
+/-- **[P] LEMMA 1.**  `c = 1/2` ↔ the pair is one of REFLECTION: `a + b = 1`.
+    It is a BIJECTION — not an explanation replacing the other
+    coordinate. -/
 theorem center_half_iff_sum_one (a b : ℝ) :
     ctr a b = 1 / 2 ↔ a + b = 1 := by
   unfold ctr; constructor <;> intro h <;> linarith
 
-/-- **[P] LEMA 2.**  `r = 1/2` ↔ el par es SUCESOR: `a - b = 1`.
-    También biyección. -/
+/-- **[P] LEMMA 2.**  `r = 1/2` ↔ the pair is SUCCESSOR: `a - b = 1`.
+    Also a bijection. -/
 theorem radius_half_iff_diff_one (a b : ℝ) :
     rad a b = 1 / 2 ↔ a - b = 1 := by
   unfold rad; constructor <;> intro h <;> linarith
 
-/-- **[P] `1/2` ES MEDIO DEL MISMO `1`.**  En un par de reflexión es
-    la mitad de la SUMA; en uno sucesor, la mitad de la DIFERENCIA.
-    El valor es el mismo; cambia de qué es mitad. -/
+/-- **[P] `1/2` IS HALF OF THE SAME `1`.**  In a reflection pair it is
+    half the SUM; in a successor one, half the DIFFERENCE.
+    The value is the same; what it is half of changes. -/
 theorem half_is_half_of_one (a b : ℝ) :
     (a + b = 1 → ctr a b = (a + b) / 2 ∧ ctr a b = 1 / 2) ∧
     (a - b = 1 → rad a b = (a - b) / 2 ∧ rad a b = 1 / 2) := by
@@ -15369,23 +15369,23 @@ theorem nu_swaps_center_radius (a b : ℝ) :
     ctr a (-b) = rad a b ∧ rad a (-b) = ctr a b := by
   unfold ctr rad; constructor <;> ring
 
-/-- **[P] Y VOLTEA EL SIGNO DE `e₂`.**  Por el invariante, permutar
-    `c ↔ r` cambia el signo de `c² - r²`. -/
+/-- **[P] AND IT FLIPS THE SIGN OF `e₂`.**  By the invariant, swapping
+    `c ↔ r` changes the sign of `c² - r²`. -/
 theorem nu_flips_e_two (a b : ℝ) : e₂ a (-b) = -(e₂ a b) := by
   unfold e₂; ring
 
-/-- **[P] `ν` CONSERVA «SER MITAD» Y CAMBIA «DE QUÉ».**  Si el par era
-    de reflexión pasa a sucesor y al revés; el `1/2` cambia de ranura
-    y sigue siendo mitad. -/
+/-- **[P] `ν` KEEPS “BEING HALF” AND CHANGES “OF WHAT”.**  If the pair was
+    one of reflection it becomes successor and vice versa; the `1/2` changes slot
+    and remains a half. -/
 theorem nu_exchanges_reflection_and_successor (a b : ℝ) :
     (a + b = 1 ↔ a - (-b) = 1) ∧ (a - b = 1 ↔ a + (-b) = 1) := by
   constructor <;> constructor <;> intro h <;> linarith
 
 /-! ## §47.3  Los niveles -/
 
-/-- **[P] `φ - 1/φ = 1` ES `φ² = φ + 1`.**  No es consecuencia: es la
-    misma ecuación multiplicada por `φ`.  Luego el par
-    `{φ, 1/φ}` es SUCESOR y su radio es `1/2`. -/
+/-- **[P] `φ - 1/φ = 1` IS `φ² = φ + 1`.**  It is not a consequence: it is the
+    same equation multiplied by `φ`.  Hence the pair
+    `{φ, 1/φ}` is SUCCESSOR and its radius is `1/2`. -/
 theorem phi_sub_inv_eq_one_iff (x : ℝ) (hx : x ≠ 0) :
     x - 1 / x = 1 ↔ x ^ 2 = x + 1 := by
   -- (2026-09-05) field_simp + linarith (div_add' ya no matchea).
@@ -15394,46 +15394,46 @@ theorem phi_sub_inv_eq_one_iff (x : ℝ) (hx : x ≠ 0) :
   · intro h; linarith
   · intro h; linarith
 
-/-- **[P] EL CONJUGADO DE GALOIS ES EL INVERSO NEGADO.**
-    Si `x² = x + 1` y `x ≠ 0`, entonces `1 - x = -(1/x)`.  Ésta es la
-    condición que hace que `ν` lleve el par de origen al de
-    decoración. -/
+/-- **[P] THE GALOIS CONJUGATE IS THE NEGATED INVERSE.**
+    If `x² = x + 1` and `x ≠ 0`, then `1 - x = -(1/x)`.  This is the
+    condition that makes `ν` carry the origin pair to the
+    decoration one. -/
 theorem galois_conj_is_neg_inv (x : ℝ) (hx : x ≠ 0) (h : x ^ 2 = x + 1) :
     1 - x = -(1 / x) := by
   field_simp
   nlinarith [h]
 
-/-- **[P] EL PAR DE ORIGEN ES DE REFLEXIÓN.**  `{x, 1-x}` tiene
-    siempre suma `1`, luego centro `1/2`. -/
+/-- **[P] THE ORIGIN PAIR IS ONE OF REFLECTION.**  `{x, 1-x}` always
+    has sum `1`, hence centre `1/2`. -/
 theorem origin_pair_is_reflection (x : ℝ) :
     ctr x (1 - x) = 1 / 2 := by
   unfold ctr; ring
 
-/-- **[P] Y SU RADIO ES `x - 1/2`.** -/
+/-- **[P] AND ITS RADIUS IS `x - 1/2`.** -/
 theorem origin_pair_radius (x : ℝ) : rad x (1 - x) = x - 1 / 2 := by
   unfold rad; ring
 
-/-- **[P] EL PAR ESPECTRAL ES SUCESOR.**  `σ₃ - μ₃ = 3/2 - 1/2 = 1`,
-    luego su radio es `1/2`.  Y su centro es `1`, por
+/-- **[P] THE SPECTRAL PAIR IS SUCCESSOR.**  `σ₃ - μ₃ = 3/2 - 1/2 = 1`,
+    hence its radius is `1/2`.  And its centre is `1`, by
     `spectral_completeness`. -/
 theorem spectral_pair_is_successor :
     rad (3 / 2) (1 / 2) = 1 / 2 ∧ ctr (3 / 2) (1 / 2) = 1 := by
   unfold rad ctr; constructor <;> norm_num
 
-/-- **[P] LA FAMILIA ENTERA TIENE CENTRO `1`.**  Con `σₙ = n/2` y
-    `μₙ = 2 - n/2`: el centro es `1` para todo `n`, y el radio es
-    `(n-2)/2`.  En `n = 2` el par coincide (radio `0`); en `n = 3` el
-    radio es `1/2`. -/
+/-- **[P] THE WHOLE FAMILY HAS CENTRE `1`.**  With `σₙ = n/2` and
+    `μₙ = 2 - n/2`: the centre is `1` for every `n`, and the radius is
+    `(n-2)/2`.  At `n = 2` the pair coincides (radius `0`); at `n = 3` the
+    radius is `1/2`. -/
 theorem family_center_one_radius (n : ℝ) :
     ctr (n / 2) (2 - n / 2) = 1 ∧ rad (n / 2) (2 - n / 2) = (n - 2) / 2 := by
   unfold ctr rad; constructor <;> ring
 
 /-! ## §47.4  The pair that is reflection AND reciprocal -/
 
-/-- **[P] REFLEXIÓN ∧ RECÍPROCO FUERZA `disc = -3`.**  Si `a + b = 1`
-    y `a·b = 1`, entonces `(a-b)² = -3`: no hay tal par en `ℝ`, y en
-    `ℂ` es `{e^{iπ/3}, e^{-iπ/3}}`, los puntos fijos de la
-    transformación de Li.  Su centro es `1/2`. -/
+/-- **[P] REFLECTION ∧ RECIPROCAL FORCES `disc = -3`.**  If `a + b = 1`
+    and `a·b = 1`, then `(a-b)² = -3`: there is no such pair in `ℝ`, and in
+    `ℂ` it is `{e^{iπ/3}, e^{-iπ/3}}`, the fixed points of the Li
+    transform.  Its centre is `1/2`. -/
 theorem reflection_and_reciprocal (a b : ℝ)
     (hsum : a + b = 1) (hprod : a * b = 1) :
     disc a b = -3 ∧ ctr a b = 1 / 2 := by
@@ -15442,9 +15442,9 @@ theorem reflection_and_reciprocal (a b : ℝ)
   · nlinarith [hsum, hprod]
   · linarith
 
-/-- **[P] LAS DOS CONDICIONES POR SEPARADO NO LOCALIZAN.**  La
-    reflexión sola se cumple para todo `x` (familia de un parámetro);
-    el recíproco solo, también.  JUNTAS dan un único par. -/
+/-- **[P] THE TWO CONDITIONS SEPARATELY DO NOT LOCALISE.**  Reflection
+    alone holds for every `x` (a one-parameter family); the reciprocal
+    alone, too.  TOGETHER they give a single pair. -/
 theorem each_condition_alone_is_a_family :
     (∀ x : ℝ, x + (1 - x) = 1) ∧
     (∀ x : ℝ, x ≠ 0 → x * (1 / x) = 1) := by
@@ -15459,8 +15459,8 @@ def delta (ρ : ℂ) : ℝ := ρ.re - 1 / 2
 theorem F1_iff_F4 (ρ : ℂ) : ρ.re = 1 / 2 ↔ delta ρ = 0 := by
   unfold delta; constructor <;> intro h <;> linarith
 
-/-- **[P] F1 ↔ F6.**  `Re ρ = 1/2` ↔ `conj ρ = 1 - ρ`.  El par de
-    reflexión coincide con el par conjugado. -/
+/-- **[P] F1 ↔ F6.**  `Re ρ = 1/2` ↔ `conj ρ = 1 - ρ`.  The reflection
+    pair coincides with the conjugate pair. -/
 theorem F1_iff_F6 (ρ : ℂ) :
     ρ.re = 1 / 2 ↔ (starRingEnd ℂ) ρ = 1 - ρ := by
   rw [Complex.ext_iff]
@@ -15470,8 +15470,8 @@ theorem F1_iff_F6 (ρ : ℂ) :
   · intro h; exact ⟨by linarith, trivial⟩
   · intro h; have := h.1; linarith
 
-/-- **[P] F6 ↔ F9.**  `conj ρ = 1 - ρ` ↔ `1 - conj ρ = ρ`, que es
-    `klein_partner ρ = ρ`: el punto fijo de `στ`. -/
+/-- **[P] F6 ↔ F9.**  `conj ρ = 1 - ρ` ↔ `1 - conj ρ = ρ`, which is
+    `klein_partner ρ = ρ`: the fixed point of `στ`. -/
 theorem F6_iff_F9 (ρ : ℂ) :
     (starRingEnd ℂ) ρ = 1 - ρ ↔ 1 - (starRingEnd ℂ) ρ = ρ := by
   -- (2026-09-05) involution via congrArg + starRingEnd_apply/star_star
@@ -15484,17 +15484,17 @@ theorem F6_iff_F9 (ρ : ℂ) :
     simp only [starRingEnd_apply, map_sub, map_one, star_star] at h2
     exact h2.symm
 
-/-- **[P] LA PARTE IMAGINARIA DE `ρ(1-ρ)`.**  Es `Im ρ · (1 - 2 Re ρ)`:
-    el producto de la ordenada por el doble de la desviación. -/
+/-- **[P] THE IMAGINARY PART OF `ρ(1-ρ)`.**  It is `Im ρ · (1 - 2 Re ρ)`:
+    the product of the ordinate by twice the deviation. -/
 theorem im_rho_one_sub_rho (ρ : ℂ) :
     (ρ * (1 - ρ)).im = ρ.im * (1 - 2 * ρ.re) := by
   simp [Complex.mul_im, Complex.sub_re, Complex.sub_im, Complex.one_re,
         Complex.one_im]
   ring
 
-/-- **[P] F5 ↔ F1, con `γ ≠ 0`.**  `e₂ = ρ(1-ρ)` es REAL si y sólo si
-    `Re ρ = 1/2`.  Aquí entra `i² = -1`: con centro real, `e₂ = c² - r²`
-    es real exactamente cuando `r²` lo es, y `r = δ + iγ` da
+/-- **[P] F5 ↔ F1, with `γ ≠ 0`.**  `e₂ = ρ(1-ρ)` is REAL if and only if
+    `Re ρ = 1/2`.  Here `i² = -1` enters: with real centre, `e₂ = c² - r²`
+    is real exactly when `r²` is, and `r = δ + iγ` gives
     `Im(r²) = 2δγ`. -/
 theorem F5_iff_F1 (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     (ρ * (1 - ρ)).im = 0 ↔ ρ.re = 1 / 2 := by
@@ -15506,19 +15506,19 @@ theorem F5_iff_F1 (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     · linarith
   · intro h; rw [h]; ring
 
-/-- **[P] `Im(r²) = 2δγ`.**  La forma explícita del paso anterior en
-    coordenadas del radio. -/
+/-- **[P] `Im(r²) = 2δγ`.**  The explicit form of the previous step in
+    radius coordinates. -/
 theorem im_radius_sq (d g : ℝ) :
     ((Complex.mk d g) ^ 2).im = 2 * d * g := by
   simp [pow_two, Complex.mul_im]; ring
 
-/-- **[P] F2 ↔ F8.**  `e₁ = 2` ↔ centro de módulos `= 1`. -/
+/-- **[P] F2 ↔ F8.**  `e₁ = 2` ↔ centre of moduli `= 1`. -/
 theorem F2_iff_F8 (r r' : ℝ) : r + r' = 2 ↔ ctr r r' = 1 := by
   unfold ctr; constructor <;> intro h <;> linarith
 
-/-- **[P] F2 ↔ F3, dado `e₂ = 1`.**  Con producto uno,
-    `disc = e₁² - 4 = (e₁-2)(e₁+2)`, y `e₁ + 2 > 0` porque
-    `e₁ ≥ 2` por AM-GM.  Luego `disc = 0 ↔ e₁ = 2`. -/
+/-- **[P] F2 ↔ F3, given `e₂ = 1`.**  With product one,
+    `disc = e₁² - 4 = (e₁-2)(e₁+2)`, and `e₁ + 2 > 0` because
+    `e₁ ≥ 2` by AM-GM.  Hence `disc = 0 ↔ e₁ = 2`. -/
 theorem F2_iff_F3 (r : ℝ) (hr : 0 < r) :
     (r + 1 / r = 2) ↔ ((r - 1 / r) ^ 2 = 0) := by
   constructor
@@ -15534,14 +15534,14 @@ theorem F2_iff_F3 (r : ℝ) (hr : 0 < r) :
     have h4 : r = 1 := by nlinarith [sq_nonneg (r - 1), sq_nonneg (r + 1)]
     rw [h4]; norm_num
 
-/-- **[P] F7 → F2.**  Si `|z_ρ| = 1` y el pareo es recíproco
-    (ecuación funcional), entonces `e₁ = 2`. -/
+/-- **[P] F7 → F2.**  If `|z_ρ| = 1` and the pairing is reciprocal
+    (functional equation), then `e₁ = 2`. -/
 theorem F7_implies_F2 (r : ℝ) (h : r = 1) : r + 1 / r = 2 := by
   rw [h]; norm_num
 
-/-- **[P] LA CADENA ES CONEXA.**  Reuniendo: F1 ↔ F4 ↔ F6 ↔ F9,
-    F1 ↔ F5 (con `γ ≠ 0`), y F2 ↔ F8 ↔ F3.  Todas las caras
-    enunciadas sobre el mismo cero son mutuamente equivalentes. -/
+/-- **[P] THE CHAIN IS CONNECTED.**  Gathering: F1 ↔ F4 ↔ F6 ↔ F9,
+    F1 ↔ F5 (with `γ ≠ 0`), and F2 ↔ F8 ↔ F3.  All the faces
+    stated about the same zero are mutually equivalent. -/
 theorem ten_faces_chain (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     (ρ.re = 1 / 2 ↔ delta ρ = 0) ∧
     (ρ.re = 1 / 2 ↔ (starRingEnd ℂ) ρ = 1 - ρ) ∧
@@ -15551,21 +15551,21 @@ theorem ten_faces_chain (ρ : ℂ) (hγ : ρ.im ≠ 0) :
 
 /-! ## §47.6  Las tres lecturas -/
 
-/-- **[P] LECTURA MULTIPLICATIVA — CERRADA.**  `r · r' = 1` para todo
-    `r > 0`, dentro y fuera de la línea.  §28: «el producto es
-    multiplicativo y está PROBADO».  Es la mitad multiplicativa de
-    `E`, cerrada como mitad. -/
+/-- **[P] MULTIPLICATIVE READING — CLOSED.**  `r · r' = 1` for every
+    `r > 0`, on and off the line.  §28: “the product is
+    multiplicative and is PROVED”.  It is the multiplicative half of
+    `E`, closed as a half. -/
 theorem multiplicative_reading_closed (r : ℝ) (hr : r ≠ 0) :
     r * (1 / r) = 1 := by field_simp
 
-/-- **[P] LECTURA ADITIVA POR `log` — PROBADA.**  `log r + log(1/r) = 0`
-    para todo `r > 0`, dentro y fuera.  §39, vía Hadamard. -/
+/-- **[P] ADDITIVE READING VIA `log` — PROVED.**  `log r + log(1/r) = 0`
+    for every `r > 0`, on and off.  §39, via Hadamard. -/
 theorem additive_log_reading_proved (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1 / r) = 0 := by
   rw [one_div, Real.log_inv]; ring
 
-/-- **[P] LECTURA ADITIVA EN VALORES — ES `E`.**  `(r-1) + (1/r-1) = 0`
-    si y sólo si `r = 1`.  Ésta es la que falta. -/
+/-- **[P] ADDITIVE READING IN VALUES — IT IS `E`.**  `(r-1) + (1/r-1) = 0`
+    if and only if `r = 1`.  This is the one that is missing. -/
 theorem additive_value_reading_is_E (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1 / r - 1) = 0 ↔ r = 1 := by
   constructor
@@ -15574,41 +15574,41 @@ theorem additive_value_reading_is_E (r : ℝ) (hr : 0 < r) :
     nlinarith [sq_nonneg (r - 1)]
   · intro h; rw [h]; norm_num
 
-/-- **[P] Y LA DIFERENCIA ENTRE LAS DOS LECTURAS ADITIVAS ES EL
-    EXCESO.**  `(r-1) + (1/r-1) = (r-1)²/r`, no negativo, nulo sólo en
-    `r = 1 = μ₂`: el punto donde las dos lecturas coinciden. -/
+/-- **[P] AND THE DIFFERENCE BETWEEN THE TWO ADDITIVE READINGS IS THE
+    EXCESS.**  `(r-1) + (1/r-1) = (r-1)²/r`, non-negative, zero only at
+    `r = 1 = μ₂`: the point where the two readings coincide. -/
 theorem excess_is_the_gap (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1 / r - 1) = (r - 1) ^ 2 / r := by
   field_simp; ring
 
-/-- **[P] EL EXCESO ES NO NEGATIVO.** -/
+/-- **[P] THE EXCESS IS NON-NEGATIVE.** -/
 theorem excess_nonneg_v2 (r : ℝ) (hr : 0 < r) : 0 ≤ (r - 1) ^ 2 / r :=
   div_nonneg (sq_nonneg _) hr.le
 
 /-! ## §47.7  El estatuto -/
 
-/-- **[O] EL ESTATUTO, SIN REBAJAR NI SOBRECLAMAR.**
+/-- **[O] THE STATUS, NEITHER DOWNPLAYED NOR OVERCLAIMED.**
 
-    Reúne lo que está cerrado, lo que está probado y lo que falta, en
-    la forma exacta en que el corpus los enuncia.  Es OBSERVACIÓN: no
-    añade fuerza deductiva, ordena.
+    Gathers what is closed, what is proved and what is missing, in
+    the exact form in which the corpus states them.  It is an OBSERVATION: it
+    adds no deductive force, it orders.
 
-    (i)   La mitad multiplicativa de `E` está CERRADA: `r·r' = 1`
-          vale dentro y fuera de la línea (§28, §31).
-    (ii)  La lectura aditiva por `log` está PROBADA: `Σ log|z_ρ| = 0`
+    (i)   The multiplicative half of `E` is CLOSED: `r·r' = 1`
+          holds on and off the line (§28, §31).
+    (ii)  The additive reading via `log` is PROVED: `Σ log|z_ρ| = 0`
           (§39).
-    (iii) La lectura aditiva EN VALORES es `E`, y coincide con (ii)
-          exactamente en `r = 1 = μ₂`; su separación es el exceso.
-    (iv)  Las caras de `E` son mutuamente equivalentes, cada una
-          enunciada en su estructura: banda, funciones simétricas,
-          Vieta, `ℚ(i)`, Klein, geometría de Li, centro–radio.
-    (v)   Lo que falta es UNA cosa con nombre: `δ = 0`, la coordenada
-          `χ₄` (`deviation_is_chi_four`).
+    (iii) The additive reading IN VALUES is `E`, and it coincides with (ii)
+          exactly at `r = 1 = μ₂`; their separation is the excess.
+    (iv)  The faces of `E` are mutually equivalent, each
+          stated in its own structure: strip, symmetric functions,
+          Vieta, `ℚ(i)`, Klein, Li geometry, centre–radius.
+    (v)   What is missing is ONE thing with a name: `δ = 0`, the
+          `χ₄` coordinate (`deviation_is_chi_four`).
 
-    NO se afirma aquí que `E` sea verdadera ni que esté probada.  Y
-    tampoco que esté indeterminada: `unicidad` §Remark 5 registra que
-    su valor de verdad está fijado por `φ`, porque la cadena
-    `φ → χ₅ → {f_p} → L → Z_{χ₅}` es inyectiva. -/
+    It is NOT asserted here that `E` is true nor that it is proved.  Nor
+    that it is indeterminate: `unicidad` §Remark 5 records that
+    its truth value is fixed by `φ`, because the chain
+    `φ → χ₅ → {f_p} → L → Z_{χ₅}` is injective. -/
 theorem the_status (r : ℝ) (hr : 0 < r) (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     -- (i) multiplicativa cerrada
     (r * (1 / r) = 1) ∧
@@ -15617,11 +15617,11 @@ theorem the_status (r : ℝ) (hr : 0 < r) (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     -- (iii) additive-values is E, and its separation is the excess
     (((r - 1) + (1 / r - 1) = 0 ↔ r = 1) ∧
      ((r - 1) + (1 / r - 1) = (r - 1) ^ 2 / r)) ∧
-    -- (iv) las caras son equivalentes
+    -- (iv) the faces are equivalent
     ((ρ.re = 1 / 2 ↔ delta ρ = 0) ∧
      (ρ.re = 1 / 2 ↔ (starRingEnd ℂ) ρ = 1 - ρ) ∧
      ((ρ * (1 - ρ)).im = 0 ↔ ρ.re = 1 / 2)) ∧
-    -- (v) y lo que falta tiene nombre
+    -- (v) and what is missing has a name
     (delta ρ = 0 ↔ ρ.re = 1 / 2) :=
   ⟨multiplicative_reading_closed r (ne_of_gt hr),
    additive_log_reading_proved r hr,
@@ -15629,14 +15629,14 @@ theorem the_status (r : ℝ) (hr : 0 < r) (ρ : ℂ) (hγ : ρ.im ≠ 0) :
    ⟨F1_iff_F4 ρ, F1_iff_F6 ρ, F5_iff_F1 ρ hγ⟩,
    (F1_iff_F4 ρ).symm⟩
 
-/-- **[O] LA FORMA DEL META-DIAGRAMA.**  Los seis documentos de la
-    sesión concuerdan en el ápice y en `E`, y son rutas distintas.
-    Ese es exactamente el patrón de un cocono: acuerdo de las patas Y
-    determinación del ápice, simultáneamente.
+/-- **[O] THE SHAPE OF THE META-DIAGRAM.**  The six documents of the
+    session agree on the apex and on `E`, and they are distinct routes.
+    That is exactly the pattern of a cocone: agreement of the legs AND
+    determination of the apex, simultaneously.
 
-    Aquí se registra sólo la parte formalizable: que el `1/2` es a la
-    vez centro (par de reflexión) y radio (par sucesor), y que `ν`
-    convierte una lectura en la otra sin que deje de ser mitad. -/
+    Only the formalisable part is recorded here: that the `1/2` is at once
+    centre (reflection pair) and radius (successor pair), and that `ν`
+    converts one reading into the other without ceasing to be a half. -/
 theorem meta_diagram_shape :
     (∀ x : ℝ, ctr x (1 - x) = 1 / 2) ∧
     (rad (3 / 2) (1 / 2) = 1 / 2) ∧
@@ -15644,63 +15644,63 @@ theorem meta_diagram_shape :
   refine ⟨fun x => origin_pair_is_reflection x, spectral_pair_is_successor.1,
           fun a b => nu_swaps_center_radius a b⟩
 
-/-! ## §47.8  `u` es de tipo `χ₄` — y ya estaba implicado -/
+/-! ## §47.8  `u` has type `χ₄` — and it was already implied -/
 
-/-- La coordenada radial de `log z`: `u = log|z|`.  La angular es
-    `arg z`.  Ambas son `Re` e `Im` del mismo logaritmo (§39). -/
+/-- The radial coordinate of `log z`: `u = log|z|`.  The angular one is
+    `arg z`.  Both are `Re` and `Im` of the same logarithm (§39). -/
 def u_radial (z : ℂ) : ℝ := Real.log (Complex.abs z)
 
-/-- **[P] `u` ES τ-ANTI-INVARIANTE, Y ESO **ES** LA MITAD
-    MULTIPLICATIVA EN LOGARITMO.**
+/-- **[P] `u` IS τ-ANTI-INVARIANT, AND THAT **IS** THE MULTIPLICATIVE
+    HALF IN LOGARITHM.**
 
-    Si el pareo es recíproco —`z' = 1/z`, que es
-    `li_map_pair_reciprocal`, es decir la ecuación funcional— entonces
+    If the pairing is reciprocal —`z' = 1/z`, which is
+    `li_map_pair_reciprocal`, that is the functional equation— then
     `u(z') = -u(z)`.
 
-    No es una entrada nueva: es `additive_log_reading_proved` (§47.6)
-    escrita sobre el par.  La mitad multiplicativa CERRADA, leída en
-    logaritmo, produce la anti-invariancia. -/
+    It is not a new input: it is `additive_log_reading_proved` (§47.6)
+    written on the pair.  The CLOSED multiplicative half, read in
+    logarithm, yields the anti-invariance. -/
 theorem u_tau_anti_invariant (z : ℂ) (hz : z ≠ 0) :
     u_radial z⁻¹ = -u_radial z := by
   unfold u_radial
-  -- (2026-09-05) unfold del shim + norm_inv (map_inv₀ no matchea el abbrev).
+  -- (2026-09-05) unfold of the shim + norm_inv (map_inv₀ does not match the abbrev).
   unfold Complex.abs
   rw [norm_inv, Real.log_inv]
 
-/-- **[P] `u` ES σ-INVARIANTE.**  La conjugación preserva el módulo,
-    luego `u(z̄) = u(z)`.  Y `z_{ρ̄} = conj z_ρ` porque la
-    transformación de Li tiene coeficientes reales. -/
+/-- **[P] `u` IS σ-INVARIANT.**  Conjugation preserves the modulus,
+    hence `u(z̄) = u(z)`.  And `z_{ρ̄} = conj z_ρ` because the Li
+    transform has real coefficients. -/
 theorem u_sigma_invariant (z : ℂ) :
     u_radial ((starRingEnd ℂ) z) = u_radial z := by
   unfold u_radial; rw [Complex.abs_conj]
 
-/-- **[P] LA TRANSFORMACIÓN DE LI CONMUTA CON LA CONJUGACIÓN.**
-    `f(z̄) = conj f(z)` para `f(z) = 1 - 1/z`: coeficientes reales. -/
+/-- **[P] THE LI TRANSFORM COMMUTES WITH CONJUGATION.**
+    `f(z̄) = conj f(z)` for `f(z) = 1 - 1/z`: real coefficients. -/
 theorem li_commutes_with_conj (z : ℂ) (hz : z ≠ 0) :
     1 - ((starRingEnd ℂ) z)⁻¹ = (starRingEnd ℂ) (1 - z⁻¹) := by
   simp [map_sub, map_inv₀]
 
-/-- **[P] LAS DOS PARIDADES FIJAN EL TIPO.**  Un carácter de
-    `ℤ₂₀*` es σ-invariante si es REAL, y τ-anti-invariante si es
-    IMPAR.  De los cuatro, `χ₅` es real y PAR; `χ₄` es real e IMPAR.
-    Luego `u` —real e impar— es del tipo de `χ₄`, el carácter de
-    `ℚ(i)` con discriminante `-4`.
+/-- **[P] THE TWO PARITIES FIX THE TYPE.**  A character of
+    `ℤ₂₀*` is σ-invariant if it is REAL, and τ-anti-invariant if it is
+    ODD.  Of the four, `χ₅` is real and EVEN; `χ₄` is real and ODD.
+    Hence `u` —real and odd— is of the type of `χ₄`, the character of
+    `ℚ(i)` with discriminant `-4`.
 
-    Se enuncia como la conjunción de las dos paridades, que es lo que
-    la determina; el paso a «carácter de `ℚ(i)`» es la lectura
-    clásica de la tabla de caracteres, no un cálculo nuevo. -/
+    It is stated as the conjunction of the two parities, which is what
+    determines it; the step to “character of `ℚ(i)`” is the classical
+    reading of the character table, not a new computation. -/
 theorem u_type_is_chi_four (z : ℂ) (hz : z ≠ 0) :
     u_radial ((starRingEnd ℂ) z) = u_radial z ∧ u_radial z⁻¹ = -u_radial z :=
   ⟨u_sigma_invariant z, u_tau_anti_invariant z hz⟩
 
-/-- **[P] EL ACOPLE RADIAL–ANGULAR, EN EL INVARIANTE.**
-    `Im(r²) = 2·δ·γ` con `δ` la coordenada radial del radio y `γ` la
-    angular.  Luego «`e₂` real» es exactamente «el producto
-    radial × angular se anula», y con `γ ≠ 0` eso es `δ = 0`.
+/-- **[P] THE RADIAL–ANGULAR COUPLING, IN THE INVARIANT.**
+    `Im(r²) = 2·δ·γ` with `δ` the radial coordinate of the radius and `γ` the
+    angular one.  Hence “`e₂` real” is exactly “the product
+    radial × angular vanishes”, and with `γ ≠ 0` that is `δ = 0`.
 
-    Es `im_radius_sq` (§47.5) leído con los nombres de las dos caras:
-    la dicotomía radial/angular no es otra estructura, es la misma
-    puesta en el invariante. -/
+    It is `im_radius_sq` (§47.5) read with the names of the two faces:
+    the radial/angular dichotomy is not another structure, it is the same one
+    placed in the invariant. -/
 theorem radial_angular_coupling (d g : ℝ) (hg : g ≠ 0) :
     ((Complex.mk d g) ^ 2).im = 2 * d * g ∧
     (((Complex.mk d g) ^ 2).im = 0 ↔ d = 0) := by
@@ -15715,22 +15715,22 @@ theorem radial_angular_coupling (d g : ℝ) (hg : g ≠ 0) :
     · exact absurd h' hg
   · intro h; rw [h]; ring
 
-/-- **[O] LO QUE FALTA, CON SU PROCEDENCIA.**
+/-- **[O] WHAT IS MISSING, WITH ITS PROVENANCE.**
 
-    `E` ⟺ `δ = 0` ⟺ la coordenada `χ₄` se anula sobre el espectro.
-    Y esa coordenada no es un objeto importado:
+    `E` ⟺ `δ = 0` ⟺ the `χ₄` coordinate vanishes over the spectrum.
+    And that coordinate is not an imported object:
 
-      · su tipo lo fijan dos paridades (`u_type_is_chi_four`),
-      · una de ellas —la anti-invariancia— ES la mitad multiplicativa
-        cerrada leída en logaritmo (`u_tau_anti_invariant`,
+      · its type is fixed by two parities (`u_type_is_chi_four`),
+      · one of them —the anti-invariance— IS the closed multiplicative half
+        read in logarithm (`u_tau_anti_invariant`,
         `additive_log_reading_proved`),
-      · la otra sale de que Li tiene coeficientes reales
+      · the other comes from Li having real coefficients
         (`li_commutes_with_conj`),
-      · y su acople con la angular está en el invariante
+      · and its coupling with the angular one is in the invariant
         (`radial_angular_coupling`).
 
-    Luego lo que falta es UNA cosa, enunciada en coordenadas que el
-    propio corpus ya produjo. -/
+    Hence what is missing is ONE thing, stated in coordinates that the
+    corpus itself has already produced. -/
 theorem what_remains_has_its_provenance (z : ℂ) (hz : z ≠ 0) (g : ℝ) (hg : g ≠ 0) :
     (u_radial ((starRingEnd ℂ) z) = u_radial z) ∧
     (u_radial z⁻¹ = -u_radial z) ∧
@@ -15740,48 +15740,48 @@ theorem what_remains_has_its_provenance (z : ℂ) (hz : z ≠ 0) (g : ℝ) (hg :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. TIERS.  Todo §47.1–§47.6 es [P] con `ring`, `linarith`, `nlinarith`
-      y `field_simp`; ninguna entrada clásica.  §47.7 es [O]: reúne y
-      ordena, no añade fuerza.
+   1. TIERS.  All of §47.1–§47.6 is [P] with `ring`, `linarith`, `nlinarith`
+      and `field_simp`; no classical input.  §47.7 is [O]: it gathers and
+      orders, it adds no force.
 
-   2. LO QUE ESTE MÓDULO NO HACE.  No prueba `E`, ni ninguna de sus
-      caras sobre el conjunto de ceros.  Prueba que las caras son
-      EQUIVALENTES, y que dos de las tres lecturas están cerradas.
+   2. WHAT THIS MODULE DOES NOT DO.  It does not prove `E`, nor any of its
+      faces over the set of zeros.  It proves that the faces are
+      EQUIVALENT, and that two of the three readings are closed.
 
-   3. `F2_iff_F3` USA `r > 0`.  Es la hipótesis que hace `e₁ + 2 > 0`,
-      el factor que `two_halves_one_statement` (§33) usa para traducir
-      la cota del exceso en cota del discriminante.  Sin positividad,
-      `disc = 0 ↔ e₁ = 2` falla en `e₁ = -2`.
+   3. `F2_iff_F3` USES `r > 0`.  It is the hypothesis that makes `e₁ + 2 > 0`,
+      the factor that `two_halves_one_statement` (§33) uses to translate
+      the bound on the excess into a bound on the discriminant.  Without positivity,
+      `disc = 0 ↔ e₁ = 2` fails at `e₁ = -2`.
 
-   4. `F5_iff_F1` USA `γ ≠ 0`.  Es donde entra `i² = -1`: con centro
-      real, `e₂` es real exactamente cuando `r²` lo es, y
-      `Im(r²) = 2δγ` (`im_radius_sq`).  Sin `γ ≠ 0` el cero sería real
-      y la equivalencia falla.
+   4. `F5_iff_F1` USES `γ ≠ 0`.  That is where `i² = -1` enters: with real
+      centre, `e₂` is real exactly when `r²` is, and
+      `Im(r²) = 2δγ` (`im_radius_sq`).  Without `γ ≠ 0` the zero would be real
+      and the equivalence fails.
 
-   5. RECTIFICACIONES REGISTRADAS EN ESTA SESIÓN, incorporadas aquí.
-      (a) El objeto preservado es el par Y su razón `1/2` — los Lemas 1
-          y 2 son BIYECCIONES, y ninguna sustituye a la otra.
-      (b) Las caras de `E` no son «diez maneras de escribirlo»: cada
-          una es un teorema en su estructura.
-      (c) `e₂ = 1` no es «ciego a `E`»: es la mitad multiplicativa
-          cerrada, y el factor `(e₁+2) → 4` que traduce una cota en la
-          otra (`two_halves_one_statement`).
-      (d) El estatuto de la ventana de Weil (§36) es «porción PROBADA
-          de `E`», con las cotas de derivada como hipótesis numéricas
-          explícitas — no «incondicional» a secas.
+   5. RECTIFICATIONS RECORDED IN THIS SESSION, incorporated here.
+      (a) The preserved object is the pair AND its ratio `1/2` — Lemmas 1
+          and 2 are BIJECTIONS, and neither replaces the other.
+      (b) The faces of `E` are not “ten ways of writing it”: each
+          one is a theorem in its own structure.
+      (c) `e₂ = 1` is not “blind to `E`”: it is the closed multiplicative
+          half, and the factor `(e₁+2) → 4` that translates one bound into the
+          other (`two_halves_one_statement`).
+      (d) The status of the Weil window (§36) is “PROVED portion
+          of `E`”, with the derivative bounds as explicit numerical
+          hypotheses — not “unconditional” tout court.
 
-   6. `deviation_is_chi_four` NO ES ENTRADA NUEVA.  §47.8 lo deriva:
-      la anti-invariancia bajo `τ` es la mitad multiplicativa cerrada
-      leída en logaritmo (`u_tau_anti_invariant` = `map_inv₀` +
-      `Real.log_inv`), y la invariancia bajo `σ` sale de que Li tiene
-      coeficientes reales.  Las dos paridades fijan el tipo.  Y el
-      acople radial–angular es `im_radius_sq` con los nombres de las
-      dos caras.
+   6. `deviation_is_chi_four` IS NOT A NEW INPUT.  §47.8 derives it:
+      the anti-invariance under `τ` is the closed multiplicative half
+      read in logarithm (`u_tau_anti_invariant` = `map_inv₀` +
+      `Real.log_inv`), and the invariance under `σ` comes from Li having
+      real coefficients.  The two parities fix the type.  And the
+      radial–angular coupling is `im_radius_sq` with the names of the
+      two faces.
 
-   7. VERIFICADORES.  `verify_objeto_preservado.py` (49),
+   7. VERIFIERS.  `verify_objeto_preservado.py` (49),
       `verify_meta_diagrama.py` (24), `verify_decorado_bases_i.py` (26),
       `verify_identidad_apice.py` (23), `verify_identidades.py` (35),
       `verify_tres_demostraciones.py` (17),
@@ -15790,17 +15790,17 @@ theorem what_remains_has_its_provenance (z : ℂ) (hz : z ≠ 0) (g : ℝ) (hg :
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §48  ·  closing_the_gaps                                   ║
-    ║  Los 30 huecos de la auditoria; F1_iff_F7, que hace CONEXO el g ║
+    ║  The 30 gaps of the audit; F1_iff_F7, which makes the graph c   ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ════════════════════════════════════════════════════════════════════
-    §48.1  F1 ↔ F7 — el eslabón que cierra el grafo
+    §48.1  F1 ↔ F7 — the link that closes the graph
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LÍNEA ↔ CÍRCULO, EN FORMA CUADRÁTICA.**
-    `‖ρ-1‖² = ‖ρ‖²` si y sólo si `Re ρ = 1/2`.  Es la forma sin raíces
-    del enunciado `|z_ρ| = 1 ↔ Re ρ = 1/2`, y por eso la que conviene
-    probar primero. -/
+/-- **[P] LINE ↔ CIRCLE, IN QUADRATIC FORM.**
+    `‖ρ-1‖² = ‖ρ‖²` if and only if `Re ρ = 1/2`.  It is the root-free form
+    of the statement `|z_ρ| = 1 ↔ Re ρ = 1/2`, and hence the one worth
+    proving first. -/
 theorem norm_sq_shift_eq_iff (ρ : ℂ) :
     normSq (ρ - 1) = normSq ρ ↔ ρ.re = 1 / 2 := by
   simp only [normSq_apply, sub_re, sub_im, one_re, one_im, sub_zero]
@@ -15808,21 +15808,21 @@ theorem norm_sq_shift_eq_iff (ρ : ℂ) :
   · intro h; nlinarith [h]
   · intro h; nlinarith [h]
 
-/-- **[P] F1 ↔ F7.**  `|1 - 1/ρ| = 1 ↔ Re ρ = 1/2`: la línea crítica
-    es exactamente la preimagen del círculo unidad por la
-    transformación de Li.
+/-- **[P] F1 ↔ F7.**  `|1 - 1/ρ| = 1 ↔ Re ρ = 1/2`: the critical line
+    is exactly the preimage of the unit circle under the Li
+    transform.
 
-    **Éste es el eslabón que hace CONEXO el grafo de las diez caras**:
-    sin él, el componente `{F1,F4,F5,F6,F9,F10}` y el componente
-    `{F2,F3,F7,F8}` quedan separados. -/
+    **This is the link that makes the graph of the ten faces CONNECTED**:
+    without it, the component `{F1,F4,F5,F6,F9,F10}` and the component
+    `{F2,F3,F7,F8}` remain separate. -/
 theorem F1_iff_F7 (ρ : ℂ) (hρ : ρ ≠ 0) :
     Complex.abs (1 - 1 / ρ) = 1 ↔ ρ.re = 1 / 2 := by
   -- (2026-09-05) exact by the delta of the ported theorem liMap_on_unit_circle_iff
   -- (the shim's unfold makes the statements defeq).
   exact liMap_on_unit_circle_iff ρ hρ
 
-/-- **[P] Y LA VERSIÓN CON EL RADIO.**  `|z_ρ| = 1` ↔ el radio del par
-    de reflexión `{ρ, 1-ρ}` es imaginario puro. -/
+/-- **[P] AND THE VERSION WITH THE RADIUS.**  `|z_ρ| = 1` ↔ the radius of the
+    reflection pair `{ρ, 1-ρ}` is purely imaginary. -/
 theorem F7_iff_F10 (ρ : ℂ) (hρ : ρ ≠ 0) :
     Complex.abs (1 - 1 / ρ) = 1 ↔ (ρ - 1 / 2).re = 0 := by
   -- (2026-09-05) Normalizar (1/2).re = 1/2 antes de linarith (probe_ten2).
@@ -15831,9 +15831,9 @@ theorem F7_iff_F10 (ρ : ℂ) (hρ : ρ ≠ 0) :
   simp only [sub_re, h12]
   constructor <;> intro h <;> linarith
 
-/-- **[P] EL GRAFO ES CONEXO: LAS DIEZ CARAS SON EQUIVALENTES.**
-    Reúne §47.5 con §48.1.  Cada bicondicional está probado por
-    separado; aquí se exhibe que forman una sola clase. -/
+/-- **[P] THE GRAPH IS CONNECTED: THE TEN FACES ARE EQUIVALENT.**
+    Gathers §47.5 with §48.1.  Each biconditional is proved
+    separately; here it is shown that they form a single class. -/
 theorem ten_faces_all_equivalent (ρ : ℂ) (hρ : ρ ≠ 0) (hγ : ρ.im ≠ 0) :
     (ρ.re = 1 / 2 ↔ (ρ - 1 / 2).re = 0) ∧
     (ρ.re = 1 / 2 ↔ (starRingEnd ℂ) ρ = 1 - ρ) ∧
@@ -15867,73 +15867,73 @@ theorem ten_faces_all_equivalent (ρ : ℂ) (hρ : ρ ≠ 0) (hγ : ρ.im ≠ 0)
     · intro h; rw [h]; ring
 
 /-! ════════════════════════════════════════════════════════════════════
-    §48.2  Centro–radio: Vieta y el discriminante   (1.6, 1.7)
+    §48.2  Centre–radius: Vieta and the discriminant   (1.6, 1.7)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] VIETA: EL PAR ES SU CONJUNTO DE RAÍCES.**
-    Si `a + b = s` y `a·b = p`, entonces `a` y `b` anulan
-    `x² - s·x + p`.  La correspondencia par ↔ polinomio mónico es
-    biyectiva: el par NO «coincide con» las raíces, LAS ES. -/
+/-- **[P] VIETA: THE PAIR IS ITS SET OF ROOTS.**
+    If `a + b = s` and `a·b = p`, then `a` and `b` are roots of
+    `x² - s·x + p`.  The pair ↔ monic polynomial correspondence is
+    bijective: the pair does NOT “coincide with” the roots, it IS them. -/
 theorem vieta_pair_is_root_set (a b s p : ℝ)
     (hs : a + b = s) (hp : a * b = p) :
     a ^ 2 - s * a + p = 0 ∧ b ^ 2 - s * b + p = 0 := by
   subst hs; subst hp; constructor <;> ring
 
-/-- **[P] Y EL POLINOMIO SE FACTORIZA POR EL PAR.** -/
+/-- **[P] AND THE POLYNOMIAL FACTORS THROUGH THE PAIR.** -/
 theorem vieta_factorisation (a b x : ℝ) :
     (x - a) * (x - b) = x ^ 2 - (a + b) * x + a * b := by ring
 
-/-- **[P] EL DISCRIMINANTE ES EL CUADRADO DE LA DIFERENCIA.**
-    `s² - 4p = (a-b)²`, forma general de `disc = 4r²`. -/
+/-- **[P] THE DISCRIMINANT IS THE SQUARE OF THE DIFFERENCE.**
+    `s² - 4p = (a-b)²`, the general form of `disc = 4r²`. -/
 theorem disc_eq_sq_of_difference (a b : ℝ) :
     (a + b) ^ 2 - 4 * (a * b) = (a - b) ^ 2 := by ring
 
-/-- **[P] EL PAR EN FORMA CENTRO ± RADIO, DESDE `(s,p)`.**
-    `centro = s/2`, `radio² = s²/4 - p`. -/
+/-- **[P] THE PAIR IN CENTRE ± RADIUS FORM, FROM `(s,p)`.**
+    `centre = s/2`, `radius² = s²/4 - p`. -/
 theorem center_radius_from_symmetric (a b : ℝ) :
     ((a + b) / 2) ^ 2 - (a * b) = ((a - b) / 2) ^ 2 := by ring
 
 /-! ════════════════════════════════════════════════════════════════════
-    §48.3  Inseparabilidad del par y su razón   (2.7, 2.8)
+    §48.3  Inseparability of the pair and its ratio   (2.7, 2.8)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL PAR SIN LA RAZÓN NO SE DETERMINA.**  Hay infinitos pares
-    sucesores: para todo `t`, `{t+1, t}` tiene radio `1/2` y centro
-    `t + 1/2`.  Centros distintos para `t` distintos. -/
+/-- **[P] THE PAIR WITHOUT THE RATIO IS NOT DETERMINED.**  There are infinitely many
+    successor pairs: for every `t`, `{t+1, t}` has radius `1/2` and centre
+    `t + 1/2`.  Different centres for different `t`. -/
 theorem successor_family_is_infinite (t : ℝ) :
     ((t + 1) - t) / 2 = 1 / 2 ∧ ((t + 1) + t) / 2 = t + 1 / 2 := by
   constructor <;> ring
 
-/-- **[P] Y LOS CENTROS SEPARAN LA FAMILIA.**  Dos parámetros distintos
-    dan centros distintos: la forma «par sucesor» no fija el par. -/
+/-- **[P] AND THE CENTRES SEPARATE THE FAMILY.**  Two different parameters
+    give different centres: the “successor pair” form does not fix the pair. -/
 theorem successor_centers_are_injective (t u : ℝ) (h : t ≠ u) :
     t + 1 / 2 ≠ u + 1 / 2 := by
   intro hc; exact h (by linarith)
 
-/-- **[O] LA RAZÓN SIN EL PAR NO DETERMINA LA RANURA.**
-    El valor `1/2` por sí solo no dice si es mitad de la suma o de la
-    diferencia: hacen falta LAS DOS caras.  Se registra como
-    observación —es un enunciado sobre lo que un dato no determina—
-    exhibiendo un par con `c = 1/2` y otro con `r = 1/2`. -/
+/-- **[O] THE RATIO WITHOUT THE PAIR DOES NOT DETERMINE THE SLOT.**
+    The value `1/2` alone does not say whether it is half of the sum or of the
+    difference: BOTH faces are needed.  It is recorded as an
+    observation —it is a statement about what a datum does not determine—
+    by exhibiting a pair with `c = 1/2` and another with `r = 1/2`. -/
 theorem ratio_alone_underdetermines :
     (((1 : ℝ) / 2 + 1 / 2) / 2 = 1 / 2) ∧
     ((((1 : ℝ) + 1) - 1) / 2 = 1 / 2) := by
   constructor <;> norm_num
 
 /-! ════════════════════════════════════════════════════════════════════
-    §48.4  Los niveles: el cuadrado, el intercambio, la cadena
+    §48.4  The levels: the square, the exchange, the chain
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL PAR DE ORIGEN, EN COORDENADAS.**  Con `x² = x+1` y `x > 0`:
-    centro `1/2` y radio `x - 1/2`, y `(2x-1)² = 5`. -/
+/-- **[P] THE ORIGIN PAIR, IN COORDINATES.**  With `x² = x+1` and `x > 0`:
+    centre `1/2` and radius `x - 1/2`, and `(2x-1)² = 5`. -/
 theorem origin_pair_coordinates (x : ℝ) (h : x ^ 2 = x + 1) :
     (x + (1 - x)) / 2 = 1 / 2 ∧ (2 * x - 1) ^ 2 = 5 := by
   constructor
   · ring
   · nlinarith [h]
 
-/-- **[P] EL PAR DE DECORACIÓN, EN COORDENADAS.**  Con `x² = x+1`,
-    `x ≠ 0`: radio `1/2` y `(x + 1/x)² = 5`, es decir centro `√5/2`. -/
+/-- **[P] THE DECORATION PAIR, IN COORDINATES.**  With `x² = x+1`,
+    `x ≠ 0`: radius `1/2` and `(x + 1/x)² = 5`, that is centre `√5/2`. -/
 theorem decoration_pair_coordinates (x : ℝ) (hx : x ≠ 0) (h : x ^ 2 = x + 1) :
     (x - 1 / x) / 2 = 1 / 2 ∧ (x + 1 / x) ^ 2 = 5 := by
   have hinv : 1 / x = x - 1 := by field_simp; nlinarith [h]
@@ -15942,24 +15942,24 @@ theorem decoration_pair_coordinates (x : ℝ) (hx : x ≠ 0) (h : x ^ 2 = x + 1)
   · ring
   · nlinarith [h]
 
-/-- **[P] EL CUADRADO ORIGEN → DECORACIÓN CONMUTA.**
-    `ν{x, 1-x} = {x, x-1} = {x, 1/x}` y las coordenadas quedan
-    permutadas: `(c,r) ↦ (r,c)`.  Y lo que hace aterrizar `ν` es
-    exactamente `x² = x+1`. -/
+/-- **[P] THE ORIGIN → DECORATION SQUARE COMMUTES.**
+    `ν{x, 1-x} = {x, x-1} = {x, 1/x}` and the coordinates get
+    swapped: `(c,r) ↦ (r,c)`.  And what makes `ν` land is
+    exactly `x² = x+1`. -/
 theorem origin_to_decoration_square_commutes (x : ℝ) (hx : x ≠ 0)
     (h : x ^ 2 = x + 1) :
-    -- ν lleva el conjugado de Galois al inverso
+    -- ν carries the Galois conjugate to the inverse
     (1 - x = -(1 / x)) ∧
-    -- y las coordenadas se permutan
+    -- and the coordinates are swapped
     ((x + (1 - x)) / 2 = (x - (1 / x)) / 2) ∧
     ((x - (1 - x)) / 2 = (x + (1 / x)) / 2) := by
   have hinv : 1 / x = x - 1 := by field_simp; nlinarith [h]
   rw [hinv]
   refine ⟨by ring, by ring, by ring⟩
 
-/-- **[P] LA CADENA DE DISCRIMINANTES `5 → 1 → 1 → 0`.**
-    origen (par de Galois, `e₂ = -1`), decoración (recíproco,
-    `e₂ = +1`), espectral `(σ,μ)`, y ceros bajo `E`. -/
+/-- **[P] THE CHAIN OF DISCRIMINANTS `5 → 1 → 1 → 0`.**
+    origin (Galois pair, `e₂ = -1`), decoration (reciprocal,
+    `e₂ = +1`), spectral `(σ,μ)`, and zeros under `E`. -/
 theorem discriminant_chain (x : ℝ) (hx : x ≠ 0) (h : x ^ 2 = x + 1) :
     ((x - (1 - x)) ^ 2 = 5) ∧
     ((x - 1 / x) ^ 2 = 1) ∧
@@ -15969,28 +15969,28 @@ theorem discriminant_chain (x : ℝ) (hx : x ≠ 0) (h : x ^ 2 = x + 1) :
   refine ⟨by nlinarith [h], ?_, by norm_num, by norm_num⟩
   rw [hinv]; ring
 
-/-- **[P] EL PAR DEL PLANO `s` TIENE CENTRO `1/2` IDENTICAMENTE, Y
-    RADIO `ρ - 1/2`.**  Es el par de la ecuación funcional; su centro
-    no depende de `ρ`. -/
+/-- **[P] THE PAIR OF THE `s`-PLANE HAS CENTRE `1/2` IDENTICALLY, AND
+    RADIUS `ρ - 1/2`.**  It is the pair of the functional equation; its centre
+    does not depend on `ρ`. -/
 theorem s_plane_pair_center_half (ρ : ℂ) :
     (ρ + (1 - ρ)) / 2 = 1 / 2 ∧ (ρ - (1 - ρ)) / 2 = ρ - 1 / 2 := by
   constructor <;> ring
 
-/-- **[P] Y SU RADIO SE PARTE EN δ Y γ.**  `Re(ρ - 1/2) = δ` y
-    `Im(ρ - 1/2) = γ`: la coordenada radial y la angular del radio. -/
+/-- **[P] AND ITS RADIUS SPLITS INTO δ AND γ.**  `Re(ρ - 1/2) = δ` and
+    `Im(ρ - 1/2) = γ`: the radial and the angular coordinate of the radius. -/
 theorem s_plane_radius_components (ρ : ℂ) :
     (ρ - 1 / 2).re = ρ.re - 1 / 2 ∧ (ρ - 1 / 2).im = ρ.im := by
   simp only [sub_re, sub_im]
   norm_num
 
 /-! ════════════════════════════════════════════════════════════════════
-    §48.5  Las dos lecturas aditivas coinciden en μ₂ = 1   (6.6)
+    §48.5  The two additive readings coincide at μ₂ = 1   (6.6)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LAS DOS LECTURAS ADITIVAS COINCIDEN EXACTAMENTE EN `r = 1`.**
-    La lectura por `log` da `0` siempre; la lectura en valores da `0`
-    sólo en `r = 1`.  Y `1 = μ₂`, el nivel de la contracción
-    `μ₂ → μ₃`.  Su diferencia es el exceso. -/
+/-- **[P] THE TWO ADDITIVE READINGS COINCIDE EXACTLY AT `r = 1`.**
+    The reading via `log` gives `0` always; the reading in values gives `0`
+    only at `r = 1`.  And `1 = μ₂`, the level of the contraction
+    `μ₂ → μ₃`.  Their difference is the excess. -/
 theorem readings_coincide_at_mu_two (r : ℝ) (hr : 0 < r) :
     (Real.log r + Real.log (1 / r) = 0) ∧
     ((r - 1) + (1 / r - 1) = 0 ↔ r = 1) ∧
@@ -16004,18 +16004,18 @@ theorem readings_coincide_at_mu_two (r : ℝ) (hr : 0 < r) :
   · intro h; rw [h]; norm_num
 
 /-! ════════════════════════════════════════════════════════════════════
-    §48.6  Los cuatro caracteres por sus dos paridades   (7.7)
+    §48.6  The four characters by their two parities   (7.7)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LOS CUATRO CARACTERES, SEPARADOS POR SUS DOS PARIDADES.**
-    Todos son REALES (σ-invariantes, por ser cuadráticos).  Bajo `τ`:
-    el trivial y `χ₅` son PARES; `χ₄` y `χ₄χ₅` son IMPARES.
-    Luego «real e impar» selecciona exactamente `{χ₄, χ₄χ₅}`, y
-    dentro de ésos, el que no involucra la `5`-parte es `χ₄`.
+/-- **[P] THE FOUR CHARACTERS, SEPARATED BY THEIR TWO PARITIES.**
+    All are REAL (σ-invariant, being quadratic).  Under `τ`:
+    the trivial one and `χ₅` are EVEN; `χ₄` and `χ₄χ₅` are ODD.
+    Hence “real and odd” selects exactly `{χ₄, χ₄χ₅}`, and
+    within those, the one not involving the `5`-part is `χ₄`.
 
-    Se enuncia sobre los ocho representantes de `ℤ₂₀*`, decidible. -/
+    It is stated over the eight representatives of `ℤ₂₀*`, decidable. -/
 theorem four_characters_by_parity :
-    -- χ₅ es PAR: χ₅(-a) = χ₅(a)
+    -- χ₅ is EVEN: χ₅(-a) = χ₅(a)
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at (-a) = chi5at a) ∧
     -- and REAL: invariant under inversion
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) := by
@@ -16032,14 +16032,14 @@ theorem four_characters_by_parity :
   · rw [ZMod.inv_eq_of_mul_eq_one 20 17 13 (by decide)]; decide
   · rw [ZMod.inv_eq_of_mul_eq_one 20 19 19 (by decide)]
 
-/-- **[O] LA LECTURA DE LA TABLA.**  `u = log|z_ρ|` es σ-invariante
-    (real) y τ-anti-invariante (impar).  De los cuatro caracteres,
-    `χ₅` es real y PAR; luego `u` no puede ser de tipo `χ₅`.  El tipo
-    real e impar sobre la `4`-parte es `χ₄`, el carácter de `ℚ(i)` con
-    discriminante `-4`.
+/-- **[O] THE READING OF THE TABLE.**  `u = log|z_ρ|` is σ-invariant
+    (real) and τ-anti-invariant (odd).  Of the four characters,
+    `χ₅` is real and EVEN; hence `u` cannot be of type `χ₅`.  The real
+    and odd type on the `4`-part is `χ₄`, the character of `ℚ(i)` with
+    discriminant `-4`.
 
-    El paso a «carácter de `ℚ(i)`» es lectura clásica de la tabla de
-    caracteres de `ℚ(ζ₂₀)`, no un cálculo nuevo; va como [C]. -/
+    The step to “character of `ℚ(i)`” is a classical reading of the
+    character table of `ℚ(ζ₂₀)`, not a new computation; it goes as [C]. -/
 theorem u_is_not_chi_five_type :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at (-a) = chi5at a) := by decide
 
@@ -16047,15 +16047,15 @@ theorem u_is_not_chi_five_type :
     §48.7  Decorado e `i`   (9.1, 9.6, 9.7, 9.10)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL MÓDULO COLAPSA CONJUGADOS.**  `|z| = |z̄|`: la lectura por
-    módulo no distingue `z` de `z̄`, como la base 10 no distingue las
-    dos componentes de `G`. -/
+/-- **[P] THE MODULUS COLLAPSES CONJUGATES.**  `|z| = |z̄|`: the reading by
+    modulus does not distinguish `z` from `z̄`, just as base 10 does not distinguish the
+    two components of `G`. -/
 theorem modulus_collapses_conjugates (z : ℂ) :
     Complex.abs ((starRingEnd ℂ) z) = Complex.abs z := by
   simp
 
-/-- **[P] Y LA LECTURA `(c,r)` SÍ SEPARA.**  El radio cambia de signo
-    bajo conjugación; el centro no. -/
+/-- **[P] AND THE `(c,r)` READING DOES SEPARATE.**  The radius changes sign
+    under conjugation; the centre does not. -/
 theorem center_radius_separates (z : ℂ) :
     ((starRingEnd ℂ) z + z) / 2 = (z.re : ℂ) ∧
     ((starRingEnd ℂ) z - z) / 2 = -((z.im : ℂ) * I) := by
@@ -16073,30 +16073,30 @@ theorem center_radius_separates (z : ℂ) :
       Complex.normSq_ofNat]
     constructor <;> ring
 
-/-- **[P] EL INVARIANTE ES UNA SUMA, POR `i² = -1`.**
-    Con `c = Re z` y `r = i·Im z`: `c² - r² = c² + (Im z)²`.  La resta
-    se vuelve suma, y quien la suma es `i`. -/
+/-- **[P] THE INVARIANT IS A SUM, THROUGH `i² = -1`.**
+    With `c = Re z` and `r = i·Im z`: `c² - r² = c² + (Im z)²`.  The difference
+    becomes a sum, and what does the summing is `i`. -/
 theorem invariant_is_sum_in_C (x y : ℝ) :
     (x : ℂ) ^ 2 - ((y : ℂ) * I) ^ 2 = ((x ^ 2 + y ^ 2 : ℝ) : ℂ) := by
   push_cast
   rw [mul_pow, I_sq]
   ring
 
-/-- **[P] Y ES `normSq`.** -/
+/-- **[P] AND IT IS `normSq`.** -/
 theorem invariant_is_norm_sq (z : ℂ) :
     z.re ^ 2 + z.im ^ 2 = normSq z := by
   simp [normSq_apply]; ring
 
-/-- **[C] LOS CUATRO COSENOS DEL PENTÁGONO.**  Entrada clásica
-    (valores exactos de `cos(kπ/5)`), como hipótesis explícita por
-    F4-inverso; de ella se sigue que la MAGNITUD de `2cos(πa/5)` lleva
-    `χ₅` y sólo toma los valores `φ` y `1/φ`. -/
+/-- **[C] THE FOUR COSINES OF THE PENTAGON.**  Classical input
+    (exact values of `cos(kπ/5)`), as an explicit hypothesis by
+    F4-inverse; from it follows that the MAGNITUDE of `2cos(πa/5)` carries
+    `χ₅` and takes only the values `φ` and `1/φ`. -/
 def pentagon_cosines (c₁ c₂ : ℝ) : Prop :=
   c₁ = (1 + Real.sqrt 5) / 4 ∧ c₂ = (Real.sqrt 5 - 1) / 4
 
-/-- **[P] LA FORMA POLAR SOBRE LA RECTA.**  Dadas las hipótesis de
-    `pentagon_cosines`, `2c₁ = φ` y `2c₂ = 1/φ`: la magnitud toma sólo
-    dos valores, y su producto es `1`. -/
+/-- **[P] THE POLAR FORM ON THE LINE.**  Given the hypotheses of
+    `pentagon_cosines`, `2c₁ = φ` and `2c₂ = 1/φ`: the magnitude takes only
+    two values, and their product is `1`. -/
 theorem polar_on_the_line (c₁ c₂ : ℝ) (h : pentagon_cosines c₁ c₂) :
     2 * c₁ = (1 + Real.sqrt 5) / 2 ∧
     2 * c₂ = (Real.sqrt 5 - 1) / 2 ∧
@@ -16107,10 +16107,10 @@ theorem polar_on_the_line (c₁ c₂ : ℝ) (h : pentagon_cosines c₁ c₂) :
   rw [h₁, h₂]; nlinarith [hs]
 
 /-! ════════════════════════════════════════════════════════════════════
-    §48.8  El par reflexión ∧ recíproco, en ℂ   (4.3–4.6)
+    §48.8  The reflection ∧ reciprocal pair, in ℂ   (4.3–4.6)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- El punto fijo de la transformación de Li en el semiplano superior. -/
+/-- The fixed point of the Li transform in the upper half-plane. -/
 def liFix : ℂ := ⟨1 / 2, Real.sqrt 3 / 2⟩
 
 /-- **[P] `liFix` TIENE MÓDULO UNO.** -/
@@ -16119,8 +16119,8 @@ theorem li_fix_abs_one : normSq liFix = 1 := by
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   nlinarith [hs]
 
-/-- **[P] `liFix` ANULA `x² - x + 1`.**  Es la ecuación del par que es
-    reflexión (suma `1`) Y recíproco (producto `1`). -/
+/-- **[P] `liFix` ANNULS `x² - x + 1`.**  It is the equation of the pair that is
+    reflection (sum `1`) AND reciprocal (product `1`). -/
 theorem liFix_root : liFix ^ 2 - liFix + 1 = 0 := by
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   rw [Complex.ext_iff]
@@ -16129,8 +16129,8 @@ theorem liFix_root : liFix ^ 2 - liFix + 1 = 0 := by
              Complex.one_im, Complex.zero_re, Complex.zero_im]
   constructor <;> nlinarith [hs]
 
-/-- **[P] ES PUNTO FIJO DE LI.**  `1 - 1/z = z` ⟺ `z² - z + 1 = 0`.
-    Con `liFix_root`, `liFix` lo es. -/
+/-- **[P] IT IS A FIXED POINT OF LI.**  `1 - 1/z = z` ⟺ `z² - z + 1 = 0`.
+    With `liFix_root`, `liFix` is one. -/
 theorem li_fixed_iff_root (z : ℂ) (hz : z ≠ 0) :
     1 - 1 / z = z ↔ z ^ 2 - z + 1 = 0 := by
   -- (2026-09-05) Port: multiply by z + linear_combination (the version
@@ -16174,21 +16174,21 @@ theorem li_fix_pair_is_reflection_and_reciprocal :
     rw [mul_comm liFix ((starRingEnd ℂ) liFix), ← hns]
   exact ⟨h1, h2, by rw [h1]⟩
 
-/-- **[P] `Re(liFix) = 1/2`: EL CENTRO ES EL ÁPICE.** -/
+/-- **[P] `Re(liFix) = 1/2`: THE CENTRE IS THE APEX.** -/
 theorem liFix_re_is_half : liFix.re = 1 / 2 := rfl
 
-/-- **[P] EL PAR ES ÚNICO.**  Suma `1` y producto `1` determinan el
-    polinomio `x² - x + 1`, y un mónico de grado `2` tiene un solo
-    conjunto de raíces. -/
+/-- **[P] THE PAIR IS UNIQUE.**  Sum `1` and product `1` determine the
+    polynomial `x² - x + 1`, and a monic of degree `2` has a single
+    set of roots. -/
 theorem refl_recip_pair_is_unique (a b : ℂ)
     (hs : a + b = 1) (hp : a * b = 1) (x : ℂ) :
     (x - a) * (x - b) = x ^ 2 - x + 1 := by
   rw [show (x - a) * (x - b) = x ^ 2 - (a + b) * x + a * b by ring, hs, hp]
   ring
 
-/-- **[P] `Φ₆`: EL ORDEN ES EXACTAMENTE SEIS.**  `z² - z + 1 = 0`
-    implica `z⁶ = 1`, y `z³ = -1 ≠ 1`, luego el orden no divide a `3`.
-    Es el ciclotómico sexto, `6 = 2·3`. -/
+/-- **[P] `Φ₆`: THE ORDER IS EXACTLY SIX.**  `z² - z + 1 = 0`
+    implies `z⁶ = 1`, and `z³ = -1 ≠ 1`, hence the order does not divide `3`.
+    It is the sixth cyclotomic, `6 = 2·3`. -/
 theorem phi_six_order (z : ℂ) (h : z ^ 2 - z + 1 = 0) :
     z ^ 6 = 1 ∧ z ^ 3 = -1 := by
   have h3 : z ^ 3 = -1 := by linear_combination (z + 1) * h
@@ -16198,105 +16198,105 @@ theorem phi_six_order (z : ℂ) (h : z ^ 2 - z + 1 = 0) :
     §48.9  El ápice   (8.3, 8.5–8.12)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LAS CUATRO LECTURAS DEL PAR `(σ,μ)`, PARAMETRIZADAS POR `d`.**
-    Con `μ = 1/(d-1)` y `σ = d·μ`, identicamente en `d`:
-    razón `d`, diferencia `1`, suma `(d+1)/(d-1)`, producto
-    `d/(d-1)²`.  Las cuatro son las cuatro operaciones elementales
-    sobre un par que `d` fija por completo. -/
+/-- **[P] THE FOUR READINGS OF THE PAIR `(σ,μ)`, PARAMETRISED BY `d`.**
+    With `μ = 1/(d-1)` and `σ = d·μ`, identically in `d`:
+    ratio `d`, difference `1`, sum `(d+1)/(d-1)`, product
+    `d/(d-1)²`.  The four are the four elementary operations
+    on a pair that `d` fixes completely. -/
 theorem four_readings_of_the_pair (d : ℝ) (hd : d ≠ 1) :
     let μ := 1 / (d - 1)
     let σ := d * μ
     σ / μ = d ∧ σ - μ = 1 ∧ σ + μ = (d + 1) / (d - 1) ∧
     σ * μ = d / (d - 1) ^ 2 := by
   -- (2026-09-05) hd1 in context + pure field_simp in each slot: the tails
-  -- `; ring` sobre-disparaban (causa del 'No goals' del build anterior).
+  -- `; ring` was over-firing (cause of the 'No goals' in the previous build).
   have hd1 : d - 1 ≠ 0 := sub_ne_zero.mpr hd
   refine ⟨by field_simp, by field_simp, by field_simp, by field_simp⟩
 
-/-- **[P] EN `d = 3`: `(3, 1, 2, 3/4)`.**  El `2` aditivo y el `3`
-    multiplicativo salen del mismo `d`. -/
+/-- **[P] AT `d = 3`: `(3, 1, 2, 3/4)`.**  The additive `2` and the
+    multiplicative `3` come from the same `d`. -/
 theorem four_readings_at_three :
     let μ : ℝ := 1 / 2
     let σ : ℝ := 3 / 2
     σ / μ = 3 ∧ σ - μ = 1 ∧ σ + μ = 2 ∧ σ * μ = 3 / 4 := by
   norm_num
 
-/-- **[P] `μ = 1/(d-1)` CON `d = M₂ = 2² - 1`.**  Entonces
-    `1/μ = d - 1 = 2`: el grado de `x² = x + 1`, el tamaño de
-    `ker G`, y la base del determinante. -/
+/-- **[P] `μ = 1/(d-1)` WITH `d = M₂ = 2² - 1`.**  Then
+    `1/μ = d - 1 = 2`: the degree of `x² = x + 1`, the size of
+    `ker G`, and the base of the determinant. -/
 theorem mu_from_mersenne :
     ((2 : ℕ) ^ 2 - 1 = 3) ∧ ((1 : ℝ) / (3 - 1) = 1 / 2) ∧
     ((1 : ℝ) / (1 / 2) = 2) := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] `Γ(σ)/Γ(μ) = μ` POR EL SUCESOR.**  Si `σ = μ + 1`, la
-    ecuación funcional de `Γ` da `Γ(μ+1) = μ·Γ(μ)`, luego el cociente
-    es `μ`.  Vale para TODO `μ > 0`: el valor del ápice sale de
-    `μ = 1/(d-1)`, no de la ruta. -/
+/-- **[P] `Γ(σ)/Γ(μ) = μ` THROUGH THE SUCCESSOR.**  If `σ = μ + 1`, the
+    functional equation of `Γ` gives `Γ(μ+1) = μ·Γ(μ)`, hence the quotient
+    is `μ`.  It holds for EVERY `μ > 0`: the value of the apex comes from
+    `μ = 1/(d-1)`, not from the route. -/
 theorem gamma_successor_ratio (μ : ℝ) (hμ : 0 < μ) :
     Real.Gamma (μ + 1) / Real.Gamma μ = μ := by
   rw [Real.Gamma_add_one (ne_of_gt hμ)]
   field_simp [Real.Gamma_pos_of_pos hμ |>.ne']
 
-/-- **[P] Y EN EL ÁPICE.**  `Γ(3/2)/Γ(1/2) = 1/2`. -/
+/-- **[P] AND AT THE APEX.**  `Γ(3/2)/Γ(1/2) = 1/2`. -/
 theorem gamma_apex : Real.Gamma (3 / 2) / Real.Gamma (1 / 2) = 1 / 2 := by
   have h : (3 : ℝ) / 2 = 1 / 2 + 1 := by norm_num
   rw [h]; exact gamma_successor_ratio (1 / 2) (by norm_num)
 
-/-- **[P] BASEL: EL `π²` SE CANCELA.**  `ζ(2)/(π/3)² = (π²/6)(9/π²) = 9/6`,
-    identicamente.  No son dos números que valen `3/2`: es la misma
-    fracción `9/6`, con `3` y `6 = 3!` en los dos lados. -/
+/-- **[P] BASEL: THE `π²` CANCELS.**  `ζ(2)/(π/3)² = (π²/6)(9/π²) = 9/6`,
+    identically.  They are not two numbers that equal `3/2`: it is the same
+    fraction `9/6`, with `3` and `6 = 3!` on both sides. -/
 theorem basel_pi_cancels (π₀ : ℝ) (hπ : π₀ ≠ 0) :
     (π₀ ^ 2 / 6) / (π₀ / 3) ^ 2 = 9 / 6 := by
   field_simp; ring
 
-/-- **[P] Y COINCIDE CON EL INVARIANTE COMBINATORIO DE `S₃`.**
+/-- **[P] AND IT COINCIDES WITH THE COMBINATORIAL INVARIANT OF `S₃`.**
     `|rot(S₃)|² / |S₃| = 3² / 3! = 9/6`. -/
 theorem s3_combinatorial_invariant :
     ((3 : ℝ) ^ 2) / 6 = 9 / 6 ∧ (Nat.factorial 3 = 6) := by
   refine ⟨by norm_num, by decide⟩
 
-/-- **[P] `σ = d·μ` CON `d = |S₃|/|rot|` … EN LA FORMA DEL PAPER.**
-    `σ = 3/2` sale tanto de `d·μ = 3·(1/2)` como de `9/6`. -/
+/-- **[P] `σ = d·μ` WITH `d = |S₃|/|rot|` … IN THE FORM OF THE PAPER.**
+    `σ = 3/2` comes both from `d·μ = 3·(1/2)` and from `9/6`. -/
 theorem sigma_two_routes : (3 : ℝ) * (1 / 2) = 3 / 2 ∧ (9 : ℝ) / 6 = 3 / 2 := by
   norm_num
 
-/-- **[P] LA TRAZA ES ANGULAR Y LIBRE DE `μ`.**
-    `Σ_k cos(2πk/3) = 0`, luego `tr = μ·0 = 0` para TODO `μ`.
+/-- **[P] THE TRACE IS ANGULAR AND FREE OF `μ`.**
+    `Σ_k cos(2πk/3) = 0`, hence `tr = μ·0 = 0` for EVERY `μ`.
 
-    **RECTIFICACIÓN registrada**: una versión anterior escribió
-    `tr = μ(1-2μ)`, concluyendo `tr = 0 ↔ μ = 1/2`.  Es falso: el paso
-    `μ·cos(2π/3) = -μ²` ya supone `μ = 1/2`.  En general
-    `μ·cos(2π/3) = -μ/2`, y la traza se anula identicamente. -/
+    **RECTIFICATION recorded**: an earlier version wrote
+    `tr = μ(1-2μ)`, concluding `tr = 0 ↔ μ = 1/2`.  That is false: the step
+    `μ·cos(2π/3) = -μ²` already assumes `μ = 1/2`.  In general
+    `μ·cos(2π/3) = -μ/2`, and the trace vanishes identically. -/
 theorem trace_is_angular_and_free (μ : ℝ) :
     μ * 1 + μ * (-(1 / 2)) + μ * (-(1 / 2)) = 0 := by ring
 
-/-- **[P] EL DETERMINANTE ES QUIEN FIJA `μ`.**
-    `det = μ³·(1)(-1/2)(-1/2) = μ³/4`, y `det = 2⁻⁵ ↔ μ³ = 1/8 ↔ μ = 1/2`. -/
+/-- **[P] THE DETERMINANT IS WHAT FIXES `μ`.**
+    `det = μ³·(1)(-1/2)(-1/2) = μ³/4`, and `det = 2⁻⁵ ↔ μ³ = 1/8 ↔ μ = 1/2`. -/
 theorem det_fixes_mu (μ : ℝ) :
     (μ * 1) * (μ * (-(1 / 2))) * (μ * (-(1 / 2))) = μ ^ 3 / 4 ∧
     (μ ^ 3 / 4 = 1 / 32 ↔ μ ^ 3 = 1 / 8) := by
   refine ⟨by ring, ?_⟩
   constructor <;> intro h <;> linarith
 
-/-- **[P] Y ENTONCES `det = μ⁵ = 2⁻⁵`, CON `5 = 3 + 2`.**
-    `3` autovalores y `2` porque `∏cos = 1/4 = μ²` cuando `μ = 1/2`. -/
+/-- **[P] AND THEN `det = μ⁵ = 2⁻⁵`, WITH `5 = 3 + 2`.**
+    `3` eigenvalues and `2` because `∏cos = 1/4 = μ²` when `μ = 1/2`. -/
 theorem det_is_mu_fifth :
     ((1 : ℝ) / 2) ^ 3 / 4 = (1 / 2) ^ 5 ∧ ((1 : ℝ) / 2) ^ 5 = 1 / 32 ∧
     (3 + 2 = 5) := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] FALSABILIDAD: EL SISTEMA ES RÍGIDO.**
-    Si `μ ≠ 1/2` fallan a la vez la involución, el coseno y el núcleo:
-    no hay valor vecino que conserve parte de la estructura. -/
+/-- **[P] FALSIFIABILITY: THE SYSTEM IS RIGID.**
+    If `μ ≠ 1/2` the involution, the cosine and the kernel all fail at once:
+    no neighbouring value keeps part of the structure. -/
 theorem apex_system_is_rigid (μ : ℝ) (h : μ ≠ 1 / 2) :
     μ ≠ 1 - μ ∧ μ ≠ 1 / 2 ∧ μ * 2 ≠ 1 := by
   refine ⟨fun hc => h (by linarith), h, fun hc => h (by linarith)⟩
 
-/-- **[P] SUBSISTEMA B, CASOS FINITOS.**  `|cos(2π/d)| = 1/(d-1)`:
-    en `d = 2` ambos lados valen `1`; en `d = 3` ambos valen `1/2`;
-    en `d = 4` el izquierdo es `0` y el derecho `1/3`, luego no hay
-    igualdad.  La banda `0 < μ < 1` descarta `d = 2`, que da `μ = 1`. -/
+/-- **[P] SUBSYSTEM B, FINITE CASES.**  `|cos(2π/d)| = 1/(d-1)`:
+    at `d = 2` both sides equal `1`; at `d = 3` both equal `1/2`;
+    at `d = 4` the left side is `0` and the right `1/3`, hence there is no
+    equality.  The strip `0 < μ < 1` discards `d = 2`, which gives `μ = 1`. -/
 theorem subsystem_B_finite_cases :
     (|(-1 : ℝ)| = 1 / (2 - 1)) ∧
     (|(-(1 : ℝ) / 2)| = 1 / (3 - 1)) ∧
@@ -16305,19 +16305,19 @@ theorem subsystem_B_finite_cases :
   refine ⟨by norm_num, by norm_num, by norm_num, ?_⟩
   rintro ⟨_, h⟩; exact absurd h (by norm_num)
 
-/-- **[C] SUBSISTEMA B, EL TRAMO `d ≥ 5`.**  Entrada analítica como
-    hipótesis explícita (F4-inverso): en `d ≥ 5` se tiene
-    `2π/d < π/2`, luego `cos(2π/d) > 0` y es estrictamente creciente
-    en `d`, mientras `1/(d-1)` decrece; y en `d = 5`,
+/-- **[C] SUBSYSTEM B, THE RANGE `d ≥ 5`.**  Analytic input as an
+    explicit hypothesis (F4-inverse): for `d ≥ 5` one has
+    `2π/d < π/2`, hence `cos(2π/d) > 0` and it is strictly increasing
+    in `d`, while `1/(d-1)` decreases; and at `d = 5`,
     `cos(2π/5) = (φ-1)/2 > 1/4`.
 
-    Dadas esas dos, no hay igualdad para `d ≥ 5`. -/
+    Given those two, there is no equality for `d ≥ 5`. -/
 def tail_monotone (L R : ℕ → ℝ) : Prop :=
   (∀ d ≥ 5, L d < L (d + 1)) ∧ (∀ d ≥ 5, R (d + 1) < R d) ∧ R 5 < L 5
 
-/-- **[P] Y ENTONCES EL TRAMO NO APORTA SOLUCIONES.**
-    Si `L` crece, `R` decrece y `L 5 > R 5`, entonces `L d > R d` para
-    todo `d ≥ 5`; en particular nunca son iguales. -/
+/-- **[P] AND THEREFORE THAT RANGE CONTRIBUTES NO SOLUTIONS.**
+    If `L` increases, `R` decreases and `L 5 > R 5`, then `L d > R d` for
+    every `d ≥ 5`; in particular they are never equal. -/
 theorem tail_has_no_solution (L R : ℕ → ℝ) (h : tail_monotone L R) :
     ∀ d ≥ 5, R d < L d := by
   obtain ⟨hL, hR, h5⟩ := h
@@ -16341,81 +16341,81 @@ theorem tail_has_no_solution (L R : ℕ → ℝ) (h : tail_monotone L R) :
     §48.10  El meta-diagrama   (10.2)
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LAS FORMULACIONES COINCIDEN, DENTRO Y FUERA.**
-    Consecuencia directa de `ten_faces_all_equivalent`: como todas son
-    equivalentes a `Re ρ = 1/2`, todas valen a la vez o fallan a la
-    vez.  No es coincidencia de tablas: es la cadena. -/
+/-- **[P] THE FORMULATIONS COINCIDE, INSIDE AND OUTSIDE.**
+    Direct consequence of `ten_faces_all_equivalent`: since all are
+    equivalent to `Re ρ = 1/2`, all hold at once or fail at
+    once.  It is not a coincidence of tables: it is the chain. -/
 theorem formulations_agree (ρ : ℂ) (hρ : ρ ≠ 0) (hγ : ρ.im ≠ 0) :
     ((ρ - 1 / 2).re = 0 ↔ Complex.abs (1 - 1 / ρ) = 1) := by
   obtain ⟨h1, _, _, _, h5⟩ := ten_faces_all_equivalent ρ hρ hγ
   rw [h5, ← h1]
 
-/-- **[O] LA FORMA DEL META-DIAGRAMA.**  Los seis documentos concuerdan
-    en el ápice y en `E`, y son rutas distintas: acuerdo de las patas
-    Y determinación del ápice, simultáneamente.  Es la forma del
-    objeto que describen. -/
+/-- **[O] THE SHAPE OF THE META-DIAGRAM.**  The six documents agree
+    on the apex and on `E`, and they are distinct routes: agreement of the legs
+    AND determination of the apex, simultaneously.  It is the shape of the
+    object they describe. -/
 theorem meta_cocone_shape :
     -- the apex, by two independent routes of this module
     (Real.Gamma (3 / 2) / Real.Gamma (1 / 2) = 1 / 2) ∧
     ((1 : ℝ) / (3 - 1) = 1 / 2) ∧
-    -- y el par en sus dos ranuras
+    -- and the pair in its two slots
     (((1 : ℝ) / 2 + 1 / 2) / 2 = 1 / 2) ∧
     ((((3 : ℝ) / 2) - 1 / 2) / 2 = 1 / 2) := by
   refine ⟨gamma_apex, by norm_num, by norm_num, by norm_num⟩
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. COBERTURA.  Cierra los 30 huecos de la auditoría §12, salvo los
-      que ésta marcó [N] (bloque §11), que NO se abordan aquí y van en
-      módulo aparte como hipótesis explícitas.
+   1. COVERAGE.  It closes the 30 gaps of audit §12, except those
+      that it marked [N] (block §11), which are NOT addressed here and go in a
+      separate module as explicit hypotheses.
 
-   2. §48.1 ES LA PRIORIDAD Y ESTÁ CUMPLIDA.  `F1_iff_F7` conecta los
-      dos componentes del grafo, y `ten_faces_all_equivalent` ya se
-      puede enunciar.  `norm_sq_shift_eq_iff` es la forma sin raíces y
-      hace todo el trabajo.
+   2. §48.1 IS THE PRIORITY AND IT IS MET.  `F1_iff_F7` connects the
+      two components of the graph, and `ten_faces_all_equivalent` can now
+      be stated.  `norm_sq_shift_eq_iff` is the root-free form and
+      does all the work.
 
-   3. ENTRADAS CLÁSICAS, VISIBLES EN LA FIRMA (F4-inverso).
-      · `pentagon_cosines` — valores exactos de `cos(kπ/5)`.
-      · `tail_monotone` — monotonía de `cos(2π/d)` y de `1/(d-1)` en
-        `d ≥ 5`, más la desigualdad en `d = 5`.  De ahí
-        `tail_has_no_solution` es [P] por inducción.
-      Si Mathlib provee `Real.cos_pi_div_five` y la monotonía en
-      `(0, π/2)`, ambas pueden pasar de [C] a [P]; se deja marcado.
+   3. CLASSICAL INPUTS, VISIBLE IN THE SIGNATURE (F4-inverse).
+      · `pentagon_cosines` — exact values of `cos(kπ/5)`.
+      · `tail_monotone` — monotonicity of `cos(2π/d)` and of `1/(d-1)` on
+        `d ≥ 5`, plus the inequality at `d = 5`.  Hence
+        `tail_has_no_solution` is [P] by induction.
+      If Mathlib provides `Real.cos_pi_div_five` and monotonicity on
+      `(0, π/2)`, both can go from [C] to [P]; it is left marked.
 
-   4. LA RECTIFICACIÓN DE LA TRAZA está incorporada en
-      `trace_is_angular_and_free` con su docstring: la traza se anula
-      identicamente en `μ`, y es `det_fixes_mu` quien fija `μ = 1/2`.
-      El error anterior —`tr = μ(1-2μ)`— suponía `μ = 1/2` en el paso.
+   4. THE RECTIFICATION OF THE TRACE is incorporated in
+      `trace_is_angular_and_free` with its docstring: the trace vanishes
+      identically in `μ`, and it is `det_fixes_mu` that fixes `μ = 1/2`.
+      The earlier error —`tr = μ(1-2μ)`— assumed `μ = 1/2` in the step.
 
-   5. NOMBRES A VERIFICAR EN COMPILACIÓN.  `Complex.abs` frente a
-      `‖·‖`; `Real.sq_sqrt` frente a `Real.sq_sqrt'`;
+   5. NAMES TO VERIFY ON COMPILATION.  `Complex.abs` against
+      `‖·‖`; `Real.sq_sqrt` against `Real.sq_sqrt'`;
       `Real.Gamma_add_one`; `Complex.add_conj`, `Complex.mul_conj`.
-      El corpus usa las dos convenciones de norma según el módulo.
+      The corpus uses the two norm conventions depending on the module.
 
-   6. LO QUE ESTE MÓDULO SIGUE SIN HACER.  No prueba `E`.  Prueba que
-      sus diez caras son mutuamente equivalentes —ahora sí, con el
-      grafo conexo— y que el ápice está determinado.
+   6. WHAT THIS MODULE STILL DOES NOT DO.  It does not prove `E`.  It proves that
+      its ten faces are mutually equivalent —now with the
+      connected graph— and that the apex is determined.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §49  ·  two_discretenesses                                 ║
-    ║  Las dos discretitudes, sin un solo numero medido               ║
+    ║  The two discretenesses, without a single measured number       ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ════════════════════════════════════════════════════════════════════
-    §49.1  La órbita bajo el grupo de Klein, y su discretitud
+    §49.1  The orbit under the Klein group, and its discreteness
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- La órbita de `ρ` bajo `V = {1, σ, τ, στ}`, con `σ : ρ ↦ ρ̄` y
+/-- The orbit of `ρ` under `V = {1, σ, τ, στ}`, with `σ : ρ ↦ ρ̄` and
     `τ : ρ ↦ 1 - ρ`. -/
 def klein_orbit (ρ : ℂ) : Finset ℂ :=
   {ρ, (starRingEnd ℂ) ρ, 1 - ρ, 1 - (starRingEnd ℂ) ρ}
 
-/-- **[P] `στ` FIJA `ρ` ↔ `Re ρ = 1/2`.**  El compañero de Klein
-    `1 - ρ̄` coincide con `ρ` exactamente sobre la línea. -/
+/-- **[P] `στ` FIXES `ρ` ↔ `Re ρ = 1/2`.**  The Klein partner
+    `1 - ρ̄` coincides with `ρ` exactly on the line. -/
 theorem klein_partner_fixed_iff (ρ : ℂ) :
     1 - (starRingEnd ℂ) ρ = ρ ↔ ρ.re = 1 / 2 := by
   rw [Complex.ext_iff]
@@ -16425,17 +16425,17 @@ theorem klein_partner_fixed_iff (ρ : ℂ) :
   · intro h; have := h.1; linarith
   · intro h; exact ⟨by linarith, trivial⟩
 
-/-- **[P] `σ` NO FIJA NINGÚN CERO NO REAL.**  `ρ̄ = ρ` obliga a
-    `Im ρ = 0`.  Por eso la degeneración de abajo la produce `στ`, no
-    `σ` —a diferencia de arriba, donde la produce `σ` (`a² = 1`). -/
+/-- **[P] `σ` FIXES NO NON-REAL ZERO.**  `ρ̄ = ρ` forces
+    `Im ρ = 0`.  That is why the degeneracy below is produced by `στ`, not by
+    `σ` — unlike above, where it is produced by `σ` (`a² = 1`). -/
 theorem sigma_fixes_only_reals (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     (starRingEnd ℂ) ρ ≠ ρ := by
   intro h
   have : -ρ.im = ρ.im := congrArg Complex.im h
   exact hγ (by linarith)
 
-/-- **[P] `τ` NO FIJA NADA.**  `1 - ρ = ρ` obliga a `Re ρ = 1/2` y
-    `Im ρ = 0`: no hay ceros no reales fijos por `τ`. -/
+/-- **[P] `τ` FIXES NOTHING.**  `1 - ρ = ρ` forces `Re ρ = 1/2` and
+    `Im ρ = 0`: there are no non-real zeros fixed by `τ`. -/
 theorem tau_fixes_only_real_half (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     1 - ρ ≠ ρ := by
   intro h
@@ -16444,9 +16444,9 @@ theorem tau_fixes_only_real_half (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     simpa using this
   exact hγ (by linarith)
 
-/-- **[P] SOBRE LA LÍNEA, LA ÓRBITA TIENE DOS ELEMENTOS.**
-    Con `Re ρ = 1/2` e `Im ρ ≠ 0`: `1 - ρ̄ = ρ` y `1 - ρ = ρ̄`, luego la
-    órbita se reduce a `{ρ, ρ̄}`. -/
+/-- **[P] ON THE LINE, THE ORBIT HAS TWO ELEMENTS.**
+    With `Re ρ = 1/2` and `Im ρ ≠ 0`: `1 - ρ̄ = ρ` and `1 - ρ = ρ̄`, hence the
+    orbit reduces to `{ρ, ρ̄}`. -/
 theorem orbit_collapses_on_the_line (ρ : ℂ) (h : ρ.re = 1 / 2) :
     1 - (starRingEnd ℂ) ρ = ρ ∧ 1 - ρ = (starRingEnd ℂ) ρ := by
   have h1 : 1 - (starRingEnd ℂ) ρ = ρ := (klein_partner_fixed_iff ρ).mpr h
@@ -16455,9 +16455,9 @@ theorem orbit_collapses_on_the_line (ρ : ℂ) (h : ρ.re = 1 / 2) :
   simp only [sub_re, sub_im, conj_re, conj_im, one_re, one_im, zero_sub]
   exact ⟨by linarith, trivial⟩
 
-/-- **[P] FUERA DE LA LÍNEA, LOS CUATRO SON DISTINTOS.**
-    Con `Re ρ ≠ 1/2` e `Im ρ ≠ 0`, ninguno de los tres trasladados
-    coincide con `ρ`, y `ρ̄ ≠ 1 - ρ`. -/
+/-- **[P] OFF THE LINE, THE FOUR ARE DISTINCT.**
+    With `Re ρ ≠ 1/2` and `Im ρ ≠ 0`, none of the three translates
+    coincides with `ρ`, and `ρ̄ ≠ 1 - ρ`. -/
 theorem orbit_is_free_off_the_line (ρ : ℂ) (hγ : ρ.im ≠ 0)
     (hδ : ρ.re ≠ 1 / 2) :
     (starRingEnd ℂ) ρ ≠ ρ ∧ 1 - ρ ≠ ρ ∧ 1 - (starRingEnd ℂ) ρ ≠ ρ ∧
@@ -16469,12 +16469,12 @@ theorem orbit_is_free_off_the_line (ρ : ℂ) (hγ : ρ.im ≠ 0)
     simp only [conj_re, sub_re, one_re] at this
     exact hδ (by linarith)
 
-/-- **[P] EL INVARIANTE ES DISCRETO: `2` o `4`, SIN INTERMEDIOS.**
-    La disyunción es exhaustiva y excluyente por `Re ρ = 1/2` o no.
-    No hay órbitas de tamaño `1` ni `3`.
+/-- **[P] THE INVARIANT IS DISCRETE: `2` or `4`, WITH NO INTERMEDIATE VALUES.**
+    The disjunction is exhaustive and exclusive by `Re ρ = 1/2` or not.
+    There are no orbits of size `1` or `3`.
 
-    Se enuncia como la dicotomía que la produce: colapso completo
-    sobre la línea, libertad completa fuera. -/
+    It is stated as the dichotomy that produces it: complete collapse
+    on the line, complete freedom off it. -/
 theorem orbit_size_dichotomy (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     (ρ.re = 1 / 2 ∧ 1 - (starRingEnd ℂ) ρ = ρ ∧ 1 - ρ = (starRingEnd ℂ) ρ) ∨
     (ρ.re ≠ 1 / 2 ∧ (starRingEnd ℂ) ρ ≠ ρ ∧ 1 - ρ ≠ ρ ∧
@@ -16485,15 +16485,15 @@ theorem orbit_size_dichotomy (ρ : ℂ) (hγ : ρ.im ≠ 0) :
   · exact Or.inr ⟨h, orbit_is_free_off_the_line ρ hγ h⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §49.2  Continuo contra discreto: la tesis de §37, sin números
+    §49.2  Continuous against discrete: the thesis of §37, without numbers
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- El exceso del par recíproco. -/
+/-- The excess of the reciprocal pair. -/
 def excess (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[P] EL EXCESO ES CONTINUO Y SE ANULA EN `r = 1`.**  Es la
-    propiedad que hace inservible cualquier cota positiva: la función
-    tiende a `0`. -/
+/-- **[P] THE EXCESS IS CONTINUOUS AND VANISHES AT `r = 1`.**  It is the
+    property that makes any positive bound useless: the function
+    tends to `0`. -/
 theorem excess_vanishes_at_one : excess 1 = 0 := by
   unfold excess; norm_num
 
@@ -16505,9 +16505,9 @@ theorem excess_pos_off_one (r : ℝ) (hr : 0 < r) (h : r ≠ 1) :
   have hne : r - 1 ≠ 0 := sub_ne_zero.mpr h
   exact lt_of_le_of_ne (sq_nonneg (r - 1)) (fun hc => hne (by nlinarith [hc.symm]))
 
-/-- **[P] NINGUNA COTA POSITIVA EXCLUYE TODO `r ≠ 1`.**  Para toda
-    `B > 0` existe `r ≠ 1` con `excess r < B`: basta acercar `r` a `1`.
-    Es la forma estructural de «la cota no puede cerrar». -/
+/-- **[P] NO POSITIVE BOUND EXCLUDES EVERY `r ≠ 1`.**  For every
+    `B > 0` there is `r ≠ 1` with `excess r < B`: it suffices to bring `r` close to `1`.
+    It is the structural form of “the bound cannot close it”. -/
 theorem no_positive_bound_excludes (B : ℝ) (hB : 0 < B) :
     ∃ r : ℝ, 0 < r ∧ r ≠ 1 ∧ excess r < B := by
   refine ⟨1 + min (B / 2) (1 / 2), by positivity, ?_, ?_⟩
@@ -16530,12 +16530,12 @@ theorem no_positive_bound_excludes (B : ℝ) (hB : 0 < B) :
       _ ≤ (B / 2) * (1 / 2) := by nlinarith [hm, h1]
       _ < B := by linarith
 
-/-- **[P] EL INVARIANTE DISCRETO NO TIENE ESE DEFECTO.**  Para TODO
-    `δ ≠ 0`, por pequeño que sea, la órbita es libre: los cuatro
-    elementos son distintos.  No hay «casi degenerado».
+/-- **[P] THE DISCRETE INVARIANT HAS NO SUCH DEFECT.**  For EVERY
+    `δ ≠ 0`, however small, the orbit is free: the four
+    elements are distinct.  There is no “almost degenerate”.
 
-    Ésta es la diferencia estructural entre las dos familias, y la
-    razón de que la cota no pueda cerrar mientras la pertenencia sí. -/
+    This is the structural difference between the two families, and the
+    reason why the bound cannot close it while membership can. -/
 theorem discrete_invariant_has_no_gap (ρ : ℂ) (hγ : ρ.im ≠ 0)
     (hδ : ρ.re ≠ 1 / 2) :
     (starRingEnd ℂ) ρ ≠ ρ ∧ 1 - ρ ≠ ρ ∧ 1 - (starRingEnd ℂ) ρ ≠ ρ :=
@@ -16544,14 +16544,14 @@ theorem discrete_invariant_has_no_gap (ρ : ℂ) (hγ : ρ.im ≠ 0)
    (orbit_is_free_off_the_line ρ hγ hδ).2.2.1⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §49.3  La discretitud RADIAL: φ la produce
+    §49.3  RADIAL discreteness: φ produces it
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LA TORRE TIENE COEFICIENTES ENTEROS.**  `φ^{n+1} = F_{n+1}φ + Fₙ`.
-    Ésta es la discretitud de la cara radial, y la produce `φ² = φ+1`.
+/-- **[P] THE TOWER HAS INTEGER COEFFICIENTS.**  `φ^{n+1} = F_{n+1}φ + Fₙ`.
+    This is the discreteness of the radial face, and `φ² = φ+1` produces it.
 
-    Se enuncia con `x` genérico bajo la hipótesis `x² = x+1`, para que
-    la fuente sea visible. -/
+    It is stated with generic `x` under the hypothesis `x² = x+1`, so that
+    the source is visible. -/
 theorem tower_integer_coefficients (x : ℝ) (h : x ^ 2 = x + 1) :
     ∀ n : ℕ, x ^ (n + 1) = (Nat.fib (n + 1) : ℝ) * x + (Nat.fib n : ℝ) := by
   intro n
@@ -16563,9 +16563,9 @@ theorem tower_integer_coefficients (x : ℝ) (h : x ^ 2 = x + 1) :
     push_cast
     nlinarith [h]
 
-/-- **[P] LA BRECHA RADIAL ES `√5 - 2 > 0`.**  El valor de
-    `e₁ = x + 1/x` más cercano a `2` dentro de la familia, sin serlo,
-    es `√5`.  La familia NO se acumula en `2`. -/
+/-- **[P] THE RADIAL GAP IS `√5 - 2 > 0`.**  The value of
+    `e₁ = x + 1/x` closest to `2` within the family, without being it,
+    is `√5`.  The family does NOT accumulate at `2`. -/
 theorem radial_gap_positive (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
     x + 1 / x = Real.sqrt 5 ∧ Real.sqrt 5 - 2 > 0 := by
   -- (2026-09-06, Ola 2) curado: probe /tmp/probe_wave2_cluster1d-1f
@@ -16597,29 +16597,29 @@ theorem radial_gap_positive (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1) :
 theorem mu_family_gap (n : ℝ) :
     (2 - n / 2) - (2 - (n + 1) / 2) = 1 / 2 := by ring
 
-/-- **[P] EL CARÁCTER ES EL EXPONENTE.**  En la decoración, la
-    magnitud es `φ` elevado a un exponente que toma sólo tres valores,
-    `{0, +1, -1}` —los de `χ₅`.  Es discretitud radial de nuevo, ahora
-    en la aritmética.
+/-- **[P] THE CHARACTER IS THE EXPONENT.**  In the decoration, the
+    magnitude is `φ` raised to an exponent that takes only three values,
+    `{0, +1, -1}` —those of `χ₅`.  It is radial discreteness again, now
+    in the arithmetic.
 
-    Se enuncia sobre los valores posibles del exponente. -/
+    It is stated over the possible values of the exponent. -/
 theorem character_is_the_exponent (x : ℝ) (hx : 0 < x) :
     x ^ (1 : ℤ) = x ∧ x ^ (0 : ℤ) = 1 ∧ x ^ (-1 : ℤ) = 1 / x := by
   refine ⟨by simp, by simp, by simp⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §49.4  Las dos discretitudes, juntas
+    §49.4  The two discretenesses, together
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LAS DOS CARAS SON DISCRETAS, CADA UNA POR SU MECANISMO.**
+/-- **[P] THE TWO FACES ARE DISCRETE, EACH BY ITS OWN MECHANISM.**
 
-    · RADIAL, por `φ`: coeficientes enteros en la torre, brecha
-      `√5 - 2` en la familia, brecha `1/2` en `{μₙ}`.
-    · ANGULAR, por el principio del argumento: la órbita salta de `2`
-      a `4` sin valores intermedios.
+    · RADIAL, through `φ`: integer coefficients in the tower, gap
+      `√5 - 2` in the family, gap `1/2` in `{μₙ}`.
+    · ANGULAR, through the argument principle: the orbit jumps from `2`
+      to `4` with no intermediate values.
 
-    RECTIFICACIÓN registrada: decir que la angular es «la única
-    discreta» niega que `φ` discretice la radial.  Son las dos. -/
+    RECTIFICATION recorded: saying that the angular one is “the only
+    discrete one” denies that `φ` discretises the radial one.  It is both. -/
 theorem two_discretenesses (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1)
     (ρ : ℂ) (hγ : ρ.im ≠ 0) :
     -- radial: brecha estrictamente positiva
@@ -16636,26 +16636,26 @@ theorem two_discretenesses (x : ℝ) (hx : 0 < x) (h : x ^ 2 = x + 1)
     · exact Or.inl ⟨hc, (klein_partner_fixed_iff ρ).mpr hc⟩
     · exact Or.inr ⟨hc, fun hk => hc ((klein_partner_fixed_iff ρ).mp hk)⟩
 
-/-- **[O] LA SEPARACIÓN ENTRE ESTRUCTURA Y VALOR.**
+/-- **[O] THE SEPARATION BETWEEN STRUCTURE AND VALUE.**
 
-    Lo probado en §49 es ESTRUCTURA y no requiere certificación
-    numérica de ninguna clase:
-      · `|órbita| ∈ {2,4}`, sin intermedios       (`orbit_size_dichotomy`)
-      · `|órbita| = 2 ↔ Re ρ = 1/2`               (`klein_partner_fixed_iff`)
-      · libre para TODO `δ ≠ 0`                   (`discrete_invariant_has_no_gap`)
-      · ninguna cota positiva excluye              (`no_positive_bound_excludes`)
-      · torre con coeficientes enteros             (`tower_integer_coefficients`)
-      · brecha radial `√5 - 2 > 0`                 (`radial_gap_positive`)
-      · brecha `1/2` en `{μₙ}`                     (`mu_family_gap`)
+    What is proved in §49 is STRUCTURE and requires no numerical
+    certification of any kind:
+      · `|orbit| ∈ {2,4}`, with no intermediate values  (`orbit_size_dichotomy`)
+      · `|orbit| = 2 ↔ Re ρ = 1/2`               (`klein_partner_fixed_iff`)
+      · free for EVERY `δ ≠ 0`                   (`discrete_invariant_has_no_gap`)
+      · no positive bound excludes               (`no_positive_bound_excludes`)
+      · tower with integer coefficients           (`tower_integer_coefficients`)
+      · radial gap `√5 - 2 > 0`                  (`radial_gap_positive`)
+      · gap `1/2` in `{μₙ}`                      (`mu_family_gap`)
 
-    Lo que sí requiere certificación es el VALOR de cuatro constantes
+    What does require certification is the VALUE of four constants
     ---`N(70) = 33`, `Σ exc ≤ 3.472359·10⁻⁷`, `Q(g_L) ≥ 0.0443`,
-    `γ₁ = 6.6484…`--- y eso no cambia su estatuto: son mediciones con
-    márgenes `10²⁴`–`10²⁷`.
+    `γ₁ = 6.6484…`--- and that does not change their status: they are measurements with
+    margins `10²⁴`–`10²⁷`.
 
-    RECTIFICACIÓN registrada: escribir «lo que falta para formalizarlas
-    es aritmética de intervalos» puso toda la estructura detrás del
-    número.  La estructura no espera a la herramienta. -/
+    RECTIFICATION recorded: writing “what is missing to formalise them
+    is interval arithmetic” put the whole structure behind the
+    number.  The structure does not wait for the tool. -/
 theorem structure_precedes_measurement (ρ : ℂ) (hγ : ρ.im ≠ 0) (B : ℝ) (hB : 0 < B) :
     (∃ r : ℝ, 0 < r ∧ r ≠ 1 ∧ excess r < B) ∧
     (ρ.re ≠ 1 / 2 → 1 - (starRingEnd ℂ) ρ ≠ ρ) ∧
@@ -16666,52 +16666,52 @@ theorem structure_precedes_measurement (ρ : ℂ) (hγ : ρ.im ≠ 0) (B : ℝ) 
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. QUÉ CIERRA.  Los ocho enunciados estructurales que la auditoría
-      §11 había puesto —erróneamente— en «lo que no va como teorema».
-      Ninguno usa un número medido.
+   1. WHAT IT CLOSES.  The eight structural statements that audit
+      §11 had —wrongly— put under “what does not go as a theorem”.
+      None uses a measured number.
 
-   2. `no_positive_bound_excludes` ES LA FORMA ESTRUCTURAL de la
-      refutación de «falta la cota»: para toda `B > 0` hay
-      configuraciones admitidas.  La prueba exhibe `r = 1 + min(B/2,1/2)`.
-      Y `discrete_invariant_has_no_gap` es su contraparte: el
-      invariante entero excluye para TODO `δ ≠ 0`, uniformemente.
+   2. `no_positive_bound_excludes` IS THE STRUCTURAL FORM of the
+      refutation of “the bound is missing”: for every `B > 0` there are
+      admissible configurations.  The proof exhibits `r = 1 + min(B/2,1/2)`.
+      And `discrete_invariant_has_no_gap` is its counterpart: the
+      integer invariant excludes for EVERY `δ ≠ 0`, uniformly.
 
-   3. LAS DOS DISCRETITUDES.  `radial_gap_positive` y
-      `tower_integer_coefficients` dan la radial, producida por
-      `φ² = φ+1`; `orbit_size_dichotomy` da la angular, por el
-      principio del argumento.  `two_discretenesses` las reúne.
+   3. THE TWO DISCRETENESSES.  `radial_gap_positive` and
+      `tower_integer_coefficients` give the radial one, produced by
+      `φ² = φ+1`; `orbit_size_dichotomy` gives the angular one, by the
+      argument principle.  `two_discretenesses` gathers them.
 
-   4. SOBRE `σ` Y `στ`.  `sigma_fixes_only_reals` registra por qué la
-      degeneración de abajo la produce `στ` y no `σ`: los ceros no son
-      reales.  Arriba la produce `σ` (`a² = 1`).  Son involuciones
-      distintas en cada nivel, y eso está probado, no supuesto.
+   4. ON `σ` AND `στ`.  `sigma_fixes_only_reals` records why the
+      degeneracy below is produced by `στ` and not by `σ`: the zeros are not
+      real.  Above it is produced by `σ` (`a² = 1`).  They are distinct
+      involutions at each level, and that is proved, not assumed.
 
-   5. LO QUE ESTE MÓDULO SIGUE SIN HACER.  No prueba `E`.  Prueba que
-      la estructura que decide es discreta en las dos caras, y que
-      ninguna cota continua puede sustituirla.
+   5. WHAT THIS MODULE STILL DOES NOT DO.  It does not prove `E`.  It proves that
+      the structure that decides is discrete on the two faces, and that
+      no continuous bound can replace it.
 
-   6. NOMBRES A VERIFICAR.  `Nat.fib_add_two`, `Real.sq_sqrt`,
-      `abs_sub_pos`.  `excess_pos_off_one` puede simplificarse si
-      `sq_pos_of_ne_zero` está disponible con ese nombre.
+   6. NAMES TO VERIFY.  `Nat.fib_add_two`, `Real.sq_sqrt`,
+      `abs_sub_pos`.  `excess_pos_off_one` can be simplified if
+      `sq_pos_of_ne_zero` is available under that name.
 -/
 
 /-! ╔══════════════════════════════════════════════════════════════════╗
     ║  §50  ·  the_rotor_closes_the_circle                        ║
-    ║  conj z = 1/z <-> |z|=1; la traza; las dos caras aditivas en 1/ ║
+    ║  conj z = 1/z <-> |z|=1; the trace; the two additive faces a    ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
 /-! ════════════════════════════════════════════════════════════════════
-    §50.1  El rotor: donde σ y τ se vuelven una
+    §50.1  The rotor: where σ and τ become one
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL ESLABÓN.**  `conj z = 1/z` si y sólo si `‖z‖ = 1`.
-    Sobre el círculo, conjugar e invertir son la MISMA aplicación.
+/-- **[P] THE LINK.**  `conj z = 1/z` if and only if `‖z‖ = 1`.
+    On the circle, conjugating and inverting are the SAME map.
 
-    De aquí sale todo lo demás: el círculo es el locus donde `σ` y `τ`
-    coinciden, y por eso la órbita colapsa exactamente ahí. -/
+    Everything else comes from here: the circle is the locus where `σ` and `τ`
+    coincide, and that is why the orbit collapses exactly there. -/
 theorem conj_eq_inv_iff_on_circle (z : ℂ) (hz : z ≠ 0) :
     (starRingEnd ℂ) z = z⁻¹ ↔ normSq z = 1 := by
   constructor
@@ -16728,52 +16728,52 @@ theorem conj_eq_inv_iff_on_circle (z : ℂ) (hz : z ≠ 0) :
     field_simp
     linear_combination hn
 
-/-- **[P] Y LA LÍNEA ES SU PREIMAGEN.**  `Re ρ = 1/2` ↔ el compañero de
-    Klein fija `ρ` ↔ las dos involuciones acuerdan en `ρ`. -/
+/-- **[P] AND THE LINE IS ITS PREIMAGE.**  `Re ρ = 1/2` ↔ the Klein partner
+    fixes `ρ` ↔ the two involutions agree on `ρ`. -/
 theorem faces_agree_iff_critical (ρ : ℂ) :
     (starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2 := by
   rw [Complex.ext_iff]
   simp only [conj_re, conj_im, sub_re, sub_im, one_re, one_im, zero_sub]
   exact ⟨fun h => by have := h.1; linarith, fun h => ⟨by linarith, trivial⟩⟩
 
-/-- **[P] ACORDAR ES BOOLEANO.**  En cada cero, o las dos caras
-    coinciden o no; no hay tercera posibilidad ni grados.  **Ésta es la
-    fuente de la discretitud del invariante** —no una distancia. -/
+/-- **[P] AGREEING IS BOOLEAN.**  At each zero, either the two faces
+    coincide or they do not; there is no third possibility and no degrees.  **This is
+    the source of the discreteness of the invariant** —not a distance. -/
 theorem agreement_is_boolean (ρ : ℂ) :
     ((starRingEnd ℂ) ρ = 1 - ρ) ∨ ((starRingEnd ℂ) ρ ≠ 1 - ρ) :=
   em _
 
 /-! ════════════════════════════════════════════════════════════════════
-    §50.2  La traza sobre el rotor: una operación, dos argumentos
+    §50.2  The trace on the rotor: one operation, two arguments
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] LA TRAZA ES ADITIVA Y REAL.**  Para todo `z`,
-    `z + conj z = 2·Re z`.  Sobre el círculo `‖z‖ = 1` esto es
-    `2cos θ`: la operación aditiva de la cara angular. -/
+/-- **[P] THE TRACE IS ADDITIVE AND REAL.**  For every `z`,
+    `z + conj z = 2·Re z`.  On the circle `‖z‖ = 1` this is
+    `2cos θ`: the additive operation of the angular face. -/
 theorem trace_is_twice_re (z : ℂ) :
     z + (starRingEnd ℂ) z = (2 * z.re : ℝ) := by
-  -- (2026-09-05) Exactamente `Complex.add_conj` (el push_cast sobraba).
+  -- (2026-09-05) Exactly `Complex.add_conj` (the push_cast was superfluous).
   exact Complex.add_conj z
 
-/-- **[P] Y SU CENTRO ES `Re z`.**  El par `{z, conj z}` tiene centro
-    `Re z` y radio `i·Im z`: la descomposición `ℂ = ℝ × 𝕀`. -/
+/-- **[P] AND ITS CENTRE IS `Re z`.**  The pair `{z, conj z}` has centre
+    `Re z` and radius `i·Im z`: the decomposition `ℂ = ℝ × 𝕀`. -/
 theorem conj_pair_center_is_re (z : ℂ) :
     (z + (starRingEnd ℂ) z) / 2 = (z.re : ℝ) := by
   rw [trace_is_twice_re]; push_cast; ring
 
-/-- **[C] LOS DOS ARGUMENTOS DISTINGUIDOS DE LA TRAZA.**
-    Entrada clásica (valores exactos del coseno) como hipótesis
-    explícita por F4-inverso:
-      `2cos(π/3) = 1`   —el «1» de la reflexión—
-      `2cos(π/5) = φ`   —el generador radial.
-    Una sola operación, dos argumentos: `3` del ternario del conductor
-    y `5` del pentágono. -/
+/-- **[C] THE TWO DISTINGUISHED ARGUMENTS OF THE TRACE.**
+    Classical input (exact values of the cosine) as an explicit hypothesis
+    by F4-inverse:
+      `2cos(π/3) = 1`   —the “1” of reflection—
+      `2cos(π/5) = φ`   —the radial generator.
+    One operation, two arguments: `3` of the ternary of the conductor
+    and `5` of the pentagon. -/
 def two_traces (t₃ t₅ φ : ℝ) : Prop :=
   t₃ = 1 ∧ t₅ = φ ∧ φ ^ 2 = φ + 1
 
-/-- **[P] EL ARGUMENTO `n = 3` DA CENTRO `1/2`.**  Si la traza vale `1`,
-    el centro del par es `1/2`: es el `1` de la reflexión, leído en el
-    círculo. -/
+/-- **[P] THE ARGUMENT `n = 3` GIVES CENTRE `1/2`.**  If the trace equals `1`,
+    the centre of the pair is `1/2`: it is the `1` of reflection, read on the
+    circle. -/
 theorem trace_one_gives_half (z : ℂ) (h : z + (starRingEnd ℂ) z = 1) :
     z.re = 1 / 2 := by
   have := trace_is_twice_re z
@@ -16782,9 +16782,9 @@ theorem trace_one_gives_half (z : ℂ) (h : z + (starRingEnd ℂ) z = 1) :
   simp at hre
   linarith
 
-/-- **[P] EL ARGUMENTO `n = 5` GENERA EL ANILLO.**  Si la traza vale
-    `φ` con `φ² = φ+1`, entonces `φ - 1/φ = 1`: el par es sucesor y su
-    radio es `1/2`.  La cara radial sale de la misma traza. -/
+/-- **[P] THE ARGUMENT `n = 5` GENERATES THE RING.**  If the trace equals
+    `φ` with `φ² = φ+1`, then `φ - 1/φ = 1`: the pair is successor and its
+    radius is `1/2`.  The radial face comes from the same trace. -/
 theorem trace_phi_generates (φ : ℝ) (hφ : φ ≠ 0) (h : φ ^ 2 = φ + 1) :
     φ - 1 / φ = 1 ∧ (φ - 1 / φ) / 2 = 1 / 2 := by
   have hinv : 1 / φ = φ - 1 := by field_simp; nlinarith [h]
@@ -16792,18 +16792,18 @@ theorem trace_phi_generates (φ : ℝ) (hφ : φ ≠ 0) (h : φ ^ 2 = φ + 1) :
   exact ⟨by ring, by ring⟩
 
 /-! ════════════════════════════════════════════════════════════════════
-    §50.3  Las dos caras aditivas se encuentran en 1/2
+    §50.3  The two additive faces meet at 1/2
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] CARA `ℝ` — ARITMÉTICA.**  El par de la ecuación funcional
-    `{ρ, 1-ρ}` tiene suma `1` y centro `1/2`, identicamente. -/
+/-- **[P] THE `ℝ` FACE — ARITHMETIC.**  The pair of the functional equation
+    `{ρ, 1-ρ}` has sum `1` and centre `1/2`, identically. -/
 theorem real_face_sum_one (ρ : ℂ) :
     ρ + (1 - ρ) = 1 ∧ (ρ + (1 - ρ)) / 2 = 1 / 2 := by
   constructor <;> ring
 
-/-- **[P] CARA `𝕀` — ANGULAR.**  Sobre el círculo, el par `{z, conj z}`
-    tiene suma `1` exactamente cuando `Re z = 1/2`, y entonces su
-    centro es `1/2`. -/
+/-- **[P] THE `𝕀` FACE — ANGULAR.**  On the circle, the pair `{z, conj z}`
+    has sum `1` exactly when `Re z = 1/2`, and then its
+    centre is `1/2`. -/
 theorem imaginary_face_sum_one (z : ℂ) :
     (z + (starRingEnd ℂ) z = 1 ↔ z.re = 1 / 2) := by
   constructor
@@ -16812,12 +16812,12 @@ theorem imaginary_face_sum_one (z : ℂ) :
     rw [trace_is_twice_re, h]
     push_cast; ring
 
-/-- **[P] EL PUNTO COMÚN.**  Las dos caras, en su lado ADITIVO, dan la
-    misma suma `1` y el mismo centro `1/2`.  Dos estructuras distintas
-    —una angular sobre el círculo, otra aritmética sobre la banda— y un
-    solo punto de encuentro.
+/-- **[P] THE COMMON POINT.**  The two faces, on their ADDITIVE side, give the
+    same sum `1` and the same centre `1/2`.  Two different structures
+    —one angular on the circle, the other arithmetic on the strip— and a
+    single meeting point.
 
-    **Esto cierra el hueco del `diag_unificado`.** -/
+    **This closes the gap of `diag_unificado`.** -/
 theorem both_additive_faces_meet_at_half (ρ z : ℂ) (hz : z.re = 1 / 2) :
     (ρ + (1 - ρ) = 1) ∧
     (z + (starRingEnd ℂ) z = 1) ∧
@@ -16828,36 +16828,36 @@ theorem both_additive_faces_meet_at_half (ρ z : ℂ) (hz : z.re = 1 / 2) :
   rw [h₂]
 
 /-! ════════════════════════════════════════════════════════════════════
-    §50.4  Las bases: inyectiva, biyectiva, y la diagonal
+    §50.4  The bases: injective, bijective, and the diagonal
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL LEVANTAMIENTO DE BASE 10 ES INYECTIVO.**  Los dígitos
-    unitarios `{1,3,7,9}` se levantan a `ℤ₂₀*` como sí mismos, sin
-    colisión. -/
+/-- **[P] THE BASE-10 LIFT IS INJECTIVE.**  The unit digits
+    `{1,3,7,9}` lift to `ℤ₂₀*` as themselves, with no
+    collision. -/
 theorem base_ten_lift_injective :
     ({1, 3, 7, 9} : Finset ℕ).card = 4 := by decide
 
-/-- **[O] PERO NO ES SOBRE: VE LA DIAGONAL.**  `G = (χ₄, χ₅)` se define
-    sobre `ℤ₂₀`, el objeto GLOBAL.  La imagen de base `10` son dos de
-    las cuatro fibras —la diagonal `{(0,0),(1,1)}`, donde `χ₄ = χ₅`—
-    y base `20` es biyectiva sobre las cuatro
+/-- **[O] BUT IT IS NOT SURJECTIVE: IT SEES THE DIAGONAL.**  `G = (χ₄, χ₅)` is defined
+    on `ℤ₂₀`, the GLOBAL object.  The image of base `10` is two of
+    the four fibres —the diagonal `{(0,0),(1,1)}`, where `χ₄ = χ₅`—
+    and base `20` is bijective onto the four
     (`decoration_image_is_diagonal`, `base20_covers_all_fibers`).
 
-    Se registra aquí la LECTURA: la diagonal es el locus donde las dos
-    caras acuerdan, arriba; `σ = τ` lo es abajo.  Misma condición, dos
-    niveles. -/
+    The READING is recorded here: the diagonal is the locus where the two
+    faces agree, above; `σ = τ` is it below.  Same condition, two
+    levels. -/
 theorem diagonal_is_the_agreement_locus (ρ : ℂ) :
     ((starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2) :=
   faces_agree_iff_critical ρ
 
 /-! ════════════════════════════════════════════════════════════════════
-    §50.5  El círculo se cierra
+    §50.5  The circle closes
     ════════════════════════════════════════════════════════════════════ -/
 
-/-- **[P] EL PUENTE DE MERSENNE DEVUELVE EL MÓDULO DEL ROTOR.**
-    `φ^{-λ} = 1/2` con `λ = log 2 / log φ`: el paso final de la cadena
-    entrega el mismo `1/2` que es módulo espectral, centro de la
-    reflexión, y ápice. -/
+/-- **[P] THE MERSENNE BRIDGE RETURNS THE MODULUS OF THE ROTOR.**
+    `φ^{-λ} = 1/2` with `λ = log 2 / log φ`: the final step of the chain
+    delivers the same `1/2` that is spectral modulus, centre of the
+    reflection, and apex. -/
 theorem mersenne_returns_the_rotor_modulus (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (-(Real.log 2 / Real.log φ)) = 1 / 2 := by
   have hlog : Real.log φ ≠ 0 := ne_of_gt (Real.log_pos hφ)
@@ -16869,18 +16869,18 @@ theorem mersenne_returns_the_rotor_modulus (φ : ℝ) (hφ : 1 < φ) :
       Real.exp_log (by norm_num : (0:ℝ) < 2)]
   norm_num
 
-/-- **[P] LA CADENA, EN LOS PASOS FORMALIZABLES.**
+/-- **[P] THE CHAIN, IN THE FORMALISABLE STEPS.**
 
     1. rotor: `conj z = 1/z ↔ ‖z‖ = 1`
-    2. traza: `z + conj z = 2 Re z`, aditiva
-    3. traza `= 1` → centro `1/2`  (cara 𝕀)
-    4. cara `ℝ`: `ρ + (1-ρ) = 1` → centro `1/2`
-    5. las dos coinciden en `1/2`
-    6. `μ = 1/(d-1)` con `d = 2²-1 = 3` → `μ = 1/2`
-    7. `σ = dμ = 3/2`, `σ+μ = 2` (aditivo), `σ/μ = 3` (multiplicativo)
-    8. puente de Mersenne: `φ^{-λ} = 1/2`, el módulo del rotor
+    2. trace: `z + conj z = 2 Re z`, additive
+    3. trace `= 1` → centre `1/2`  (𝕀 face)
+    4. `ℝ` face: `ρ + (1-ρ) = 1` → centre `1/2`
+    5. the two coincide at `1/2`
+    6. `μ = 1/(d-1)` with `d = 2²-1 = 3` → `μ = 1/2`
+    7. `σ = dμ = 3/2`, `σ+μ = 2` (additive), `σ/μ = 3` (multiplicative)
+    8. Mersenne bridge: `φ^{-λ} = 1/2`, the modulus of the rotor
 
-    El círculo se cierra: el paso 8 devuelve el `1/2` del paso 1. -/
+    The circle closes: step 8 returns the `1/2` of step 1. -/
 theorem the_circle_closes (z : ℂ) (hz : z ≠ 0) (ρ : ℂ) (φ : ℝ) (hφ : 1 < φ) :
     ((starRingEnd ℂ) z = z⁻¹ ↔ normSq z = 1) ∧
     (z + (starRingEnd ℂ) z = (2 * z.re : ℝ)) ∧
@@ -16892,21 +16892,21 @@ theorem the_circle_closes (z : ℂ) (hz : z ≠ 0) (ρ : ℂ) (φ : ℝ) (hφ : 
   refine ⟨conj_eq_inv_iff_on_circle z hz, trace_is_twice_re z, by ring,
           by norm_num, by norm_num, mersenne_returns_the_rotor_modulus φ hφ⟩
 
-/-- **[O] LO QUE ESTO CIERRA, Y LO QUE NO.**
+/-- **[O] WHAT THIS CLOSES, AND WHAT IT DOES NOT.**
 
-    CIERRA el hueco que el `diag_unificado` dejaba entre la cara
-    angular y los invariantes `(3/2, 1/2)`: el rotor produce la traza,
-    la traza produce `1` (con centro `1/2`) y `φ` (con `φ² = φ+1`),
-    `φ` produce el conductor, el conductor produce `μ = 1/2`, y el
-    puente de Mersenne devuelve el módulo del rotor.
+    It CLOSES the gap that `diag_unificado` left between the angular
+    face and the invariants `(3/2, 1/2)`: the rotor produces the trace,
+    the trace produces `1` (with centre `1/2`) and `φ` (with `φ² = φ+1`),
+    `φ` produces the conductor, the conductor produces `μ = 1/2`, and the
+    Mersenne bridge returns the modulus of the rotor.
 
-    NO CIERRA `E` TODAVÍA.  Lo que `E` pide sigue siendo que las dos caras
-    acuerden en TODO cero —`agreement_is_boolean` da la dicotomía en
-    cada uno, no la uniformidad sobre el conjunto.
+    It does NOT CLOSE `E` YET.  What `E` asks remains that the two faces
+    agree at EVERY zero —`agreement_is_boolean` gives the dichotomy at
+    each one, not the uniformity over the set.
 
-    Y no hay disyunción entre las caras: `φ = ζ₁₀ + ζ₁₀⁻¹` es una
-    TRAZA sobre el rotor, luego la cara radial se define por una
-    operación angular.  La dualidad es de coordenadas, no de objetos. -/
+    And there is no disjunction between the faces: `φ = ζ₁₀ + ζ₁₀⁻¹` is a
+    TRACE on the rotor, hence the radial face is defined by an
+    angular operation.  The duality is of coordinates, not of objects. -/
 theorem what_closes_and_what_does_not (ρ : ℂ) :
     (((starRingEnd ℂ) ρ = 1 - ρ) ∨ ((starRingEnd ℂ) ρ ≠ 1 - ρ)) ∧
     ((starRingEnd ℂ) ρ = 1 - ρ ↔ ρ.re = 1 / 2) :=
@@ -16914,36 +16914,36 @@ theorem what_closes_and_what_does_not (ρ : ℂ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS
+  NOTES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. `conj_eq_inv_iff_on_circle` ES EL TEOREMA CENTRAL del módulo, y el
-      más corto.  De él salen: por qué la órbita colapsa exactamente en
-      el círculo, por qué `σ = τ` ahí, y por qué la traza `z + conj z`
-      es la operación aditiva natural de esa cara.
+   1. `conj_eq_inv_iff_on_circle` IS THE CENTRAL THEOREM of the module, and the
+      shortest.  From it come: why the orbit collapses exactly on
+      the circle, why `σ = τ` there, and why the trace `z + conj z`
+      is the natural additive operation of that face.
 
-   2. LA DISCRETITUD NO VIENE DE UNA DISTANCIA.  `agreement_is_boolean`
-      la sitúa: en cada cero las dos caras coinciden o no, sin grados.
-      Por eso el invariante es entero.  Registrar esto corrige la
-      redacción anterior —«colapso completo o libertad completa»— que
-      importaba la implicación del nombre «acción libre».
+   2. DISCRETENESS DOES NOT COME FROM A DISTANCE.  `agreement_is_boolean`
+      places it: at each zero the two faces coincide or they do not, with no degrees.
+      That is why the invariant is an integer.  Recording this corrects the
+      earlier wording —“complete collapse or complete freedom”— which
+      imported the implication of the name “free action”.
 
-   3. `two_traces` ES [C] Y VISIBLE EN LA FIRMA.  Los valores
-      `2cos(π/3) = 1` y `2cos(π/5) = φ` son entrada clásica.  Si
-      Mathlib provee `Real.cos_pi_div_five` y `Real.cos_pi_div_three`,
-      pasan a [P]; se deja marcado.
+   3. `two_traces` IS [C] AND VISIBLE IN THE SIGNATURE.  The values
+      `2cos(π/3) = 1` and `2cos(π/5) = φ` are classical input.  If
+      Mathlib provides `Real.cos_pi_div_five` and `Real.cos_pi_div_three`,
+      they move to [P]; it is left marked.
 
-   4. `both_additive_faces_meet_at_half` ES EL CIERRE DEL HUECO.  Las
-      dos caras, en su lado aditivo, dan la misma suma `1` y el mismo
-      centro `1/2`, en estructuras distintas.
+   4. `both_additive_faces_meet_at_half` IS THE CLOSURE OF THE GAP.  The
+      two faces, on their additive side, give the same sum `1` and the same
+      centre `1/2`, in different structures.
 
-   5. LA DUALIDAD ES DE COORDENADAS.  `φ = ζ₁₀ + ζ₁₀⁻¹` prueba que la
-      cara radial se obtiene por una operación angular; y esa suma es
-      la traza sólo PORQUE `conj = inv` sobre el círculo.  No son dos
-      objetos irreconciliables: son dos lecturas que convergen en
+   5. THE DUALITY IS OF COORDINATES.  `φ = ζ₁₀ + ζ₁₀⁻¹` proves that the
+      radial face is obtained by an angular operation; and that sum is
+      the trace only BECAUSE `conj = inv` on the circle.  They are not two
+      irreconcilable objects: they are two readings that converge at
       `1/2`.
 
-   6. NOMBRES A VERIFICAR.  `Complex.add_conj`, `Complex.mul_conj`,
+   6. NAMES TO VERIFY.  `Complex.add_conj`, `Complex.mul_conj`,
       `Real.rpow_def_of_pos`, `Real.rpow_neg`, `Real.log_pos`.
 -/
 
