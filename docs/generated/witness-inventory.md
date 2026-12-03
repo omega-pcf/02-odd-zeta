@@ -20,7 +20,7 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 | inline `\witness{N}` (bare) | 2 |
 | `\witness[\testref{…}]{N}` marks | 51 |
 
-Ids carried by `N` marks: **52 ids over 40 distinct**.
+Ids carried by `N` marks: **64 ids over 48 distinct**.
 
 ## Decoration and accounting macros
 
@@ -32,7 +32,7 @@ Ids carried by `N` marks: **52 ids over 40 distinct**.
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 163 |
-| `\testref` | 107 |
+| `\testref` | 119 |
 | `\witness` | 446 |
 | `\witnessblock` | 34 |
 

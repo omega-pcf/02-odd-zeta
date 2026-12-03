@@ -223,7 +223,7 @@ with $|\ker G|=2$, and produces simultaneously:
   via the second-coordinate projection
   $\pi_2\circ G\colon\Zst\to\mathbb{Z}_2$ identified with
   $\chi_5$ \textup{(\cref{thm:s1})};
-\item The spectral parameter $\mu_3=1/|\ker G|=1/2$ \witness[\testref{test\_sigma\_mu\_polynomial\_root\_three\_halves, test\_sigma\_mu\_polynomial\_root\_one\_half}]{N}, the positive eigenvalue of
+\item The spectral parameter $\mu_3=1/|\ker G|=1/2$ \witness[\testref{test\_sigma\_mu\_polynomial\_root\_three\_halves}, \testref{test\_sigma\_mu\_polynomial\_root\_one\_half}]{N}, the positive eigenvalue of
   $\OmH$, with $(\sigma,\mu)=(3/2,1/2)$ the unique admissible pair
   \textup{(\cref{cor:no-diagonal-spectral})}.
 \end{enumerate}
@@ -982,7 +982,7 @@ The analogue of the point counts is $\psi(x,\chi)=\sum_{n\le x}\Lambda(n)\chi(n)
 $|\psi(x,\chi)|/\sqrt x$ stays below $1.27$, $1.28$ and $2.22$ for $x>10^6$ ($\chi_4$, $\chiv$,
 $\chi_{20}$), with no growth --- its maximum over $[3\cdot10^7,e^{18}]$ is $1.13$, $1.07$ and $1.76$ ---,
 and each fibre of $G$ deviates from a quarter of the total by at most $0.79\sqrt x$
-\witness[\testref{test\_castelnuovo\_golden\_values, test\_castelnuovo\_matches\_manuscript\_claim, test\_castelnuovo\_window\_maxima}]{N}.
+\witness[\testref{test\_castelnuovo\_golden\_values}, \testref{test\_castelnuovo\_matches\_manuscript\_claim}, \testref{test\_castelnuovo\_window\_maxima}]{N}.
 
 The analogue of the intersection form is the Weil quadratic form on a space of test functions $g_1,\dots,g_n$: the matrix $\bigl(\text{archimedean term}-\text{prime side}\bigr)$ of the products $g_j*g_k$.  Finite compressions of this form have recently carried an unconditional result: with a rank--trace inequality and Sylvester's law of inertia for the off-line pairs, more than two thirds of the zeros of $\zeta$ are simple and on the line, the result extends to primitive Dirichlet $L$-functions, and it is formally verified in Lean~4 \cite{alpogefurman26}.
 
@@ -1039,7 +1039,7 @@ as the translation by $\log p$, which on the zero side multiplies by $p^{i\gamma
 
 A quadruple placed at $\gamma=20$ with $\delta=0.1$ contributes the eigenvalues
 $-1.4\cdot10^{-4}$ and $+5.3\cdot10^{-4}$, a hyperbolic plane; the translation by $\log7$ scales
-its two members by $1.2148$ and $0.8232$, with product $1$ \witness[\testref{test\_mersenne\_bridge\_phi\_lambda\_log\_two, test\_mersenne\_bridge\_s\_bh\_is\_log\_two, test\_regulator\_form\_of\_bridge\_equals\_l\_one\_form}]{N}.  With
+its two members by $1.2148$ and $0.8232$, with product $1$ \witness[\testref{test\_mersenne\_bridge\_phi\_lambda\_log\_two}, \testref{test\_mersenne\_bridge\_s\_bh\_is\_log\_two}, \testref{test\_regulator\_form\_of\_bridge\_equals\_l\_one\_form}]{N}.  With
 eight test functions the total form stays positive: the negative direction is covered by
 the positive contribution of the zeros on the line, and resolving it needs a window of
 length of order $1/\delta$, the scale already met in \cref{ssec:field-positivity}.
@@ -1224,7 +1224,7 @@ can be stated exactly, and every piece of it is already in the corpus.
 The positions are given, and closely.  For $\zeta$, with the parameters of the operator of
 \cite{gonzalez25hp} and the zeros used only to measure: the mean error of $T^*(n)$ is about
 $4.9$ mean spacings; with the exact envelope, which uses no prime and no zero, it is $0.21$
-spacings ($n\le1000$; the median is $0.19$), a relative error from $3\cdot10^{-3}$ at low height to $5\cdot10^{-5}$ at $n=2000$ \witness[\testref{test\_corrected\_operator\_golden\_values, test\_corrected\_operator\_matches\_manuscript\_claim}]{N}.  What separates the structural positions from the
+spacings ($n\le1000$; the median is $0.19$), a relative error from $3\cdot10^{-3}$ at low height to $5\cdot10^{-5}$ at $n=2000$ \witness[\testref{test\_corrected\_operator\_golden\_values}, \testref{test\_corrected\_operator\_matches\_manuscript\_claim}]{N}.  What separates the structural positions from the
 zeros is a fraction of a spacing.
 
 \begin{proposition}[Membership of the primes and entry of the zeros, certified]\label{prop:membership-proved}
@@ -1607,14 +1607,14 @@ $\delta$ in $\log p$ --- what a law that knows how many primes of each kind fall
 but not the primes one by one, would give --- the median error of the corrected operator
 ($n=100$ to $3000$) is $0.194$ at $\delta=10^{-2}$, $0.170$ at $3\cdot10^{-3}$, $0.089$ at $10^{-3}$,
 $0.041$ at $3\cdot10^{-4}$ and $0.025$ at $10^{-4}$, against $0.20$ with no correction and
-$0.021$ prime by prime \witness[\testref{test\_law\_resolution\_golden\_values, test\_law\_resolution\_matches\_manuscript\_claim}]{N}.  Taken as a sum over the primes up to a fixed $X$, the
+$0.021$ prime by prime \witness[\testref{test\_law\_resolution\_golden\_values}, \testref{test\_law\_resolution\_matches\_manuscript\_claim}]{N}.  Taken as a sum over the primes up to a fixed $X$, the
 correction does not converge: for $n=100$ to $3000$ the mean error has a minimum at a finite $X$ and grows past it ---
 $0.069$ at $X=20$ and $0.23$ at $X=10^6$ for the plain sum, $0.037$ at $X\approx500$ and $0.12$ at $X=10^6$ with the
-weight $1-\log n/\log X$ on each prime power $n$ \witness[\testref{test\_x\_sweep\_plain\_sum\_error\_grows\_past\_the\_smallest\_cutoff, test\_x\_sweep\_fejer\_weight\_is\_minimal\_at\_the\_printed\_cutoff}]{N}.  The error falls between
+weight $1-\log n/\log X$ on each prime power $n$ \witness[\testref{test\_x\_sweep\_plain\_sum\_error\_grows\_past\_the\_smallest\_cutoff}, \testref{test\_x\_sweep\_fejer\_weight\_is\_minimal\_at\_the\_printed\_cutoff}]{N}.  The error falls between
 $\delta=10^{-3}$ and $3\cdot10^{-4}$, the scale $1/T$ of the heights measured ($T\approx240$ to
 $3700$): at
 height $T$ the law has to resolve a scale of order $1/T$.  Taking the primes one by one is not
-the law: it is the explicit formula, and as a construction it is circular; the classes are the part of the law that is not, and they are needed --- removing any one of the eight worsens the error \witness[\testref{test\_law\_resolution\_golden\_values, test\_law\_resolution\_matches\_manuscript\_claim}]{N}.
+the law: it is the explicit formula, and as a construction it is circular; the classes are the part of the law that is not, and they are needed --- removing any one of the eight worsens the error \witness[\testref{test\_law\_resolution\_golden\_values}, \testref{test\_law\_resolution\_matches\_manuscript\_claim}]{N}.
 What the law has to predict, and nothing else, is fixed by the local factors.
 
 \begin{proposition}[What the fluctuation takes from each prime]\label{prop:what-fluctuation-takes}
@@ -1828,9 +1828,9 @@ archimedean side in the variable $u$, so no interpolation enters \witness[\testr
 primes $p\in\{2,3,7,11,13\}$ and every $k$ with $k\log p+2a\le14.2$ --- $2208$ orbit values --- the
 bound holds everywhere, with $\max|t_k|/t_0$ between $0.929$ ($\zeta$) and $0.986$ ($\psi_5,\psi_5^3$), and
 every Toeplitz matrix is positive definite, with smallest eigenvalue at least $1.27\cdot10^{-4}\,t_0$
-\witness[\testref{test\_circle\_and\_detect\_golden\_values, test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.  On the circle of $p=3$ the Fej\'er density is positive in all eight
+\witness[\testref{test\_circle\_and\_detect\_golden\_values}, \testref{test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.  On the circle of $p=3$ the Fej\'er density is positive in all eight
 blocks, $\zeta$ included, with minima from $1.2\cdot10^{-4}$ ($\zeta$) to $0.032$ ($\chi_{20}$)
-\witness[\testref{test\_circle\_and\_detect\_golden\_values, test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.
+\witness[\testref{test\_circle\_and\_detect\_golden\_values}, \testref{test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.
 
 \emph{The certified orbit, and the families.}  In interval arithmetic with outward rounding,
 for $\chiv$ with width $a=0.01$ and $p=2$, $|t_k|\le0.1122\,t_0$ for $k\le25$ and the Toeplitz matrix is
@@ -1848,7 +1848,7 @@ $\Re\rho=\tfrac12+\delta$ would have made some Toeplitz matrix of the sweep inde
 $\delta\ge0.10$ at $\gamma=30$ and $\delta\ge0.38$ at $\gamma=100$; above $\gamma\approx200$ no admissible
 $\delta$ is detected, because $|\hat g_a(\gamma)|^2$ decays like $\gamma^{-4}$.  Longer orbits see
 further: with $k\log p\le120$ in place of $14.2$ the thresholds fall to $0.001$, $0.009$, $0.022$
-and $0.028$ at $\gamma=30$, $100$, $200$ and $300$ \witness[\testref{test\_circle\_and\_detect\_golden\_values, test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.  The sweep is therefore a verification of the line at low height, of the same kind
+and $0.028$ at $\gamma=30$, $100$, $200$ and $300$ \witness[\testref{test\_circle\_and\_detect\_golden\_values}, \testref{test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.  The sweep is therefore a verification of the line at low height, of the same kind
 as the classical ones, and not evidence for (W4) at every height.  That is intrinsic: (W4) for
 every $k$ and every width is as strong as the line, and no finite computation reaches it.  It has
 to come from structure, as Castelnuovo--Severi comes from the Hodge index in Weil's proof.
