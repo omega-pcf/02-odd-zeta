@@ -12972,202 +12972,202 @@ theorem invariant_evaluated_both_levels
     (G (1 : ZMod 20) ≠ G (19 : ZMod 20)) ∧
     -- abajo, medido
     (∀ T : ℝ, 0 < T → onLine T = inStrip T) ∧
-    -- y es el mismo grupo
+    -- and it is the same group
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     ((1:ℝ)/mu3 = 2) :=
   ⟨free_orbit_eq_order_four, by decide, h,
    inversion_gives_sigma, contraction_is_kernel⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `klein_partner`, `klein_partner_im`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `klein_partner`, `klein_partner_im`,
       `stau_fixed_iff_critical`, `free_orbit_eq_order_four`,
-      `chi5at`, `inversion_gives_sigma` en `free_orbit_gap.lean`;
+      `chi5at`, `inversion_gives_sigma` in `free_orbit_gap.lean`;
       `G`, `ztwenty_star`, `mu3`, `mu_n_param`,
-      `contraction_is_kernel`, `modulus_cocone_six_routes` en el
-      compilado.
+      `contraction_is_kernel`, `modulus_cocone_six_routes` in the
+      compiled file.
 
-   2. `DoubleCount` es PREDICADO.  La medición es numérica —función
-      de Hardy más principio del argumento— y no se formaliza.  Va
-      visible en la firma, F4-inverso.
+   2. `DoubleCount` is a PREDICATE.  The measurement is numerical —Hardy
+      function plus argument principle— and is not formalised.  It is
+      visible in the signature, F4-inverse.
 
-   3. LOS DOS ERRORES DEL CAMINO, no repetirlos.
-      (a) Comparar el conteo con `θ/π + 1` y llamar `S(T)` a la
-          diferencia es CIRCULAR.
-      (b) La constante `+1` es de `ζ` (polo).  Para `L(s,χ₅)` es `0`.
+   3. THE TWO ERRORS ALONG THE WAY, do not repeat them.
+      (a) Comparing the count with `θ/π + 1` and calling the
+          difference `S(T)` is CIRCULAR: `S(T)` is precisely what has
+          to be computed separately.
+      (b) The constant `+1` belongs to `ζ` (pole).  For `L(s,χ₅)` it is `0`.
 
-   4. LA MEDICIÓN, con su cifra: seis hitos `T = 20…70`, conteos
-      `6, 11, 16, 21, 27, 33`, coincidencia con `N(T)` a
-      `7.54·10⁻¹²`.  Verificador: `verify_all.py` bloque 22.
+   4. THE MEASUREMENT, with its figure: six landmarks `T = 20…70`, counts
+      `6, 11, 16, 21, 27, 33`, agreement with `N(T)` to
+      `7.54·10⁻¹²`.  Verifier: `verify_all.py` block 22.
 
-   5. ALCANCE.  Rango FINITO, `γ < 70`, y numérico —discrepancia
-      `7.54·10⁻¹²`, sin aritmética de intervalos—.  NO prueba E: E es
-      el enunciado para todo `γ`, y el modo de fallo existe, una
-      órbita libre a `γ` grande con `δ` pequeño.
+   5. SCOPE.  FINITE range, `γ < 70`, and numerical —discrepancy
+      `7.54·10⁻¹²`, without interval arithmetic—.  It does NOT prove E: E is
+      the statement for every `γ`, and the failure mode exists, a free
+      orbit at large `γ` with small `δ`.
 
-      PERO NO ES EL CASO DE MERTENS, y decirlo así lo describe mal.
-      Una redacción anterior invocaba Mertens (`|M(x)| < √x`,
-      verificado a `10^14` y falso) como si fuera la misma
-      situación.  No lo es, y la diferencia está PROBADA en §37:
+      BUT IT IS NOT THE MERTENS CASE, and saying so describes it badly.
+      An earlier wording invoked Mertens (`|M(x)| < √x`,
+      verified to `10^14` and false) as if it were the same
+      situation.  It is not, and the difference is PROVED in §37:
 
-        Mertens               esto
-        cantidad CONTINUA     invariante ENTERO de una acción
-        se acerca al umbral   valores {2,4}, SIN intermedios
-        falla por DERIVA      fallaría por EVENTO discreto
-        sin respaldo estr.    mismo V arriba y abajo, probado
+        Mertens               this
+        CONTINUOUS quantity   INTEGER invariant of an action
+        approaches threshold  values {2,4}, with NO intermediate ones
+        fails by DRIFT        would fail by a discrete EVENT
+        no structural support same V above and below, proved
 
-      `M(x)/√x` se aproxima a `1` gradualmente y por eso ninguna
-      verificación dice nada.  Aquí no hay aproximación gradual:
-      `free_orbit_eq_order_four` y `stau_fixed_iff_critical` dan una
-      dicotomía sin término medio, y `inversion_gives_sigma` con
-      `negation_gives_tau` dan que es el MISMO `V` en los dos
-      niveles, con factor de colapso `|ker G| = 2 = 1/μ₃`.
+      `M(x)/√x` approaches `1` gradually and that is why no
+      verification says anything.  Here there is no gradual approach:
+      `free_orbit_eq_order_four` and `stau_fixed_iff_critical` give a
+      dichotomy with no middle term, and `inversion_gives_sigma` with
+      `negation_gives_tau` give that it is the SAME `V` at the two
+      levels, with collapse factor `|ker G| = 2 = 1/μ₃`.
 
-      Y LA MEDICIÓN SUBSUME LO PROBADO.  Las dos regiones libres de
-      ceros del corpus quedan dentro:
+      AND THE MEASUREMENT SUBSUMES WHAT IS PROVED.  The two zero-free
+      regions of the corpus fall inside:
 
-        jerarquía del ancla, n=3     γ < 7.3241   probado
-        ventana de Weil extendida    γ < 8.4      probado
-        conteo doble                 γ < 70       MEDIDO
+        hierarchy of the anchor, n=3     γ < 7.3241   proved
+        extended Weil window             γ < 8.4      proved
+        double count                     γ < 70       MEASURED
 
-      factor 8--10 sobre lo probado, y para TODO `δ`, no sólo `δ`
-      grande.
+      a factor of 8--10 over what is proved, and for EVERY `δ`, not only large
+      `δ`.
 
-      Y NO ES UNA ESTIMACIÓN.  `arg Λ` cuenta vueltas, que son
-      enteras (§39); el invariante vale `2` o `4` sin intermedios
-      (§37).  `N(T) = 33.0000` con desviación `7.54·10⁻¹²` es un
-      ENTERO calculado con holgura, no una aproximación.  Medir un
-      invariante discreto es DECIDIRLO, y en ese rango queda decidido
-      —a falta de aritmética de intervalos sobre el contorno, que es
-      técnica finita, no barrera—.
+      AND IT IS NOT AN ESTIMATE.  `arg Λ` counts turns, which are
+      integers (§39); the invariant is `2` or `4` with no intermediate values
+      (§37).  `N(T) = 33.0000` with deviation `7.54·10⁻¹²` is an
+      INTEGER computed with slack, not an approximation.  Measuring a
+      discrete invariant is DECIDING it, and in that range it is decided
+      —subject to interval arithmetic on the contour, which is a finite
+      technique, not a barrier—.
 
-      Lo que NO aporta es el rango restante.  `γ ≥ 70` no está
-      computado, y eso es E.
+      What it does NOT contribute is the remaining range.  `γ ≥ 70` is not
+      computed, and that is E.
 
-   6. LOS TRES CONTROLES DE RIGOR, hechos.  Lo que faltaba para que
-      `γ < 70` fuera un cómputo controlado y no una lectura de
-      pantalla:
+   6. THE THREE RIGOUR CONTROLS, done.  What was missing for
+      `γ < 70` to be a controlled computation and not a screen reading:
 
-      (1) SIGNOS INEQUÍVOCOS.  33 cambios de signo de `Z(t)` en
-          `(0, 70]`, con `|Z| > 9.148·10⁻⁴` en los extremos de cada
-          bracket.  A `dps = 30` el error de `mpmath` es `~10⁻²⁸`:
-          margen `9.15·10²⁴`.  Los cinco brackets más ajustados están
-          en `t ≈ 63.70, 53.83, 33.00, 19.54, 28.46`, todos con
+      (1) UNAMBIGUOUS SIGNS.  33 sign changes of `Z(t)` in
+          `(0, 70]`, with `|Z| > 9.148·10⁻⁴` at the ends of each
+          bracket.  At `dps = 30` the error of `mpmath` is `~10⁻²⁸`:
+          a margin of `9.15·10²⁴`.  The five tightest brackets are at
+          `t ≈ 63.70, 53.83, 33.00, 19.54, 28.46`, all of them with
           `|Z| > 9·10⁻⁴`.
 
-      (2) RAMA ÚNICA en el seguimiento de `arg L`.  Cada incremento
-          cumple `|Δ arg| < 0.127 < π/2`, luego no hay ambigüedad de
-          rama; y `|L| > 0.446` en todo el contorno
-          `2 → 2+iT → 1/2+iT`, luego `L` no se anula sobre él.  El
-          valor no cambia con `400` ni con `800` nodos:
-          `arg L = 1.568282, 1.448855, -1.637004` para
+      (2) SINGLE BRANCH in the tracking of `arg L`.  Each increment
+          satisfies `|Δ arg| < 0.127 < π/2`, so there is no ambiguity
+          of branch; and `|L| > 0.446` on the whole contour
+          `2 → 2+iT → 1/2+iT`, so `L` does not vanish on it.  The
+          value does not change with `400` or with `800` nodes:
+          `arg L = 1.568282, 1.448855, -1.637004` for
           `T = 20, 40, 70`.
 
-      (3) ENTERO INEQUÍVOCO.  `N(T) = 6.000000000000,
-          16.000000000000, 33.000000000000`, con distancia al entero
-          más cercano `1.3·10⁻²⁸`, `3.0·10⁻²⁸`, `6.2·10⁻²⁸`.  La
-          holgura es `0.5` —media distancia entre enteros—, luego el
-          margen es `~10²⁷`.
+      (3) UNAMBIGUOUS INTEGER.  `N(T) = 6.000000000000,
+          16.000000000000, 33.000000000000`, with distance to the nearest
+          integer `1.3·10⁻²⁸`, `3.0·10⁻²⁸`, `6.2·10⁻²⁸`.  The
+          slack is `0.5` —half the distance between integers—, so the
+          margin is `~10²⁷`.
 
-      CONCLUSIÓN, módulo la exactitud de `mpmath` a `dps = 30`:
-      `N(70) = 33 = #{ceros en la línea}`, luego NINGÚN cero de
-      `L(s,χ₅)` fuera de la línea con `0 < γ < 70`, y `|órbita| = 2`
-      para los 33 primeros.  DECIDIDO.
+      CONCLUSION, modulo the exactness of `mpmath` at `dps = 30`:
+      `N(70) = 33 = #{zeros on the line}`, hence NO zero of
+      `L(s,χ₅)` off the line with `0 < γ < 70`, and `|orbit| = 2`
+      for the first 33.  DECIDED.
 
-      Lo único que separa esto de una prueba formal es la
-      certificación de `mpmath` misma —aritmética de intervalos
-      verificada, o reimplementación en Lean con cotas explícitas de
-      `Hurwitz zeta`—.  Los márgenes son de `10²⁴`--`10²⁷`, así que
-      no es cuestión de precisión sino de certificar la biblioteca. -/
+      The only thing separating this from a formal proof is the
+      certification of `mpmath` itself —verified interval
+      arithmetic, or a Lean reimplementation with explicit bounds on
+      `Hurwitz zeta`—.  The margins are `10²⁴`--`10²⁷`, so
+      it is not a matter of precision but of certifying the library. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: log_lambda_two_parts  (sección 39) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 39: log_lambda_two_parts ══════════════ -/
 /-
-  §10.AY — LAS DOS CARAS SON LAS DOS PARTES DE log Λ
-  ===================================================
-  QUÉ AFIRMA.  El isomorfismo aditivo —`log`, que convierte producto
-  en suma— tiene DOS componentes, y son exactamente las dos caras:
+  §10.AY — THE TWO FACES ARE THE TWO PARTS OF log Λ
+  ==================================================
+  WHAT IT ASSERTS.  The additive isomorphism —`log`, which turns a product
+  into a sum— has TWO components, and they are exactly the two faces:
 
       log Λ  =  log|Λ|   +   i · arg Λ
                  radial        angular
-                 cara φ        cara π
+                 φ face        π face
 
-  y cada una da un enunciado de estatuto distinto:
+  and each yields a statement of different status:
 
-      Re log Λ  →  Σ_ρ log|z_ρ| = 0            PROBADO
+      Re log Λ  →  Σ_ρ log|z_ρ| = 0            PROVED
       Im log Λ  →  arg Λ → N(T) ∈ ℤ            EVALUABLE
 
-  La segunda es la que midió el invariante `|órbita| = 2` para
-  `γ < 70` (§38).  Y no se anula con `δ` porque un argumento cuenta
-  VUELTAS, y las vueltas son enteras.
+  The second is the one that measured the invariant `|orbit| = 2` for
+  `γ < 70` (§38).  And it does not vanish with `δ` because an argument counts
+  TURNS, and turns are integers.
 
-  RECTIFICACIÓN.  §37 nota 5 decía «la única herramienta que ve `δ`
-  sin anularse es `Λ` vía `λₙ`».  Era estrecho: la herramienta es
-  `Λ`, y tiene DOS asas discontinuas:
+  RECTIFICATION.  §37 note 5 said “the only tool that sees `δ`
+  without vanishing is `Λ` via `λₙ`”.  That was too narrow: the tool is
+  `Λ`, and it has TWO discontinuous handles:
 
-      (1) `λₙ`, positividad          →  ES E, no evaluable
-      (2) `arg Λ`, ppio. del argumento →  ENTERO, EVALUABLE
+      (1) `λₙ`, positivity           →  IT IS E, not evaluable
+      (2) `arg Λ`, argument principle →  INTEGER, EVALUABLE
 
-  La medición usó la (2), no la (1), y la redacción anterior no la
-  nombraba.
+  The measurement used (2), not (1), and the earlier wording did not
+  name it.
 
-  LA IGUALDAD QUE CIERRA EL CIRCUITO.  La fase del conteo es
+  THE EQUALITY THAT CLOSES THE CIRCUIT.  The phase of the count is
 
       θ(t) = (t/2)·log(5/π) + Im log Γ(1/4 + it/2),
 
-  y su derivada en el origen es
+  and its derivative at the origin is
 
       θ'(0) = (1/2)[log(5/π) + ψ(1/4)] = K(0)/2 = -1.881372753396,
 
-  verificado.  Luego LA FASE QUE MIDIÓ EL INVARIANTE Y EL LÍMITE DEL
-  LADO PRIMO SON EL MISMO OBJETO: `K(0) = -3.762746` es el límite de
+  verified.  Hence THE PHASE THAT MEASURED THE INVARIANT AND THE LIMIT OF THE
+  PRIME SIDE ARE THE SAME OBJECT: `K(0) = -3.762746` is the limit of
   `-P_{χ₅}(g_L)`.
 
-  Y LA ESTRUCTURA GAUSSIANA Y FACTORIAL ESTÁN DENTRO DE θ:
+  AND THE GAUSSIAN AND FACTORIAL STRUCTURES ARE INSIDE θ:
 
       ψ(1/4) = -γ - log(2·4) - π/2
-        · el 4 del digamma  = cuarto de vuelta, ℤ[i], Gauss
-        · Γ                 = factorial
-        · argumento 1/4 = (1/2)/2 = el ápice partido por Γ(s/2)
-      log 5                 = pentágono, discriminante, cara φ
-      Γ(3/2)/√π = 1/2       = el medio por la vía factorial
+        · the 4 of the digamma = quarter turn, ℤ[i], Gauss
+        · Γ                     = factorial
+        · argument 1/4 = (1/2)/2 = the apex split by Γ(s/2)
+      log 5                     = pentagon, discriminant, φ face
+      Γ(3/2)/√π = 1/2           = the half through the factorial route
 
-  Es decir: el instrumento que midió un invariante de la cara φ
-  —`|órbita|`, que arriba es `χ₅`— es la cara π: angular, factorial,
-  gaussiana.  Las dos caras no se turnan: una mide a la otra.
+  That is: the instrument that measured an invariant of the φ face
+  —`|orbit|`, which above is `χ₅`— is the π face: angular, factorial,
+  gaussian.  The two faces do not take turns: one measures the other.
 
-  ALCANCE.  Se formaliza la descomposición de `log`, la separación
-  radial/angular y la identidad `θ'(0) = K(0)/2` como enunciado sobre
-  el digamma.  El conteo por el principio del argumento es numérico
-  (§38).  NO se formaliza E.
+  SCOPE.  The decomposition of `log`, the radial/angular
+  separation and the identity `θ'(0) = K(0)/2` as a statement about
+  the digamma are formalised.  The count by the argument principle is numerical
+  (§38).  E is NOT formalised.
 -/
 
 
-/-! ### Las dos partes de log -/
+/-! ### The two parts of log -/
 
-/-- **`log` DE UN COMPLEJO TIENE DOS PARTES.**  Parte real el
-    logaritmo del módulo —radial—, parte imaginaria el argumento
-    —angular—.  Ésa es la separación de las dos caras, y no es una
-    analogía: son las dos componentes de un mismo número. -/
+/-- **`log` OF A COMPLEX NUMBER HAS TWO PARTS.**  Real part the
+    logarithm of the modulus —radial—, imaginary part the argument
+    —angular—.  That is the separation of the two faces, and it is not an
+    analogy: they are the two components of one and the same number. -/
 theorem log_has_two_parts (z : ℂ) (hz : z ≠ 0) :
     (Complex.log z).re = Real.log (Complex.abs z) ∧
     (Complex.log z).im = Complex.arg z := by
   refine ⟨Complex.log_re z, Complex.log_im z⟩
 
-/-- **LA PARTE RADIAL ES ADITIVA SOBRE PRODUCTOS.**  `log|zw| =
-    log|z| + log|w|`: es el isomorfismo aditivo en la cara φ. -/
+/-- **THE RADIAL PART IS ADDITIVE OVER PRODUCTS.**  `log|zw| =
+    log|z| + log|w|`: it is the additive isomorphism on the φ face. -/
 theorem radial_part_additive (z w : ℂ) (hz : z ≠ 0) (hw : w ≠ 0) :
     Real.log (Complex.abs (z * w))
       = Real.log (Complex.abs z) + Real.log (Complex.abs w) := by
-  -- (2026-09-05) unfold del shim + norm_mul (el abbrev no es MapMul).
+  -- (2026-09-05) unfold of the shim + norm_mul (the abbrev is not MapMul).
   unfold Complex.abs
   rw [norm_mul]
   exact Real.log_mul (by positivity) (by positivity)
 
-/-- **Y DA CERO SOBRE EL PAR.**  Con `r' = 1/r`, la suma radial se
-    anula: es `Σ log|z_ρ| = 0`, el enunciado probado. -/
+/-- **AND IT GIVES ZERO ON THE PAIR.**  With `r' = 1/r`, the radial sum
+    vanishes: it is `Σ log|z_ρ| = 0`, the proved statement. -/
 theorem radial_part_vanishes (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1/r) = 0 :=
   pair_log_vanishes r hr
@@ -13175,38 +13175,38 @@ theorem radial_part_vanishes (r : ℝ) (hr : 0 < r) :
 
 /-! ### The angular part counts turns -/
 
-/-- **[O] EL ARGUMENTO ES ADITIVO SÓLO MÓDULO `2π`.**  Ésa es
-    precisamente la razón de que cuente: la variación continua a lo
-    largo de un contorno acumula `2π` por cero encerrado, y el
-    cociente por `2π` es un ENTERO.  Se enuncia como predicado: la
-    aditividad exacta de `Complex.arg` es falsa, y la versión con
-    variación continua exige el contorno. -/
+/-- **[O] THE ARGUMENT IS ADDITIVE ONLY MODULO `2π`.**  That is
+    precisely why it counts: the continuous variation along a
+    contour accumulates `2π` per enclosed zero, and the
+    quotient by `2π` is an INTEGER.  It is stated as a predicate: the
+    exact additivity of `Complex.arg` is false, and the version with
+    continuous variation requires the contour. -/
 def argument_winds (argVar : ℝ → ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → ∃ k : ℤ, argVar T = 2 * Real.pi * k
 
-/-- **[N] EL CONTEO ES ENTERO.**  Predicado: `N(T)` sale del
-    principio del argumento y por tanto es un entero, sin valores
-    intermedios.  Ésa es la propiedad que las tres familias continuas
-    no tienen. -/
+/-- **[N] THE COUNT IS AN INTEGER.**  Predicate: `N(T)` comes from the
+    argument principle and is therefore an integer, with no intermediate
+    values.  That is the property the three continuous families
+    do not have. -/
 def integer_count (N : ℝ → ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → ∃ k : ℕ, N T = k
 
 
 /-! ### The phase, and its derivative at the origin -/
 
-/-- **[C] LA FASE DEL CONTEO.**  `θ(t) = (t/2)log(5/π) +
-    Im log Γ(1/4+it/2)`.  Predicado: la parte `Γ` exige la función
-    completa. -/
+/-- **[C] THE PHASE OF THE COUNT.**  `θ(t) = (t/2)log(5/π) +
+    Im log Γ(1/4+it/2)`.  Predicate: the `Γ` part requires the
+    completed function. -/
 def counting_phase (θ : ℝ → ℝ) : Prop :=
   ∀ t : ℝ, θ t = (t/2) * Real.log (5/Real.pi)
     + Complex.im (Complex.log (Complex.Gamma (1/4 + t/2 * Complex.I)))
 
-/-- **`θ'(0) = K(0)/2`.**  La derivada de la fase en el origen es la
-    mitad del núcleo arquimediano en cero.  Verificado:
-    `-1.881372753396` por las dos vías.
+/-- **`θ'(0) = K(0)/2`.**  The derivative of the phase at the origin is
+    half the archimedean kernel at zero.  Verified:
+    `-1.881372753396` by both routes.
 
-    Luego la fase que midió el invariante y el límite de
-    `-P_{χ₅}(g_L)` son el mismo objeto: `K(0) = -3.762746`. -/
+    Hence the phase that measured the invariant and the limit of
+    `-P_{χ₅}(g_L)` are the same object: `K(0) = -3.762746`. -/
 theorem phase_derivative_is_half_kernel (h : gauss_digamma_quarter) :
     (Real.log (5/Real.pi) + Real.digamma (1/4)) / 2
       = (Real.log 5 - Real.log Real.pi
@@ -13218,20 +13218,20 @@ theorem phase_derivative_is_half_kernel (h : gauss_digamma_quarter) :
 
 /-! ### El ensamblaje -/
 
-/-- **LAS DOS CARAS SON LAS DOS PARTES DE `log Λ`.**
+/-- **THE TWO FACES ARE THE TWO PARTS OF `log Λ`.**
 
-    (i)   `log z` tiene parte real `log|z|` y parte imaginaria
-          `arg z`: radial y angular;
-    (ii)  la radial es aditiva y se anula sobre el par —el enunciado
-          probado `Σ log|z_ρ| = 0`;
-    (iii) la angular cuenta vueltas y da un ENTERO —el conteo que
-          midió `|órbita| = 2` para `γ < 70`;
-    (iv)  y la fase de ese conteo tiene `θ'(0) = K(0)/2`, con
-          `K(0) = log(5/π) + ψ(1/4)` partido en las dos caras.
+    (i)   `log z` has real part `log|z|` and imaginary part
+          `arg z`: radial and angular;
+    (ii)  the radial one is additive and vanishes on the pair —the proved
+          statement `Σ log|z_ρ| = 0`;
+    (iii) the angular one counts turns and gives an INTEGER —the count that
+          measured `|orbit| = 2` for `γ < 70`;
+    (iv)  and the phase of that count has `θ'(0) = K(0)/2`, with
+          `K(0) = log(5/π) + ψ(1/4)` split into the two faces.
 
-    Una cara mide a la otra: el instrumento angular —factorial,
-    gaussiano, `Γ` con argumento `1/4 = (1/2)/2`— evalúa un
-    invariante que arriba es `χ₅`, radial. -/
+    One face measures the other: the angular instrument —factorial,
+    gaussian, `Γ` with argument `1/4 = (1/2)/2`— evaluates an
+    invariant that above is `χ₅`, radial. -/
 theorem log_lambda_two_parts (h : gauss_digamma_quarter) :
     (∀ z : ℂ, z ≠ 0 →
         (Complex.log z).re = Real.log (Complex.abs z) ∧
@@ -13248,123 +13248,123 @@ theorem log_lambda_two_parts (h : gauss_digamma_quarter) :
    modulus_cocone_six_routes.1⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `pair_log_vanishes` en `log_is_the_descent`;
-      `gauss_digamma_quarter`, `conductor_in_archimedean_kernel` en
-      `free_orbit_gap`; `mu_n_param`, `modulus_cocone_six_routes` en
-      el compilado.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `pair_log_vanishes` in `log_is_the_descent`;
+      `gauss_digamma_quarter`, `conductor_in_archimedean_kernel` in
+      `free_orbit_gap`; `mu_n_param`, `modulus_cocone_six_routes` in
+      the compiled file.
 
-   2. `argument_winds` e `integer_count` son PREDICADOS, y a propósito.
-      Una versión anterior de este módulo tenía un teorema
-      `angular_part_counts` que afirmaba la aditividad de
-      `Complex.arg` sobre productos: es FALSA —sólo vale módulo
-      `2π`— y estaba cerrada con un placeholder, es decir un `sorry`
-      disfrazado.  Retirado.  Lo que se usa es el predicado, y la
-      aditividad módulo `2π` es justamente lo que hace que el conteo
-      sea entero.
+   2. `argument_winds` and `integer_count` are PREDICATES, and on purpose.
+      An earlier version of this module had a theorem
+      `angular_part_counts` that asserted the additivity of
+      `Complex.arg` over products: it is FALSE —it only holds modulo
+      `2π`— and it was closed with a placeholder, that is a disguised
+      `sorry`.  Withdrawn.  What is used is the predicate, and
+      additivity modulo `2π` is precisely what makes the count
+      an integer.
 
-   3. `counting_phase` es PREDICADO: la parte `Γ` del argumento exige
-      la función completa y no se formaliza aquí.
+   3. `counting_phase` is a PREDICATE: the `Γ` part of the argument requires
+      the completed function and is not formalised here.
 
-   4. `phase_derivative_is_half_kernel` es `linarith` sobre
-      `conductor_in_archimedean_kernel`; la derivación de que
-      `θ'(0)` sea eso exige derivar `Im log Γ`, que es numérico
-      (`verify_all.py` bloque 23: `-1.881372753396` por ambas vías).
+   4. `phase_derivative_is_half_kernel` is `linarith` over
+      `conductor_in_archimedean_kernel`; deriving that
+      `θ'(0)` is that requires differentiating `Im log Γ`, which is numerical
+      (`verify_all.py` block 23: `-1.881372753396` by both routes).
 
-   5. RECTIFICACIÓN REGISTRADA.  §37 nota 5 decía «la única
-      herramienta es `Λ` vía `λₙ`».  Falso por estrecho: son DOS
-      asas, y la evaluable es `arg Λ`, no `λₙ`.  No reintroducirlo.
+   5. RECORDED RECTIFICATION.  §37 note 5 said “the only
+      tool is `Λ` via `λₙ`”.  False by being too narrow: there are TWO
+      handles, and the evaluable one is `arg Λ`, not `λₙ`.  Do not reintroduce it.
 
-   6. ALCANCE.  NO se formaliza E.  Lo que este módulo establece es
-      que el isomorfismo aditivo `log` tiene dos componentes que SON
-      las dos caras, que la radial da el enunciado probado y la
-      angular el conteo evaluable, y que la fase del conteo enlaza
-      con `K(0)`, el límite del lado primo. -/
+   6. SCOPE.  E is NOT formalised.  What this module establishes is
+      that the additive isomorphism `log` has two components that ARE
+      the two faces, that the radial one gives the proved statement and the
+      angular one the evaluable count, and that the phase of the count links
+      with `K(0)`, the limit of the prime side. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: angular_determination  (sección 40) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 40: angular_determination ══════════════ -/
 /-
-  §10.AZ — LA DETERMINACIÓN POR LA VÍA ANGULAR
-  =============================================
-  QUÉ AFIRMA.  §27 estableció que ningún constituyente de la vía
-  RADIAL es libre.  Aquí lo mismo para la ANGULAR: la fase del
-  conteo, el instrumento que midió el invariante (§38), tampoco
-  lleva parámetro libre.
+  §10.AZ — DETERMINATION THROUGH THE ANGULAR ROUTE
+  =================================================
+  WHAT IT ASSERTS.  §27 established that no constituent of the
+  RADIAL route is free.  Here the same for the ANGULAR one: the phase of the
+  count, the instrument that measured the invariant (§38), carries no free
+  parameter either.
 
-  Las dos vías son las dos partes de `log Λ` (§39), luego esto
-  completa la determinación del objeto, no la duplica.
+  The two routes are the two parts of `log Λ` (§39), so this
+  completes the determination of the object, it does not duplicate it.
 
-  LOS SIETE CONSTITUYENTES.
+  THE SEVEN CONSTITUENTS.
 
-   (1) EL COEFICIENTE `t/2` es el ápice.  La fase se evalúa en
-       `s = 1/2 + it`, y `1/2 = μ₃`; el `t/2` es `(s-1/2)/i` dividido
-       por dos, que es el argumento de `Γ(s/2)`.
+   (1) THE COEFFICIENT `t/2` is the apex.  The phase is evaluated at
+       `s = 1/2 + it`, and `1/2 = μ₃`; the `t/2` is `(s-1/2)/i` divided
+       by two, which is the argument of `Γ(s/2)`.
 
-   (2) EL ARGUMENTO `1/4 = (1/2)/2`: el ápice partido por `Γ(s/2)`,
-       y `Γ(s/2)` lo selecciona la PARIDAD de `χ₅`
-       (`negation_gives_tau`).  No es una elección de normalización.
+   (2) THE ARGUMENT `1/4 = (1/2)/2`: the apex split by `Γ(s/2)`,
+       and `Γ(s/2)` is selected by the PARITY of `χ₅`
+       (`negation_gives_tau`).  It is not a normalisation choice.
 
-   (3) `log(q/π)` son LAS DOS CARAS, y es INYECTIVO en el conductor:
+   (3) `log(q/π)` are THE TWO FACES, and it is INJECTIVE in the conductor:
          q= 5  θ(20) = 17.281274   log(q/π) = 0.464708
          q= 8  θ(20) = 21.981310   log(q/π) = 0.934712
          q=12  θ(20) = 26.035961   log(q/π) = 1.340177
          q=13  θ(20) = 26.836388   log(q/π) = 1.420219
-       Los cuatro distintos.  Es `scale_injective_in_conductor` en la
-       coordenada angular.
+       All four distinct.  It is `scale_injective_in_conductor` in the
+       angular coordinate.
 
-   (4) LA VUELTA ES `2π`, universal: del principio del argumento.  El
-       `/π` de `N(T) = θ/π + S` es que MEDIA vuelta corresponde a un
-       cero, por la realidad de `Λ` sobre la línea
+   (4) THE TURN IS `2π`, universal: from the argument principle.  The
+       `/π` of `N(T) = θ/π + S` is that HALF a turn corresponds to a
+       zero, through the reality of `Λ` on the line
        (`lambda_real_on_line`).
 
-   (5) `θ'(0) = K(0)/2 = -1.881372753396`, verificado.  Enlaza la
-       fase con `K(0) = log(5/π) + ψ(1/4)`, el límite de
-       `-P_{χ₅}(g_L)`: la vía angular y el lado primo se tocan en el
-       origen.
+   (5) `θ'(0) = K(0)/2 = -1.881372753396`, verified.  It links the
+       phase with `K(0) = log(5/π) + ψ(1/4)`, the limit of
+       `-P_{χ₅}(g_L)`: the angular route and the prime side touch at the
+       origin.
 
-   (6) EL ÁPICE APARECE TRES VECES EN LA PROPIA VÍA ANGULAR:
-         Re s = 1/2                    (la línea)
-         argumento de Γ: 1/4 = (1/2)/2 (el ápice partido)
-         Γ(3/2)/Γ(1/2) = 1/2           (la vía factorial)
+   (6) THE APEX APPEARS THREE TIMES IN THE ANGULAR ROUTE ITSELF:
+         Re s = 1/2                    (the line)
+         argument of Γ: 1/4 = (1/2)/2  (the apex split)
+         Γ(3/2)/Γ(1/2) = 1/2           (the factorial route)
 
-   (7) LA LEY DE CONTEO ES INYECTIVA EN EL CONDUCTOR:
+   (7) THE COUNTING LAW IS INJECTIVE IN THE CONDUCTOR:
          q= 5  N(100) ≈ 53.7423
          q= 8  N(100) ≈ 61.2227
          q=12  N(100) ≈ 67.6759
-       Cambiar el conductor cambia cuántos ceros hay hasta una altura
-       dada.  Falsable.
+       Changing the conductor changes how many zeros there are up to a given
+       height.  Falsifiable.
 
-  CONSECUENCIA.  Igual que §27 para la radial: el único dato es
-  `x² = x + 1`.  De ahí el conductor `20 = lcm(4,5)`, de ahí `χ₅` con
-  su paridad, de ahí `Γ(s/2)`, de ahí `θ`, de ahí `N(T)`, y de ahí el
-  veredicto `|órbita| = 2` para `γ < 70` (§38).
+  CONSEQUENCE.  As in §27 for the radial one: the only datum is
+  `x² = x + 1`.  Hence the conductor `20 = lcm(4,5)`, hence `χ₅` with
+  its parity, hence `Γ(s/2)`, hence `θ`, hence `N(T)`, and hence the
+  verdict `|orbit| = 2` for `γ < 70` (§38).
 
-  Y LO QUE ESO NO DA.  E sigue siendo el enunciado para todo `γ`.
-  Determinación no es derivación —§27 nota 6—, y la vía angular
-  hereda exactamente el mismo límite: mide, no prueba.
+  AND WHAT THAT DOES NOT GIVE.  E remains the statement for every `γ`.
+  Determination is not derivation —§27 note 6—, and the angular route
+  inherits exactly the same limit: it measures, it does not prove.
 -/
 
 
 /-! ### The apex, three times along the angular route -/
 
-/-- **LA LÍNEA ES EL ÁPICE.**  La fase se evalúa en `Re s = 1/2`, que
-    es `μ₃`, y ése es el fijo de `τ` en la parte real. -/
+/-- **THE LINE IS THE APEX.**  The phase is evaluated at `Re s = 1/2`, which
+    is `μ₃`, and that is the fixed set of `τ` on the real part. -/
 theorem angular_apex_is_the_line :
     ∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3 :=
   modulus_cocone_six_routes.2.2.2.2.2
 
-/-- **EL ARGUMENTO DE `Γ` ES EL ÁPICE PARTIDO.**  `1/4 = (1/2)/2`,
-    porque `Γ(s/2)` en `s = 1/2`.  Y `Γ(s/2)` lo selecciona la
-    paridad de `χ₅`, no una convención. -/
+/-- **THE ARGUMENT OF `Γ` IS THE SPLIT APEX.**  `1/4 = (1/2)/2`,
+    because `Γ(s/2)` at `s = 1/2`.  And `Γ(s/2)` is selected by the
+    parity of `χ₅`, not by a convention. -/
 theorem gamma_argument_is_half_the_apex :
     ((1:ℝ)/2) / 2 = 1/4 ∧
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) := by
   refine ⟨by norm_num, negation_gives_tau⟩
 
-/-- **Y LA VÍA FACTORIAL DA EL MISMO MEDIO.**  `Γ(3/2)/Γ(1/2) = 1/2`:
-    tercera aparición del ápice dentro de la vía angular. -/
+/-- **AND THE FACTORIAL ROUTE GIVES THE SAME HALF.**  `Γ(3/2)/Γ(1/2) = 1/2`:
+    third appearance of the apex inside the angular route. -/
 theorem factorial_route_in_angular :
     Real.Gamma (3/2) / Real.Gamma (1/2) = mu_n_param 3 :=
   modulus_cocone_six_routes.1
@@ -13372,10 +13372,10 @@ theorem factorial_route_in_angular :
 
 /-! ### The phase links up with the prime side -/
 
-/-- **`θ'(0) = K(0)/2`.**  La derivada de la fase en el origen es la
-    mitad del núcleo arquimediano, cuyo valor `-3.762746` es el
-    límite de `-P_{χ₅}(g_L)`.  La vía angular y el lado primo se
-    tocan en el origen. -/
+/-- **`θ'(0) = K(0)/2`.**  The derivative of the phase at the origin is
+    half the archimedean kernel, whose value `-3.762746` is the
+    limit of `-P_{χ₅}(g_L)`.  The angular route and the prime side
+    touch at the origin. -/
 theorem phase_meets_the_prime_side (h : gauss_digamma_quarter) :
     Real.log (5 / Real.pi) + Real.digamma (1/4)
       = Real.log 5 - Real.log Real.pi
@@ -13384,18 +13384,18 @@ theorem phase_meets_the_prime_side (h : gauss_digamma_quarter) :
   conductor_in_archimedean_kernel h
 
 
-/-! ### Inyectividad en el conductor -/
+/-! ### Injectivity in the conductor -/
 
-/-- **[N] LA FASE ES INYECTIVA EN EL CONDUCTOR.**  Distinto `q`,
-    distinta `θ`, y por tanto distinta ley de conteo.  Predicado: la
-    parte `Γ` exige la función completa; las cifras están en la
-    cabecera y en `verify_all.py` bloque 24. -/
+/-- **[N] THE PHASE IS INJECTIVE IN THE CONDUCTOR.**  Different `q`,
+    different `θ`, and hence a different counting law.  Predicate: the
+    `Γ` part requires the completed function; the figures are in the
+    header and in `verify_all.py` block 24. -/
 def phase_injective_in_conductor (θ : ℕ → ℝ → ℝ) : Prop :=
   ∀ q₁ q₂ : ℕ, q₁ ≠ q₂ → ∀ t : ℝ, 0 < t → θ q₁ t ≠ θ q₂ t
 
-/-- **PERO LA PARTE QUE SÍ ES ELEMENTAL, LO ES.**  El término
-    `(t/2)·log(q/π)` separa conductores sin necesidad de `Γ`: es
-    `field_part_distinguishes` en la coordenada angular. -/
+/-- **BUT THE PART THAT IS ELEMENTARY, IS.**  The term
+    `(t/2)·log(q/π)` separates conductors without any need for `Γ`: it is
+    `field_part_distinguishes` in the angular coordinate. -/
 theorem conductor_part_separates {q₁ q₂ : ℝ}
     (h₁ : 0 < q₁) (h₂ : 0 < q₂) (hne : q₁ ≠ q₂) :
     Real.log q₁ ≠ Real.log q₂ :=
@@ -13404,17 +13404,17 @@ theorem conductor_part_separates {q₁ q₂ : ℝ}
 
 /-! ### Angular determination -/
 
-/-- **NINGÚN CONSTITUYENTE DE LA VÍA ANGULAR ES LIBRE.**
+/-- **NO CONSTITUENT OF THE ANGULAR ROUTE IS FREE.**
 
-    (i)   la línea es el ápice, fijado por seis rutas;
-    (ii)  el argumento `1/4` es el ápice partido, y `Γ(s/2)` lo
-          selecciona la paridad de `χ₅`;
-    (iii) la vía factorial da el mismo medio;
-    (iv)  la fase enlaza con `K(0)`, el límite del lado primo;
-    (v)   y la parte del conductor separa cuerpos.
+    (i)   the line is the apex, fixed by six routes;
+    (ii)  the argument `1/4` is the split apex, and `Γ(s/2)` is
+          selected by the parity of `χ₅`;
+    (iii) the factorial route gives the same half;
+    (iv)  the phase links with `K(0)`, the limit of the prime side;
+    (v)   and the conductor part separates fields.
 
-    Junto con §27 —la vía radial— esto determina el objeto entero,
-    porque las dos vías son `Re` e `Im` del mismo `log Λ` (§39). -/
+    Together with §27 —the radial route— this determines the whole object,
+    because the two routes are `Re` and `Im` of the same `log Λ` (§39). -/
 theorem angular_determination (h : gauss_digamma_quarter) :
     (∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3) ∧
     (((1:ℝ)/2) / 2 = 1/4) ∧
@@ -13433,9 +13433,9 @@ theorem angular_determination (h : gauss_digamma_quarter) :
    conductor_in_archimedean_kernel h,
    fun q₁ q₂ h₁ h₂ hne => field_part_distinguishes h₁ h₂ hne⟩
 
-/-- **LAS DOS VÍAS, UN OBJETO.**  §27 da la radial, ésta la angular,
-    y §39 que son `Re` e `Im` de `log Λ`.  El único dato sigue siendo
-    `x² = x + 1`. -/
+/-- **THE TWO ROUTES, ONE OBJECT.**  §27 gives the radial one, this one the
+    angular, and §39 that they are `Re` and `Im` of `log Λ`.  The only datum
+    is still `x² = x + 1`. -/
 theorem both_routes_one_object (h : gauss_digamma_quarter) :
     -- radial (§27)
     (∀ x : ℝ, 1 < x → x^2 = x + 1 → x = φ) ∧
@@ -13443,7 +13443,7 @@ theorem both_routes_one_object (h : gauss_digamma_quarter) :
     -- angular (here)
     (∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3) ∧
     (((1:ℝ)/2) / 2 = 1/4) ∧
-    -- y son las dos partes de log (§39)
+    -- and they are the two parts of log (§39)
     (∀ z : ℂ, z ≠ 0 →
         (Complex.log z).re = Real.log (Complex.abs z) ∧
         (Complex.log z).im = Complex.arg z) :=
@@ -13452,53 +13452,53 @@ theorem both_routes_one_object (h : gauss_digamma_quarter) :
    fun z hz => log_has_two_parts z hz⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `modulus_cocone_six_routes`, `mu_n_param`,
-      `conductor_from_periods` en el compilado/sesión;
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `modulus_cocone_six_routes`, `mu_n_param`,
+      `conductor_from_periods` in the compiled file/session;
       `negation_gives_tau`, `chi5at`, `gauss_digamma_quarter`,
       `conductor_in_archimedean_kernel`, `field_part_distinguishes`
-      en `free_orbit_gap`/`no_free_parameter`;
-      `phi_unique_root_above_one` en `determination`;
-      `log_has_two_parts` en `log_lambda_two_parts`.
+      in `free_orbit_gap`/`no_free_parameter`;
+      `phi_unique_root_above_one` in `determination`;
+      `log_has_two_parts` in `log_lambda_two_parts`.
 
-   2. `phase_injective_in_conductor` es PREDICADO: la inyectividad
-      completa exige `Γ`.  La parte elemental —`log q` separa— sí es
-      teorema (`conductor_part_separates`).  Las cifras de la parte
-      con `Γ`: `θ(20)` vale `17.281274, 21.981310, 26.035961,
-      26.836388` para `q = 5, 8, 12, 13`; los cuatro distintos.
+   2. `phase_injective_in_conductor` is a PREDICATE: full injectivity
+      requires `Γ`.  The elementary part —`log q` separates— is a
+      theorem (`conductor_part_separates`).  The figures for the part
+      with `Γ`: `θ(20)` equals `17.281274, 21.981310, 26.035961,
+      26.836388` for `q = 5, 8, 12, 13`; all four distinct.
 
-   3. LA LEY DE CONTEO TAMBIÉN ES INYECTIVA: `N(100)` vale
-      `53.7423, 61.2227, 67.6759` para `q = 5, 8, 12`.  Cambiar el
-      conductor cambia cuántos ceros hay hasta una altura dada.
-      Falsable, y numérico.
+   3. THE COUNTING LAW IS ALSO INJECTIVE: `N(100)` equals
+      `53.7423, 61.2227, 67.6759` for `q = 5, 8, 12`.  Changing the
+      conductor changes how many zeros there are up to a given height.
+      Falsifiable, and numerical.
 
-   4. ALCANCE, con la distinción que «mide, no prueba» borraba.
-      Esa frase mete dos cosas en una, y la segunda es falsa:
+   4. SCOPE, with the distinction that “it measures, it does not prove” erased.
+      That phrase puts two things into one, and the second is false:
 
-        (a) el RANGO es finito  —  cierto, y es el límite real;
-        (b) el resultado es aproximado  —  FALSO.
+        (a) the RANGE is finite  —  true, and it is the real limit;
+        (b) the result is approximate  —  FALSE.
 
-      `arg Λ` cuenta VUELTAS, que son enteras (§39), y el invariante
-      vale `2` o `4` sin intermedios (§37).  El conteo dio `33.0000`
-      con desviación `7.54·10⁻¹²`: no es una estimación con error, es
-      un ENTERO calculado con holgura.  Medir un invariante discreto
-      es DECIDIRLO.
+      `arg Λ` counts TURNS, which are integers (§39), and the invariant
+      is `2` or `4` with no intermediate values (§37).  The count gave `33.0000`
+      with deviation `7.54·10⁻¹²`: it is not an estimate with error, it is
+      an INTEGER computed with slack.  Measuring a discrete invariant
+      is DECIDING it.
 
-      Los tres estatutos, separados:
+      The three statuses, separated:
 
-        arriba, ℤ₂₀*    cómputo sobre 20 elementos   `decide`, Lean
-        abajo, γ < 70   entero por ppio. del arg.    falta aritmética
-                                                     de intervalos
-        abajo, γ ≥ 70   no computado                 eso ES E
+        above, ℤ₂₀*    computation over 20 elements   `decide`, Lean
+        below, γ < 70   integer by the arg. principle  interval arithmetic
+                                                      still missing
+        below, γ ≥ 70   not computed                  that IS E
 
-      El límite es el RANGO, no el estatuto de lo que hay dentro.  Y
-      lo que falta para cerrar `γ < 70` del todo es aritmética de
-      intervalos sobre el contorno: técnica finita y conocida, no una
-      barrera.
+      The limit is the RANGE, not the status of what is inside it.  And
+      what is missing to close `γ < 70` completely is interval
+      arithmetic on the contour: a finite and known technique, not a
+      barrier.
 
-   5. POR QUÉ NO DUPLICA §27.  Las dos vías son `Re` e `Im` de
-      `log Λ` (§39).  Determinar sólo la radial dejaba la mitad del
-      objeto sin cubrir —y era justamente la mitad que resultó
+   5. WHY IT DOES NOT DUPLICATE §27.  The two routes are `Re` and `Im` of
+      `log Λ` (§39).  Determining only the radial one left half the
+      object uncovered —and it was precisely the half that turned out
       evaluable—. -/
 
 
@@ -13506,83 +13506,83 @@ theorem both_routes_one_object (h : gauss_digamma_quarter) :
 
 /- ══════════════ SECCIÓN 41: deviation_is_chi_four ══════════════ -/
 /-
-  §10.BA — LA DESVIACIÓN ES LA COORDENADA GAUSSIANA
+  §10.BA — THE DEVIATION IS THE GAUSSIAN COORDINATE
   ==================================================
-  QUÉ AFIRMA.  La desviación `u(ρ) = log|z_ρ|`, cuyo anularse ES E,
-  no es un residuo analítico sin nombre: tiene el TIPO DE `χ₄` bajo
-  la acción de `V`, y `χ₄` es el carácter del cuerpo GAUSSIANO
+  WHAT IT ASSERTS.  The deviation `u(ρ) = log|z_ρ|`, whose vanishing IS E,
+  is not a nameless analytic residue: it has the TYPE OF `χ₄` under
+  the action of `V`, and `χ₄` is the character of the GAUSSIAN field
   `ℚ(i)`.
 
-  EL TIPO, VERIFICADO.  En `ρ = 0.75 + 20i`:
+  THE TYPE, VERIFIED.  At `ρ = 0.75 + 20i`:
 
       u(ρ)      = -0.000624512
-      u(ρ̄)      = -0.000624512    σ: INVARIANTE
-      u(1-ρ)    = +0.000624512    τ: ANTI-invariante
+      u(ρ̄)      = -0.000624512    σ: INVARIANT
+      u(1-ρ)    = +0.000624512    τ: ANTI-invariant
 
-  Y sobre `ℤ₂₀*` el único tipo que hace eso es `χ₄` (y su producto
-  con `χ₅`):
+  And over `ℤ₂₀*` the only type that does that is `χ₄` (and its product
+  with `χ₅`):
 
-      carácter      f(a⁻¹)=f(a)     f(-a)=-f(a)
-      χ₅                sí               NO
-      χ₄                sí               SÍ
-      χ₄χ₅              sí               SÍ
+      character     f(a⁻¹)=f(a)     f(-a)=-f(a)
+      χ₅                yes             NO
+      χ₄                yes             YES
+      χ₄χ₅              yes             YES
 
-  `χ₅` es PAR (`negation_gives_tau`), luego NO puede ser el tipo de
-  `u`.  `χ₄` es IMPAR, y sí.
+  `χ₅` is EVEN (`negation_gives_tau`), so it CANNOT be the type of
+  `u`.  `χ₄` is ODD, and it can.
 
-  LOS CUATRO CARACTERES, UNO POR FIBRA.  `routes:thm-bridge3` y la
-  tabla de factorizaciones de Dedekind:
+  THE FOUR CHARACTERS, ONE PER FIBRE.  `routes:thm-bridge3` and the
+  table of Dedekind factorisations:
 
-      fibra    carácter    cuerpo        factorización      disc
+      fibre    character   field         factorisation       disc
       (0,0)    trivial     ℚ             ζ = ζ·1              1
       (1,0)    χ₄          ℚ(i)          ζ_{ℚ(i)} = ζ·L(χ₄)  -4
       (0,1)    χ₅          ℚ(√5)         ζ_{ℚ(√5)} = ζ·L(χ₅)  5
       (1,1)    χ₄χ₅        ℚ(√-5)        ζ = ζ·L(χ₄χ₅)      -20
 
-  Verificado: los cuatro vectores de valores sobre `ℤ₂₀*` son
-  distintos y cerrados bajo producto.  Y los tres cuadráticos son
-  subcuerpos de `ℚ(ζ₂₀)`, con
+  Verified: the four value vectors over `ℤ₂₀*` are
+  distinct and closed under product.  And the three quadratic fields are
+  subfields of `ℚ(ζ₂₀)`, with
   `ζ_{ℚ(ζ₂₀)} = ∏_{χ mod 20} L(s,χ)`.
 
-  RECTIFICACIÓN.  Una redacción anterior decía que `χ₄` es
-  «invisible a la función que produce los ceros», presentado como si
-  `χ₄` estuviera FUERA de la estructura.  Es invisible al producto
-  de Euler DE `L(s,χ₅)` —cierto, `euler_type_from_G`: el tipo local
-  depende sólo de `(Ga).2`—, pero `χ₄` tiene cuerpo y función L
-  propios y es uno de los cuatro caracteres.  Está dentro.
+  RECTIFICATION.  An earlier wording said that `χ₄` is
+  “invisible to the function that produces the zeros”, presented as if
+  `χ₄` were OUTSIDE the structure.  It is invisible to the Euler
+  product OF `L(s,χ₅)` —true, `euler_type_from_G`: the local type
+  depends only on `(Ga).2`—, but `χ₄` has its own field and L-function
+  and is one of the four characters.  It is inside.
 
-  EL ENUNCIADO, REESCRITO.
+  THE STATEMENT, REWRITTEN.
 
-      E  ⟺  σ = τ sobre Z_{χ₅}  ⟺  u ≡ 0
+      E  ⟺  σ = τ on Z_{χ₅}  ⟺  u ≡ 0
 
-  y `u` es la componente del cuerpo GAUSSIANO —cara π, cuarto de
-  vuelta, disc `-4`— sobre los ceros del cuerpo ÁUREO —cara φ,
-  pentágono, disc `5`—.  Los dos son subcuerpos del mismo
-  `ℚ(ζ₂₀)`, y `20 = lcm(4,5)` es lo que los pone juntos.
+  and `u` is the component of the GAUSSIAN field —π face, quarter
+  turn, disc `-4`— over the zeros of the GOLDEN field —φ face,
+  pentagon, disc `5`—.  Both are subfields of the same
+  `ℚ(ζ₂₀)`, and `20 = lcm(4,5)` is what puts them together.
 
-  ALCANCE.  Se formaliza el tipo de `u` bajo `V`, la paridad de los
-  dos caracteres, y que los cuatro son los de `ℤ₂×ℤ₂`.  NO se
-  formaliza E, ni se afirma que el tipo fuerce la anulación.
+  SCOPE.  The type of `u` under `V`, the parity of the two
+  characters, and that the four are those of `ℤ₂×ℤ₂` are formalised.  E is NOT
+  formalised, nor is it asserted that the type forces the vanishing.
 -/
 
 
 /-! ### Las dos paridades -/
 
-/-- **`χ₅` ES PAR.**  `χ₅(-a) = χ₅(a)`: por eso `Λ` lleva `Γ(s/2)` y
-    los ceros triviales caen en los enteros pares negativos. -/
+/-- **`χ₅` IS EVEN.**  `χ₅(-a) = χ₅(a)`: that is why `Λ` carries `Γ(s/2)` and
+    the trivial zeros fall at the negative even integers. -/
 theorem chi_five_is_even :
     ∀ a : ZMod 20, chi5at (-a) = chi5at a :=
   negation_gives_tau
 
-/-- **`χ₄` ES IMPAR.**  `χ₄(-a) = -χ₄(a)` sobre las unidades.  Ésa es
-    la diferencia que hace que `χ₄`, y no `χ₅`, tenga el tipo de la
-    desviación. -/
+/-- **`χ₄` IS ODD.**  `χ₄(-a) = -χ₄(a)` over the units.  That is
+    the difference that makes `χ₄`, and not `χ₅`, have the type of the
+    deviation. -/
 theorem chi_four_is_odd :
     ∀ a : ZMod 20, a ∈ ztwenty_star →
       (G (-a)).1 = (G a).1 + 1 := by decide
 
-/-- **Y AMBOS SON REALES.**  Los dos son invariantes bajo inversión,
-    luego `σ` no los distingue: la distinción está en `τ`. -/
+/-- **AND BOTH ARE REAL.**  Both are invariant under inversion,
+    so `σ` does not distinguish them: the distinction is in `τ`. -/
 theorem both_are_real :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a⁻¹).1 = (G a).1) := by
@@ -13602,10 +13602,10 @@ theorem both_are_real :
 
 /-! ### The four characters, one per fibre -/
 
-/-- **LAS CUATRO FIBRAS SON LOS CUATRO CARACTERES.**  `G` es
-    sobreyectivo sobre `ℤ₂×ℤ₂`, con núcleo de dos elementos, y cada
-    fibra corresponde a uno de los cuatro caracteres cuadráticos
-    módulo 20 —trivial, `χ₄`, `χ₅`, `χ₄χ₅`— y a un cuerpo. -/
+/-- **THE FOUR FIBRES ARE THE FOUR CHARACTERS.**  `G` is
+    surjective onto `ℤ₂×ℤ₂`, with a two-element kernel, and each
+    fibre corresponds to one of the four quadratic characters
+    modulo 20 —trivial, `χ₄`, `χ₅`, `χ₄χ₅`— and to a field. -/
 theorem four_fibres_four_characters :
     (∀ g : ZMod 2 × ZMod 2, ∃ a : ZMod 20, a ∈ ztwenty_star ∧ G a = g) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (0,0) ↔ a = 1 ∨ a = 9)) ∧
@@ -13614,11 +13614,11 @@ theorem four_fibres_four_characters :
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G a = (1,1) ↔ a = 3 ∨ a = 7)) := by
   refine ⟨G_surj, G_kernel, by decide, by decide, by decide⟩
 
-/-- **Y `χ₄` ES INVISIBLE AL PRODUCTO DE EULER DE `L(s,χ₅)`.**  El
-    tipo del factor local depende SÓLO de la segunda coordenada; en
-    cada clase —inerte y escindida— `χ₄` toma ambos valores.  Eso NO
-    dice que `χ₄` esté fuera de la estructura: dice que no entra en
-    ESTA función L. -/
+/-- **AND `χ₄` IS INVISIBLE TO THE EULER PRODUCT OF `L(s,χ₅)`.**  The
+    type of the local factor depends ONLY on the second coordinate; in
+    each class —inert and split— `χ₄` takes both values.  That does NOT
+    say that `χ₄` is outside the structure: it says that it does not enter
+    THIS L-function. -/
 theorem chi_four_invisible_to_chi_five_euler :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5 a = (G a).2) ∧
     -- both values of χ₄ among the inert primes
@@ -13630,33 +13630,33 @@ theorem chi_four_invisible_to_chi_five_euler :
 
 /-! ### The type of the deviation -/
 
-/-- **[O] EL TIPO DE `u`.**  `u` es `σ`-invariante y
-    `τ`-anti-invariante.  Predicado: `u(ρ) = log|1 - 1/ρ|` se define
-    sobre los ceros, y su tipo se verifica numéricamente
-    (`verify_all.py` bloque 27). -/
+/-- **[O] THE TYPE OF `u`.**  `u` is `σ`-invariant and
+    `τ`-anti-invariant.  Predicate: `u(ρ) = log|1 - 1/ρ|` is defined
+    on the zeros, and its type is verified numerically
+    (`verify_all.py` block 27). -/
 def deviation_has_chi_four_type (u : ℂ → ℝ) : Prop :=
   (∀ ρ : ℂ, u (starRingEnd ℂ ρ) = u ρ) ∧
   (∀ ρ : ℂ, u (1 - ρ) = - u ρ)
 
-/-- **Y ESE TIPO ES EL DE `χ₄`, NO EL DE `χ₅`.**  `χ₅` es par, luego
-    `τ`-invariante, no anti-invariante.  `χ₄` es impar.  El tipo de
-    la desviación selecciona el carácter del cuerpo gaussiano. -/
+/-- **AND THAT TYPE IS `χ₄`'s, NOT `χ₅`'s.**  `χ₅` is even, hence
+    `τ`-invariant, not anti-invariant.  `χ₄` is odd.  The type of the
+    deviation selects the character of the gaussian field. -/
 theorem deviation_type_is_chi_four :
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G (-a)).1 = (G a).1 + 1) :=
   ⟨negation_gives_tau, chi_four_is_odd⟩
 
-/-- **EL ENSAMBLAJE.**
+/-- **THE ASSEMBLY.**
 
-    (i)   `χ₅` par, `χ₄` impar, ambos reales;
-    (ii)  las cuatro fibras de `G` son los cuatro caracteres, cada
-          uno con su cuerpo;
-    (iii) `χ₄` no entra en el producto de Euler de `L(s,χ₅)`;
-    (iv)  y la desviación tiene el tipo de `χ₄`.
+    (i)   `χ₅` even, `χ₄` odd, both real;
+    (ii)  the four fibres of `G` are the four characters, each
+          with its field;
+    (iii) `χ₄` does not enter the Euler product of `L(s,χ₅)`;
+    (iv)  and the deviation has the type of `χ₄`.
 
-    Luego E dice que la coordenada GAUSSIANA se anula sobre el
-    espectro ÁUREO.  Los dos cuerpos son subcuerpos de `ℚ(ζ₂₀)`, y
-    `20 = lcm(4,5)` es lo que los pone juntos. -/
+    Hence E says that the GAUSSIAN coordinate vanishes over the
+    GOLDEN spectrum.  The two fields are subfields of `ℚ(ζ₂₀)`, and
+    `20 = lcm(4,5)` is what puts them together. -/
 theorem deviation_is_the_gaussian_coordinate :
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) ∧
     (∀ a : ZMod 20, a ∈ ztwenty_star → (G (-a)).1 = (G a).1 + 1) ∧
@@ -13667,92 +13667,92 @@ theorem deviation_is_the_gaussian_coordinate :
    conductor_from_periods⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `chi5at`, `negation_gives_tau`,
-      `inversion_gives_sigma` en `free_orbit_gap`; `G`, `G_surj`,
-      `G_kernel`, `chi5`, `chi5_from_G`, `ztwenty_star` en el
-      compilado; `conductor_from_periods` en sesión.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `chi5at`, `negation_gives_tau`,
+      `inversion_gives_sigma` in `free_orbit_gap`; `G`, `G_surj`,
+      `G_kernel`, `chi5`, `chi5_from_G`, `ztwenty_star` in the
+      compiled file; `conductor_from_periods` in the session.
 
-   2. `chi_four_is_odd` está en la codificación aditiva de `G`:
-      `(G a).1 ∈ ZMod 2`, luego «impar» es `(G(-a)).1 = (G a).1 + 1`.
-      Si se prefiere la codificación multiplicativa `±1`, el
-      enunciado es `χ₄(-a) = -χ₄(a)`.  Por `decide` en ambas.
+   2. `chi_four_is_odd` works with the additive encoding of `G`:
+      `(G a).1 ∈ ZMod 2`, so “odd” is `(G(-a)).1 = (G a).1 + 1`.
+      If the multiplicative encoding `±1` is preferred, the
+      statement is `χ₄(-a) = -χ₄(a)`.  By `decide` in both.
 
-   3. `deviation_has_chi_four_type` es PREDICADO: `u` se define sobre los
-      ceros y su tipo se verifica numéricamente.  En `ρ = 0.75+20i`:
-      `u(ρ) = u(ρ̄) = -6.245·10⁻⁴` y `u(1-ρ) = +6.245·10⁻⁴`.
+   3. `deviation_has_chi_four_type` is a PREDICATE: `u` is defined on the
+      zeros and its type is verified numerically.  At `ρ = 0.75+20i`:
+      `u(ρ) = u(ρ̄) = -6.245·10⁻⁴` and `u(1-ρ) = +6.245·10⁻⁴`.
 
-   4. RECTIFICACIÓN REGISTRADA — no reintroducir.  «`χ₄` es invisible
-      a la función que produce los ceros», dicho como si `χ₄`
-      estuviera FUERA de la estructura, es falso: `χ₄` tiene cuerpo
-      `ℚ(i)`, función `L(s,χ₄)`, y factorización de Dedekind
-      `ζ_{ℚ(i)} = ζ·L(s,χ₄)`.  Es invisible al producto de Euler DE
-      `L(s,χ₅)`, que es otra cosa.
+   4. RECORDED RECTIFICATION — do not reintroduce.  “`χ₄` is invisible
+      to the function that produces the zeros”, said as if `χ₄`
+      were OUTSIDE the structure, is false: `χ₄` has field
+      `ℚ(i)`, function `L(s,χ₄)`, and Dedekind factorisation
+      `ζ_{ℚ(i)} = ζ·L(s,χ₄)`.  It is invisible to the Euler product OF
+      `L(s,χ₅)`, which is another matter.
 
-   5. LO QUE ESTE MÓDULO NO AFIRMA.  Que la desviación tenga el tipo
-      de `χ₄` NO prueba que se anule.  Un objeto determinado por
-      `χ₅` puede tener componentes de cualquier tipo; probar la
-      anulación exigiría que la determinación por `χ₅` la fuerce, y
-      eso no está.  Lo que el módulo aporta es que la desviación
-      tiene NOMBRE dentro de la estructura: no es un residuo
-      analítico, es la coordenada del cuerpo gaussiano.
+   5. WHAT THIS MODULE DOES NOT ASSERT.  That the deviation have the type
+      of `χ₄` does NOT prove that it vanishes.  An object determined by
+      `χ₅` can have components of any type; proving the
+      vanishing would require that the determination by `χ₅` force it, and
+      that is not available.  What the module contributes is that the deviation
+      has a NAME inside the structure: it is not an analytic
+      residue, it is the coordinate of the gaussian field.
 
-   6. Y LOS TRES CUERPOS ESTÁN EN `ℚ(ζ₂₀)`:
-        ℚ(i)     disc  -4   cara π   (cuarto de vuelta)
-        ℚ(√5)    disc   5   cara φ   (pentágono)
-        ℚ(√-5)   disc -20   ambas    (el compuesto)
-      con `ζ_{ℚ(ζ₂₀)} = ∏_{χ mod 20} L(s,χ)`.  Ahí es donde φ y π
-      están unidos, cada uno con su función L. -/
+   6. AND THE THREE FIELDS ARE IN `ℚ(ζ₂₀)`:
+        ℚ(i)     disc  -4   π face   (quarter turn)
+        ℚ(√5)    disc   5   φ face   (pentagon)
+        ℚ(√-5)   disc -20   both     (the composite)
+      with `ζ_{ℚ(ζ₂₀)} = ∏_{χ mod 20} L(s,χ)`.  That is where φ and π
+      are joined, each with its L-function. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: spectrum_is_the_product  (sección 42) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 42: spectrum_is_the_product ══════════════ -/
 /-
-  §10.BB — EL ESPECTRO ES EL PRODUCTO DE LAS DOS CARAS
+  §10.BB — THE SPECTRUM IS THE PRODUCT OF THE TWO FACES
   =====================================================
-  QUÉ AFIRMA.  Cada autovalor de `Ω̂` es LITERALMENTE el producto de
-  una cara por otra:
+  WHAT IT ASSERTS.  Each eigenvalue of `Ω̂` is LITERALLY the product of
+  one face by the other:
 
       spec_k Ω̂  =  φ^{-λ} · cos(2πk/3)
                     ‾‾‾‾‾    ‾‾‾‾‾‾‾‾‾‾
-                    cara φ    cara π
+                    φ face    π face
 
-  Verificado: `(1, -1/2, -1/2)·(1/2) = (1/2, -1/4, -1/4)`, exacto.
-  No es que el espectro «tenga dos caras»: cada autovalor ES el
-  producto de una por otra.
+  Verified: `(1, -1/2, -1/2)·(1/2) = (1/2, -1/4, -1/4)`, exact.
+  It is not that the spectrum “has two faces”: each eigenvalue IS the
+  product of one by the other.
 
-  Y EL ESPECTRO TIENE LAS DOS LECTURAS:
+  AND THE SPECTRUM HAS THE TWO READINGS:
 
-      ADITIVA          traza = 0        porque Σ_k cos(2πk/3) = 0
-      MULTIPLICATIVA   det = 1/32 = 2⁻⁵ = φ^{-5λ}
+      ADDITIVE          trace = 0        because Σ_k cos(2πk/3) = 0
+      MULTIPLICATIVE    det = 1/32 = 2⁻⁵ = φ^{-5λ}
 
-  `det = φ^{-5λ}` une los dos números del conductor en una expresión:
-  BASE `2` —el grado de `x²=x+1`— y EXPONENTE `5` —el pentágono—.
-  Y `20 = 4·5 = 2²·5` es el mismo par.
+  `det = φ^{-5λ}` joins the two numbers of the conductor in one expression:
+  BASE `2` —the degree of `x²=x+1`— and EXPONENT `5` —the pentagon—.
+  And `20 = 4·5 = 2²·5` is the same pair.
 
-  LA MISMA DUALIDAD EN TRES SITIOS:
+  THE SAME DUALITY IN THREE PLACES:
 
-      objeto              aditiva              multiplicativa
-      spec Ω̂              traza = 0            det = φ^{-5λ}     [P]
-      log Λ               Σ log|z| = 0         ∏|z| = 1          [P]
-      el par (r,1/r)      r + 1/r = 2  ← E     r·(1/r) = 1       [P]
+      object              additive                multiplicative
+      spec Ω̂              trace = 0               det = φ^{-5λ}     [P]
+      log Λ               Σ log|z| = 0            ∏|z| = 1          [P]
+      the pair (r,1/r)    r + 1/r = 2  ← E        r·(1/r) = 1       [P]
 
-  En los tres la MULTIPLICATIVA está probada; la ADITIVA vale cero o
-  es E.  Y la desviación tiene tipo `χ₄`, la coordenada 2-ádica ---
-  el mismo `2` del grado, del exponente de `det`, de la constante
-  `r+r'=2` y de `|ker G|`.
+  In all three the MULTIPLICATIVE one is proved; the ADDITIVE one is zero or
+  is E.  And the deviation has type `χ₄`, the 2-adic coordinate ---
+  the same `2` of the degree, of the exponent of `det`, of the constant
+  `r+r'=2` and of `|ker G|`.
 
-  ALCANCE.  Se formaliza la factorización de los autovalores, la
-  traza nula y la identidad `det = φ^{-5λ} = 2^{-5}`.  NO se
-  formaliza E.
+  SCOPE.  The factorisation of the eigenvalues, the
+  zero trace and the identity `det = φ^{-5λ} = 2^{-5}` are formalised.  E is NOT
+  formalised.
 -/
 
 
 /-! ### Every eigenvalue is the product of the two faces -/
 
-/-- **LOS TRES COSENOS.**  `cos(2πk/3)` vale `1, -1/2, -1/2`: la cara
-    π, angular, del retículo de Eisenstein. -/
+/-- **THE THREE COSINES.**  `cos(2πk/3)` equals `1, -1/2, -1/2`: the
+    π face, angular, of the Eisenstein lattice. -/
 theorem three_cosines :
     Real.cos 0 = 1 ∧
     Real.cos (2 * Real.pi / 3) = -(1/2) ∧
@@ -13764,15 +13764,15 @@ theorem three_cosines :
     rw [this, Real.cos_add, Real.cos_pi]
     norm_num
 
-/-- **Y LA CARA φ ES `φ^{-λ} = 1/2`.**  El mismo medio de las ocho
-    formas. -/
+/-- **AND THE φ FACE IS `φ^{-λ} = 1/2`.**  The same half of the eight
+    forms. -/
 theorem golden_face_is_half :
     (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = mu_n_param 3 :=
   modulus_cocone_six_routes.2.2.2.1
 
-/-- **CADA AUTOVALOR ES EL PRODUCTO.**  `spec_k = φ^{-λ}·cos(2πk/3)`,
-    dando `(1/2, -1/4, -1/4)`.  El espectro no «tiene» dos caras: es
-    el producto de una por otra. -/
+/-- **EACH EIGENVALUE IS THE PRODUCT.**  `spec_k = φ^{-λ}·cos(2πk/3)`,
+    giving `(1/2, -1/4, -1/4)`.  The spectrum does not “have” two faces: it is
+    the product of one by the other. -/
 theorem eigenvalues_are_the_product :
     ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) * Real.cos 0 = 1/2 ∧
     ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)))
@@ -13789,32 +13789,32 @@ theorem eigenvalues_are_the_product :
   · rw [h, three_cosines.2.2]; norm_num
 
 
-/-! ### Las dos lecturas del espectro -/
+/-! ### The two readings of the spectrum -/
 
-/-- **LECTURA ADITIVA: LA TRAZA SE ANULA.**  `1/2 - 1/4 - 1/4 = 0`,
-    porque `Σ_k cos(2πk/3) = 0`. -/
+/-- **ADDITIVE READING: THE TRACE VANISHES.**  `1/2 - 1/4 - 1/4 = 0`,
+    because `Σ_k cos(2πk/3) = 0`. -/
 theorem trace_vanishes :
     (1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0 ∧
     Real.cos 0 + Real.cos (2 * Real.pi / 3) + Real.cos (4 * Real.pi / 3) = 0 := by
   refine ⟨by norm_num, ?_⟩
   rw [three_cosines.1, three_cosines.2.1, three_cosines.2.2]; norm_num
 
-/-- **LECTURA MULTIPLICATIVA: EL DETERMINANTE ES `2⁻⁵`.**
+/-- **MULTIPLICATIVE READING: THE DETERMINANT IS `2⁻⁵`.**
     `(1/2)·(-1/4)·(-1/4) = 1/32`. -/
 theorem det_is_two_to_minus_five :
     (1:ℝ)/2 * (-(1/4)) * (-(1/4)) = 1/32 ∧ (1:ℝ)/32 = (2:ℝ)^(-(5:ℤ)) := by
   refine ⟨by norm_num, ?_⟩
   norm_num [zpow_neg]
 
-/-- **Y ES `φ^{-5λ}`.**  Como `φ^λ = 2`, se tiene
-    `φ^{-5λ} = 2^{-5} = 1/32`.  El determinante une los dos números
-    del conductor: BASE `2` —el grado— y EXPONENTE `5` —el
-    pentágono—. -/
+/-- **AND IT IS `φ^{-5λ}`.**  Since `φ^λ = 2`, one has
+    `φ^{-5λ} = 2^{-5} = 1/32`.  The determinant joins the two numbers
+    of the conductor: BASE `2` —the degree— and EXPONENT `5` —the
+    pentagon—. -/
 theorem det_is_golden_tower :
     ((φ : ℝ) ^ (Real.log 2 / Real.log φ) = 2) →
     ((φ : ℝ) ^ (-(5 * (Real.log 2 / Real.log φ))) = 1/32) := by
-  -- (2026-09-05) Port del cuerpo verde de session_unified (F0):
-  -- forma asociada del exponente + rpow_neg con `.le`.
+  -- (2026-09-05) Port of the green body of session_unified (F0):
+  -- associated form of the exponent + rpow_neg with `.le`.
   intro h
   have hφ : 0 < (φ:ℝ) := by
     have := φ_gt_one
@@ -13825,17 +13825,17 @@ theorem det_is_golden_tower :
   norm_num
 
 
-/-! ### La misma dualidad en tres sitios -/
+/-! ### The same duality in three places -/
 
-/-- **LA DUALIDAD, TRES VECES.**
+/-- **THE DUALITY, THREE TIMES.**
 
-      spec Ω̂          traza = 0            det = φ^{-5λ} = 2⁻⁵
+      spec Ω̂          trace = 0            det = φ^{-5λ} = 2⁻⁵
       log Λ           Σ log|z| = 0         ∏|z| = 1
-      el par (r,1/r)  r + 1/r = 2  ← E     r·(1/r) = 1
+      the pair (r,1/r)  r + 1/r = 2  ← E   r·(1/r) = 1
 
-    En los tres la multiplicativa está probada y la aditiva vale cero
-    o es E.  Y el `2` del exponente de `det`, el de `r+r'=2`, el
-    grado de la ecuación y `|ker G|` son el mismo. -/
+    In all three the multiplicative one is proved and the additive one is zero
+    or is E.  And the `2` of the exponent of `det`, the one of `r+r'=2`, the
+    degree of the equation and `|ker G|` are the same. -/
 theorem same_duality_three_places :
     -- espectro
     ((1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0) ∧
@@ -13843,9 +13843,9 @@ theorem same_duality_three_places :
     -- log Λ
     (∀ r : ℝ, 0 < r → Real.log r + Real.log (1/r) = 0) ∧
     (∀ r : ℝ, 0 < r → r * (1/r) = 1) ∧
-    -- el par
+    -- the pair
     (∀ r : ℝ, 0 < r → (r + 1/r = 2 ↔ r = 1)) ∧
-    -- y el mismo dos
+    -- and the same two
     ((φ : ℝ)^2 = φ + 1) ∧ ((1:ℝ)/mu3 = 2) := by
   refine ⟨by norm_num, by norm_num, pair_log_vanishes,
           fun r hr => by field_simp,
@@ -13853,99 +13853,99 @@ theorem same_duality_three_places :
           phi_sq, contraction_is_kernel⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `mu_n_param`, `mu_ternary_param`, `mu3`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `mu_n_param`, `mu_ternary_param`, `mu3`,
       `contraction_is_kernel`, `modulus_cocone_six_routes`, `phi_sq`,
-      `φ_gt_one` en el compilado; `pair_log_vanishes` en
-      `log_is_the_descent`; `am_gm_fixed_at_one` en `li_map_ternary`.
+      `φ_gt_one` in the compiled file; `pair_log_vanishes` in
+      `log_is_the_descent`; `am_gm_fixed_at_one` in `li_map_ternary`.
 
-   2. `three_cosines`: usa `Real.cos_pi_sub` y `Real.cos_pi_add` con
-      `Real.cos_pi_div_three`.  Si esos nombres difieren, `cos(2π/3)
-      = -1/2` está en Mathlib como caso de `Real.cos_pi_div_three` vía
-      la fórmula del ángulo doble.
+   2. `three_cosines`: uses `Real.cos_pi_sub` and `Real.cos_pi_add` with
+      `Real.cos_pi_div_three`.  If those names differ, `cos(2π/3)
+      = -1/2` is in Mathlib as a case of `Real.cos_pi_div_three` via
+      the double-angle formula.
 
-   3. `det_is_golden_tower` toma `φ^λ = 2` como HIPÓTESIS explícita
-      en vez de derivarla: la derivación es `Real.rpow_logb` y
-      depende de la forma en que esté `λ` en el corpus.  F4-inverso:
-      visible en la firma.
+   3. `det_is_golden_tower` takes `φ^λ = 2` as an explicit HYPOTHESIS
+      instead of deriving it: the derivation is `Real.rpow_logb` and
+      depends on the form in which `λ` appears in the corpus.  F4-inverse:
+      visible in the signature.
 
-   4. LA CIFRA CENTRAL: `det spec Ω̂ = 1/32 = 2⁻⁵ = φ^{-5λ}`,
-      verificado a `10⁻²⁰` (`verify_all.py` bloque 28).  BASE `2` es
-      el grado de `x²=x+1`; EXPONENTE `5` el pentágono.  Y
-      `20 = 4·5 = 2²·5` es el mismo par de números.
+   4. THE CENTRAL FIGURE: `det spec Ω̂ = 1/32 = 2⁻⁵ = φ^{-5λ}`,
+      verified to `10⁻²⁰` (`verify_all.py` block 28).  BASE `2` is
+      the degree of `x²=x+1`; EXPONENT `5` the pentagon.  And
+      `20 = 4·5 = 2²·5` is the same pair of numbers.
 
-   5. ALCANCE.  NO se formaliza E.  Lo que este módulo aporta es que
-      el espectro no «tiene» dos caras sino que es su PRODUCTO, y que
-      sus dos lecturas —traza y determinante— reproducen la misma
-      dualidad aditivo/multiplicativo que `log Λ` y que el par
-      `(r,1/r)`.  En los tres sitios la multiplicativa está probada.
+   5. SCOPE.  E is NOT formalised.  What this module contributes is that
+      the spectrum does not “have” two faces but IS their PRODUCT, and that
+      its two readings —trace and determinant— reproduce the same
+      additive/multiplicative duality as `log Λ` and as the pair
+      `(r,1/r)`.  In all three places the multiplicative one is proved.
 
-   6. Y LA DESVIACIÓN ENCAJA AQUÍ.  Tiene tipo `χ₄` (§41), que es la
-      coordenada 2-ádica del conductor; y el `2` de `det = 2⁻⁵`, el
-      de `r+r'=2`, el grado y `|ker G|` son el mismo (§30).  La
-      desviación vive en la coordenada que ese `2` nombra. -/
+   6. AND THE DEVIATION FITS HERE.  It has type `χ₄` (§41), which is the
+      2-adic coordinate of the conductor; and the `2` of `det = 2⁻⁵`, the
+      one of `r+r'=2`, the degree and `|ker G|` are the same (§30).  The
+      deviation lives in the coordinate that that `2` names. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: crossed_vanishings  (sección 43) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 43: crossed_vanishings ══════════════ -/
 /-
-  §10.BC — LAS DOS ANULACIONES, CRUZADAS
-  =======================================
-  QUÉ AFIRMA.  `Ω̂` y `Λ` no son dos objetos con analogías: son el
-  MISMO par de caras, uno combinándolas por producto y otro por suma,
-  con `log` entre ambos.  Y sus anulaciones están CRUZADAS.
+  §10.BC — THE TWO VANISHINGS, CROSSED
+  =====================================
+  WHAT IT ASSERTS.  `Ω̂` and `Λ` are not two objects with analogies: they are the
+  SAME pair of faces, one combining them by product and the other by sum,
+  with `log` between the two.  And their vanishings are CROSSED.
 
-  (A) LA MISMA PAREJA, DOS COMBINACIONES.
+  (A) THE SAME PAIR, TWO COMBINATIONS.
 
-      §42, multiplicativa:  spec_k Ω̂ = φ^{-λ} · cos(2πk/3)
-      §39, aditiva:         log|spec_k| = -λ log φ + log|cos(2πk/3)|
+      §42, multiplicative:  spec_k Ω̂ = φ^{-λ} · cos(2πk/3)
+      §39, additive:        log|spec_k| = -λ log φ + log|cos(2πk/3)|
 
       k=0:  -0.693147 + 0.000000 = -0.693147
       k=1:  -0.693147 - 0.693147 = -1.386294
       k=2:  -0.693147 - 0.693147 = -1.386294
-      Σ = -3.46573590 = log det = -5 log 2, exacto.
+      Σ = -3.46573590 = log det = -5 log 2, exact.
 
-      Y `θ'(0) = K(0)/2` con `K(0) = log5 - logπ + ψ(1/4)`, que es
-      ADITIVO en las dos caras: `+1.609438` (φ) y `-5.372183` (π).
+      AND `θ'(0) = K(0)/2` with `K(0) = log5 - logπ + ψ(1/4)`, which is
+      ADDITIVE in the two faces: `+1.609438` (φ) and `-5.372183` (π).
 
-      La misma pareja se combina MULTIPLICATIVAMENTE en `spec Ω̂` y
-      ADITIVAMENTE en `K(0)`.  `log` es la flecha entre ambas.
+      The same pair is combined MULTIPLICATIVELY in `spec Ω̂` and
+      ADDITIVELY in `K(0)`.  `log` is the arrow between the two.
 
-  (B) LAS DOS ANULACIONES, CRUZADAS.
+  (B) THE TWO VANISHINGS, CROSSED.
 
-      objeto        suma de VALORES      suma de LOGARITMOS
-      spec Ω̂        0   (traza)          -5 log 2   (det)
-      {z_ρ}         ? = E                0          (producto = 1)
+      object        sum of VALUES      sum of LOGARITHMS
+      spec Ω̂        0   (trace)        -5 log 2   (det)
+      {z_ρ}         ? = E              0          (product = 1)
 
-      En el espectro se anula la ADITIVA; en los ceros la
-      MULTIPLICATIVA.  E pide que en los ceros se anulen LAS DOS ---
-      que tengan, además del producto trivial, la traza nula que el
-      espectro ya tiene.
+      In the spectrum the ADDITIVE one vanishes; in the zeros the
+      MULTIPLICATIVE one.  E asks that in the zeros BOTH vanish ---
+      that they have, besides the trivial product, the zero trace the
+      spectrum already has.
 
-  (C) Y LO QUE FALTA TIENE NOMBRE.  La desviación es `Σ(|z_ρ|-1)`,
-      de tipo `χ₄` (§41), la coordenada 2-ádica; y el `2` de
-      `det = 2⁻⁵`, el de `r+r'=2`, el grado de `x²=x+1` y `|ker G|`
-      son el mismo (§30).
+  (C) AND WHAT IS MISSING HAS A NAME.  The deviation is `Σ(|z_ρ|-1)`,
+      of type `χ₄` (§41), the 2-adic coordinate; and the `2` of
+      `det = 2⁻⁵`, the one of `r+r'=2`, the degree of `x²=x+1` and `|ker G|`
+      are the same (§30).
 
-  ALCANCE.  Se formaliza la descomposición aditiva de `log|spec_k|`,
-  las dos anulaciones y su cruce.  NO se formaliza E.
+  SCOPE.  The additive decomposition of `log|spec_k|`,
+  the two vanishings and their crossing are formalised.  E is NOT formalised.
 -/
 
 
 /-! ### (A) La misma pareja, dos combinaciones -/
 
-/-- **EL LOGARITMO DEL AUTOVALOR ES LA SUMA DE LAS DOS CARAS.**
-    `log|spec_k| = log(φ^{-λ}) + log|cos(2πk/3)|`.  Es `log` aplicado
-    al producto de §42: la misma flecha que parte `log Λ` en radial y
+/-- **THE LOGARITHM OF THE EIGENVALUE IS THE SUM OF THE TWO FACES.**
+    `log|spec_k| = log(φ^{-λ}) + log|cos(2πk/3)|`.  It is `log` applied
+    to the product of §42: the same arrow that splits `log Λ` into radial and
     angular (§39). -/
 theorem log_eigenvalue_splits (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) :
     Real.log |a * b| = Real.log |a| + Real.log |b| := by
   rw [abs_mul]
   exact Real.log_mul (abs_ne_zero.mpr ha) (abs_ne_zero.mpr hb)
 
-/-- **LOS TRES VALORES.**  `log|spec| = -log2, -2log2, -2log2`, y su
-    suma es `-5 log 2 = log(1/32)`. -/
+/-- **THE THREE VALUES.**  `log|spec| = -log2, -2log2, -2log2`, and their
+    sum is `-5 log 2 = log(1/32)`. -/
 theorem three_log_eigenvalues :
     Real.log (1/2) = -Real.log 2 ∧
     Real.log (1/4) = -(2 * Real.log 2) ∧
@@ -13957,9 +13957,9 @@ theorem three_log_eigenvalues :
         show (4:ℝ) = 2^(2:ℕ) by norm_num, Real.log_pow, Real.log_one]
     push_cast; ring
 
-/-- **`K(0)` ES LA COMBINACIÓN ADITIVA DE LAS MISMAS CARAS.**
-    `K(0) = log5 - logπ + ψ(1/4)`: cara φ el `log 5`, cara π el
-    resto.  Y `θ'(0) = K(0)/2` (§39, §40). -/
+/-- **`K(0)` IS THE ADDITIVE COMBINATION OF THE SAME FACES.**
+    `K(0) = log5 - logπ + ψ(1/4)`: φ face the `log 5`, π face the
+    rest.  And `θ'(0) = K(0)/2` (§39, §40). -/
 theorem kernel_is_the_additive_combination (h : gauss_digamma_quarter) :
     Real.log (5 / Real.pi) + Real.digamma (1/4)
       = Real.log 5 - Real.log Real.pi
@@ -13970,11 +13970,11 @@ theorem kernel_is_the_additive_combination (h : gauss_digamma_quarter) :
 
 /-! ### (B) Las dos anulaciones, cruzadas -/
 
-/-- **EL ESPECTRO: SE ANULA LA SUMA DE VALORES.**  Traza cero. -/
+/-- **THE SPECTRUM: THE SUM OF VALUES VANISHES.**  Zero trace. -/
 theorem spectrum_value_sum_vanishes :
     (1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0 := by norm_num
 
-/-- **PERO NO LA DE LOGARITMOS.**  `Σ log|spec_k| = -5 log 2 ≠ 0`. -/
+/-- **BUT NOT THE SUM OF LOGARITHMS.**  `Σ log|spec_k| = -5 log 2 ≠ 0`. -/
 theorem spectrum_log_sum_does_not_vanish :
     -(5 * Real.log 2) ≠ 0 := by
   have h : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
@@ -13982,26 +13982,26 @@ theorem spectrum_log_sum_does_not_vanish :
   apply h
   linarith
 
-/-- **LOS CEROS: SE ANULA LA SUMA DE LOGARITMOS.**  Por el pareo
-    `r' = 1/r`, que viene de la ecuación funcional. -/
+/-- **THE ZEROS: THE SUM OF LOGARITHMS VANISHES.**  Through the pairing
+    `r' = 1/r`, which comes from the functional equation. -/
 theorem zeros_log_sum_vanishes (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1/r) = 0 :=
   pair_log_vanishes r hr
 
-/-- **Y LA DE VALORES ES `E`.**  `Σ(|z_ρ|-1) = 0` syss todo módulo
-    vale uno. -/
+/-- **AND THE SUM OF VALUES IS `E`.**  `Σ(|z_ρ|-1) = 0` iff every modulus
+    equals one. -/
 theorem zeros_value_sum_is_E (r : ℝ) (hr : 0 < r) :
     ((r - 1) + (1/r - 1) = 0) ↔ r = 1 := by
   rw [excess_is_a_square r hr]
   exact lower_end_attained_iff r hr
 
-/-- **EL CRUCE.**
+/-- **THE CROSSING.**
 
-      spec Ω̂    Σ valores = 0        Σ log ≠ 0
-      {z_ρ}     Σ valores = E        Σ log = 0
+      spec Ω̂    Σ values = 0        Σ log ≠ 0
+      {z_ρ}     Σ values = E        Σ log = 0
 
-    En el espectro se anula la aditiva; en los ceros la
-    multiplicativa.  E pide que en los ceros se anulen LAS DOS. -/
+    In the spectrum the additive one vanishes; in the zeros the
+    multiplicative one.  E asks that in the zeros BOTH vanish. -/
 theorem crossed_vanishings (r : ℝ) (hr : 0 < r) :
     -- spectrum: values yes, logarithms no
     ((1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0) ∧
@@ -14013,12 +14013,12 @@ theorem crossed_vanishings (r : ℝ) (hr : 0 < r) :
    pair_log_vanishes r hr, zeros_value_sum_is_E r hr⟩
 
 
-/-! ### (C) Lo que falta tiene nombre -/
+/-! ### (C) What is missing has a name -/
 
-/-- **EL MISMO DOS EN LAS CUATRO POSICIONES.**  El exponente de
-    `det = 2⁻⁵`, la constante de `r+r'=2`, el grado de `x²=x+1` y
-    `|ker G|`.  Y la desviación tiene el tipo de `χ₄`, la coordenada
-    2-ádica del conductor `20 = 2²·5`. -/
+/-- **THE SAME TWO IN THE FOUR POSITIONS.**  The exponent of
+    `det = 2⁻⁵`, the constant of `r+r'=2`, the degree of `x²=x+1` and
+    `|ker G|`.  And the deviation has the type of `χ₄`, the
+    2-adic coordinate of the conductor `20 = 2²·5`. -/
 theorem the_same_two_again :
     ((φ : ℝ)^2 = φ + 1) ∧
     ((1:ℝ)/mu3 = 2) ∧
@@ -14028,23 +14028,23 @@ theorem the_same_two_again :
    fun r hr => (am_gm_fixed_at_one r hr).1,
    chi_four_is_odd⟩
 
-/-- **EL ENSAMBLAJE.**  `Ω̂` y `Λ` son el mismo par de caras: uno las
-    combina por producto, otro por suma, y `log` va de una a otra.
-    Sus anulaciones están cruzadas, y lo que E añade a los ceros es
-    la anulación que el espectro ya tiene. -/
+/-- **THE ASSEMBLY.**  `Ω̂` and `Λ` are the same pair of faces: one
+    combines them by product, the other by sum, and `log` goes from one to the other.
+    Their vanishings are crossed, and what E adds to the zeros is
+    the vanishing the spectrum already has. -/
 theorem omega_and_lambda_are_one_pair (h : gauss_digamma_quarter) (r : ℝ)
     (hr : 0 < r) :
-    -- la misma pareja, combinada de dos modos
+    -- the same pair, combined in two ways
     (∀ a b : ℝ, a ≠ 0 → b ≠ 0 →
         Real.log |a * b| = Real.log |a| + Real.log |b|) ∧
     (Real.log (5 / Real.pi) + Real.digamma (1/4)
       = Real.log 5 - Real.log Real.pi
         - Real.eulerMascheroniConstant
         - Real.log (2 * 4) - Real.pi / 2) ∧
-    -- las dos anulaciones cruzadas
+    -- the two crossed vanishings
     ((1:ℝ)/2 + (-(1/4)) + (-(1/4)) = 0) ∧
     (Real.log r + Real.log (1/r) = 0) ∧
-    -- y el mismo dos
+    -- and the same two
     ((φ : ℝ)^2 = φ + 1) ∧ ((1:ℝ)/mu3 = 2) :=
   ⟨fun a b ha hb => log_eigenvalue_splits a b ha hb,
    conductor_in_archimedean_kernel h,
@@ -14052,84 +14052,84 @@ theorem omega_and_lambda_are_one_pair (h : gauss_digamma_quarter) (r : ℝ)
    phi_sq, contraction_is_kernel⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `pair_log_vanishes` en `log_is_the_descent`;
-      `excess_is_a_square`, `lower_end_attained_iff` en
-      `E_equality_case`/`the_sandwich`; `am_gm_fixed_at_one` en
-      `li_map_ternary`; `chi_four_is_odd` en `deviation_is_chi_four`;
-      `gauss_digamma_quarter`, `conductor_in_archimedean_kernel` en
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `pair_log_vanishes` in `log_is_the_descent`;
+      `excess_is_a_square`, `lower_end_attained_iff` in
+      `E_equality_case`/`the_sandwich`; `am_gm_fixed_at_one` in
+      `li_map_ternary`; `chi_four_is_odd` in `deviation_is_chi_four`;
+      `gauss_digamma_quarter`, `conductor_in_archimedean_kernel` in
       `free_orbit_gap`; `phi_sq`, `mu3`, `contraction_is_kernel`,
-      `G`, `ztwenty_star` en el compilado.
+      `G`, `ztwenty_star` in the compiled file.
 
-   2. `three_log_eigenvalues`: `log(1/4) = -2 log 2` vía
-      `Real.log_pow`.  Si la reescritura no cierra, usar
-      `Real.log_inv` y `Real.log_pow` por separado.
+   2. `three_log_eigenvalues`: `log(1/4) = -2 log 2` via
+      `Real.log_pow`.  If the rewriting does not close, use
+      `Real.log_inv` and `Real.log_pow` separately.
 
-   3. LAS CIFRAS (verify_all.py bloque 29):
+   3. THE FIGURES (verify_all.py block 29):
         log|spec| = -0.693147, -1.386294, -1.386294
-        Σ = -3.46573590 = -5 log 2, exacto
-        traza = 0.00e+00
+        Σ = -3.46573590 = -5 log 2, exact
+        trace = 0.00e+00
         K(0) = +1.609438 (φ) - 5.372183 (π) = -3.762746
         θ'(0) = K(0)/2 = -1.881372753396
 
-   4. ALCANCE.  NO se formaliza E.  Lo que aporta es que `Ω̂` y `Λ`
-      no son objetos análogos sino el MISMO par de caras con dos
-      combinaciones, y que las anulaciones están cruzadas: el
-      espectro tiene traza nula y producto no trivial; los ceros,
-      producto trivial y traza abierta.
+   4. SCOPE.  E is NOT formalised.  What it contributes is that `Ω̂` and `Λ`
+      are not analogous objects but the SAME pair of faces with two
+      combinations, and that the vanishings are crossed: the
+      spectrum has zero trace and non-trivial product; the zeros,
+      trivial product and open trace.
 
-   5. LO QUE ESTE MÓDULO NO AFIRMA.  Que el espectro tenga traza nula
-      NO implica que los ceros la tengan.  Son objetos distintos con
-      la misma estructura de caras; el cruce es una observación
-      sobre esa estructura, no un argumento de transferencia.  E
-      sigue siendo el enunciado sobre los ceros. -/
+   5. WHAT THIS MODULE DOES NOT ASSERT.  That the spectrum have zero trace
+      does NOT imply that the zeros have it.  They are distinct objects with
+      the same structure of faces; the crossing is an observation
+      about that structure, not a transfer argument.  E
+      remains the statement about the zeros. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: discriminant_chain  (sección 44) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 44: discriminant_chain ══════════════ -/
 /-
-  §10.BD — LA CADENA DE DISCRIMINANTES: 5 → 1 → 0
-  ================================================
-  QUÉ AFIRMA.  Los tres niveles de la identidad son el MISMO
-  polinomio cuadrático `x² - e₁x + e₂`, con `e₂` desplazado y el
-  discriminante bajando:
+  §10.BD — THE CHAIN OF DISCRIMINANTS: 5 → 1 → 0
+  ==============================================
+  WHAT IT ASSERTS.  The three levels of the identity are the SAME
+  quadratic polynomial `x² - e₁x + e₂`, with `e₂` shifted and the
+  discriminant coming down:
 
-      nivel        par            e₂     e₁          disc
-      origen       {φ, 1-φ}       -1     1           5
-      decoración   {φ, 1/φ}        1     √5          1
-      ceros        {r, 1/r}        1     2  ← E      0
+      level        pair           e₂     e₁          disc
+      origin       {φ, 1-φ}       -1     1           5
+      decoration   {φ, 1/φ}        1     √5          1
+      zeros        {r, 1/r}        1     2  ← E      0
 
-  ORIGEN.  `x² - x - 1 = 0` ES `φ² = φ + 1`.  Su discriminante es
-  `5`: el DISCRIMINANTE DE ℚ(√5), la parte impar del conductor
+  ORIGIN.  `x² - x - 1 = 0` IS `φ² = φ + 1`.  Its discriminant is
+  `5`: the DISCRIMINANT OF ℚ(√5), the odd part of the conductor
   `20 = 4·5`.
 
-  DECORACIÓN.  El par `{φ, 1/φ}` de `|2cos(πa/5)|` (§41).  Y
-  `φ - 1/φ = 1` EXACTAMENTE, porque `1/φ = φ - 1`.  Discriminante
-  `1`: la unidad.
+  DECORATION.  The pair `{φ, 1/φ}` of `|2cos(πa/5)|` (§41).  And
+  `φ - 1/φ = 1` EXACTLY, because `1/φ = φ - 1`.  Discriminant
+  `1`: the unit.
 
-  CEROS.  `E` dice `disc = 0`.  Cota actual `≤ 1.389015·10⁻⁶`
-  (§33), luego `|r - 1/r| ≤ 1.178565·10⁻³`.
+  ZEROS.  `E` says `disc = 0`.  Current bound `≤ 1.389015·10⁻⁶`
+  (§33), hence `|r - 1/r| ≤ 1.178565·10⁻³`.
 
-  LA IDENTIDAD QUE LOS UNE.  `disc = e₁² - 4e₂ = (e₁-2)(e₁+2) +
-  4(1-e₂)`, y el término `4(1-e₂)` DESAPARECE cuando `e₂ = 1`.  Por
-  eso decoración y ceros —los dos pares RECÍPROCOS— son los
-  comparables, y su comparación es directa:
+  THE IDENTITY THAT JOINS THEM.  `disc = e₁² - 4e₂ = (e₁-2)(e₁+2) +
+  4(1-e₂)`, and the term `4(1-e₂)` DISAPPEARS when `e₂ = 1`.  That is
+  why decoration and zeros —the two RECIPROCAL pairs— are the
+  comparable ones, and their comparison is direct:
 
-      decoración   |φ - 1/φ| = 1                   EXACTO
-      ceros        |r - 1/r| ≤ 1.178565·10⁻³       E dice 0
-      razón de colapso                             848.5
+      decoration   |φ - 1/φ| = 1                   EXACT
+      zeros        |r - 1/r| ≤ 1.178565·10⁻³       E says 0
+      collapse ratio                               848.5
 
-  LO QUE REENCUADRA.  La «quinta identidad» no es una instancia más
-  de `φ²=φ+1`: es el MISMO polinomio con `e₂` desplazado de `-1`
-  —el par de Galois, `{φ, 1-φ}`— a `1` —el par recíproco,
-  `{r, 1/r}`—, y el discriminante bajando `5 → 1 → 0`.
+  WHAT IT REFRAMES.  The “fifth identity” is not one more instance
+  of `φ²=φ+1`: it is the SAME polynomial with `e₂` shifted from `-1`
+  —the Galois pair, `{φ, 1-φ}`— to `1` —the reciprocal pair,
+  `{r, 1/r}`—, and the discriminant coming down `5 → 1 → 0`.
 
-  El descenso `F₁` ES ese desplazamiento, y `E` es que el
-  discriminante llegue a cero.
+  The `F₁` descent IS that shift, and `E` is that the
+  discriminant reach zero.
 
-  ALCANCE.  Se formalizan los tres pares, sus funciones simétricas y
-  la identidad que los une.  NO se formaliza E.
+  SCOPE.  The three pairs, their symmetric functions and
+  the identity that joins them are formalised.  E is NOT formalised.
 -/
 
 
