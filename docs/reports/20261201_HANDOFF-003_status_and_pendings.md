@@ -47,7 +47,7 @@ contract; the line numbers are the manuscript at `ef14b95`.
    before `1e3fc32`); chapters total 9 849 lines.
 8. **Lean.** 5 712 theorems, 0 axioms, 0 `sorry`; 9
    `linter.unusedDecidableInType` warnings + 1 `unusedSectionVars` (§2.9).
-9. **Citations.** `citation.csl.json` = 179 records driving
+9. **Citations.** `citation.csl.json` = 178 records driving
    `src/bibliography.bib`, `CITATION.cff` and `.zenodo.json`; 0 records of
    type `posted-content` (§2.8). The one identity question is still §2.1.
 10. **Contract.** `docs/witness-contract.md` (1 207 lines, md5
@@ -279,6 +279,10 @@ paper the verification note in the title adds no information and risks
 overclaiming. Applied in `04-mersenne-cr` at `33b49dd` (title, package
 description, Lean header), with the regenerated artifacts at `4c5421a`. This
 row is a record of the ruling, not an open decision.
+
+### 2.13 `granularity` carries no verifiable public deposit (recorded)
+
+`granularity` carries no verifiable public deposit: the CSL entry was retired (no DOI, no record; four search routes exhausted). If a deposit appears, re-add with its concept DOI and "Preprint". Retired in `50c24e0` (`fix(citations): retire the unverifiable granularity entry`), which removed `gonzalez26granularity` from `citation.csl.json` and regenerated `src/bibliography.bib`, `CITATION.cff` and `.zenodo.json`; no `\cite` key named it (the only occurrences were the generated `.bib` and the allow-list of `scripts/tasks/preprint-notes.ts`). This row records the retirement, not an open decision.
 
 ---
 

@@ -10,6 +10,8 @@
 | **repository** | `02-odd-zeta` at `b3cd7ce` (`chore: release v2.0.2`), tree clean, `origin/main` in sync |
 | **companion** | deconvolution of the process reports of `scratch/wit_std/` and of this repository's `docs/reports/` (§9); those keep the audit trail, this page carries only what a decision would change |
 
+> **Superseded (2026-12-02):** the DOI convention argued in §D2 ("Concept DOI; cited in its version …") was retired; the live rule is docs/citations.md. This page is kept as a dated snapshot and is not a source of doctrine.
+
 **Scope.** Each row states one decision, quotes the text it would change
 verbatim, lists the options, and gives the condition that closes it. Nothing
 here is applied: this page edits no manuscript, no contract, no test. Line
