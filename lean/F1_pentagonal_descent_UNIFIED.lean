@@ -66192,501 +66192,501 @@ end
 
 
   ── §150 ──
-  1. `φ ^ (lam_c φ)` es `Real.rpow` (exponente real).  Verificar que
-     elabora como tal y no como `npow`.  Si hace falta,
-     `Real.rpow φ (lam_c φ)` explícito.
+  1. `φ ^ (lam_c φ)` is `Real.rpow` (real exponent).  Check that
+     it elaborates as such and not as `npow`.  If necessary,
+     explicit `Real.rpow φ (lam_c φ)`.
 
-  2. `clause_four`, `clause_three`, `clause_five` son `[C]`: entradas en
-     la firma.  El corpus las prueba en `phi_euler_mersenne_connector`
-     (`golden_mersenne.lean:593`).  ⚠ NO son teoremas de este archivo.
-     Al integrar, sustituir por las proyecciones del conector.
+  2. `clause_four`, `clause_three`, `clause_five` are `[C]`: entries in
+     the signature.  The corpus proves them in `phi_euler_mersenne_connector`
+     (`golden_mersenne.lean:593`).  ⚠ They are NOT theorems of this file.
+     At integration time, replace them by the projections of the connector.
 
-  3. `lam_c` duplica `lambda_log` (golden_mersenne:97) y los `lam_p`/`lam_r`
-     de §146/§147.  UNA SOLA al integrar.
+  3. `lam_c` duplicates `lambda_log` (golden_mersenne:97) and the `lam_p`/`lam_r`
+     of §146/§147.  ONLY ONE at integration time.
 
-  4. `mtwo_c`, `units_c`, `ncond_c` duplican `F1PCFUnified.mersenne 2`,
-     `ztwenty_star.card` y el conductor.  Al integrar, derivarlos.
+  4. `mtwo_c`, `units_c`, `ncond_c` duplicate `F1PCFUnified.mersenne 2`,
+     `ztwenty_star.card` and the conductor.  At integration time, derive them.
 
-  5. `Tstar_in_connector_clauses` — tras los tres `rw` el objetivo es
-     aritmética con `1/2`, `3/2`, `59/40`, `1/8`; `norm_num` debería
-     cerrarlo.  Si el cast `((3:ℕ):ℝ)` de `mtwo_c` estorba, `push_cast`
-     antes.
+  5. `Tstar_in_connector_clauses` — after the three `rw` the goal is
+     arithmetic with `1/2`, `3/2`, `59/40`, `1/8`; `norm_num` should
+     close it.  If the cast `((3:ℕ):ℝ)` of `mtwo_c` gets in the way, `push_cast`
+     first.
 
-  6. `clause_five_generates_ker_and_im` usa `h 1`, `h 2`, `h 3` con
-     argumentos reales: `(1:ℝ)`, `(2:ℝ)`, `(3:ℝ)`.  Los `2^1 = 2`,
-     `2^2 = 4`, `2^3 = 8` en `Real.rpow` necesitan
-     `Real.rpow_natCast` o `Real.rpow_one`/`Real.rpow_two`.  Si
-     `norm_num` no los reduce, añadir esos lemas.
+  6. `clause_five_generates_ker_and_im` uses `h 1`, `h 2`, `h 3` with
+     real arguments: `(1:ℝ)`, `(2:ℝ)`, `(3:ℝ)`.  The `2^1 = 2`,
+     `2^2 = 4`, `2^3 = 8` in `Real.rpow` need
+     `Real.rpow_natCast` or `Real.rpow_one`/`Real.rpow_two`.  If
+     `norm_num` does not reduce them, add those lemmas.
 
-  7. `beta_t_is_clause_four_times_its_inverse` usa `Real.rpow_add`;
-     verificar la firma (pide `0 < φ`).
+  7. `beta_t_is_clause_four_times_its_inverse` uses `Real.rpow_add`;
+     check the signature (it requires `0 < φ`).
 
 
   ── §151 ──
-  1. `w_is_polar` usa `Complex.abs_mul_exp_arg_mul_I`.  Verificar el
-     nombre y el orden de los factores; en Mathlib actual el enunciado
-     es `abs z * exp (arg z * I) = z`, luego puede hacer falta `.symm`.
+  1. `w_is_polar` uses `Complex.abs_mul_exp_arg_mul_I`.  Check the
+     name and the order of the factors; in current Mathlib the statement
+     is `abs z * exp (arg z * I) = z`, so `.symm` may be needed.
 
-  2. `unit_modulus_on_the_line` — el paso de `normSq` a `abs` vía
-     `congrArg Real.sqrt`: si `simpa [Complex.abs_apply]` no cierra,
-     usar `Real.sqrt_inj` con las dos no negatividades.
+  2. `unit_modulus_on_the_line` — the step from `normSq` to `abs` via
+     `congrArg Real.sqrt`: if `simpa [Complex.abs_apply]` does not close it,
+     use `Real.sqrt_inj` with the two nonnegativity facts.
 
-  3. `line_iff_unit_modulus` — la dirección (⟹) pasa por elevar al
-     cuadrado; `Complex.sq_abs` da `abs z ^ 2 = normSq z`.  El
-     `nlinarith [h2]` final debería reducir `(x−1)² + y² = x² + y²` a
-     `x = 1/2`; si resiste, `linarith` tras expandir.
+  3. `line_iff_unit_modulus` — the direction (⟹) goes through squaring the
+     both sides; `Complex.sq_abs` gives `abs z ^ 2 = normSq z`.  The final
+     `nlinarith [h2]` should reduce `(x−1)² + y² = x² + y²` to
+     `x = 1/2`; if it resists, `linarith` after expanding.
 
-  4. `wick_turn_order_four` — `Complex.I ^ 4 = 1` por
-     `simp [pow_succ, Complex.I_mul_I]`; alternativa `Complex.I_pow_four`
-     si existe en la versión.
+  4. `wick_turn_order_four` — `Complex.I ^ 4 = 1` by
+     `simp [pow_succ, Complex.I_mul_I]`; alternative `Complex.I_pow_four`
+     if it exists in the version.
 
-  5. `zpow_eq_one_iff_right₀` — verificar el nombre; alternativas
-     `zpow_eq_one_iff_right`, o probar a mano por `Real.log_zpow`.
+  5. `zpow_eq_one_iff_right₀` — check the name; alternatives
+     `zpow_eq_one_iff_right`, or prove it by hand via `Real.log_zpow`.
 
-  6. `WickRotation` es `[C]`: nombra `wick_rotation` de §131, ya
-     probado allí.  ⚠ NO se usa en ningún teorema de este archivo.
+  6. `WickRotation` is `[C]`: it names `wick_rotation` of §131, already
+     proved there.  ⚠ It is NOT used in any theorem of this file.
 
-  7. `w_coord`, `rad_w`, `arg_w` DUPLICAN `liMap`, `zeroCoord` y el `zc` de
-     §141.  Al integrar, borrar y citar.  `radius_one_on_the_line_rho`
-     duplica el de §148 con otra firma (sobre `ρ`, no sobre `β,γ`);
-     unificar.
+  7. `w_coord`, `rad_w`, `arg_w` DUPLICATE `liMap`, `zeroCoord` and the `zc` of
+     §141.  At integration time, delete and cite.  `radius_one_on_the_line_rho`
+     duplicates the one in §148 with a different signature (over `ρ`, not over `β,γ`);
+     unify.
 
 
   ── §152 ──
-  1. `both_are_nodes_of_the_same_segment` — los cuatro `nlinarith` con
-     las cotas del coseno; si el `constructor <;> ... <;>` encadenado no
-     reparte bien las hipótesis, separar en dos `have` explícitos, uno
-     por cada `trZ`.
+  1. `both_are_nodes_of_the_same_segment` — the four `nlinarith` with
+     the cosine bounds; if the chained `constructor <;> ... <;>` does not
+     distribute the hypotheses well, split into two explicit `have`s, one
+     for each `trZ`.
 
-  2. `quarter_turn_trace_is_zero` — `Real.cos_pi_div_two`; verificar que
-     el `show` reduce `2*π/4` a `π/2` antes del `rw`.
+  2. `quarter_turn_trace_is_zero` — `Real.cos_pi_div_two`; check that
+     the `show` reduces `2*π/4` to `π/2` before the `rw`.
 
-  3. `discreteness_from_the_product` duplica `units_are_isolated` de
-     §140.5.  Al integrar, una sola.
+  3. `discreteness_from_the_product` duplicates `units_are_isolated` of
+     §140.5.  At integration time, keep only one.
 
-  4. `trZ` duplica `trZeta`/`node_seg` de §129/§148.  Una sola.
+  4. `trZ` duplicates `trZeta`/`node_seg` of §129/§148.  Keep only one.
 
-  5. `gamma_face` y `unit_group_is_product` son `True`: MARCADORES de nombre
-     para el grafo.  ⚠ NO citarlos.  `RankIsFour` y `real_part_is_z_phi` son
-     entradas `[C]`: el rango de `𝒪_K` y `𝒪_K ∩ ℝ = ℤ[φ]` son clásicos,
-     no se prueban aquí.
+  5. `gamma_face` and `unit_group_is_product` are `True`: name MARKERS
+     for the graph.  ⚠ Do NOT cite them.  `RankIsFour` and `real_part_is_z_phi` are
+     `[C]` entries: the rank of `𝒪_K` and `𝒪_K ∩ ℝ = ℤ[φ]` are classical,
+     not proved here.
 
-  6. `missing_statement_has_two_faces` es la APLICACIÓN de la hipótesis
-     `real_part_is_z_phi`, no su prueba.  ⚠ Su contenido está en la
-     hipótesis, que es `[C]`.
+  6. `missing_statement_has_two_faces` is the APPLICATION of the hypothesis
+     `real_part_is_z_phi`, not its proof.  ⚠ Its content lies in the
+     hypothesis, which is `[C]`.
 
-  7. `pentagon_traces_are_golden` es `[C]` y no se usa: nombra los valores
-     `2cos(2π/5) = 1/φ`, `2cos(4π/5) = −φ`, que §129 tiene.
+  7. `pentagon_traces_are_golden` is `[C]` and is not used: it names the values
+     `2cos(2π/5) = 1/φ`, `2cos(4π/5) = −φ`, which §129 has.
 
 
   ── §153 ──
-  1. `angle_face_fixes_radius` — `Complex.abs_exp_of_real_mul_i` requiere
-     que el argumento sea `(θ : ℂ)` con `θ : ℝ`.  Si el coerción no
-     encaja, usar `Complex.abs_exp` con `(θ * I).re = 0`.
+  1. `angle_face_fixes_radius` — `Complex.abs_exp_of_real_mul_i` requires
+     that the argument be `(θ : ℂ)` with `θ : ℝ`.  If the coercion does not
+     fit, use `Complex.abs_exp` with `(θ * I).re = 0`.
 
-  2. `torsion_factor_leaves_the_radius` — el `nlinarith` sobre
-     `|z|⁴ = 1` con `|z| ≥ 0`: ruta explícita
+  2. `torsion_factor_leaves_the_radius` — the `nlinarith` on
+     `|z|⁴ = 1` with `|z| ≥ 0`: explicit route
        `have : (Complex.abs z ^ 2 - 1) * (Complex.abs z ^ 2 + 1) = 0`
-     y descartar el segundo factor por positividad.
+     and discard the second factor by positivity.
 
-  3. `free_factor_leaves_the_angle` usa `zpow_eq_one_iff_right₀`;
-     verificar el nombre (§151 nota 5).
+  3. `free_factor_leaves_the_angle` uses `zpow_eq_one_iff_right₀`;
+     check the name (§151 note 5).
 
-  4. `only_the_product_is_discrete` DUPLICA `units_are_isolated` (§140.5)
-     y `discreteness_from_the_product` (§152).  Al integrar, UNA SOLA.
+  4. `only_the_product_is_discrete` DUPLICATES `units_are_isolated` (§140.5)
+     and `discreteness_from_the_product` (§152).  At integration time, ONLY ONE.
 
   5. `radius_varies`, `mu_four_on_the_circle`, `i_on_circle_phi_on_axis`
-     son triviales; están para que la ortogonalidad polar quede escrita
-     por las dos caras.
+     are trivial; they are there so that polar orthogonality is written
+     out on both faces.
 
-  6. `dsc_q` duplica `discQ`/`disc_tn`/`disc_trace` de §138/§145/§147.
-     Una sola.
+  6. `dsc_q` duplicates `discQ`/`disc_tn`/`disc_trace` of §138/§145/§147.
+     Only one.
 
-  7. §153.5 es AUDITORÍA `[O]`.  `Dischargeable`, `classical_entry` y
-     `status_of` son una TABLA, y `decide` sólo verifica que es
-     consistente consigo misma — **no** que la clasificación sea
-     correcta.  ⚠ Marcar `[O]` en el grafo, nunca `[P]`.
+  7. §153.5 is an AUDIT `[O]`.  `Dischargeable`, `classical_entry` and
+     `status_of` are a TABLE, and `decide` only verifies that it is
+     consistent with itself — **not** that the classification is
+     correct.  ⚠ Mark `[O]` in the graph, never `[P]`.
 
-  8. `each_face_alone_leaves_a_continuum` es `True`: marcador de nombre.
-     ⚠ No citarlo.  El contenido está en `free_factor_leaves_the_angle`
-     y `torsion_factor_leaves_the_radius`.
+  8. `each_face_alone_leaves_a_continuum` is `True`: a name marker.
+     ⚠ Do not cite it.  The content is in `free_factor_leaves_the_angle`
+     and `torsion_factor_leaves_the_radius`.
 
 
   ── §154 ──
-  1. `norm_in_coordinates` — el `field_simp; nlinarith [h5]` sobre
-     `√5² = 5`.  Ruta alternativa: expandir a mano
-     `((a+b√5)/2)·((a−b√5)/2) = (a² − b²·5)/4` con `Real.sq_sqrt`.
+  1. `norm_in_coordinates` — the `field_simp; nlinarith [h5]` on
+     `√5² = 5`.  Alternative route: expand by hand
+     `((a+b√5)/2)·((a−b√5)/2) = (a² − b²·5)/4` with `Real.sq_sqrt`.
 
   2. `sqrt_five_gt_two` — `nlinarith` con `√5 ≥ 0` y `√5² = 5`.
-     Alternativa: `Real.lt_sqrt (by norm_num)` con `2² = 4 < 5`.
+     Alternative: `Real.lt_sqrt (by norm_num)` with `2² = 4 < 5`.
 
-  3. `b_ge_one_of_gt_two` — el `nlinarith` final necesita
-     `(b:ℝ) ≤ 0` y `√5 ≥ 0` para contradecir `2 < b·√5`.  Si resiste,
-     separar: `b·√5 ≤ 0` y `0 < 2`.
+  3. `b_ge_one_of_gt_two` — the final `nlinarith` needs
+     `(b:ℝ) ≤ 0` and `√5 ≥ 0` to contradict `2 < b·√5`.  If it resists,
+     split: `b·√5 ≤ 0` and `0 < 2`.
 
-  4. `case_norm_minus_one` / `case_norm_plus_one` — el paso
-     `1·√5 ≤ b·√5` usa `nlinarith [hs, hb']`; alternativa
+  4. `case_norm_minus_one` / `case_norm_plus_one` — the step
+     `1·√5 ≤ b·√5` uses `nlinarith [hs, hb']`; alternative
      `mul_le_mul_of_nonneg_right hb' hs`.
 
-  5. `the_two_bounds_are_phi_and_phi_sq` — el `field_simp; nlinarith`
-     sobre `((1+√5)/2)² = (3+√5)/2`: expandir da
+  5. `the_two_bounds_are_phi_and_phi_sq` — the `field_simp; nlinarith`
+     on `((1+√5)/2)² = (3+√5)/2`: expanding gives
      `(1 + 2√5 + 5)/4 = (6+2√5)/4 = (3+√5)/2` ✓.
 
-  6. `the_first_units` — los `push_cast; ring` sobre `unit_of 2 0 = 1`
-     y `unit_of 3 1 = (3+√5)/2`: directos.
+  6. `the_first_units` — the `push_cast; ring` on `unit_of 2 0 = 1`
+     and `unit_of 3 1 = (3+√5)/2`: direct.
 
-  7. `is_unit_coord` y la forma `(a+b√5)/2` con `a ≡ b (mod 2)` son `[C]`:
-     es la descripción de `𝒪_{ℚ(√5)}`.  ⚠ Lo probado aquí es la
-     MINIMALIDAD a partir de ella, no la descripción.
+  7. `is_unit_coord` and the form `(a+b√5)/2` with `a ≡ b (mod 2)` are `[C]`:
+     this is the description of `𝒪_{ℚ(√5)}`.  ⚠ What is proved here is the
+     MINIMALITY starting from it, not the description.
 
-  8. `no_unit_below_phi` se enuncia para `a,b ≥ 1`.  ⚠ El caso `b ≤ 0`
-     con `u > 1` NO se cubre aquí; §154.3 da la herramienta
-     (`b_ge_one_of_gt_two`) pero el ensamblaje completo requiere el
-     análisis de signos de los cuatro cuadrantes.
+  8. `no_unit_below_phi` is stated for `a,b ≥ 1`.  ⚠ The case `b ≤ 0`
+     with `u > 1` is NOT covered here; §154.3 gives the tool
+     (`b_ge_one_of_gt_two`) but the complete assembly requires the
+     sign analysis of the four quadrants.
 
-  9. `unit_of`, `conj_of` son propios de este módulo.  `sqrt_five_gt_two`
-     puede duplicar algo de §129/§136; al integrar, revisar.
+  9. `unit_of`, `conj_of` are specific to this module.  `sqrt_five_gt_two`
+     may duplicate something from §129/§136; at integration time, check.
 
 
   ── §155 ──
-  1. `Real.cos_nat_mul_pi` — verificar el nombre y el ORDEN del producto.
-     En Mathlib puede ser `Real.cos_nat_mul_two_pi`, o
-     `Real.cos_int_mul_pi`, con `(n : ℝ) * π` en vez de `π * n`.  Si el
-     orden estorba, `rw [mul_comm]` antes.
+  1. `Real.cos_nat_mul_pi` — check the name and the ORDER of the product.
+     In Mathlib it may be `Real.cos_nat_mul_two_pi`, or
+     `Real.cos_int_mul_pi`, with `(n : ℝ) * π` instead of `π * n`.  If the
+     order gets in the way, `rw [mul_comm]` first.
 
-  2. `character_is_cosine` — si `Real.cos_nat_mul_pi` no existe con esa
-     firma, probar por inducción: `cos 0 = 1`, `cos((n+1)π) = −cos(nπ)`
-     vía `Real.cos_add_pi`.
+  2. `character_is_cosine` — if `Real.cos_nat_mul_pi` does not exist with that
+     signature, prove by induction: `cos 0 = 1`, `cos((n+1)π) = −cos(nπ)`
+     via `Real.cos_add_pi`.
 
-  3. `sin_vanishes_iff_even` — la dirección (⟹) usa
-     `Real.sin_add_pi_div_two : sin (x + π/2) = cos x`.  Verificar el
-     nombre; alternativa `Real.sin_pi_div_two_sub`.  La dirección (⟸)
-     usa `Real.sin_nat_mul_pi`.
+  3. `sin_vanishes_iff_even` — the (⟹) direction uses
+     `Real.sin_add_pi_div_two : sin (x + π/2) = cos x`.  Check the
+     name; alternative `Real.sin_pi_div_two_sub`.  The (⟸) direction
+     uses `Real.sin_nat_mul_pi`.
 
-  4. `Klein := ZMod 2 × ZMod 2` con `decide`: barato (4 elementos).
-     ⚠ Es el grupo abstracto; que `im G ≅ V₄` es del corpus (`G_surj`),
-     NO se prueba aquí.
+  4. `Klein := ZMod 2 × ZMod 2` with `decide`: cheap (4 elements).
+     ⚠ This is the abstract group; that `im G ≅ V₄` belongs to the corpus (`G_surj`),
+     it is NOT proved here.
 
-  5. `trivial_zeros_at_even_negatives` y `RationalAtOddNegatives` son `[C]`
-     empaquetadas como aritmética trivial: nombran `ζ(−2n) = 0` y
-     `ζ(−1) = −1/12`, que NO se prueban aquí.  ⚠ No citarlas como si
-     dijeran algo sobre ζ.
+  5. `trivial_zeros_at_even_negatives` and `RationalAtOddNegatives` are `[C]`
+     packaged as trivial arithmetic: they name `ζ(−2n) = 0` and
+     `ζ(−1) = −1/12`, which are NOT proved here.  ⚠ Do not cite them as if
+     they said something about ζ.
 
-  6. ★ RETIRADOS en E‑193: `TwoOfTheThree` y
-     `the_correspondence_passes_through_tau` eran marcadores de una
-     limitación que NO existe.  Sustituidos por
-     `galois_is_the_apex_involution` (que reprueba
-     `galois_conj_is_one_sub` de CW6:52) y por
-     `even_character_selects_gamma_half` (que nombra
-     `both_actions_from_one_character` de §104.1).
-     ⚠ `both_actions_from_chi_five` sigue siendo `[C]`: el enunciado sobre
-     `χ₅` es del corpus, no se reprueba aquí.
+  6. ★ RETIRED in E‑193: `TwoOfTheThree` and
+     `the_correspondence_passes_through_tau` were markers of a
+     limitation that does NOT exist.  Replaced by
+     `galois_is_the_apex_involution` (which re-proves
+     `galois_conj_is_one_sub` of CW6:52) and by
+     `even_character_selects_gamma_half` (which names
+     `both_actions_from_one_character` of §104.1).
+     ⚠ `both_actions_from_chi_five` remains `[C]`: the statement about
+     `χ₅` is from the corpus, it is not re-proved here.
 
-  7. `character_reaches_the_radius` sólo encadena tres hechos ya
-     probados en otras secciones; su valor es documental.
+  7. `character_reaches_the_radius` only chains three facts already
+     proved in other sections; its value is documentary.
 
 
   ── §156 ──
-  1. `Complex.exp_pi_mul_I : exp (π * I) = -1` — verificar el nombre y
-     el ORDEN (`π * I` vs `I * π`).  Los `rw [mul_comm]` de
-     `rotor_at_one` dependen de eso.
+  1. `Complex.exp_pi_mul_I : exp (π * I) = -1` — check the name and
+     the ORDER (`π * I` vs `I * π`).  The `rw [mul_comm]` steps in
+     `rotor_at_one` depend on this.
 
-  2. `rotor_at_half` — la cadena `Complex.exp_mul_I` +
-     `Real.cos_pi_div_two` + `Real.sin_pi_div_two`.  Si `simp` no
-     cierra, dar los dos valores explícitos con `show`.
-     ⚠ ES LA CLÁUSULA (xiii) de §132; al integrar, citar
-     `quarter_turn_is_I` en vez de reprobar.
+  2. `rotor_at_half` — the chain `Complex.exp_mul_I` +
+     `Real.cos_pi_div_two` + `Real.sin_pi_div_two`.  If `simp` does not
+     close the goal, give the two explicit values with `show`.
+     ⚠ THIS IS CLAUSE (xiii) of §132; at integration time, cite
+     `quarter_turn_is_I` instead of re-proving.
 
   3. `rotor_on_integers` — `Complex.exp_nat_mul : exp (n * z) = exp z ^ n`;
-     verificar la firma (puede pedir `Complex.exp_nat_mul` con el
-     natural a la izquierda).
+     check the signature (it may require `Complex.exp_nat_mul` with the
+     natural number on the left).
 
-  4. `rotor_at_half_argument` — el `push_cast; ring` final tras
-     `Complex.exp_mul_I`: si los casts de `cos`/`sin` no encajan,
-     separar en dos `have` con `Complex.ofReal_cos`, `Complex.ofReal_sin`.
+  4. `rotor_at_half_argument` — the final `push_cast; ring` after
+     `Complex.exp_mul_I`: if the casts of `cos`/`sin` do not fit,
+     split into two `have`s with `Complex.ofReal_cos`, `Complex.ofReal_sin`.
 
-  5. `rotor_on_the_line` — el `ring_nf` con `I^2 = -1` es el paso
-     delicado.  Ruta alternativa: calcular
-     `I * π * (I * y) = I² * π * y = -π*y` a mano con
-     `Complex.I_mul_I` antes de cualquier `ring`.
+  5. `rotor_on_the_line` — the `ring_nf` with `I^2 = -1` is the
+     delicate step.  Alternative route: compute
+     `I * π * (I * y) = I² * π * y = -π*y` by hand with
+     `Complex.I_mul_I` before any `ring`.
 
-  6. `rotor_imaginary_vanishes_iff_even` DUPLICA `sin_vanishes_iff_even`
-     de §155.  Al integrar, UNA SOLA.
+  6. `rotor_imaginary_vanishes_iff_even` DUPLICATES `sin_vanishes_iff_even`
+     of §155.  At integration time, ONLY ONE.
 
   7. `Real.cos_nat_mul_pi`, `Real.sin_nat_mul_pi`,
-     `Real.sin_add_pi_div_two` — verificar nombres (§155 nota 3).
+     `Real.sin_add_pi_div_two` — check names (§155 note 3).
 
-  8. `rotor` duplica el rotor implícito de §132 (`rotor_at_three_angles`).
-     Al integrar, unificar.
+  8. `rotor` duplicates the implicit rotor of §132 (`rotor_at_three_angles`).
+     At integration time, unify.
 
 
   ── §157 ──
-  1. `pow_unbounded_of_one_lt` — verificar el nombre; en Mathlib actual
-     puede ser `exists_pow_gt` o `pow_unbounded_of_one_lt'`.  Ruta
-     alternativa: `Nat.exists_pow_gt` o por `Real.add_pow_le_pow_mul...`.
+  1. `pow_unbounded_of_one_lt` — check the name; in current Mathlib
+     it may be `exists_pow_gt` or `pow_unbounded_of_one_lt'`.  Alternative
+     route: `Nat.exists_pow_gt` or via `Real.add_pow_le_pow_mul...`.
 
-  2. `lattice_points_are_separated` — el paso `(1:ℤ) ≤ |j - k|` por
-     `omega` con `j ≠ k`; luego el cast.  Si `Int.cast_abs` no encaja,
-     usar `Int.cast_natAbs` o separar en los dos casos `j < k`, `k < j`.
+  2. `lattice_points_are_separated` — the step `(1:ℤ) ≤ |j - k|` by
+     `omega` with `j ≠ k`; then the cast.  If `Int.cast_abs` does not fit,
+     use `Int.cast_natAbs` or split into the two cases `j < k`, `k < j`.
 
   3. `three_appears_as`, `three_occurrence`, `how_three_appears`,
-     `Level`, `Translation`, `is_proved` son TABLAS.  `decide` verifica
-     que son consistentes consigo mismas, **no** que la clasificación
-     sea correcta.  ⚠ Marcar `[O]` en el grafo, nunca `[P]`.
+     `Level`, `Translation`, `is_proved` are TABLES.  `decide` verifies
+     that they are consistent with themselves, **not** that the classification
+     is correct.  ⚠ Mark `[O]` in the graph, never `[P]`.
 
-  4. `frobenius_theorem` es `[C]`: el teorema de Frobenius entra en la
-     firma como el conjunto `{1,2,4}`.  ⚠ NO se prueba aquí.
+  4. `frobenius_theorem` is `[C]`: the Frobenius theorem enters the
+     signature as the set `{1,2,4}`.  ⚠ It is NOT proved here.
 
-  5. `isometry_versus_dilation` es `True`: marcador de nombre.
-     ⚠ No citarlo.  El contenido está en `spectrum_is_unbounded` y en
+  5. `isometry_versus_dilation` is `True`: a name marker.
+     ⚠ Do not cite it.  The content is in `spectrum_is_unbounded` and in
      §155.
 
-  6. `log_lattice_in_dimension_one` DUPLICA `log_lattice_uniform` de
-     §140.5 y §153.  Al integrar, UNA SOLA.
+  6. `log_lattice_in_dimension_one` DUPLICATES `log_lattice_uniform` from
+     §140.5 and §153.  At integration time, ONLY ONE.
 
-  7. `free_part_has_rank_one` duplica `the_ranks` de §135 y
-     `unit_structure_components` de §154.  Una sola.
+  7. `free_part_has_rank_one` duplicates `the_ranks` from §135 and
+     `unit_structure_components` from §154.  Only one.
 
 
   ── §158 ──
-  1. `Closure`, `Entry`, `closure_of` son una TABLA de auditoría.
-     `decide` verifica que es consistente consigo misma, **no** que la
-     clasificación sea correcta.  ⚠ Marcar `[O]`, nunca `[P]`.
+  1. `Closure`, `Entry`, `closure_of` are an audit TABLE.
+     `decide` verifies that it is consistent with itself, **not** that the
+     classification is correct.  ⚠ Mark `[O]`, never `[P]`.
 
-  2. `gamma_r_fixed_point` DUPLICA `selfdual_fixed_point` de §156.
-     Al integrar, UNA SOLA.
+  2. `gamma_r_fixed_point` DUPLICATES `selfdual_fixed_point` from §156.
+     At integration time, ONLY ONE.
 
-  3. `binet_closes` duplica `inverse_is_signed_conjugate` (§155) y
-     `one_pair_one_sign` (§155).  Una sola.
+  3. `binet_closes` duplicates `inverse_is_signed_conjugate` (§155) and
+     `one_pair_one_sign` (§155).  Only one.
 
-  4. `binet_two_cases` duplica `eigenspaces_partition` (§155).
+  4. `binet_two_cases` duplicates `eigenspaces_partition` (§155).
 
-  5. `unit_structure_closes` duplica `unit_structure_components` (§154).
+  5. `unit_structure_closes` duplicates `unit_structure_components` (§154).
 
-  6. `lambda_closed` es `True`: marcador de que la entrada pasó de `[C]`
-     a citada.  ⚠ No citarlo.
+  6. `lambda_closed` is `True`: a marker that the entry went from `[C]`
+     to cited.  ⚠ Do not cite it.
 
 
   ── §159 ──
-  1. `Reading`, `reading_status`, `Item`, `item_status`, `form_of_e` son
-     TABLAS de auditoría.  `decide` verifica que son consistentes
-     consigo mismas, **no** que la clasificación sea correcta.
-     ⚠ Marcar `[O]`, nunca `[P]`.
+  1. `Reading`, `reading_status`, `Item`, `item_status`, `form_of_e` are
+     audit TABLES.  `decide` verifies that they are consistent
+     with themselves, **not** that the classification is correct.
+     ⚠ Mark `[O]`, never `[P]`.
 
-  2. `LOneIsTheAnchor`, `l_two_closed_form`, `l_four_closed_form` son `[N]`:
-     verificados a 22 dígitos (digamma para `s=1`, Hurwitz para `s=2,4`),
-     **NO probados**.  ⚠ No citarlos como teoremas.
-     `L(6,χ₅)` NO se enuncia: `identify` no lo resolvió a 30 dígitos.
+  2. `LOneIsTheAnchor`, `l_two_closed_form`, `l_four_closed_form` are `[N]`:
+     verified to 22 digits (digamma for `s=1`, Hurwitz for `s=2,4`),
+     **NOT proved**.  ⚠ Do not cite them as theorems.
+     `L(6,χ₅)` is NOT stated: `identify` did not resolve it to 30 digits.
 
-  3. `the_easy_direction` y `equality_iff_one` DUPLICAN `tr_ge_two` y
-     `tr_eq_two_iff` de §129/§137.  Al integrar, UNA SOLA.
+  3. `the_easy_direction` and `equality_iff_one` DUPLICATE `tr_ge_two` and
+     `tr_eq_two_iff` from §129/§137.  At integration time, ONLY ONE.
 
-  4. `disc_is_always_a_square` duplica `dsc_eq_odd_sq` (§137) y
-     `disc_is_the_odd_square` (§136).  Una sola.
+  4. `disc_is_always_a_square` duplicates `dsc_eq_odd_sq` (§137) and
+     `disc_is_the_odd_square` (§136).  Only one.
 
-  5. `item_three_closes` y `the_balance_of_section_159` repiten el
-     argumento de `only_the_product_is_discrete` (§153).  Al integrar,
-     citarlo en vez de reprobarlo.
+  5. `item_three_closes` and `the_balance_of_section_159` repeat the
+     argument of `only_the_product_is_discrete` (§153).  At integration time,
+     cite it instead of re-proving it.
 
-  6. `two_branches_not_two_readings` duplica `eigenspaces_partition`
-     (§155) y `binet_two_cases` (§158).
+  6. `two_branches_not_two_readings` duplicates `eigenspaces_partition`
+     (§155) and `binet_two_cases` (§158).
 
-  7. `item_five_remains` es `True`: marcador.  ⚠ No citarlo.
+  7. `item_five_remains` is `True`: marker.  ⚠ Do not cite it.
 
 
   ── §160 ──
-  1. `fixed_by_sigma_iff_real` — la dirección (⟹) usa
-     `congrArg Complex.im` y `Complex.conj_im : (conj z).im = -z.im`.
-     Verificar que `simp` lo aplica; si no, `rw [Complex.conj_im] at this`.
+  1. `fixed_by_sigma_iff_real` — the direction (⟹) uses
+     `congrArg Complex.im` and `Complex.conj_im : (conj z).im = -z.im`.
+     Check that `simp` applies it; if not, `rw [Complex.conj_im] at this`.
 
-  2. `basis_k` está tipada `Fin 4 → ℂ` con `match`; los `simp [basis_k]`
-     deben reducir cada caso.  Si el `match` no reduce, sustituir por
-     cuatro `def` separados o usar `![1, I, √5, I*√5]`.
+  2. `basis_k` is typed `Fin 4 → ℂ` with `match`; the `simp [basis_k]`
+     must reduce each case.  If the `match` does not reduce, replace it with
+     four separate `def`s or use `![1, I, √5, I*√5]`.
 
-  3. `phi_is_integral` — el `field_simp; nlinarith [h5]` sobre
-     `((1+√5)/2)² = (1+√5)/2 + 1`: expandido da
-     `(6+2√5)/4 = (3+√5)/2` ✓.  Si resiste, `ring_nf` antes.
+  3. `phi_is_integral` — the `field_simp; nlinarith [h5]` on
+     `((1+√5)/2)² = (1+√5)/2 + 1`: expanded it gives
+     `(6+2√5)/4 = (3+√5)/2` ✓.  If it resists, `ring_nf` first.
 
-  4. `quadratic_ring_of_integers` es `[C]`: la regla
-     `d ≡ 1 (mod 4) ⟹ 𝒪 = ℤ[(1+√d)/2]` es clásica estándar y NO se
-     prueba aquí.  Mathlib la tiene vía `Zsqrtd` y
-     `NumberField.RingOfIntegers`; al integrar, descargarla.
-     ⚠ Es la única `[C]` que este módulo introduce, y sustituye a
-     `real_part_is_z_phi`, que era mucho más fuerte.
+  4. `quadratic_ring_of_integers` is `[C]`: the rule
+     `d ≡ 1 (mod 4) ⟹ 𝒪 = ℤ[(1+√d)/2]` is standard classical and is NOT
+     proved here.  Mathlib has it via `Zsqrtd` and
+     `NumberField.RingOfIntegers`; at integration time, discharge it.
+     ⚠ It is the only `[C]` that this module introduces, and it replaces
+     `real_part_is_z_phi`, which was much stronger.
 
-  5. `integrality_is_intrinsic` y `the_monic_is_the_same` son casi
-     triviales a propósito: el CONTENIDO es que la condición no menciona
-     el cuerpo ambiente, y eso no se formaliza con un teorema sino con
-     la observación.  ⚠ No citarlos como si probaran (2) en general.
+  5. `integrality_is_intrinsic` and `the_monic_is_the_same` are almost
+     trivial on purpose: the CONTENT is that the condition does not mention
+     the ambient field, and that is not formalized with a theorem but with
+     the observation.  ⚠ Do not cite them as if they proved (2) in general.
 
-  6. `index_does_not_matter`, `state_after160` son marcadores `True`.
-     ⚠ No citarlos.
+  6. `index_does_not_matter`, `state_after160` are `True` markers.
+     ⚠ Do not cite them.
 
-  7. `the_chain_after_160` DUPLICA `the_closing_chain` (§137).  Al
-     integrar, UNA SOLA.
+  7. `the_chain_after_160` DUPLICATES `the_closing_chain` (§137).  At
+     integration time, keep a SINGLE one.
 
 
   ── §161 ──
-  1. `five_is_squarefree` por `interval_cases q` necesita cota superior;
-     si `q` no está acotado, usar: de `q² ∣ 5` sale `q² ≤ 5`, luego
-     `q ≤ 2`, y `4 ∤ 5`.  Ruta explícita:
+  1. `five_is_squarefree` via `interval_cases q` needs an upper bound;
+     if `q` is not bounded, use: from `q² ∣ 5` we get `q² ≤ 5`, then
+     `q ≤ 2`, and `4 ∤ 5`.  Explicit route:
        `have : q^2 ≤ 5 := Nat.le_of_dvd (by norm_num) hq`
        `interval_cases q <;> omega`
 
-  2. `squares_mod_four`, `congruence_from_norm`, `five_b_sq_is_b_sq` y
-     `norm_from_congruence` usan `omega` tras el `rcases` sobre la
-     paridad.  `omega` maneja `%` y `^2`?  ⚠ NO: `omega` es lineal.
-     **Hay que sustituir `n^2` por `n*n` y dar la expansión**:
+  2. `squares_mod_four`, `congruence_from_norm`, `five_b_sq_is_b_sq` and
+     `norm_from_congruence` use `omega` after the `rcases` on the
+     parity.  Does `omega` handle `%` and `^2`?  ⚠ NO: `omega` is linear.
+     **One must replace `n^2` by `n*n` and give the expansion**:
        `n = 2m` ⟹ `n² = 4m²` ⟹ `n² % 4 = 0`
        `n = 2m+1` ⟹ `n² = 4(m²+m)+1` ⟹ `n² % 4 = 1`
-     Escribir esos dos `have` con `obtain ⟨m, hm⟩` antes del `omega`.
-     **Éste es el punto delicado del módulo.**
+     Write those two `have`s with `obtain ⟨m, hm⟩` before the `omega`.
+     **This is the delicate point of the module.**
 
-  3. `quadratic_ring_is_Z_phi` — el `exact_mod_cast congrArg _ hc` puede
-     no elaborar; ruta: `have : (a:ℝ) - b = 2*c := by exact_mod_cast hc`.
+  3. `quadratic_ring_is_Z_phi` — the `exact_mod_cast congrArg _ hc` may
+     fail to elaborate; route: `have : (a:ℝ) - b = 2*c := by exact_mod_cast hc`.
 
-  4. `lucas_fib_same_parity` es recursión bien fundada sobre `n+2`;
-     Lean debería aceptarla con el `show` explícito.  El `omega` final
-     sí es lineal (suma de residuos), luego válido.
+  4. `lucas_fib_same_parity` is well-founded recursion on `n+2`;
+     Lean should accept it with the explicit `show`.  The final `omega`
+     is indeed linear (sum of residues), hence valid.
 
-  5. `lucas_n`, `fib_n` DUPLICAN `lucas`/`lucas_m` de §130/§138 y
-     `Nat.fib`.  Al integrar, UNA SOLA — y preferir `Nat.fib` de
-     Mathlib para `fib_n`.
+  5. `lucas_n`, `fib_n` DUPLICATE `lucas`/`lucas_m` of §130/§138 and
+     `Nat.fib`.  At integration time, ONLY ONE — and prefer Mathlib's `Nat.fib`
+     for `fib_n`.
 
-  6. `contrast_with_other_d` sólo compara residuos; el contraste real
-     (que para `d ≡ 2,3` no hay congruencia) NO se prueba: se enuncia
-     en el docstring.  ⚠ No citarlo como si lo probara.
+  6. `contrast_with_other_d` only compares residues; the real contrast
+     (that for `d ≡ 2,3` there is no congruence) is NOT proved: it is stated
+     in the docstring.  ⚠ Do not cite it as if it proved it.
 
 
   ── §162 ──
-  1. `reflection_inverts` DUPLICA `zc_reflect` de §151.  Al integrar,
-     UNA SOLA.  `map_neg_eq_map`: verificar el nombre (§151 nota 3).
+  1. `reflection_inverts` DUPLICATES `zc_reflect` of §151.  At integration time,
+     ONLY ONE.  `map_neg_eq_map`: check the name (§151 note 3).
 
-  2. `klein_partner_has_inverse_r` — el `rw` con `conj_preserves_r`
-     deja un objetivo `rfl`; si el orden de reescritura no encaja,
-     separar en dos `have`.
+  2. `klein_partner_has_inverse_r` — the `rw` with `conj_preserves_r`
+     leaves an `rfl` goal; if the rewriting order does not fit,
+     split into two `have`s.
 
-  3. `minimal_form` — el `hd` con `hk : a - b = 2*k` y luego
-     `push_cast; ring_nf; field_simp` es frágil.  Ruta más simple:
+  3. `minimal_form` — the `hd` with `hk : a - b = 2*k` and then
+     `push_cast; ring_nf; field_simp` is fragile.  Simpler route:
        `have : ((a-b)/2 : ℤ) * 2 = a - b := by omega`
-     y castear eso.
+     and cast that.
 
-  4. `inverse_is_unique` — los `field_simp at hy hz ⊢` seguidos de
-     `nlinarith`: si resiste, `y = y*(x*z) = (y*x)*z = z` a mano.
+  4. `inverse_is_unique` — the `field_simp at hy hz ⊢` followed by
+     `nlinarith`: if it resists, `y = y*(x*z) = (y*x)*z = z` by hand.
 
-  5. `a_is_unit`, `a_is_integer`, `zero_set_reflective` son PREDICADOS
-     parametrizados por `isUnitOf`/`isIntOf`: no se compromete una
-     definición de «entero algebraico», que en Mathlib es `IsIntegral ℤ`.
-     Al integrar, sustituir por `IsIntegral ℤ` sobre `𝒪_K`.
+  5. `a_is_unit`, `a_is_integer`, `zero_set_reflective` are PREDICATES
+     parametrized by `isUnitOf`/`isIntOf`: no definition of
+     «entero algebraico» is committed to, which in Mathlib is `IsIntegral ℤ`.
+     At integration time, substitute `IsIntegral ℤ` over `𝒪_K`.
 
-  6. `a_is_equivalent_to_e` y `five_reductions_no_proof` son marcadores `True`.
-     ⚠ **NO citarlos.**  Su única función es que la advertencia tenga un
-     nombre en el grafo.
+  6. `a_is_equivalent_to_e` and `five_reductions_no_proof` are `True` markers.
+     ⚠ **DO NOT cite them.**  Their only function is for the warning to have a
+     name in the graph.
 
-  7. `the_arithmetic_route` duplica `disc_is_the_odd_square` (§136) y
-     `disc_is_always_a_square` (§159).  Una sola.
+  7. `the_arithmetic_route` duplicates `disc_is_the_odd_square` (§136) and
+     `disc_is_always_a_square` (§159).  Only one.
 
 
   ── §163 ──
-  1. `Piece`, `Cancels`, `cancels_of`, `Lock`, `lock_is_in_operator` son
-     TABLAS de auditoría.  `decide` verifica consistencia interna, **no**
-     que la clasificación sea correcta.  ⚠ Marcar `[O]`, nunca `[P]`.
+  1. `Piece`, `Cancels`, `cancels_of`, `Lock`, `lock_is_in_operator` are
+     audit TABLES.  `decide` checks internal consistency, **not**
+     that the classification is correct.  ⚠ Mark `[O]`, never `[P]`.
 
-  2. `fejer_cancels_height` — el `field_simp` necesita `cosh ≠ 0`, que
-     `hc` provee.  Si el `mul_zero`/`cosh_zero` no reduce el
-     denominador, dar `show` explícito.
+  2. `fejer_cancels_height` — the `field_simp` needs `cosh ≠ 0`, which
+     `hc` provides.  If the `mul_zero`/`cosh_zero` does not reduce the
+     denominator, give an explicit `show`.
 
-  3. `every_ratio_is_in` — `zpow_sub₀` requiere `φ ≠ 0`; el
-     `zpow_natCast` convierte los dos.  Si el `field_simp` final resiste,
-     usar `div_eq_div_iff` con las dos no nulidades.
+  3. `every_ratio_is_in` — `zpow_sub₀` requires `φ ≠ 0`; the
+     `zpow_natCast` converts both.  If the final `field_simp` resists,
+     use `div_eq_div_iff` with the two non-vanishing facts.
 
-  4. `tower_eg` DUPLICA `tower_eig` (§142), `tower_eigen` (§143), `tower_q`
-     (§146), `towerH` (§145).  ⚠ **CINCO copias en la sesión.**  Al
-     integrar, UNA SOLA.
+  4. `tower_eg` DUPLICATES `tower_eig` (§142), `tower_eigen` (§143), `tower_q`
+     (§146), `towerH` (§145).  ⚠ **FIVE copies in the session.**  At
+     integration time, ONLY ONE.
 
-  5. `fejer_e` duplica `fejer_env` del corpus (`PCF_sesion_completa:13775`).
-     Al integrar, CITAR el original, no reproducirlo.
+  5. `fejer_e` duplicates `fejer_env` from the corpus (`PCF_sesion_completa:13775`).
+     At integration time, CITE the original, do not reproduce it.
 
-  6. `ratio_set_g`/`monomial_g` duplican `ratio_set` (§142) y `MonomialHalfP`
-     (§140).  El punto del módulo es que son `Iff.rfl`; al integrar,
-     citar los dos originales y borrar éstos.
+  6. `ratio_set_g`/`monomial_g` duplicate `ratio_set` (§142) and `MonomialHalfP`
+     (§140).  The point of the module is that they are `Iff.rfl`; at integration time,
+     cite the two originals and delete these.
 
-  7. `ratio_trace_floor` duplica `tr_ge_two_of_pos` (§129),
+  7. `ratio_trace_floor` duplicates `tr_ge_two_of_pos` (§129),
      `ratio_trace_ge_two` (§142), `the_easy_direction` (§159).
      ⚠ **CUATRO copias.**
 
 
   ── §164 ──
   1. `form_of_a`, `chain_to_e`, `about_a`, `negative_result`, `is_biconditional_half`,
-     `is_definitional`, `closed_an_entry` son TABLAS de censo.  `decide`
-     verifica los cardinales, **no** que la clasificación sea correcta ni
-     exhaustiva.  ⚠ Marcar `[O]`, nunca `[P]`.
+     `is_definitional`, `closed_an_entry` are census TABLES.  `decide`
+     checks the cardinalities, **not** that the classification is correct or
+     exhaustive.  ⚠ Mark `[O]`, never `[P]`.
 
   2. `the_common_shape` DUPLICA `the_closing_chain` (§137),
      `everything_given_integrality` (§132), `ratio_plus_gap_closes`
      (§142), `the_chain_after_160` (§160), `the_chain_closes` (§163).
-     ⚠ **SEIS copias de la misma cadena en la sesión.**  Al integrar,
-     UNA SOLA — y las otras ocho vías son las que aportan, no ésta.
+     ⚠ **SIX copies of the same chain in the session.**  At integration time,
+     ONLY ONE — and the other eight routes are the ones that contribute, not this one.
 
-  3. `margin_is_not_it` duplica `bound_becomes_vacuous`
-     (`PCF_sesion_completa:13766`).  Al integrar, CITAR el corpus.
+  3. `margin_is_not_it` duplicates `bound_becomes_vacuous`
+     (`PCF_sesion_completa:13766`).  At integration time, CITE the corpus.
 
-  4. `the_strongest_negative` duplica `squarefree_does_not_force_equality`
+  4. `the_strongest_negative` duplicates `squarefree_does_not_force_equality`
      (§159).
 
-  5. `one_of_two_faces` es aritmética trivial (`2−1 = 1`): sólo nombra
-     que de las dos caras una está probada.  ⚠ No aporta contenido.
+  5. `one_of_two_faces` is trivial arithmetic (`2−1 = 1`): it merely names
+     that of the two faces one is proved.  ⚠ It contributes no content.
 
-  6. `OneOpenThirtyNineAround` es `1 < 39`: marcador del balance.
-     ⚠ No citarlo como si dijera algo matemático.
+  6. `OneOpenThirtyNineAround` is `1 < 39`: a marker of the tally.
+     ⚠ Do not cite it as if it said something mathematical.
 
 
   ── §165 ──
   1. `mon_half`, `rat_set`, `realise_m`, `in_power_set`, `premise_a_m`,
-     `integ_conj`, `tr_m`, `tr_is_int`, `UnitStr`, `bin_tr` DUPLICAN
+     `integ_conj`, `tr_m`, `tr_is_int`, `UnitStr`, `bin_tr` DUPLICATE
      `MonomialHalfP`, `ratio_set`, `realiseP`, `integrality_conj`, `trace`,
-     `trace_is_alg_int`, `UnitStructure`, `binet_trace` del unificado.
-     Se reproducen para que la cadena quede en un solo enunciado.
-     ⚠ Al integrar, BORRAR y usar los originales — las `Iff.rfl`
-     seguirán siendo `Iff.rfl` porque las definiciones son idénticas.
+     `trace_is_alg_int`, `UnitStructure`, `binet_trace` of the unified file.
+     They are reproduced so that the chain stays in a single statement.
+     ⚠ At integration time, DELETE and use the originals — the `Iff.rfl`
+     will remain `Iff.rfl` because the definitions are identical.
 
-  2. `link_four_back` — el `rw [show 1/φ^k = φ^(-k) …]` necesita
-     `zpow_neg` y `φ ≠ 0`.  Si el `field_simp` interno no cierra, dar
-     `zpow_neg φ k` explícito.
+  2. `link_four_back` — the `rw [show 1/φ^k = φ^(-k) …]` needs
+     `zpow_neg` and `φ ≠ 0`.  If the inner `field_simp` does not close the goal, give
+     `zpow_neg φ k` explicitly.
 
-  3. `trace_with_character` — el `norm_num` final debe reducir
-     `((-1)*(-1))^k = 1`.  Si no, `rw [neg_mul_neg, one_pow]`.
+  3. `trace_with_character` — the final `norm_num` must reduce
+     `((-1)*(-1))^k = 1`.  If not, `rw [neg_mul_neg, one_pow]`.
 
   4. `norm_one_forces_even_k` duplica `parity_is_the_norm_condition`
-     (§132) y `norm_one_forces_even` (§132).  ⚠ TRES copias.
+     (§132) and `norm_one_forces_even` (§132).  ⚠ THREE copies.
 
-  5. `even_gives_b_zero` es casi trivial: nombra que `b = 0` da `t ∈ ℤ`.
-     El paso REAL —que `k` par implica `b = 0`— es Binet, y va dentro de
-     `bin_tr`.  ⚠ No citarlo como si probara la paridad.
+  5. `even_gives_b_zero` is almost trivial: it names that `b = 0` gives `t ∈ ℤ`.
+     The REAL step —that `k` even implies `b = 0`— is Binet, and it lives inside
+     `bin_tr`.  ⚠ Do not cite it as if it proved the parity.
 
-  6. `membership_is_e` es `[C]`: §105 del corpus.  ⚠ NO se prueba aquí.
+  6. `membership_is_e` is `[C]`: §105 of the corpus.  ⚠ NOT proved here.
 
-  7. `WhereTheContentIs` es `3 + 2 = 5`: marcador del balance.
-     ⚠ No citarlo.
+  7. `WhereTheContentIs` is `3 + 2 = 5`: a marker for the tally.
+     ⚠ Do not cite it.
 
 
   ── §166 ──
-  1. `Real.cos_nat_mul_pi` — verificar nombre y ORDEN del producto
-     (`π * n` vs `n * π`).  Si difiere, `rw [mul_comm]` antes.
-     Es el mismo riesgo que §155 nota 1.
+  1. `Real.cos_nat_mul_pi` — check the name and the ORDER of the product
+     (`π * n` vs `n * π`).  If it differs, `rw [mul_comm]` beforehand.
+     It is the same risk as §155 note 1.
 
-  2. `sign_is_the_rotor` — `Complex.exp_nat_mul` y
-     `Complex.exp_pi_mul_I`.  Mismo riesgo que §156 nota 3.
+  2. `sign_is_the_rotor` — `Complex.exp_nat_mul` and
+     `Complex.exp_pi_mul_I`.  Same risk as §156 note 3.
 
-  3. `rotor_link` segunda parte — la cadena `Complex.exp_mul_I` +
-     `Real.cos_pi_div_two` + `Real.sin_pi_div_two`.  Es §132
-     `quarter_turn_is_I`; al integrar, CITARLO en vez de reprobarlo.
+  3. `rotor_link` second part — the chain `Complex.exp_mul_I` +
+     `Real.cos_pi_div_two` + `Real.sin_pi_div_two`.  It is §132
+     `quarter_turn_is_I`; at integration time, CITE it instead of reproving it.
 
-  4. `lucas_f`, `fib_f` DUPLICAN `lucas` (§132), `lucas_n`/`fib_n` (§161).
-     ⚠ **TRES copias de Lucas, DOS de Fibonacci.**  Al integrar, una de
-     cada — y preferir `Nat.fib` de Mathlib.
+  4. `lucas_f`, `fib_f` DUPLICATE `lucas` (§132), `lucas_n`/`fib_n` (§161).
+     ⚠ **THREE copies of Lucas, TWO of Fibonacci.**  At integration time, one of
+     each — and prefer `Nat.fib` from Mathlib.
 
-  5. `norm_one_iff_even` duplica `parity_is_the_norm_condition` (§132),
+  5. `norm_one_iff_even` duplicates `parity_is_the_norm_condition` (§132),
      `norm_one_forces_even` (§132), `norm_one_forces_even_k` (§165).
      ⚠ **CUATRO copias.**
 
@@ -66694,145 +66694,145 @@ end
      `r_norm_is_one` duplica `r_quadratic_has_norm_one` (§132) y
      `r_has_norm_one` (§165).
 
-  7. `pentagon_link` es `[C]`: el valor `cos(π/5)`.  Mathlib lo tiene
-     (`Real.cos_pi_div_five`); al integrar, descargarlo.
+  7. `pentagon_link` is `[C]`: the value `cos(π/5)`.  Mathlib has it
+     (`Real.cos_pi_div_five`); at integration time, discharge it from there.
 
-  8. `correction_to_section165` y `link_four_touches_seven` son marcadores
-     aritméticos de la nota.  ⚠ No citarlos como contenido.
+  8. `correction_to_section165` and `link_four_touches_seven` are markers
+     of arithmetic in the note.  ⚠ Do not cite them as content.
 
 
   ── §167 ──
-  1. `quotient_lands_in_window` — el segundo `linarith` usa
-     `φ^(k+1) = φ^k · φ` vía `zpow_add₀`.  El `this.symm ▸ hhi` es
-     frágil; ruta segura:
+  1. `quotient_lands_in_window` — the second `linarith` uses
+     `φ^(k+1) = φ^k · φ` via `zpow_add₀`.  The `this.symm ▸ hhi` is
+     fragile; safe route:
        `have hexp : φ^(k+1) = φ^k * φ := by rw [zpow_add₀ …, zpow_one]`
        `rw [hexp] at hhi; linarith`
 
-  2. `unit_is_a_power_of_phi` — el `field_simp at h1; linarith` al final
-     convierte `u/φ^k = 1` en `u = φ^k`.  Si resiste,
+  2. `unit_is_a_power_of_phi` — the `field_simp at h1; linarith` at the end
+     turns `u/φ^k = 1` into `u = φ^k`.  If it resists,
        `have := (div_eq_one_iff_eq hk).mp h1`.
 
-  3. `floor_log_exists` es `[C]`: la existencia del `⌊log u/log φ⌋` es
-     arquimedianidad.  Mathlib lo tiene (`Int.log`, `zpow_log_le_self`);
-     al integrar, DESCARGARLO — no es Dirichlet.
+  3. `floor_log_exists` is `[C]`: the existence of `⌊log u/log φ⌋` is
+     Archimedean-ness.  Mathlib has it (`Int.log`, `zpow_log_le_self`);
+     at integration time, DISCHARGE IT — it is not Dirichlet.
 
-  4. `NoUnitBelowPhi` es `[C]` **con el cuadrante pendiente** (§167.6).
-     ⚠ NO citarlo como probado: §154 lo tiene para `a,b ≥ 1`.
+  4. `NoUnitBelowPhi` is `[C]` **with the quadrant still pending** (§167.6).
+     ⚠ DO NOT cite it as proved: §154 has it for `a,b ≥ 1`.
 
-  5. `units_are_a_group` y `hquot` son la estructura de grupo de `𝒪_K^×`,
-     elemental.  Al integrar, derivarlos de `Units` de Mathlib.
+  5. `units_are_a_group` and `hquot` are the group structure of `𝒪_K^×`,
+     elementary.  At integration time, derive them from Mathlib's `Units`.
 
-  6. `disc_is_square_167`, `product_one_167`, `reconstruct_167` DUPLICAN
+  6. `disc_is_square_167`, `product_one_167`, `reconstruct_167` DUPLICATE
      `disc_is_the_odd_square`, `product_is_one`,
-     `reconstruct_from_trace_and_odd` (§135–§136), y
+     `reconstruct_from_trace_and_odd` (§135–§136), and
      `disc_is_always_a_square` (§159), `r_has_norm_one` (§165),
-     `r_norm_is_one` (§166).  ⚠ **CINCO copias del disc, TRES del
-     producto.**  Al integrar, una de cada.
+     `r_norm_is_one` (§166).  ⚠ **FIVE copies of the disc, THREE of the
+     product.**  At integration time, one of each.
 
-  7. `b_ge_one_tool` duplica `b_ge_one_of_gt_two` (§154).
+  7. `b_ge_one_tool` duplicates `b_ge_one_of_gt_two` (§154).
 
   8. `Piece167`, `needs_dirichlet`, `one_less_classical_entry`,
      `QuadrantsIncomplete` son tablas y marcadores.  ⚠ `[O]`.
 
 
   ── §168 ──
-  1. `trace_bound_norm_plus`, segunda parte — la identidad
-     `(φ+1/φ) − (u+1/u) = (φ−u)(uφ−1)/(uφ)` la cierra `field_simp; ring`.
-     El `h2 : 0 < u*φ − 1` sale de `u > 1` y `φ > 1` por `nlinarith`.
-     Si resiste, dar `have : 1 < u * φ := one_lt_mul_of_lt_of_le …`.
+  1. `trace_bound_norm_plus`, second part — the identity
+     `(φ+1/φ) − (u+1/u) = (φ−u)(uφ−1)/(uφ)` is closed by `field_simp; ring`.
+     The `h2 : 0 < u*φ − 1` follows from `u > 1` and `φ > 1` by `nlinarith`.
+     If it resists, give `have : 1 < u * φ := one_lt_mul_of_lt_of_le …`.
 
-  2. `trace_bound_norm_minus`, segunda parte — misma forma con `+1` en
-     vez de `−1`, y ahí `positivity` basta.
+  2. `trace_bound_norm_minus`, second part — same form with `+1` instead
+     of `−1`, and there `positivity` suffices.
 
-  3. `phi_trace_values` — `(φ+1/φ)² = 5` sale de `φ² = φ+1` por
-     `field_simp; nlinarith`.  Es el mismo cálculo que
-     `disc_lucas_identity`; si resiste, expandir a mano:
-     `φ² + 2 + 1/φ² = (φ+1) + 2 + (2−φ) = 5` usando `1/φ = φ−1`.
+  3. `phi_trace_values` — `(φ+1/φ)² = 5` follows from `φ² = φ+1` by
+     `field_simp; nlinarith`.  It is the same computation as
+     `disc_lucas_identity`; if it resists, expand by hand:
+     `φ² + 2 + 1/φ² = (φ+1) + 2 + (2−φ) = 5` using `1/φ = φ−1`.
 
-  4. `no_unit_below_phi_universal` — los `hb : ubar = 1/u` salen de
-     `u·ubar = ±1` por `field_simp`.  ⚠ Verificar que `linarith` cierra
-     tras el `field_simp`; si no, `eq_div_of_mul_eq`.
+  4. `no_unit_below_phi_universal` — the `hb : ubar = 1/u` follow from
+     `u·ubar = ±1` by `field_simp`.  ⚠ Check that `linarith` closes
+     after the `field_simp`; if not, `eq_div_of_mul_eq`.
 
-  5. `sqrt_five_between`, cota inferior — `Real.sqrt_lt_sqrt` con
+  5. `sqrt_five_between`, lower bound — `Real.sqrt_lt_sqrt` with
      `4 < 5`.  Nombre estable; si difiere, `Real.sqrt_lt_sqrt_iff`.
 
-  6. `unit_coord`/`unit_conj` DUPLICAN `unit_of` (§154) y
-     `lucas_fib_are_the_coordinates` (§154).  Al integrar, usar los de
-     §154.  `coord_norm` duplica `norm_in_coordinates` (§154).
+  6. `unit_coord`/`unit_conj` DUPLICATE `unit_of` (§154) and
+     `lucas_fib_are_the_coordinates` (§154).  At integration time, use those of
+     §154.  `coord_norm` duplicates `norm_in_coordinates` (§154).
 
-  7. `no_integer_in_zero_one` duplica `int_lt_one_is_zero` (§133) y
-     `no_integer_between_one_and_two` (§129) en forma.
-     ⚠ **TRES variantes del mismo lema.**
+  7. `no_integer_in_zero_one` duplicates `int_lt_one_is_zero` (§133) and
+     `no_integer_between_one_and_two` (§129) in form.
+     ⚠ **THREE variants of the same lemma.**
 
-  8. `now_closed`, `still_classical`, `sixth_time_same_pattern` son tablas y
+  8. `now_closed`, `still_classical`, `sixth_time_same_pattern` are tables and
      marcadores.  ⚠ `[O]`.
 
 
   ── §169 ──
   1. `trace_of` DUPLICA `tr` (§129), `tr_m` (§165), `trace` (§140).
-     `trace_floor_169` duplica `tr_ge_two_of_pos` (§129),
+     `trace_floor_169` duplicates `tr_ge_two_of_pos` (§129),
      `ratio_trace_ge_two` (§142), `the_easy_direction` (§159),
-     `ratio_trace_floor` (§163).  ⚠ **CINCO copias del suelo.**
+     `ratio_trace_floor` (§163).  ⚠ **FIVE copies of the floor.**
 
-  2. `trace_two_iff_169` duplica `tr_eq_two_iff` (§129),
+  2. `trace_two_iff_169` duplicates `tr_eq_two_iff` (§129),
      `equality_iff_one` (§159).  ⚠ TRES copias.
 
   3. `trace_reconstructs` duplica `reconstruct_from_trace_and_odd`
      (§135), `reconstruct_167` (§167).  ⚠ TRES copias.
 
-  4. `lucas_t` duplica `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166).
-     ⚠ **CUATRO copias de Lucas.**  Preferir una, y `Nat.fib` para
+  4. `lucas_t` duplicates `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166).
+     ⚠ **FOUR copies of Lucas.**  Prefer one, and `Nat.fib` for
      Fibonacci.
 
   5. `trace_integer_plus_bound` duplica `the_trace_chain` (§132),
      `the_chain` (§132), `everything_given_integrality` (§132).
 
   6. `arrow_step`, `step_is_classical`, `e206_misnamed_the_open_statement` son
-     tablas y marcadores.  ⚠ `[O]`.
+     tables and markers.  ⚠ `[O]`.
 
-  ⚠⚠ EL RECUENTO DE DUPLICADOS YA ES EL MAYOR RIESGO DE INTEGRACIÓN:
-     cinco copias del suelo de la traza, seis del discriminante, cinco de
-     `tower_eig`, cuatro de Lucas, cuatro de la condición de norma.
+  ⚠⚠ THE DUPLICATES COUNT IS ALREADY THE BIGGEST INTEGRATION RISK:
+     five copies of the trace floor, six of the discriminant, five of
+     `tower_eig`, four of Lucas, four of the norm condition.
 
 
   ── §170 ──
-  1. `tr2P`, `det2P` DUPLICAN `tr2`, `det2` (§138).  Al integrar, usar
-     los de §138 y borrar éstos — las pruebas son idénticas.
+  1. `tr2P`, `det2P` DUPLICATE `tr2`, `det2` (§138).  At integration time, use
+     those of §138 and delete these — the proofs are identical.
 
-  2. `integer_matrix_gives_integer_trace` duplica
-     `trace_of_integer_matrix` (§138).  El `field_simp; nlinarith` es la
-     misma ruta; si resiste, seguir la de §138.
+  2. `integer_matrix_gives_integer_trace` duplicates
+     `trace_of_integer_matrix` (§138).  The `field_simp; nlinarith` is the
+     same route; if it resists, follow that of §138.
 
-  3. `det_is_index_parity` duplica `parity_of_index_is_chi_four` (§142),
+  3. `det_is_index_parity` duplicates `parity_of_index_is_chi_four` (§142),
      `norm_one_iff_even` (§166), `norm_one_forces_even_k` (§165),
      `parity_is_the_norm_condition` (§132).
-     ⚠ **CINCO copias de la misma paridad.**
+     ⚠ **FIVE copies of the same parity.**
 
-  4. `lucas_p` duplica `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166),
-     `lucas_t` (§169).  ⚠ **CINCO copias de Lucas.**
+  4. `lucas_p` duplicates `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166),
+     `lucas_t` (§169).  ⚠ **FIVE copies of Lucas.**
 
-  5. `fib_matrix_and_square` duplica `fib_matrix_sq_in_SL2` y
+  5. `fib_matrix_and_square` duplicates `fib_matrix_sq_in_SL2` and
      `det_is_the_sign` (§138).
 
   6. `open_form`, `trace_integrality_is_det_one`, `the_open_is_the_parity`,
-     `e207_target_set_is_derived` son tablas y marcadores.  ⚠ `[O]`.
+     `e207_target_set_is_derived` are tables and markers.  ⚠ `[O]`.
 
-  ⚠⚠ RECUENTO DE DUPLICADOS, AL DÍA:
-       Lucas                    5 copias
-       la paridad de la norma   5 copias
-       el suelo de la traza     5 copias
-       el discriminante         6 copias
-       `tower_eig`               5 copias
-       `tr2`/`det2`             2 copias
-     **La deduplicación es, con diferencia, el mayor trabajo de
-     integración pendiente.**
+  ⚠⚠ DUPLICATES COUNT, UP TO DATE:
+       Lucas                    5 copies
+       the norm parity          5 copies
+       the trace floor          5 copies
+       the discriminant         6 copies
+       `tower_eig`               5 copies
+       `tr2`/`det2`             2 copies
+     **Deduplication is, by far, the largest pending integration
+     task.**
 
 
   ── §171 ──
-  1. `lam_t` DUPLICA `lam_p` (§146), `lam_c` (§150), `lam_r` (§147).
-     ⚠ **CUATRO copias del exponente.**  Al integrar, UNA.
+  1. `lam_t` DUPLICATES `lam_p` (§146), `lam_c` (§150), `lam_r` (§147).
+     ⚠ **FOUR copies of the exponent.**  At integration time, ONE.
 
-  2. `phi_rpow_lambda` duplica `phi_pow_lambda` (§146) y
+  2. `phi_rpow_lambda` duplicates `phi_pow_lambda` (§146) and
      `trace_is_clause_four` (§150).  `phi_rpow_neg_lambda` duplica
      `phi_pow_neg_lambda` (§146) y `apex_is_clause_four_inverted` (§150).
 
@@ -66843,118 +66843,118 @@ end
      `equality_iff_one` (§159), `trace_two_iff_169` (§169).
      ⚠ **CUATRO copias.**
 
-  5. `lucas_q` duplica `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166),
-     `lucas_t` (§169), `lucas_p` (§170).  ⚠ **SEIS copias de Lucas.**
+  5. `lucas_q` duplicates `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166),
+     `lucas_t` (§169), `lucas_p` (§170).  ⚠ **SIX copies of Lucas.**
 
-  6. `phi_rpow_lambda` — el `div_mul_cancel₀` requiere `log φ ≠ 0`, que
-     `hlog` provee.  Verificar el nombre; alternativas
-     `div_mul_cancel_of_imp` o `field_simp`.
+  6. `phi_rpow_lambda` — the `div_mul_cancel₀` requires `log φ ≠ 0`, which
+     `hlog` provides.  Verify the name; alternatives
+     `div_mul_cancel_of_imp` or `field_simp`.
 
-  7. `pentagon_face_t` es `[C]`: `cos(π/5)`.  Mathlib lo tiene
-     (`Real.cos_pi_div_five`).  Duplica `pentagon_link` (§166) y
+  7. `pentagon_face_t` is `[C]`: `cos(π/5)`.  Mathlib has it
+     (`Real.cos_pi_div_five`).  It duplicates `pentagon_link` (§166) and
      `pentagon_links_pi_and_phi` (§147).
 
   8. `e208_the_two_had_four_identities`, `kernel_is_two` son marcadores.
      ⚠ `[O]`.
 
-  ⚠⚠ RECUENTO DE DUPLICADOS:
-       Lucas                    6 copias
-       `t = 2 ⟺ r = 1`          4 copias
-       el exponente λ           4 copias
-       la paridad de la norma   5 copias
-       el suelo de la traza     5 copias
-       el discriminante         6 copias
-       `tower_eig`               5 copias
-     **Sigue siendo el mayor trabajo de integración pendiente, y crece
-     con cada módulo.**
+  ⚠⚠ DUPLICATES COUNT:
+       Lucas                    6 copies
+       `t = 2 ⟺ r = 1`          4 copies
+       the exponent λ           4 copies
+       the norm parity          5 copies
+       the trace floor          5 copies
+       the discriminant         6 copies
+       `tower_eig`               5 copies
+     **It remains the largest pending integration task, and it grows
+     with each module.**
 
 
 
   ── §172 ──
-  1. `trace_floor_coord` — el `nlinarith` con `√(PQ)` es delicado.  Ruta
-     alternativa: probar `(√P − √Q)² ≥ 0` explícitamente, que da
-     `P + Q ≥ 2√P√Q = 2√(PQ)` vía `Real.sqrt_mul`.  Preferible si el
-     `nlinarith` no cierra.
+  1. `trace_floor_coord` — the `nlinarith` with `√(PQ)` is delicate.  Alternative
+     route: prove `(√P − √Q)² ≥ 0` explicitly, which gives
+     `P + Q ≥ 2√P√Q = 2√(PQ)` via `Real.sqrt_mul`.  Preferable if the
+     `nlinarith` does not close.
 
-  2. `trace_two_forces_equal` — misma dificultad; la ruta limpia es
+  2. `trace_two_forces_equal` — same difficulty; the clean route is
      `P + Q = 2√(PQ)` ⟹ `(√P − √Q)² = 0` ⟹ `√P = √Q` ⟹ `P = Q`.
 
-  3. `trace_two_on_the_line_coord` — el `Real.sqrt_sq` requiere `Q ≥ 0`.
-     Verificar que el `field_simp; ring` cierra tras la reescritura.
+  3. `trace_two_on_the_line_coord` — the `Real.sqrt_sq` requires `Q ≥ 0`.
+     Check that `field_simp; ring` closes after the rewrite.
 
-  4. `Pcoord`, `Qcoord`, `t_coord` DUPLICAN las coordenadas de §129
-     (`numerator_is_a_circle`, `denominator_is_a_cassini_oval`) y de
+  4. `Pcoord`, `Qcoord`, `t_coord` DUPLICATE the coordinates of §129
+     (`numerator_is_a_circle`, `denominator_is_a_cassini_oval`) and of
      §162 (`r_squared_explicit`).
 
   5. `trace_floor_coord` duplica `tr_ge_two_of_pos` (§129),
      `ratio_trace_ge_two` (§142), `the_easy_direction` (§159),
      `ratio_trace_floor` (§163), `trace_floor_169` (§169).
-     ⚠ **SEIS copias del suelo.**
+     ⚠ **SIX copies of the floor.**
 
-  6. `only_two_fits_the_band` duplica `only_two_fits` (§137),
+  6. `only_two_fits_the_band` duplicates `only_two_fits` (§137),
      `the_trace_chain` (§132), `trace_integer_plus_bound` (§169).
 
-  7. `band_bound` es `[C]`/`[N]`: la cota es MEDIDA, no probada.
-     ⚠ Su uso queda visible en cada firma.
+  7. `band_bound` is `[C]`/`[N]`: the bound is MEASURED, not proved.
+     ⚠ Its use remains visible in every signature.
 
-  8. `Link172`, `Tier172`, `open_as`, `MarginIsNotTheObstacle` son tablas
-     y marcadores.  ⚠ `[O]`.
+  8. `Link172`, `Tier172`, `open_as`, `MarginIsNotTheObstacle` are tables
+     and markers.  ⚠ `[O]`.
 
-  ⚠⚠ DUPLICADOS, AL DÍA:
-       el suelo de la traza     6 copias
-       Lucas                    6 copias
-       el discriminante         6 copias
-       la paridad de la norma   5 copias
-       `tower_eig`               5 copias
-       `t = 2 ⟺ r = 1`          4 copias
-       el exponente λ           4 copias
-     **La pasada de deduplicación debería hacerse ANTES de añadir más
-     secciones.**
+  ⚠⚠ DUPLICATES, UP TO DATE:
+       the trace floor          6 copies
+       Lucas                    6 copies
+       the discriminant         6 copies
+       the parity of the norm   5 copies
+       `tower_eig`               5 copies
+       `t = 2 ⟺ r = 1`          4 copies
+       the exponent λ           4 copies
+     **The deduplication pass should be done BEFORE adding more
+     sections.**
 
 
   ── §173 ──
-  1. `z_coord` DUPLICA `rC` (§162), `zeroCoord` del corpus.
-     `klein_pairing` duplica `reflection_inverts` (§162) y `zc_reflect`
-     (§151).  ⚠ TRES copias.
+  1. `z_coord` DUPLICATES `rC` (§162), `zeroCoord` of the corpus.
+     `klein_pairing` duplicates `reflection_inverts` (§162) and `zc_reflect`
+     (§151).  ⚠ THREE copies.
 
   2. `linear_pair_is_a_square` duplica `excess_is_a_square` (corpus §31),
      `excess_eq_sq_over_r` (§131), `gap_is_the_excess` (corpus §81).
      `linear_pair_nonneg`/`_zero_iff` duplican `excess_nonneg` y
      `excess_zero_iff` (§131 y corpus).  ⚠ **CUATRO copias.**
 
-  3. `union_of_the_two_halves` duplica `union_of_halves_is_E`
-     (corpus:14595).  Al integrar, CITAR el corpus.
+  3. `union_of_the_two_halves` duplicates `union_of_halves_is_E`
+     (corpus:14595).  At integration time, CITE the corpus.
 
-  4. `sum_of_squares_forces_each` duplica `sum_zero_forces_each` (§131).
+  4. `sum_of_squares_forces_each` duplicates `sum_zero_forces_each` (§131).
 
-  5. `disc_is_excess_times_factor` es `ring` puro; duplica en forma
-     `disc_is_the_odd_square` y las otras cinco copias del disc.
+  5. `disc_is_excess_times_factor` is pure `ring`; it duplicates in form
+     `disc_is_the_odd_square` and the other five copies of the disc.
 
-  6. `Sandwich`, `excess_table`, `e209_the_structural_route_exists` son
-     predicados/marcadores.  ⚠ `[N]`/`[O]`, NO citarlos como probados.
+  6. `Sandwich`, `excess_table`, `e209_the_structural_route_exists` are
+     predicates/markers.  ⚠ `[N]`/`[O]`, do NOT cite them as proved.
 
-  7. `sandwich_never_reaches_zero` sólo compara las cuatro cifras
-     medidas.  ⚠ NO prueba la cota: es `[N]`, y su origen es §38 del
-     corpus con sus tres controles.
+  7. `sandwich_never_reaches_zero` only compares the four
+     measured figures.  ⚠ Does NOT prove the bound: it is `[N]`, and its origin is §38 of the
+     corpus with its three controls.
 
-  ⚠⚠ DUPLICADOS, AL DÍA:
-       el exceso `(r−1)²/r`     4 copias (+ las del corpus)
-       el suelo de la traza     6 copias
-       Lucas                    6 copias
-       el discriminante         7 copias
-       la paridad de la norma   5 copias
-       `tower_eig`               5 copias
-     **La pasada de deduplicación es urgente: §172 ya produjo una
-     colisión real de firma.**
+  ⚠⚠ DUPLICATES, TO DATE:
+       the excess `(r−1)²/r`     4 copies (+ those in the corpus)
+       the trace floor           6 copies
+       Lucas                     6 copies
+       the discriminant          7 copies
+       the norm parity           5 copies
+       `tower_eig`               5 copies
+     **The deduplication pass is urgent: §172 already produced a
+     real signature collision.**
 
 
   ── §174 ──
-  1. `line_is_unit_modulus` — el `simp [Complex.sq_abs, Complex.normSq_apply]`
-     debe reducir `|β+γi−1|²` a `(β−1)²+γ²`.  ⚠ `Complex.mk` puede no
-     ser el constructor idiomático; alternativa `⟨β, γ⟩` o
-     `(β : ℂ) + γ*I`.  **Es el punto delicado del módulo.**
+  1. `line_is_unit_modulus` — the `simp [Complex.sq_abs, Complex.normSq_apply]`
+     must reduce `|β+γi−1|²` to `(β−1)²+γ²`.  ⚠ `Complex.mk` may not
+     be the idiomatic constructor; alternative `⟨β, γ⟩` or
+     `(β : ℂ) + γ*I`.  **This is the delicate point of the module.**
 
-  2. `mu_four_has_unit_modulus` DUPLICA `torsion_has_unit_modulus`
+  2. `mu_four_has_unit_modulus` DUPLICATES `torsion_has_unit_modulus`
      (§152) y `mu_four_is_the_circle` (§153).
 
   3. `tower_gap_is_phi_inv_sq` y `gap_is_two_minus_phi` duplican
@@ -66964,58 +66964,58 @@ end
      `radial_meets_angular_only_at_zero` (§151) y
      `discreteness_from_the_product` (§152).
 
-  5. `w_coord` duplica `z_coord` (§173), `rC` (§162), `w_of` (§151).
-     ⚠ **CUATRO copias de la coordenada.**
+  5. `w_coord` duplicates `z_coord` (§173), `rC` (§162), `w_of` (§151).
+     ⚠ **FOUR copies of the coordinate.**
 
-  6. `disc_K_is_conductor_squared` duplica `biquadratic_disc` (§152) y
+  6. `disc_K_is_conductor_squared` duplicates `biquadratic_disc` (§152) and
      `K_is_C_over_R_twice` (§152).
 
   7. `which_factor`, `blindness_is_structural`, `second_sum_sees_the_contact`
-     son tablas y marcadores.  ⚠ `[O]`.
+     are tables and markers.  ⚠ `[O]`.
 
-  ⚠⚠ DUPLICADOS: el discriminante 8 copias, Lucas 6, el suelo 6, la
-     coordenada 4, el exceso 4, `tower_eig` 5, la paridad 5.
-     **§172 ya produjo una colisión REAL de firma.  La pasada de
-     deduplicación no debería posponerse más.**
+  ⚠⚠ DUPLICATES: the discriminant 8 copies, Lucas 6, the floor 6, the
+     coordinate 4, the excess 4, `tower_eig` 5, the parity 5.
+     **§172 already produced a REAL signature collision.  The pass of
+     deduplication should not be postponed any longer.**
 
 
   ── §175 ──
-  1. `lattice_gap` — el cast `((|k| : ℤ) : ℝ) = |(k : ℝ)|` usa
-     `Int.cast_abs`.  Verificar el nombre; alternativa
-     `Int.cast_natAbs` o `by push_cast; exact abs_nonneg _` con
-     `one_le_abs`.  **Es el punto delicado del módulo.**
+  1. `lattice_gap` — the cast `((|k| : ℤ) : ℝ) = |(k : ℝ)|` uses
+     `Int.cast_abs`.  Verify the name; alternative
+     `Int.cast_natAbs` or `by push_cast; exact abs_nonneg _` with
+     `one_le_abs`.  **This is the delicate point of the module.**
 
-  2. `Real.log_zpow` — verificar que existe con esa signatura para
-     exponente `ℤ`.  Si sólo hay `Real.log_pow` (para `ℕ`), separar en
-     casos `k ≥ 0` / `k < 0` con `Real.log_inv`.
+  2. `Real.log_zpow` — verify that it exists with that signature for
+     exponent `ℤ`.  If there is only `Real.log_pow` (for `ℕ`), split into
+     cases `k ≥ 0` / `k < 0` with `Real.log_inv`.
 
-  3. `torsion_meets_positives_only_at_one` — el `nlinarith` sobre
-     `z⁴ = 1` con `z > 0`.  Ruta segura: `z⁴ − 1 = (z−1)(z+1)(z²+1)`, y
-     con `z > 0` los dos últimos factores son positivos.
+  3. `torsion_meets_positives_only_at_one` — the `nlinarith` on
+     `z⁴ = 1` with `z > 0`.  Safe route: `z⁴ − 1 = (z−1)(z+1)(z²+1)`, and
+     with `z > 0` the last two factors are positive.
 
-  4. `log_sum_ignores_the_lattice` DUPLICA `log_pair_vanishes_always`
+  4. `log_sum_ignores_the_lattice` DUPLICATES `log_pair_vanishes_always`
      (§173) y `two_forms_one_statement` (corpus:14570).
-     ⚠ TRES copias.
+     ⚠ THREE copies.
 
-  5. `modulus_is_positive` es `div_pos` puro; duplica `zc_pos` (§151) y
-     `positivity_kills_torsion` en espíritu.
+  5. `modulus_is_positive` is pure `div_pos`; it duplicates `zc_pos` (§151) and
+     `positivity_kills_torsion` in spirit.
 
-  6. `lattice_meets_small_ball_only_at_zero` duplica
+  6. `lattice_meets_small_ball_only_at_zero` duplicates
      `the_closing_chain` (§137), `discreteness_from_the_product` (§152),
-     `radial_meets_angular_only_at_zero` (§151), y las seis copias de la
-     cadena.  ⚠ **SIETE variantes del mismo cierre.**
+     `radial_meets_angular_only_at_zero` (§151), and the six copies of the
+     chain.  ⚠ **SEVEN variants of the same closure.**
 
-  7. `log_bound` es `[N]`.  `what_it_asks`, `open_lives_in_the_free_factor`,
-     `it_is_nature_not_precision`, `sum_hides_membership` son tablas y
-     marcadores.  ⚠ `[O]`.
+  7. `log_bound` is `[N]`.  `what_it_asks`, `open_lives_in_the_free_factor`,
+     `it_is_nature_not_precision`, `sum_hides_membership` are tables and
+     markers.  ⚠ `[O]`.
 
-  8. `the_margin_is_huge` sólo compara las cifras medidas; **NO** prueba
-     la cota, que es `[N]` de §38.
+  8. `the_margin_is_huge` only compares the measured figures; it does **NOT** prove
+     the bound, which is `[N]` of §38.
 
-  ⚠⚠ DUPLICADOS: el cierre 7 variantes, el discriminante 8, Lucas 6,
-     el suelo 6, la coordenada 4, el exceso 4, `tower_eig` 5.
-     **§172 ya produjo una colisión REAL.  La deduplicación es el
-     trabajo pendiente más urgente del corpus.**
+  ⚠⚠ DUPLICATES: the closure 7 variants, the discriminant 8, Lucas 6,
+     the floor 6, the coordinate 4, the excess 4, `tower_eig` 5.
+     **§172 already produced a REAL collision.  Deduplication is the
+     most urgent pending work of the corpus.**
 
 
   ── §176 ──
@@ -67023,103 +67023,103 @@ end
      `towerH` (§145), `tower_q` (§146), `tower_eg` (§163).
      ⚠ **SEIS copias.**
 
-  2. `lucas_s` duplica `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166),
+  2. `lucas_s` duplicates `lucas` (§132), `lucas_n` (§161), `lucas_f` (§166),
      `lucas_t` (§169), `lucas_p` (§170), `lucas_q` (§171).
-     ⚠ **SIETE copias de Lucas.**
+     ⚠ **SEVEN copies of Lucas.**
 
-  3. `odd_index_excluded_by_norm` duplica `parity_is_the_norm_condition`
+  3. `odd_index_excluded_by_norm` duplicates `parity_is_the_norm_condition`
      (§132), `norm_one_forces_even_k` (§165), `norm_one_iff_even`
      (§166), `det_is_index_parity` (§170).  ⚠ **CINCO copias.**
 
   4. `ratio_index_is_integer` duplica `spectral_ratio_is_scale_free`
      (§142), `tower_cancels_scale` (§163), `the_real_change` (§163).
 
-  5. `trace_at_index_two` — el `field_simp; nlinarith [hφ]` sobre
-     `φ² + 1/φ² = 3` usando `φ² = φ+1`.  Ruta a mano si resiste:
-     `1/φ² = 1/(φ+1) = 2−φ` (de `φ²=φ+1`), luego `φ+1 + 2−φ = 3`.
+  5. `trace_at_index_two` — the `field_simp; nlinarith [hφ]` on
+     `φ² + 1/φ² = 3` using `φ² = φ+1`.  By-hand route if it resists:
+     `1/φ² = 1/(φ+1) = 2−φ` (from `φ²=φ+1`), then `φ+1 + 2−φ = 3`.
 
-  6. `ker_g` duplica el `{1,9}` de `biquadratic_kernel` (§129) y
-     `kernel_is_two` (§171).  Al integrar, CITAR §129.
+  6. `ker_g` duplicates the `{1,9}` of `biquadratic_kernel` (§129) and
+     `kernel_is_two` (§171).  At integration time, CITE §129.
 
   7. `struct_link`, `starts_from_a_zero`, `index_is_integer_by_construction`,
-     `integrality_free_membership_open` son tablas y marcadores.  ⚠ `[O]`.
+     `integrality_free_membership_open` are tables and markers.  ⚠ `[O]`.
 
-  8. `MembershipStillOpen` es `[Conj]`: NO se prueba.  `membership_transfers`
-     es la identidad — sólo nombra que con la pertenencia todo aplica.
+  8. `MembershipStillOpen` is `[Conj]`: it is NOT proved.  `membership_transfers`
+     is the identity — it only names that with membership everything applies.
 
-  ⚠⚠ DUPLICADOS: Lucas 7, `tower_eig` 6, la paridad 5, el cierre 7
-     variantes, el discriminante 8, el suelo 6.
-     **§172 ya produjo una colisión REAL de firma.  La deduplicación es
-     el trabajo más urgente del corpus.**
+  ⚠⚠ DUPLICATES: Lucas 7, `tower_eig` 6, parity 5, the closure 7
+     variants, the discriminant 8, the floor 6.
+     **§172 already produced a REAL signature collision.  Deduplication is
+     the most urgent work of the corpus.**
 
 
   ── §177 ──
-  1. `mu_c`, `sig_c`, `alC`, `be_c` DUPLICAN `mu_h/sig_h/alpha_h/beta_h` (§145)
-     y `mu_q/sig_q/alpha_q/beta_q` (§146).  ⚠ **TRES juegos.**  Al integrar,
-     UNO — el de §145.
+  1. `mu_c`, `sig_c`, `alC`, `be_c` DUPLICATE `mu_h/sig_h/alpha_h/beta_h` (§145)
+     and `mu_q/sig_q/alpha_q/beta_q` (§146).  ⚠ **THREE sets.**  At integration time,
+     ONE — that of §145.
 
-  2. `mu_n_plus_sigma_177` duplica `mu_n_plus_sigma_is_ternary_over_kernel`
+  2. `mu_n_plus_sigma_177` duplicates `mu_n_plus_sigma_is_ternary_over_kernel`
      (§145.5).  `alpha_from_conductor_177` duplica
      `alpha_is_sigma_minus_mu_over_conductor` (§145.5).
      `conductor_from_alpha_177` duplica `lambda_is_the_conductor` (§145.5).
      `beta_is_apex_cubed_177` duplica `beta_is_apex_cubed` (§146.2).
 
-  3. `mu_is_the_apex_177` duplica `phi_neg_lambda_is_the_apex` (§146.1),
-     `mu_is_phi_to_minus_lambda` (§146.2) y `phi_rpow_neg_lambda` (§171).
-     ⚠ **CUATRO copias del ápice.**
+  3. `mu_is_the_apex_177` duplicates `phi_neg_lambda_is_the_apex` (§146.1),
+     `mu_is_phi_to_minus_lambda` (§146.2) and `phi_rpow_neg_lambda` (§171).
+     ⚠ **FOUR copies of the apex.**
 
-  4. `ratios_cancel_the_scale` duplica `spectral_ratio_is_scale_free`
+  4. `ratios_cancel_the_scale` duplicates `spectral_ratio_is_scale_free`
      (§142), `same_index_different_functions` (§145.3),
      `tower_cancels_scale` (§163), `ratio_index_is_integer` (§176).
-     ⚠ **CINCO copias.**
+     ⚠ **FIVE copies.**
 
-  5. `diagonals_commute_177` duplica `diagonals_commute` (§145.3), que es
-     `mul_comm` puro.
+  5. `diagonals_commute_177` duplicates `diagonals_commute` (§145.3), which is
+     pure `mul_comm`.
 
   6. `reality_from_the_identity` duplica `identity_disc_is_positive`
      (§145.1).  `strict_mono_gives_simple` duplica
      `strict_mono_is_injective` (§145.2).
 
-  7. `is_isometry177` duplica `is_isometry_on` (§145.4).
+  7. `is_isometry177` duplicates `is_isometry_on` (§145.4).
 
-  8. `mu_is_the_apex_177` — el `div_mul_cancel₀` y el orden de
-     `Real.rpow_neg` / `Real.rpow_def_of_pos`.  Mismo riesgo que §171
-     nota 6.
+  8. `mu_is_the_apex_177` — the `div_mul_cancel₀` and the order of
+     `Real.rpow_neg` / `Real.rpow_def_of_pos`.  Same risk as §171
+     note 6.
 
-  9. `Dimension177`, `dimension_is_closed` son tabla de auditoría.  ⚠ `[O]`.
+  9. `Dimension177`, `dimension_is_closed` are an audit table.  ⚠ `[O]`.
 
-  ⚠⚠ **ESTE MÓDULO ES CASI TODO DUPLICADO.**  Su valor es UNIR las seis
-     piezas en un enunciado; al integrar al corpus, sustituir cada una
-     por la cita de §145–§146 y conservar sólo
-     `four_dimensions_closed_one_open` y `four_closed_one_open`.
+  ⚠⚠ **THIS MODULE IS ALMOST ENTIRELY DUPLICATES.**  Its value is to JOIN the six
+     pieces in one statement; at integration time into the corpus, replace each one
+     by the citation of §145–§146 and keep only
+     `four_dimensions_closed_one_open` and `four_closed_one_open`.
 
 
   ── §178 ──
-  1. `lam_e` DUPLICA `lam_p` (§146), `lam_r` (§147), `lam_c` (§150),
-     `lam_t` (§171), `lam_c` de §177.  ⚠ **QUINTA copia.**  Canónica:
-     `§146 lam_p` (ver `CONSOLIDACION.md`).
+  1. `lam_e` DUPLICATES `lam_p` (§146), `lam_r` (§147), `lam_c` (§150),
+     `lam_t` (§171), `lam_c` of §177.  ⚠ **FIFTH copy.**  Canonical:
+     `§146 lam_p` (see `CONSOLIDACION.md`).
 
   2. `phi_lam_is_two` duplica `phi_pow_lambda` (§146),
      `trace_is_clause_four` (§150), `phi_rpow_lambda` (§171).
-     `phi_neg_lam_is_half` duplica `phi_neg_lambda_is_the_apex` (§146),
+     `phi_neg_lam_is_half` duplicates `phi_neg_lambda_is_the_apex` (§146),
      `apex_is_clause_four_inverted` (§150), `phi_rpow_neg_lambda` (§171),
-     `mu_is_the_apex_177` (§177).  ⚠ **CINCO copias del ápice.**
+     `mu_is_the_apex_177` (§177).  ⚠ **FIVE copies of the apex.**
 
-  3. `phi_lam_is_two` — el `div_mul_cancel₀` y el orden de
-     `Real.rpow_def_of_pos`.  Mismo riesgo que §171 nota 6 y §177 nota 8.
+  3. `phi_lam_is_two` — the `div_mul_cancel₀` and the order of
+     `Real.rpow_def_of_pos`.  Same risk as §171 note 6 and §177 note 8.
 
-  4. `the_edge_is_phi_two_lambda` — `Real.rpow_add` requiere `0 < φ`.
-     Verificar que `norm_num` cierra `2 * 2 = 4` tras la reescritura.
+  4. `the_edge_is_phi_two_lambda` — `Real.rpow_add` requires `0 < φ`.
+     Check that `norm_num` closes `2 * 2 = 4` after the rewrite.
 
-  5. `e1P_at_zero` duplica `the_one_is_phi_zero` (§150),
+  5. `e1P_at_zero` duplicates `the_one_is_phi_zero` (§150),
      `on_the_line_everything_fits` (§170), `trace_at_index_zero` (§176).
 
-  6. `four_is_kernel_squared` duplica `kernel_is_two` (§171) y
-     `ker_g_card` (§176).  ⚠ TRES copias del `{1,9}`.
+  6. `four_is_kernel_squared` duplicates `kernel_is_two` (§171) and
+     `ker_g_card` (§176).  ⚠ THREE copies of the `{1,9}`.
 
-  7. `c_tends_to_sigma_plus_mu` es `[C]`: el límite `c(n) → 2 = σ+μ` es del
-     manuscrito (`lem:c-convergence`), **no se prueba aquí**.
-     ⚠ Su uso queda visible.
+  7. `c_tends_to_sigma_plus_mu` is `[C]`: the limit `c(n) → 2 = σ+μ` is from the
+     manuscript (`lem:c-convergence`), **not proved here**.
+     ⚠ Its use remains visible.
 
   8. `three_are_one`, `edge_closes_the_constants`,
      `same_constant_not_same_function` son tabla y marcadores.  ⚠ `[O]`.
@@ -67127,153 +67127,153 @@ end
 
   ── §179 ──
   1. `lam_log` DUPLICA `lam_p` (§146), `lam_r` (§147), `lam_c` (§150),
-     `lam_t` (§171), `lam_e` (§178).  ⚠ **SEXTA copia.**  Canónica:
-     `§146 lam_p` (ver `CONSOLIDACION.md`).
-     ⚠⚠ **§178 y §179 han añadido dos copias del objeto que
-     `CONSOLIDACION.md` dice que hay que quitar.**
+     `lam_t` (§171), `lam_e` (§178).  ⚠ **SIXTH copy.**  Canonical:
+     `§146 lam_p` (see `CONSOLIDACION.md`).
+     ⚠⚠ **§178 and §179 have added two copies of the object that
+     `CONSOLIDACION.md` says must be removed.**
 
-  2. `golden_rotor` duplica `phi_pow_lambda` (§146), `phi_rpow_lambda`
-     (§171), `phi_lam_is_two` (§178).  ⚠ CUARTA copia.
+  2. `golden_rotor` duplicates `phi_pow_lambda` (§146), `phi_rpow_lambda`
+     (§171), `phi_lam_is_two` (§178).  ⚠ FOURTH copy.
 
-  3. `central_identity` — la cadena `Real.rpow_sub` + dos
-     `Real.rpow_def_of_pos` + `field_simp`.  **Es el punto delicado del
-     módulo.**  Ruta alternativa: tomar logaritmos y usar
-     `Real.log_rpow`, que evita las exponenciales.
+  3. `central_identity` — the chain `Real.rpow_sub` + two
+     `Real.rpow_def_of_pos` + `field_simp`.  **It is the delicate point of the
+     module.**  Alternative route: take logarithms and use
+     `Real.log_rpow`, which avoids the exponentials.
 
-  4. `central_identity_values` — el `<;> [...] <;> norm_num` con cuatro
-     ramas.  Si el combinador falla, separar en cuatro `have`.
+  4. `central_identity_values` — the `<;> [...] <;> norm_num` with four
+     branches.  If the combinator fails, split into four `have`s.
 
-  5. `euler_rotor_179` duplica `rotor_link` (§166) y el `euler_rotor`
-     del paper.  `pentagon_bridge` duplica `pentagon_links_pi_and_phi` (§147),
-     `pentagon_link` (§166), `pentagon_face_t` (§171).  ⚠ CUARTA copia.
+  5. `euler_rotor_179` duplicates `rotor_link` (§166) and the `euler_rotor`
+     of the paper.  `pentagon_bridge` duplicates `pentagon_links_pi_and_phi` (§147),
+     `pentagon_link` (§166), `pentagon_face_t` (§171).  ⚠ FOURTH copy.
 
-  6. `four_is_kernel_sq_179` duplica `kernel_is_two` (§171),
+  6. `four_is_kernel_sq_179` duplicates `kernel_is_two` (§171),
      `ker_g_card` (§176), `four_is_kernel_squared` (§178).
-     ⚠ **CUARTA copia del `{1,9}`.**
+     ⚠ **FOURTH copy of the `{1,9}`.**
 
-  7. `lambda_log_is_transcendental` es `[C]`: Gelfond–Schneider.
-     ⚠ NO se prueba aquí; el paper lo cita en `rem:transcendence`.
+  7. `lambda_log_is_transcendental` is `[C]`: Gelfond–Schneider.
+     ⚠ NOT proved here; the paper cites it in `rem:transcendence`.
 
-  8. `Rung` es tabla de auditoría.  ⚠ `[O]`.
+  8. `Rung` is an audit table.  ⚠ `[O]`.
 
 
   ── §180 ──
-  1. `chi4L`, `chi5L` DUPLICAN `chi4Z`, `chi5Z` (§129) y los del corpus
-     (`F1_spectra_anchor_G_standalone`).  ⚠ Al integrar, usar los de
-     §129 — pero **verificar el tipo**: aquí van sobre `ℕ` con `%`, y los
-     de §129 pueden ir sobre `ZMod 20`.  §172 ya dio una colisión de
-     firma por no comprobar esto.
+  1. `chi4L`, `chi5L` DUPLICATE `chi4Z`, `chi5Z` (§129) and those of the corpus
+     (`F1_spectra_anchor_G_standalone`).  ⚠ At integration time, use those of
+     §129 — but **verify the type**: here they are over `ℕ` with `%`, and those
+     of §129 may be over `ZMod 20`.  §172 already produced a signature collision of
+     by not checking this.
 
-  2. `kernel_is_exactly_one_nine` duplica `biquadratic_kernel` (§129).
-     `the_ladder_in_Z20` duplica `kernel_is_two` (§171), `ker_g_card`
+  2. `kernel_is_exactly_one_nine` duplicates `biquadratic_kernel` (§129).
+     `the_ladder_in_Z20` duplicates `kernel_is_two` (§171), `ker_g_card`
      (§176), `four_is_kernel_squared` (§178), `four_is_kernel_sq_179`
-     (§179).  ⚠ **QUINTA copia del `{1,9}`.**
+     (§179).  ⚠ **FIFTH copy of `{1,9}`.**
 
-  3. `carriers_have_order_four` y `degenerates_are_involutions`
-     DUPLICAN `free_orbit_Z20`, `degenerate_orbits_Z20` y
+  3. `carriers_have_order_four` and `degenerates_are_involutions`
+     DUPLICATE `free_orbit_Z20`, `degenerate_orbits_Z20` and
      `free_orbit_eq_order_four` (F1_PCF_session_modules).
-     ⚠ Al integrar, CITARLOS — están probados sobre `ZMod 20` con
-     `decide`, que es más limpio que el `% 20` de aquí.
+     ⚠ At integration time, CITE THEM — they are proved over `ZMod 20` with
+     `decide`, which is cleaner than the `% 20` here.
 
-  4. `apex_has_negative_exponent` y `phi_lam_has_positive_exponent`
-     toman el valor como HIPÓTESIS (`h`), no lo prueban: el cálculo está
-     en §146, §171, §178, §179.  ⚠ Es deliberado — evita la SÉPTIMA
-     copia del ápice.
+  4. `apex_has_negative_exponent` and `phi_lam_has_positive_exponent`
+     take the value as a HYPOTHESIS (`h`), they do not prove it: the computation is
+     in §146, §171, §178, §179.  ⚠ This is deliberate — it avoids the SEVENTH
+     copy of the apex.
 
-  5. `tower_rung`, `Side`, `sign_of_exponent` son tablas de auditoría.
-     ⚠ `[O]`: `decide` verifica consistencia interna, **no** que la
-     lectura de Grisales sea correcta.
+  5. `tower_rung`, `Side`, `sign_of_exponent` are audit tables.
+     ⚠ `[O]`: `decide` verifies internal consistency, **not** that
+     Grisales's reading is correct.
 
-  6. `G(p) = 2 sin(2/p⁻¹ (10^{p−1}−1))` **no se define aquí**: la tabla
-     de fibras es lo que se usa, y viene de `thm:golden-prime-classes`
-     (Grisales Herrera 2025).  ⚠ Entrada `[C]` del manuscrito.
+  6. `G(p) = 2 sin(2/p⁻¹ (10^{p−1}−1))` **is not defined here**: the table
+     of fibres is what is used, and it comes from `thm:golden-prime-classes`
+     (Grisales Herrera 2025).  ⚠ `[C]` entry of the manuscript.
 
 
 
   ── §181 ──
-  1. `hneg`, `hpos` van como HIPÓTESIS, no se recalculan.  Deliberado:
-     el cálculo está en §146, §171, §178, §179 (ya CINCO copias).
-     Al integrar, instanciar con `phi_neg_lambda_is_the_apex` y
-     `phi_pow_lambda` de §146.
+  1. `hneg`, `hpos` are taken as HYPOTHESES, not recomputed.  Deliberate:
+     the computation is in §146, §171, §178, §179 (already FIVE copies).
+     At integration time, instantiate with `phi_neg_lambda_is_the_apex` and
+     `phi_pow_lambda` of §146.
 
-  2. `c_mod` DUPLICA `cP` (§144) y `c(n, α₀, β₀)` del manuscrito.  Al
-     integrar, usar `cP`.  Aquí lleva las constantes `59/40` y `1/8`
-     inline para que `c_above_two_181` y `c_decreases` sean autocontenidas.
+  2. `c_mod` DUPLICATES `cP` (§144) and `c(n, α₀, β₀)` of the manuscript.  At
+     integration time, use `cP`.  Here it carries the constants `59/40` and `1/8`
+     inline so that `c_above_two_181` and `c_decreases` are self-contained.
 
-  3. `c_decreases` — `div_lt_div_of_pos_left` requiere el numerador
-     positivo y los dos denominadores positivos, con el denominador
-     MAYOR a la izquierda.  Verificar el orden de los argumentos; si el
-     nombre cambió, `div_lt_div_of_lt_left`.
+  3. `c_decreases` — `div_lt_div_of_pos_left` requires the numerator
+     positive and both denominators positive, with the LARGER denominator
+     on the left.  Check the argument order; if the
+     name changed, `div_lt_div_of_lt_left`.
 
-  4. `e1P_descends_to_anchor` duplica `tr_ge_two_of_pos` (§129) en
-     forma `zpow`, y las siete copias del suelo.  ⚠ **OCTAVA copia.**
+  4. `e1P_descends_to_anchor` duplicates `tr_ge_two_of_pos` (§129) in
+     `zpow` form, and the seven copies of the floor.  ⚠ **EIGHTH copy.**
 
-  5. `partition_side` duplica `Side` (§180).  `side_of_the_two`,
+  5. `partition_side` duplicates `Side` (§180).  `side_of_the_two`,
      `Contribution` son tablas.  ⚠ `[O]`.
 
-  6. `two_descents_one_destination`, `the_zero_crosses_the_bridge` son
-     marcadores `True`.  ⚠ El segundo es la REFORMULACIÓN del enunciado
-     abierto, no un resultado.  **NO citarlo como probado.**
+  6. `two_descents_one_destination`, `the_zero_crosses_the_bridge` are
+     `True` markers.  ⚠ The second is the REFORMULATION of the open
+     statement, not a result.  **DO NOT cite it as proved.**
 
 
   ── §182 ──
-  1. `ell_ap`, `ell_bp` DUPLICAN `ell_a`, `ell_b` (§130).  Al integrar, usar
-     los de §130 — `ellipses_are_confocal` y
-     `ellipse_degenerates_iff_r_one` ya están probados allí.
-     ⚠ **`confocal_always` y `degenerates_iff_one` son copias.**
-     El valor de §182 es la CADENA y el conteo de definidores, no
-     reprobar §130.
+  1. `ell_ap`, `ell_bp` DUPLICATE `ell_a`, `ell_b` (§130).  At integration time, use
+     those of §130 — `ellipses_are_confocal` and
+     `ellipse_degenerates_iff_r_one` are already proved there.
+     ⚠ **`confocal_always` and `degenerates_iff_one` are copies.**
+     The value of §182 is the CHAIN and the count of definers, not
+     re-proving §130.
 
-  2. `focus_is_kernel_182` duplica `focus_is_the_kernel` (§148) y
-     `circle_is_ker_N_dsq` (§148).  ⚠ **SEXTA copia del `{1,9}`.**
+  2. `focus_is_kernel_182` duplicates `focus_is_the_kernel` (§148) and
+     `circle_is_ker_N_dsq` (§148).  ⚠ **SIXTH copy of the `{1,9}`.**
 
-  3. `confocal_chain` — el `pow_eq_zero_iff` sobre `(ell_bp r)^2 = 0`.
-     Verificar la firma; alternativa `sq_eq_zero_iff` o `pow_eq_zero`.
+  3. `confocal_chain` — the `pow_eq_zero_iff` on `(ell_bp r)^2 = 0`.
+     Check the signature; alternative `sq_eq_zero_iff` or `pow_eq_zero`.
 
-  4. `degenerates_iff_one` — el `field_simp at h; linarith` sobre
-     `r − 1/r = 0` da `r² = 1`, y con `r > 0` sale `r = 1` por
-     `nlinarith`.  Si resiste, factorizar `(r−1)(r+1) = 0`.
+  4. `degenerates_iff_one` — the `field_simp at h; linarith` on
+     `r − 1/r = 0` gives `r² = 1`, and with `r > 0` we get `r = 1` by
+     `nlinarith`.  If it resists, factor `(r−1)(r+1) = 0`.
 
   5. `Presentation`, `confocal_step`, `coord_r_source`, `Field182`,
-     `definers_of`, `value_of_coord_r` son TABLAS de auditoría.
-     ⚠ `[O]`: `decide` verifica los cardinales, **no** que la
-     clasificación de definidores sea exhaustiva.  El conteo viene del
-     barrido del paso 0, que es una LECTURA.
+     `definers_of`, `value_of_coord_r` are audit TABLES.
+     ⚠ `[O]`: `decide` checks the cardinalities, **not** that the
+     classification of definers is exhaustive.  The count comes from the
+     step-0 sweep, which is a READING.
 
-  6. `colimit_pattern_exists` es `[C]`: el patrón está en CW6:6043.
-     **La instanciación al ápice NO se hace aquí.**
+  6. `colimit_pattern_exists` is `[C]`: the pattern is in CW6:6043.
+     **The instantiation at the apex is NOT done here.**
 
 
   ── §183 ──
-  1. `opt_compat_a` DUPLICA `OptCompat` (CW6:5785).  `apex_data` es nueva —
-     CW6 tiene `SpectralData` con 15 campos de FÍSICA (Polyakov,
-     Maldacena…), ésta tiene 10 de ARITMÉTICA.  **Son diagramas
-     distintos**; al integrar, conviven.
+  1. `opt_compat_a` DUPLICATES `OptCompat` (CW6:5785).  `apex_data` is new —
+     CW6 has `SpectralData` with 15 fields of PHYSICS (Polyakov,
+     Maldacena…), this one has 10 of ARITHMETIC.  **They are
+     distinct diagrams**; at integration time, they coexist.
 
-  2. `lam_a` DUPLICA `lam_p` (§146) y las cinco copias posteriores.
-     ⚠ **SÉPTIMA copia.**  Aquí es inevitable sin importar §146; al
-     integrar, sustituir.
+  2. `lam_a` DUPLICATES `lam_p` (§146) and the five later copies.
+     ⚠ **SEVENTH copy.**  Here it is unavoidable without importing §146; at
+     integration time, replace.
 
-  3. `apex_cocone_property` — el `refine ⟨…⟩ <;> refine ⟨…⟩ <;> first`
-     con 8×10 = 80 objetivos.  Es el patrón de CW6:6034 y allí funciona.
-     ⚠ Si el `first | exact Or.inl rfl | exact Or.inr rfl` falla en
-     algún campo, es que ese campo NO coincide — sería un conflicto real
-     y habría que revisar §182.
+  3. `apex_cocone_property` — the `refine ⟨…⟩ <;> refine ⟨…⟩ <;> first`
+     with 8×10 = 80 goals.  It is the pattern of CW6:6034 and it works there.
+     ⚠ If the `first | exact Or.inl rfl | exact Or.inr rfl` fails in
+     some field, that field does NOT match — it would be a real conflict
+     and §182 would have to be revisited.
 
-  4. `apex_colimit_universal` — las proyecciones anidadas
-     (`hH.2.2.2.2.1` etc.) dependen del ORDEN de los conjuntores en
-     `projects_to_a`.  ⚠ **Si se reordena la estructura, hay que reindexar
-     las diez líneas.**  Es el punto frágil del módulo.
+  4. `apex_colimit_universal` — the nested projections
+     (`hH.2.2.2.2.1` etc.) depend on the ORDER of the conjuncts in
+     `projects_to_a`.  ⚠ **If the structure is reordered, one must reindex
+     the ten lines.**  It is the fragile point of the module.
 
-  5. `apex_data.ext'` — el `cases A; cases B; simp_all` sobre diez
-     campos.  CW6 escribe la suya a mano por lo mismo; si `simp_all` no
-     cierra, `subst` campo a campo.
+  5. `apex_data.ext'` — the `cases A; cases B; simp_all` over ten
+     fields.  CW6 writes its own by hand for the same reason; if `simp_all` does not
+     close it, `subst` field by field.
 
-  6. `forced_of_some` — el `exact absurd h (by simp)` sobre
-     `some v = none`.  Alternativa: `simp at h`.
+  6. `forced_of_some` — the `exact absurd h (by simp)` over
+     `some v = none`.  Alternative: `simp at h`.
 
-  7. `coord_r_definer` es tabla.  `membership_is_being_in_the_diagram` es
-     marcador.  ⚠ `[O]`.
+  7. `coord_r_definer` is a table.  `membership_is_being_in_the_diagram` is
+     a marker.  ⚠ `[O]`.
 
 
   ── §184 ──
@@ -67282,79 +67282,79 @@ end
 
   2. `diagonal_gives_one` duplica `diagonal_is_the_parabolic_locus`
      (§142) y `tower_diagonal_trace` (§143).  `diagonal_is_the_focus`
-     duplica `trace_two_on_the_line` (§148) y `focus_is_node…` (§148).
+     duplicates `trace_two_on_the_line` (§148) and `focus_is_node…` (§148).
 
-  3. `tstar_phi_is_tstar` toma `h` como HIPÓTESIS: el cálculo
-     `φ^{−λ} = 1/2` está en §146, §171, §178, §179 (ya cinco copias).
-     ⚠ Deliberado — evita la octava.
+  3. `tstar_phi_is_tstar` takes `h` as a HYPOTHESIS: the computation
+     `φ^{−λ} = 1/2` is in §146, §171, §178, §179 (already five copies).
+     ⚠ Deliberate — avoids the eighth.
 
-  4. `focus_is_the_inverted_apex` duplica `focus_is_the_kernel` (§148),
-     `omega_norm_is_the_apex` (§143), `kernel_is_two` (§171) y las
-     otras cinco del `{1,9}`.  ⚠ **SÉPTIMA copia.**
+  4. `focus_is_the_inverted_apex` duplicates `focus_is_the_kernel` (§148),
+     `omega_norm_is_the_apex` (§143), `kernel_is_two` (§171) and the
+     other five of the `{1,9}`.  ⚠ **SEVENTH copy.**
 
   5. `operator_face`, `coord_r_definer3`, `lands_on_the_focus`, `uses_the_line`
-     son TABLAS.  ⚠ `[O]`: los cardinales se verifican, la
-     clasificación es LECTURA.
+     are TABLES.  ⚠ `[O]`: the cardinalities are verified, the
+     classification is READING.
 
-  6. ⚠⚠ **§183 HAY QUE REESCRIBIRLO.**  `route_tower` debe llevar
-     `coordR := some 1`, y faltan `RouteTstarPhi` y `RouteOmegaHat` como
-     rutas propias.  El `apex_colimit_universal` seguiría valiendo —el
-     ápice no cambia— pero el DIAGRAMA de §183 está incompleto.
+  6. ⚠⚠ **§183 MUST BE REWRITTEN.**  `route_tower` must carry
+     `coordR := some 1`, and `RouteTstarPhi` and `RouteOmegaHat` are missing as
+     routes of their own.  The `apex_colimit_universal` would still hold —the
+     apex does not change— but the DIAGRAM of §183 is incomplete.
 
 
   ── §185 ──
-  1. ⚠⚠ **§185 SUSTITUYE A §183.**  `apex_data` (10 campos, 8 rutas) queda
-     obsoleto.  Al integrar, **borrar §183 entero** y dejar §185.
-     `opt_compat_a` y `forced_of_some` se reutilizan de §183 — ésos SÍ se
-     conservan.
+  1. ⚠⚠ **§185 REPLACES §183.**  `apex_data` (10 fields, 8 routes) becomes
+     obsolete.  At integration time, **delete §183 entirely** and keep §185.
+     `opt_compat_a` and `forced_of_some` are reused from §183 — those ARE
+     kept.
 
-  2. `lam_a` viene de §183.  ⚠ SÉPTIMA copia del exponente; canónica
-     `§146 lam_p` (ver `CONSOLIDACION.md`).
+  2. `lam_a` comes from §183.  ⚠ SEVENTH copy of the exponent; canonical
+     `§146 lam_p` (see `CONSOLIDACION.md`).
 
-  3. `apex2_cocone_property` — `refine` con 10×11 = 110 objetivos.  Es el
-     patrón de CW6:6034 escalado.  ⚠ Si algún `first` falla, ese campo NO
-     coincide y hay un conflicto real que revisar.
+  3. `apex2_cocone_property` — `refine` with 10×11 = 110 goals.  It is the
+     pattern of CW6:6034 scaled up.  ⚠ If any `first` fails, that field does NOT
+     match and there is a real conflict to review.
 
-  4. ⚠⚠ **PUNTO FRÁGIL:** las proyecciones anidadas de
-     `apex2_colimit_universal` dependen del ORDEN de los conjuntores en
-     `projects_to2`.  Son ONCE niveles; el último (`coordR`) es
-     `.2.2.2.2.2.2.2.2.2.2`.  **Si se reordena la estructura hay que
-     reindexar las once líneas.**  Es más frágil que §183, que tenía diez.
+  4. ⚠⚠ **FRAGILE POINT:** the nested projections of
+     `apex2_colimit_universal` depend on the ORDER of the conjuncts in
+     `projects_to2`.  There are ELEVEN levels; the last one (`coordR`) is
+     `.2.2.2.2.2.2.2.2.2.2`.  **If the structure is reordered, the
+     eleven lines must be reindexed.**  It is more fragile than §183, which had ten.
 
-  5. `apex_data2.ext2` — `cases A; cases B; simp_all` sobre once campos.
-     Si `simp_all` no cierra, `subst` campo a campo.
+  5. `apex_data2.ext2` — `cases A; cases B; simp_all` over eleven fields.
+     If `simp_all` does not close it, `subst` field by field.
 
   6. `Route185`, `is_operator_face` son tablas.  ⚠ `[O]`.
 
 
   ── §186 ──
-  1. `w_c` DUPLICA `zc` (§141), `rC` (§162), `z_coord` (§173), `w_coord`
-     (§174).  ⚠ **QUINTA copia de la coordenada.**  Canónica: `§141 zc`.
+  1. `w_c` DUPLICATES `zc` (§141), `rC` (§162), `z_coord` (§173), `w_coord`
+     (§174).  ⚠ **FIFTH copy of the coordinate.**  Canonical: `§141 zc`.
 
-  2. `line_is_the_unit_circle` duplica `equal_iff_half` (§172),
+  2. `line_is_the_unit_circle` duplicates `equal_iff_half` (§172),
      `line_is_unit_modulus` (§174), `line_iff_unit_modulus` (§151).
-     ⚠ CUARTA copia.
+     ⚠ FOURTH copy.
 
-  3. `root_of_unity_has_modulus_one` — `pow_left_injective` sobre `ℝ≥0`.
-     ⚠ **Punto delicado**: verificar la firma exacta en Mathlib; la
-     alternativa robusta es `Complex.norm_eq_one_of_pow_eq_one`, que
-     existe y hace justo esto.  **Preferirla.**
+  3. `root_of_unity_has_modulus_one` — `pow_left_injective` over `ℝ≥0`.
+     ⚠ **Delicate point**: check the exact signature in Mathlib; the
+     robust alternative is `Complex.norm_eq_one_of_pow_eq_one`, which
+     exists and does exactly this.  **Prefer it.**
 
   4. `jouk_circle_to_segment` — `Complex.conj_eq_inv_of_abs_eq_one`:
-     verificar nombre; puede ser `Complex.inv_eq_conj`.  ⚠ Es el otro
-     punto frágil.
+     check the name; it may be `Complex.inv_eq_conj`.  ⚠ It is the other
+     fragile point.
 
-  5. `pentagon_is_joukowski` NO prueba `2cos(π/5) = φ`: lo toma como
-     hipótesis `hp`.  El valor es `[C]`, descargable de
-     `Real.cos_pi_div_five`.  ⚠ Lo que sí se prueba es la COTA `≤ 2` —
-     que el pentágono cae en el segmento de Joukowski.
+  5. `pentagon_is_joukowski` does NOT prove `2cos(π/5) = φ`: it takes it as
+     hypothesis `hp`.  The value is `[C]`, dischargeable from
+     `Real.cos_pi_div_five`.  ⚠ What is in fact proved is the BOUND `≤ 2` —
+     that the pentagon falls in the Joukowski segment.
 
-  6. `decoration_preserves_the_circle` duplica `pair_preserves_area`
+  6. `decoration_preserves_the_circle` duplicates `pair_preserves_area`
      (§157) y `e2_is_always_one` (§137).
 
-  7. `tower_still_unbounded` duplica `spectrum_is_unbounded` (§157).
-     Se trae para que la rectificación E‑215 quede al lado del enunciado
-     que corrige.
+  7. `tower_still_unbounded` duplicates `spectrum_is_unbounded` (§157).
+     It is brought in so that the rectification E‑215 sits next to the statement
+     it corrects.
 
   8. `Place186`, `Link186`, `was_hypothesis`, `same_circle`,
      `e215_unbounded_in_the_tower_not_the_data` son tablas y marcadores.
@@ -67362,19 +67362,19 @@ end
 
 
   ── §187 ──
-  1. `trace_is_two_cosh` — `Real.cosh_eq` da `(exp x + exp(−x))/2`.
-     Verificar que `Real.exp_neg` y `Real.exp_log` se aplican en ese
-     orden; ruta alternativa: `Real.cosh_eq` y luego
-     `rw [Real.exp_log hr]` dos veces con `Real.exp_neg` antes.
-     ⚠ Es el punto delicado del módulo.
+  1. `trace_is_two_cosh` — `Real.cosh_eq` gives `(exp x + exp(−x))/2`.
+     Check that `Real.exp_neg` and `Real.exp_log` are applied in that
+     order; alternative route: `Real.cosh_eq` and then
+     `rw [Real.exp_log hr]` twice with `Real.exp_neg` beforehand.
+     ⚠ This is the delicate point of the module.
 
-  2. `cosh_jumps_grow` — `Real.cosh_lt_cosh` tiene la forma
-     `cosh x < cosh y ↔ |x| < |y|`.  Verificar el nombre; alternativa
-     `Real.cosh_strictMonoOn` sobre `[0,∞)`.
+  2. `cosh_jumps_grow` — `Real.cosh_lt_cosh` has the form
+     `cosh x < cosh y ↔ |x| < |y|`.  Check the name; alternative:
+     `Real.cosh_strictMonoOn` on `[0,∞)`.
 
-  3. `bound_three_admits_k_one` — el `hs : φ + 1/φ = √5` por
-     `field_simp; nlinarith`.  Si resiste: de `φ² = φ+1` sale
-     `1/φ = φ−1`, luego `φ + 1/φ = 2φ−1 = √5`.  Darlo a mano.
+  3. `bound_three_admits_k_one` — the `hs : φ + 1/φ = √5` by
+     `field_simp; nlinarith`.  If it resists: from `φ² = φ+1` one gets
+     `1/φ = φ−1`, hence `φ + 1/φ = 2φ−1 = √5`.  Give it by hand.
 
   4. `parity_excludes_k_one` duplica `parity_is_the_norm_condition`
      (§132), `norm_one_forces_even_k` (§165), `norm_one_iff_even` (§166),
@@ -67390,245 +67390,245 @@ end
 
 
   ── §188 ──
-  1. `tower_route_any_base` y `tower_route_blind` DUPLICAN
-     `tower_route_works_for_any_base` y `tower_route_does_not_select`
-     (corpus §102, L4203).  ⚠ Al integrar, CITARLOS — no reprobarlos.
-     Se traen para que la rectificación E‑218 quede al lado.
+  1. `tower_route_any_base` and `tower_route_blind` DUPLICATE
+     `tower_route_works_for_any_base` and `tower_route_does_not_select`
+     (corpus §102, L4203).  ⚠ At integration time, CITE THEM — do not reject them.
+     They are brought in so that the rectification E‑218 sits next to them.
 
-  2. `phi_minus_inv_is_one` duplica `inv_phi_eq_phi_sub_one` (corpus
-     L6146) y `decoration_pair_gap_is_one` (corpus L6152).
-     `decoration_trace_is_sqrt_five` duplica `decoration_pair_symmetric`.
-     ⚠ **Los del corpus son los canónicos.**
+  2. `phi_minus_inv_is_one` duplicates `inv_phi_eq_phi_sub_one` (corpus
+     L6146) and `decoration_pair_gap_is_one` (corpus L6152).
+     `decoration_trace_is_sqrt_five` duplicates `decoration_pair_symmetric`.
+     ⚠ **The ones in the corpus are the canonical ones.**
 
-  3. `galois_trace_is_lucas`, segunda parte — el `ring_nf; nlinarith`
-     sobre `φ² + (φ−1)² = 3` usando `φ² = φ+1`: da `(φ+1) + (φ²−2φ+1) =
-     (φ+1) + (φ+1−2φ+1) = (φ+1) + (2−φ) = 3` ✓.  Si resiste, darlo así.
+  3. `galois_trace_is_lucas`, second part — the `ring_nf; nlinarith`
+     on `φ² + (φ−1)² = 3` using `φ² = φ+1`: gives `(φ+1) + (φ²−2φ+1) =
+     (φ+1) + (φ+1−2φ+1) = (φ+1) + (2−φ) = 3` ✓.  If it resists, give it this way.
 
-  4. `unique_solution` — el `field_simp at h; nlinarith` sobre
-     `b − 1/b = 1` con `b > 0`.  Da `b² − 1 = b`.
+  4. `unique_solution` — the `field_simp at h; nlinarith` on
+     `b − 1/b = 1` with `b > 0`.  Gives `b² − 1 = b`.
 
-  5. `base20_is_bijective` y `decoration_is_the_digit` son marcadores `[C]`:
-     `base20_bijection` y `base20_covers_all_fibers` están PROBADOS en
-     `PCF_sesion_completa.lean:478` y `:487`.  ⚠ Al integrar, citarlos.
+  5. `base20_is_bijective` and `decoration_is_the_digit` are `[C]` markers:
+     `base20_bijection` and `base20_covers_all_fibers` are PROVED in
+     `PCF_sesion_completa.lean:478` and `:487`.  ⚠ At integration time, cite them.
 
-  6. `base_ten_sees_half` sólo compara CARDINALES.  La afirmación fuerte
-     —que base 10 ve **la diagonal**— es §4 del corpus, no se prueba
-     aquí.  ⚠ No citarla como si lo hiciera.
+  6. `base_ten_sees_half` only compares CARDINALS.  The strong claim
+     —that base 10 sees **the diagonal**— is §4 of the corpus, it is not proved
+     here.  ⚠ Do not cite it as if it did.
 
-  7. `new_condition`, `extra_structure`, `holds_for_generic_base` son tablas.
-     ⚠ `[O]`: los cardinales se verifican, la clasificación es LECTURA.
+  7. `new_condition`, `extra_structure`, `holds_for_generic_base` are tables.
+     ⚠ `[O]`: the cardinals are verified, the classification is READING.
 
 
 
   ── §189 ──
-  1. `chi4G`, `chi5G` DUPLICAN `chi4Z`, `chi5Z` (§129) y `chi4L`, `chi5L`
-     (§180).  ⚠ **TERCERA copia**, y con el mismo problema de TIPO:
-     aquí sobre `ℕ` con `%`, los de §129 pueden ir sobre `ZMod 20`.
-     Ver `CONSOLIDACION.md`.
+  1. `chi4G`, `chi5G` DUPLICATE `chi4Z`, `chi5Z` (§129) and `chi4L`, `chi5L`
+     (§180).  ⚠ **THIRD copy**, and with the same TYPE problem:
+     here over `ℕ` with `%`, those of §129 can go over `ZMod 20`.
+     See `CONSOLIDACION.md`.
 
-  2. `U20nat` duplica `ztwenty_star` del corpus y `primitive_exps` (§186).
-     ⚠ Al integrar, usar `ztwenty_star`.
+  2. `U20nat` duplicates `ztwenty_star` from the corpus and `primitive_exps` (§186).
+     ⚠ At integration time, use `ztwenty_star`.
 
-  3. `carry_in_base_phi` duplica `phi_base_carry` (corpus §88, L1168) y
-     `carry_at_zero` duplica `carry_at_zero_is_the_identity` (§88).
-     ⚠ **Los del corpus son los canónicos**; se traen para que la
-     rectificación E‑219 quede al lado de lo que corrige.
+  3. `carry_in_base_phi` duplicates `phi_base_carry` (corpus §88, L1168) and
+     `carry_at_zero` duplicates `carry_at_zero_is_the_identity` (§88).
+     ⚠ **The corpus ones are the canonical ones**; they are brought in so that the
+     rectification E‑219 sits next to what it corrects.
 
-  4. `U20_has_eight` duplica `eight_primitive_exps` (§186),
+  4. `U20_has_eight` duplicates `eight_primitive_exps` (§186),
      `the_ladder` (§179), `the_ladder_in_Z20` (§180).
-     ⚠ **CUARTA copia del `φ(20) = 8`.**
+     ⚠ **FOURTH copy of `φ(20) = 8`.**
 
-  5. `GLandsInTheTower` es `[C]`: Grisales Herrera 2025,
-     `thm:golden-prime-classes`.  `two_k_are_one` y `base20_carries_g` son
-     `[C]` del corpus (§140, `:478`).  ⚠ NO se prueban aquí.
+  5. `GLandsInTheTower` is `[C]`: Grisales Herrera 2025,
+     `thm:golden-prime-classes`.  `two_k_are_one` and `base20_carries_g` are
+     `[C]` of the corpus (§140, `:478`).  ⚠ They are NOT proved here.
 
-  6. `number_base`, `prime_link`, `link_is_proved` son tablas.  ⚠ `[O]`:
-     `decide` verifica los cardinales, **no** que la cadena sea la única
-     ni que esté completa.
+  6. `number_base`, `prime_link`, `link_is_proved` are tables.  ⚠ `[O]`:
+     `decide` verifies the cardinalities, **not** that the chain is unique
+     or that it is complete.
 
 
   ── §190 ──
-  1. `square_one_focus` DUPLICA `confocal_always` (§182),
-     `ellipses_are_confocal` (§130), `disc_is_the_odd_square` (§136) y
-     las otras siete del discriminante.  ⚠ **NOVENA copia.**
+  1. `square_one_focus` DUPLICATES `confocal_always` (§182),
+     `ellipses_are_confocal` (§130), `disc_is_the_odd_square` (§136) and
+     the other seven of the discriminant.  ⚠ **NINTH copy.**
 
-  2. `square_two_commutes` duplica `jouk_circle_to_segment` (§186).
-     `Complex.conj_eq_inv_of_abs_eq_one` — ⚠ mismo riesgo de nombre que
-     §186 nota 4.
+  2. `square_two_commutes` duplicates `jouk_circle_to_segment` (§186).
+     `Complex.conj_eq_inv_of_abs_eq_one` — ⚠ same naming risk as
+     §186 note 4.
 
-  3. `square_four_commutes` duplica `trace_is_two_cosh` (§187), con los
-     lados invertidos.  ⚠ Al integrar, UNA sola.
+  3. `square_four_commutes` duplicates `trace_is_two_cosh` (§187), with the
+     sides swapped.  ⚠ At integration time, ONE only.
 
-  4. `square_five_commutes` duplica `the_ladder` (§179),
+  4. `square_five_commutes` duplicates `the_ladder` (§179),
      `the_ladder_in_Z20` (§180), `rungs_are_powers_of_two` (§180).
-     `twentynine_anchors` duplica `twentynine_is_the_anchor` (§189).
-     ⚠ **QUINTA copia del `{1,9}` en cinco secciones seguidas.**
+     `twentynine_anchors` duplicates `twentynine_is_the_anchor` (§189).
+     ⚠ **FIFTH copy of `{1,9}` in five consecutive sections.**
 
-  5. `square_three_commutes` es `Real.rpow_add` puro; duplica
-     `reciprocal_of_apex_is_phi_lam` (§178) y
+  5. `square_three_commutes` is pure `Real.rpow_add`; it duplicates
+     `reciprocal_of_apex_is_phi_lam` (§178) and
      `beta_times_t_is_phi_zero` (§171).
 
   6. `claimed_gap`, `Square190`, `was_a_real_gap`, `vertex_is_two`,
      `vertex_has_five_names`, `square_two_at_zeta10` son tablas y marcadores.
      ⚠ `[O]`.
 
-  ⚠⚠ **ESTE MÓDULO ES CASI TODO DUPLICADO.**  Su valor es mostrar que
-     los cinco cuadros CONMUTAN y comparten vértice; al integrar,
-     sustituir cada teorema por la cita y conservar sólo
-     `eight_claims_zero_gaps`, `four_vertices_are_two` y
+  ⚠⚠ **THIS MODULE IS ALMOST ENTIRELY DUPLICATED.**  Its value is to show that
+     the five squares COMMUTE and share a vertex; at integration time,
+     replace each theorem with the citation and keep only
+     `eight_claims_zero_gaps`, `four_vertices_are_two` and
      `five_squares_one_vertex`.
 
 
   ── §191 ──
-  1. `meta_edge`, `untouched_role`, `predates_s183` son TABLAS de auditoría.
-     ⚠ `[O]`: `decide` verifica los cardinales, **no** que la
-     clasificación sea correcta.  El mapa resultado→arista es LECTURA.
+  1. `meta_edge`, `untouched_role`, `predates_s183` are audit TABLES.
+     ⚠ `[O]`: `decide` verifies the cardinalities, **not** that the
+     classification is correct.  The result→edge map is a READING.
 
-  2. `inventory_size` y `zero_new_edges_created` son aritmética pura
-     sobre los conteos del barrido.  ⚠ **NO** prueban que el barrido sea
-     exhaustivo.
+  2. `inventory_size` and `zero_new_edges_created` are pure arithmetic
+     on the counts of the sweep.  ⚠ They do **NOT** prove that the sweep is
+     exhaustive.
 
-  3. ⚠ **ESTE MÓDULO ES DELIBERADAMENTE MÍNIMO.**  El mapa completo
-     —19 resultados con su arista y su ancla— vive en
-     `INVENTARIO_DE_CARAS.md`, que es donde está el inventario.  Aquí
-     sólo van los cardinales, para que el hecho quede en el `.lean` sin
-     duplicar 254 nombres.
+  3. ⚠ **THIS MODULE IS DELIBERATELY MINIMAL.**  The complete map
+     —19 results with their edge and their anchor— lives in
+     `INVENTARIO_DE_CARAS.md`, which is where the inventory is.  Here
+     only the cardinalities go, so that the fact is recorded in the `.lean` without
+     duplicating 254 names.
 
 
   ── §192 ──
-  1. `U20p` DUPLICA `U20` (§129, `ZMod 20`), `U20nat` (§189, `ℕ`),
-     `primitive_exps` (§186) y `ztwenty_star` del corpus.
-     ⚠ **QUINTA copia**, y con el problema de TIPO que ya causó la
-     colisión de §189.  **Al integrar, usar `ztwenty_star`.**
+  1. `U20p` DUPLICATES `U20` (§129, `ZMod 20`), `U20nat` (§189, `ℕ`),
+     `primitive_exps` (§186) and `ztwenty_star` of the corpus.
+     ⚠ **FIFTH copy**, and with the TYPE problem that already caused the
+     collision of §189.  **At integration time, use `ztwenty_star`.**
 
-  2. `spectral_uniqueness_192` DUPLICA `spectral_uniqueness`
-     (CW6:1423 y `F1_compilado:953`).  ⚠ **Al integrar, CITARLO.**
-     Se trae porque el paso 2 lo necesita a la vista.
-     El `sq_eq_one_iff_of_ne_neg_one` puede no existir con ese nombre;
-     ruta robusta: `mul_self_eq_one_iff`.  ⚠ **Punto delicado.**
+  2. `spectral_uniqueness_192` DUPLICATES `spectral_uniqueness`
+     (CW6:1423 and `F1_compilado:953`).  ⚠ **At integration time, CITE IT.**
+     It is brought in because step 2 needs it in view.
+     The `sq_eq_one_iff_of_ne_neg_one` may not exist under that name;
+     robust route: `mul_self_eq_one_iff`.  ⚠ **Delicate point.**
 
   3. `norm_omega_is_half_192` duplica `norm_Omega_is_half`
      (`F1_compilado:626`) y `omega_norm_is_the_apex` (§143).
-     `no_diagonal_192` duplica `thm:no-diagonal` (CW6).
+     `no_diagonal_192` duplicates `thm:no-diagonal` (CW6).
 
-  4. `omega_hat_real_parts` **NO** calcula `Re(ω)`: toma `−1/2` como
-     dato.  El cálculo `Re(e^{2πi/3}) = −1/2` es `Complex.exp` y está en
-     CW6.  ⚠ Aquí sólo se verifica la aritmética `½·(−½) = −¼`.
+  4. `omega_hat_real_parts` does **NOT** compute `Re(ω)`: it takes `−1/2` as
+     given.  The computation `Re(e^{2πi/3}) = −1/2` is `Complex.exp` and is in
+     CW6.  ⚠ Here only the arithmetic `½·(−½) = −¼` is verified.
 
   5. `Step192`, `spec_value`, `is_pure_lean`, `value_of`,
      `step4_needs_two_classical`, `e221_denied_the_route` son tablas y
-     marcadores.  ⚠ `[O]`.
+     markers.  ⚠ `[O]`.
 
-  ⚠⚠ 6. `step4_needs_two_classical` es `[C]` **y es lo más importante de
-     este módulo**: el paso 4 **no es puro Lean**.  Combina la
-     aritmética verificada con `bridge_axiom` (Gelfand,
-     Dunford–Schwartz) y `hecke_companion` (Hecke).  **NO citar §192
-     como si probara RH.**
+  ⚠⚠ 6. `step4_needs_two_classical` is `[C]` **and is the most important thing in
+     this module**: step 4 **is not pure Lean**.  It combines the
+     verified arithmetic with `bridge_axiom` (Gelfand,
+     Dunford–Schwartz) and `hecke_companion` (Hecke).  **DO NOT cite §192
+     as if it proved RH.**
 
 
   ── §193 ──
-  1. `mon_half193` DUPLICA `MonomialHalfP` (§140), `mon_half` (§165),
-     `rat_set` (§165), `ratio_set_g` (§163).  ⚠ **QUINTA copia.**
-     Al integrar, usar `MonomialHalfP`.
+  1. `mon_half193` DUPLICATES `MonomialHalfP` (§140), `mon_half` (§165),
+     `rat_set` (§165), `ratio_set_g` (§163).  ⚠ **FIFTH copy.**
+     At integration time, use `MonomialHalfP`.
 
-  2. `half_gives_unit_modulus` duplica `line_is_the_unit_circle` (§186),
+  2. `half_gives_unit_modulus` duplicates `line_is_the_unit_circle` (§186),
      `equal_iff_half` (§172), `line_is_unit_modulus` (§174),
      `line_iff_unit_modulus` (§151).  ⚠ **QUINTA copia.**
 
-  3. `one_is_in_the_tower` duplica `radial_meets_angular_only_at_zero`
-     (§151) en espíritu; el contenido es `zpow_zero`.
+  3. `one_is_in_the_tower` duplicates `radial_meets_angular_only_at_zero`
+     (§151) in spirit; the content is `zpow_zero`.
 
-  4. `BridgeAxiom` está escrito como DISYUNCIÓN `β = 1/2 ∨ β = −1/4`,
-     que es la forma que el paso 4 de §192 necesita.  ⚠ **Es `[C]`**: la
-     justificación es el teorema de mapeo espectral, NO se prueba aquí.
-     Escribirlo como predicado hace que su uso sea visible en la firma
-     de `the_membership_derived` — que es el punto del módulo.
+  4. `BridgeAxiom` is written as a DISJUNCTION `β = 1/2 ∨ β = −1/4`,
+     which is the form that step 4 of §192 needs.  ⚠ **It is `[C]`**: the
+     justification is the spectral mapping theorem, it is NOT proved here.
+     Writing it as a predicate makes its use visible in the signature
+     of `the_membership_derived` — which is the point of the module.
 
-  5. `hecke_companion` es `True`: marcador.  Entra en la firma con guión
-     bajo (`_hhecke`) porque **esta derivación no lo usa** — es la ruta
-     squeeze la que lo necesita.  ⚠ Dejarlo visible es deliberado.
+  5. `hecke_companion` is `True`: marker.  It enters the signature with a leading
+     underscore (`_hhecke`) because **this derivation does not use it** — it is the squeeze
+     route that needs it.  ⚠ Leaving it visible is deliberate.
 
-  6. `Dependency`, `is_proved_in_lean`, `structure_to_zeros` son tabla y
+  6. `Dependency`, `is_proved_in_lean`, `structure_to_zeros` are a table and
      marcador.  ⚠ `[O]`.
 
 
   ── §194 ──
-  1. `chi5N` DUPLICA `chi5Z` (§129), `chi5L` (§180), `chi5G` (§189).
-     ⚠ **CUARTA copia**, y con el problema de TIPO ya conocido
-     (`ℕ` vs `ZMod 20`).  Ver `CONSOLIDACION.md`.
+  1. `chi5N` DUPLICATES `chi5Z` (§129), `chi5L` (§180), `chi5G` (§189).
+     ⚠ **FOURTH copy**, and with the already known TYPE problem
+     (`ℕ` vs `ZMod 20`).  See `CONSOLIDACION.md`.
 
-  2. `GDSHypothesis` duplica `BridgeAxiom` (§193) — **a propósito**:
-     §194 muestra que ése ES el patrón de `bridge_assembled`.  Al
-     integrar, UNA sola.
+  2. `GDSHypothesis` duplicates `BridgeAxiom` (§193) — **on purpose**:
+     §194 shows that THAT IS the pattern of `bridge_assembled`.  At
+     integration time, only ONE.
 
-  3. `bridge_gives_half` duplica `exclusion_forces_half` (§193) y
+  3. `bridge_gives_half` duplicates `exclusion_forces_half` (§193) and
      `inheritance_forces_half` (§192).  ⚠ TERCERA copia.
 
-  4. `completed_zero_iff` — `mul_eq_zero_iff_eq_zero_or_eq_zero` puede
-     no existir con ese nombre; ruta robusta: `mul_eq_zero` más
-     `resolve_left`.  ⚠ Punto delicado.
+  4. `completed_zero_iff` — `mul_eq_zero_iff_eq_zero_or_eq_zero` may
+     not exist under that name; robust route: `mul_eq_zero` plus
+     `resolve_left`.  ⚠ Delicate point.
 
-  5. `cross_layer_connection` toma `hneg` como HIPÓTESIS: el cálculo
-     `φ^{−λ} = 1/2` está en §146, §171, §178, §179, §184.
-     ⚠ Deliberado — evita la NOVENA copia del ápice.
+  5. `cross_layer_connection` takes `hneg` as a HYPOTHESIS: the computation
+     `φ^{−λ} = 1/2` is in §146, §171, §178, §179, §184.
+     ⚠ Deliberate — avoids the NINTH copy of the apex.
 
   6. `discharge_status`, `Layer`, `former_axiom`, `f4_inverse_pattern`,
      `synthesis_has_zero_axioms`, `e222_read_the_tex_not_the_lean` son tablas y
      marcadores.  ⚠ `[O]`.
 
-  7. ⚠ `hecke_pair_is_symmetric` y `hecke_fixed_point` **NO son**
-     `hecke_chi5_derived`: son su forma aritmética.  El teorema real
-     está en `F1_compilado_sin_axiomas:1805` y usa
-     `completedLFunction`.  **Al integrar, CITARLO.**
+  7. ⚠ `hecke_pair_is_symmetric` and `hecke_fixed_point` **are NOT**
+     `hecke_chi5_derived`: they are its arithmetic form.  The real theorem
+     is in `F1_compilado_sin_axiomas:1805` and uses
+     `completedLFunction`.  **At integration time, CITE IT.**
 
 
   ── §195 ──
-  1. `modus_ponens_halves` es `himp hant` — trivial **a propósito**.
-     Su valor es NOMBRAR la forma: el colímite es la implicación, el
-     puente el antecedente.  ⚠ NO citarlo como contenido matemático.
+  1. `modus_ponens_halves` is `himp hant` — trivial **on purpose**.
+     Its value is to NAME the form: the colimit is the implication, the
+     bridge is the antecedent.  ⚠ Do NOT cite it as mathematical content.
 
-  2. `receiving_tower_gives_coord_r` es la instancia de `forced_of_some`
-     (§183) sobre el campo `coordR`.  ⚠ Al integrar, usar `forced_of_some`.
+  2. `receiving_tower_gives_coord_r` is the instance of `forced_of_some`
+     (§183) on the field `coordR`.  ⚠ At integration time, use `forced_of_some`.
 
   3. `same_statement`, `input_now`, `what_changed`, `says_zero_is_in_diagram`,
-     `is_substantive`, `colimit_does_not_prove_its_antecedent` son tablas y
-     marcadores.  ⚠ `[O]`: `decide` verifica cardinales, **no** que la
-     identificación puente≡pertenencia sea correcta — ésa es LECTURA de
-     los dos enunciados.
+     `is_substantive`, `colimit_does_not_prove_its_antecedent` are tables and
+     markers.  ⚠ `[O]`: `decide` verifies cardinalities, **not** that the
+     bridge≡membership identification is correct — that is a READING of
+     the two statements.
 
-  4. `machinery_is_proved` sólo comprueba aritmética de los conteos.
-     ⚠ **NO** reprueba §185–§194.
+  4. `machinery_is_proved` only checks the arithmetic of the counts.
+     ⚠ It does **NOT** re-prove §185–§194.
 
-  5. ⚠⚠ **ESTE MÓDULO ES CASI TODO TABLA.**  Su contenido es una
-     IDENTIFICACIÓN —puente ≡ pertenencia— y un recuento.  Al integrar,
-     conservar `two_names_one_statement`, `one_substantive_input` y
+  5. ⚠⚠ **THIS MODULE IS ALMOST ALL TABLE.**  Its content is an
+     IDENTIFICATION —bridge ≡ membership— and a count.  At integration time,
+     keep `two_names_one_statement`, `one_substantive_input` and
      `bridge_is_membership`.
 
 
   ── §196 ──
   1. `chi5I` DUPLICA `chi5Int` (§133), `chi5Z` (§129), `chi5L` (§180),
      `chi5G` (§189), `chi5N` (§194).  ⚠ **SEXTA copia.**
-     Canónica: `§133 chi5Int`.  Ver `CONSOLIDACION.md`.
+     Canonical: `§133 chi5Int`.  See `CONSOLIDACION.md`.
 
-  2. `disc_square_196` duplica `disc_is_the_odd_square` (§136) y las
-     otras ocho.  ⚠ **DÉCIMA copia del discriminante.**
+  2. `disc_square_196` duplicates `disc_is_the_odd_square` (§136) and the
+     other eight.  ⚠ **TENTH copy of the discriminant.**
 
-  3. `window_196` duplica `quotient_lands_in_window` (§167).
-     `composition_gives_the_bridge` duplica `unit_is_a_power_of_phi`
-     (§167) en su último paso.
+  3. `window_196` duplicates `quotient_lands_in_window` (§167).
+     `composition_gives_the_bridge` duplicates `unit_is_a_power_of_phi`
+     (§167) in its last step.
 
-  4. `chi5_is_integral` duplica `chi5_takes_integer_values` (§133).
-     `count_is_integral_196` duplica `count_is_integral` (§138).
-     ⚠ **Al integrar, CITARLOS** — se traen para que el argumento
-     «la integralidad es dato de estructura» quede completo a la vista.
+  4. `chi5_is_integral` duplicates `chi5_takes_integer_values` (§133).
+     `count_is_integral_196` duplicates `count_is_integral` (§138).
+     ⚠ **At integration time, CITE THEM** — they are brought in so that the argument
+     «la integralidad es dato de estructura» is complete and in plain view.
 
-  5. `one_and_phi_independent` toma `Irrational φ` como HIPÓTESIS.
-     La irracionalidad de `φ` es `[C]` de Mathlib
-     (`Nat.Prime.irrational_sqrt` sobre `√5`).  ⚠ No se prueba aquí.
+  5. `one_and_phi_independent` takes `Irrational φ` as a HYPOTHESIS.
+     The irrationality of `φ` is `[C]` from Mathlib
+     (`Nat.Prime.irrational_sqrt` on `√5`).  ⚠ It is not proved here.
 
-  6. `trace_is_a_coefficient` es `⟨a+d, rfl⟩` — trivial **a propósito**:
-     el punto es que `a + d ∈ ℤ` **sin hipótesis**, que es la forma de
-     Lefschetz.  ⚠ NO citarlo como contenido.
+  6. `trace_is_a_coefficient` is `⟨a+d, rfl⟩` — trivial **on purpose**:
+     the point is that `a + d ∈ ℤ` **without hypotheses**, which is the form of
+     Lefschetz.  ⚠ DO NOT cite it as content.
 
   7. `Piece196`, `Integrality`, `Item196`, `lattice_exists`,
      `the_exact_remaining_item` son tablas y marcadores.  ⚠ `[O]`.
@@ -67650,40 +67650,40 @@ end
      `tr_eq_two_iff` (§129), `trace_two_iff_169` (§169),
      `trace_two_iff_apex` (§171).  ⚠ **QUINTA copia.**
 
-  5. `closes_with_one_hypothesis` duplica `SL2_plus_bound_closes`
+  5. `closes_with_one_hypothesis` duplicates `SL2_plus_bound_closes`
      (§138), `the_trace_chain` (§132), `only_two_fits` (§137),
-     `trace_integer_plus_bound` (§169).  ⚠ **QUINTA copia del cierre.**
+     `trace_integer_plus_bound` (§169).  ⚠ **FIFTH copy of the closure.**
 
-  6. `bound_is_unconditional` sólo compara las tres cifras calculadas.
-     ⚠ **NO** prueba `rSq_le_in_strip` — eso es §137.8, y es `[P]` allí.
-     `strip_bound` se nombra para que la descarga quede a la vista.
+  6. `bound_is_unconditional` only compares the three computed figures.
+     ⚠ It does **NOT** prove `rSq_le_in_strip` — that is §137.8, and it is `[P]` there.
+     `strip_bound` is named so that the discharge stays in plain view.
 
-  7. `Input197`, `still_hypothesis`, `E225_…`, `E226_…` son tablas y
-     marcadores.  ⚠ `[O]`.
+  7. `Input197`, `still_hypothesis`, `E225_…`, `E226_…` are tables and
+     markers.  ⚠ `[O]`.
 
-  ⚠⚠ 8. **ESTE MÓDULO ES CASI TODO CITA.**  Su valor es el RECUENTO:
-     de tres entradas de `SL2_plus_bound_closes`, dos se descargan.
-     Al integrar, conservar `trace_bound_from_strip`,
-     `one_hypothesis_left` y `one_hypothesis_remains`.
+  ⚠⚠ 8. **THIS MODULE IS ALMOST ENTIRELY CITATION.**  Its value is the COUNT:
+     of the three inputs of `SL2_plus_bound_closes`, two are discharged.
+     At integration time, keep `trace_bound_from_strip`,
+     `one_hypothesis_left` and `one_hypothesis_remains`.
 
 
   ── §198 ──
-  1. `lucas_r` DUPLICA `lucas_m` (§138) y las otras seis.
-     ⚠ **OCTAVA copia de Lucas.**  Canónica: `§138 lucas_m`.
+  1. `lucas_r` DUPLICATES `lucas_m` (§138) and the other six.
+     ⚠ **EIGHTH copy of Lucas.**  Canonical: `§138 lucas_m`.
 
-  2. `fib_powers_are_integral` y `fib_power_dets` verifican las
-     ENTRADAS de `F^k` a mano, `k ≤ 6`.  ⚠ **NO** prueban el caso
-     general — eso es `fib_matrix_pow` y `det_fib_pow_is_sign` (§139),
-     que están probados por inducción.  **Al integrar, CITARLOS.**
+  2. `fib_powers_are_integral` and `fib_power_dets` verify the
+     ENTRIES of `F^k` by hand, `k ≤ 6`.  ⚠ They do **NOT** prove the general
+     case — that is `fib_matrix_pow` and `det_fib_pow_is_sign` (§139),
+     which are proved by induction.  **At integration time, CITE THEM.**
 
-  3. `even_power_in_SL2` duplica `parity_is_the_norm_condition` (§132) y
-     las otras cinco.  ⚠ **SÉPTIMA copia de la paridad.**
+  3. `even_power_in_SL2` duplicates `parity_is_the_norm_condition` (§132) and
+     the other five.  ⚠ **SEVENTH copy of the parity.**
 
-  4. `ratioset_plus_bound` duplica `SL2_plus_bound_closes` (§138),
+  4. `ratioset_plus_bound` duplicates `SL2_plus_bound_closes` (§138),
      `closes_with_one_hypothesis` (§197), `the_trace_chain` (§132),
-     `only_two_fits` (§137).  ⚠ **SEXTA copia del cierre.**
+     `only_two_fits` (§137).  ⚠ **SIXTH copy of the closure.**
 
-  5. `ratio_set198` duplica `ratio_set_g` (§163), `MonomialHalfP` (§140),
+  5. `ratio_set198` duplicates `ratio_set_g` (§163), `MonomialHalfP` (§140),
      `mon_half193` (§193).  ⚠ **SEXTA copia.**
 
   6. `phi_pow_is_eigenvalue` — el `nlinarith [hφ]` sobre
@@ -67696,56 +67696,56 @@ end
 
 
   ── §199 ──
-  1. `witness_of` usa `Int.toNat`: `k.toNat = max k 0` y
-     `(-k).toNat = max (−k) 0`.  El `omega` de `witness_difference`
-     debería resolverlo tras `simp only []`.  ⚠ Si no, añadir
-     `Int.toNat_of_nonneg` por casos `0 ≤ k` / `k < 0`.
-     **Es el punto delicado del módulo.**
+  1. `witness_of` uses `Int.toNat`: `k.toNat = max k 0` and
+     `(-k).toNat = max (−k) 0`.  The `omega` in `witness_difference`
+     should solve it after `simp only []`.  ⚠ If not, add
+     `Int.toNat_of_nonneg` by cases `0 ≤ k` / `k < 0`.
+     **This is the delicate point of the module.**
 
-  2. `tower_e199` DUPLICA `tower_eig` (§142) y las otras seis.
-     ⚠ **SÉPTIMA copia.**  Al integrar, usar `tower_eig` — y entonces
-     `ratio_at_witness` se sigue de `ratio_belongs` directamente.
+  2. `tower_e199` DUPLICATES `tower_eig` (§142) and the other six.
+     ⚠ **SEVENTH copy.**  At integration time, use `tower_eig` — and then
+     `ratio_at_witness` follows from `ratio_belongs` directly.
 
-  3. `index_of` duplica `logIndex` (§140) y el `k` de
-     `section_one_twenty_eight_measures_k` (§140).  ⚠ Al integrar, unificar.
+  3. `index_of` duplicates `logIndex` (§140) and the `k` of
+     `section_one_twenty_eight_measures_k` (§140).  ⚠ At integration time, unify.
 
-  4. `bounded_integer_is_zero` duplica `int_lt_one_is_zero` (§133) y
+  4. `bounded_integer_is_zero` duplicates `int_lt_one_is_zero` (§133) and
      `no_integer_in_zero_one` (§168).  ⚠ TERCERA copia.
 
-  5. `index_of_power` — `Real.log_zpow` con exponente `ℤ`; ⚠ mismo
-     riesgo de nombre que §175 nota 2.
+  5. `index_of_power` — `Real.log_zpow` with exponent in `ℤ`; ⚠ same
+     name risk as §175 note 2.
 
-  6. `measured_bound` es `[N]`: la cota `5.892·10⁻⁴` viene de §175, que
-     la toma de §38 del corpus.  ⚠ **NO** se prueba aquí.
+  6. `measured_bound` is `[N]`: the bound `5.892·10⁻⁴` comes from §175, which
+     takes it from §38 of the corpus.  ⚠ It is **NOT** proved here.
 
-  7. `what_remains_is_k_integer`, `E228_…` son marcadores.  ⚠ `[O]`.
+  7. `what_remains_is_k_integer`, `E228_…` are markers.  ⚠ `[O]`.
 
 
 
   ── §200 ──
-  1. `apex_data3` es **deliberadamente MÍNIMO** — tres campos, no doce.
-     Su papel es mostrar la LEY DE COHERENCIA y que los tres definidores
-     de `coordR` **se conservan**.  ⚠ Al integrar, **añadir `indexK` a
-     `apex_data2` (§185)** y poner `Coherent` como condición del cocono
-     — **NO** derivar `coordR`.
+  1. `apex_data3` is **deliberately MINIMAL** — three fields, not twelve.
+     Its role is to show the COHERENCE LAW and that the three definers
+     of `coordR` **are preserved**.  ⚠ At integration time, **add `indexK` to
+     `apex_data2` (§185)** and put `Coherent` as the condition of the cocone
+     — do **NOT** derive `coordR`.
 
-  2. `some_forces_the_value` duplica `forced_of_some` (§183).
-     `none_projects_freely` es `Or.inl rfl`.  ⚠ Al integrar, usar
+  2. `some_forces_the_value` duplicates `forced_of_some` (§183).
+     `none_projects_freely` is `Or.inl rfl`.  ⚠ At integration time, use
      `forced_of_some`.
 
-  3. `apex_is_coherent` — el `simpa [Apex3] using hk` extrae `k = 0` de
-     `some 0 = some k`.  ⚠ Si no elabora, usar `Option.some_injective`.
+  3. `apex_is_coherent` — the `simpa [Apex3] using hk` extracts `k = 0` from
+     `some 0 = some k`.  ⚠ If it does not elaborate, use `Option.some_injective`.
 
-  4. `defined_coord_r_forces_one` usa `Option.some_injective`.
-     ⚠ Verificar la firma; alternativa `Option.some.inj`.
+  4. `defined_coord_r_forces_one` uses `Option.some_injective`.
+     ⚠ Check the signature; alternative `Option.some.inj`.
 
-  5. `coherence_values` duplica `index_zero_gives_radius_one` (§148),
+  5. `coherence_values` duplicates `index_zero_gives_radius_one` (§148),
      `one_is_in_ratioset` (§198), `index_at_one` (§199).
      ⚠ **CUARTA copia.**
 
-  6. `Coherent`, `zero_data_is_asymmetric`, `E229_…` son predicado y
-     marcadores.  ⚠ `[O]`: la lectura «`none` ⟺ `k ∉ ℤ`» es
-     INTERPRETACIÓN del tipo, no un teorema sobre ceros.
+  6. `Coherent`, `zero_data_is_asymmetric`, `E229_…` are a predicate and
+     markers.  ⚠ `[O]`: the reading «`none` ⟺ `k ∉ ℤ`» is an
+     INTERPRETATION of the type, not a theorem about zeros.
 
 
   ── §201 ──
@@ -67757,18 +67757,18 @@ end
      `line_iff_unit_modulus` (§151).  ⚠ **QUINTA copia.**
 
   3. `k_of_one` duplica `index_at_one` (§199),
-     `radius_one_gives_index_zero` (§148).  ⚠ TERCERA copia.
+     `radius_one_gives_index_zero` (§148).  ⚠ THIRD copy.
 
-  4. `log_zero_iff_one` — la ida usa `Real.exp_log` y `Real.exp_zero`.
-     Alternativa robusta: `Real.log_eq_zero` de Mathlib, que da
-     `log x = 0 ↔ x = 0 ∨ x = 1 ∨ x = -1`; con `0 < r` se descartan dos.
-     ⚠ **Preferirla si `exp_log` no elabora.**
+  4. `log_zero_iff_one` — the forward direction uses `Real.exp_log` and `Real.exp_zero`.
+     Robust alternative: `Real.log_eq_zero` from Mathlib, which gives
+     `log x = 0 ↔ x = 0 ∨ x = 1 ∨ x = -1`; with `0 < r` two are discarded.
+     ⚠ **Prefer it if `exp_log` does not elaborate.**
 
-  5. `eight_zeros_verified` es `[N]`: los ocho valores son de `mpmath`
-     sobre `ζ`, **no de `L(·,χ₅)`**.  ⚠ Ilustración, no el enunciado.
-     Los 33 decididos son §38 del corpus.
+  5. `eight_zeros_verified` is `[N]`: the eight values come from `mpmath`
+     on `ζ`, **not from `L(·,χ₅)`**.  ⚠ Illustration, not the statement.
+     The 33 decided ones are §38 of the corpus.
 
-  6. `Locus`, `holds_there`, `E232_…`, `no_content_beyond_e` son tabla y
+  6. `Locus`, `holds_there`, `E232_…`, `no_content_beyond_e` are a table and
      marcadores.  ⚠ `[O]`.
 
 
@@ -67777,76 +67777,76 @@ end
      (§170), `tr_l`/`det_l` (§139), `tr197`/`det197` (§197).
      ⚠ **QUINTO juego.**  Canónica: `§138 tr2, det2`.
 
-  2. `trace_sq_identity` duplica `trace_sq_from_r_sq` (§197).
-     `bound_from_the_strip` duplica `trace_bound_from_strip` (§197).
-     ⚠ **Al integrar, CITARLOS** — se traen para que la subida de tier
-     quede a la vista.
+  2. `trace_sq_identity` duplicates `trace_sq_from_r_sq` (§197).
+     `bound_from_the_strip` duplicates `trace_bound_from_strip` (§197).
+     ⚠ **At integration time, CITE THEM** — they are brought in so that the tier upgrade
+     is made visible.
 
-  3. `matrix_is_constructed` duplica `companion_constructs` (§197) y
+  3. `matrix_is_constructed` duplicates `companion_constructs` (§197) and
      `fib_powers_are_integral`, `fib_power_dets` (§198).
 
   4. `existential_is_constructed` duplica `witness_difference` (§199).
      `k_zero_on_the_line` duplica `k_of_one_is_integer` (§201) y
-     `index_at_one` (§199).  ⚠ **CUARTA copia.**
+     `index_at_one` (§199).  ⚠ **FOURTH copy.**
 
-  5. `the_value_fits` es aritmética sobre la cifra calculada.
-     ⚠ **NO** prueba `rSq_le_in_strip` — eso es §137.8, `[P]` allí.
+  5. `the_value_fits` is arithmetic on the computed figure.
+     ⚠ It does **NOT** prove `rSq_le_in_strip` — that is §137.8, `[P]` there.
 
   6. `Link202`, `tier_before`, `tier_now`, `link_six_is_proved`,
-     `what_the_session_did_to_the_chain` son tablas y marcadores.  ⚠ `[O]`:
-     la asignación de tier es LECTURA del corpus.
+     `what_the_session_did_to_the_chain` are tables and markers.  ⚠ `[O]`:
+     the tier assignment is a READING of the corpus.
 
-  ⚠⚠ 7. **ESTE MÓDULO ES CASI TODO CITA.**  Su valor es el RECUENTO:
-     **el único `[N]` de la cadena de §176 pasa a `[P]`**.  Al integrar,
-     conservar `chain_upgraded` y `the_chain_is_now_all_P`.
+  ⚠⚠ 7. **THIS MODULE IS ALMOST ALL CITATION.**  Its value is the TALLY:
+     **the only `[N]` in the chain of §176 becomes `[P]`**.  At integration time,
+     keep `chain_upgraded` and `the_chain_is_now_all_P`.
 
 
 
   ── §203 ──
-  1. `tr_m203`, `det_m203` DUPLICAN `tr2`/`det2` (§138) y los otros cuatro juegos
+  1. `tr_m203`, `det_m203` DUPLICATE `tr2`/`det2` (§138) and the other four sets
      (`tr2P` §170, `tr_l` §139, `tr197` §197, `tr202` §202).
-     ⚠ **SEXTO juego.**  Canónica: `§138 tr2, det2`.
+     ⚠ **SIXTH set.**  Canonical: `§138 tr2, det2`.
 
-  2. `the_three_pieces` y `the_required_value_is_two` duplican
-     `fib_powers_are_integral`, `fib_power_dets` (§198) y
-     `mul_phi_is_integral` (§197).  ⚠ Al integrar, CITARLOS.
+  2. `the_three_pieces` and `the_required_value_is_two` duplicate
+     `fib_powers_are_integral`, `fib_power_dets` (§198) and
+     `mul_phi_is_integral` (§197).  ⚠ At integration time, CITE THEM.
 
-  3. `bound_is_from_the_strip` duplica `trace_bound_from_strip` (§197) y
+  3. `bound_is_from_the_strip` duplicates `trace_bound_from_strip` (§197) and
      `trace_sq_identity` (§202).  ⚠ **TERCERA copia.**
 
   4. `two_object`, `Link203`, `what_trace_measures`, `comes_from_zero`,
-     `comes_from_e`, y los tres marcadores son tablas.  ⚠ `[O]`: `decide`
-     verifica cardinales, **no** que la clasificación de fuentes sea
-     correcta --- ésa es LECTURA del corpus.
+     `comes_from_e`, and the three markers are tables.  ⚠ `[O]`: `decide`
+     checks cardinalities, **not** that the classification of sources is
+     correct --- that is a READING of the corpus.
 
-  5. ⚠ `the_required_value_is_two` prueba `tr(F⁰) = 2` y
-     `|{1,9}| = 2` **por separado**.  La IDENTIFICACIÓN de ambos dos es
-     §129/§171, y aquí sólo se exhibe la coincidencia.
+  5. ⚠ `the_required_value_is_two` proves `tr(F⁰) = 2` and
+     `|{1,9}| = 2` **separately**.  The IDENTIFICATION of the two is
+     §129/§171, and here only the coincidence is exhibited.
 
 
   ── §204 ──
-  1. `chi4S`, `chi5S` DUPLICAN `chi4Z`/`chi5Z` (§129), `chi5Int` (§133),
+  1. `chi4S`, `chi5S` DUPLICATE `chi4Z`/`chi5Z` (§129), `chi5Int` (§133),
      `chi5L` (§180), `chi5G` (§189), `chi5N` (§194), `chi5I` (§196).
-     ⚠ **SÉPTIMA copia de `χ₅`**, y con el problema de TIPO ya conocido
-     (`ℕ` con `%` frente a `ZMod 20`).  Canónica: `§133 chi5Int`.
+     ⚠ **SEVENTH copy of `χ₅`**, and with the already known TYPE problem
+     (`ℕ` with `%` versus `ZMod 20`).  Canonical: `§133 chi5Int`.
 
-  2. `kernel_is_one_nine` duplica `biquadratic_kernel` (§129),
-     `kernel_is_two` (§171), `twentynine_anchors` (§190) y las otras
-     cinco.  ⚠ **NOVENA copia del `{1,9}`.**
+  2. `kernel_is_one_nine` duplicates `biquadratic_kernel` (§129),
+     `kernel_is_two` (§171), `twentynine_anchors` (§190) and the other
+     five.  ⚠ **NINTH copy of `{1,9}`.**
 
-  3. `branches_meet_at_log_two` — el `field_simp; ring` sobre
-     `(log2/logφ)·(√5/2)·(2logφ/√5)`.  Necesita `log φ ≠ 0` y
-     `√5 ≠ 0`, los dos dados.  ⚠ Si `field_simp` no cancela, hacerlo por
-     pasos: primero `√5`, luego `log φ`.
+  3. `branches_meet_at_log_two` — the `field_simp; ring` on
+     `(log2/logφ)·(√5/2)·(2logφ/√5)`.  It needs `log φ ≠ 0` and
+     `√5 ≠ 0`, both given.  ⚠ If `field_simp` does not cancel, do it in
+     steps: first `√5`, then `log φ`.
 
-  4. `log_two_is_log_kernel` es trivial (`card = 2` y `log 2 = log 2`).
-     ⚠ Su valor es NOMBRAR que el número del reencuentro es `|ker G|`,
-     no probar una identidad nueva.
+  4. `log_two_is_log_kernel` is trivial (`card = 2` and `log 2 = log 2`).
+     ⚠ Its value is to NAME that the number of the meeting is `|ker G|`,
+     to prove no new identity.
 
-  5. `chi5_is_the_second_component` verifica las OCHO clases por
-     `decide`, pero **no** construye `G` como homomorfismo ni prueba que
-     `χ₅` sea su componente en el sentido funtorial.  ⚠ Eso es
-     `thm:bridge3` del manuscrito y `G_is_the_character_pair` (§129).
+  5. `chi5_is_the_second_component` verifies the EIGHT classes by
+     `decide`, but **does not** construct `G` as a homomorphism nor prove that
+     `χ₅` is its component in the functorial sense.  ⚠ That is
+     `thm:bridge3` of the manuscript and `G_is_the_character_pair` (§129).
 
   6. `Branch204`, `source_is_g`, `span_is_weil_surface`,
      `three_results_discharge_the_bridge`, `TheSpanIdentifiesThem` son tabla
@@ -67854,44 +67854,44 @@ end
 
 
   ── §205 ──
-  1. `bit4`, `bit5`, `GG` DUPLICAN `chi4Z`/`chi5Z` (§129) y las otras
-     seis copias de `χ₅`, **pero con TIPO DISTINTO**: aquí van a
-     `ZMod 2` (bits), no a `ℤ` (signos).  ⚠ **Es deliberado**: el
-     enunciado «`χ₅` es la componente de `G`» necesita `G` con valores
-     en `ℤ₂ × ℤ₂`, y el puente entre bit y signo es
+  1. `bit4`, `bit5`, `GG` DUPLICATE `chi4Z`/`chi5Z` (§129) and the other
+     six copies of `χ₅`, **but with a DIFFERENT TYPE**: here they go to
+     `ZMod 2` (bits), not to `ℤ` (signs).  ⚠ **This is deliberate**: the
+     statement «`χ₅` es la componente de `G`» needs `G` with values
+     in `ℤ₂ × ℤ₂`, and the bridge between bit and sign is
      `chi5_is_minus_one_to_proj2`.
-     Al integrar, **conservar los dos tipos** y el puente entre ellos.
+     At integration time, **keep both types** and the bridge between them.
 
-  2. `G_is_hom` exhibe **seis** de los 64 pares.  ⚠ **NO prueba el caso
-     general**: para eso hace falta `∀ a b ∈ ℤ₂₀*`, que es un `decide`
-     sobre `ZMod 20` con la hipótesis de invertibilidad --- más pesado.
-     Los seis elegidos generan el grupo (`3` y `7` de orden 4, `11` y
-     `19` involuciones), pero **generar no es lo mismo que probar el
-     caso general aquí**.
+  2. `G_is_hom` exhibits **six** of the 64 pairs.  ⚠ **It does NOT prove the
+     general case**: for that one needs `∀ a b ∈ ℤ₂₀*`, which is a `decide`
+     over `ZMod 20` with the invertibility hypothesis --- heavier.
+     The six chosen ones generate the group (`3` and `7` of order 4, `11` and
+     `19` involutions), but **generating is not the same as proving the
+     general case here**.
 
-  3. `chi5Z205` duplica `chi5Z` (§129), `chi5Int` (§133), `chi5S`
+  3. `chi5Z205` duplicates `chi5Z` (§129), `chi5Int` (§133), `chi5S`
      (§148), `chi5L` (§180), `chi5G` (§189), `chi5N` (§194), `chi5I`
-     (§196).  ⚠ **OCTAVA copia.**  Canónica: `§133 chi5Int`.
+     (§196).  ⚠ **EIGHTH copy.**  Canonical: `§133 chi5Int`.
 
-  4. `ZPCF` toma `η` como PARÁMETRO, no lo calcula.  ⚠ Deliberado: el
-     valor `η(i) = Γ(1/4)/(2π^{3/4})` es Chowla–Selberg y entra como
-     `[C]` (`eta_at_i`).  Lo que se prueba es la RELACIÓN.
+  4. `ZPCF` takes `η` as a PARAMETER, it does not compute it.  ⚠ Deliberate: the
+     value `η(i) = Γ(1/4)/(2π^{3/4})` is Chowla–Selberg and enters as
+     `[C]` (`eta_at_i`).  What is proved is the RELATION.
 
-  5. `Z_depends_only_on_eta` es `rw [h]` --- trivial **a propósito**: el
-     contenido es que `Z` **no tiene entrada propia** más allá de `η`.
-     ⚠ NO citarlo como resultado sustantivo.
+  5. `Z_depends_only_on_eta` is `rw [h]` --- trivial **on purpose**: the
+     content is that `Z` **has no input of its own** beyond `η`.
+     ⚠ DO NOT cite it as a substantive result.
 
   6. `Piece205`, `is_formalized`, `eta_at_i`, `both_faces_from_tau_i`,
-     `BridgeIsCToP` son tabla y marcadores.  ⚠ `[O]` / `[C]`.
+     `BridgeIsCToP` are a table and markers.  ⚠ `[O]` / `[C]`.
 
-  Riesgos mayores, por orden de compilación:
-    §130  jouk_polar             usar jouk_polar' (sin Complex.exp)
-    §132  quarter_turn_is_I      mismo problema de Complex.exp_mul_I
-    §137  rSq_le_in_strip        probar el lema auxiliar antes
-    §139  E_is_vanishing...      factorizar (r−1)(r+1)(r²+1)
-    todas Nat.totient por decide ruta ZMod.card_units_eq_totient
-    §146  φ^(-(lam_p φ))       debe elaborar como Real.rpow, no npow
-    §150  clause_five_...     2^p en rpow: usar Real.rpow_natCast
+  Major risks, in order of compilation:
+    §130  jouk_polar             use jouk_polar' (without Complex.exp)
+    §132  quarter_turn_is_I      same problem with Complex.exp_mul_I
+    §137  rSq_le_in_strip        prove the auxiliary lemma first
+    §139  E_is_vanishing...      factor (r−1)(r+1)(r²+1)
+    all Nat.totient via decide; route through ZMod.card_units_eq_totient
+    §146  φ^(-(lam_p φ))       must elaborate as Real.rpow, not npow
+    §150  clause_five_...     2^p in rpow: use Real.rpow_natCast
 -/
 
 end TraceSpectrumLayer
@@ -69722,22 +69722,22 @@ end PaperNewAliasesLayer
 
 section PaperHypothesesLayer
 /-
-  F1Paper/Hypotheses.lean — las formas del enunciado abierto, conectadas al corpus (la conjetura de cierre está en Closure.lean)
+  F1Paper/Hypotheses.lean — the forms of the open statement, connected to the corpus (the closure conjecture is in Closure.lean)
   ════════════════════════════════════════════════════════════════════════
 
-  Borrador SIN COMPILAR.  Importa el corpus y usa SUS definiciones: no
-  redefine lo que el corpus ya tiene.  Tres partes:
+  Draft, NOT COMPILED.  It imports the corpus and uses ITS definitions: it does not
+  redefine what the corpus already has.  Three parts:
 
-    §1  La acción de potencias (hipótesis A).  El corpus ya tiene la forma
-        existencial (`ZeroCoordsCarryPowerAction`) y ya prueba que, con la
-        altura mínima de los ceros, equivale a la línea.  Lo nuevo aquí es la
-        forma con índice —el Frobenius sobre el índice del operador— y el
-        puente que la lleva a la forma del corpus.
-    §2  La fluctuación.  El corpus define la ley de conteo `N = env + S`.
-        Lo nuevo es la identidad exacta `t n = Einv (n − S n)`, la partición
-        del error de un operador en fluctuación + parametrización, y que la
-        fluctuación no la lleva ningún operador que dependa solo del índice.
-    §3  Lo abierto, como proposiciones con nombre, sin prueba.
+    §1  The power action (hypothesis A).  The corpus already has the existential form
+        (`ZeroCoordsCarryPowerAction`) and already proves that, with the minimal
+        height of the zeros, it is equivalent to the line.  What is new here is the
+        indexed form —the Frobenius on the operator's index— and the bridge that
+        carries it to the corpus form.
+    §2  The fluctuation.  The corpus defines the counting law `N = env + S`.
+        What is new is the exact identity `t n = Einv (n − S n)`, the partition
+        of an operator's error into fluctuation + parametrization, and the fact that the
+        fluctuation is not carried by any operator that depends only on the index.
+    §3  What is open, as named propositions, without proof.
 -/
 
 noncomputable section
@@ -69749,36 +69749,36 @@ open F1PCFUnified
 
 /-! ## §1  The action of powers: form with index and bridge to the corpus -/
 
-/-- Una enumeración de los ceros por índice (en la construcción, por altura
-    creciente).  Se pide sobreyectiva: todo cero tiene un índice. -/
+/-- An enumeration of the zeros by index (in the construction, by increasing
+    height).  It is required to be surjective: every zero has an index. -/
 structure zero_enumeration where
   z : ℕ → Chi5Zero
   surj : Function.Surjective z
 
-/-- **Hipótesis A, forma con índice.**  El Frobenius sobre el índice del
-    operador (`n ↦ p·n`, la acción `U_p : e_n ↦ e_{pn}` del espacio de los
-    primones) eleva la coordenada a la potencia `p`. -/
+/-- **Hypothesis A, indexed form.**  The Frobenius on the operator's index
+    (`n ↦ p·n`, the action `U_p : e_n ↦ e_{pn}` of the space of primons)
+    raises the coordinate to the power `p`. -/
 def hyp_a_index (E : zero_enumeration) : Prop :=
   ∀ p n : ℕ, p.Prime → zeroCoord (E.z (p * n)).ρ = (zeroCoord (E.z n).ρ) ^ p
 
-/-- **[P*] Puente:** la forma con índice da la forma existencial del corpus. -/
+/-- **[P*] Bridge:** the indexed form gives the existential form of the corpus. -/
 theorem hyp_a_index_gives_corpus_action (E : zero_enumeration) (hA : hyp_a_index E) :
     ZeroCoordsCarryPowerAction := by
   intro p hp z
   obtain ⟨n, hn⟩ := E.surj z
   exact ⟨E.z (p * n), by rw [hA p n hp, hn]⟩
 
-/-- **[P*] Hipótesis A (forma con índice) ⟹ la línea**, con la única entrada
-    clásica de la altura mínima de los ceros.  El paso de la acción a la
-    línea es del corpus. -/
+/-- **[P*] Hypothesis A (indexed form) ⟹ the line**, with the only classical
+    input being the minimal height of the zeros.  The step from the action to the
+    line is from the corpus. -/
 theorem hyp_a_index_gives_line (E : zero_enumeration) (hA : hyp_a_index E)
     (h : NoLowZeros) (z : Chi5Zero) : z.ρ.re = 1 / 2 :=
   B_gives_E_one_hypothesis h (hyp_a_index_gives_corpus_action E hA) z
 
-/-- **[P*] Por qué la acción tiene que ser de orden infinito** (del corpus):
-    una operación de orden finito `n ≥ 2` sobre una coordenada `r ≠ 1` no
-    puede devolverla (`rⁿ = r` fuerza `n = 1`).  La inversión, de orden dos,
-    que sí está probada sobre los ceros, no basta para cerrar. -/
+/-- **[P*] Why the action must be of infinite order** (from the corpus):
+    an operation of finite order `n ≥ 2` on a coordinate `r ≠ 1` cannot
+    return it (`rⁿ = r` forces `n = 1`).  The inversion, of order two,
+    which is indeed proven on the zeros, is not enough to close. -/
 theorem finite_order_cannot_close (r : ℝ) (hr : 0 < r) (n : ℕ) (hn : 2 ≤ n)
     (hne : r ≠ 1) : r ^ n ≠ r := by
   intro h
@@ -69787,15 +69787,15 @@ theorem finite_order_cannot_close (r : ℝ) (hr : 0 < r) (n : ℕ) (hn : 2 ≤ n
 
 /-! ## §2  The fluctuation, over the counting law of the corpus -/
 
-/-- Una envolvente con inversa exacta. -/
+/-- An envelope with exact inverse. -/
 structure envelope_inv where
   env : ℝ → ℝ
   Einv : ℝ → ℝ
   right_inv : ∀ T, Einv (env T) = T
 
-/-- **[P*] La altura de un cero es la envolvente invertida en `n − S(tₙ)`.**
-    Hipótesis: la ley de conteo del corpus `N = env + S`, y que el conteo
-    exacto en la altura `tₙ` del cero número `n` es `n`. -/
+/-- **[P*] The height of a zero is the envelope inverted at `n − S(tₙ)`.**
+    Hypotheses: the counting law of the corpus `N = env + S`, and that the
+    exact count at the height `tₙ` of the `n`-th zero is `n`. -/
 theorem height_from_envelope (N S : ℝ → ℝ) (E : envelope_inv)
     (hlaw : CountingLaw N E.env S) (t : ℕ → ℝ) (ht : ∀ n, 0 < t n)
     (hcount : ∀ n, N (t n) = n) (n : ℕ) :
@@ -69805,7 +69805,7 @@ theorem height_from_envelope (N S : ℝ → ℝ) (E : envelope_inv)
   have : (n : ℝ) - S (t n) = E.env (t n) := by linarith
   rw [this, E.right_inv]
 
-/-- **[P*] Partición exacta del error de cualquier operador `T`:**
+/-- **[P*] Exact partition of the error of any operator `T`:**
     `tₙ − T n = [Einv(n − S) − Einv n] + [Einv n − T n]`. -/
 theorem error_decomposition (N S : ℝ → ℝ) (E : envelope_inv)
     (hlaw : CountingLaw N E.env S) (t : ℕ → ℝ) (ht : ∀ n, 0 < t n)
@@ -69814,38 +69814,38 @@ theorem error_decomposition (N S : ℝ → ℝ) (E : envelope_inv)
       = (E.Einv ((n : ℝ) - S (t n)) - E.Einv n) + (E.Einv n - T n) := by
   rw [← height_from_envelope N S E hlaw t ht hcount n]; ring
 
-/-- **[P*] Lo removible:** con `T = Einv` el error es solo la fluctuación. -/
+/-- **[P*] What is removable:** with `T = Einv` the error is only the fluctuation. -/
 theorem parametrisation_removable (N S : ℝ → ℝ) (E : envelope_inv)
     (hlaw : CountingLaw N E.env S) (t : ℕ → ℝ) (ht : ∀ n, 0 < t n)
     (hcount : ∀ n, N (t n) = n) (n : ℕ) :
     t n - E.Einv n = E.Einv ((n : ℝ) - S (t n)) - E.Einv n := by
   rw [← height_from_envelope N S E hlaw t ht hcount n]
 
-/-- **[P*] Lo no removible:** dos sucesiones de alturas distintas en `n` no
-    pueden ser acertadas a la vez por ninguna función del índice.  (Con la
-    misma envolvente, distintas alturas son distintas fluctuaciones.) -/
+/-- **[P*] What is not removable:** two sequences of heights that differ in `n` cannot
+    be matched simultaneously by any function of the index.  (With the
+    same envelope, different heights are different fluctuations.) -/
 theorem no_index_operator_fits_both (t t' : ℕ → ℝ) (n : ℕ) (hne : t n ≠ t' n)
     (T : ℕ → ℝ) (hT : T n = t n) : T n ≠ t' n := by
   intro h; exact hne (hT ▸ h)
 
 /-! ## §3  What is open, named (unproved) -/
 
-/-- **[O] La fluctuación es información de la fibra.**  Dada una codificación
-    de cada cero `n` en un punto del recubrimiento de grado seis —nivel
-    `lev n` y punto de la fibra `fib n`—, la fluctuación es función del par
-    (nivel, fibra) y **no** del nivel solo.  El corpus prueba el lado de la
-    fibra (las funciones invariantes por el deck son funciones del nivel; el
-    carácter trivial es ciego; los otros cinco separan la fibra).  Lo que no
-    existe es la codificación `lev, fib` de los ceros. -/
+/-- **[O] The fluctuation is information of the fibre.**  Given an encoding
+    of each zero `n` as a point of the degree-six covering —level
+    `lev n` and fibre point `fib n`—, the fluctuation is a function of the pair
+    (level, fibre) and **not** of the level alone.  The corpus proves the fibre side
+    (the functions invariant under the deck are functions of the level; the trivial
+    character is blind; the other five separate the fibre).  What does not
+    exist is the encoding `lev, fib` of the zeros. -/
 def FluctuationIsFibreData (lev : ℕ → ℕ) (fib : ℕ → Fin 6) (S : ℕ → ℝ) : Prop :=
   (∃ F : ℕ → Fin 6 → ℝ, ∀ n, S n = F (lev n) (fib n))
   ∧ ¬ (∃ G : ℕ → ℝ, ∀ n, S n = G (lev n))
 
-/-- **[O] Separación (hipótesis B-(iii)), para los ceros de χ₅.**  La parte
-    real de cada cero es función de datos estructurales `σ` (clases, nivel)
-    y no depende de la fluctuación.  El corpus no define ninguna familia de
-    sistemas comparables en la que esto pueda enunciarse; por eso queda
-    parametrizado por los datos `σ`. -/
+/-- **[O] Separation (hypothesis B-(iii)), for the zeros of χ₅.**  The real part
+    of each zero is a function of structural data `σ` (classes, level)
+    and does not depend on the fluctuation.  The corpus defines no family of
+    comparable systems in which this can be stated; hence it remains
+    parametrized by the data `σ`. -/
 def RealPartIsStructural {α : Type*} (σ : ℕ → α) (E : zero_enumeration) : Prop :=
   ∃ F : α → ℝ, ∀ n, (E.z n).ρ.re = F (σ n)
 
@@ -69861,32 +69861,32 @@ end PaperHypothesesLayer
 
 section PaperTorusLayer
 /-
-  F1Paper/FluctuationTorus.lean — la fluctuación como geometría del toro
+  F1Paper/FluctuationTorus.lean — the fluctuation as the geometry of the torus
   ════════════════════════════════════════════════════════════════════════
 
-  Borrador SIN COMPILAR.  Importa el corpus y usa sus definiciones.
+  Draft, NOT COMPILED.  It imports the corpus and uses its definitions.
 
-  La lectura:  en la recta de parte real σ, el factor de Euler de L(s, χ₅)
-  en el primo p es  (1 − χ₅(p)·p^{−σ}·e^{−iθₚ})⁻¹  con  θₚ = T·log p.
-  Tres ingredientes:
-    · el signo χ₅(p)  — el Frobenius, que sale de la estructura módulo 20
-                         (corpus: el tipo del factor lo fija G);
-    · el módulo p^{−σ} — en la línea, p^{−1/2}: el ½ en cada primo, que no
-                         depende de la altura;
-    · el ángulo θₚ     — un punto de un círculo, uno por primo.
-  La fluctuación es una función sobre el toro de todos esos círculos, leída a
-  lo largo de la recta  T ↦ (T·log p)ₚ.
+  The reading:  on the line of real part σ, the Euler factor of L(s, χ₅)
+  at the prime p is  (1 − χ₅(p)·p^{−σ}·e^{−iθₚ})⁻¹  with  θₚ = T·log p.
+  Three ingredients:
+    · the sign χ₅(p)  — the Frobenius, which comes from the structure modulo 20
+                         (corpus: the type of the factor is fixed by G);
+    · the modulus p^{−σ} — on the line, p^{−1/2}: the ½ at each prime, which does not
+                         depend on the height;
+    · the angle θₚ     — a point of a circle, one per prime.
+  The fluctuation is a function on the torus of all those circles, read along
+  the line  T ↦ (T·log p)ₚ.
 
-  Contenido
-    §1  El toro, el factor local y la recta.  Sobre la recta, el factor del
-        toro es el factor local del corpus.
-    §2  El módulo del término de cada primo no depende del ángulo (el ½).
-    §3  Independencia de los log p (dos primos): de la factorización única.
-    §4  La fluctuación suavizada como función del toro, y la recta.
-    §5  Entradas clásicas, con nombre: densidad de Kronecker, ley de Weyl,
-        modelo del toro sin ceros a la derecha de ½, equivalencia de Bagchi.
-    §6  El cierre: si la recta es típica (sin ceros a la derecha de ½), la
-        ecuación funcional del corpus da la línea.  Demostrado.
+  Contents
+    §1  The torus, the local factor and the line.  On the line, the torus factor
+        is the local factor of the corpus.
+    §2  The modulus of each prime's term does not depend on the angle (the ½).
+    §3  Independence of the log p (two primes): from unique factorization.
+    §4  The smoothed fluctuation as a function on the torus, and the line.
+    §5  Classical inputs, named: Kronecker density, Weyl law,
+        torus model with no zeros to the right of ½, Bagchi equivalence.
+    §6  The closure: if the line is typical (no zeros to the right of ½), the
+        functional equation of the corpus gives the line.  Proven.
 -/
 
 noncomputable section
@@ -69898,17 +69898,17 @@ open F1PCFUnified
 
 /-! ## §1  The torus, the local factor and the line -/
 
-/-- Un punto del toro: un ángulo por cada primo. -/
+/-- A point of the torus: one angle for each prime. -/
 abbrev Angles := {p : ℕ // p.Prime} → ℝ
 
-/-- El factor local en el primo `p`, en el punto `θ` del toro, a parte real `σ`. -/
+/-- The local factor at the prime `p`, at the point `θ` of the torus, with real part `σ`. -/
 def torusFactor (σ : ℝ) (p : {p : ℕ // p.Prime}) (θ : Angles) : ℂ :=
   (1 - chi5_C (p.1 : ZMod 5) * ((p.1 : ℝ) ^ (-σ) : ℝ) * Complex.exp (-(θ p) * Complex.I))⁻¹
 
-/-- La recta de Kronecker: a la altura `T`, el ángulo del primo `p` es `T·log p`. -/
+/-- The Kronecker line: at height `T`, the angle of the prime `p` is `T·log p`. -/
 def line (T : ℝ) : Angles := fun p => T * Real.log p.1
 
-/-- **[P*] Sobre la recta, el factor del toro es el factor local del corpus:**
+/-- **[P*] On the line, the torus factor is the local factor of the corpus:**
     `torusFactor σ p (line T) = f_L p (σ + iT)`. -/
 theorem torusFactor_on_line (σ T : ℝ) (p : {p : ℕ // p.Prime}) :
     torusFactor σ p (line T) = f_L p.1 ((σ : ℂ) + (T : ℂ) * Complex.I) := by
@@ -69929,9 +69929,9 @@ theorem torusFactor_on_line (σ T : ℝ) (p : {p : ℕ // p.Prime}) :
 
 /-! ## §2  The ½ at each prime -/
 
-/-- **[P*] El módulo del término de cada primo no depende del ángulo:**
-    `|χ₅(p)·p^{−σ}·e^{−iθ}| = p^{−σ}` cuando `χ₅(p) = ±1`.  En la línea, `σ = ½`:
-    el módulo es `p^{−1/2}` a cualquier altura. -/
+/-- **[P*] The modulus of each prime's term does not depend on the angle:**
+    `|χ₅(p)·p^{−σ}·e^{−iθ}| = p^{−σ}` when `χ₅(p) = ±1`.  On the line, `σ = ½`:
+    the modulus is `p^{−1/2}` at any height. -/
 theorem term_modulus_is_height_free (σ θ : ℝ) (p : ℕ) (c : ℂ) (hc : Complex.abs c = 1) :
     Complex.abs (c * ((p : ℝ) ^ (-σ) : ℝ) * Complex.exp (-(θ) * Complex.I)) = (p : ℝ) ^ (-σ) := by
   have hnn : (0 : ℝ) ≤ (p : ℝ) ^ (-σ) := Real.rpow_nonneg (Nat.cast_nonneg p) _
@@ -69945,10 +69945,10 @@ theorem term_modulus_is_height_free (σ θ : ℝ) (p : ℕ) (c : ℂ) (hc : Comp
   rw [hcmul, hcmul, hc, he, Complex.abs_of_real, abs_of_nonneg hnn]
   ring
 
-/-! ## §3  Independencia de los log p (dos primos) -/
+/-! ## §3  Independence of the log p (two primes) -/
 
-/-- **[P*] Factorización única ⟹ log p y log q son independientes sobre ℕ:**
-    si `a·log p = b·log q` con `p ≠ q` primos, entonces `a = b = 0`. -/
+/-- **[P*] Unique factorization ⟹ log p and log q are independent over ℕ:**
+    if `a·log p = b·log q` with `p ≠ q` primes, then `a = b = 0`. -/
 theorem log_primes_independent (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     (a b : ℕ) (h : (a : ℝ) * Real.log p = (b : ℝ) * Real.log q) : a = 0 ∧ b = 0 := by
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
@@ -69961,7 +69961,7 @@ theorem log_primes_independent (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : 
     exact Real.log_injOn_pos (Set.mem_Ioi.mpr (pow_pos hp0 a))
       (Set.mem_Ioi.mpr (pow_pos hq0 b)) h1
   have hnat : p ^ a = q ^ b := by exact_mod_cast hreal
-  -- la valuación en p
+  -- the valuation at p
   have hva : (p ^ a).factorization p = a := by
     rw [Nat.factorization_pow, Finsupp.smul_apply, hp.factorization_self, smul_eq_mul, mul_one]
   have hvb : (q ^ b).factorization p = 0 := by
@@ -69977,17 +69977,17 @@ theorem log_primes_independent (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : 
 
 /-! ## §4  The smoothed fluctuation, as a function on the torus -/
 
-/-- La fluctuación suavizada en el punto `θ` del toro, con los primos de `P`, las
-    potencias `k ≤ K` y la función de prueba `g`:
+/-- The smoothed fluctuation at the point `θ` of the torus, with the primes of `P`, the
+    powers `k ≤ K` and the test function `g`:
     `−4 Σ χ₅(p)ᵏ (log p)/p^{k/2} g(k log p) cos(k θₚ)`. -/
 def flucTorus (P : Finset {p : ℕ // p.Prime}) (K : ℕ) (g : ℝ → ℝ) (θ : Angles) : ℝ :=
   -4 * ∑ p ∈ P, ∑ k ∈ Finset.range K,
     ((chi5_Z (p.1 : ZMod 5) : ℝ) ^ (k + 1)) * Real.log p.1 / (p.1 : ℝ) ^ (((k + 1 : ℕ) : ℝ) / 2)
       * g ((k + 1) * Real.log p.1) * Real.cos ((k + 1) * θ p)
 
-/-- **[P*] Sobre la recta, es el lado de los primos de la fórmula explícita.**
-    (La forma de la función la fijan χ₅ —la clase módulo 5— y los módulos
-    `p^{−k/2}`; lo único que depende de la altura es el punto de la recta.) -/
+/-- **[P*] On the line, it is the prime side of the explicit formula.**
+    (The shape of the function is fixed by χ₅ —the class modulo 5— and the moduli
+    `p^{−k/2}`; the only thing that depends on the height is the point on the line.) -/
 theorem fluc_torus_on_line (P : Finset {p : ℕ // p.Prime}) (K : ℕ) (g : ℝ → ℝ) (T : ℝ) :
     flucTorus P K g (line T)
       = -4 * ∑ p ∈ P, ∑ k ∈ Finset.range K,
@@ -69997,47 +69997,47 @@ theorem fluc_torus_on_line (P : Finset {p : ℕ // p.Prime}) (K : ℕ) (g : ℝ 
 
 /-! ## §5  Classical entries, by name -/
 
-/-- **[C] Kronecker (dos primos).**  Si `log p / log q` es irracional, los puntos
-    `a·(log p/log q) + b` son densos.  (Es la proposición `two_index_dense` del
-    corpus aplicada a `x = log p / log q`; la irracionalidad es §3.) -/
+/-- **[C] Kronecker (two primes).**  If `log p / log q` is irrational, the points
+    `a·(log p/log q) + b` are dense.  (This is the proposition `two_index_dense` of the
+    corpus applied to `x = log p / log q`; the irrationality is §3.) -/
 def KroneckerTwoPrimes (p q : ℕ) : Prop :=
   ∀ y : ℝ, ∀ ε > 0, ∃ a b : ℤ, |(a : ℝ) * (Real.log p / Real.log q) + (b : ℝ) - y| < ε
 
-/-- **[C] Weyl: la ley de la fluctuación es la del toro.**  Para toda función
-    continua acotada `F`, el promedio de `F(flucTorus (line T))` sobre `T ∈ [0, X]`
-    tiende al promedio de `F ∘ flucTorus` sobre el toro (con `P` finito).
-    [N] comprobado: línea verdadera y puntos al azar del toro tienen la misma
-    distribución (Kolmogorov–Smirnov, valor p 0.14). -/
+/-- **[C] Weyl: the law of the fluctuation is that of the torus.**  For every bounded
+    continuous function `F`, the average of `F(flucTorus (line T))` over `T ∈ [0, X]`
+    tends to the average of `F ∘ flucTorus` over the torus (with `P` finite).
+    [N] checked: the true line and random points of the torus have the same
+    distribution (Kolmogorov–Smirnov, p-value 0.14). -/
 def WeylLaw (P : Finset {p : ℕ // p.Prime}) (K : ℕ) (g : ℝ → ℝ)
     (lineAvg : (ℝ → ℝ) → ℝ) (torusAvg : (Angles → ℝ) → ℝ) : Prop :=
   ∀ F : ℝ → ℝ, Continuous F →
     lineAvg (fun T => F (flucTorus P K g (line T))) = torusAvg (fun θ => F (flucTorus P K g θ))
 
-/-- **[C] El toro no tiene ceros a la derecha de ½ (Bohr–Jessen, Kolmogorov).**
-    Para casi todo punto `θ` del toro y todo `σ > ½`, el producto de los factores
-    del toro converge y no es cero.  Se deja como proposición sobre un conjunto
-    `Typ` de puntos típicos. -/
+/-- **[C] The torus has no zeros to the right of ½ (Bohr–Jessen, Kolmogorov).**
+    For almost every point `θ` of the torus and every `σ > ½`, the product of the factors
+    of the torus converges and is nonzero.  It is left as a proposition about a set
+    `Typ` of typical points. -/
 def TorusNonvanishing (Typ : Set Angles) (prod : ℝ → Angles → ℂ) : Prop :=
   ∀ θ ∈ Typ, ∀ σ : ℝ, 1 / 2 < σ → prod σ θ ≠ 0
 
-/-- **[C] Bagchi.**  La hipótesis de Riemann para L(s, χ₅) equivale a que la
-    función sea fuertemente recurrente a lo largo de la recta. -/
+/-- **[C] Bagchi.**  The Riemann hypothesis for L(s, χ₅) is equivalent to the
+    function being strongly recurrent along the line. -/
 def BagchiEquivalence (StrongRecurrence : Prop) : Prop :=
   StrongRecurrence ↔
     ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction chi5_D ρ = 0 → ρ.re = 1 / 2
 
-/-! ## §6  El cierre -/
+/-! ## §6  The closure -/
 
-/-- **[O] La recta es típica:** a lo largo de la recta, `L(s, χ₅)` no se anula a la
-    derecha de ½ dentro de la franja.  Es lo que el modelo del toro da para casi
-    todo punto, pedido para la recta concreta. -/
+/-- **[O] The line is typical:** along the line, `L(s, χ₅)` does not vanish to the
+    right of ½ within the strip.  It is what the torus model gives for almost
+    every point, required for the concrete line. -/
 def LineIsTypical : Prop :=
   ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 → DirichletCharacter.LFunction chi5_D s ≠ 0
 
-/-- **[P*] Si la recta es típica, todo cero de la franja está en la línea.**
-    La mitad izquierda la da la ecuación funcional del corpus: si un cero
-    tuviera parte real menor que ½, su compañero `1 − ρ` sería un cero a la
-    derecha de ½. -/
+/-- **[P*] If the line is typical, every zero of the strip is on the line.**
+    The left half is given by the functional equation of the corpus: if a zero
+    had real part less than ½, its partner `1 − ρ` would be a zero to the
+    right of ½. -/
 theorem typical_line_gives_the_line (hT : LineIsTypical) (ρ : ℂ) (h0 : 0 < ρ.re)
     (h1 : ρ.re < 1) (hz : DirichletCharacter.LFunction chi5_D ρ = 0) : ρ.re = 1 / 2 := by
   by_contra hne
@@ -70050,14 +70050,14 @@ theorem typical_line_gives_the_line (hT : LineIsTypical) (ρ : ℂ) (h0 : 0 < ρ
 
 /-! ## §7  The additive side: the structure mod 20 gives convergence across the whole strip -/
 
-/-- Las sumas parciales del carácter: `Σ_{n<N} χ₅(n)`. -/
+/-- The partial sums of the character: `Σ_{n<N} χ₅(n)`. -/
 def partial_chi (N : ℕ) : ℤ := ∑ n ∈ Finset.range N, F1CW.chi5 n
 
-/-- El patrón de las sumas parciales según `N mod 5`: `0, 0, 1, 0, −1`. -/
+/-- The pattern of the partial sums according to `N mod 5`: `0, 0, 1, 0, −1`. -/
 def chi_pattern (r : ℕ) : ℤ := if r = 2 then 1 else if r = 4 then -1 else 0
 
-/-- **[P*] Las sumas parciales de χ₅ dependen solo de `N mod 5`** (periodicidad:
-    en cada periodo χ₅ vale `0, 1, −1, −1, 1` y suma cero). -/
+/-- **[P*] The partial sums of χ₅ depend only on `N mod 5`** (periodicity:
+    in each period χ₅ takes the values `0, 1, −1, −1, 1` and sums to zero). -/
 theorem partial_chi_eq (N : ℕ) : partial_chi N = chi_pattern (N % 5) := by
   induction N with
   | zero => simp [partial_chi, chi_pattern]
@@ -70071,50 +70071,50 @@ theorem partial_chi_eq (N : ℕ) : partial_chi N = chi_pattern (N % 5) := by
     generalize N % 5 = r at h5 ⊢
     interval_cases r <;> simp
 
-/-- **[P*] Las sumas parciales de χ₅ están acotadas por 1, para todo N a la vez.**
-    Es la estructura módulo 5 (dentro de la de módulo 20) actuando sobre todos
-    los enteros simultáneamente. -/
+/-- **[P*] The partial sums of χ₅ are bounded by 1, for all N at once.**
+    It is the structure modulo 5 (inside that of modulo 20) acting on all
+    the integers simultaneously. -/
 theorem partial_chi_bounded (N : ℕ) : |partial_chi N| ≤ 1 := by
   rw [partial_chi_eq]
   unfold chi_pattern
   split_ifs <;> simp
 
-/-- **[C] Criterio de Dirichlet ⟹ la serie aditiva converge a L en toda la región
-    `Re s > 0`**, para cada altura: sumas parciales acotadas (arriba) y `n^{−s}` de
-    variación acotada.  Se deja con nombre; la acotación, que es lo que aporta la
-    estructura, está probada. -/
+/-- **[C] Dirichlet's criterion ⟹ the additive series converges to L on the whole region
+    `Re s > 0`**, for each height: bounded partial sums (above) and `n^{−s}` of
+    bounded variation.  It is left with a name; the bound, which is what the
+    structure contributes, is proved. -/
 def AdditiveSeriesConverges : Prop :=
   ∀ s : ℂ, 0 < s.re →
     Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, (F1CW.chi5 n : ℂ) * (n : ℂ) ^ (-s))
       Filter.atTop (nhds (DirichletCharacter.LFunction chi5_D s))
 
-/-- **[C] No hay ceros con `Re s ≥ 1`** (en Mathlib: la no anulación de las
-    funciones L de Dirichlet en `Re s ≥ 1`). -/
+/-- **[C] There are no zeros with `Re s ≥ 1`** (in Mathlib: the non-vanishing of the
+    Dirichlet L-functions on `Re s ≥ 1`). -/
 def NonvanishingFromOne : Prop :=
   ∀ s : ℂ, 1 ≤ s.re → DirichletCharacter.LFunction chi5_D s ≠ 0
 
 /-! ## §8  What is missing: transporting the additive side to the multiplicative one -/
 
-/-- **[O] El transporte.**  En la banda `½ < Re s < 1`, `L(s, χ₅)` —cuya serie
-    aditiva converge por §7— es la exponencial de un logaritmo: la forma que
-    tiene cuando el producto de Euler (lado multiplicativo) converge a ella a
-    través de la suma de los logaritmos de sus factores.
-    [N]: a lo largo de la recta, los productos parciales de Euler se acercan
-    al valor de L (σ = 0.75: error relativo de 2.7 % con primos hasta 10³ a 0.2 %
-    hasta 2·10⁶, para T = 14 y 60). -/
+/-- **[O] The transport.**  In the band `½ < Re s < 1`, `L(s, χ₅)` —whose additive
+    series converges by §7— is the exponential of a logarithm: the form it
+    has when the Euler product (multiplicative side) converges to it
+    through the sum of the logarithms of its factors.
+    [N]: along the line, the partial Euler products approach
+    the value of L (σ = 0.75: relative error of 2.7 % with primes up to 10³ to 0.2 %
+    up to 2·10⁶, for T = 14 and 60). -/
 def LogTransport : Prop :=
   ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 → ∃ z : ℂ, DirichletCharacter.LFunction chi5_D s = Complex.exp z
 
-/-- **[P*] El transporte da la recta típica** (una exponencial no se anula). -/
+/-- **[P*] The transport gives the typical line** (an exponential does not vanish). -/
 theorem log_transport_gives_typical (h : LogTransport) : LineIsTypical := by
   intro s h1 h2
   obtain ⟨z, hz⟩ := h s h1 h2
   rw [hz]
   exact Complex.exp_ne_zero z
 
-/-- **[P*] La cadena completa.**  Estructura módulo 20 (convergencia aditiva) +
-    Hecke (ecuación funcional, del corpus) + transporte ⟹ todo cero de la franja
-    está en la línea.  El único eslabón abierto es el transporte. -/
+/-- **[P*] The complete chain.**  Structure modulo 20 (additive convergence) +
+    Hecke (functional equation, from the corpus) + transport ⟹ every zero of the strip
+    is on the line.  The only open link is the transport. -/
 theorem transport_gives_the_line (h : LogTransport) (ρ : ℂ) (h0 : 0 < ρ.re)
     (h1 : ρ.re < 1) (hz : DirichletCharacter.LFunction chi5_D ρ = 0) : ρ.re = 1 / 2 :=
   typical_line_gives_the_line (log_transport_gives_typical h) ρ h0 h1 hz
@@ -70122,48 +70122,48 @@ theorem transport_gives_the_line (h : LogTransport) (ρ : ℂ) (h0 : 0 < ρ.re)
 
 /-! ## §9  The transport is the corpus's block carrying a character, and its limit is forced
 
-  El corpus (`PCF_sesion_completa`, sección 24) ya redujo lo abierto a su forma
-  asintótica: con la familia de Fejér `g_L`, el lado de los primos se parte en
-  tres bloques, `−P = k₁ + k₂ + k₃`:
-    · `k₁`, el bloque con carácter: −2 Σ χ₅(p) (log p/√p) g_L(log p);
-    · `k₂`, el de cuadrados: SIN carácter, porque χ₅(p²) = 1 (probado);
-      es una suma de Mertens, `k₂ = −L + O(1)`, incondicional;
-    · `k₃`, potencias altas: converge, incondicional.
-  y prueba que lo abierto es exactamente que `k₁ − L` converja
-  (`CharacterBlockConverges`).  Aquí se enlaza con el transporte y se nombra
-  el límite que la estructura fuerza. -/
+  The corpus (`PCF_sesion_completa`, section 24) has already reduced what is open to its
+  asymptotic form: with the Fejér family `g_L`, the prime side splits into
+  three blocks, `−P = k₁ + k₂ + k₃`:
+    · `k₁`, the block with character: −2 Σ χ₅(p) (log p/√p) g_L(log p);
+    · `k₂`, the squares block: WITHOUT character, because χ₅(p²) = 1 (proved);
+      it is a Mertens sum, `k₂ = −L + O(1)`, unconditional;
+    · `k₃`, higher powers: converges, unconditional.
+  and proves that what is open is exactly that `k₁ − L` converges
+  (`CharacterBlockConverges`).  Here it is linked with the transport and
+  the limit that the structure forces is named. -/
 
-/-- **[C] El transporte es el bloque con carácter:** que `L` sea la exponencial
-    de la suma de los logaritmos de los factores de Euler en la banda equivale
-    a que el bloque con carácter converja (fórmula explícita con la familia de
-    Fejér). -/
+/-- **[C] The transport is the block with character:** that `L` be the exponential
+    of the sum of the logarithms of the Euler factors in the band is equivalent
+    to the block with character converging (explicit formula with the Fejér
+    family). -/
 def TransportIsTheCharacterBlock (k₁ : ℝ → ℝ) : Prop :=
   LogTransport ↔ CharacterBlockConverges k₁
 
-/-- **[P*] Con esa equivalencia, el bloque con carácter da la línea.** -/
+/-- **[P*] With that equivalence, the block with character gives the line.** -/
 theorem character_block_gives_the_line (k₁ : ℝ → ℝ) (hE : TransportIsTheCharacterBlock k₁)
     (hk : CharacterBlockConverges k₁) (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1)
     (hz : DirichletCharacter.LFunction chi5_D ρ = 0) : ρ.re = 1 / 2 :=
   transport_gives_the_line (hE.mpr hk) ρ h0 h1 hz
 
-/-- El valor del núcleo arquimediano: `−K(0) = γ + log 8 + π/2 + log π − log 5`
-    (el conductor en el núcleo: `conductor_in_archimedean_kernel`). -/
+/-- The value of the Archimedean kernel: `−K(0) = γ + log 8 + π/2 + log π − log 5`
+    (the conductor in the kernel: `conductor_in_archimedean_kernel`). -/
 def kernel_value : ℝ :=
   Real.eulerMascheroniConstant + Real.log 8 + Real.pi / 2 + Real.log Real.pi - Real.log 5
 
-/-- **El límite forzado del bloque con carácter.**  Si la línea vale, `k₁ − L`
-    converge a `−K(0) − c₂ − c₃`, donde `c₂ = −2(B − log 5/5)` sale de la
-    constante de Mertens `B` (sin el primo ramificado) y `c₃` es la suma
-    absolutamente convergente de las potencias altas.  Ningún parámetro es
-    libre: es `leading_coefficient_is_forced` del corpus.
-    [N]: `c₂ = 3.3089`, `c₃ = 0.5340`, límite forzado `−0.0802`; la
-    extrapolación de las medidas hasta primos `< e¹⁸` da `−0.11`, con el mismo
-    error de extrapolación (≈ 0.06) que en `k₂ + L`. -/
+/-- **The forced limit of the block with character.**  If the line holds, `k₁ − L`
+    converges to `−K(0) − c₂ − c₃`, where `c₂ = −2(B − log 5/5)` comes from the
+    Mertens constant `B` (without the ramified prime) and `c₃` is the absolutely
+    convergent sum of the higher powers.  No parameter is
+    free: it is `leading_coefficient_is_forced` of the corpus.
+    [N]: `c₂ = 3.3089`, `c₃ = 0.5340`, forced limit `−0.0802`; the
+    extrapolation of the measurements up to primes `< e¹⁸` gives `−0.11`, with the same
+    extrapolation error (≈ 0.06) as in `k₂ + L`. -/
 def forcedLimit (mertensB c₃ : ℝ) : ℝ :=
   kernel_value - (-2 * (mertensB - Real.log 5 / 5)) - c₃
 
-/-- **[O] Lo que falta, en una de sus formas:** que el bloque con carácter
-    converja, y entonces a su límite forzado. -/
+/-- **[O] What is missing, in one of its forms:** that the block with character
+    converge, and then to its forced limit. -/
 def CharacterBlockToForcedLimit (k₁ : ℝ → ℝ) (mertensB c₃ : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ L₀ : ℝ, ∀ L : ℝ, L₀ ≤ L → |k₁ L - L - forcedLimit mertensB c₃| ≤ ε
 
@@ -70174,16 +70174,16 @@ theorem forced_limit_gives_convergence (k₁ : ℝ → ℝ) (B c₃ : ℝ)
 
 /-! ## §10  The three characters of G at once, and Fejér positivity
 
-  G manda cada primo p ∤ 10 a (χ₄(p), χ₅(p)).  Sus tres caracteres no
-  triviales son χ₄ (ℚ(i)), χ₅ (ℚ(√5)) y χ₂₀ = χ₄χ₅ (ℚ(√−5)).  Juntos, con el
-  trivial, detectan la fibra núcleo de G: los primos ≡ 1, 9 (mod 20), que se
-  descomponen totalmente en ℚ(i, √5).  Así la estructura módulo 20 empaqueta
-  los tres enunciados abiertos (uno por carácter) en uno: la carrera de la
-  fibra núcleo. -/
+  G sends each prime p ∤ 10 to (χ₄(p), χ₅(p)).  Its three non-trivial
+  characters are χ₄ (ℚ(i)), χ₅ (ℚ(√5)) and χ₂₀ = χ₄χ₅ (ℚ(√−5)).  Together, with the
+  trivial one, they detect the kernel fibre of G: the primes ≡ 1, 9 (mod 20), which
+  split completely in ℚ(i, √5).  Thus the structure modulo 20 packs
+  the three open statements (one per character) into one: the race of the
+  kernel fibre. -/
 
-/-- **[P*] La fibra núcleo de G, detectada por sus cuatro caracteres:**
-    para `n` impar y primo con 5, `1 + χ₄ + χ₅ + χ₂₀ = 4` si `n ≡ 1, 9 (mod 20)`
-    y `0` en otro caso. -/
+/-- **[P*] The kernel fibre of G, detected by its four characters:**
+    for `n` odd and coprime to 5, `1 + χ₄ + χ₅ + χ₂₀ = 4` if `n ≡ 1, 9 (mod 20)`
+    and `0` otherwise. -/
 theorem kernel_fibre_indicator (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
     1 + F1v2.chi4N n + F1CW.chi5 n + F1v2.chi20N n
       = if n % 20 = 1 ∨ n % 20 = 9 then 4 else 0 := by
@@ -70197,53 +70197,53 @@ theorem kernel_fibre_indicator (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
   generalize n % 20 = r at hr2 hr5 hlt ⊢
   interval_cases r <;> first | omega | simp
 
-/-- El valor en 0 de la densidad arquimediana de un carácter primitivo de
-    conductor `q` y paridad `a` (0 par, 1 impar): `Ω(0) = log(q/π) + ψ((2a+1)/4)`.
-    Es `−(límite forzado del total)`: 3.7627 para χ₅ (q = 5, par), 0.8443 para χ₄
-    (q = 4, impar), −0.7651 para χ₂₀ (q = 20, impar), con signo cambiado. -/
+/-- The value at 0 of the Archimedean density of a primitive character of
+    conductor `q` and parity `a` (0 even, 1 odd): `Ω(0) = log(q/π) + ψ((2a+1)/4)`.
+    It is `−(límite forzado del total)`: 3.7627 for χ₅ (q = 5, even), 0.8443 for χ₄
+    (q = 4, odd), −0.7651 for χ₂₀ (q = 20, odd), with the sign changed. -/
 def arch_at_zero (q a : ℝ) : ℝ :=
   Real.log (q / Real.pi) + Real.digamma ((2 * a + 1) / 4)
 
-/-- El núcleo de Fejér en la variable de altura: `h_L(r) = 2L (sin(Lr)/(Lr))²`,
-    con `h_L(0) = 2L`. -/
+/-- The Fejér kernel in the height variable: `h_L(r) = 2L (sin(Lr)/(Lr))²`,
+    with `h_L(0) = 2L`. -/
 def fejerKernel (L r : ℝ) : ℝ := if r = 0 then 2 * L else 2 * L * (Real.sin (L * r) / (L * r)) ^ 2
 
-/-- **[P*] El núcleo de Fejér es no negativo.** -/
+/-- **[P*] The Fejér kernel is nonnegative.** -/
 theorem fejerKernel_nonneg (L r : ℝ) (hL : 0 ≤ L) : 0 ≤ fejerKernel L r := by
   unfold fejerKernel
   split_ifs
   · linarith
   · positivity
 
-/-- **[P*] Positividad de Fejér:** si todas las alturas de un conjunto finito de
-    ceros son reales (ceros en la línea), su suma de Fejér es no negativa. -/
+/-- **[P*] Fejér positivity:** if all the heights of a finite set of
+    zeros are real (zeros on the line), their Fejér sum is nonnegative. -/
 theorem fejer_sum_nonneg (L : ℝ) (hL : 0 ≤ L) (γs : Finset ℝ) :
     0 ≤ ∑ γ ∈ γs, fejerKernel L γ :=
   Finset.sum_nonneg (fun γ _ => fejerKernel_nonneg L γ hL)
 
-/-- **[O] Lo abierto, en su cara de ceros y medible desde los primos.**  Para el
-    carácter de conductor `q`, la suma de Fejér sobre los ceros, calculada como
-    (lado de los primos) + (término arquimediano), tiende a 0.
-    [C] Por la fórmula explícita es lo mismo que `CharacterBlockToForcedLimit`.
-    [N] Calculada solo con primos hasta e¹⁸ y el término arquimediano, es
-    positiva y decrece para χ₄ (0.079 → 0.019) y χ₅ (0.077 → 0.011), y positiva
-    y oscilante para χ₂₀ (0.46 → 0.08); para χ₅ coincide con la suma sobre los
-    397 ceros calculados (diferencia 3·10⁻⁴ en 2L = 18). -/
+/-- **[O] What is open, in its zero face and measurable from the primes.**  For the
+    character of conductor `q`, the Fejér sum over the zeros, computed as
+    (prime side) + (Archimedean term), tends to 0.
+    [C] By the explicit formula it is the same as `CharacterBlockToForcedLimit`.
+    [N] Computed only with primes up to e¹⁸ and the Archimedean term, it is
+    positive and decreasing for χ₄ (0.079 → 0.019) and χ₅ (0.077 → 0.011), and positive
+    and oscillating for χ₂₀ (0.46 → 0.08); for χ₅ it coincides with the sum over the
+    397 computed zeros (difference 3·10⁻⁴ at 2L = 18). -/
 def FejerDecay (Z : ℝ → ℝ) : Prop :=
   Filter.Tendsto Z Filter.atTop (nhds 0)
 
 
 /-! ## §11  The direct side is bounded; what is open is the inverse
 
-  El lado aditivo de la estructura (los coeficientes χ₅(n) de L) tiene sumas
-  parciales acotadas por 1 (§7).  Por sumación de Abel, eso acota cualquier
-  bloque de enteros con peso decreciente.  Lo que falta es lo mismo para el
-  INVERSO de la estructura: los coeficientes de 1/L son μ(n)χ₅(n), y lo que
-  se necesita es que sus sumas parciales crezcan a lo más como √y. -/
+  The additive side of the structure (the coefficients χ₅(n) of L) has partial
+  sums bounded by 1 (§7).  By Abel summation, that bounds any block of
+  integers with decreasing weight.  What is missing is the same for the
+  INVERSE of the structure: the coefficients of 1/L are μ(n)χ₅(n), and what
+  is needed is that their partial sums grow at most like √y. -/
 
-/-- **[P*] Sumación de Abel con sumas parciales acotadas:** si las sumas
-    parciales de `a` están acotadas por 1 y `f` es decreciente y no negativa,
-    entonces `|Σ_{n<N} f(n) a(n)| ≤ f(0)`, para todo `N`. -/
+/-- **[P*] Abel summation with bounded partial sums:** if the partial sums
+    of `a` are bounded by 1 and `f` is decreasing and nonnegative,
+    then `|Σ_{n<N} f(n) a(n)| ≤ f(0)`, for all `N`. -/
 theorem abel_bound (a f : ℕ → ℝ) (hS : ∀ N, |∑ n ∈ Finset.range N, a n| ≤ 1)
     (hf : Antitone f) (hf0 : ∀ n, 0 ≤ f n) (N : ℕ) :
     |∑ n ∈ Finset.range N, f n * a n| ≤ f 0 := by
@@ -70273,9 +70273,9 @@ theorem abel_bound (a f : ℕ → ℝ) (hS : ∀ N, |∑ n ∈ Finset.range N, a
     _ ≤ f (N - 1) + (f 0 - f (N - 1)) := by rw [← htel]; exact add_le_add h1 h2
     _ = f 0 := by ring
 
-/-- **[P*] El bloque de enteros de χ₅ está acotado, con cualquier peso
-    decreciente y para todo N a la vez.**  Es el lado directo de la estructura:
-    la periodicidad módulo 5 controla todos los enteros simultáneamente. -/
+/-- **[P*] The integer block of χ₅ is bounded, with any decreasing weight
+    and for all N at once.**  This is the direct side of the structure:
+    periodicity modulo 5 controls all the integers simultaneously. -/
 theorem integer_block_bounded (f : ℕ → ℝ) (hf : Antitone f) (hf0 : ∀ n, 0 ≤ f n) (N : ℕ) :
     |∑ n ∈ Finset.range N, f n * (F1CW.chi5 n : ℝ)| ≤ f 0 := by
   apply abel_bound (fun n => (F1CW.chi5 n : ℝ)) f _ hf hf0 N
@@ -70285,26 +70285,26 @@ theorem integer_block_bounded (f : ℕ → ℝ) (hf : Antitone f) (hf0 : ∀ n, 
   change |∑ n ∈ Finset.range M, ((F1CW.chi5 n : ℤ) : ℝ)| ≤ 1
   exact_mod_cast h
 
-/-- **[O] Lo abierto, en su forma última: el inverso de la estructura.**
-    Las sumas parciales de los coeficientes de 1/L(s, χ₅), que son μ(n)χ₅(n),
-    crecen a lo más como `y^{1/2+ε}`.
-    [N]: hasta `y = 3·10⁷`, `|Σ_{n≤y} μ(n)χ(n)| / √y ≤ 1.23` para χ₅, `≤ 0.62` para
-    χ₄ y `≤ 0.91` para χ₂₀; entre 10⁷ y 3·10⁷, entre 0.50 y 0.65.  En cambio las
-    sumas del lado directo, Σ χ(n), nunca pasan de 1 (χ₄, χ₅) o de 4 (χ₂₀). -/
+/-- **[O] What is open, in its final form: the inverse of the structure.**
+    The partial sums of the coefficients of 1/L(s, χ₅), which are μ(n)χ₅(n),
+    grow at most like `y^{1/2+ε}`.
+    [N]: up to `y = 3·10⁷`, `|Σ_{n≤y} μ(n)χ(n)| / √y ≤ 1.23` for χ₅, `≤ 0.62` for
+    χ₄ and `≤ 0.91` for χ₂₀; between 10⁷ and 3·10⁷, between 0.50 and 0.65.  By contrast, the
+    sums on the direct side, Σ χ(n), never exceed 1 (χ₄, χ₅) or 4 (χ₂₀). -/
 def InverseStructureBound : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ y : ℕ, 1 ≤ y →
     |∑ n ∈ Finset.range (y + 1), ((ArithmeticFunction.moebius n : ℤ) : ℝ) * (F1CW.chi5 n : ℝ)|
       ≤ C * (y : ℝ) ^ ((1 : ℝ) / 2 + ε)
 
-/-- **[C] Del inverso acotado a la representación inversa.**  Con esa cota, la
-    serie de Dirichlet de μχ₅ converge en `Re s > ½` (sumación de Abel) y es
-    `1/L` allí (continuación analítica): existe `g` con `L(s)·g = 1`. -/
+/-- **[C] From the bounded inverse to the inverse representation.**  With that bound, the
+    Dirichlet series of μχ₅ converges in `Re s > ½` (Abel summation) and is
+    `1/L` there (analytic continuation): there exists `g` with `L(s)·g = 1`. -/
 def InverseRepresentation : Prop :=
   ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 →
     ∃ g : ℂ, DirichletCharacter.LFunction chi5_D s * g = 1
 
-/-- **[P*] Una función con inverso no se anula:** la representación inversa
-    da la recta típica, y con Hecke, la línea. -/
+/-- **[P*] A function with an inverse does not vanish:** the inverse representation
+    gives the typical line, and with Hecke, the line. -/
 theorem inverse_gives_typical (h : InverseRepresentation) : LineIsTypical := by
   intro s h1 h2 hz
   obtain ⟨g, hg⟩ := h s h1 h2
@@ -70318,17 +70318,17 @@ theorem inverse_gives_the_line (h : InverseRepresentation) (ρ : ℂ) (h0 : 0 < 
 
 /-! ## §12  The step to the inverse has to use multiplicativity
 
-  Hay una sucesión periódica módulo 5 con sumas parciales acotadas y con la
-  misma ecuación funcional que L(s, χ₅), cuya serie SÍ tiene ceros fuera de la
-  línea: la función de Davenport–Heilbronn, con coeficientes 1, κ, −κ, −1, 0
-  (κ = (√(10 − 2√5) − 2)/(√5 − 1) ≈ 0.284) en las clases 1, 2, 3, 4, 0.  Su lado
-  directo es del mismo tipo que el de χ₅; lo que le falta es ser multiplicativa.
-  Por eso ninguna prueba del paso al inverso puede usar solo la periodicidad y
-  la acotación: tiene que usar que χ₅ es multiplicativo — que G es un
-  homomorfismo. -/
+  There is a sequence periodic modulo 5 with bounded partial sums and with the
+  same functional equation as L(s, χ₅), whose series DOES have zeros off the
+  line: the Davenport–Heilbronn function, with coefficients 1, κ, −κ, −1, 0
+  (κ = (√(10 − 2√5) − 2)/(√5 − 1) ≈ 0.284) in the classes 1, 2, 3, 4, 0.  Its direct
+  side is of the same type as that of χ₅; what it lacks is being multiplicative.
+  Hence no proof of the step to the inverse can use only periodicity and
+  boundedness: it has to use that χ₅ is multiplicative — that G is a
+  homomorphism. -/
 
-/-- **[P*] χ₅ es completamente multiplicativo** (es la segunda componente del
-    homomorfismo G, leída en los enteros). -/
+/-- **[P*] χ₅ is completely multiplicative** (it is the second component of the
+    homomorphism G, read on the integers). -/
 theorem chi5_mul (a b : ℕ) : F1CW.chi5 (a * b) = F1CW.chi5 a * F1CW.chi5 b := by
   unfold F1CW.chi5
   rw [Nat.mul_mod]
@@ -70338,9 +70338,9 @@ theorem chi5_mul (a b : ℕ) : F1CW.chi5 (a * b) = F1CW.chi5 a * F1CW.chi5 b := 
   generalize b % 5 = y at hb ⊢
   interval_cases x <;> interval_cases y <;> simp
 
-/-- **[P*] Por la multiplicatividad, el inverso de la estructura es explícito:**
-    `Σ_{d ∣ n} μ(d)χ₅(d)χ₅(n/d) = [n = 1]`, es decir, los coeficientes de `1/L` son
-    `μ(n)χ₅(n)`.  (Para Davenport–Heilbronn no existe tal fórmula.) -/
+/-- **[P*] By multiplicativity, the inverse of the structure is explicit:**
+    `Σ_{d ∣ n} μ(d)χ₅(d)χ₅(n/d) = [n = 1]`, that is, the coefficients of `1/L` are
+    `μ(n)χ₅(n)`.  (For Davenport–Heilbronn no such formula exists.) -/
 theorem inverse_of_the_structure (n : ℕ) :
     ∑ d ∈ n.divisors, (ArithmeticFunction.moebius d : ℤ) * F1CW.chi5 d * F1CW.chi5 (n / d)
       = if n = 1 then 1 else 0 := by
@@ -70359,12 +70359,12 @@ theorem inverse_of_the_structure (n : ℕ) :
   · subst h1; simp [F1CW.chi5]
   · simp
 
-/-- **[C] La periodicidad y la acotación no bastan (Davenport–Heilbronn, 1936).**
-    Existe una sucesión real periódica módulo 5, con sumas parciales acotadas y la
-    ecuación funcional de conductor 5, cuya serie de Dirichlet tiene un cero con
-    parte real mayor que ½ (el primero, ≈ 0.8085 + 85.699 i).
-    [N]: el máximo de las sumas parciales de su inverso crece como y^{0.788}
-    (hasta 3·10⁶), frente a y^{0.443} para μχ₅. -/
+/-- **[C] Periodicity and boundedness are not enough (Davenport–Heilbronn, 1936).**
+    There exists a real sequence periodic modulo 5, with bounded partial sums and the
+    functional equation of conductor 5, whose Dirichlet series has a zero with
+    real part greater than ½ (the first, ≈ 0.8085 + 85.699 i).
+    [N]: the maximum of the partial sums of its inverse grows like y^{0.788}
+    (up to 3·10⁶), versus y^{0.443} for μχ₅. -/
 def PeriodicBoundedIsNotEnough : Prop :=
   ∃ a : ℕ → ℝ, (∀ n, a (n + 5) = a n) ∧ (∃ C, ∀ N, |∑ n ∈ Finset.range N, a n| ≤ C) ∧
     ∃ ρ : ℂ, 1 / 2 < ρ.re ∧ ρ.re < 1 ∧
@@ -70374,13 +70374,13 @@ def PeriodicBoundedIsNotEnough : Prop :=
 
 /-! ## §13  What multiplicativity gives: positivity circle by circle
 
-  El producto de Euler es un producto sobre los círculos del toro.  La
-  multiplicatividad convierte una positividad en CADA círculo en una
-  positividad del producto entero (Mertens, de la Vallée Poussin).  El signo
-  de Frobenius χ₅(p) = −1 es media vuelta del círculo (e^{iπ} = −1), y la
-  positividad sobrevive a la media vuelta. -/
+  The Euler product is a product over the circles of the torus.  Multiplicativity
+  turns positivity on EACH circle into
+  positivity of the whole product (Mertens, Vallée Poussin).  The sign
+  of Frobenius χ₅(p) = −1 is a half turn of the circle (e^{iπ} = −1), and
+  positivity survives the half turn. -/
 
-/-- **[P*] La desigualdad 3-4-1 con el signo de Frobenius:** para `c = ±1`,
+/-- **[P*] The 3-4-1 inequality with the Frobenius sign:** for `c = ±1`,
     `3 + 4c·cos x + cos 2x = 2(1 + c·cos x)² ≥ 0`. -/
 theorem three_four_one_signed (x c : ℝ) (hc : c = 1 ∨ c = -1) :
     0 ≤ 3 + 4 * c * Real.cos x + Real.cos (2 * x) := by
@@ -70389,9 +70389,9 @@ theorem three_four_one_signed (x c : ℝ) (hc : c = 1 ∨ c = -1) :
   rw [h2]
   nlinarith [sq_nonneg (1 + c * Real.cos x), hcc]
 
-/-- **[P*] Positividad en el círculo del primo `p`, para cada potencia `k`:**
-    el término `(r^k/k)(3 + 4χ₅(p)^k cos(kθ) + cos(2kθ))` es no negativo, con
-    `r = p^{−σ}` y `θ = t log p` el ángulo del círculo. -/
+/-- **[P*] Positivity on the circle of the prime `p`, for each power `k`:**
+    the term `(r^k/k)(3 + 4χ₅(p)^k cos(kθ) + cos(2kθ))` is nonnegative, with
+    `r = p^{−σ}` and `θ = t log p` the angle of the circle. -/
 theorem circle_positivity (p k : ℕ) (r θ : ℝ) (hr : 0 ≤ r) (hk : 0 < k)
     (hp5 : p % 5 ≠ 0) :
     0 ≤ r ^ k / k * (3 + 4 * ((F1CW.chi5 p : ℝ) ^ k) * Real.cos (k * θ) + Real.cos (2 * (k * θ))) := by
@@ -70406,14 +70406,14 @@ theorem circle_positivity (p k : ℕ) (r θ : ℝ) (hr : 0 ≤ r) (hk : 0 < k)
       · right; exact h'
   exact mul_nonneg (by positivity) (three_four_one_signed (k * θ) _ hc)
 
-/-- **[C] Mertens / de la Vallée Poussin.**  Sumando la positividad de todos los
-    círculos (válido con convergencia absoluta, `σ > 1`):
-    `ζ₅(σ)³ · |L(σ + it, χ₅)|⁴ · |ζ₅(σ + 2it)| ≥ 1`, con `ζ₅` la zeta sin el factor
-    en 5.  De ahí sale la no anulación en `Re s = 1` y una región sin ceros
+/-- **[C] Mertens / Vallée Poussin.**  Adding up the positivity of all the
+    circles (valid with absolute convergence, `σ > 1`):
+    `ζ₅(σ)³ · |L(σ + it, χ₅)|⁴ · |ζ₅(σ + 2it)| ≥ 1`, with `ζ₅` the zeta without the factor
+    at 5.  From this comes non-vanishing on `Re s = 1` and a zero-free region
     `σ > 1 − c/log |t|`.
-    [N]: el mínimo en `t ≤ 120` del producto (con `|ζ₅(σ)|`) sigue ≥ 1 hasta
-    `σ ≈ 0.9` y cae por debajo después (0.148 en σ = 0.8, 3·10⁻⁴ en σ = 0.6).  La
-    positividad círculo por círculo, sola, no llega a la banda. -/
+    [N]: the minimum over `t ≤ 120` of the product (with `|ζ₅(σ)|`) stays ≥ 1 down to
+    `σ ≈ 0.9` and falls below afterwards (0.148 at σ = 0.8, 3·10⁻⁴ at σ = 0.6).  Circle-by-circle
+    positivity, on its own, does not reach the band. -/
 def MertensPositivity : Prop :=
   ∀ σ t : ℝ, 1 < σ →
     1 ≤ Complex.abs (riemannZeta σ * (1 - (5 : ℂ) ^ (-(σ : ℂ)))) ^ 3
@@ -70423,25 +70423,25 @@ def MertensPositivity : Prop :=
 
 /-! ## §14  Positivity is a balance between the two Klein orbit classes
 
-  Con la ventana de Fejér, los primos p ∤ 5 se reparten según su signo de
-  Frobenius: descompuestos (χ₅(p) = +1, las órbitas degeneradas de Klein
-  {1, 9, 11, 19} módulo 20) e inertes (χ₅(p) = −1, la órbita libre
-  {3, 7, 13, 17}).  Ambas sumas crecen como e^L; la positividad es lo que queda
-  después de que se cancelan. -/
+  With the Fejér window, the primes p ∤ 5 are split according to their Frobenius
+  sign: decomposed (χ₅(p) = +1, the degenerate Klein orbits
+  {1, 9, 11, 19} modulo 20) and inert (χ₅(p) = −1, the free orbit
+  {3, 7, 13, 17}).  Both sums grow like e^L; positivity is what remains
+  after they cancel. -/
 
-/-- La suma de Fejér de una clase de órbita: `Σ_{p ∈ P, χ₅(p) = c} (log p/√p)·g_L(log p)`. -/
+/-- The Fejér sum of an orbit class: `Σ_{p ∈ P, χ₅(p) = c} (log p/√p)·g_L(log p)`. -/
 def orbit_sum (c : ℤ) (L : ℝ) (P : Finset ℕ) : ℝ :=
   ∑ p ∈ P.filter (fun p => F1CW.chi5 p = c),
     Real.log p / Real.sqrt p * max 0 (1 - Real.log p / (2 * L))
 
-/-- **[O] El balance de Klein.**  La carrera ponderada de los inertes contra los
-    descompuestos compensa exactamente el término arquimediano (el conductor y Γ)
-    y el de las potencias altas (Mertens en los cuadrados), con un resto
-    `Z(L) ≥ 0` que tiende a 0:
+/-- **[O] Klein's balance.**  The weighted race of the inert primes against the
+    decomposed ones exactly offsets the Archimedean term (the conductor and Γ)
+    and that of the higher powers (Mertens on the squares), with a remainder
+    `Z(L) ≥ 0` that tends to 0:
       `Z(L) = arq(L) + pot(L) − 2·(descompuestos) + 2·(inertes) → 0⁺`.
-    [N] (primos < e¹⁸): en 2L = 18, descompuestos −1787.59, inertes +1796.72,
-    arquimediano −3.29, potencias −5.83, `Z = 0.0113`.  Las dos clases de órbita
-    se cancelan al 0.5 %, y lo que sobra es el conductor más los cuadrados. -/
+    [N] (primes < e¹⁸): at 2L = 18, decomposed −1787.59, inert +1796.72,
+    Archimedean −3.29, powers −5.83, `Z = 0.0113`.  The two orbit classes
+    cancel to within 0.5 %, and what is left over is the conductor plus the squares. -/
 def KleinOrbitBalance (arch powers : ℝ → ℝ) (P : ℝ → Finset ℕ) : Prop :=
   (∀ L : ℝ, 0 < L →
       0 ≤ arch L + powers L - 2 * orbit_sum 1 L (P L) + 2 * orbit_sum (-1) L (P L))
@@ -70449,8 +70449,8 @@ def KleinOrbitBalance (arch powers : ℝ → ℝ) (P : ℝ → Finset ℕ) : Pro
       (fun L => arch L + powers L - 2 * orbit_sum 1 L (P L) + 2 * orbit_sum (-1) L (P L))
       Filter.atTop (nhds 0)
 
-/-- **[P*] Las dos clases se distinguen por el signo, que es la media vuelta:**
-    para `p ∤ 5`, `χ₅(p) = 1` o `χ₅(p) = −1`. -/
+/-- **[P*] The two classes are distinguished by the sign, which is the half turn:**
+    for `p ∤ 5`, `χ₅(p) = 1` or `χ₅(p) = −1`. -/
 theorem orbit_type_dichotomy (p : ℕ) (hp : p % 5 ≠ 0) :
     F1CW.chi5 p = 1 ∨ F1CW.chi5 p = -1 := by
   unfold F1CW.chi5
@@ -70459,16 +70459,16 @@ theorem orbit_type_dichotomy (p : ℕ) (hp : p % 5 ≠ 0) :
 
 /-! ## §15  The race of the four fibres of G
 
-  G : (ℤ/20)^× → ℤ₂ × ℤ₂ tiene cuatro fibras: (0,0) = {1, 9} (el núcleo: se
-  descomponen totalmente en ℚ(i, √5)), (0,1) = {13, 17}, (1,0) = {11, 19},
-  (1,1) = {3, 7}.  Los cuatro caracteres (1, χ₄, χ₅, χ₂₀) detectan cada fibra, y
-  como ℤ₂ × ℤ₂ tiene exponente 2, TODO cuadrado cae en el núcleo. -/
+  G : (ℤ/20)^× → ℤ₂ × ℤ₂ has four fibres: (0,0) = {1, 9} (the kernel: they
+  split completely in ℚ(i, √5)), (0,1) = {13, 17}, (1,0) = {11, 19},
+  (1,1) = {3, 7}.  The four characters (1, χ₄, χ₅, χ₂₀) detect each fibre, and
+  since ℤ₂ × ℤ₂ has exponent 2, EVERY square falls in the kernel. -/
 
-/-- **[P*] Las cuatro fibras, detectadas por los cuatro caracteres** (para `n`
-    impar y primo con 5):
+/-- **[P*] The four fibres, detected by the four characters** (for `n`
+    odd and coprime to 5):
     `1 + χ₄ + χ₅ + χ₂₀ = 4·[n ≡ 1, 9]`,  `1 + χ₄ − χ₅ − χ₂₀ = 4·[n ≡ 13, 17]`,
     `1 − χ₄ + χ₅ − χ₂₀ = 4·[n ≡ 11, 19]`,  `1 − χ₄ − χ₅ + χ₂₀ = 4·[n ≡ 3, 7]`
-    (módulo 20). -/
+    (modulo 20). -/
 theorem four_fibre_indicators (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
     (1 + F1v2.chi4N n + F1CW.chi5 n + F1v2.chi20N n
         = if n % 20 = 1 ∨ n % 20 = 9 then 4 else 0)
@@ -70488,9 +70488,9 @@ theorem four_fibre_indicators (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
   generalize n % 20 = r at hr2 hr5 hlt ⊢
   interval_cases r <;> first | omega | simp
 
-/-- **[P*] Todo cuadrado cae en la fibra núcleo** (exponente 2 de ℤ₂ × ℤ₂):
-    para `n` impar y primo con 5, `n² ≡ 1` o `9 (mod 20)`.  Es la causa
-    estructural del sesgo de la carrera: el núcleo va detrás. -/
+/-- **[P*] Every square falls in the kernel fibre** (exponent 2 of ℤ₂ × ℤ₂):
+    for `n` odd and coprime to 5, `n² ≡ 1` or `9 (mod 20)`.  It is the
+    structural cause of the race's bias: the kernel trails behind. -/
 theorem squares_in_kernel_fibre (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
     (n * n) % 20 = 1 ∨ (n * n) % 20 = 9 := by
   have hr2 : (n % 20) % 2 = 1 := by omega
@@ -70500,16 +70500,16 @@ theorem squares_in_kernel_fibre (n : ℕ) (h2 : n % 2 = 1) (h5 : n % 5 ≠ 0) :
   generalize n % 20 = r at hr2 hr5 hlt ⊢
   interval_cases r <;> first | omega
 
-/-- **[O] El balance de las cuatro fibras.**  Para cada fibra g, la desviación de
-    su suma de Fejér respecto de la cuarta parte del total es
+/-- **[O] The balance of the four fibres.**  For each fibre g, the deviation of
+    its Fejér sum from one quarter of the total is
       (1/8)·Σ_ψ ψ(g)·(arq_ψ + pot_ψ) − (1/4)·Σ_ψ ψ(g)·extra_ψ − (1/8)·Σ_ψ ψ(g)·Z_ψ,
-    donde lo primero es estructural (los conductores 4, 5, 20, los cuadrados y
-    los primos 2 y 5, que no están en ninguna fibra) y lo último son las tres
-    sumas de Fejér de ceros, que deben ser ≥ 0 y tender a 0.
-    [N] (primos < e¹⁸, 2L = 18): medido −2.7954, 0.6963, 0.7488, 1.3504 para las
-    fibras (0,0), (0,1), (1,0), (1,1); predicho −2.7815, 0.6871, 0.7376, 1.3568;
-    los restos −0.0140, +0.0092, +0.0111, −0.0064 coinciden con
-    −(1/8)Σψ(g)Z_ψ (Z₄ = 0.019, Z₅ = 0.0113, Z₂₀ = 0.0814) en las cuatro fibras. -/
+    where the first part is structural (the conductors 4, 5, 20, the squares and
+    the primes 2 and 5, which lie in no fibre) and the last are the three
+    Fejér sums over zeros, which must be ≥ 0 and tend to 0.
+    [N] (primes < e¹⁸, 2L = 18): measured −2.7954, 0.6963, 0.7488, 1.3504 for the
+    fibres (0,0), (0,1), (1,0), (1,1); predicted −2.7815, 0.6871, 0.7376, 1.3568;
+    the remainders −0.0140, +0.0092, +0.0111, −0.0064 coincide with
+    −(1/8)Σψ(g)Z_ψ (Z₄ = 0.019, Z₅ = 0.0113, Z₂₀ = 0.0814) in all four fibres. -/
 def FourFibreBalance (Z4 Z5 Z20 : ℝ → ℝ) : Prop :=
   FejerDecay Z4 ∧ FejerDecay Z5 ∧ FejerDecay Z20 ∧
     ∀ L : ℝ, 0 < L → 0 ≤ Z4 L ∧ 0 ≤ Z5 L ∧ 0 ≤ Z20 L
@@ -70517,14 +70517,14 @@ def FourFibreBalance (Z4 Z5 Z20 : ℝ → ℝ) : Prop :=
 
 /-! ## §16  A single object: the zeta function of ℚ(i, √5)
 
-  Los cuatro caracteres de G (1, χ₄, χ₅, χ₂₀) son los de ℚ(i, √5), el cuerpo de
-  conductor 20 cuyo grupo de Galois es ℤ₂ × ℤ₂ = la imagen de G; G es su mapa
-  de Artin ([C], teoría de cuerpos de clases): la fibra de p es su Frobenius.
-  Su zeta de Dedekind es ζ · L(χ₄) · L(χ₅) · L(χ₂₀), y su suma de Fejér es la
-  suma de las cuatro. -/
+  The four characters of G (1, χ₄, χ₅, χ₂₀) are those of ℚ(i, √5), the field of
+  conductor 20 whose Galois group is ℤ₂ × ℤ₂ = the image of G; G is its Artin
+  map ([C], class field theory): the fibre of p is its Frobenius.
+  Its Dedekind zeta is ζ · L(χ₄) · L(χ₅) · L(χ₂₀), and its Fejér sum is the
+  sum of the four. -/
 
-/-- **[P*] Si cada suma de Fejér es no negativa y la del cuerpo tiende a 0,
-    cada una tiende a 0** (encaje entre 0 y la suma total). -/
+/-- **[P*] If each Fejér sum is non-negative and that of the field tends to 0,
+    each one tends to 0** (squeezed between 0 and the total sum). -/
 theorem each_decays_of_field_decays (Z1 Z4 Z5 Z20 : ℝ → ℝ)
     (h1 : ∀ L, 0 ≤ Z1 L) (h4 : ∀ L, 0 ≤ Z4 L) (h5 : ∀ L, 0 ≤ Z5 L) (h20 : ∀ L, 0 ≤ Z20 L)
     (hK : FejerDecay (fun L => Z1 L + Z4 L + Z5 L + Z20 L)) :
@@ -70544,14 +70544,14 @@ theorem each_decays_of_field_decays (Z1 Z4 Z5 Z20 : ℝ → ℝ)
     have := h1 L; have := h4 L; have := h5 L
     change Z20 L ≤ Z1 L + Z4 L + Z5 L + Z20 L; linarith
 
-/-- **[O] Una forma, en un solo objeto (más fuerte que la línea de χ₅).**  La suma de Fejér de la zeta de
-    Dedekind de ℚ(i, √5) —calculable solo con primos, el término arquimediano de
-    cada carácter y los dos términos del polo— tiende a 0, y cada una de sus
-    cuatro partes es no negativa.  Por `each_decays_of_field_decays` esto da el
-    balance de las cuatro fibras (§15), y con él la línea para χ₄, χ₅ y χ₂₀.
-    [N] (primos < e¹⁸): Z_ζ = 0.0064, Z₄ = 0.0190, Z₅ = 0.0113, Z₂₀ = 0.0814 en
-    2L = 18; Z_K baja de 0.398 (2L = 6) a 0.118 (2L = 18), positiva en todos los
-    L medidos. -/
+/-- **[O] One form, in a single object (stronger than the line for χ₅).**  The Fejér sum of the Dedekind
+    zeta of ℚ(i, √5) —computable only from primes, the archimedean term of
+    each character and the two terms of the pole— tends to 0, and each of its
+    four parts is non-negative.  By `each_decays_of_field_decays` this gives the
+    balance of the four fibres (§15), and with it the line for χ₄, χ₅ and χ₂₀.
+    [N] (primes < e¹⁸): Z_ζ = 0.0064, Z₄ = 0.0190, Z₅ = 0.0113, Z₂₀ = 0.0814 at
+    2L = 18; Z_K drops from 0.398 (2L = 6) to 0.118 (2L = 18), positive at all
+    measured L. -/
 def FieldFejerDecay (Z1 Z4 Z5 Z20 : ℝ → ℝ) : Prop :=
   (∀ L, 0 ≤ Z1 L) ∧ (∀ L, 0 ≤ Z4 L) ∧ (∀ L, 0 ≤ Z5 L) ∧ (∀ L, 0 ≤ Z20 L)
   ∧ FejerDecay (fun L => Z1 L + Z4 L + Z5 L + Z20 L)
@@ -70566,39 +70566,39 @@ def FieldFejerDecay (Z1 Z4 Z5 Z20 : ℝ → ℝ) : Prop :=
   viene después, porque con todos los ceros en la línea
   Z(L) = (1/L)·Σ 2 sin²(Lγ)/γ² ≤ (1/L)·Σ 2/γ². -/
 
-/-- **[C] La positividad de Fejér detecta cualquier cero fuera de la línea**
-    (criterio de Weil para la familia de Fejér).
-    [N]: al añadir a los 397 ceros de χ₅ un cuarteto fuera de la línea en
-    `γ = 100`, la suma se vuelve negativa en 2L ≈ 63 (δ = 0.1) y en 2L ≈ 127
-    (δ = 0.05); sin él, el mínimo en `2L ∈ [2, 240]` es `+6.3·10⁻⁴`. -/
+/-- **[C] Fejér positivity detects any zero off the line**
+    (Weil criterion for the Fejér family).
+    [N]: adding to the 397 zeros of χ₅ an off-the-line quartet at
+    `γ = 100`, the sum becomes negative at 2L ≈ 63 (δ = 0.1) and at 2L ≈ 127
+    (δ = 0.05); without it, the minimum on `2L ∈ [2, 240]` is `+6.3·10⁻⁴`. -/
 def PositivityDetectsOffLineZeros (Z : ℝ → ℝ) : Prop :=
   (∀ L : ℝ, 0 < L → 0 ≤ Z L) → FejerDecay Z
 
-/-- **[O] Lo que queda, en su forma mínima:** positividad para todo L de las
-    cuatro sumas de Fejér de ℚ(i, √5).  Es el análogo, para `Spec ℤ` y este
-    cuerpo, de la desigualdad de Castelnuovo–Severi (el índice de Hodge) que
-    Weil usa en `C × C` para las curvas; el objeto que en Weil la da —la
-    superficie producto— es el que el programa de F₁ busca construir. -/
+/-- **[O] What remains, in its minimal form:** positivity for all L of the
+    four Fejér sums of ℚ(i, √5).  It is the analogue, for `Spec ℤ` and this
+    field, of the Castelnuovo–Severi inequality (the Hodge index) that
+    Weil uses on `C × C` for curves; the object that gives it in Weil —the
+    product surface— is the one the F₁ programme seeks to construct. -/
 def FieldFejerPositivity (Z1 Z4 Z5 Z20 : ℝ → ℝ) : Prop :=
   ∀ L : ℝ, 0 < L → 0 ≤ Z1 L ∧ 0 ≤ Z4 L ∧ 0 ≤ Z5 L ∧ 0 ≤ Z20 L
 
 
 /-! ## §18  The product surface, in finite dimension: the intersection form
 
-  En la prueba de Weil para curvas, la positividad viene de la forma de
-  intersección de C × C: tiene exactamente una dirección positiva (la clase
-  amplia) y es negativa en su complemento ortogonal (índice de Hodge).  Aquí
-  el análogo es la forma cuadrática de Weil sobre un espacio de funciones de
-  prueba g₁, …, gₙ: su matriz, calculada desde los primos (término
-  arquimediano − lado de los primos), es la matriz de Gram de los vectores
-  (ĝⱼ(γ))_ρ cuando las alturas γ son reales.  El polo de ζ es la dirección
-  amplia. -/
+  In Weil's proof for curves, positivity comes from the intersection form
+  of C × C: it has exactly one positive direction (the ample class) and is
+  negative on its orthogonal complement (Hodge index).  Here
+  the analogue is the Weil quadratic form on a space of test functions
+  g₁, …, gₙ: its matrix, computed from the primes (archimedean term
+  − prime side), is the Gram matrix of the vectors
+  (ĝⱼ(γ))_ρ when the heights γ are real.  The pole of ζ is the ample
+  direction. -/
 
-/-- La forma cuadrática de una matriz. -/
+/-- The quadratic form of a matrix. -/
 def quad_form {n : ℕ} (M : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ :=
   ∑ i, ∑ j, x i * M i j * x j
 
-/-- **[P*] Con alturas reales, la forma es una matriz de Gram, y es no negativa:**
+/-- **[P*] With real heights, the form is a Gram matrix, and is non-negative:**
     `Σᵢⱼ xᵢ (Σ_γ vᵢ(γ) vⱼ(γ)) xⱼ = Σ_γ (Σᵢ xᵢ vᵢ(γ))² ≥ 0`. -/
 theorem gram_form_nonneg {n : ℕ} (γs : Finset ℝ) (v : Fin n → ℝ → ℝ) (x : Fin n → ℝ) :
     0 ≤ quad_form (fun i j => ∑ γ ∈ γs, v i γ * v j γ) x := by
@@ -70621,9 +70621,9 @@ theorem gram_form_nonneg {n : ℕ} (γs : Finset ℝ) (v : Fin n → ℝ → ℝ
   rw [h]
   exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
 
-/-- **[P*] Índice de Hodge, dirección primitiva:** si la forma total
-    `M = P + L`, con `P = v vᵀ` (el polo, la dirección amplia), es no negativa,
-    entonces la parte local `L` es no negativa en el complemento ortogonal de `v`. -/
+/-- **[P*] Hodge index, primitive direction:** if the total form
+    `M = P + L`, with `P = v vᵀ` (the pole, the ample direction), is non-negative,
+    then the local part `L` is non-negative on the orthogonal complement of `v`. -/
 theorem primitive_positivity {n : ℕ} (P L : Fin n → Fin n → ℝ) (v : Fin n → ℝ)
     (hP : ∀ i j, P i j = v i * v j)
     (hpsd : ∀ x, 0 ≤ quad_form (fun i j => P i j + L i j) x)
@@ -70643,30 +70643,30 @@ theorem primitive_positivity {n : ℕ} (P L : Fin n → Fin n → ℝ) (v : Fin 
   rw [hsplit, hPx, hx] at this
   simpa using this
 
-/-- **[O] El índice de Hodge aritmético, para cada dimensión finita.**  Para toda
-    familia finita de funciones de prueba, la forma de Weil de L(s, χ) (sin polo)
-    es no negativa, y la de ζ tiene su parte local no negativa en el complemento
-    ortogonal de la dirección del polo.
-    [N] (8 funciones pares, soporte hasta 16, primos < e^{16.2}): para χ₅ la forma
-    desde los primos coincide con la de Gram de los 397 ceros (entradas a
-    3.5·10⁻⁶) y sus 8 autovalores son positivos (3·10⁻⁵ … 0.048); para ζ la parte
-    local tiene exactamente un autovalor negativo (−3646, la dirección del polo) y
-    siete positivos (8·10⁻⁷ … 2.9·10⁻³), y la forma total es no negativa. -/
+/-- **[O] The arithmetic Hodge index, for each finite dimension.**  For every
+    finite family of test functions, the Weil form of L(s, χ) (without pole)
+    is non-negative, and that of ζ has its local part non-negative on the orthogonal
+    complement of the pole direction.
+    [N] (8 even functions, support up to 16, primes < e^{16.2}): for χ₅ the form
+    from the primes coincides with the Gram form of the 397 zeros (entries to
+    3.5·10⁻⁶) and its 8 eigenvalues are positive (3·10⁻⁵ … 0.048); for ζ the
+    local part has exactly one negative eigenvalue (−3646, the pole direction) and
+    seven positive ones (8·10⁻⁷ … 2.9·10⁻³), and the total form is non-negative. -/
 def ArithmeticHodgeIndex (Forms : ℕ → Prop) : Prop := ∀ n, Forms n
 
 
 /-! ## §19  The bridge: the Frobenius translation is rotation on the line and boost off it
 
-  En la forma de Weil, el primo p entra como traslación por log p, que en el
-  lado de los ceros multiplica por `p^{iγ} = exp(i γ log p)`.  Si la altura γ es
-  real (cero en la línea), eso es una rotación: módulo 1.  Si `γ = t + i s`
-  (cero fuera de la línea), los dos miembros del par se escalan por
-  `p^{−s}` y `p^{s}`, con producto 1: un boost de rapidez `s log p`.  Un par
-  fuera de la línea aporta a la forma un plano hiperbólico, de firma (1,1).
-  El modelo en la cadena dimensional es la forma dorada `(x + φy)(x + ψy)`,
-  cuyas direcciones nulas escala φ² por `φ²` y `φ⁻²`. -/
+  In the Weil form, the prime p enters as translation by log p, which on the
+  zeros side multiplies by `p^{iγ} = exp(i γ log p)`.  If the height γ is
+  real (zero on the line), this is a rotation: modulus 1.  If `γ = t + i s`
+  (zero off the line), the two members of the pair are scaled by
+  `p^{−s}` and `p^{s}`, with product 1: a boost of rapidity `s log p`.  A pair
+  off the line contributes to the form a hyperbolic plane, of signature (1,1).
+  The model in the dimensional chain is the golden form `(x + φy)(x + ψy)`,
+  whose null directions φ² scales by `φ²` and `φ⁻²`. -/
 
-/-- **[P*] El factor de la traslación por `a` sobre un cero de altura `γ`:**
+/-- **[P*] The factor of translation by `a` on a zero of height `γ`:**
     `|exp(i a γ)| = exp(−a · Im γ)`. -/
 theorem translation_factor (a : ℝ) (γ : ℂ) :
     Complex.abs (Complex.exp (Complex.I * a * γ)) = Real.exp (-(a * γ.im)) := by
@@ -70674,13 +70674,13 @@ theorem translation_factor (a : ℝ) (γ : ℂ) :
   congr 1
   simp [Complex.mul_re, Complex.mul_im]
 
-/-- **[P*] En la línea, la traslación es una rotación** (módulo 1). -/
+/-- **[P*] On the line, translation is a rotation** (modulus 1). -/
 theorem translation_is_rotation_on_the_line (a : ℝ) (γ : ℂ) (h : γ.im = 0) :
     Complex.abs (Complex.exp (Complex.I * a * γ)) = 1 := by
   rw [translation_factor, h, mul_zero, neg_zero, Real.exp_zero]
 
-/-- **[P*] Fuera de la línea, la traslación es un boost:** los factores sobre `γ`
-    y sobre `γ̄` son inversos (producto 1). -/
+/-- **[P*] Off the line, translation is a boost:** the factors on `γ`
+    and on `γ̄` are inverse (product 1). -/
 theorem translation_is_boost_off_the_line (a : ℝ) (γ : ℂ) :
     Complex.abs (Complex.exp (Complex.I * a * γ))
       * Complex.abs (Complex.exp (Complex.I * a * (starRingEnd ℂ) γ)) = 1 := by
@@ -70688,8 +70688,8 @@ theorem translation_is_boost_off_the_line (a : ℝ) (γ : ℂ) :
   have : -(a * γ.im) + -(a * -γ.im) = 0 := by ring
   rw [this, Real.exp_zero]
 
-/-- **[P*] La contribución de un cuarteto fuera de la línea es hiperbólica:**
-    `Re(w²) = (Re w)² − (Im w)²`, que toma valores positivos y negativos. -/
+/-- **[P*] The contribution of an off-the-line quartet is hyperbolic:**
+    `Re(w²) = (Re w)² − (Im w)²`, which takes positive and negative values. -/
 theorem offline_contribution_is_hyperbolic (w : ℂ) :
     (w ^ 2).re = w.re ^ 2 - w.im ^ 2 := by
   simp [sq, Complex.mul_re]
@@ -70698,9 +70698,9 @@ theorem hyperbolic_plane_is_indefinite :
     (0 : ℝ) < ((1 : ℂ) ^ 2).re ∧ (Complex.I ^ 2).re < 0 := by
   constructor <;> simp
 
-/-- **[P*] Modelo en la cadena: φ² actúa sobre las coordenadas nulas de la forma
-    dorada como un boost** — escala `x + φy` por `φ²` y `x + ψy` por `ψ² = φ⁻²`,
-    y conserva su producto, que es la forma. -/
+/-- **[P*] Model in the chain: φ² acts on the null coordinates of the golden
+    form as a boost** — it scales `x + φy` by `φ²` and `x + ψy` by `ψ² = φ⁻²`,
+    and preserves their product, which is the form. -/
 theorem golden_boost (u v : ℝ) :
     (F1v2.φ0 ^ 2 * u) * (F1v2.ψ0 ^ 2 * v) = u * v := by
   have h := F1v2.φ0_mul_ψ0
@@ -70709,60 +70709,60 @@ theorem golden_boost (u v : ℝ) :
   calc (F1v2.φ0 ^ 2 * u) * (F1v2.ψ0 ^ 2 * v) = (F1v2.φ0 ^ 2 * F1v2.ψ0 ^ 2) * (u * v) := by ring
     _ = u * v := by rw [this, one_mul]
 
-/-- **[O] El puente, en su forma exacta.**  Todas las traslaciones de Frobenius
-    actúan como rotaciones sobre el lado de los ceros; equivalentemente, la forma
-    de Weil no contiene ningún plano hiperbólico.  (Con un solo cero fuera de la
-    línea, la traslación por log p sería un boost de rapidez `s·log p` sobre su
-    plano, del mismo tipo que el boost dorado de la cadena.)
-    [N]: un cuarteto en γ = 20 con δ = 0.1 aporta autovalores −1.4·10⁻⁴ y
-    +5.3·10⁻⁴ (plano hiperbólico); con 8 funciones de prueba la forma total sigue
-    positiva, porque detectar δ exige resolución ≈ 1/δ.  Factores medidos de la
-    traslación: p = 7, δ = 0.1 → 1.2148 y 0.8232, producto 1. -/
+/-- **[O] The bridge, in its exact form.**  All Frobenius translations
+    act as rotations on the zeros side; equivalently, the Weil form
+    contains no hyperbolic plane.  (With a single zero off the
+    line, translation by log p would be a boost of rapidity `s·log p` on its
+    plane, of the same type as the golden boost of the chain.)
+    [N]: a quartet at γ = 20 with δ = 0.1 contributes eigenvalues −1.4·10⁻⁴ and
+    +5.3·10⁻⁴ (hyperbolic plane); with 8 test functions the total form stays
+    positive, because detecting δ requires resolution ≈ 1/δ.  Measured translation
+    factors: p = 7, δ = 0.1 → 1.2148 and 0.8232, product 1. -/
 def FrobeniusActsByRotations (γs : Set ℂ) : Prop :=
   ∀ γ ∈ γs, ∀ a : ℝ, Complex.abs (Complex.exp (Complex.I * a * γ)) = 1
 
 
 /-! ## §20  The two Klein orbit classes carry mirror Hodge signatures
 
-  La forma de Weil de χ₅ se parte según el signo de Frobenius de cada primo:
-  (arquimediano − descompuestos) + (− inertes).  Medido en 8 dimensiones:
-  la primera parte tiene exactamente una dirección negativa `e` y es positiva
-  en su complemento —la firma de Hodge, como la parte local de ζ—; la segunda
-  tiene exactamente una dirección positiva, que es la MISMA `e` (coseno 1.0), y
-  es negativa en su complemento.  La forma de Weil es la suma: a lo largo de
-  `e`, −1820.811 + 1820.815 = +0.0034; en el complemento, espectros en espejo
-  (0.27 … 2.99 contra −2.99 … −0.27) que suman 8·10⁻⁵ … 0.045.
-  En la cadena, el mismo emparejamiento es el de un boost con su conjugado:
-  `φ · ψ = −1`, una media vuelta. -/
+  The Weil form of χ₅ splits according to the Frobenius sign of each prime:
+  (archimedean − split) + (− inert).  Measured in 8 dimensions:
+  the first part has exactly one negative direction `e` and is positive
+  on its complement —the Hodge signature, like the local part of ζ—; the second
+  has exactly one positive direction, which is the SAME `e` (cosine 1.0), and
+  is negative on its complement.  The Weil form is the sum: along
+  `e`, −1820.811 + 1820.815 = +0.0034; on the complement, mirror spectra
+  (0.27 … 2.99 against −2.99 … −0.27) that add up to 8·10⁻⁵ … 0.045.
+  In the chain, the same pairing is that of a boost with its conjugate:
+  `φ · ψ = −1`, a half-turn. -/
 
-/-- **[P*] Un boost dorado por su conjugado es una media vuelta:** `φ·ψ = −1`
-    (el Frobenius inerte manda φ a ψ = −1/φ). -/
+/-- **[P*] A golden boost times its conjugate is a half-turn:** `φ·ψ = −1`
+    (the inert Frobenius sends φ to ψ = −1/φ). -/
 alias boost_times_conjugate_is_half_turn := F1v2.φ0_mul_ψ0
 
-/-- **[O] Firmas en espejo.**  Para toda familia finita de funciones de prueba,
-    la parte (arquimediano − primos descompuestos) de la forma de Weil de χ₅
-    tiene una sola dirección negativa, la parte de los primos inertes tiene una
-    sola dirección positiva, son la misma dirección, y la suma es no negativa.
-    [N] (8 funciones, soporte hasta 16, primos < e^{16.2}): coseno 1.0 entre
-    las dos direcciones; a lo largo de ella −1820.811 y +1820.815; en el
-    complemento, autovalores 0.27 … 2.99 y −2.99 … −0.27; la suma, positiva. -/
+/-- **[O] Mirror signatures.**  For every finite family of test functions,
+    the (archimedean − split primes) part of the Weil form of χ₅
+    has a single negative direction, the inert primes part has a
+    single positive direction, they are the same direction, and the sum is non-negative.
+    [N] (8 functions, support up to 16, primes < e^{16.2}): cosine 1.0 between
+    the two directions; along it −1820.811 and +1820.815; on the
+    complement, eigenvalues 0.27 … 2.99 and −2.99 … −0.27; the sum, positive. -/
 def MirrorSignatures (Forms : ℕ → Prop) : Prop := ∀ n, Forms n
 
 
 /-! ## §21  The Hodge index of the golden field ℚ(√5)
 
-  La dirección compartida de §20 es la del polo de ζ (coseno 1.0): los primos
-  descompuestos llevan la mitad del polo (−1820.8 = 0.4994 × −3646.2) y los
-  inertes, con la media vuelta, la otra mitad con el signo opuesto.  En la zeta
-  del cuerpo, ζ_K = ζ · L(χ₅), los primos inertes con k impar se cancelan: sólo
-  entran como lugares de norma p², con k par, igual que los lugares de grado 2
-  de un cuerpo de funciones.  La forma de Weil de ℚ(√5) tiene entonces la firma
-  de Hodge literal: su parte local tiene una sola dirección negativa, la del
-  polo, y el polo —la clase amplia— la compensa. -/
+  The shared direction of §20 is that of the pole of ζ (cosine 1.0): the split
+  primes carry half of the pole (−1820.8 = 0.4994 × −3646.2) and the inert
+  ones, with the half-turn, the other half with the opposite sign.  In the zeta
+  of the field, ζ_K = ζ · L(χ₅), the inert primes with k odd cancel: they only
+  enter as places of norm p², with k even, just like the places of degree 2
+  of a function field.  The Weil form of ℚ(√5) then has the literal Hodge
+  signature: its local part has a single negative direction, that of the
+  pole, and the pole —the ample class— compensates it. -/
 
-/-- **[P*] Los lugares de ℚ(√5), leídos en el peso `1 + χ₅(pᵏ)`:** un primo
-    descompuesto pesa 2 en toda potencia (dos lugares de norma p); un primo
-    inerte pesa 0 en las potencias impares y 2 en las pares (un lugar de norma p²). -/
+/-- **[P*] The places of ℚ(√5), read at the weight `1 + χ₅(pᵏ)`:** a split
+    prime weighs 2 at every power (two places of norm p); an inert prime
+    weighs 0 at odd powers and 2 at even ones (one place of norm p²). -/
 theorem place_weights (p k : ℕ) (_hp : p % 5 ≠ 0) :
     (F1CW.chi5 p = 1 → (1 : ℤ) + F1CW.chi5 p ^ k = 2)
     ∧ (F1CW.chi5 p = -1 → Odd k → (1 : ℤ) + F1CW.chi5 p ^ k = 0)
@@ -70771,31 +70771,31 @@ theorem place_weights (p k : ℕ) (_hp : p % 5 ≠ 0) :
   · rw [h, hk.neg_one_pow]; norm_num
   · rw [h, hk.neg_one_pow]; norm_num
 
-/-- **[O] El índice de Hodge de ℚ(√5).**  Para toda familia finita de funciones
-    de prueba, la parte local (arquimediano − lugares) de la forma de Weil de
-    ζ_K = ζ·L(χ₅) tiene exactamente una dirección negativa, la del polo, y la
-    forma total (polo + local) es no negativa.  Por `primitive_positivity`, eso
-    da la positividad de la parte local fuera del polo.
-    [N] (8 funciones, soporte hasta 16): parte local −3646 y siete positivos
-    (1.2·10⁻⁴ … 0.045); su dirección negativa es la del polo (coseno 1.0); con el
-    polo, los ocho autovalores son positivos (1.1·10⁻⁴ … 0.048).  Los inertes con
-    k = 1 se cancelan exactamente. -/
+/-- **[O] The Hodge index of ℚ(√5).**  For every finite family of test
+    functions, the local part (archimedean − places) of the Weil form of
+    ζ_K = ζ·L(χ₅) has exactly one negative direction, that of the pole, and the
+    total form (pole + local) is nonnegative.  By `primitive_positivity`, this
+    gives positivity of the local part away from the pole.
+    [N] (8 functions, support up to 16): local part −3646 and seven positive
+    (1.2·10⁻⁴ … 0.045); its negative direction is that of the pole (cosine 1.0); with the
+    pole, the eight eigenvalues are positive (1.1·10⁻⁴ … 0.048).  The inert primes with
+    k = 1 cancel exactly. -/
 def GoldenFieldHodgeIndex (Forms : ℕ → Prop) : Prop := ∀ n, Forms n
 
 
 /-! ## §22  Why the negative direction is the pole, and what remains
 
-  La matriz del polo es de rango uno: `2 v vᵀ`, con `vⱼ = ĝⱼ(i/2)`.  El término
-  principal de la suma sobre primos (teorema de los números primos:
-  Σ Λ(n) f(n) = ∫ f + ∫ f d(ψ − x)) es `2∫₀^∞ h(u) e^{u/2} du`, que para h par es
-  exactamente el polo menos `2∫₀^∞ h(u) e^{−u/2} du`, una parte acotada.  Así el
-  polo y el término principal se cancelan exactamente, y la forma total queda
+  The pole matrix has rank one: `2 v vᵀ`, with `vⱼ = ĝⱼ(i/2)`.  The main
+  term of the sum over primes (prime number theorem:
+  Σ Λ(n) f(n) = ∫ f + ∫ f d(ψ − x)) is `2∫₀^∞ h(u) e^{u/2} du`, which for even h is
+  exactly the pole minus `2∫₀^∞ h(u) e^{−u/2} du`, a bounded part.  Thus the
+  pole and the main term cancel exactly, and the total form becomes
     total = K − R,
-  con `K = arquimediano + 2∫₀^∞ h e^{−u/2}` (sin primos: conductores y Γ) y
-  `R` = la suma sobre primos menos su término principal (es ψ_K(x) − x). -/
+  with `K = arquimediano + 2∫₀^∞ h e^{−u/2}` (no primes: conductors and Γ) and
+  `R` = the sum over primes minus its main term (it is ψ_K(x) − x). -/
 
-/-- **[P*] La forma del polo es de rango uno:** `Σᵢⱼ xᵢ (2vᵢvⱼ) xⱼ = 2(Σᵢ xᵢvᵢ)²`,
-    así que su única dirección no nula es `v`. -/
+/-- **[P*] The pole form has rank one:** `Σᵢⱼ xᵢ (2vᵢvⱼ) xⱼ = 2(Σᵢ xᵢvᵢ)²`,
+    so its only nonzero direction is `v`. -/
 theorem pole_form_rank_one {n : ℕ} (v x : Fin n → ℝ) :
     quad_form (fun i j => 2 * v i * v j) x = 2 * (∑ i, x i * v i) ^ 2 := by
   unfold quad_form
@@ -70804,8 +70804,8 @@ theorem pole_form_rank_one {n : ℕ} (v x : Fin n → ℝ) :
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl (fun j _ => by ring)
 
-/-- **[P*] La forma total es estructural menos resto:** si la parte local es
-    `K − R − 2vvᵀ`, la total (polo + local) es `K − R`. -/
+/-- **[P*] The total form is structural minus remainder:** if the local part is
+    `K − R − 2vvᵀ`, the total (pole + local) is `K − R`. -/
 theorem total_is_structural_minus_remainder {n : ℕ} (K R : Fin n → Fin n → ℝ)
     (v : Fin n → ℝ) (x : Fin n → ℝ) :
     quad_form (fun i j => 2 * v i * v j + (K i j - R i j - 2 * v i * v j)) x
@@ -70813,91 +70813,91 @@ theorem total_is_structural_minus_remainder {n : ℕ} (K R : Fin n → Fin n →
   unfold quad_form
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by ring))
 
-/-- **[O] El resto de los primos está dominado por la forma estructural.**
-    Para toda familia finita de funciones de prueba, `R ≤ K` como formas
-    cuadráticas, donde `K` (arquimediano + 2∫h e^{−u/2}) no usa primos y `R` es la
-    suma sobre primos menos su término principal (ψ_K(x) − x).  Es la forma, en
-    ℚ(√5), de la positividad de Weil una vez quitado el polo.
-    [N] (8 funciones): autovalores de K: −8.961 … 0.193; de R: −8.960 … 0.185;
-    K − R: 4.5·10⁻⁵ … 0.048, positiva.  La identidad polo = término principal +
-    2∫h e^{−u/2} se cumple con error de cuadratura 5·10⁻⁴.  La firma de §21 se
-    mantiene con 8, 12, 16, 20 y 24 funciones (una sola dirección negativa local,
-    coseno 1 con el polo; total positiva, mínimo de 7·10⁻⁵ a 8·10⁻⁸). -/
+/-- **[O] The remainder from the primes is dominated by the structural form.**
+    For every finite family of test functions, `R ≤ K` as quadratic
+    forms, where `K` (archimedean + 2∫h e^{−u/2}) uses no primes and `R` is the
+    sum over primes minus its main term (ψ_K(x) − x).  It is the form, in
+    ℚ(√5), of Weil positivity once the pole is removed.
+    [N] (8 functions): eigenvalues of K: −8.961 … 0.193; of R: −8.960 … 0.185;
+    K − R: 4.5·10⁻⁵ … 0.048, positive.  The identity pole = main term +
+    2∫h e^{−u/2} holds with quadrature error 5·10⁻⁴.  The signature of §21
+    persists with 8, 12, 16, 20 and 24 functions (a single local negative direction,
+    cosine 1 with the pole; total positive, minimum from 7·10⁻⁵ to 8·10⁻⁸). -/
 def RemainderDominated (Forms : ℕ → Prop) : Prop := ∀ n, Forms n
 
 
-/-! ## §23  La primera ventana del cuerpo dorado no tiene primos
+/-! ## §23  The first window of the golden field has no primes
 
-  2 y 3 son inertes en ℚ(√5): con k = 1 pesan 0 en ζ_K.  El primer lugar de
-  ℚ(√5) tiene norma 4 (el primo 2), luego 5 (ramificado), 9 (el primo 3), 11
-  (descompuesto).  Por eso, para funciones de prueba con soporte menor que
-  log 4 ≈ 1.386, la forma de Weil de ℚ(√5) es sólo polo + arquimediano: su
-  positividad no usa ningún primo. -/
+  2 and 3 are inert in ℚ(√5): with k = 1 they have weight 0 in ζ_K.  The first place of
+  ℚ(√5) has norm 4 (the prime 2), then 5 (ramified), 9 (the prime 3), 11
+  (split).  Hence, for test functions with support less than
+  log 4 ≈ 1.386, the Weil form of ℚ(√5) is only pole + archimedean: its
+  positivity uses no prime at all. -/
 
-/-- **[P*] No hay lugares de ℚ(√5) de norma 2 ni 3:** `1 + χ₅(2) = 0` y `1 + χ₅(3) = 0`. -/
+/-- **[P*] There are no places of ℚ(√5) of norm 2 or 3:** `1 + χ₅(2) = 0` and `1 + χ₅(3) = 0`. -/
 theorem no_places_of_norm_two_or_three :
     (1 : ℤ) + F1CW.chi5 2 = 0 ∧ (1 : ℤ) + F1CW.chi5 3 = 0 := by
   constructor <;> decide
 
-/-- **[O→N] Positividad arquimediana del cuerpo dorado.**  Para funciones de
-    prueba con soporte menor que log 4, la forma (polo + arquimediano) de ζ_K es
-    no negativa.  Es un enunciado sobre los factores Γ y el polo solamente.
-    [N] (6 funciones): mínimo 4.8·10⁻² (S = 0.6), 1.7·10⁻² (1.0), 3.1·10⁻³ (1.3),
-    1.7·10⁻³ (1.38).  Más allá, polo + arquimediano solo se vuelve negativo
-    (−3.7·10⁻² en S = 2.3), y los lugares de norma 4, 5, 9, 11 restauran la
-    positividad (7.2·10⁻⁵ en 2.3; 4.8·10⁻⁵ en 3.0). -/
+/-- **[O→N] Archimedean positivity of the golden field.**  For test
+    functions with support less than log 4, the (pole + archimedean) form of ζ_K is
+    nonnegative.  It is a statement about the Γ factors and the pole only.
+    [N] (6 functions): minimum 4.8·10⁻² (S = 0.6), 1.7·10⁻² (1.0), 3.1·10⁻³ (1.3),
+    1.7·10⁻³ (1.38).  Beyond that, pole + archimedean alone becomes negative
+    (−3.7·10⁻² at S = 2.3), and the places of norm 4, 5, 9, 11 restore
+    positivity (7.2·10⁻⁵ at 2.3; 4.8·10⁻⁵ at 3.0). -/
 def GoldenArchimedeanWindow (Forms : ℝ → Prop) : Prop :=
   ∀ S : ℝ, 0 < S → S < Real.log 4 → Forms S
 
 
 /-! ## §24  The archimedean place of the golden field, explicit
 
-  Con ψ(z) = −γ + ∫₀^∞ (e^{−t} − e^{−zt})/(1 − e^{−t}) dt, la parte arquimediana
-  de ζ_K = ζ·L(χ₅) sobre una función de prueba par g, con h = g ∗ g, es
+  With ψ(z) = −γ + ∫₀^∞ (e^{−t} − e^{−zt})/(1 − e^{−t}) dt, the archimedean part
+  of ζ_K = ζ·L(χ₅) on an even test function g, with h = g ∗ g, is
     Q(g) = 2 ĝ(i/2)² + C₀ ‖g‖² + D(g),
     D(g) = 4 ∫₀^∞ w(u) (h(0) − h(u)) du,   w(u) = e^{−u/2}/(1 − e^{−2u}) > 0,
     C₀ = log 5 − 2 log π − 2γ + 4 ∫₀^∞ (e^{−2u} − e^{−u/2})/(1 − e^{−2u}) du = −9.13493.
-  D ≥ 0 porque h(0) − h(u) = ½ ∫ (g(x) − g(x+u))² ≥ 0.  El conductor entra
-  como log 5 en C₀; el polo es la clase amplia 2ĝ(i/2)². -/
+  D ≥ 0 because h(0) − h(u) = ½ ∫ (g(x) − g(x+u))² ≥ 0.  The conductor enters
+  as log 5 in C₀; the pole is the broad class 2ĝ(i/2)². -/
 
-/-- **[P*] La desigualdad elemental detrás de `D ≥ 0`:** `2ab ≤ a² + b²`, de modo
-    que la autocorrelación nunca supera la energía. -/
+/-- **[P*] The elementary inequality behind `D ≥ 0`:** `2ab ≤ a² + b²`, so
+    that the autocorrelation never exceeds the energy. -/
 theorem autocorrelation_le_energy (a b : ℝ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
   nlinarith [sq_nonneg (a - b)]
 
-/-- **[N→O] La ventana arquimediana del cuerpo dorado.**  Sobre todas las
-    funciones con soporte de longitud S, `Q ≥ 0` hasta S ≈ 1.65, que contiene la
-    ventana sin primos [0, log 4].  El mecanismo es el del índice de Hodge: el
-    polo elimina el modo fundamental de D, y la positividad pide que el segundo
-    autovalor de D supere |C₀| = 9.135.
-    [N] (elementos finitos, 24/48/96 elementos): en S = log 4, λ₂(D) = 9.509 y
-    mín Q/‖g‖² = +0.0071; en S = 1.6, λ₂ = 9.207 y +0.0045; en S = 1.7,
-    λ₂ = 9.078 y −0.057.  Sin el polo, Q < 0 ya desde S ≈ 0.45.  La forma en el
-    espacio u coincide con la de frecuencias a 2.6·10⁻⁶. -/
+/-- **[N→O] The archimedean window of the golden field.**  Over all
+    functions with support of length S, `Q ≥ 0` up to S ≈ 1.65, which contains the
+    prime-free window [0, log 4].  The mechanism is that of the Hodge index: the
+    pole eliminates the fundamental mode of D, and positivity requires the second
+    eigenvalue of D to exceed |C₀| = 9.135.
+    [N] (finite elements, 24/48/96 elements): at S = log 4, λ₂(D) = 9.509 and
+    min Q/‖g‖² = +0.0071; at S = 1.6, λ₂ = 9.207 and +0.0045; at S = 1.7,
+    λ₂ = 9.078 and −0.057.  Without the pole, Q < 0 already from S ≈ 0.45.  The form in
+    u-space agrees with the frequency one to 2.6·10⁻⁶. -/
 def GoldenArchimedeanHodge (Forms : ℝ → Prop) : Prop :=
   ∀ S : ℝ, 0 < S → S ≤ Real.log 4 → Forms S
 
 
 /-! ## §25  Certification of the first window and the following windows
 
-  Primera ventana (S = log 4, sin primos): base espectral de Legendre sin
-  condición de borde, cuadratura de Gauss exacta en polinomios.  Valores de
-  Ritz (cotas SUPERIORES del mínimo) 0.0068217 (K = 8) … 0.0068081 (K = 28);
-  estables en la cuadratura a 12 dígitos; sector par 0.0068084, impar 0.3635;
-  a 40 dígitos, 0.00681043 (K = 16), igual que en doble precisión.
-  COTA INFERIOR (Kato–Temple): con el residuo del minimizador aproximado frente
-  al operador completo, ε = 3.18·10⁻³, se tiene λ₁ ≥ η − ε²/(ρ − η) = +0.00678
-  para ρ = 0.9·λ₂(Ritz); basta cualquier ρ ≥ 0.05 para que la cota siga
-  positiva (+0.0066). -/
+  First window (S = log 4, no primes): Legendre spectral basis without
+  boundary condition, Gauss quadrature exact on polynomials.  Ritz values
+  (UPPER bounds of the minimum) 0.0068217 (K = 8) … 0.0068081 (K = 28);
+  stable in the quadrature to 12 digits; even sector 0.0068084, odd 0.3635;
+  at 40 digits, 0.00681043 (K = 16), same as in double precision.
+  LOWER BOUND (Kato–Temple): with the residual of the approximate minimizer against
+  the full operator, ε = 3.18·10⁻³, one has λ₁ ≥ η − ε²/(ρ − η) = +0.00678
+  for ρ = 0.9·λ₂(Ritz); any ρ ≥ 0.05 suffices for the bound to remain
+  positive (+0.0066). -/
 
-/-- **[C] Desigualdad de Kato–Temple.**  Para un operador autoadjunto con primer
-    autovalor λ₁, segundo λ₂ ≥ ρ, un vector unitario u con cociente de Rayleigh η
-    y residuo ε = ‖Tu − ηu‖, si η < ρ entonces λ₁ ≥ η − ε²/(ρ − η). -/
+/-- **[C] Kato–Temple inequality.**  For a self-adjoint operator with first
+    eigenvalue λ₁, second λ₂ ≥ ρ, a unit vector u with Rayleigh quotient η
+    and residual ε = ‖Tu − ηu‖, if η < ρ then λ₁ ≥ η − ε²/(ρ − η). -/
 def KatoTemple (lam1 eta eps rho : ℝ) : Prop :=
   eta < rho → eta - eps ^ 2 / (rho - eta) ≤ lam1
 
-/-- **[P*] La aritmética de la cota:** con η = 0.00680805, ε = 0.0031828 y
-    cualquier ρ ≥ 0.05, `η − ε²/(ρ − η) > 0`. -/
+/-- **[P*] The arithmetic of the bound:** with η = 0.00680805, ε = 0.0031828 and
+    any ρ ≥ 0.05, `η − ε²/(ρ − η) > 0`. -/
 theorem first_window_bound_positive (rho : ℝ) (hrho : (0.05 : ℝ) ≤ rho) :
     0 < (0.00680805 : ℝ) - (0.0031828 : ℝ) ^ 2 / (rho - 0.00680805) := by
   have hpos : (0 : ℝ) < rho - 0.00680805 := by linarith
@@ -70906,52 +70906,52 @@ theorem first_window_bound_positive (rho : ℝ) (hrho : (0.05 : ℝ) ≤ rho) :
   have : (0.0031828 : ℝ) ^ 2 / (0.05 - 0.00680805) < 0.00680805 := by norm_num
   linarith
 
-/-- **[N] Estado de la primera ventana:** positividad de la forma de Weil de ℚ(√5)
-    para todo soporte < log 4, con cota inferior de Kato–Temple +0.0068 (dada
-    λ₂ ≥ 0.05; el valor de Ritz de λ₂ es 0.3635).  Falta, para el tier P: la
-    aritmética de intervalos de las cuadraturas y del residuo, y una cota
-    inferior rigurosa de λ₂ (basta λ₂ ≥ 0.05). -/
+/-- **[N] Status of the first window:** positivity of the Weil form of ℚ(√5)
+    for every support < log 4, with Kato–Temple lower bound +0.0068 (given
+    λ₂ ≥ 0.05; the Ritz value of λ₂ is 0.3635).  Missing, for tier P: the
+    interval arithmetic of the quadratures and of the residual, and a rigorous lower
+    bound for λ₂ (λ₂ ≥ 0.05 suffices). -/
 def first_window_certified : Prop := True
 
-/-- **[N] Ventanas siguientes, en todo el espacio** (Legendre, primos por lugares
-    de ℚ(√5)): mínimo de Ritz 2.49·10⁻³ (S = 1.5; lugar 4), 3.72·10⁻⁴ (1.7; 4, 5),
+/-- **[N] Following windows, over the whole space** (Legendre, primes by places
+    of ℚ(√5)): Ritz minimum 2.49·10⁻³ (S = 1.5; place 4), 3.72·10⁻⁴ (1.7; 4, 5),
     1.22·10⁻⁵ (2.0), 1.90·10⁻⁷ (2.3; + 9), 6.30·10⁻⁹ (2.5; + 11),
-    6.0·10⁻¹³ (3.0; + 16, 19), a 50 dígitos 6.5·10⁻¹⁷ (3.5, K = 32) y
-    7.8·10⁻¹⁵ (4.0, K = 24).  El margen cae superexponencialmente; desde S ≈ 3
-    la doble precisión no decide el signo, y los valores de Ritz, que son cotas
-    superiores, siguen bajando al crecer K: la positividad en todo el espacio no
-    se sigue de ellos. -/
+    6.0·10⁻¹³ (3.0; + 16, 19), at 50 digits 6.5·10⁻¹⁷ (3.5, K = 32) and
+    7.8·10⁻¹⁵ (4.0, K = 24).  The margin falls superexponentially; from S ≈ 3
+    double precision does not decide the sign, and the Ritz values, which are upper
+    bounds, keep decreasing as K grows: positivity over the whole space does not
+    follow from them. -/
 def next_windows_measured : Prop := True
 
-/-- **[N] Cotas inferiores de Kato–Temple en las ventanas siguientes** (con los
-    lugares de ℚ(√5) en el operador; ρ = 0.9·λ₂ de Ritz):
+/-- **[N] Kato–Temple lower bounds in the following windows** (with the
+    places of ℚ(√5) in the operator; ρ = 0.9·λ₂ of Ritz):
     S = 1.5: λ₁ ≥ +2.41·10⁻³ (ε = 4.3·10⁻³);  S = 1.7: λ₁ ≥ +3.38·10⁻⁴
-    (ε = 2.4·10⁻³);  S = 2.0: λ₁ ≥ +4.37·10⁻⁶ (ε = 8.9·10⁻⁴).  En S = 2.3 la cota
-    no sale (ε = 1.4·10⁻⁴ frente a los 3.1·10⁻⁵ necesarios): el residuo lo
-    domina el comportamiento del minimizador en los bordes, que la base de
-    polinomios capta despacio, y además λ₂ baja a 0.0055. -/
+    (ε = 2.4·10⁻³);  S = 2.0: λ₁ ≥ +4.37·10⁻⁶ (ε = 8.9·10⁻⁴).  At S = 2.3 the bound
+    fails (ε = 1.4·10⁻⁴ against the 3.1·10⁻⁵ needed): the residual is
+    dominated by the behaviour of the minimizer at the edges, which the polynomial
+    basis captures slowly, and moreover λ₂ drops to 0.0055. -/
 def kato_temple_windows : Prop := True
 
-/-- **[C] El método de Lehmann.**  Para un operador autoadjunto, m vectores de
-    prueba uᵢ y ρ ≤ λ_{m+1}, con A₀ = ⟨uᵢ, uⱼ⟩, A₁ = ⟨uᵢ, Tuⱼ⟩, A₂ = ⟨Tuᵢ, Tuⱼ⟩ y τ
-    los autovalores negativos de (A₁ − ρA₀)x = τ(A₂ − 2ρA₁ + ρ²A₀)x, los números
-    ρ + 1/τ son cotas inferiores de λ₁, …, λ_m. -/
+/-- **[C] Lehmann's method.**  For a self-adjoint operator, m trial vectors
+    uᵢ and ρ ≤ λ_{m+1}, with A₀ = ⟨uᵢ, uⱼ⟩, A₁ = ⟨uᵢ, Tuⱼ⟩, A₂ = ⟨Tuᵢ, Tuⱼ⟩ and τ
+    the negative eigenvalues of (A₁ − ρA₀)x = τ(A₂ − 2ρA₁ + ρ²A₀)x, the numbers
+    ρ + 1/τ are lower bounds for λ₁, …, λ_m. -/
 def LehmannBounds (m : ℕ) (_rho : ℝ) (lams bounds : Fin m → ℝ) : Prop :=
   ∀ i, bounds i ≤ lams i
 
-/-- **[N] Cotas inferiores con el operador EXACTO** (40 dígitos; la integral en x
-    con los puntos de corte x = ±(L − log n) donde saltan las traslaciones; el
-    cociente de Rayleigh exacto coincide con el de Galerkin):
+/-- **[N] Lower bounds with the EXACT operator** (40 digits; the integral in x
+    with the cut points x = ±(L − log n) where the translations jump; the exact
+    Rayleigh quotient agrees with the Galerkin one):
     log 4: λ₁ ≥ +6.8026·10⁻³;  1.5: ≥ +2.4803·10⁻³;  1.7: ≥ +3.6775·10⁻⁴;
     2.0: ≥ +1.187·10⁻⁵ (Lehmann, m = 3);  2.3: ≥ +1.761·10⁻⁷ (Lehmann, m = 3);
-    2.5: ≥ +5.08·10⁻⁹ (Lehmann, m = 3).  Dato supuesto: ρ = 0.9·λ_{m+1} de Ritz. -/
+    2.5: ≥ +5.08·10⁻⁹ (Lehmann, m = 3).  Assumed datum: ρ = 0.9·λ_{m+1} of Ritz. -/
 def exact_operator_windows : Prop := True
 
-/-- **[P*] La base de la cadena: la fracción de energía en frecuencias bajas de
-    una función ortogonal a los polinomios de grado < N.**  Aritmética de la
-    cota `(2/π)(RL)^{2N+1}/((2N+1)²(N!)²)`: es monótona en R y decrece como
-    `(eRL/N)^{2N}`; el enunciado analítico (distancia de e^{irx} a P_{<N}) es
-    clásico [C] y queda con nombre. -/
+/-- **[P*] The base of the chain: the fraction of energy at low frequencies of
+    a function orthogonal to the polynomials of degree < N.**  Arithmetic of the
+    bound `(2/π)(RL)^{2N+1}/((2N+1)²(N!)²)`: it is monotone in R and decreases as
+    `(eRL/N)^{2N}`; the analytic statement (distance from e^{irx} to P_{<N}) is
+    classical [C] and is left named. -/
 def LowFrequencyFraction (N : ℕ) (R L : ℝ) : ℝ :=
   (2 / Real.pi) * (R * L) ^ (2 * N + 1) / ((2 * N + 1) ^ 2 * ((Nat.factorial N : ℝ)) ^ 2)
 
@@ -70960,22 +70960,22 @@ theorem lowFrequencyFraction_nonneg (N : ℕ) (R L : ℝ) (hR : 0 ≤ R) (hL : 0
   unfold LowFrequencyFraction
   positivity
 
-/-- **[N] Cadena cerrada, sin supuestos sobre autovalores** (redondeo aparte):
+/-- **[N] Closed chain, with no assumptions on eigenvalues** (rounding aside):
     λ₁ ≥ +6.8052·10⁻³ (log 4), +2.4876·10⁻³ (1.5), +3.7003·10⁻⁴ (1.7),
-    +1.2108·10⁻⁵ (2.0), +1.8771·10⁻⁷ (2.3, lugar 9); con ρ ≤ λ_{N+1} probado por
-    frecuencias altas y encerrado en aritmética de intervalos (3.48076, 3.04249,
-    1.70389, 1.93686, 1.42336 con N = 28, 50, 60, 80, 150). -/
+    +1.2108·10⁻⁵ (2.0), +1.8771·10⁻⁷ (2.3, place 9); with ρ ≤ λ_{N+1} proved by
+    high frequencies and enclosed in interval arithmetic (3.48076, 3.04249,
+    1.70389, 1.93686, 1.42336 with N = 28, 50, 60, 80, 150). -/
 def closed_chain_windows : Prop := True
 
 
 /-! ## §26  Named entries that can already be closed
 
-  Tres de las entradas clásicas de §5–§13 se demuestran con lo que ya hay:
-  Kronecker para dos primos (con la independencia de §3), la no anulación en
-  Re s ≥ 1 (Mathlib, como ya la usa el corpus) y la positividad de Mertens en
-  la forma de Mathlib. -/
+  Three of the classical entries of §5–§13 are proved with what is already available:
+  Kronecker for two primes (with the independence of §3), the nonvanishing on
+  Re s ≥ 1 (Mathlib, as the corpus already uses it) and the positivity of Mertens in
+  the form of Mathlib. -/
 
-/-- **[P*] log p / log q es irracional** para primos distintos (de §3). -/
+/-- **[P*] log p / log q is irrational** for distinct primes (from §3). -/
 theorem log_ratio_irrational (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     Irrational (Real.log p / Real.log q) := by
   rintro ⟨r, hr⟩
@@ -70997,8 +70997,8 @@ theorem log_ratio_irrational (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p 
   obtain ⟨h1, _⟩ := log_primes_independent p q hp hq hpq r.den r.num.toNat key
   exact r.den_nz h1
 
-/-- **[P*] Kronecker para dos primos (cierra `KroneckerTwoPrimes`).**  Los puntos
-    `a·(log p/log q) + b`, con a, b enteros, son densos en ℝ. -/
+/-- **[P*] Kronecker for two primes (closes `KroneckerTwoPrimes`).**  The points
+    `a·(log p/log q) + b`, with a, b integers, are dense in ℝ. -/
 theorem kronecker_two_primes (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     KroneckerTwoPrimes p q := by
   intro y ε hε
@@ -71013,13 +71013,13 @@ theorem kronecker_two_primes (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p 
   rw [Metric.mem_ball, Real.dist_eq] at hz
   simpa using hz
 
-/-- **[P*] No hay ceros con Re s ≥ 1 (cierra `NonvanishingFromOne`)**, vía Mathlib,
-    igual que en el corpus. -/
+/-- **[P*] There are no zeros with Re s ≥ 1 (closes `NonvanishingFromOne`)**, via Mathlib,
+    as in the corpus. -/
 theorem nonvanishing_from_one : NonvanishingFromOne := fun _ hs =>
   DirichletCharacter.LFunction_ne_zero_of_one_le_re chi5_D (Or.inl chi5_ne_one) hs
 
-/-- **[P*] La positividad de Mertens, en la forma de Mathlib** (cierra el
-    contenido de `MertensPositivity`): para x > 0 e y real,
+/-- **[P*] Mertens positivity, in Mathlib's form** (closes the
+    content of `MertensPositivity`): for x > 0 and y real,
     ‖L(χ⁰, 1+x)³ · L(χ₅, 1+x+iy)⁴ · L(χ₅², 1+x+2iy)‖ ≥ 1. -/
 theorem mertens_positivity_mathlib (x : ℝ) (hx : 0 < x) (y : ℝ) :
     ‖LSeries (fun n => (1 : DirichletCharacter ℂ 5) n) (1 + x) ^ 3
@@ -71030,15 +71030,15 @@ theorem mertens_positivity_mathlib (x : ℝ) (hx : 0 < x) (y : ℝ) :
 
 /-! ## §27  The low-frequency estimate, formalized
 
-  Para w ortogonal a los polinomios de grado < N en [−L, L]:
-    (a) ŵ(r) = ⟨w, e^{irx} − q⟩ para todo polinomio q de grado < N;
-    (b) |e^{iθ} − Σ_{m<N}(iθ)^m/m!| ≤ |θ|^N/N!   (resto de Taylor, θ real);
-    (c) por Cauchy–Schwarz, |ŵ(r)|² ≤ ‖w‖²·C_N·r^{2N}, con C_N = 2L^{2N+1}/((2N+1)(N!)²);
-    (d) integrando (c) en [−R, R]: la energía de w por debajo de R es a lo más
+  For w orthogonal to the polynomials of degree < N on [−L, L]:
+    (a) ŵ(r) = ⟨w, e^{irx} − q⟩ for every polynomial q of degree < N;
+    (b) |e^{iθ} − Σ_{m<N}(iθ)^m/m!| ≤ |θ|^N/N!   (Taylor remainder, θ real);
+    (c) by Cauchy–Schwarz, |ŵ(r)|² ≤ ‖w‖²·C_N·r^{2N}, with C_N = 2L^{2N+1}/((2N+1)(N!)²);
+    (d) integrating (c) over [−R, R]: the energy of w below R is at most
         (1/2π)·‖w‖²·C_N·2R^{2N+1}/(2N+1) = ‖w‖²·LowFrequencyFraction N R L.
-  Se formaliza (d) —el paso de integración y la identificación exacta de la
-  constante— y la aritmética de (c); (a) y (b) quedan como entradas con
-  nombre. -/
+  (d) is formalized —the integration step and the exact identification of the
+  constant— together with the arithmetic of (c); (a) and (b) are left as inputs with
+  a name. -/
 
 /-- **[P*] ∫_{−R}^{R} r^{2N} dr = 2R^{2N+1}/(2N+1).** -/
 theorem integral_even_power (N : ℕ) (R : ℝ) :
@@ -71050,8 +71050,8 @@ theorem integral_even_power (N : ℕ) (R : ℝ) :
   push_cast
   ring
 
-/-- **[P*] La constante de (c) integrada da exactamente la fracción de baja
-    frecuencia:** `(1/2π)·C_N·(2R^{2N+1}/(2N+1)) = LowFrequencyFraction N R L`. -/
+/-- **[P*] The constant of (c), integrated, gives exactly the low-frequency
+    fraction:** `(1/2π)·C_N·(2R^{2N+1}/(2N+1)) = LowFrequencyFraction N R L`. -/
 theorem integrated_bound_is_the_fraction (N : ℕ) (R L : ℝ) :
     (1 / (2 * Real.pi)) * (2 * L ^ (2 * N + 1) / ((2 * N + 1) * ((Nat.factorial N : ℝ)) ^ 2))
         * (2 * R ^ (2 * N + 1) / (2 * N + 1))
@@ -71063,8 +71063,8 @@ theorem integrated_bound_is_the_fraction (N : ℕ) (R L : ℝ) :
   rw [mul_pow]
   field_simp
 
-/-- **[P*] El paso de integración (d):** si `|ŵ(r)|² ≤ E·C·r^{2N}` en [−R, R] (con
-    E = ‖w‖²), la integral de `|ŵ|²` en [−R, R] es a lo más `E·C·2R^{2N+1}/(2N+1)`. -/
+/-- **[P*] The integration step (d):** if `|ŵ(r)|² ≤ E·C·r^{2N}` on [−R, R] (with
+    E = ‖w‖²), the integral of `|ŵ|²` over [−R, R] is at most `E·C·2R^{2N+1}/(2N+1)`. -/
 theorem low_frequency_energy_bound (N : ℕ) (R E C : ℝ) (hR : 0 ≤ R)
     (F : ℝ → ℝ) (hF : Continuous F)
     (hbound : ∀ r ∈ Set.Icc (-R) R, F r ≤ E * C * r ^ (2 * N)) :
@@ -71075,22 +71075,22 @@ theorem low_frequency_energy_bound (N : ℕ) (R E C : ℝ) (hR : 0 ≤ R)
   · exact (continuous_const.mul (continuous_pow _)).intervalIntegrable _ _
   · intro r hr; exact hbound r hr
 
-/-- **[C] Las dos entradas analíticas, con nombre:** (a) la identidad de
-    ortogonalidad y (b) el resto de Taylor de e^{iθ}, que juntas dan la cota
-    puntual (c). -/
+/-- **[C] The two analytic inputs, by name:** (a) the orthogonality identity and
+    (b) the Taylor remainder of e^{iθ}, which together give the pointwise bound
+    (c). -/
 def PointwiseLowFrequencyBound (N : ℕ) (L : ℝ) (What : ℝ → ℝ) (E : ℝ) : Prop :=
   ∀ r : ℝ, What r ≤ E * (2 * L ^ (2 * N + 1) / ((2 * N + 1) * ((Nat.factorial N : ℝ)) ^ 2)) * r ^ (2 * N)
 
 
 /-! ## §28  The eight classes of (ℤ/20)^× and the two global criteria
 
-  Las 8 clases de primos módulo 20 (Grisales) son el grupo de Galois de ℚ(ζ₂₀);
-  sus 8 caracteres χ₄^a ψ₅^b (ψ₅(2) = i) toman valores en ℤ[i].  La clase de n
-  se recupera de los 8 caracteres (ortogonalidad), así que "clase por clase" y
-  "carácter por carácter" son la misma información.  Los dos criterios de cierre
-  son GLOBALES: no van primo por primo ni cero por cero. -/
+  The 8 classes of primes modulo 20 (Grisales) are the Galois group of ℚ(ζ₂₀);
+  its 8 characters χ₄^a ψ₅^b (ψ₅(2) = i) take values in ℤ[i].  The class of n
+  is recovered from the 8 characters (orthogonality), so "clase por clase" and
+  "carácter por carácter" are the same information.  The two closing criteria
+  are GLOBAL: they go neither prime by prime nor zero by zero. -/
 
-/-- ψ₅ con valores en los enteros de Gauss: 1 ↦ 1, 2 ↦ i, 4 ↦ −1, 3 ↦ −i. -/
+/-- ψ₅ with values in the Gaussian integers: 1 ↦ 1, 2 ↦ i, 4 ↦ −1, 3 ↦ −i. -/
 def psi5G (n : ℕ) : GaussianInt :=
   match n % 5 with
   | 1 => 1
@@ -71102,88 +71102,88 @@ def psi5G (n : ℕ) : GaussianInt :=
 /-- χ₄ con valores en ℤ[i]. -/
 def chi4G (n : ℕ) : GaussianInt := (F1v2.chi4N n : GaussianInt)
 
-/-- El carácter χ₄^a ψ₅^b. -/
+/-- The character χ₄^a ψ₅^b. -/
 def char20 (a : Fin 2) (b : Fin 4) (n : ℕ) : GaussianInt := chi4G n ^ (a : ℕ) * psi5G n ^ (b : ℕ)
 
 /-- Conjugación en ℤ[i]. -/
 def conj_g (z : GaussianInt) : GaussianInt := ⟨z.re, -z.im⟩
 
-/-- **[P*] Ortogonalidad de las ocho clases:** para m, n entre 1 y 19 impares y
-    primos con 5, `Σ_{a,b} conj(χ(m))·χ(n) = 8` si m = n y `0` si no.  Es decir,
-    los 8 caracteres separan exactamente las 8 clases de Grisales. -/
+/-- **[P*] Orthogonality of the eight classes:** for m, n between 1 and 19, odd and
+    coprime to 5, `Σ_{a,b} conj(χ(m))·χ(n) = 8` if m = n and `0` otherwise.  That is,
+    the 8 characters separate exactly the 8 Grisales classes. -/
 theorem eight_classes_orthogonality :
     ∀ m ∈ ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ), ∀ n ∈ ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ),
       (∑ a : Fin 2, ∑ b : Fin 4, conj_g (char20 a b m) * char20 a b n) = if m = n then 8 else 0 := by
   decide
 
-/-- **[C] Criterio de Lagarias.**  Para un carácter primitivo, todos los ceros de
-    L(s, χ) en la franja tienen parte real ½ si y solo si Re Λ'/Λ(s) > 0 para
-    todo s con Re s > ½.  (Por Hadamard: Re Λ'/Λ = Σ_ρ (σ − ½)/|s − ρ|².) -/
+/-- **[C] Lagarias criterion.**  For a primitive character, all the zeros of
+    L(s, χ) in the strip have real part ½ if and only if Re Λ'/Λ(s) > 0 for
+    every s with Re s > ½.  (By Hadamard: Re Λ'/Λ = Σ_ρ (σ − ½)/|s − ρ|².) -/
 def LagariasCriterion (reDlogLambda : ℂ → ℝ) : Prop :=
   ∀ s : ℂ, 1 / 2 < s.re → 0 < reDlogLambda s
 
-/-- **[O] El criterio global, clase por clase.**  La función 8 × 8 en la base de
-    las clases, M(s)_{ab} = (1/8)Σ_χ χ(a) conj χ(b) Λ'_χ/Λ_χ(s), tiene parte
-    hermítica definida positiva en todo Re s > ½.  Equivale al criterio de
-    Lagarias para los 8 caracteres a la vez (la base de caracteres la
-    diagonaliza).  [N] (t ∈ [0, 50]): mínimos de Re Λ'/Λ en σ = 0.55:
+/-- **[O] The global criterion, class by class.**  The 8 × 8 function in the basis of
+    the classes, M(s)_{ab} = (1/8)Σ_χ χ(a) conj χ(b) Λ'_χ/Λ_χ(s), has positive
+    definite Hermitian part on all of Re s > ½.  It is equivalent to the
+    Lagarias criterion for the 8 characters at once (the basis of characters
+    diagonalizes it).  [N] (t ∈ [0, 50]): minima of Re Λ'/Λ at σ = 0.55:
     ζ 0.0023, ψ₅ 0.0098, χ₅ 0.0078, ψ₅³ 0.0102, χ₄ 0.0078, χ₄ψ₅ 0.0244,
-    χ₂₀ 0.0328, χ₄ψ₅³ 0.0255; en σ = 0.75, cinco veces mayores. -/
+    χ₂₀ 0.0328, χ₄ψ₅³ 0.0255; at σ = 0.75, five times larger. -/
 def EightClassGlobalCriterion (reDlog : Fin 2 → Fin 4 → ℂ → ℝ) : Prop :=
   ∀ a b, LagariasCriterion (reDlog a b)
 
-/-- **[C] Criterio de Pólya–Jensen.**  Si Ξ(t) = Σ (−1)^k γ_k t^{2k}/(2k)! es la
-    función Ξ de un carácter real, sus ceros son todos reales si y solo si los
-    polinomios de Jensen Σⱼ C(d, j) δ_{n+j} Xʲ, con δ_k = (−1)^k γ_k k!/(2k)!, son
-    hiperbólicos para todo d y todo n.  Los γ_k son integrales de la theta: lado
-    aditivo, sin primos. -/
+/-- **[C] Pólya–Jensen criterion.**  If Ξ(t) = Σ (−1)^k γ_k t^{2k}/(2k)! is the
+    Ξ function of a real character, its zeros are all real if and only if the
+    Jensen polynomials Σⱼ C(d, j) δ_{n+j} Xʲ, with δ_k = (−1)^k γ_k k!/(2k)!, are
+    hyperbolic for every d and every n.  The γ_k are integrals of the theta: additive
+    side, no primes. -/
 def JensenHyperbolic (_delta : ℕ → ℝ) (hyperbolic : ℕ → ℕ → Prop) : Prop :=
   ∀ d n : ℕ, hyperbolic d n
 
 
 /-! ## §29  Griffin–Ono–Rolen–Zagier for the Ξ of χ₅
 
-  α(n) = γ_n·n!/(2n)!, con γ_n = 4∫₀^∞ θ(e^{2u}) e^{u/2} u^{2n} du y
-  θ(y) = Σ χ₅(m) e^{−πm²y/5}: la sucesión sale sólo de la theta.  El término
-  dominante e^{−(π/5)e^{2u}} tiene el mismo tipo doble-exponencial que el núcleo
-  de ζ (con π/5 en lugar de π y peso e^{u/2}), y el punto de silla está en
+  α(n) = γ_n·n!/(2n)!, with γ_n = 4∫₀^∞ θ(e^{2u}) e^{u/2} u^{2n} du and
+  θ(y) = Σ χ₅(m) e^{−πm²y/5}: the sequence comes only from the theta.  The
+  dominant term e^{−(π/5)e^{2u}} has the same double-exponential type as the kernel
+  of ζ (with π/5 in place of π and weight e^{u/2}), and the saddle point is at
   u·e^{2u} = 5n/π. -/
 
-/-- **[C] Teorema de Griffin–Ono–Rolen–Zagier** (PNAS 2019, Teorema 3): si
-    log(α(n+j)/α(n)) = A(n)j − δ(n)²j² + Σ_{i=3}^{d} gᵢ(n)jⁱ + o(δ(n)^d), con
-    δ(n) → 0 y gᵢ(n) = o(δ(n)ⁱ), entonces los polinomios de Jensen normalizados
-    δ(n)^{−d}/α(n)·J^{d,n}((δ(n)X − 1)/e^{A(n)}) tienden al polinomio de Hermite
-    H_d(X) (e^{−t²+Xt} = Σ H_d t^d/d!), y J^{d,n} es hiperbólico para n grande. -/
+/-- **[C] Griffin–Ono–Rolen–Zagier theorem** (PNAS 2019, Theorem 3): if
+    log(α(n+j)/α(n)) = A(n)j − δ(n)²j² + Σ_{i=3}^{d} gᵢ(n)jⁱ + o(δ(n)^d), with
+    δ(n) → 0 and gᵢ(n) = o(δ(n)ⁱ), then the normalized Jensen polynomials
+    δ(n)^{−d}/α(n)·J^{d,n}((δ(n)X − 1)/e^{A(n)}) tend to the Hermite polynomial
+    H_d(X) (e^{−t²+Xt} = Σ H_d t^d/d!), and J^{d,n} is hyperbolic for large n. -/
 def GORZTheorem (alphaHypothesis : Prop) (hyperbolicForLarge : ℕ → Prop) : Prop :=
   alphaHypothesis → ∀ d : ℕ, hyperbolicForLarge d
 
-/-- **[O, analítico] La hipótesis de GORZ para χ₅.**  Se demuestra por el método
-    del punto de silla sobre la integral de la theta, como en GORZ §4 para ζ.
-    [N] (n ≤ 160, 30 dígitos): δ(n)² = 0.0333, 0.0212, 0.0125, 0.00699, 0.00380,
-    0.00263, 0.00215 en n = 5, 10, 20, 40, 80, 120, 150 (→ 0); g₃/δ³ = 0.189, 0.153,
-    0.115, 0.084, 0.060, 0.049, 0.044 (→ 0).  Polinomios normalizados frente a
-    Hermite: distancia relativa para d = 2 de 0.243 (n = 40) a 0.182 (80) a 0.138
-    (150); para d = 4 de 0.86 a 0.68 a 0.53; todos los J^{d,n} medidos (d ≤ 6)
-    hiperbólicos. -/
+/-- **[O, analytic] The GORZ hypothesis for χ₅.**  It is proved by the saddle-point
+    method on the integral of the theta, as in GORZ §4 for ζ.
+    [N] (n ≤ 160, 30 digits): δ(n)² = 0.0333, 0.0212, 0.0125, 0.00699, 0.00380,
+    0.00263, 0.00215 at n = 5, 10, 20, 40, 80, 120, 150 (→ 0); g₃/δ³ = 0.189, 0.153,
+    0.115, 0.084, 0.060, 0.049, 0.044 (→ 0).  Normalized polynomials against
+    Hermite: relative distance for d = 2 from 0.243 (n = 40) to 0.182 (80) to 0.138
+    (150); for d = 4 from 0.86 to 0.68 to 0.53; all the J^{d,n} measured (d ≤ 6)
+    hyperbolic. -/
 def Chi5GORZHypothesis : Prop := True
 
-/-- **[P*] Composición:** GORZ + la hipótesis para χ₅ ⇒ para cada grado d, los
-    polinomios de Jensen de la Ξ de χ₅ son hiperbólicos a partir de algún n. -/
+/-- **[P*] Composition:** GORZ + the hypothesis for χ₅ ⇒ for each degree d, the
+    Jensen polynomials of the Ξ of χ₅ are hyperbolic from some n on. -/
 theorem chi5_jensen_fixed_degree (hypo : Prop) (large : ℕ → Prop)
     (hG : GORZTheorem hypo large) (hH : hypo) (d : ℕ) : large d :=
   hG hH d
 
 
-/-! ## §30  La ruta de Weil: N1–N5
+/-! ## §30  The Weil route: N1–N5
 
-  W1–W5 de la prueba de Weil, transportados por la cadena.  Aquí: el
-  mecanismo que da la línea (isometría de una forma definida ⇒ sin boosts), las
-  rotaciones de la cadena que fijan las formas temporales (Gauss, Eisenstein),
-  y los enunciados que faltan. -/
+  W1–W5 of Weil's proof, transported by the chain.  Here: the
+  mechanism that gives the line (isometry of a definite form ⇒ no boosts), the
+  rotations of the chain that fix the timelike forms (Gauss, Eisenstein),
+  and the statements that are missing. -/
 
-/-- **[P*] El mecanismo de Weil (álgebra lineal):** si `B` es definida positiva,
-    `T` preserva `B` y `T v = λ v` con `v ≠ 0`, entonces `λ² = 1`.  Una isometría
-    de una forma definida no tiene autovalores de boost. -/
+/-- **[P*] Weil's mechanism (linear algebra):** if `B` is positive definite,
+    `T` preserves `B` and `T v = λ v` with `v ≠ 0`, then `λ² = 1`.  An isometry
+    of a definite form has no boost eigenvalues. -/
 theorem isometry_of_definite_has_no_boost {V : Type*} [AddCommGroup V] [Module ℝ V]
     (B : V → V → ℝ) (hpos : ∀ v, v ≠ 0 → 0 < B v v)
     (hscale : ∀ (c : ℝ) (v : V), B (c • v) (c • v) = c ^ 2 * B v v)
@@ -71197,9 +71197,9 @@ theorem isometry_of_definite_has_no_boost {V : Type*} [AddCommGroup V] [Module �
   · linarith
   · linarith
 
-/-- **[P*] Los factores de un cero fuera de la línea son boosts:** para p > 1 y
-    s ≠ 0, (p^s)² ≠ 1.  Con el lema anterior: no pueden ser autovalores de una
-    isometría de la parte primitiva si ésta es definida. -/
+/-- **[P*] The factors of a zero off the line are boosts:** for p > 1 and
+    s ≠ 0, (p^s)² ≠ 1.  With the previous lemma: they cannot be eigenvalues of an
+    isometry of the primitive part if the latter is definite. -/
 theorem offline_factor_is_not_unimodular (p s : ℝ) (hp : 1 < p) (hs : s ≠ 0) :
     (p ^ s) ^ 2 ≠ 1 := by
   intro h
@@ -71212,24 +71212,24 @@ theorem offline_factor_is_not_unimodular (p s : ℝ) (hp : 1 < p) (hs : s ≠ 0)
   · exact hs h2
   · exact absurd h2 (ne_of_gt (Real.log_pos hp))
 
-/-- La acción de S = (x, y) ↦ (−y, x) sobre las formas binarias (a, b, c). -/
+/-- The action of S = (x, y) ↦ (−y, x) on the binary forms (a, b, c). -/
 def sym_s (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (v.2.2, -v.2.1, v.1)
 
-/-- La acción del elemento de orden 3, (x, y) ↦ (−y, x + y). -/
+/-- The action of the element of order 3, (x, y) ↦ (−y, x + y). -/
 def sym_u (v : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (v.2.2, 2 * v.2.2 - v.2.1, v.1 - v.2.1 + v.2.2)
 
-/-- **[P*] S y U son isometrías de la forma de la cadena** (preservan discQ, de
-    firma (2, 1)), como Fibonacci. -/
+/-- **[P*] S and U are isometries of the form of the chain** (they preserve discQ, of
+    signature (2, 1)), like Fibonacci. -/
 theorem sym_s_preserves_disc (v : ℝ × ℝ × ℝ) : F1v2.discQ (sym_s v) = F1v2.discQ v := by
   unfold sym_s F1v2.discQ; ring
 
 theorem sym_u_preserves_disc (v : ℝ × ℝ × ℝ) : F1v2.discQ (sym_u v) = F1v2.discQ v := by
   unfold sym_u F1v2.discQ; ring
 
-/-- **[P*] Las rotaciones fijan las formas temporales:** S fija la forma de Gauss
-    x² + y² (disc −4) y U fija la de Eisenstein x² + xy + y² (disc −3).  Son los
-    estabilizadores de las direcciones del lado amplio; Fibonacci, en cambio, es
-    un boost (autovalores φ², φ⁻², −1). -/
+/-- **[P*] The rotations fix the timelike forms:** S fixes the Gauss form
+    x² + y² (disc −4) and U fixes the Eisenstein form x² + xy + y² (disc −3).  They are the
+    stabilizers of the directions of the wide side; Fibonacci, by contrast, is
+    a boost (eigenvalues φ², φ⁻², −1). -/
 theorem rotations_fix_timelike_forms :
     sym_s (1, 0, 1) = (1, 0, 1) ∧ sym_u (1, 1, 1) = (1, 1, 1)
       ∧ F1v2.discQ (1, 0, 1) = -4 ∧ F1v2.discQ (1, 1, 1) = -3 := by
@@ -71239,55 +71239,55 @@ theorem rotations_fix_timelike_forms :
   · unfold F1v2.discQ; norm_num
   · unfold F1v2.discQ; norm_num
 
-/-- **[P*] U tiene orden 3** sobre las formas (tres aplicaciones son la identidad). -/
+/-- **[P*] U has order 3** on the forms (three applications give the identity). -/
 theorem sym_u_order_three (v : ℝ × ℝ × ℝ) : sym_u (sym_u (sym_u v)) = v := by
   obtain ⟨a, b, c⟩ := v
   simp only [sym_u]
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp <;> ring
 
-/-- **[N] N1–N2 medidos** (forma de Weil de ℚ(√5) sobre {g_amp, Γ₀, …, Γ_M},
-    Γ_m = traslación por m·log N𝔭, lugares de norma 4, 5, 9, 11):
-    (i) la traslación de Frobenius es una isometría de la parte local (Toeplitz
-    a 10⁻⁷), y el polo escala como e^{±t/2} (la clase amplia de Weil);
-    (ii) la parte local tiene exactamente UN autovalor negativo (−5.8 … −6.9):
-    firma de Lorentz; (iii) proyectada fuera de la dirección amplia es
-    definida positiva (Castelnuovo–Severi en cada órbita), con cocientes de
-    Cauchy–Schwarz 0.01 … 0.42 < 1; (iv) la forma total es positiva. -/
+/-- **[N] N1–N2 measured** (Weil form of ℚ(√5) on {g_amp, Γ₀, …, Γ_M},
+    Γ_m = translation by m·log N𝔭, places of norm 4, 5, 9, 11):
+    (i) the Frobenius translation is an isometry of the local part (Toeplitz
+    to 10⁻⁷), and the pole scales like e^{±t/2} (the wide class of Weil);
+    (ii) the local part has exactly ONE negative eigenvalue (−5.8 … −6.9):
+    Lorentz signature; (iii) projected off the wide direction it is
+    positive definite (Castelnuovo–Severi on each orbit), with
+    Cauchy–Schwarz quotients 0.01 … 0.42 < 1; (iv) the total form is positive. -/
 def weil_orbits_measured : Prop := True
 
-/-- **[O] N3–N4: el entrelazamiento con la cadena.**  Para cada lugar 𝔭, una
-    isometría de la parte local sobre la órbita de Frobenius hacia el espacio de
-    formas binarias con discQ, que manda la dirección amplia a una forma
-    definida (temporal) y la traslación de Frobenius a una isometría de discQ,
-    de modo que la definitud de la parte primitiva se siga de
-    `discQ_signature`.  Con ello, `isometry_of_definite_has_no_boost` y
-    `offline_factor_is_not_unimodular` excluyen los ceros fuera de la línea (N5). -/
+/-- **[O] N3–N4: the interlacing with the chain.**  For each place 𝔭, an
+    isometry from the local part onto the Frobenius orbit into the space of
+    binary forms with discQ, sending the wide direction to a definite
+    (timelike) form and the Frobenius translation to an isometry of discQ,
+    so that the definiteness of the primitive part follows from
+    `discQ_signature`.  With this, `isometry_of_definite_has_no_boost` and
+    `offline_factor_is_not_unimodular` exclude the zeros off the line (N5). -/
 def chain_entanglement : Prop := True
 
 
 /-! ## §31  The interlacing, read in M12 and CW: the trace as a binary form
 
-  M12 clasifica cada coordenada r de un cero por la traza t = r + 1/r de
-  diag(r, 1/r) y su discriminante t² − 4 (`disc_trace`): elíptica (t² < 4, Gauss
-  −4, rotación), parabólica (t = 2, disco 0, la línea: `E_is_the_parabolic_locus`)
-  o hiperbólica (t² > 4, dorada 5, boost).  La aplicación natural a la cadena es
-  ρ ↦ la forma binaria x² − t·xy + y², cuyo discQ es t² − 4: el discriminante de
-  la traza ES la forma de Lorentz de la cadena.  CW aporta las rotaciones del
-  lado temporal: V = diag(i, ω) (`V_unitary`), los generadores de Gauss y
-  Eisenstein, que son S y U de §30. -/
+  M12 classifies each coordinate r of a zero by the trace t = r + 1/r of
+  diag(r, 1/r) and its discriminant t² − 4 (`disc_trace`): elliptic (t² < 4, Gauss
+  −4, rotation), parabolic (t = 2, disc 0, the line: `E_is_the_parabolic_locus`)
+  or hyperbolic (t² > 4, golden 5, boost).  The natural map to the chain is
+  ρ ↦ the binary form x² − t·xy + y², whose discQ is t² − 4: the discriminant of
+  the trace IS the Lorentz form of the chain.  CW supplies the rotations of the
+  timelike side: V = diag(i, ω) (`V_unitary`), the Gauss and Eisenstein
+  generators, which are S and U of §30. -/
 
-/-- La forma binaria de traza t: x² − t·xy + y². -/
+/-- The binary form of trace t: x² − t·xy + y². -/
 def form_of_trace (t : ℝ) : ℝ × ℝ × ℝ := (1, -t, 1)
 
-/-- **[P*] El discriminante de la traza es la forma de Lorentz de la cadena:**
+/-- **[P*] The discriminant of the trace is the Lorentz form of the chain:**
     discQ(x² − t·xy + y²) = t² − 4. -/
 theorem disc_q_form_of_trace (t : ℝ) : F1v2.discQ (form_of_trace t) = t ^ 2 - 4 := by
   unfold form_of_trace F1v2.discQ; ring
 
-/-- **[P*] La coordenada de un cero va al cono de luz exactamente en la línea:**
-    con t = r + 1/r, discQ = (r − 1/r)² ≥ 0, y vale 0 si y sólo si r = 1.  Los
-    ceros nunca son temporales; en la línea son nulos (parabólicos), fuera de
-    ella espaciales (boosts). -/
+/-- **[P*] The coordinate of a zero goes to the light cone exactly on the line:**
+    with t = r + 1/r, discQ = (r − 1/r)² ≥ 0, and it equals 0 if and only if r = 1.  The
+    zeros are never timelike; on the line they are null (parabolic), off
+    it they are spacelike (boosts). -/
 theorem zero_form_is_null_iff (r : ℝ) (hr : 0 < r) :
     F1v2.discQ (form_of_trace (r + 1 / r)) = (r - 1 / r) ^ 2
       ∧ (F1v2.discQ (form_of_trace (r + 1 / r)) = 0 ↔ r = 1) := by
@@ -71305,97 +71305,97 @@ theorem zero_form_is_null_iff (r : ℝ) (hr : 0 < r) :
     nlinarith [sq_nonneg (r - 1), sq_nonneg (r + 1)]
   · intro h1; subst h1; norm_num
 
-/-- **[P*] Los tres tipos, con las tres formas del paper:** traza 0 (Gauss,
-    elíptica, −4), traza 2 (la línea, parabólica, 0), traza 3 = φ² + φ⁻²
-    (dorada, hiperbólica, 5). -/
+/-- **[P*] The three types, with the three forms of the paper:** trace 0 (Gauss,
+    elliptic, −4), trace 2 (the line, parabolic, 0), trace 3 = φ² + φ⁻²
+    (golden, hyperbolic, 5). -/
 theorem three_types_of_trace :
     F1v2.discQ (form_of_trace 0) = -4 ∧ F1v2.discQ (form_of_trace 2) = 0
       ∧ F1v2.discQ (form_of_trace 3) = 5 := by
   refine ⟨?_, ?_, ?_⟩ <;> rw [disc_q_form_of_trace] <;> norm_num
 
-/-- **[O] N3 en su forma entera (el cierre por integralidad).**  Una red entera
-    de formas binarias, preservada por el Frobenius de la cadena (symF, S, U ∈
-    SL₂(ℤ)), en la que caigan las formas de los ceros: si la forma de cada cero
-    es entera, su traza es entera (`A_iff_SL2_eigenvalue`), y con la cota de
-    confinamiento del corpus (t < 2.0002, `SL2_plus_bound_closes`) queda t = 2:
-    el cero es nulo, está en la línea.  En Weil, esta integralidad la da la red
-    H¹(C, ℤ) sobre la que Frobenius actúa; aquí es la red que falta construir, y
-    la cota la da el lado de Castelnuovo–Severi (N1–N2). -/
+/-- **[O] N3 in its integral form (closure by integrality).**  An integral lattice
+    of binary forms, preserved by the Frobenius of the chain (symF, S, U ∈
+    SL₂(ℤ)), in which the forms of the zeros fall: if the form of each zero
+    is integral, its trace is an integer (`A_iff_SL2_eigenvalue`), and with the confinement
+    bound of the corpus (t < 2.0002, `SL2_plus_bound_closes`) we get t = 2:
+    the zero is null, it lies on the line.  In Weil, this integrality is given by the lattice
+    H¹(C, ℤ) on which Frobenius acts; here it is the lattice that remains to be constructed, and
+    the bound is given by the Castelnuovo–Severi side (N1–N2). -/
 def integral_lattice_of_zeros : Prop := True
 
 
 /-! ## §32  The lattice, built; and what integrality really asks for
 
-  La red entera de formas binarias existe y la preserva el Frobenius de la
-  cadena (symF, S, U).  Lo que NO se deduce de lo que hay es que las formas de
-  los ceros caigan en ella.  Lo que sí se reduce, al estilo de Weil, es la
-  pieza que lo daría: la cota de Castelnuovo–Severi sobre UNA órbita de
-  Frobenius de UNA función de prueba. -/
+  The integral lattice of binary forms exists and is preserved by the Frobenius of the
+  chain (symF, S, U).  What does NOT follow from what we have is that the forms of
+  the zeros fall in it.  What does reduce, in the style of Weil, is the
+  piece that would give it: the Castelnuovo–Severi bound on ONE Frobenius
+  orbit of ONE test function. -/
 
-/-- Una forma binaria es entera si sus tres coeficientes lo son. -/
+/-- A binary form is integral if its three coefficients are. -/
 def is_integral_form (v : ℝ × ℝ × ℝ) : Prop :=
   ∃ a b c : ℤ, v = ((a : ℝ), (b : ℝ), (c : ℝ))
 
-/-- **[P*] La red entera es estable por el Frobenius de la cadena:** symF, S y U
-    mandan formas enteras en formas enteras. -/
+/-- **[P*] The integral lattice is stable under the Frobenius of the chain:** symF, S and U
+    send integral forms to integral forms. -/
 theorem integral_forms_stable (v : ℝ × ℝ × ℝ) (hv : is_integral_form v) :
     is_integral_form (F1v2.symF v) ∧ is_integral_form (sym_s v) ∧ is_integral_form (sym_u v) := by
   obtain ⟨a, b, c, rfl⟩ := hv
   refine ⟨⟨c, b + 2 * c, a + b + c, ?_⟩, ⟨c, -b, a, ?_⟩, ⟨c, 2 * c - b, a - b + c, ?_⟩⟩ <;>
     simp [F1v2.symF, sym_s, sym_u]
 
-/-- **[P*] Una sucesión de Toeplitz semidefinida está acotada por su diagonal:**
-    si c₀ ± cₖ ≥ 0 (los menores 2 × 2 con los vectores (1, ±1)), entonces |cₖ| ≤ c₀.
-    Es la forma de Castelnuovo–Severi sobre una órbita. -/
+/-- **[P*] A positive semidefinite Toeplitz sequence is bounded by its diagonal:**
+    if c₀ ± cₖ ≥ 0 (the 2 × 2 minors with the vectors (1, ±1)), then |cₖ| ≤ c₀.
+    This is the Castelnuovo–Severi form on an orbit. -/
 theorem toeplitz_bound (c0 ck : ℝ) (hplus : 0 ≤ c0 + ck) (hminus : 0 ≤ c0 - ck) :
     |ck| ≤ c0 := by
   rw [abs_le]; constructor <;> linarith
 
-/-- **[P*] Lo que un cero fuera de la línea haría a la órbita:** su contribución
-    crece como (p^s)^k con p^s > 1, sin cota.  Una órbita acotada lo excluye. -/
+/-- **[P*] What a zero off the line would do to the orbit:** its contribution
+    grows like (p^s)^k with p^s > 1, without bound.  A bounded orbit excludes it. -/
 theorem offline_orbit_unbounded (p s : ℝ) (hp : 1 < p) (hs : 0 < s) :
     Filter.Tendsto (fun k : ℕ => (p ^ s) ^ k) Filter.atTop Filter.atTop := by
   apply tendsto_pow_atTop_atTop_of_one_lt
   exact Real.one_lt_rpow hp hs
 
-/-- **[O] Castelnuovo–Severi sobre una órbita (la pieza mínima).**  Para un lugar
-    𝔭 y una función de prueba g, la sucesión t_k = W(g, τ_{k log N𝔭} g) de la forma
-    de Weil total cumple |t_k| ≤ t₀ para todo k.  [C] Por la fórmula explícita,
-    t_k = Σ_ρ |ĝ(γ)|² e^{iγ k log N𝔭} (+ términos que crecen como en
-    `offline_orbit_unbounded` por cada cero fuera de la línea con ĝ(γ) ≠ 0).
-    [N] (primos < e^{14.2}): norma 4, k ≤ 9: |t_k|/t₀ ≤ 0.66, Toeplitz definida
-    (mínimo 1.5·10⁻³); norma 9, k ≤ 6: ≤ 0.46, mínimo 2.3·10⁻². -/
+/-- **[O] Castelnuovo–Severi on an orbit (the minimal piece).**  For a place
+    𝔭 and a test function g, the sequence t_k = W(g, τ_{k log N𝔭} g) of the total
+    Weil form satisfies |t_k| ≤ t₀ for all k.  [C] By the explicit formula,
+    t_k = Σ_ρ |ĝ(γ)|² e^{iγ k log N𝔭} (+ terms growing as in
+    `offline_orbit_unbounded` for each zero off the line with ĝ(γ) ≠ 0).
+    [N] (primes < e^{14.2}): norm 4, k ≤ 9: |t_k|/t₀ ≤ 0.66, Toeplitz definite
+    (minimum 1.5·10⁻³); norm 9, k ≤ 6: ≤ 0.46, minimum 2.3·10⁻². -/
 def OrbitCastelnuovoSeveri (t : ℕ → ℝ) : Prop := ∀ k, |t k| ≤ t 0
 
 
 /-! ## §33  The corpus's bounded orbit and the Weil orbit
 
-  El corpus ya tiene la segunda mitad del argumento de Weil: una órbita de
-  potencias acotada para todo p fuerza la unidad (`confinement_forces_one`, que se
-  usa tal cual, sin reexportarlo,
-  `confinement_kills_r_gt_one`), y la cota vale para TODO cero con |γ| ≥ 2
-  (`disc_bound_holds_for_chi5_zeros`).  En la órbita de Weil, un cero fuera de
-  la línea aporta a la traslación k el factor R^k con R = N𝔭^{|β − ½|} ≠ 1. -/
+  The corpus already has the second half of the Weil argument: a bounded orbit of
+  powers for every p forces unity (`confinement_forces_one`, which is
+  used as is, without re-exporting it,
+  `confinement_kills_r_gt_one`), and the bound holds for EVERY zero with |γ| ≥ 2
+  (`disc_bound_holds_for_chi5_zeros`).  In the Weil orbit, a zero off
+  the line contributes to the translation k the factor R^k with R = N𝔭^{|β − ½|} ≠ 1. -/
 
-/-- **[P*] El factor de un cero fuera de la línea no es 1:** R = N^s con N > 1 y
+/-- **[P*] The factor of a zero off the line is not 1:** R = N^s with N > 1 and
     s ≠ 0. -/
 theorem offline_orbit_factor_ne_one (N s : ℝ) (hN : 1 < N) (hs : s ≠ 0) :
     N ^ s ≠ 1 := by
   intro h
   exact offline_factor_is_not_unimodular N s hN hs (by rw [h]; norm_num)
 
-/-- **[C] Separación de sumas exponenciales.**  Si Σⱼ cⱼ λⱼ^k está acotada para
-    todo k, con cⱼ > 0, entonces cada |λⱼ| ≤ 1 (para una suma finita, y en el
-    límite con pesos |ĝ(γ)|² sumables).  Transfiere |t_k| ≤ t₀ (la órbita de Weil)
-    al confinamiento de cada factor R^k. -/
+/-- **[C] Separation of exponential sums.**  If Σⱼ cⱼ λⱼ^k is bounded for
+    all k, with cⱼ > 0, then each |λⱼ| ≤ 1 (for a finite sum, and in the
+    limit with summable weights |ĝ(γ)|²).  It transfers |t_k| ≤ t₀ (the Weil orbit)
+    to the confinement of each factor R^k. -/
 def exponential_sum_separation : Prop := True
 
 
 /-! ## §34  The separation: from the bounded sum to each factor -/
 
-/-- **[P*] Separación para factores reales positivos:** si Σⱼ cⱼ λⱼ^k ≤ M para todo
-    k, con cⱼ > 0 y λⱼ > 0, entonces cada λⱼ ≤ 1.  (Cada término es a lo más la
-    suma; si λⱼ > 1 sus potencias escapan de toda cota.) -/
+/-- **[P*] Separation for positive real factors:** if Σⱼ cⱼ λⱼ^k ≤ M for all
+    k, with cⱼ > 0 and λⱼ > 0, then each λⱼ ≤ 1.  (Each term is at most the
+    sum; if λⱼ > 1 its powers escape every bound.) -/
 theorem bounded_positive_sum_forces_le_one {ι : Type*} (s : Finset ι) (c lam : ι → ℝ)
     (hc : ∀ j ∈ s, 0 < c j) (hl : ∀ j ∈ s, 0 < lam j) (M : ℝ)
     (hM : ∀ k : ℕ, ∑ j ∈ s, c j * lam j ^ k ≤ M) : ∀ j ∈ s, lam j ≤ 1 := by
@@ -71410,9 +71410,9 @@ theorem bounded_positive_sum_forces_le_one {ι : Type*} (s : Finset ι) (c lam :
   have := hM k
   nlinarith
 
-/-- **[P*] Con la inversa (la simetría ρ ↦ 1 − ρ̄ da el factor R⁻¹):** si además
-    Σⱼ cⱼ λⱼ^{−k} ≤ M, cada λⱼ = 1.  Es la forma de `confinement_forces_one`
-    para sumas. -/
+/-- **[P*] With the inverse (the symmetry ρ ↦ 1 − ρ̄ gives the factor R⁻¹):** if in addition
+    Σⱼ cⱼ λⱼ^{−k} ≤ M, each λⱼ = 1.  This is the form of `confinement_forces_one`
+    for sums. -/
 theorem bounded_both_ways_forces_one {ι : Type*} (s : Finset ι) (c lam : ι → ℝ)
     (hc : ∀ j ∈ s, 0 < c j) (hl : ∀ j ∈ s, 0 < lam j) (M : ℝ)
     (hM : ∀ k : ℕ, ∑ j ∈ s, c j * lam j ^ k ≤ M)
@@ -71428,19 +71428,19 @@ theorem bounded_both_ways_forces_one {ι : Type*} (s : Finset ι) (c lam : ι �
     linarith
   linarith
 
-/-- **[C] El caso con fases.**  Si los factores tienen fase, λⱼ = Rⱼ e^{iθⱼ}, la
-    separación usa la aproximación simultánea de Dirichlet: hay infinitos k con
-    todas las fases kθⱼ cerca de 0 mód 2π, y en ellos la suma se comporta como
-    la de factores reales.  (Con dos primos, `kronecker_two_primes` da la
-    densidad; para varios, Dirichlet.) -/
+/-- **[C] The case with phases.**  If the factors have a phase, λⱼ = Rⱼ e^{iθⱼ}, the
+    separation uses Dirichlet simultaneous approximation: there are infinitely many k with
+    all the phases kθⱼ close to 0 mod 2π, and on them the sum behaves like
+    that of real factors.  (With two primes, `kronecker_two_primes` gives the
+    density; for several, Dirichlet.) -/
 def phased_separation : Prop := True
 
 
 /-! ## §35  The assembly of the Weil route, and its open face (W4) -/
 
-/-- **[P*] Ensamblaje:** si la órbita de Weil está acotada en las dos direcciones
-    (factores N^{δⱼ} y N^{−δⱼ}, pesos cⱼ > 0), entonces todo desplazamiento δⱼ es
-    0: ningún cero fuera de la línea. -/
+/-- **[P*] Assembly:** if the Weil orbit is bounded in both directions
+    (factors N^{δⱼ} and N^{−δⱼ}, weights cⱼ > 0), then every shift δⱼ is
+    0: no zero off the line. -/
 theorem weil_route_assembly {ι : Type*} (s : Finset ι) (c δ : ι → ℝ) (N : ℝ) (hN : 1 < N)
     (hc : ∀ j ∈ s, 0 < c j) (M : ℝ)
     (hM : ∀ k : ℕ, ∑ j ∈ s, c j * (N ^ δ j) ^ k ≤ M)
@@ -71451,88 +71451,88 @@ theorem weil_route_assembly {ι : Type*} (s : Finset ι) (c δ : ι → ℝ) (N 
   by_contra hne
   exact offline_orbit_factor_ne_one N (δ j) hN hne (h1 j hj)
 
-/-- **[O] La cara de Weil de la conjetura de cierre: la cota de la órbita.**  (La conjetura
-    misma es `F1PaperClosure.ExactClosure`.)  Para un
-    lugar 𝔭, la órbita t_k = W(g, τ_{k log N𝔭} g) crece a lo más como e^{εk} para
-    todo ε > 0.  Por la fórmula explícita es la **sexta forma** del corpus
-    (`sixth_form`: ψ_K(u) = u + O(u^{1/2+ε})) leída a la escala u = N𝔭^k.  Con ella,
-    `weil_route_assembly` (tras `phased_separation`) da la línea.
-    [N] |t_k|/t₀ ≤ 0.66 (norma 4, k ≤ 9) y ≤ 0.46 (norma 9, k ≤ 6). -/
+/-- **[O] The Weil face of the closure conjecture: the orbit bound.**  (The conjecture
+    itself is `F1PaperClosure.ExactClosure`.)  For a
+    place 𝔭, the orbit t_k = W(g, τ_{k log N𝔭} g) grows at most like e^{εk} for
+    every ε > 0.  By the explicit formula it is the **sixth form** of the corpus
+    (`sixth_form`: ψ_K(u) = u + O(u^{1/2+ε})) read at the scale u = N𝔭^k.  With it,
+    `weil_route_assembly` (after `phased_separation`) gives the line.
+    [N] |t_k|/t₀ ≤ 0.66 (norm 4, k ≤ 9) and ≤ 0.46 (norm 9, k ≤ 6). -/
 def orbit_growth_bound : Prop := True
 
 
 /-! ## §36  The eight classes in the Weil route: periodic orbit and W4 by blocks -/
 
-/-- **[P*] En la red de las 8 clases, el Frobenius tiene orden que divide a 4:**
-    a⁴ ≡ 1 (mód 20) para toda clase a de (ℤ/20)^×.  La órbita es periódica: sus
-    autovalores son raíces de la unidad (rotaciones, sin boosts). -/
+/-- **[P*] In the lattice of the 8 classes, the Frobenius has order dividing 4:**
+    a⁴ ≡ 1 (mod 20) for every class a of (ℤ/20)^×.  The orbit is periodic: its
+    eigenvalues are roots of unity (rotations, no boosts). -/
 theorem frobenius_on_classes_has_order_dividing_four :
     ∀ a ∈ ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ), a ^ 4 % 20 = 1 := by
   decide
 
-/-- **[P*] Los órdenes que aparecen:** 3 tiene orden 4 (3² ≡ 9), 11 orden 2, 1 orden 1. -/
+/-- **[P*] The orders that appear:** 3 has order 4 (3² ≡ 9), 11 has order 2, 1 has order 1. -/
 theorem frobenius_class_orders :
     (3 ^ 2 % 20 = 9 ∧ 3 ^ 4 % 20 = 1) ∧ (11 ^ 2 % 20 = 1) ∧ (1 % 20 = 1) := by
   decide
 
-/-- **[P*] La acción de Frobenius sobre las clases, iterada 4 veces, es la
-    identidad** (en cada clase b, multiplicar 4 veces por a devuelve b). -/
+/-- **[P*] The Frobenius action on the classes, iterated 4 times, is the
+    identity** (on each class b, multiplying 4 times by a returns b). -/
 theorem frobenius_orbit_is_periodic :
     ∀ a ∈ ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ),
       ∀ b ∈ ({1, 3, 7, 9, 11, 13, 17, 19} : Finset ℕ), (a ^ 4 * b) % 20 = b := by
   decide
 
-/-- **[O] W4 por bloques de carácter.**  Para cada uno de los 8 caracteres χ de
-    (ℤ/20)^× y la órbita de Frobenius de un primo p, la sucesión
-    t_k^χ = W_χ(g, τ_{k log p} g) cumple |t_k^χ| ≤ t_0^χ para todo k (la parte
-    primitiva de cada bloque es definida; el bloque trivial lleva el polo).
-    Con la ortogonalidad de las 8 clases, eso es W4 clase por clase.
-    [N] (p = 3, clase de orden 4, k ≤ 10, primos < e^{12.2}): máx |t_k^χ|/t_0^χ =
+/-- **[O] W4 by character blocks.**  For each of the 8 characters χ of
+    (ℤ/20)^× and the Frobenius orbit of a prime p, the sequence
+    t_k^χ = W_χ(g, τ_{k log p} g) satisfies |t_k^χ| ≤ t_0^χ for all k (the primitive part
+    of each block is definite; the trivial block carries the pole).
+    With the orthogonality of the 8 classes, this is W4 class by class.
+    [N] (p = 3, class of order 4, k ≤ 10, primes < e^{12.2}): max |t_k^χ|/t_0^χ =
     0.863 (ζ), 0.684 (ψ₅, ψ₅³), 0.803 (χ₅), 0.716 (χ₄), 0.464 (χ₄ψ₅, χ₄ψ₅³),
-    0.469 (χ₂₀); las 8 matrices de Toeplitz, definidas positivas
-    (mínimos 2·10⁻⁵ … 6·10⁻³). -/
+    0.469 (χ₂₀); the 8 Toeplitz matrices, positive definite
+    (minima 2·10⁻⁵ … 6·10⁻³). -/
 def w4_by_classes : Prop := True
 
 
 /-! ## §37  THE CLOSURE: the line from W4 by classes
 
-  El teorema final.  Una sola hipótesis abierta —la de cierre, en el sentido de
-  Weil: Castelnuovo–Severi sobre la órbita de Frobenius, bloque de χ₅ de las
-  ocho clases— y una entrada clásica con nombre —la fórmula explícita en la
-  órbita más la separación con fases—.  Nada más. -/
+  The final theorem.  A single open hypothesis —the closure one, in the sense of
+  Weil: Castelnuovo–Severi on the Frobenius orbit, χ₅ block of the
+  eight classes— and one named classical entry —the explicit formula on the
+  orbit plus the separation with phases—.  Nothing else. -/
 
-/-- La órbita de Frobenius de un primo p > 1, para la familia de funciones de
-    prueba (triángulos de ancho a): t a k = W_{χ₅}(g_a, τ_{k log p} g_a). -/
+/-- The Frobenius orbit of a prime p > 1, for the family of test
+    functions (triangles of width a): t a k = W_{χ₅}(g_a, τ_{k log p} g_a). -/
 structure orbit_data where
   p : ℝ
   hp : 1 < p
   t : ℝ → ℕ → ℝ
 
-/-- **[O] W4 en el bloque de χ₅: la cara de Weil de la conjetura de cierre**
-    (`F1PaperClosure.ExactClosure`; ver `the_line_from_isometric_modes`, Closure §7).  Para toda función de
-    la familia y todo k, |t_k| ≤ t₀: Castelnuovo–Severi sobre la órbita de
-    Frobenius.  (`w4_by_classes` la afirma para los ocho bloques; aquí se usa el
-    de χ₅.)  [N]: máx |t_k|/t₀ = 0.803 para χ₅ (p = 3, k ≤ 10). -/
+/-- **[O] W4 in the χ₅ block: the Weil face of the closure conjecture**
+    (`F1PaperClosure.ExactClosure`; see `the_line_from_isometric_modes`, Closure §7).  For every function of
+    the family and every k, |t_k| ≤ t₀: Castelnuovo–Severi on the Frobenius
+    orbit.  (`w4_by_classes` states it for the eight blocks; here the one
+    for χ₅ is used.)  [N]: max |t_k|/t₀ = 0.803 for χ₅ (p = 3, k ≤ 10). -/
 def W4Chi5 (O : orbit_data) (family : Set ℝ) : Prop :=
   ∀ a ∈ family, ∀ k : ℕ, |O.t a k| ≤ O.t a 0
 
-/-- **[C, con dos precisiones] La órbita detecta los ceros fuera de la línea.**  Fórmula
-    explícita en la órbita (t_k = Σ_ρ ĝ(γ_ρ)²·λ_ρ^k, con γ_ρ = (ρ − ½)/i la ordenada compleja,
-    |λ_ρ| = p^{±|β−½|}; en la recta ĝ(γ)² = |ĝ(γ)|², fuera de ella el coeficiente es ĝ(γ_c)²,
-    no |ĝ(γ)|²) más la separación con fases (Dirichlet, `phased_separation`): si un cero tiene
-    Re ρ ≠ ½, hay una función de la familia que no se anula en su ordenada (compleja:
-    `F1PaperSixtyWeil.triangle_transform_ne_zero`) y su contribución domina la órbita en
-    infinitos k.  Precisiones (`F1PaperSixtyWeil`, §6): la etiqueta [C] presupone que el
-    módulo máximo |Re ρ − ½| se alcanza y que el residuo de ese módulo no se cancela entre
-    ceros con el mismo λ = p^{ρ−½} (misma parte real y ordenadas congruentes módulo 2π/log p); por eso la versión de una anchura pide a₀ fuera de un conjunto
-    numerable (`the_line_from_W4_one_width`, `the_line_from_W4_dominant`). -/
+/-- **[C, with two precisions] The orbit detects the zeros off the line.**  Explicit formula
+    on the orbit (t_k = Σ_ρ ĝ(γ_ρ)²·λ_ρ^k, with γ_ρ = (ρ − ½)/i the complex ordinate,
+    |λ_ρ| = p^{±|β−½|}; on the line ĝ(γ)² = |ĝ(γ)|², off it the coefficient is ĝ(γ_c)²,
+    not |ĝ(γ)|²) plus the separation with phases (Dirichlet, `phased_separation`): if a zero has
+    Re ρ ≠ ½, there is a function of the family that does not vanish at its ordinate (complex:
+    `F1PaperSixtyWeil.triangle_transform_ne_zero`) and its contribution dominates the orbit for
+    infinitely many k.  Precisions (`F1PaperSixtyWeil`, §6): the [C] label presupposes that the
+    maximal modulus |Re ρ − ½| is attained and that the residue of that modulus does not cancel among
+    zeros with the same λ = p^{ρ−½} (same real part and ordinates congruent modulo 2π/log p); hence the one-width version requires a₀ outside a
+    countable set (`the_line_from_W4_one_width`, `the_line_from_W4_dominant`). -/
 def OrbitDetectsOffLine (O : orbit_data) (family : Set ℝ) : Prop :=
   ∀ z : Chi5Zero, z.ρ.re ≠ 1 / 2 → ∃ a ∈ family, ∃ c C : ℝ, 0 < c ∧
     ∀ K : ℕ, ∃ k, K ≤ k ∧ c * (O.p ^ |z.ρ.re - 1 / 2|) ^ k ≤ |O.t a k| + C
 
-/-- **[P*] EL TEOREMA DE CIERRE, CARA DE WEIL.**  Con W4 (bloque de χ₅) y
-    la entrada clásica de la fórmula explícita, todo cero de L(s, χ₅) en la
-    franja tiene parte real ½. -/
+/-- **[P*] THE CLOSURE THEOREM, WEIL FACE.**  With W4 (χ₅ block) and
+    the classical entry of the explicit formula, every zero of L(s, χ₅) in the
+    strip has real part ½. -/
 theorem the_line_from_W4 (O : orbit_data) (family : Set ℝ)
     (hW4 : W4Chi5 O family) (hdet : OrbitDetectsOffLine O family) :
     ∀ z : Chi5Zero, z.ρ.re = 1 / 2 := by
@@ -71553,13 +71553,13 @@ theorem the_line_from_W4 (O : orbit_data) (family : Set ℝ)
 
 /-! ## §38  Towards the classical entry: the separation with phases, without Dirichlet
 
-  En lugar de la aproximación simultánea de Dirichlet, basta la ortogonalidad de
-  Cesàro: para factores unimodulares distintos, el promedio de los términos
-  cruzados tiende a 0, así que el promedio de |Σ aⱼ zⱼ^k|² tiende a Σ |aⱼ|² > 0.
-  La pieza que lo hace funcionar es la cota de la suma geométrica. -/
+  Instead of Dirichlet's simultaneous approximation, Cesàro orthogonality
+  suffices: for distinct unimodular factors, the average of the cross terms
+  tends to 0, so the average of |Σ aⱼ zⱼ^k|² tends to Σ |aⱼ|² > 0.
+  The piece that makes it work is the bound on the geometric sum. -/
 
-/-- **[P*] Suma geométrica unimodular acotada:** si |w| = 1 y w ≠ 1, entonces
-    |Σ_{k<K} w^k| ≤ 2/|w − 1| para todo K. -/
+/-- **[P*] Bounded unimodular geometric sum:** if |w| = 1 and w ≠ 1, then
+    |Σ_{k<K} w^k| ≤ 2/|w − 1| for all K. -/
 theorem geom_sum_unimodular_bound (w : ℂ) (hw : ‖w‖ = 1) (hne : w ≠ 1) (K : ℕ) :
     ‖∑ k ∈ Finset.range K, w ^ k‖ ≤ 2 / ‖w - 1‖ := by
   rw [geom_sum_eq hne, norm_div]
@@ -71568,7 +71568,7 @@ theorem geom_sum_unimodular_bound (w : ℂ) (hw : ‖w‖ = 1) (hne : w ≠ 1) (
   calc ‖w ^ K - 1‖ ≤ ‖w ^ K‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
     _ = 2 := by rw [norm_pow, hw, one_pow, norm_one]; norm_num
 
-/-- **[P*] Ortogonalidad de Cesàro:** el promedio de w^k tiende a 0 como 1/K:
+/-- **[P*] Cesàro orthogonality:** the average of w^k tends to 0 like 1/K:
     |(1/K) Σ_{k<K} w^k| ≤ 2/(K |w − 1|). -/
 theorem cesaro_cross_term (w : ℂ) (hw : ‖w‖ = 1) (hne : w ≠ 1) (K : ℕ) (hK : 0 < K) :
     ‖(1 / (K : ℂ)) * ∑ k ∈ Finset.range K, w ^ k‖ ≤ 2 / ((K : ℝ) * ‖w - 1‖) := by
@@ -71586,62 +71586,62 @@ theorem cesaro_cross_term (w : ℂ) (hw : ‖w‖ = 1) (hne : w ≠ 1) (K : ℕ)
 
 /-! ## §39  W4 as a pointwise inequality on the circle of a prime
 
-  Por invariancia bajo traslación, la órbita de Frobenius es una sucesión de
-  Toeplitz; W4 (semidefinida para toda longitud) equivale a que su densidad
-  sobre el círculo del primo p sea ≥ 0.  Por la fórmula explícita esa densidad
-  es la parte estructural (Γ, conductor, polo) menos la **densidad de los primos
-  envueltos en el círculo**: cada potencia de primo n se coloca en el ángulo
-  2π·(log n / log p) mod 2π, con peso χ(n)Λ(n)/√n.  El promedio de esa densidad
-  es 0 para χ no trivial (ortogonalidad de las 8 clases), y su equidistribución
-  viene de la independencia de los log p (`log_primes_independent`). -/
+  By translation invariance, the Frobenius orbit is a Toeplitz sequence;
+  W4 (semidefinite for every length) is equivalent to its density
+  on the circle of the prime p being ≥ 0.  By the explicit formula that density
+  is the structural part (Γ, conductor, pole) minus the **density of the primes
+  wrapped around the circle**: each prime power n is placed at the angle
+  2π·(log n / log p) mod 2π, with weight χ(n)Λ(n)/√n.  The average of that density
+  is 0 for nontrivial χ (orthogonality of the 8 classes), and its equidistribution
+  comes from the independence of the log p (`log_primes_independent`). -/
 
-/-- **[O] W4 en el círculo: la desigualdad puntual.**  Para cada carácter no
-    trivial χ de las 8 clases y cada primo p, la densidad de los primos
-    envueltos no supera a la densidad estructural en ningún punto del círculo.
-    [N] (p = 3, media de Fejér con k ≤ 10): mínimo de (estructural − primos) =
+/-- **[O] W4 on the circle: the pointwise inequality.**  For each nontrivial
+    character χ of the 8 classes and each prime p, the density of the wrapped
+    primes does not exceed the structural density at any point of the circle.
+    [N] (p = 3, Fejér mean with k ≤ 10): minimum of (structural − primes) =
     0.0067 (ψ₅, ψ₅³), 0.0057 (χ₅), 0.0060 (χ₄), 0.028 (χ₄ψ₅, χ₄ψ₅³), 0.041 (χ₂₀). -/
 def w4_on_the_circle : Prop := True
 
 
 /-! ## §40  The Weil orbit of χ₅, defined explicitly (closes a formal gap)
 
-  En §37 la órbita `orbit_data.t` es un parámetro libre: con t ≡ 0, W4 se cumple
-  trivialmente y la hipótesis `OrbitDetectsOffLine` sola equivaldría a la línea.
-  Para que el cierre no pueda "colar" la conclusión en la entrada clásica, la
-  órbita se DEFINE aquí con los dos lados explícitos de la forma de Weil de
-  L(s, χ₅): el arquimediano en la variable u (Gauss para ψ) y el de los primos.
-  La entrada clásica pasa a ser, literalmente, la fórmula explícita para esta t. -/
+  In §37 the orbit `orbit_data.t` is a free parameter: with t ≡ 0, W4 holds
+  trivially and the hypothesis `OrbitDetectsOffLine` alone would be equivalent to the line.
+  So that the closure cannot "smuggle" the conclusion into the classical entry, the
+  orbit is DEFINED here with the two explicit sides of the Weil form of
+  L(s, χ₅): the archimedean one in the variable u (Gauss for ψ) and the one from the primes.
+  The classical entry becomes, literally, the explicit formula for this t. -/
 
-/-- El triángulo de ancho a. -/
+/-- The triangle of width a. -/
 def triangle (a x : ℝ) : ℝ := max 0 (1 - |x| / a)
 
-/-- Correlación de g_a con su trasladada por s: h(u) = ∫ g_a(x + u)·g_a(x − s) dx. -/
+/-- Correlation of g_a with its translate by s: h(u) = ∫ g_a(x + u)·g_a(x − s) dx. -/
 def crossCorr (a s u : ℝ) : ℝ := ∫ x, triangle a (x + u) * triangle a (x - s)
 
-/-- Lado arquimediano de L(s, χ₅) (carácter par, conductor 5), en la variable u:
+/-- Archimedean side of L(s, χ₅) (even character, conductor 5), in the variable u:
     h(0)·(log(5/π) − γ) + 2∫₀^∞ (e^{−2u}h(0) − e^{−u/2}·(h(u)+h(−u))/2)/(1 − e^{−2u}) du. -/
 def arch_chi5 (h : ℝ → ℝ) : ℝ :=
   h 0 * (Real.log (5 / Real.pi) - Real.eulerMascheroniConstant)
     + 2 * ∫ u in Set.Ioi (0 : ℝ),
         (Real.exp (-2 * u) * h 0 - Real.exp (-u / 2) * ((h u + h (-u)) / 2)) / (1 - Real.exp (-2 * u))
 
-/-- Lado de los primos de L(s, χ₅): Σₙ Λ(n)χ₅(n)/√n·(h(log n) + h(−log n)).  (Con h de
-    soporte compacto la suma es finita.) -/
+/-- Prime side of L(s, χ₅): Σₙ Λ(n)χ₅(n)/√n·(h(log n) + h(−log n)).  (With h of
+    compact support the sum is finite.) -/
 def primes_chi5 (h : ℝ → ℝ) : ℝ :=
   ∑' n : ℕ, (ArithmeticFunction.vonMangoldt n * (F1CW.chi5 n : ℝ) / Real.sqrt n)
     * (h (Real.log n) + h (-Real.log n))
 
-/-- La forma de Weil de L(s, χ₅) en h: arquimediano − primos. -/
+/-- The Weil form of L(s, χ₅) in h: archimedean − primes. -/
 def weil_chi5 (h : ℝ → ℝ) : ℝ := arch_chi5 h - primes_chi5 h
 
-/-- **La órbita de Frobenius de χ₅, explícita:** t(a, k) = W_{χ₅}(g_a, τ_{k log p} g_a). -/
+/-- **The Frobenius orbit of χ₅, explicit:** t(a, k) = W_{χ₅}(g_a, τ_{k log p} g_a). -/
 def chi5WeilOrbit (p : ℝ) (hp : 1 < p) : orbit_data :=
   ⟨p, hp, fun a k => weil_chi5 (crossCorr a (k * Real.log p))⟩
 
-/-- **[P*] EL TEOREMA DE CIERRE, con la órbita explícita.**  Para un primo p (basta
-    uno) y la familia de todos los anchos a > 0: si la órbita explícita cumple W4
-    y la fórmula explícita (clásica) vale para ella, todo cero de L(s, χ₅) en la
-    franja tiene parte real ½. -/
+/-- **[P*] THE CLOSURE THEOREM, with the explicit orbit.**  For a prime p (one
+    suffices) and the family of all widths a > 0: if the explicit orbit satisfies W4
+    and the (classical) explicit formula holds for it, every zero of L(s, χ₅) in the
+    strip has real part ½. -/
 theorem the_line_from_W4_explicit (p : ℝ) (hp : 1 < p)
     (hW4 : W4Chi5 (chi5WeilOrbit p hp) (Set.Ioi 0))
     (hEF : OrbitDetectsOffLine (chi5WeilOrbit p hp) (Set.Ioi 0)) :
@@ -71651,17 +71651,17 @@ theorem the_line_from_W4_explicit (p : ℝ) (hp : 1 < p)
 
 /-! ## §41  Exact W2 and the combinatorial core of the classical entry
 
-  (8) La invariancia bajo traslación de la órbita es EXACTA: la correlación de
-  dos trasladadas depende sólo de la diferencia de las traslaciones.  Por eso
-  la matriz de la órbita es de Toeplitz (W2 pasa de medido a probado).
-  (4) El núcleo de la entrada clásica: un término dominante que crece como R^k
-  en infinitos k, más una cola que no lo alcanza, hacen la órbita no acotada. -/
+  (8) The translation invariance of the orbit is EXACT: the correlation of
+  two translates depends only on the difference of the translations.  Hence
+  the orbit matrix is Toeplitz (W2 goes from measured to proved).
+  (4) The core of the classical entry: a dominant term growing like R^k
+  for infinitely many k, plus a tail that does not reach it, make the orbit unbounded. -/
 
-/-- Correlación de dos trasladadas: ∫ g_a(x + u − s₁)·g_a(x − s₂) dx. -/
+/-- Correlation of two translates: ∫ g_a(x + u − s₁)·g_a(x − s₂) dx. -/
 def crossCorrPair (a s₁ s₂ u : ℝ) : ℝ := ∫ x, triangle a (x + u - s₁) * triangle a (x - s₂)
 
-/-- **[P*] W2 exacta:** la correlación de τ_{s₁}g_a y τ_{s₂}g_a es la de g_a y su
-    trasladada por s₂ − s₁.  (Cambio de variables x ↦ x + s₁.) -/
+/-- **[P*] Exact W2:** the correlation of τ_{s₁}g_a and τ_{s₂}g_a is that of g_a and its
+    translate by s₂ − s₁.  (Change of variables x ↦ x + s₁.) -/
 theorem crossCorrPair_eq (a s₁ s₂ u : ℝ) :
     crossCorrPair a s₁ s₂ u = crossCorr a (s₂ - s₁) u := by
   unfold crossCorrPair crossCorr
@@ -71673,17 +71673,17 @@ theorem crossCorrPair_eq (a s₁ s₂ u : ℝ) :
   funext x
   congr 1 <;> congr 1 <;> ring
 
-/-- **[P*] La matriz de la órbita es de Toeplitz:** la forma de Weil entre τ_{jT}g_a y
-    τ_{kT}g_a depende sólo de k − j. -/
+/-- **[P*] The orbit matrix is Toeplitz:** the Weil form between τ_{jT}g_a and
+    τ_{kT}g_a depends only on k − j. -/
 theorem orbit_is_toeplitz (a T : ℝ) (j k : ℕ) :
     weil_chi5 (crossCorrPair a (j * T) (k * T)) = weil_chi5 (crossCorr a (((k : ℝ) - j) * T)) := by
   have : (fun u => crossCorrPair a (j * T) (k * T) u) = crossCorr a (((k : ℝ) - j) * T) := by
     funext u; rw [crossCorrPair_eq]; congr 1; ring
   rw [show crossCorrPair a (j * T) (k * T) = crossCorr a (((k : ℝ) - j) * T) from this]
 
-/-- **[P*] Núcleo de la entrada clásica: dominante más cola.**  Si t_k = A_k + B_k,
-    con c·R^k ≤ |A_k| en infinitos k (R > 1, c > 0) y |B_k| ≤ (c/2)·R^k desde algún K₀,
-    entonces t no está acotada. -/
+/-- **[P*] Core of the classical entry: dominant plus tail.**  If t_k = A_k + B_k,
+    with c·R^k ≤ |A_k| for infinitely many k (R > 1, c > 0) and |B_k| ≤ (c/2)·R^k from some K₀ on,
+    then t is not bounded. -/
 theorem dominant_plus_tail_unbounded (t A B : ℕ → ℝ) (R c : ℝ) (hR : 1 < R) (hc : 0 < c)
     (hsplit : ∀ k, t k = A k + B k)
     (hA : ∀ K : ℕ, ∃ k, K ≤ k ∧ c * R ^ k ≤ |A k|)
@@ -71708,33 +71708,33 @@ theorem dominant_plus_tail_unbounded (t A B : ℕ → ℝ) (R c : ℝ) (hR : 1 <
   have h3 : 2 * M < R ^ k * c := (div_lt_iff₀ hc).mp h2
   nlinarith
 
-/-- **[C] Las dos entradas analíticas de la entrada clásica, con precisión.**
-    (EF) Fórmula explícita para la órbita explícita: t_k = Σ_ρ ĝ_a(γ_ρ)·conj ĝ_a(γ̄_ρ)·e^{iγ_ρ k log p},
-    con convergencia absoluta (|ĝ_a(r)| ≤ 4/(a r²)).  [N] prime side = zero side
-    a 10⁻⁸ para k ≤ 12 (397 ceros; cota de la cola por encima de γ = 500: 9.6·10⁻⁷).
-    (Top) Separación del grupo dominante: si hay un cero fuera de la línea, los de
-    módulo máximo R* = sup p^{|β−½|} dan A_k con c·R*^k ≤ |A_k| en infinitos k (Cesàro,
-    `cesaro_cross_term`, con pesos sumables), y el resto B_k cumple |B_k| ≤ (c/2)R*^k
-    desde algún k.  Con `dominant_plus_tail_unbounded`, eso es `OrbitDetectsOffLine`. -/
+/-- **[C] The two analytic inputs of the classical entry, with precision.**
+    (EF) Explicit formula for the explicit orbit: t_k = Σ_ρ ĝ_a(γ_ρ)·conj ĝ_a(γ̄_ρ)·e^{iγ_ρ k log p},
+    with absolute convergence (|ĝ_a(r)| ≤ 4/(a r²)).  [N] prime side = zero side
+    to 10⁻⁸ for k ≤ 12 (397 zeros; tail bound above γ = 500: 9.6·10⁻⁷).
+    (Top) Separation of the dominant group: if there is a zero off the line, those of
+    maximal modulus R* = sup p^{|β−½|} give A_k with c·R*^k ≤ |A_k| for infinitely many k (Cesàro,
+    `cesaro_cross_term`, with summable weights), and the remainder B_k satisfies |B_k| ≤ (c/2)R*^k
+    from some k on.  With `dominant_plus_tail_unbounded`, this is `OrbitDetectsOffLine`. -/
 def classical_input_precise : Prop := True
 
 
 /-! ## §42  The piece "Spec ℤ × Spec ℤ": an isometric realization of the orbit
 
-  Corrección del objetivo.  La densidad de la órbita en el círculo de p no
-  tiene un margen uniforme: con todos los ceros en la línea, la medida
-  espectral de la órbita es atómica (Σ_ρ |ĝ(γ)|²·δ en el ángulo γ log p) y su
-  densidad de Fejér tiende a 0 entre los átomos (medido: el mínimo baja de
-  ~0.5·t₀ a ~0.02·t₀ al crecer la longitud).  El objetivo correcto no es
-  "primos ≤ estructura con margen", sino que la medida sea POSITIVA; y eso,
-  por Naimark, es que la órbita sea el coeficiente de una ISOMETRÍA:
-      t_k = ⟪g, V^k g⟫  en un espacio con producto interno, V isometría.
-  Es exactamente el escenario de Weil (Frobenius/√q unitario sobre H¹).  El
-  candidato estructural está en el corpus: el espacio de los primones, con
-  U_p : e_n ↦ e_{pn} isometrías y U_p ∘ U_q = U_{pq} (`U_comp`). -/
+  Correction of the objective.  The density of the orbit on the circle of p has
+  no uniform margin: with all zeros on the line, the spectral measure of the
+  orbit is atomic (Σ_ρ |ĝ(γ)|²·δ at the angle γ log p) and its
+  Fejér density tends to 0 between the atoms (measured: the minimum drops from
+  ~0.5·t₀ to ~0.02·t₀ as the length grows).  The correct objective is not
+  "primes ≤ structure with margin", but that the measure be POSITIVE; and that,
+  by Naimark, means that the orbit is the coefficient of an ISOMETRY:
+      t_k = ⟪g, V^k g⟫  in an inner product space, V an isometry.
+  This is exactly Weil's scenario (Frobenius/√q unitary on H¹).  The
+  structural candidate is in the corpus: the space of the primons, with
+  U_p : e_n ↦ e_{pn} isometries and U_p ∘ U_q = U_{pq} (`U_comp`). -/
 
-/-- **[P*] Un coeficiente de isometría está acotado por la norma:** si V preserva la
-    norma, |⟪g, V^k g⟫| ≤ ‖g‖². -/
+/-- **[P*] An isometry coefficient is bounded by the norm:** if V preserves the
+    norm, |⟪g, V^k g⟫| ≤ ‖g‖². -/
 theorem isometry_coefficient_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (V : E →ₗᵢ[ℝ] E) (g : E) (k : ℕ) :
     |@inner ℝ E _ g ((V ^ k) g)| ≤ ‖g‖ ^ 2 := by
@@ -71743,15 +71743,15 @@ theorem isometry_coefficient_bound {E : Type*} [NormedAddCommGroup E] [InnerProd
   rw [h2] at h1
   simpa [sq] using h1
 
-/-- **[O] La realización isométrica (la pieza "Spec ℤ × Spec ℤ sobre 𝔽₁").**  Existe un
-    espacio con producto interno E, una isometría V (el Frobenius de p) y, para cada
-    ancho a > 0, un vector g_a con t_k(a) = ⟪g_a, V^k g_a⟫ y t_0(a) = ‖g_a‖². -/
+/-- **[O] The isometric realization (the piece "Spec ℤ × Spec ℤ sobre 𝔽₁").**  There exists an
+    inner product space E, an isometry V (the Frobenius of p) and, for each
+    width a > 0, a vector g_a with t_k(a) = ⟪g_a, V^k g_a⟫ and t_0(a) = ‖g_a‖². -/
 def IsometricRealization (O : orbit_data) (family : Set ℝ) : Prop :=
   ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : InnerProductSpace ℝ E) (V : E →ₗᵢ[ℝ] E)
     (g : ℝ → E), ∀ a ∈ family, O.t a 0 = ‖g a‖ ^ 2 ∧
       ∀ k : ℕ, O.t a k = @inner ℝ E _ (g a) ((V ^ k) (g a))
 
-/-- **[P*] La realización isométrica da W4.** -/
+/-- **[P*] The isometric realization gives W4.** -/
 theorem W4_from_isometric_realization (O : orbit_data) (family : Set ℝ)
     (h : IsometricRealization O family) : W4Chi5 O family := by
   obtain ⟨E, _, _, V, g, hg⟩ := h
@@ -71760,7 +71760,7 @@ theorem W4_from_isometric_realization (O : orbit_data) (family : Set ℝ)
   rw [hk k, h0]
   exact isometry_coefficient_bound V (g a) k
 
-/-- **[P*] Y con ella, la línea.** -/
+/-- **[P*] And with it, the line.** -/
 theorem the_line_from_isometric_realization (p : ℝ) (hp : 1 < p)
     (hR : IsometricRealization (chi5WeilOrbit p hp) (Set.Ioi 0))
     (hEF : OrbitDetectsOffLine (chi5WeilOrbit p hp) (Set.Ioi 0)) :
@@ -71770,19 +71770,19 @@ theorem the_line_from_isometric_realization (p : ℝ) (hp : 1 < p)
 
 /-! ## §43  The space of primons cannot be the realization; what would be
 
-  En ℓ²(ℕ) con U_m : e_n ↦ e_{mn}, el coeficiente ⟪g, U_m g⟫ = Σₙ g(n)·g(mn) de un
-  vector de soporte finito se anula para m grande (y para g ∈ ℓ² tiende a 0: U_p
-  es un desplazamiento puro, Wold).  La función de Weil F(log m) NO decae
-  (medido: media cuadrática ≈ 0.47–0.49·t₀ en todas las décadas hasta m = 7·10⁵,
-  igual a la predicción √(2Σ_γ |ĝ(γ)|⁴)/t₀ = 0.478).  Luego la realización
-  isométrica necesita un Frobenius UNITARIO con espectro puntual
-  {e^{iγ log p}}: los ceros como espectro.  Es el operador de Hilbert–Pólya con
-  el espectro exacto —la envolvente MÁS la fluctuación—: la corrección del error
-  global del operador de la que parte la ruta. -/
+  In ℓ²(ℕ) with U_m : e_n ↦ e_{mn}, the coefficient ⟪g, U_m g⟫ = Σₙ g(n)·g(mn) of a
+  finitely supported vector vanishes for large m (and for g ∈ ℓ² tends to 0: U_p
+  is a pure shift, Wold).  The Weil function F(log m) does NOT decay
+  (measured: root mean square ≈ 0.47–0.49·t₀ in every decade up to m = 7·10⁵,
+  equal to the prediction √(2Σ_γ |ĝ(γ)|⁴)/t₀ = 0.478).  Hence the isometric realization
+  needs a UNITARY Frobenius with point spectrum
+  {e^{iγ log p}}: the zeros as spectrum.  It is the Hilbert–Pólya operator with
+  the exact spectrum —the envelope PLUS the fluctuation—: the correction of the
+  global error of the operator from which the route starts. -/
 
-/-- **[P*] En los primones, la correlación de un vector de soporte finito se anula
-    para m grande:** si g(n) = 0 para n > N, entonces Σ_{n ≤ N} g(n)·g(m n) = 0 para
-    todo m > N (n ≥ 1). -/
+/-- **[P*] On the primons, the correlation of a finitely supported vector vanishes
+    for large m:** if g(n) = 0 for n > N, then Σ_{n ≤ N} g(n)·g(m n) = 0 for
+    all m > N (n ≥ 1). -/
 theorem primon_correlation_vanishes (g : ℕ → ℝ) (N m : ℕ) (hg : ∀ n, N < n → g n = 0)
     (hm : N < m) :
     ∑ n ∈ Finset.Icc 1 N, g n * g (m * n) = 0 := by
@@ -71792,17 +71792,17 @@ theorem primon_correlation_vanishes (g : ℕ → ℝ) (N m : ℕ) (hg : ∀ n, N
   have : N < m * n := lt_of_lt_of_le hm (Nat.le_mul_of_pos_right m hn1)
   rw [hg _ this, mul_zero]
 
-/-- **[O] La realización por el operador: la forma isométrica de la identificación de
-    los modos de los ceros con los del operador (Closure §7).  La conjetura de cierre es
+/-- **[O] The realization by the operator: the isometric form of the identification of
+    the modes of the zeros with those of the operator (Closure §7).  The closure conjecture is
     `F1PaperClosure.ExactClosure`.**
-    El operador de Hilbert–Pólya hecho EXACTO en sus dos partes: la envolvente
-    invertida exactamente (E⁻¹, lado π: Γ y π, sin primos ni ceros) y la
-    fluctuación S como parte autoadjunta (lado de los primos, por las ocho
-    clases); sus valores son E⁻¹(n − S(t_n)) (`height_from_envelope`).  Con
-    V = e^{i log p·H} unitario y g_a con t_k(a) = ⟪g_a, V^k g_a⟫.  Es un caso de
-    `IsometricRealization`.  [N] (ζ): el error de T*(n) es sobre todo del lado π
-    (0.64 % contra 0.007 % en n = 1000).  El corpus sitúa la isometría V†V = 1 en
-    la cara ℤ[i], τ = i (la parte 4 del conductor; §10.O, de CW). -/
+    The Hilbert–Pólya operator made EXACT in its two parts: the envelope
+    inverted exactly (E⁻¹, π side: Γ and π, without primes or zeros) and the
+    fluctuation S as the self-adjoint part (primes side, via the eight
+    classes); its values are E⁻¹(n − S(t_n)) (`height_from_envelope`).  With
+    V = e^{i log p·H} unitary and g_a with t_k(a) = ⟪g_a, V^k g_a⟫.  It is a case of
+    `IsometricRealization`.  [N] (ζ): the error of T*(n) is mostly on the π side
+    (0.64 % versus 0.007 % at n = 1000).  The corpus places the isometry V†V = 1 on
+    the ℤ[i] face, τ = i (part 4 of the conductor; §10.O, of CW). -/
 def OperatorRealization (O : orbit_data) (family : Set ℝ) : Prop :=
   IsometricRealization O family
 
@@ -71818,32 +71818,32 @@ end PaperTorusLayer
 
 section PaperPendingLayer
 /-
-  F1Paper/Pending.lean — LO QUE FALTA POR DEMOSTRAR PARA EL CIERRE
+  F1Paper/Pending.lean — WHAT REMAINS TO BE PROVEN FOR THE CLOSURE
 
-  LA CONJETURA DE CIERRE: `F1PaperClosure.ExactClosure` (F1Paper/Closure.lean)
-  — una ley por clases cuya corrección hace EXACTAS las posiciones que la
-  estructura ya da (½ + i·E⁻¹(n − corrección)).  Closure.lean demuestra, con
-  teoremas del corpus, que las alturas las da la envolvente salvo la
-  corrección, que el ½ lo dan todas sus rutas, y que la conjetura da la línea.
+  THE CLOSURE CONJECTURE: `F1PaperClosure.ExactClosure` (F1Paper/Closure.lean)
+  — a law by classes whose correction makes EXACT the positions that the
+  structure already gives (½ + i·E⁻¹(n − correction)).  Closure.lean proves, with
+  theorems of the corpus, that the heights are given by the envelope up to the
+  correction, that the ½ is given by all its routes, and that the conjecture gives the line.
 
-  (Forma anterior, que queda como cara de Weil:) `OperatorRealization`
-  (FluctuationTorus §43) — completar el operador de Hilbert–Pólya con la
-  fluctuación como parte autoadjunta, de modo que el Frobenius de p sea la
-  unitaria e^{i log p·H} con los ceros como espectro.  La cadena, toda P*:
-     OperatorRealization ⟹ IsometricRealization ⟹ W4Chi5 ⟹ (+ [C]) la línea.
-  W4 (abajo) es la cara de Weil de la misma hipótesis.
+  (Earlier form, which remains as the Weil face:) `OperatorRealization`
+  (FluctuationTorus §43) — complete the Hilbert–Pólya operator with the
+  fluctuation as the self-adjoint part, so that the Frobenius of p is the
+  unitary e^{i log p·H} with the zeros as spectrum.  The chain, all P*:
+     OperatorRealization ⟹ IsometricRealization ⟹ W4Chi5 ⟹ (+ [C]) the line.
+  W4 (below) is the Weil face of the same hypothesis.
 
-  Este archivo contiene sólo lo que queda abierto en la ruta de Weil del
-  paper (§24.9, Teorema "The closing theorem"), enunciado con precisión, y el
-  teorema de cierre que depende de ello.  Todo lo demás de la ruta está
-  demostrado en `F1Paper/FluctuationTorus.lean` (P*, pendiente de compilar)
-  o en el corpus (P).
+  This file contains only what remains open on the Weil route of the
+  paper (§24.9, Theorem "The closing theorem"), stated precisely, and the
+  closing theorem that depends on it.  Everything else on the route is
+  proven in `F1Paper/FluctuationTorus.lean` (P*, pending compilation)
+  or in the corpus (P).
 
-  Tiers:  [O] abierto (hay que demostrarlo) · [C] clásico (hay que
-  formalizarlo) · la prueba del cierre, ya escrita, es `the_line_from_W4`.
+  Tiers:  [O] open (must be proven) · [C] classical (must be
+  formalized) · the proof of the closure, already written, is `the_line_from_W4`.
 
-  "La línea": todo cero de L(s, χ₅) en la franja 0 < Re s < 1 tiene parte
-  real ½.
+  "La línea": every zero of L(s, χ₅) in the strip 0 < Re s < 1 has real part
+  ½.
 -/
 
 noncomputable section
@@ -71853,42 +71853,42 @@ namespace F1PaperPending
 
 /-! This file holds ONLY what is pending on the Weil side, with the orbit
   DEFINED (`chi5WeilOrbit`, FluctuationTorus §40), with no free parameters.
-  La conjetura de cierre misma está en `F1PaperClosure.ExactClosure`
-  (Closure.lean): una ley por clases que da las dos precisiones.  Lo de aquí
-  es su cara de Weil.  (Las versiones anteriores con órbitas y densidades como
-  funciones libres se retiraron: dejaban que la entrada clásica cargara la
-  conclusión.) -/
+  The closure conjecture itself is in `F1PaperClosure.ExactClosure`
+  (Closure.lean): a law by classes that gives the two precisions.  What is here
+  is its Weil face.  (The earlier versions with orbits and densities as
+  free functions were withdrawn: they let the classical input carry the
+  conclusion.) -/
 
-/-- **[C] La entrada clásica de la cara de Weil:** la fórmula explícita escrita
-    en la órbita explícita, con la separación de fases y la cola. -/
+/-- **[C] The classical input of the Weil face:** the explicit formula written
+    on the explicit orbit, with the phase separation and the tail. -/
 def ExplicitFormulaOnTheOrbit (O : orbit_data) (family : Set ℝ) : Prop :=
   OrbitDetectsOffLine O family
 
-/-- **[P*] La cara de Weil del cierre, con la órbita explícita:** W4 para un primo
-    p y todos los anchos, más la entrada clásica, dan la línea. -/
+/-- **[P*] The Weil face of the closure, with the explicit orbit:** W4 for a prime
+    p and all widths, plus the classical input, give the line. -/
 theorem the_line_from_the_pending_explicit (p : ℝ) (hp : 1 < p)
     (hW4 : W4Chi5 (chi5WeilOrbit p hp) (Set.Ioi 0))
     (hEF : ExplicitFormulaOnTheOrbit (chi5WeilOrbit p hp) (Set.Ioi 0)) :
     ∀ z : Chi5Zero, z.ρ.re = 1 / 2 :=
   the_line_from_W4_explicit p hp hW4 hEF
 
-/-- **[P*] Y desde la realización de la órbita por un operador** (el espectro exacto
-    de un operador autoadjunto da una unitaria, y ésta acota la órbita). -/
+/-- **[P*] And from the realization of the orbit by an operator** (the exact spectrum
+    of a self-adjoint operator gives a unitary, and this bounds the orbit). -/
 theorem the_line_from_the_operator (p : ℝ) (hp : 1 < p)
     (hOp : OperatorRealization (chi5WeilOrbit p hp) (Set.Ioi 0))
     (hEF : OrbitDetectsOffLine (chi5WeilOrbit p hp) (Set.Ioi 0)) :
     ∀ z : Chi5Zero, z.ρ.re = 1 / 2 :=
   the_line_from_isometric_realization p hp hOp hEF
 
-/-! ## Resumen de lo pendiente
+/-! ## Summary of what is pending
 
-  | qué | tier | dónde |
+  | what | tier | where |
   |---|---|---|
-  | la conjetura de cierre: la ley por clases (dos precisiones) | [O] | `F1PaperClosure.ExactClosure` |
-  | residuos a escala ½ ⟹ línea (la equivalencia clásica) | [C] | `F1PaperClosure.ClassicalHalfScale` |
-  | W4 para la órbita explícita (cara de Weil) | [O], consecuencia de la conjetura | `W4Chi5 (chi5WeilOrbit p hp)` |
-  | la fórmula explícita en la órbita, con la cola | [C] | `ExplicitFormulaOnTheOrbit` |
-  | compilar todo lo P* | — | Hypotheses, FluctuationTorus, Pending, Closure |
+  | the closure conjecture: the law by classes (two precisions) | [O] | `F1PaperClosure.ExactClosure` |
+  | residuals at scale ½ ⟹ line (the classical equivalence) | [C] | `F1PaperClosure.ClassicalHalfScale` |
+  | W4 for the explicit orbit (Weil face) | [O], consequence of the conjecture | `W4Chi5 (chi5WeilOrbit p hp)` |
+  | the explicit formula on the orbit, with the tail | [C] | `ExplicitFormulaOnTheOrbit` |
+  | compile everything P* | — | Hypotheses, FluctuationTorus, Pending, Closure |
 -/
 
 end F1PaperPending
@@ -71903,33 +71903,33 @@ end PaperPendingLayer
 
 section PaperClosureLayer
 /-
-  F1Paper/Closure.lean — EL CIERRE DEL PAPER, CON LA CONJETURA
+  F1Paper/Closure.lean — THE CLOSURE OF THE PAPER, WITH THE CONJECTURE
 
-  Qué demuestra este módulo, en orden, usando sólo teoremas del corpus:
+  What this module proves, in order, using only theorems of the corpus:
 
-   §1  Las alturas de los ceros ya las da la estructura: la envolvente
-       (lado π: Γ, π, conductor) invertida, más una corrección S.  La
-       diferencia entre la altura y la posición estructural es SÓLO la
-       corrección.
-   §2  El operador del framework (T*) es estructural (parámetros del cocono)
-       y su error es corrección + parametrización (la segunda, removible).
-   §3  El ½: centro de toda órbita, cara π, cara φ, línea como conjunto fijo,
-       autovalor positivo del operador.
-   §4  El resto de la estructura: el radio confinado, integralidad ⟺ ½, las
-       ocho clases, G, el factor de Euler como polinomio característico.
-   §5  La pertenencia, demostrada: los primos por sus clases, los ceros por
-       su centro, las tres puertas y el emparejamiento r·r′ = 1, las cinco
-       patas que llegan al ½, y lo descargado.  Y lo que el corpus mismo dice
-       que falta: el veredicto (la mitad aditiva r + r′ = 2).
-   §6  LA CONJETURA: una ley por clases que da las DOS precisiones —el
-       residuo de cada clase a escala ½ (que da el radio 0) y la corrección
-       exacta de las alturas—.  Con ella: la línea, las alturas exactas y el
-       aterrizaje en el espectro del operador.
-   §7  Las dos vías a r = 1: alturas exactas e inyectivas ⟹ sin ordenadas
-       compartidas ⟹ la línea (sin entrada clásica); modos de los ceros como
-       autovectores de una isometría ⟹ módulo 1 ⟹ la línea.
+   §1  The heights of the zeros are already given by the structure: the envelope
+       (π side: Γ, π, conductor) inverted, plus a correction S.  The
+       difference between the height and the structural position is ONLY the
+       correction.
+   §2  The framework operator (T*) is structural (cocone parameters)
+       and its error is correction + parametrization (the latter removable).
+   §3  The ½: center of every orbit, π face, φ face, line as fixed set,
+       positive eigenvalue of the operator.
+   §4  The rest of the structure: the confined radius, integrality ⟺ ½, the
+       eight classes, G, the Euler factor as characteristic polynomial.
+   §5  Membership, proven: the primes by their classes, the zeros by
+       their center, the three doors and the pairing r·r′ = 1, the five
+       legs that reach ½, and what has been discharged.  And what the corpus itself says
+       is missing: the verdict (the additive half r + r′ = 2).
+   §6  THE CONJECTURE: a law by classes that gives the TWO precisions —the
+       residual of each class at scale ½ (which gives radius 0) and the exact
+       correction of the heights—.  With it: the line, the exact heights and the
+       landing on the spectrum of the operator.
+   §7  The two routes to r = 1: exact and injective heights ⟹ no
+       shared ordinates ⟹ the line (no classical input); modes of the zeros as
+       eigenvectors of an isometry ⟹ modulus 1 ⟹ the line.
 
-  Nada nuevo se supone fuera de §6 (la conjetura).  Tiers: P* (escrito, sin compilar).
+  Nothing new is assumed outside §6 (the conjecture).  Tiers: P* (written, uncompiled).
 -/
 
 
@@ -71940,9 +71940,9 @@ namespace F1PaperClosure
 
 /-! ## §1  The heights: the structure gives the position; only the correction is missing -/
 
-/-- **[P*] La altura del cero n es la envolvente invertida en n − S(tₙ), y su
-    distancia a la posición estructural E⁻¹(n) es sólo la corrección.**
-    (Ley de conteo del corpus: N = env + S.) -/
+/-- **[P*] The height of zero n is the envelope inverted at n − S(tₙ), and its
+    distance from the structural position E⁻¹(n) is only the correction.**
+    (Counting law of the corpus: N = env + S.) -/
 theorem heights_from_structure (N S : ℝ → ℝ) (E : envelope_inv)
     (hlaw : CountingLaw N E.env S) (t : ℕ → ℝ) (ht : ∀ n, 0 < t n)
     (hcount : ∀ n, N (t n) = n) (n : ℕ) :
@@ -71951,7 +71951,7 @@ theorem heights_from_structure (N S : ℝ → ℝ) (E : envelope_inv)
   ⟨height_from_envelope N S E hlaw t ht hcount n,
    parametrisation_removable N S E hlaw t ht hcount n⟩
 
-/-- **[P*] Sin corrección, la altura ES la posición estructural.** -/
+/-- **[P*] Without correction, the height IS the structural position.** -/
 theorem the_height_is_the_structure_up_to_the_correction (N S : ℝ → ℝ) (E : envelope_inv)
     (hlaw : CountingLaw N E.env S) (t : ℕ → ℝ) (ht : ∀ n, 0 < t n)
     (hcount : ∀ n, N (t n) = n) (n : ℕ) (h0 : S (t n) = 0) :
@@ -71960,12 +71960,12 @@ theorem the_height_is_the_structure_up_to_the_correction (N S : ℝ → ℝ) (E 
   rw [h0, sub_zero] at h
   exact h
 
-/-! ## §2  El operador del framework: estructural, y su error -/
+/-! ## §2  The framework operator: structural, and its error -/
 
-/-- **[P*] El error del operador T* es corrección + parametrización.**
-    [N] (ζ): T* ≈ 4.9 espaciados de error medio; con la envolvente exacta
-    (lado π, sin circularidad) 0.20 espaciados (error relativo de 3·10⁻³ a
-    5·10⁻⁵); lo que queda es la corrección. -/
+/-- **[P*] The error of the operator T* is correction + parametrization.**
+    [N] (ζ): T* ≈ 4.9 spacings of mean error; with the exact envelope
+    (π side, no circularity) 0.20 spacings (relative error from 3·10⁻³ to
+    5·10⁻⁵); what remains is the correction. -/
 theorem operator_error_is_correction_plus_parametrisation (N S : ℝ → ℝ) (E : envelope_inv)
     (hlaw : CountingLaw N E.env S) (t : ℕ → ℝ) (ht : ∀ n, 0 < t n)
     (hcount : ∀ n, N (t n) = n) (n : ℕ) :
@@ -71975,9 +71975,9 @@ theorem operator_error_is_correction_plus_parametrisation (N S : ℝ → ℝ) (E
 
 /-! ## §3  The ½, by all its routes -/
 
-/-- **[P] El ½ lo dan:** el centro de la órbita de todo cero, la cara π
-    Γ(3/2)/√π, la cara φ φ^(−λ), la línea como conjunto fijo de s ↦ 1 − s̄, y
-    el autovalor positivo del operador. -/
+/-- **[P] The ½ is given by:** the center of the orbit of every zero, the π face
+    Γ(3/2)/√π, the φ face φ^(−λ), the line as the fixed set of s ↦ 1 − s̄, and
+    the positive eigenvalue of the operator. -/
 theorem the_half_is_given :
     (type_of% @the_orbit_embedding_is_unconditional) ∧
     (type_of% @mu_from_factorial) ∧
@@ -71989,10 +71989,10 @@ theorem the_half_is_given :
 
 /-! ## §4  The rest of the structure -/
 
-/-- **[P]/[P*] Lo demás:** el radio de todo cero confinado por la banda
-    (r² ≤ 1 + 1/γ²); integralidad de la traza ⟺ ½; las ocho clases y su
-    ortogonalidad; el Frobenius sobre las clases, periódico; el factor de
-    Euler como polinomio característico del Frobenius. -/
+/-- **[P]/[P*] The rest:** the radius of every zero confined by the band
+    (r² ≤ 1 + 1/γ²); integrality of the trace ⟺ ½; the eight classes and their
+    orthogonality; the Frobenius on the classes, periodic; the Euler factor as the
+    characteristic polynomial of the Frobenius. -/
 theorem the_structure_gives_the_rest :
     (type_of% @rSq_le_in_strip) ∧
     (type_of% @the_two_labels_are_one_gap) ∧
@@ -72002,12 +72002,12 @@ theorem the_structure_gives_the_rest :
   ⟨@rSq_le_in_strip, @the_two_labels_are_one_gap, @eight_classes_orthogonality,
    @frobenius_orbit_is_periodic, @F1FrobeniusEigen.euler_factor_is_char_poly⟩
 
-/-! ## §5  La pertenencia, demostrada -/
+/-! ## §5  Membership, proven -/
 
-/-- **[P] La pertenencia de los primos:** todo primo p > 5 cae en una de las ocho
-    clases y G es homomorfismo sobre ellas; χ₅ separa inertes y descompuestos;
-    los primos llegan al ½ por el conductor, (1/8)·4 = ½; y, para cada cero, la
-    aritmética lo alcanza (clases, monoide, Ω̂, L(ρ) = L(1 − ρ) = 0). -/
+/-- **[P] Membership of the primes:** every prime p > 5 falls in one of the eight
+    classes and G is a homomorphism on them; χ₅ separates inert and split primes;
+    the primes reach ½ through the conductor, (1/8)·4 = ½; and, for each zero,
+    arithmetic reaches it (classes, monoid, Ω̂, L(ρ) = L(1 − ρ) = 0). -/
 theorem the_primes_belong :
     (type_of% @primes_reach_the_L_function) ∧
     (type_of% @every_prime_enters_the_same_orbit_structure) ∧
@@ -72016,12 +72016,12 @@ theorem the_primes_belong :
   ⟨@primes_reach_the_L_function, @every_prime_enters_the_same_orbit_structure,
    @primes_enter_the_cocone_by_the_arity_and_the_conductor, @the_arithmetic_reaches_the_zero⟩
 
-/-- **[P] La pertenencia de los ceros:** para todo cero, el centro de {ρ, 1 − ρ} es
-    exactamente ½ y es el autovalor positivo de Ω̂; entra por tres puertas (centro
-    en el espectro, valuaciones opuestas, r·r′ = 1: la mitad multiplicativa); el
-    ápice ½ lo reciben cinco patas a la vez (primos, ceros, operador, monoide,
-    lugar arquimediano); y el ápice es el CENTRO del cero, no la pertenencia
-    del cero mismo. -/
+/-- **[P] Membership of the zeros:** for every zero, the center of {ρ, 1 − ρ} is
+    exactly ½ and is the positive eigenvalue of Ω̂; it enters through three doors (center
+    in the spectrum, opposite valuations, r·r′ = 1: the multiplicative half); the
+    apex ½ is received by five legs at once (primes, zeros, operator, monoid,
+    archimedean place); and the apex is the CENTER of the zero, not the membership
+    of the zero itself. -/
 theorem the_zeros_belong :
     (type_of% @zeros_enter_the_cocone_by_the_involution) ∧
     (type_of% @the_zero_enters_by_three_doors) ∧
@@ -72032,69 +72032,69 @@ theorem the_zeros_belong :
    @the_apex_receives_from_five_legs_including_the_zeros, @the_apex_is_the_centre_not_a_member,
    @klein_pairing⟩
 
-/-- **[P] Lo descargado:** Hecke (ecuación funcional y compañero) es teorema, y la
-    pertenencia se deriva del puente, la banda y el compañero. -/
+/-- **[P] What has been discharged:** Hecke (functional equation and companion) is a theorem, and
+    membership is derived from the bridge, the band and the companion. -/
 theorem what_is_discharged :
     (type_of% @hecke_chi5_derived) ∧ (type_of% @the_membership_derived) :=
   ⟨@hecke_chi5_derived, @the_membership_derived⟩
 
-/-- **[P] Lo que falta, dicho por el corpus:** todo desciende salvo el veredicto; y
-    con la mitad multiplicativa (demostrada) la mitad aditiva r + r′ = 2 daría
-    r = 1, es decir radio 0. -/
+/-- **[P] What is missing, as stated by the corpus:** everything descends except the verdict; and
+    with the multiplicative half (proven) the additive half r + r′ = 2 would give
+    r = 1, that is, radius 0. -/
 theorem what_remains_is_the_verdict :
     (type_of% @everything_descends_but_the_verdict) ∧ (type_of% @union_of_halves_is_E) :=
   ⟨@everything_descends_but_the_verdict, @union_of_halves_is_E⟩
 
 /-! ## §6  The conjecture: the two refinements, by the law of the classes -/
 
-/-- La función de Chebyshev de la clase `a` módulo 20: Σ_{n ≤ x, n ≡ a} Λ(n). -/
+/-- The Chebyshev function of class `a` modulo 20: Σ_{n ≤ x, n ≡ a} Λ(n). -/
 def class_chebyshev (a : ZMod 20) (x : ℝ) : ℝ :=
   ∑ n ∈ Finset.range (⌊x⌋₊ + 1), if ((n : ZMod 20) = a) then ArithmeticFunction.vonMangoldt n else 0
 
-/-- El residuo verdadero de la clase `a`: lo que queda tras su parte estructural x/8. -/
+/-- The true residue of class `a`: what remains after its structural part x/8. -/
 def trueResidual (a : ZMod 20) (x : ℝ) : ℝ := class_chebyshev a x - x / 8
 
-/-- **La escala ½:** cada residuo es O(x^{1/2 + ε}) —el ½ que cada primo ya lleva
-    como módulo p^{−1/2}—. -/
+/-- **The ½ scale:** each residue is O(x^{1/2 + ε}) —the ½ that every prime already carries
+    as the modulus p^{−1/2}—. -/
 def HalfScale (r : ZMod 20 → ℝ → ℝ) : Prop :=
   ∀ a ∈ F1PCFUnified.ztwenty_star, ∀ ε : ℝ, 0 < ε →
     ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x → |r a x| ≤ C * x ^ ((1 : ℝ) / 2 + ε)
 
-/-- **[C] La equivalencia clásica, como entrada con nombre:** si los residuos de
-    las ocho clases están a escala ½, los ceros de `Lf` (ζ, o una L de carácter
-    módulo 20) en la banda tienen parte real ½.  (Fórmula explícita; es la
-    "sexta forma" del corpus, que allí sólo está como marcador.) -/
+/-- **[C] The classical equivalence, as a named entry:** if the residues of
+    the eight classes are at scale ½, the zeros of `Lf` (ζ, or a character L
+    modulo 20) in the band have real part ½.  (Explicit formula; it is the
+    "sexta forma" of the corpus, which is there only as a marker.) -/
 def ClassicalHalfScale (Lf : ℂ → ℂ) : Prop :=
   HalfScale trueResidual → ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → Lf ρ = 0 → ρ.re = 1/2
 
-/-- La ley por clases: el residuo que predice para cada clase (lado de los
-    primos) y la corrección de las alturas que se sigue de ellos (lado de los
-    ceros). -/
+/-- The law by classes: the residue it predicts for each class (side of the
+    primes) and the correction of the heights that follows from them (side of the
+    zeros). -/
 structure class_residual_law where
   r : ZMod 20 → ℝ → ℝ
   corr : ℝ → ℝ
 
-/-- Enumeración de los ceros de `Lf` en la banda, por altura: la versión para
-    cualquier `Lf` de `F1PaperHyp.zero_enumeration`, que es la de χ₅. -/
+/-- Enumeration of the zeros of `Lf` in the band, by height: the version for
+    any `Lf` of `F1PaperHyp.zero_enumeration`, which is the one for χ₅. -/
 structure l_zero_enumeration (Lf : ℂ → ℂ) where
   ρ : ℕ → ℂ
   covers : ∀ z : ℂ, 0 < z.re → z.re < 1 → Lf z = 0 → ∃ n, ρ n = z
 
-/-- **[O] LA CONJETURA DE CIERRE: las dos precisiones.**  Existe una ley por clases,
-    derivada de la estructura sin enumerar primos, que
-    (i)  predice el residuo de cada clase respecto de su parte estructural,
-    (ii) lo predice a escala ½ —la precisión de la parte real: radio 0—, y
-    (iii) da la corrección con la que las alturas son exactamente E⁻¹(n − corrección)
-         —la precisión de las alturas; E es la envolvente, del lado π—.
-    [N] (ζ): la envolvente exacta deja 0.20 espaciados; una ley que resuelva el
-    residuo a δ = 10⁻³ … 10⁻⁴ en log p deja 0.053 … 0.023 (`law_resolution.py`). -/
+/-- **[O] THE CLOSING CONJECTURE: the two precisions.**  There exists a law by classes,
+    derived from the structure without enumerating primes, that
+    (i)  predicts the residue of each class relative to its structural part,
+    (ii) predicts it at scale ½ —the precision of the real part: radius 0—, and
+    (iii) gives the correction with which the heights are exactly E⁻¹(n − correction)
+         —the precision of the heights; E is the envelope, on the π side—.
+    [N] (ζ): the exact envelope leaves 0.20 spacings; a law that resolves the
+    residue to δ = 10⁻³ … 10⁻⁴ in log p leaves 0.053 … 0.023 (`law_resolution.py`). -/
 def ExactClosure (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E : envelope_inv) : Prop :=
   ∃ law : class_residual_law,
     (∀ a x, law.r a x = trueResidual a x) ∧
     HalfScale law.r ∧
     (∀ n : ℕ, (Z.ρ n).im = E.Einv ((n : ℝ) - law.corr (Z.ρ n).im))
 
-/-- **[P*] Con la conjetura (y la equivalencia clásica), la línea.** -/
+/-- **[P*] With the conjecture (and the classical equivalence), the line.** -/
 theorem the_line_from_exact_closure (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E : envelope_inv)
     (h : ExactClosure Lf Z E) (hC : ClassicalHalfScale Lf) :
     ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → Lf ρ = 0 → ρ.re = 1/2 := by
@@ -72105,19 +72105,19 @@ theorem the_line_from_exact_closure (Lf : ℂ → ℂ) (Z : l_zero_enumeration L
   obtain ⟨C, hCb⟩ := hs a ha ε hε
   exact ⟨C, fun x hx => by rw [← hr a x]; exact hCb x hx⟩
 
-/-- **[P*] Con la conjetura, las alturas son exactamente la estructura corregida.** -/
+/-- **[P*] With the conjecture, the heights are exactly the corrected structure.** -/
 theorem heights_exact_from_exact_closure (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E : envelope_inv)
     (h : ExactClosure Lf Z E) :
     ∃ law : class_residual_law, ∀ n : ℕ, (Z.ρ n).im = E.Einv ((n : ℝ) - law.corr (Z.ρ n).im) := by
   obtain ⟨law, _, _, hh⟩ := h
   exact ⟨law, hh⟩
 
-/-- **[P*] Y el aterrizaje en el espectro del operador** (el último eslabón del puente). -/
+/-- **[P*] And the landing in the spectrum of the operator** (the last link of the bridge). -/
 theorem landing_from_exact_closure (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E : envelope_inv)
     (h : ExactClosure Lf Z E) (hC : ClassicalHalfScale Lf) : lands_on_spectrum Lf :=
   (landing_iff_E Lf).mpr (the_line_from_exact_closure Lf Z E h hC)
 
-/-- **[P*] Para L(s, χ₅), en la estructura de ceros del corpus.** -/
+/-- **[P*] For L(s, χ₅), in the zero structure of the corpus.** -/
 theorem the_line_for_chi5 (Z : l_zero_enumeration (fun s => DirichletCharacter.LFunction chi5_D s))
     (E : envelope_inv) (h : ExactClosure _ Z E)
     (hC : ClassicalHalfScale (fun s => DirichletCharacter.LFunction chi5_D s)) :
@@ -72126,16 +72126,16 @@ theorem the_line_for_chi5 (Z : l_zero_enumeration (fun s => DirichletCharacter.L
 
 /-! ## §7  The two routes by which the height and the isometry give r = 1
 
-  (a) Klein: si las alturas de los ceros las da una fórmula estructural
-      INYECTIVA (la corrección salta de 1 en 1), ningún par de ceros
-      distintos comparte ordenada; y "no compartir ordenada" ⟺ la línea
+  (a) Klein: if the heights of the zeros are given by an INJECTIVE
+      structural formula (the correction jumps by 1 at a time), no pair of
+      distinct zeros shares an ordinate; and "no compartir ordenada" ⟺ the line
       (corpus: `E_iff_no_shared_ordinate_chi5`, `…_of_fe_rc`).
-  (b) Isometría: si el modo de cada cero es un autovector de una isometría
-      (la de un operador autoadjunto), su módulo p^{−(β−½)} es 1, luego β = ½.
-  La altura fija la fase; la isometría fija el módulo. -/
+  (b) Isometry: if the mode of each zero is an eigenvector of an isometry
+      (that of a self-adjoint operator), its modulus p^{−(β−½)} is 1, hence β = ½.
+  The height fixes the phase; the isometry fixes the modulus. -/
 
-/-- **[P*] Vía de Klein.**  Alturas exactas dadas por una fórmula inyectiva en el
-    índice ⟹ ningún par de ceros distintos comparte ordenada. -/
+/-- **[P*] Klein's route.**  Exact heights given by a formula injective in the
+    index ⟹ no pair of distinct zeros shares an ordinate. -/
 theorem no_shared_ordinate_of_injective_heights (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf)
     (hinj : Function.Injective (fun n => (Z.ρ n).im)) :
     ¬ shares_ordinate (strip_zeros Lf) := by
@@ -72145,31 +72145,31 @@ theorem no_shared_ordinate_of_injective_heights (Lf : ℂ → ℂ) (Z : l_zero_e
   have hmn : m = n := hinj him
   exact hne (by rw [hmn])
 
-/-- **[P*] La línea para χ₅ por la vía de Klein:** alturas exactas e inyectivas
-    ⟹ todo cero de la banda en la línea. -/
+/-- **[P*] The line for χ₅ by Klein's route:** exact and injective heights
+    ⟹ every zero of the band is on the line. -/
 theorem the_line_from_injective_heights_chi5
     (Z : l_zero_enumeration (DirichletCharacter.LFunction chi5_D))
     (hinj : Function.Injective (fun n => (Z.ρ n).im)) :
     on_the_line (strip_zeros (DirichletCharacter.LFunction chi5_D)) :=
   E_iff_no_shared_ordinate_chi5.mpr (no_shared_ordinate_of_injective_heights _ Z hinj)
 
-/-- **[P*] Y para cualquier L con ecuación funcional y coeficientes reales**
-    (ζ incluida, que es la función del operador de [39]). -/
+/-- **[P*] And for any L with functional equation and real coefficients**
+    (ζ included, which is the function of the operator of [39]). -/
 theorem the_line_from_injective_heights (Lf : ℂ → ℂ) (hfe : functional_equation Lf)
     (hrc : real_coefficients Lf) (Z : l_zero_enumeration Lf)
     (hinj : Function.Injective (fun n => (Z.ρ n).im)) :
     on_the_line (strip_zeros Lf) :=
   (E_iff_no_shared_ordinate_of_fe_rc Lf hfe hrc).mpr (no_shared_ordinate_of_injective_heights Lf Z hinj)
 
-/-- **[P*] Con la conjetura: si las alturas que da la ley son inyectivas, la línea
-    sale sin la entrada clásica de la escala ½.** -/
+/-- **[P*] With the conjecture: if the heights given by the law are injective, the line
+    follows without the classical input of the ½ scale.** -/
 theorem the_line_from_exact_closure_by_heights (Lf : ℂ → ℂ) (hfe : functional_equation Lf)
     (hrc : real_coefficients Lf) (Z : l_zero_enumeration Lf) (E : envelope_inv)
     (_h : ExactClosure Lf Z E) (hinj : Function.Injective (fun n => (Z.ρ n).im)) :
     on_the_line (strip_zeros Lf) :=
   the_line_from_injective_heights Lf hfe hrc Z hinj
 
-/-- **[P*] Un autovalor de una isometría tiene módulo 1.** -/
+/-- **[P*] An eigenvalue of an isometry has modulus 1.** -/
 theorem eigenvalue_of_isometry_norm_one {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
     (V : F →ₗᵢ[ℂ] F) (v : F) (hv : v ≠ 0) (μ : ℂ) (hVμ : V v = μ • v) : ‖μ‖ = 1 := by
   have h1 : ‖V v‖ = ‖v‖ := V.norm_map v
@@ -72177,9 +72177,9 @@ theorem eigenvalue_of_isometry_norm_one {F : Type*} [NormedAddCommGroup F] [Inne
   have hv' : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
   exact mul_right_cancel₀ hv' (h1.trans (one_mul ‖v‖).symm)
 
-/-- **[P*] Vía de la isometría:** si el modo de cada cero (factor de módulo
-    p^{−(β−½)} bajo el Frobenius de p) es un autovector de una isometría,
-    todo cero está en la línea. -/
+/-- **[P*] Isometry route:** if the mode of each zero (factor of modulus
+    p^{−(β−½)} under the Frobenius of p) is an eigenvector of an isometry,
+    every zero is on the line. -/
 theorem the_line_from_isometric_modes (Lf : ℂ → ℂ) (p : ℝ) (hp : 1 < p)
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] (V : F →ₗᵢ[ℂ] F)
     (hmodes : ∀ ρ ∈ strip_zeros Lf, ∃ v : F, v ≠ 0 ∧ ∃ μ : ℂ, V v = μ • v ∧
@@ -72196,26 +72196,26 @@ theorem the_line_from_isometric_modes (Lf : ℂ → ℂ) (p : ℝ) (hp : 1 < p)
 
 /-! ## §8  Apollonius and Pappus: the classification of the zeros by their conic
 
-  r(ρ) = |ρ − 1|/|ρ| es la razón apoloniana de los focos 0 y 1; bajo Joukowski el
-  círculo |w| = r va a la elipse confocal de semiejes a = r + 1/r (la traza t) y
-  b = |r − 1/r|, de focos ±2 (`confocal_always`: a² − b² = 4).  Su excentricidad
-  es e = 2/a = 2/t: la clasificación de Pappus por un solo parámetro (HPPS §2.1;
-  el módulo vitruviano, CR).
-  DEMOSTRADO para todo cero: la clasificación (e = 1 ⟺ r = 1 ⟺ la línea), el
-  piso e ≤ 1, que el par de Klein comparte su cónica, y el confinamiento
-  e > 0.99993 (dada la cota t ≤ 2.00013 de la Prop. 20.8).
-  ABIERTO: el último margen, e ≥ 1 (el techo, t ≤ 2).
-  CONEXIÓN DEMOSTRABLE con la conjetura: cualquiera de sus dos vías da e = 1 en
-  todo cero; y con alturas distintas el par de Klein —que comparte cónica con
-  radios recíprocos— colapsa, lo que sólo ocurre en la cónica degenerada. -/
+  r(ρ) = |ρ − 1|/|ρ| is the Apollonian ratio of the foci 0 and 1; under Joukowski the
+  circle |w| = r goes to the confocal ellipse of semi-axes a = r + 1/r (the trace t) and
+  b = |r − 1/r|, with foci ±2 (`confocal_always`: a² − b² = 4).  Its eccentricity
+  is e = 2/a = 2/t: the Pappus classification by a single parameter (HPPS §2.1;
+  the Vitruvian modulus, CR).
+  PROVED for every zero: the classification (e = 1 ⟺ r = 1 ⟺ the line), the
+  floor e ≤ 1, that the Klein pair shares its conic, and the confinement
+  e > 0.99993 (given the bound t ≤ 2.00013 of Prop. 20.8).
+  OPEN: the last margin, e ≥ 1 (the ceiling, t ≤ 2).
+  PROVABLE CONNECTION with the conjecture: either of its two routes gives e = 1 at
+  every zero; and with distinct heights the Klein pair —which shares a conic with
+  reciprocal radii— collapses, which only happens in the degenerate conic. -/
 
-/-- La excentricidad de la cónica de razón apoloniana r: e = 2/(r + 1/r). -/
+/-- The eccentricity of the conic of Apollonian ratio r: e = 2/(r + 1/r). -/
 noncomputable def eccentricity (r : ℝ) : ℝ := 2 / ell_ap r
 
 theorem ell_ap_pos (r : ℝ) (hr : 0 < r) : 0 < ell_ap r := by
   unfold ell_ap; positivity
 
-/-- **[P*] El piso: e ≤ 1 para todo r > 0** (de `tr_r_ge_two`, t ≥ 2). -/
+/-- **[P*] The floor: e ≤ 1 for every r > 0** (from `tr_r_ge_two`, t ≥ 2). -/
 theorem eccentricity_le_one (r : ℝ) (hr : 0 < r) : eccentricity r ≤ 1 := by
   have h := tr_r_ge_two r hr
   have ha : ell_ap r = tr_r r := rfl
@@ -72223,7 +72223,7 @@ theorem eccentricity_le_one (r : ℝ) (hr : 0 < r) : eccentricity r ≤ 1 := by
   rw [div_le_one (ell_ap_pos r hr)]
   linarith
 
-/-- **[P*] La clasificación: e = 1 exactamente en la cónica degenerada, r = 1.** -/
+/-- **[P*] The classification: e = 1 exactly at the degenerate conic, r = 1.** -/
 theorem eccentricity_eq_one_iff (r : ℝ) (hr : 0 < r) : eccentricity r = 1 ↔ r = 1 := by
   constructor
   · intro h
@@ -72239,16 +72239,16 @@ theorem eccentricity_eq_one_iff (r : ℝ) (hr : 0 < r) : eccentricity r = 1 ↔ 
     unfold eccentricity ell_ap
     norm_num
 
-/-- **[P*] Lo abierto es de un solo lado:** con el piso, e ≥ 1 ⟺ e = 1. -/
+/-- **[P*] What is open is on one side only:** with the floor, e ≥ 1 ⟺ e = 1. -/
 theorem eccentricity_one_sided (r : ℝ) (hr : 0 < r) : 1 ≤ eccentricity r ↔ eccentricity r = 1 :=
   ⟨fun h => le_antisymm (eccentricity_le_one r hr) h, fun h => h.ge⟩
 
-/-- **[P*] El par de Klein comparte su cónica:** r y 1/r dan la misma excentricidad. -/
+/-- **[P*] The Klein pair shares its conic:** r and 1/r give the same eccentricity. -/
 theorem eccentricity_inv (r : ℝ) : eccentricity (1 / r) = eccentricity r := by
   unfold eccentricity ell_ap
   rw [one_div_one_div, add_comm]
 
-/-- **[P*] Para los ceros:** el cero y su pareja 1 − ρ están en la misma cónica. -/
+/-- **[P*] For the zeros:** the zero and its partner 1 − ρ are on the same conic. -/
 theorem klein_pair_shares_the_conic (z : Chi5Zero) :
     eccentricity (zeroCoord (1 - z.ρ)) = eccentricity (zeroCoord z.ρ) := by
   have h := (the_klein_action_on_the_coordinate z).2.1
@@ -72258,21 +72258,21 @@ theorem klein_pair_shares_the_conic (z : Chi5Zero) :
     field_simp; linarith [h]
   rw [hinv, eccentricity_inv]
 
-/-- **[P*] El confinamiento:** si t ≤ 2.00013 (Prop. 20.8, con la altura del primer
-    cero), la excentricidad está a menos de 7·10⁻⁵ de 1. -/
+/-- **[P*] The confinement:** if t ≤ 2.00013 (Prop. 20.8, with the height of the first
+    zero), the eccentricity is within 7·10⁻⁵ of 1. -/
 theorem eccentricity_confined (r : ℝ) (hr : 0 < r) (ht : ell_ap r ≤ 2.00013) :
     0.99993 < eccentricity r := by
   unfold eccentricity
   rw [lt_div_iff₀ (ell_ap_pos r hr)]
   nlinarith
 
-/-- **[P*] El lado estructural es discreto:** una traza entera menor que 3 sólo deja la
-    cónica degenerada (`trace_integer_plus_bound`). -/
+/-- **[P*] The structural side is discrete:** an integer trace less than 3 leaves only the
+    degenerate conic (`trace_integer_plus_bound`). -/
 theorem integral_trace_gives_degenerate (r : ℝ) (hr : 0 < r) (m : ℤ)
     (hm : (m : ℝ) = ell_ap r) (hlt : ell_ap r < 3) : eccentricity r = 1 :=
   (eccentricity_eq_one_iff r hr).mpr (trace_integer_plus_bound r hr m hm hlt).2
 
-/-- **[P*] La cónica de un cero es la degenerada exactamente en la línea.** -/
+/-- **[P*] The conic of a zero is the degenerate one exactly on the line.** -/
 theorem zero_conic_degenerate_iff_line (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) :
     eccentricity (zeroCoord ρ) = 1 ↔ ρ.re = 1 / 2 := by
   have hρ : ρ ≠ 0 := by intro h; rw [h] at h0; simp at h0
@@ -72287,16 +72287,16 @@ theorem zero_conic_degenerate_iff_line (ρ : ℂ) (h0 : 0 < ρ.re) (h1 : ρ.re <
   rw [eccentricity_eq_one_iff _ hpos]
   exact liMap_on_unit_circle_iff ρ hρ
 
-/-- **[P*] Conexión con la conjetura, vía (ii):** la conjetura (con la equivalencia
-    clásica) pone a todo cero en la cónica degenerada. -/
+/-- **[P*] Connection with the conjecture, via (ii):** the conjecture (with the classical
+    equivalence) puts every zero on the degenerate conic. -/
 theorem conic_degenerates_from_exact_closure (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf)
     (E : envelope_inv) (h : ExactClosure Lf Z E) (hC : ClassicalHalfScale Lf) :
     ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → Lf ρ = 0 → eccentricity (zeroCoord ρ) = 1 := by
   intro ρ h0 h1 hz
   exact (zero_conic_degenerate_iff_line ρ h0 h1).mpr (the_line_from_exact_closure Lf Z E h hC ρ h0 h1 hz)
 
-/-- **[P*] Conexión con la conjetura, vía (iii):** alturas exactas y distintas (sin
-    entrada clásica) ponen a todo cero en la cónica degenerada. -/
+/-- **[P*] Connection with the conjecture, via (iii):** exact and distinct heights (without
+    classical input) put every zero on the degenerate conic. -/
 theorem conic_degenerates_from_exact_heights (Lf : ℂ → ℂ) (hfe : functional_equation Lf)
     (hrc : real_coefficients Lf) (Z : l_zero_enumeration Lf)
     (hinj : Function.Injective (fun n => (Z.ρ n).im)) :
@@ -72305,9 +72305,9 @@ theorem conic_degenerates_from_exact_heights (Lf : ℂ → ℂ) (hfe : functiona
   exact (zero_conic_degenerate_iff_line ρ h0 h1).mpr
     (the_line_from_injective_heights Lf hfe hrc Z hinj ρ ⟨h0, h1, hz⟩)
 
-/-- **[P*] Por qué las alturas distintas cierran el margen:** un par que comparte cónica
-    con radios recíprocos r y 1/r y que colapsa a un solo punto (r = 1/r) está en la
-    cónica degenerada. -/
+/-- **[P*] Why distinct heights close the margin:** a pair that shares a conic
+    with reciprocal radii r and 1/r and that collapses to a single point (r = 1/r) lies on the
+    degenerate conic. -/
 theorem collapsed_pair_is_degenerate (r : ℝ) (hr : 0 < r) (h : r = 1 / r) :
     eccentricity r = 1 := by
   have h2 : r * r = 1 := by
@@ -72353,24 +72353,24 @@ theorem the_line_from_assembled_closure (Lf : ℂ → ℂ) (Z : l_zero_enumerati
 
 /-! ## §6c  Clause (iii) as a limit (integration, October 16; node EM1)
 
-  `assembledCorrection` es una `∑'`.  Con el residuo verdadero, sus términos sobre los
-  primos son χ₅(p)·log p·p^{−1/2}·sen(T log p)/log p; la serie de valores absolutos
-  diverge, y en ℝ ser sumable es serlo absolutamente: la `∑'` vale 0 para todo T, y la
-  cláusula queda Im ρₙ = E⁻¹(n).  Aquí la corrección es el límite de las sumas
-  parciales.  Que ese límite exista es parte del contenido de la conjetura. -/
+  `assembledCorrection` is a `∑'`.  With the true residue, its terms over the
+  primes are χ₅(p)·log p·p^{−1/2}·sen(T log p)/log p; the series of absolute values
+  diverges, and in ℝ being summable means being absolutely summable: the `∑'` equals 0 for every T, and the
+  clause becomes Im ρₙ = E⁻¹(n).  Here the correction is the limit of the partial
+  sums.  That this limit exists is part of the content of the conjecture. -/
 
-/-- Sumas parciales de la corrección ensamblada. -/
+/-- Partial sums of the assembled correction. -/
 def assembled_partial (r : ZMod 20 → ℝ → ℝ) (T : ℝ) (N : ℕ) : ℝ :=
   -(1 / Real.pi) * ∑ n ∈ Finset.range N, ∑ a ∈ ztwenty_star,
       ((chi5at a : ℤ) : ℝ) * (r a ((n : ℝ) + 2) - r a ((n : ℝ) + 1))
         * (((n : ℝ) + 2) ^ (-(1 / 2 : ℝ)) * Real.sin (T * Real.log ((n : ℝ) + 2))
             / Real.log ((n : ℝ) + 2))
 
-/-- **(iii), como límite:** la corrección es el límite de las parciales. -/
+/-- **(iii), as a limit:** the correction is the limit of the partial sums. -/
 def CorrectionIsLimit (law : class_residual_law) : Prop :=
   ∀ T, Filter.Tendsto (assembled_partial law.r T) Filter.atTop (nhds (law.corr T))
 
-/-- **[O] La conjetura de cierre con la cláusula (iii) como límite.** -/
+/-- **[O] The closure conjecture with clause (iii) as a limit.** -/
 def ExactClosureAssembledLim (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E : envelope_inv) : Prop :=
   ∃ law : class_residual_law,
     (∀ a x, law.r a x = trueResidual a x) ∧
@@ -72378,8 +72378,8 @@ def ExactClosureAssembledLim (Lf : ℂ → ℂ) (Z : l_zero_enumeration Lf) (E :
     CorrectionIsLimit law ∧
     (∀ n : ℕ, (Z.ρ n).im = E.Einv ((n : ℝ) - law.corr (Z.ρ n).im))
 
-/-- **[P*] La forma con límite implica la primera**, así que todo lo probado desde
-    `ExactClosure` vale para ella. -/
+/-- **[P*] The limit form implies the first**, so everything proved from
+    `ExactClosure` holds for it. -/
 theorem exact_closure_of_assembled_lim {Lf : ℂ → ℂ} {Z : l_zero_enumeration Lf} {E : envelope_inv}
     (h : ExactClosureAssembledLim Lf Z E) : ExactClosure Lf Z E := by
   obtain ⟨law, hr, hs, _, hh⟩ := h
@@ -72396,21 +72396,21 @@ end PaperClosureLayer
 
 section PaperPadicLayer
 /-
-  F1Paper/PadicPolar.lean — R1 y S¹ separados en cada lugar p-ádico, sin ℝ ni ℂ
+  F1Paper/PadicPolar.lean — R1 and S¹ separated at each p-adic place, without ℝ or ℂ
 
-  §1  ℤ[φ] es un δ-anillo en cada primo p ≠ 5 (Bhatt–Scholze, Obs. 2.2–2.3):
-      ψ_p(a) = a^p + p·δ_p(a).  Sale directo de `frobenius_congruence` del
-      corpus.  δ_p mide, en cada primo, la discrepancia entre la mitad
-      multiplicativa (la torre, φ ↦ φ^p) y la aditiva (Artin, ψ_p).
-  §2  La tabla explícita de δ_p(φ) para p ≤ 31, con los números de Fibonacci.
-  §3  Forma polar p-ádica de φ: φ = [φ̄]·⟨φ⟩, parte angular (Teichmüller, una
-      raíz de la unidad: S¹) por parte radial (unidad principal ≡ 1: R1).
-      En 2 la parte angular es ω (retículo hexagonal); en 3 su cuadrado es
-      ±i (retículo de Gauss).  Modelos finitos exactos: ℤ[φ]/2⁸ y ℤ[φ]/3⁵.
-  §4  Mersenne: M_e ≡ 1 (mód 3) para e impar, y M_e mód 60 lo fija e mód 4.
+  §1  ℤ[φ] is a δ-ring at each prime p ≠ 5 (Bhatt–Scholze, Obs. 2.2–2.3):
+      ψ_p(a) = a^p + p·δ_p(a).  It comes directly from `frobenius_congruence` of the
+      corpus.  δ_p measures, at each prime, the discrepancy between the multiplicative
+      half (the tower, φ ↦ φ^p) and the additive one (Artin, ψ_p).
+  §2  The explicit table of δ_p(φ) for p ≤ 31, with the Fibonacci numbers.
+  §3  p-adic polar form of φ: φ = [φ̄]·⟨φ⟩, angular part (Teichmüller, a
+      root of unity: S¹) times radial part (principal unit ≡ 1: R1).
+      At 2 the angular part is ω (hexagonal lattice); at 3 its square is
+      ±i (Gaussian lattice).  Exact finite models: ℤ[φ]/2⁸ and ℤ[φ]/3⁵.
+  §4  Mersenne: M_e ≡ 1 (mod 3) for e odd, and M_e mod 60 is fixed by e mod 4.
 
-  Ningún enunciado usa ℝ ni ℂ.  Tiers: P* (escrito, sin compilar); §2–§4 se
-  cierran por `decide` / inducción.
+  No statement uses ℝ or ℂ.  Tiers: P* (written, not compiled); §2–§4 are
+  closed by `decide` / induction.
 -/
 
 noncomputable section
@@ -72420,10 +72420,10 @@ namespace F1PaperPadic
 
 /-! ## §1  ℤ[φ] is a δ-ring at every p ≠ 5 -/
 
-/-- **[P*] La p-derivación existe:** para todo primo p ≠ 5 y todo a ∈ ℤ[φ] hay
-    δ_p(a) ∈ ℤ[φ] con ψ_p(a) = a^p + p·δ_p(a).  Es la definición de δ-anillo de
-    Bhatt–Scholze (Obs. 2.2), y por la Obs. 2.3 equivale a la λ-estructura
-    p-típica de Borger que el paper construye (Teorema 9.3). -/
+/-- **[P*] The p-derivation exists:** for every prime p ≠ 5 and every a ∈ ℤ[φ] there is
+    δ_p(a) ∈ ℤ[φ] with ψ_p(a) = a^p + p·δ_p(a).  This is the definition of a δ-ring of
+    Bhatt–Scholze (Obs. 2.2), and by Obs. 2.3 it is equivalent to the p-typical
+    λ-structure of Borger that the paper constructs (Theorem 9.3). -/
 theorem delta_structure_exists {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) (a : Zφ) :
     ∃ d : Zφ, ψ p a = a ^ p + (p : Zφ) * d := by
   have h := frobenius_congruence hp hp5 a
@@ -72431,16 +72431,16 @@ theorem delta_structure_exists {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) (a : Zφ
   obtain ⟨d, hd⟩ := h
   exact ⟨d, by linear_combination hd⟩
 
-/-! ## §2  La tabla de δ_p(φ): la discrepancia multiplicativo / aditivo
+/-! ## §2  The table of δ_p(φ): the multiplicative / additive discrepancy
 
-  Con φ^p = F_p·φ + F_{p−1} y ψ_p(φ) = φ (p descompuesto) o 1 − φ (p inerte),
-  δ_p(φ) = a + b·φ con
-     descompuesto:  p·a = −F_{p−1},     p·b = 1 − F_p,
-     inerte:        p·a = 1 − F_{p−1},  p·b = −1 − F_p.
+  With φ^p = F_p·φ + F_{p−1} and ψ_p(φ) = φ (p split) or 1 − φ (p inert),
+  δ_p(φ) = a + b·φ with
+     split:  p·a = −F_{p−1},     p·b = 1 − F_p,
+     inert:  p·a = 1 − F_{p−1},  p·b = −1 − F_p.
   [N] |δ_p(φ)| / (φ^p/p) = 1.236 (p = 2), 1.146 (3), 1.021 (7), 0.992 (11),
-  …, 0.999999 (31): la discrepancia tiene el tamaño radial φ^p/p. -/
+  …, 0.999999 (31): the discrepancy has the radial size φ^p/p. -/
 
-/-- **[P*] Los primos inertes 2, 3, 7, 13, 17, 23: δ_p(φ) entero.** -/
+/-- **[P*] The inert primes 2, 3, 7, 13, 17, 23: δ_p(φ) is an integer.** -/
 theorem delta_table_inert :
     (2 * (0 : ℤ) = 1 - (Nat.fib 1 : ℤ) ∧ 2 * (-1 : ℤ) = -1 - (Nat.fib 2 : ℤ)) ∧
     (3 * (0 : ℤ) = 1 - (Nat.fib 2 : ℤ) ∧ 3 * (-1 : ℤ) = -1 - (Nat.fib 3 : ℤ)) ∧
@@ -72450,7 +72450,7 @@ theorem delta_table_inert :
     (23 * (-770 : ℤ) = 1 - (Nat.fib 22 : ℤ) ∧ 23 * (-1246 : ℤ) = -1 - (Nat.fib 23 : ℤ)) := by
   decide
 
-/-- **[P*] Los primos descompuestos 11, 19, 29, 31: δ_p(φ) entero.** -/
+/-- **[P*] The split primes 11, 19, 29, 31: δ_p(φ) is an integer.** -/
 theorem delta_table_split :
     (11 * (-5 : ℤ) = -(Nat.fib 10 : ℤ) ∧ 11 * (-8 : ℤ) = 1 - (Nat.fib 11 : ℤ)) ∧
     (19 * (-136 : ℤ) = -(Nat.fib 18 : ℤ) ∧ 19 * (-220 : ℤ) = 1 - (Nat.fib 19 : ℤ)) ∧
@@ -72460,7 +72460,7 @@ theorem delta_table_split :
 
 /-! ## §3  Polar p-adic form of φ, in exact finite models
 
-  Un elemento de ℤ[φ]/m es un par (a, b) ↔ a + b·φ, con φ² = φ + 1:
+  An element of ℤ[φ]/m is a pair (a, b) ↔ a + b·φ, with φ² = φ + 1:
      (a + bφ)(c + dφ) = (ac + bd) + (ad + bc + bd)φ. -/
 
 /-- Producto en ℤ[φ]/m. -/
@@ -72472,21 +72472,21 @@ def gpow (m : ℕ) (x : ℕ × ℕ) : ℕ → ℕ × ℕ
   | 0 => (1 % m, 0)
   | n + 1 => gmul m (gpow m x n) x
 
-/-- Reducción de un par módulo q. -/
+/-- Reduction of a pair modulo q. -/
 def gred (q : ℕ) (x : ℕ × ℕ) : ℕ × ℕ := (x.1 % q, x.2 % q)
 
-/-- El representante de Teichmüller de φ en ℤ₂[φ], módulo 2⁸. -/
+/-- The Teichmüller representative of φ in ℤ₂[φ], modulo 2⁸. -/
 def teich2 : ℕ × ℕ := (226, 59)
 
-/-- El representante de Teichmüller de φ en ℤ₃[φ], módulo 3⁵. -/
+/-- The Teichmüller representative of φ in ℤ₃[φ], modulo 3⁵. -/
 def teich3 : ℕ × ℕ := (129, 7)
 
-/-- **[P*] En 2, la parte angular de φ es ω (retículo hexagonal), a precisión 2⁸.**
-    (En 𝔽₄ es `PCFGranularity.ord_phi_bar_mod_two`; la elección del levantamiento
-    φ̄ ↦ ω la fija el lugar arquimediano, `PCFGranularity.conjugate_reduces_to_other_generator`;
-    ver §8.)
-    [φ̄] ≡ φ (mód 2), [φ̄]³ = 1 y [φ̄]² + [φ̄] + 1 = 0 módulo 2⁸; la parte radial
-    ⟨φ⟩ = φ·[φ̄]⁻¹ = φ·[φ̄]² es ≡ 1 (mód 2). -/
+/-- **[P*] At 2, the angular part of φ is ω (hexagonal lattice), to precision 2⁸.**
+    (In 𝔽₄ this is `PCFGranularity.ord_phi_bar_mod_two`; the choice of the lift
+    φ̄ ↦ ω is fixed by the Archimedean place, `PCFGranularity.conjugate_reduces_to_other_generator`;
+    see §8.)
+    [φ̄] ≡ φ (mod 2), [φ̄]³ = 1 and [φ̄]² + [φ̄] + 1 = 0 modulo 2⁸; the radial part
+    ⟨φ⟩ = φ·[φ̄]⁻¹ = φ·[φ̄]² is ≡ 1 (mod 2). -/
 theorem polar_at_two :
     gred 2 teich2 = (0, 1) ∧
     gpow 256 teich2 3 = (1, 0) ∧
@@ -72495,9 +72495,9 @@ theorem polar_at_two :
     gred 2 (gmul 256 (0, 1) (gpow 256 teich2 2)) = (1, 0) := by
   decide
 
-/-- **[P*] En 3, el cuadrado de la parte angular de φ es ±i (retículo de Gauss).**
-    [φ̄] ≡ φ (mód 3), [φ̄]⁸ = 1, [φ̄]⁴ = −1 y ([φ̄]²)² = −1 módulo 3⁵; la parte
-    radial ⟨φ⟩ = φ·[φ̄]⁷ es ≡ 1 (mód 3). -/
+/-- **[P*] At 3, the square of the angular part of φ is ±i (Gaussian lattice).**
+    [φ̄] ≡ φ (mod 3), [φ̄]⁸ = 1, [φ̄]⁴ = −1 and ([φ̄]²)² = −1 modulo 3⁵; the radial
+    part ⟨φ⟩ = φ·[φ̄]⁷ is ≡ 1 (mod 3). -/
 theorem polar_at_three :
     gred 3 teich3 = (0, 1) ∧
     gpow 243 teich3 8 = (1, 0) ∧
@@ -72506,9 +72506,9 @@ theorem polar_at_three :
     gred 3 (gmul 243 (0, 1) (gpow 243 teich3 7)) = (1, 0) := by
   decide
 
-/-- **[P*] Las dos juntas.**  La parte angular de φ en 2 tiene orden 3 (ω) y la de 3
-    tiene orden 8 con cuadrado de orden 4 (i): los órdenes 3 y 4 de los retículos
-    hexagonal y de Gauss, cuyo mínimo común múltiplo es 12. -/
+/-- **[P*] The two together.**  The angular part of φ at 2 has order 3 (ω) and that at 3
+    has order 8 with square of order 4 (i): the orders 3 and 4 of the hexagonal and
+    Gaussian lattices, whose least common multiple is 12. -/
 theorem angular_parts_give_twelve :
     gpow 256 teich2 1 ≠ (1, 0) ∧ gpow 256 teich2 3 = (1, 0) ∧
     gpow 243 (gmul 243 teich3 teich3) 2 ≠ (1, 0) ∧
@@ -72518,7 +72518,7 @@ theorem angular_parts_give_twelve :
 
 /-! ## §4  Mersenne: mod 3 and mod 60 -/
 
-/-- **[P*]** 2^(2n+1) ≡ 2 (mód 3): `F1PCFUnified.two_pow_odd_mod_three` leído en ℕ. -/
+/-- **[P*]** 2^(2n+1) ≡ 2 (mod 3): `F1PCFUnified.two_pow_odd_mod_three` read in ℕ. -/
 theorem two_pow_odd_mod_three_nat (n : ℕ) : 2 ^ (2 * n + 1) % 3 = 2 := by
   induction n with
   | zero => decide
@@ -72526,13 +72526,13 @@ theorem two_pow_odd_mod_three_nat (n : ℕ) : 2 ^ (2 * n + 1) % 3 = 2 := by
     rw [show 2 * (k + 1) + 1 = (2 * k + 1) + 2 by ring, pow_add, Nat.mul_mod, ih]
     norm_num
 
-/-- **[P*] Mersenne con exponente impar:** M = 2^(2n+1) − 1 ≡ 1 (mód 3). -/
+/-- **[P*] Mersenne with odd exponent:** M = 2^(2n+1) − 1 ≡ 1 (mod 3). -/
 theorem mersenne_odd_mod_three (n : ℕ) : (2 ^ (2 * n + 1) - 1) % 3 = 1 := by
   have h := two_pow_odd_mod_three_nat n
   have h2 : 2 ^ (2 * n + 1) = 3 * (2 ^ (2 * n + 1) / 3) + 2 := by omega
   omega
 
-/-- **[P*]** 2^(4n+3) ≡ 8 y 2^(4n+5) ≡ 32 (mód 60). -/
+/-- **[P*]** 2^(4n+3) ≡ 8 and 2^(4n+5) ≡ 32 (mod 60). -/
 theorem two_pow_mod_sixty (n : ℕ) :
     2 ^ (4 * n + 3) % 60 = 8 ∧ 2 ^ (4 * n + 5) % 60 = 32 := by
   induction n with
@@ -72545,7 +72545,7 @@ theorem two_pow_mod_sixty (n : ℕ) :
     · rw [show 4 * (k + 1) + 5 = (4 * k + 5) + 4 by ring, pow_add, Nat.mul_mod, h5]
       norm_num
 
-/-- **[P*] Mersenne mód 60:** e ≡ 3 (mód 4) ⟹ M_e ≡ 7; e ≡ 1 (mód 4), e ≥ 5 ⟹ M_e ≡ 31. -/
+/-- **[P*] Mersenne mod 60:** e ≡ 3 (mod 4) ⟹ M_e ≡ 7; e ≡ 1 (mod 4), e ≥ 5 ⟹ M_e ≡ 31. -/
 theorem mersenne_mod_sixty (n : ℕ) :
     (2 ^ (4 * n + 3) - 1) % 60 = 7 ∧ (2 ^ (4 * n + 5) - 1) % 60 = 31 := by
   obtain ⟨h3, h5⟩ := two_pow_mod_sixty n
@@ -72553,7 +72553,7 @@ theorem mersenne_mod_sixty (n : ℕ) :
   have h5' : 2 ^ (4 * n + 5) = 60 * (2 ^ (4 * n + 5) / 60) + 32 := by omega
   omega
 
-/-- **[P*] Comprobación en los exponentes de Mersenne 3, 5, 7, 13, 17, 19, 31.** -/
+/-- **[P*] Check at the Mersenne exponents 3, 5, 7, 13, 17, 19, 31.** -/
 theorem mersenne_classes_checked :
     (2 ^ 3 - 1) % 60 = 7 ∧ (2 ^ 5 - 1) % 60 = 31 ∧ (2 ^ 7 - 1) % 60 = 7 ∧
     (2 ^ 13 - 1) % 60 = 31 ∧ (2 ^ 17 - 1) % 60 = 31 ∧ (2 ^ 19 - 1) % 60 = 7 ∧
@@ -72562,19 +72562,19 @@ theorem mersenne_classes_checked :
 
 /-! ## §5  The 8 classes of Grisales Herrera and the angular part of φ
 
-  La clase de p módulo 20 fija la parte 2-ádica (binaria / de Gauss) del orden
-  de la parte angular [φ̄]_p, salvo exactamente en el núcleo de G, {1, 9}.
-  · p inerte (clases 3, 7, 13, 17): el Frobenius es la conjugación, luego
-    φ̄^(p+1) = N(φ) = −1; el orden e divide a 2(p+1) y no a p+1, así que
-    v₂(e) = v₂(2(p+1)).  En 13 y 17 (p ≡ 1 mód 4) eso es v₂(e) = 2: la parte
-    angular contiene exactamente i (Gauss); en 3 y 7, v₂(e) ≥ 3 (ζ₈ y más).
-  · p descompuesto ≡ 3 (mód 4) (clases 11, 19): v₂(e) = 1.
-  · p en ker G = {1, 9}: v₂(e) NO lo fija la clase (41: 3; 61: 2; 101: 1).
-  [N] p < 6000: 100 % en las seis clases fijadas; variable en {1, 9}.
-  [T] La prueba para los inertes es la línea de arriba; aquí se verifica en
-  los primos inertes y descompuestos hasta 79. -/
+  The class of p modulo 20 fixes the 2-adic (binary / Gaussian) part of the order
+  of the angular part [φ̄]_p, except exactly on the kernel of G, {1, 9}.
+  · p inert (classes 3, 7, 13, 17): the Frobenius is the conjugation, hence
+    φ̄^(p+1) = N(φ) = −1; the order e divides 2(p+1) and does not divide p+1, so
+    v₂(e) = v₂(2(p+1)).  At 13 and 17 (p ≡ 1 mod 4) this is v₂(e) = 2: the angular
+    part contains exactly i (Gauss); at 3 and 7, v₂(e) ≥ 3 (ζ₈ and beyond).
+  · p split, ≡ 3 (mod 4) (classes 11, 19): v₂(e) = 1.
+  · p in ker G = {1, 9}: v₂(e) is NOT fixed by the class (41: 3; 61: 2; 101: 1).
+  [N] p < 6000: 100 % in the six fixed classes; variable in {1, 9}.
+  [T] The proof for the inert primes is the line above; here it is verified at
+  the inert and split primes up to 79. -/
 
-/-- **[P*] En los primos inertes 3, 7, 13, 17, 23, 37, 43, 47: φ^(p+1) ≡ −1.** -/
+/-- **[P*] At the inert primes 3, 7, 13, 17, 23, 37, 43, 47: φ^(p+1) ≡ −1.** -/
 theorem inert_norm_is_minus_one :
     gpow 3 (0, 1) 4 = (2, 0) ∧ gpow 7 (0, 1) 8 = (6, 0) ∧
     gpow 13 (0, 1) 14 = (12, 0) ∧ gpow 17 (0, 1) 18 = (16, 0) ∧
@@ -72582,8 +72582,8 @@ theorem inert_norm_is_minus_one :
     gpow 43 (0, 1) 44 = (42, 0) ∧ gpow 47 (0, 1) 48 = (46, 0) := by
   decide
 
-/-- **[P*] En los descompuestos ≡ 3 (mód 4) 11, 19, 31, 59: φ^((p−1)/2) ≠ 1 y
-    φ^(p−1) = 1, luego v₂(orden) = 1.** -/
+/-- **[P*] At the split primes ≡ 3 (mod 4) 11, 19, 31, 59: φ^((p−1)/2) ≠ 1 and
+    φ^(p−1) = 1, hence v₂(order) = 1.** -/
 theorem split_three_mod_four_two_part :
     (gpow 11 (0, 1) 5 ≠ (1, 0) ∧ gpow 11 (0, 1) 10 = (1, 0)) ∧
     (gpow 19 (0, 1) 9 ≠ (1, 0) ∧ gpow 19 (0, 1) 18 = (1, 0)) ∧
@@ -72591,24 +72591,24 @@ theorem split_three_mod_four_two_part :
     (gpow 59 (0, 1) 29 ≠ (1, 0) ∧ gpow 59 (0, 1) 58 = (1, 0)) := by
   decide
 
-/-- **[P*] En el núcleo de G la clase no fija la parte 2-ádica:** 41 y 101 son
-    ambos ≡ 1 (mód 20), pero φ^((p−1)/2) = 1 en 101 y ≠ 1 en 41. -/
+/-- **[P*] On the kernel of G the class does not fix the 2-adic part:** 41 and 101 are
+    both ≡ 1 (mod 20), but φ^((p−1)/2) = 1 at 101 and ≠ 1 at 41. -/
 theorem kernel_classes_do_not_fix_it :
     gpow 41 (0, 1) 20 ≠ (1, 0) ∧ gpow 101 (0, 1) 50 = (1, 0) := by
   decide
 
 /-! ## §6  The eigenvalues of Ω̂, read at the 2-adic place
 
-  Ω̂ = ½·diag(1, ω, ω²) (corpus).  Las dos piezas son 2-ádicas:
-  · el módulo ½ es |2|₂, la norma 2-ádica del primo 2; por la fórmula del
-    producto, |2|₂ = 1/|2|_∞ = φ^(−λ), que es el ½ del corpus (`mu_from_tower`);
-  · el ángulo ω es la parte angular de φ en 2 (`polar_at_two`): ℚ₂(√5) = ℚ₂(√−3),
-    porque −15 ≡ 1 (mód 16) es un cuadrado 2-ádico, y en ℤ₂[φ] la raíz de
-    Teichmüller de φ es una raíz cúbica primitiva de la unidad.
-  Así {½·ωᵏ} = {|2|₂·[φ̄]₂ᵏ}, bajo el encaje 2-ádico de ℚ(ω) (hay dos, que
-  intercambian ω y ω² y permutan los autovalores: el conjunto no cambia). -/
+  Ω̂ = ½·diag(1, ω, ω²) (corpus).  The two pieces are 2-adic:
+  · the modulus ½ is |2|₂, the 2-adic norm of the prime 2; by the product
+    formula, |2|₂ = 1/|2|_∞ = φ^(−λ), which is the ½ of the corpus (`mu_from_tower`);
+  · the angle ω is the angular part of φ at 2 (`polar_at_two`): ℚ₂(√5) = ℚ₂(√−3),
+    because −15 ≡ 1 (mod 16) is a 2-adic square, and in ℤ₂[φ] the Teichmüller root
+    of φ is a primitive cube root of unity.
+  Thus {½·ωᵏ} = {|2|₂·[φ̄]₂ᵏ}, under the 2-adic embedding of ℚ(ω) (there are two, which
+  exchange ω and ω² and permute the eigenvalues: the set does not change). -/
 
-/-- **[P*] El módulo de Ω̂ es la norma 2-ádica de 2, y cumple la fórmula del producto.** -/
+/-- **[P*] The modulus of Ω̂ is the 2-adic norm of 2, and it satisfies the product formula.** -/
 theorem half_is_two_adic_norm_of_two :
     padicNorm 2 2 = 1 / 2 ∧ (2 : ℚ) * padicNorm 2 2 = 1 := by
   have h : padicNorm 2 2 = (2 : ℚ)⁻¹ := by
@@ -72616,8 +72616,8 @@ theorem half_is_two_adic_norm_of_two :
     exact_mod_cast padicNorm.padicNorm_p_of_prime (p := 2)
   rw [h]; norm_num
 
-/-- **[P*] −15 es un cuadrado 2-ádico (al nivel 2⁸):** 39² ≡ −15 (mód 256), y en
-    general −15 ≡ 1 (mód 16).  Es la razón de ℚ₂(√5) = ℚ₂(√−3). -/
+/-- **[P*] −15 is a 2-adic square (at level 2⁸):** 39² ≡ −15 (mod 256), and in
+    general −15 ≡ 1 (mod 16).  This is the reason for ℚ₂(√5) = ℚ₂(√−3). -/
 theorem minus_fifteen_is_a_two_adic_square :
     (256 - 15) % 16 = 1 ∧ ∃ s : ℕ, s < 256 ∧ (s * s) % 256 = 256 - 15 := by
   refine ⟨by decide, ?_⟩
@@ -72625,13 +72625,13 @@ theorem minus_fifteen_is_a_two_adic_square :
 
 /-! ## §7  Mersenne: the exponent fixes class, type and sign; the range of appearance
 
-  (De la nota CR; aquí demostrado dentro de F1.)  El exponente e de M_e = 2^e − 1,
-  módulo 4, fija M_e módulo 5, módulo 20 y módulo 60; con ello el tipo de
-  descomposición en ℚ(√5) y el signo F_M (mód M).  Y para un primo q ≠ 2, 5:
-  q ∣ F_(q+1) ⟺ q es inerte (rango de aparición).  Los primos de Mersenne caen
-  en las clases 3, 7 u 11 (`mersenne_concentration_general`): nunca en ker G. -/
+  (From the note CR; here proved inside F1.)  The exponent e of M_e = 2^e − 1,
+  modulo 4, fixes M_e modulo 5, modulo 20 and modulo 60; with it, the decomposition
+  type in ℚ(√5) and the sign F_M (mod M).  And for a prime q ≠ 2, 5:
+  q ∣ F_(q+1) ⟺ q is inert (range of appearance).  The Mersenne primes fall
+  in the classes 3, 7 or 11 (`mersenne_concentration_general`): never in ker G. -/
 
-/-- **[P*]** 2^(4n+1) ≡ 2 y 2^(4n+3) ≡ 3 (mód 5). -/
+/-- **[P*]** 2^(4n+1) ≡ 2 and 2^(4n+3) ≡ 3 (mod 5). -/
 theorem two_pow_mod_five (n : ℕ) :
     2 ^ (4 * n + 1) % 5 = 2 ∧ 2 ^ (4 * n + 3) % 5 = 3 := by
   induction n with
@@ -72644,8 +72644,8 @@ theorem two_pow_mod_five (n : ℕ) :
     · rw [show 4 * (k + 1) + 3 = (4 * k + 3) + 4 by ring, pow_add, Nat.mul_mod, h3]
       norm_num
 
-/-- **[P*] El tipo de un Mersenne por su exponente:** e ≡ 1 (mód 4) ⟹ M_e ≡ 1 (mód 5),
-    descompuesto; e ≡ 3 (mód 4) ⟹ M_e ≡ 2 (mód 5), inerte; y M₂ = 3, inerte. -/
+/-- **[P*] The type of a Mersenne number by its exponent:** e ≡ 1 (mod 4) ⟹ M_e ≡ 1 (mod 5),
+    split; e ≡ 3 (mod 4) ⟹ M_e ≡ 2 (mod 5), inert; and M₂ = 3, inert. -/
 theorem mersenne_mod_five (n : ℕ) :
     (2 ^ (4 * n + 1) - 1) % 5 = 1 ∧ (2 ^ (4 * n + 3) - 1) % 5 = 2 ∧ (2 ^ 2 - 1) % 5 = 3 := by
   obtain ⟨h1, h3⟩ := two_pow_mod_five n
@@ -72653,14 +72653,14 @@ theorem mersenne_mod_five (n : ℕ) :
   have h3' : 2 ^ (4 * n + 3) = 5 * (2 ^ (4 * n + 3) / 5) + 3 := by omega
   refine ⟨by omega, by omega, by decide⟩
 
-/-- **[P*] La clase mód 20 por el exponente:** e ≡ 3 (mód 4) ⟹ 7; e ≡ 1 (mód 4), e ≥ 5 ⟹ 11. -/
+/-- **[P*] The class mod 20 by the exponent:** e ≡ 3 (mod 4) ⟹ 7; e ≡ 1 (mod 4), e ≥ 5 ⟹ 11. -/
 theorem mersenne_mod_twenty (n : ℕ) :
     (2 ^ (4 * n + 3) - 1) % 20 = 7 ∧ (2 ^ (4 * n + 5) - 1) % 20 = 11 := by
   obtain ⟨h7, h31⟩ := mersenne_mod_sixty n
   omega
 
-/-- **[P*] Rango de aparición y tipo:** para un primo q ≠ 2, 5, q ∣ F_(q+1) si y sólo si
-    q es inerte en ℚ(√5) (q ≡ 2, 3 mód 5).  De F_q y F_(q−1) mód q (corpus). -/
+/-- **[P*] Range of appearance and type:** for a prime q ≠ 2, 5, q ∣ F_(q+1) if and only if
+    q is inert in ℚ(√5) (q ≡ 2, 3 mod 5).  From F_q and F_(q−1) mod q (corpus). -/
 theorem fib_succ_zero_iff_inert {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : q ≠ 5) :
     ((Nat.fib (q + 1) : ZMod q) = 0) ↔
       (((q : ℕ) : ZMod 5) = 2 ∨ ((q : ℕ) : ZMod 5) = 3) := by
@@ -72705,8 +72705,8 @@ theorem fib_succ_zero_iff_inert {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : 
     simp only [zero_add, one_ne_zero, false_iff]
     rintro (h' | h') <;> rw [h] at h' <;> exact absurd h' (by decide)
 
-/-- **[P*] El rango de aparición separa los Mersenne inertes:** si M = 2^(4n+3) − 1 es
-    primo, M ∣ F_(M+1). -/
+/-- **[P*] The range of appearance separates the inert Mersenne numbers:** if M = 2^(4n+3) − 1 is
+    prime, M ∣ F_(M+1). -/
 theorem mersenne_inert_rank (n : ℕ) (hM : (2 ^ (4 * n + 3) - 1).Prime) :
     (Nat.fib ((2 ^ (4 * n + 3) - 1) + 1) : ZMod (2 ^ (4 * n + 3) - 1)) = 0 := by
   have h5 := (mersenne_mod_five n).2.1
@@ -72724,18 +72724,18 @@ theorem mersenne_inert_rank (n : ℕ) (hM : (2 ^ (4 * n + 3) - 1).Prime) :
 
 /-! ## §8  What the framework already had, brought to F1
 
-  Teoremas compilados del Lean de granularidad y del corpus (están en el
-  archivo unificado de F1, bloques 1, 10, 14 y 19), reunidos aquí con lo que
-  significan para la parte angular de φ:
-  · el lugar arquimediano elige el levantamiento φ̄ ↦ ω en 2;
-  · el orden del grupo de color ⟨φ̄⟩ es 3 en 2 y 8 en 3, par en todo inerte p ≥ 3,
-    y el menor grupo de cubierta es 6 = |μ₆|, el de las unidades de Eisenstein;
-  · con determinante +1 (traza 6) el primo 3 da orden 4: μ₄ = ℤ[i]^× (Gauss).
-    El det M = −1 es lo que fuerza Eisenstein y no Gauss;
-  · ker G = {1, 9} es la fibra (0,0) de las cuatro fibras ↔ cuatro caracteres,
-    y 1/μ₃ = |ker G| = 2 es el factor de contracción. -/
+  Compiled theorems from the granularity Lean and from the corpus (they are in the
+  unified F1 file, blocks 1, 10, 14 and 19), gathered here with what
+  they mean for the angular part of φ:
+  · the Archimedean place chooses the lift φ̄ ↦ ω at 2;
+  · the order of the colour group ⟨φ̄⟩ is 3 at 2 and 8 at 3, even at every inert p ≥ 3,
+    and the smallest covering group is 6 = |μ₆|, that of the Eisenstein units;
+  · with determinant +1 (trace 6) the prime 3 gives order 4: μ₄ = ℤ[i]^× (Gauss).
+    The det M = −1 is what forces Eisenstein and not Gauss;
+  · ker G = {1, 9} is the fibre (0,0) of the four fibres ↔ four characters,
+    and 1/μ₃ = |ker G| = 2 is the contraction factor. -/
 
-/-- **[P] Lo que la granularidad y el corpus ya demostraban sobre la parte angular.** -/
+/-- **[P] What granularity and the corpus already proved about the angular part.** -/
 theorem the_angular_part_in_the_framework :
     (type_of% @PCFGranularity.conjugate_reduces_to_other_generator) ∧
     (type_of% @PCFGranularity.ord_phi_bar_mod_two) ∧
@@ -72798,8 +72798,8 @@ theorem local_phase_contribution (r θ : ℝ) (hr : |r| < 1) :
     ring
   · rfl
 
-/-- **[P*] (c) La parte angular de φ no es función de la clase:** 7 y 47 (clase 7)
-    tienen órdenes 16 y 32; 13 y 113 (clase 13), 28 y 76. -/
+/-- **[P*] (c) The angular part of φ is not a function of the class:** 7 and 47 (class 7)
+    have orders 16 and 32; 13 and 113 (class 13), 28 and 76. -/
 theorem angular_order_not_a_function_of_the_class :
     (gpow 7 (0, 1) 16 = (1, 0) ∧ gpow 7 (0, 1) 8 ≠ (1, 0)) ∧
     (gpow 47 (0, 1) 32 = (1, 0) ∧ gpow 47 (0, 1) 16 ≠ (1, 0)) ∧
@@ -72807,8 +72807,8 @@ theorem angular_order_not_a_function_of_the_class :
     (gpow 113 (0, 1) 76 = (1, 0) ∧ gpow 113 (0, 1) 38 ≠ (1, 0) ∧ gpow 113 (0, 1) 4 ≠ (1, 0)) := by
   decide
 
-/-- **[P*] (d) El orden angular lleva la posición:** si e·i = p − 1 (o 2(p + 1)), p se
-    recupera de e e i. -/
+/-- **[P*] (d) The angular order carries the position:** if e·i = p − 1 (or 2(p + 1)), p is
+    recovered from e and i. -/
 theorem position_from_angular_order (p e i : ℕ) :
     (1 ≤ p → p - 1 = e * i → p = e * i + 1) ∧
     (2 * (p + 1) = e * i → p = e * i / 2 - 1) := by
@@ -72818,27 +72818,27 @@ theorem position_from_angular_order (p e i : ℕ) :
 
 /-! ## §10  Euler: from + to ×, and what the φ tower knows about each prime
 
-  (1) Euler (1737): Σ 1/n^s = ∏_p (1 − p^(−s))⁻¹ para Re s > 1: es
-      `F1PCFUnified.euler_product_identity` del corpus (Mathlib).
-  (2) Su logaritmo, término local: −log(1 − x) = Σ x^(k+1)/(k+1) (el 1/k del lema
-      local, §9) — en s real sólo hay magnitudes.
-  (3) En s = 2 el producto sobre los primos es π²/6: el π del círculo sale ya de
-      las magnitudes de los primos.
-  (4) En s = 1 diverge: Σ_p 1/p = ∞.
-  (5) La coordenada de un primo en la torre de φ es su valuación dorada
-      `log_phi p` (corpus; Prop. 8.5, Obs. 8.10, Prop. 20.12): σ_p = log_φ p, con
-      log p = σ_p·log φ y φ^(σ_p) = p; la del 2 es λ_log; la de 2^e es e·λ_log, y
-      la de M_e = 2^e − 1 es e·λ_log + log_φ(1 − 2^(−e)).
-  (6) El nivel 60: los caracteres de Gauss (χ₋₄), Eisenstein (χ₋₃) y el dorado (χ₅)
-      dependen de p sólo mód 60; los Mersenne (e ≥ 2) son ≡ 3 (mód 4) y, con e
-      impar, ≡ 1 (mód 3): inertes en Gauss, descompuestos en Eisenstein. -/
+  (1) Euler (1737): Σ 1/n^s = ∏_p (1 − p^(−s))⁻¹ for Re s > 1: it is
+      `F1PCFUnified.euler_product_identity` of the corpus (Mathlib).
+  (2) Its logarithm, local term: −log(1 − x) = Σ x^(k+1)/(k+1) (the 1/k of the local
+      lemma, §9) — at real s there are only magnitudes.
+  (3) At s = 2 the product over the primes is π²/6: the π of the circle already comes out of
+      the magnitudes of the primes.
+  (4) At s = 1 it diverges: Σ_p 1/p = ∞.
+  (5) The coordinate of a prime in the φ tower is its golden valuation
+      `log_phi p` (corpus; Prop. 8.5, Obs. 8.10, Prop. 20.12): σ_p = log_φ p, with
+      log p = σ_p·log φ and φ^(σ_p) = p; that of 2 is λ_log; that of 2^e is e·λ_log, and
+      that of M_e = 2^e − 1 is e·λ_log + log_φ(1 − 2^(−e)).
+  (6) The level 60: the characters of Gauss (χ₋₄), Eisenstein (χ₋₃) and the golden one (χ₅)
+      depend on p only mod 60; the Mersenne numbers (e ≥ 2) are ≡ 3 (mod 4) and, with e
+      odd, ≡ 1 (mod 3): inert in Gauss, split in Eisenstein. -/
 
-/-- **[P*] (2) El logaritmo del factor local, en s real** (Mathlib). -/
+/-- **[P*] (2) The logarithm of the local factor, at real s** (Mathlib). -/
 theorem euler_log_local_factor :
     type_of% @Real.hasSum_pow_div_log_of_abs_lt_one :=
   @Real.hasSum_pow_div_log_of_abs_lt_one
 
-/-- **[P*] (3) En s = 2, el producto sobre los primos es π²/6.** -/
+/-- **[P*] (3) At s = 2, the product over the primes is π²/6.** -/
 theorem euler_product_at_two :
     ∏' p : Nat.Primes, (1 - (p : ℂ) ^ (-(2 : ℂ)))⁻¹ = riemannZeta 2 ∧
     riemannZeta 2 = (Real.pi : ℂ) ^ 2 / 6 :=
