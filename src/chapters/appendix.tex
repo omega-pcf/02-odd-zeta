@@ -25,7 +25,7 @@ statement in the text), not its status; the four tables below carry no status co
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
 \toprule Claim & Kind & Declaration & Note\\\midrule\endhead
 $\chi_5(p)\equiv F_p\pmod p$, all $p\ne5$ & Lean & \texttt{S1Closure.chi5\_fib\_all\_primes}; \texttt{lambda\_structure\_gives\_chi5}; \texttt{frobenius\_unique.fib\_eq\_sign} & Supersedes the tabulation over six primes (\texttt{fib\_split\_criterion}).\\
-$F_{p-1}\bmod p$ & Lean & \texttt{F1Pendientes.fib\_pred\_from\_mod5} & New.\\
+$F_{p-1}\bmod p$ & Lean & \texttt{F1Pending.fib\_pred\_from\_mod5} & New.\\
 Pisano period $\pi(5)=20$ & Lean & \texttt{pisano\_five\_is\_twenty} & Closes a gap of the compiled file (modular step).\\
 $\zeta(2k+1)=\zeta_K(2k+1)/L(2k+1,\chi_5)$, every $k\ge1$ & Lean & \texttt{F1PaperNew.zeta\_odd\_pentagonal\_determination\_unconditional} & Discharges the hypothesis $L(2k+1,\chi_5)\ne0$, which carries a certificate of derivation (\witness[zeta\_odd\_pentagonal\_determination]{P}) from Mathlib's non-vanishing on $\Re s\ge1$.\\
 $L_{2m}<3\iff m=0$, every $m$ & Lean & \texttt{F1PaperNew.even\_lucas\_below\_three\_iff} & Extends \texttt{bound\_selects\_one}, which checks the first five values.\\
@@ -74,7 +74,7 @@ Spectral embedding on zeros $\Rightarrow$ \Ecore & Lean & \texttt{the\_zero\_res
 Minimum spacing as input & Stmt & \texttt{MinSpacing} (definition) & Its global form is refuted (\texttt{no\_uniform\_m\_of\_vanishing\_spacing}).\\
 Radius in the tower & Lean & \texttt{position\_is\_interval\_meets\_discreteness}, \texttt{radius\_one\_is\_E} & $r=\varphi^k$ with the strip bound forces $k=0$.\\
 $\Lambda$-monoid on $\langle\varphi\rangle$ & Lean & \texttt{F1\_monoidal\_descent\_data} & \\
-Artin $\Lambda$-structure on $\mathbb Z[\varphi]$ away from $5$: the lift at each $p\ne5$ exists, is unique, and is fixed by the roots of $x^2-x-1$ modulo $p$ & Lean & \texttt{frobenius\_unique.frobenius\_exists\_unique}, \texttt{F1Pendientes.frobenius\_congruence} & The monoid is not additive (\texttt{add\_destroyed}, \texttt{F1CW.psi\_not\_additive}).\\
+Artin $\Lambda$-structure on $\mathbb Z[\varphi]$ away from $5$: the lift at each $p\ne5$ exists, is unique, and is fixed by the roots of $x^2-x-1$ modulo $p$ & Lean & \texttt{frobenius\_unique.frobenius\_exists\_unique}, \texttt{F1Pending.frobenius\_congruence} & The monoid is not additive (\texttt{add\_destroyed}, \texttt{F1CW.psi\_not\_additive}).\\
 Obstruction at $5$ & Lean & \texttt{no\_frobenius\_lift\_at\_five} & \\
 Golden Prime classification & Lean & \texttt{G\_hom}, \texttt{F1CW.norm\_cosine\_phi} & The closed sine formula of \cite{grisales25} is a marker (\texttt{GLandsInTheTower}, open).\\
 $\Zphi$ a $\delta$-ring at each $p\ne5$; polar form of $\golden$ at $2$ and $3$; colour group & Lean & \texttt{F1PaperPadic.delta\_structure\_exists}, \texttt{polar\_at\_two}, \texttt{PCFGranularity.colour\_order\_even} & \cref{prop:delta-ring,prop:polar}.\\

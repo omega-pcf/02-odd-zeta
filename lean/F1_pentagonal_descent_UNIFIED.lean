@@ -4029,7 +4029,7 @@ section FrobeniusCongruenceLayer
   ────────────────────────────────────────────────────────────────────────
   ⚠ WRITTEN WITHOUT COMPILING (the drafting environment has no Lean).
     Build order:  S1_chi5_fib  →  F1_pendientes.
-    After compiling:  #print axioms F1Pendientes.frobenius_congruence
+    After compiling:  #print axioms F1Pending.frobenius_congruence
                       (expected: [propext, Classical.choice, Quot.sound]).
 
   CONTENTS
@@ -4061,7 +4061,7 @@ set_option linter.style.longLine false
 
 noncomputable section
 
-namespace F1Pendientes
+namespace F1Pending
 
 /-! ## A2 — F_{p−1} mod p -/
 
@@ -4443,7 +4443,7 @@ theorem monoid_side_is_realise (p n : ℕ) :
   unfold F1SpectraAnchorG.realise F1SpectraAnchorG.psi
   rw [← zpow_natCast, Nat.cast_mul]
 
-end F1Pendientes
+end F1Pending
 
 -- closing the scopes this file left open
 end
@@ -4487,7 +4487,7 @@ set_option linter.style.longLine false
 
 noncomputable section
 
-namespace F1Pendientes
+namespace F1Pending
 
 /-! ## D1 — ℤ[φ] is a domain -/
 
@@ -4677,7 +4677,7 @@ theorem lambda_structure_gives_chi5 {p : ℕ} (hp : p.Prime) (hp5 : p ≠ 5) :
     ((F1PCFUnified.chi5_Z (p : ZMod 5) : ℤ) : ZMod p) = (Nat.fib p : ZMod p) :=
   chi5_from_frobenius hp hp5 (frobenius_on_ω hp hp5)
 
-end F1Pendientes
+end F1Pending
 
 -- closing the scopes this file left open
 end
@@ -4718,7 +4718,7 @@ section FrobeniusEigenvalueLayer
 
 namespace F1FrobeniusEigen
 
-open F1Pendientes
+open F1Pending
 
 /-- √5 inside ℤ[φ]:  2ω − 1. -/
 noncomputable def sqrt5 : Zφ := 2 * ω - 1
@@ -4866,7 +4866,7 @@ section WeilFunctionalLayer
 
 namespace F1WeilFunctional
 
-open F1Pendientes F1FrobeniusEigen ArithmeticFunction
+open F1Pending F1FrobeniusEigen ArithmeticFunction
 
 /-! ## (A) The prime side is the trace of the Frobenius -/
 
@@ -5035,7 +5035,7 @@ section PrimonSpaceLayer
 
 namespace F1PrimonSpace
 
-open F1Pendientes F1FrobeniusEigen
+open F1Pending F1FrobeniusEigen
 
 /-- The algebraic core 𝒟₀ of ℓ²(ℕ): finite combinations of the e_n. -/
 abbrev D0 := ℕ →₀ ℂ
@@ -72414,7 +72414,7 @@ section PaperPadicLayer
 -/
 
 noncomputable section
-open F1Pendientes
+open F1Pending
 
 namespace F1PaperPadic
 
@@ -72671,7 +72671,7 @@ theorem fib_succ_zero_iff_inert {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (hq5 : 
     rw [show q - 1 + 2 = q + 1 by omega, show q - 1 + 1 = q by omega] at h
     exact h
   obtain ⟨hFs, hFi⟩ := F1SpectraAnchorG.fib_value_from_mod5 hq hq2 hq5
-  obtain ⟨hPs, hPi⟩ := F1Pendientes.fib_pred_from_mod5 hq hq2 hq5
+  obtain ⟨hPs, hPi⟩ := F1Pending.fib_pred_from_mod5 hq hq2 hq5
   have h5 : ((q : ℕ) : ZMod 5) ≠ 0 := by
     intro h0
     rw [ZMod.natCast_eq_zero_iff] at h0
@@ -73369,34 +73369,34 @@ theorem polar_at_five :
 /-- **[P*] Z11.  The obstruction at 5 fails by half a valuation.**  In ℤ[φ]:
     ω − 3 = √5·φ̄ and −2 − ω = −√5·ω, with φ̄·ω = −1 (units), √5² = 5, and √5 ∉ 5ℤ[φ]. -/
 theorem omega_sub_three :
-    F1Pendientes.ω - 3 = F1FrobeniusEigen.sqrt5 * (1 - F1Pendientes.ω) := by
+    F1Pending.ω - 3 = F1FrobeniusEigen.sqrt5 * (1 - F1Pending.ω) := by
   unfold F1FrobeniusEigen.sqrt5
-  linear_combination 2 * F1Pendientes.ω_sq
+  linear_combination 2 * F1Pending.ω_sq
 
 theorem neg_two_sub_omega :
-    -2 - F1Pendientes.ω = -(F1FrobeniusEigen.sqrt5 * F1Pendientes.ω) := by
+    -2 - F1Pending.ω = -(F1FrobeniusEigen.sqrt5 * F1Pending.ω) := by
   unfold F1FrobeniusEigen.sqrt5
-  linear_combination 2 * F1Pendientes.ω_sq
+  linear_combination 2 * F1Pending.ω_sq
 
-theorem conj_mul_omega : (1 - F1Pendientes.ω) * F1Pendientes.ω = -1 := by
-  linear_combination (-1 : F1Pendientes.Zφ) * F1Pendientes.ω_sq
+theorem conj_mul_omega : (1 - F1Pending.ω) * F1Pending.ω = -1 := by
+  linear_combination (-1 : F1Pending.Zφ) * F1Pending.ω_sq
 
 theorem sqrt5_not_in_five :
-    (Ideal.Quotient.mk (F1Pendientes.Ip 5)) F1FrobeniusEigen.sqrt5 ≠ 0 := by
+    (Ideal.Quotient.mk (F1Pending.Ip 5)) F1FrobeniusEigen.sqrt5 ≠ 0 := by
   intro h
-  have hδ := F1Pendientes.δ5_kills_I5 h
+  have hδ := F1Pending.δ5_kills_I5 h
   unfold F1FrobeniusEigen.sqrt5 at hδ
-  simp only [map_sub, map_mul, map_one, map_ofNat, F1Pendientes.δ5_ω] at hδ
-  apply F1Pendientes.eps_ne_zero'
-  linear_combination 3 * hδ - (3 + DualNumber.eps) * F1Pendientes.five_eq_zero_dual
+  simp only [map_sub, map_mul, map_one, map_ofNat, F1Pending.δ5_ω] at hδ
+  apply F1Pending.eps_ne_zero'
+  linear_combination 3 * hδ - (3 + DualNumber.eps) * F1Pending.five_eq_zero_dual
 
 /-- **[P*] Z11, conjunto.** -/
 theorem obstruction_is_half :
-    F1Pendientes.ω - 3 = F1FrobeniusEigen.sqrt5 * (1 - F1Pendientes.ω) ∧
-    -2 - F1Pendientes.ω = -(F1FrobeniusEigen.sqrt5 * F1Pendientes.ω) ∧
-    (1 - F1Pendientes.ω) * F1Pendientes.ω = -1 ∧
+    F1Pending.ω - 3 = F1FrobeniusEigen.sqrt5 * (1 - F1Pending.ω) ∧
+    -2 - F1Pending.ω = -(F1FrobeniusEigen.sqrt5 * F1Pending.ω) ∧
+    (1 - F1Pending.ω) * F1Pending.ω = -1 ∧
     F1FrobeniusEigen.sqrt5 ^ 2 = 5 ∧
-    (Ideal.Quotient.mk (F1Pendientes.Ip 5)) F1FrobeniusEigen.sqrt5 ≠ 0 :=
+    (Ideal.Quotient.mk (F1Pending.Ip 5)) F1FrobeniusEigen.sqrt5 ≠ 0 :=
   ⟨omega_sub_three, neg_two_sub_omega, conj_mul_omega, F1FrobeniusEigen.sqrt5_sq,
     sqrt5_not_in_five⟩
 
@@ -73719,20 +73719,20 @@ theorem phi_clock_exact {R : Type*} [CommRing R] [IsDomain R] (φ : R) (hφ : φ
   rw [← hval, h2, map_zero]
 
 /-- The reduction ℤ[φ] → 𝔽₅, ω ↦ 3 (the double root of X² − X − 1 in 𝔽₅). -/
-def red5 : F1Pendientes.Zφ →+* ZMod 5 :=
+def red5 : F1Pending.Zφ →+* ZMod 5 :=
   AdjoinRoot.lift (Int.castRingHom _) 3 (by
-    simp only [F1Pendientes.fφ, Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X,
+    simp only [F1Pending.fφ, Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X,
       Polynomial.eval₂_one]
     decide)
 
-theorem red5_ω : red5 F1Pendientes.ω = 3 := by simp [red5]
+theorem red5_ω : red5 F1Pending.ω = 3 := by simp [red5]
 
 /-- **[P*, risk: `simp` form] 5 ≠ 0 in ℤ[φ]** (by the inclusion in ℝ). -/
-theorem five_ne_zero_Zφ : (5 : F1Pendientes.Zφ) ≠ 0 := by
+theorem five_ne_zero_Zφ : (5 : F1Pending.Zφ) ≠ 0 := by
   intro h
-  have this := congrArg F1Pendientes.ι h
-  rw [show F1Pendientes.ι (5 : F1Pendientes.Zφ) = ((5 : ℤ) : ℝ)
-      from map_intCast F1Pendientes.ι 5] at this
+  have this := congrArg F1Pending.ι h
+  rw [show F1Pending.ι (5 : F1Pending.Zφ) = ((5 : ℤ) : ℝ)
+      from map_intCast F1Pending.ι 5] at this
   simp only [map_zero] at this
   exact absurd this (by norm_num)
 
@@ -73740,9 +73740,9 @@ theorem five_ne_zero_Zφ : (5 : F1Pendientes.Zφ) ≠ 0 := by
     of (2ω − 1)^{2k+2}: v₅(φ^{4·5ᵏ} − 1) = k + ½ exactly.  With the angle of order 4, it gives
     π(5ⁿ) = 4·5ⁿ for all n [T]. -/
 theorem phi_clock_exact_Zφ (k : ℕ) :
-    ¬ ∃ v : F1Pendientes.Zφ, F1Pendientes.ω ^ (4 * 5 ^ k) - 1
-      = (2 * F1Pendientes.ω - 1) ^ (2 * k + 2) * v :=
-  phi_clock_exact F1Pendientes.ω F1Pendientes.ω_sq red5 red5_ω five_ne_zero_Zφ k
+    ¬ ∃ v : F1Pending.Zφ, F1Pending.ω ^ (4 * 5 ^ k) - 1
+      = (2 * F1Pending.ω - 1) ^ (2 * k + 2) * v :=
+  phi_clock_exact F1Pending.ω F1Pending.ω_sq red5 red5_ω five_ne_zero_Zφ k
 
 /-! ## The period of φ mod 5ⁿ, for every n: π(5ⁿ) = 4·5ⁿ -/
 
@@ -73864,8 +73864,8 @@ theorem phi_period_five_pow {R : Type*} [CommRing R] [IsDomain R] (φ : R) (hφ 
     π(5) = 20; the clock of φ in the tower of 5 is 20, 100, 500, …, and with the factor 3 from level 4
     (π(4) = 6), 60, 300, 1500, … [the part 12·5ⁿ for all n remains T: CRT between 4 and 5ⁿ]. -/
 theorem phi_period_five_pow_Zφ (n : ℕ) (hn : 1 ≤ n) (d : ℕ) :
-    pow_cong F1Pendientes.ω (5 ^ n) d ↔ 4 * 5 ^ n ∣ d :=
-  phi_period_five_pow F1Pendientes.ω F1Pendientes.ω_sq red5 red5_ω five_ne_zero_Zφ n hn d
+    pow_cong F1Pending.ω (5 ^ n) d ↔ 4 * 5 ^ n ∣ d :=
+  phi_period_five_pow F1Pending.ω F1Pending.ω_sq red5 red5_ω five_ne_zero_Zφ n hn d
 
 /-! ## The clock 12·5ⁿ: mod 4·5ⁿ, by the Chinese remainder theorem -/
 
@@ -73961,14 +73961,14 @@ theorem bk_frobenius_defect_is_tau_sq {R : Type*} [CommRing R] (s : R) (hs : s ^
   rw [h10, hs]; norm_num
 
 /-- **[P*] The special fibre of the prism is the witness of the corpus.**  A/(5, E) = 𝔽₅[u]/(u²) = 𝔽₅[ε]
-    (dual numbers), and `F1Pendientes.δ5 : ℤ[φ] → 𝔽₅[ε]` (ω ↦ 3 + ε) is that reduction with
+    (dual numbers), and `F1Pending.δ5 : ℤ[φ] → 𝔽₅[ε]` (ω ↦ 3 + ε) is that reduction with
     u = √5 ↦ 2ε: δ5(2ω − 1) = 2ε and (2ε)² = 0. -/
 theorem bk_special_fiber_is_delta5 :
-    F1Pendientes.δ5 (2 * F1Pendientes.ω - 1) = 2 * DualNumber.eps ∧
+    F1Pending.δ5 (2 * F1Pending.ω - 1) = 2 * DualNumber.eps ∧
     (2 * DualNumber.eps : DualNumber (ZMod 5)) ^ 2 = 0 := by
   constructor
-  · rw [map_sub, map_mul, F1Pendientes.δ5_ω, map_one, map_ofNat]
-    linear_combination F1Pendientes.five_eq_zero_dual
+  · rw [map_sub, map_mul, F1Pending.δ5_ω, map_one, map_ofNat]
+    linear_combination F1Pending.five_eq_zero_dual
   · have e : (DualNumber.eps : DualNumber (ZMod 5)) * DualNumber.eps = 0 := DualNumber.eps_mul_eps
     linear_combination 4 * e
 
@@ -74323,17 +74323,17 @@ namespace Paper.P3.S10
 /-! ## §10 The ring $\Zphi$ and its arithmetic -/
 /-! ### Definition, domain, endomorphisms -/
 -- [proposition prop:unit-ranks] F1_pendientes.lean
-alias Zφ := _root_.F1Pendientes.Zφ
+alias Zφ := _root_.F1Pending.Zφ
 -- [proposition prop:unit-ranks] F1_pendientes.lean
-alias ω_sq := _root_.F1Pendientes.ω_sq
+alias ω_sq := _root_.F1Pending.ω_sq
 -- [proposition prop:unit-ranks] F1_pendientes.lean
-alias ι_pow := _root_.F1Pendientes.ι_pow
+alias ι_pow := _root_.F1Pending.ι_pow
 -- [proposition prop:domain] F1_pendientes_2.lean
-alias fφ_map_two_irreducible := _root_.F1Pendientes.fφ_map_two_irreducible
+alias fφ_map_two_irreducible := _root_.F1Pending.fφ_map_two_irreducible
 -- [proposition prop:domain] F1_pendientes_2.lean
-alias fφ_prime := _root_.F1Pendientes.fφ_prime
+alias fφ_prime := _root_.F1Pending.fφ_prime
 -- [proposition prop:endo] F1_pendientes_2.lean
-alias endo_on_ω := _root_.F1Pendientes.endo_on_ω
+alias endo_on_ω := _root_.F1Pending.endo_on_ω
 /-! ### Additive growth: the Fibonacci coordinates -/
 -- [proposition prop:binet] F1_spectra_anchor_G_standalone.lean
 alias fib_pow_aux := _root_.F1SpectraAnchorG.fib_pow_aux
@@ -74420,7 +74420,7 @@ alias binary_register_has_period_four := _root_.F1SpectraAnchorG.binary_register
 -- [theorem thm:two-spectra] F1_spectra_anchor_G_standalone.lean
 alias additive_spectrum_governed_by_chi5 := _root_.F1SpectraAnchorG.additive_spectrum_governed_by_chi5
 -- [theorem thm:two-spectra] F1_pendientes.lean
-alias fib_pred_from_mod5 := _root_.F1Pendientes.fib_pred_from_mod5
+alias fib_pred_from_mod5 := _root_.F1Pending.fib_pred_from_mod5
 -- [theorem thm:two-spectra] F1_spectra_anchor_G_standalone.lean
 alias the_two_spectra_are_separated := _root_.F1SpectraAnchorG.the_two_spectra_are_separated
 -- [theorem thm:two-spectra] F1_spectra_anchor_G_standalone.lean
@@ -74470,7 +74470,7 @@ alias eps0_relates_log_and_geometry := _root_.F1PCFUnified.eps0_relates_log_and_
 alias component_one_denominator := _root_.F1PCFUnified.component_one_denominator
 /-! ### Borger's two axioms, verified -/
 -- [remark rmk:why-monoidal] F1_pendientes.lean
-alias frobenius_congruence := _root_.F1Pendientes.frobenius_congruence
+alias frobenius_congruence := _root_.F1Pending.frobenius_congruence
 /-! ### Cyclotomic descent and pentagonal descent -/
 end Paper.P3.S11
 
@@ -74478,48 +74478,48 @@ namespace Paper.P3.S12
 /-! ## §12 The Artin $\Lambda$-structure on $\Zphi$ away from $5$ -/
 /-! ### Conjugation and the Artin Frobenius -/
 -- [definition def:artin-frob] F1_pendientes.lean
-alias σ := _root_.F1Pendientes.σ
+alias σ := _root_.F1Pending.σ
 -- [definition def:artin-frob] F1_pendientes.lean
-alias ψ := _root_.F1Pendientes.ψ
+alias ψ := _root_.F1Pending.ψ
 -- [definition def:artin-frob] F1_pendientes.lean
-alias ψ_add := _root_.F1Pendientes.ψ_add
+alias ψ_add := _root_.F1Pending.ψ_add
 -- [definition def:artin-frob] F1_pendientes.lean
-alias ψ_mul_ := _root_.F1Pendientes.ψ_mul'
+alias ψ_mul_ := _root_.F1Pending.ψ_mul'
 -- [proposition prop:frob-compose] F1_pendientes.lean
-alias σ_comp_σ := _root_.F1Pendientes.σ_comp_σ
+alias σ_comp_σ := _root_.F1Pending.σ_comp_σ
 -- [proposition prop:frob-compose] F1_pendientes.lean
-alias ψ_comp := _root_.F1Pendientes.ψ_comp
+alias ψ_comp := _root_.F1Pending.ψ_comp
 -- [proposition prop:frob-compose] F1_pendientes.lean
-alias ψ_commute := _root_.F1Pendientes.ψ_commute
+alias ψ_commute := _root_.F1Pending.ψ_commute
 -- [proposition prop:frob-compose] F1_pendientes.lean
-alias chi5_Z_mul_ := _root_.F1Pendientes.chi5_Z_mul'
+alias chi5_Z_mul_ := _root_.F1Pending.chi5_Z_mul'
 -- [proposition prop:frob-compose] F1_pendientes.lean
-alias chi5_Z_pm := _root_.F1Pendientes.chi5_Z_pm
+alias chi5_Z_pm := _root_.F1Pending.chi5_Z_pm
 /-! ### The Frobenius congruence -/
 -- [theorem thm:frobenius-congruence] F1_pendientes.lean
-alias frobenius_on_ω := _root_.F1Pendientes.frobenius_on_ω
+alias frobenius_on_ω := _root_.F1Pending.frobenius_on_ω
 -- [theorem thm:frobenius-congruence] F1_pendientes.lean
-alias frobenius_congruence := _root_.F1Pendientes.frobenius_congruence
+alias frobenius_congruence := _root_.F1Pending.frobenius_congruence
 /-! ### The obstruction at the ramified prime -/
 -- [theorem thm:obstruction-five] F1_pendientes_2.lean
-alias no_frobenius_lift_at_five := _root_.F1Pendientes.no_frobenius_lift_at_five
+alias no_frobenius_lift_at_five := _root_.F1Pending.no_frobenius_lift_at_five
 /-! ### The bridge between the two directions -/
 -- [theorem thm:monoid-ring-bridge] F1_pendientes.lean
-alias monoid_ring_bridge := _root_.F1Pendientes.monoid_ring_bridge
+alias monoid_ring_bridge := _root_.F1Pending.monoid_ring_bridge
 -- [theorem thm:monoid-ring-bridge] F1_pendientes.lean
-alias monoid_side_is_realise := _root_.F1Pendientes.monoid_side_is_realise
+alias monoid_side_is_realise := _root_.F1Pending.monoid_side_is_realise
 -- [proposition prop:artin-machinery] F1_pendientes.lean
-alias hom_ext := _root_.F1Pendientes.hom_ext
+alias hom_ext := _root_.F1Pending.hom_ext
 -- [proposition prop:artin-machinery] F1_pendientes_2.lean
-alias five_eq_zero_dual := _root_.F1Pendientes.five_eq_zero_dual
+alias five_eq_zero_dual := _root_.F1Pending.five_eq_zero_dual
 -- [proposition prop:artin-machinery] F1_pendientes_2.lean
-alias eps_ne_zero_ := _root_.F1Pendientes.eps_ne_zero'
+alias eps_ne_zero_ := _root_.F1Pending.eps_ne_zero'
 -- [proposition prop:artin-machinery] F1_pendientes_2.lean
-alias δ5_ω := _root_.F1Pendientes.δ5_ω
+alias δ5_ω := _root_.F1Pending.δ5_ω
 -- [proposition prop:artin-machinery] F1_pendientes_2.lean
-alias δ5_kills_I5 := _root_.F1Pendientes.δ5_kills_I5
+alias δ5_kills_I5 := _root_.F1Pending.δ5_kills_I5
 -- [proposition prop:artin-machinery] F1_pendientes_2.lean
-alias ω_pow_five := _root_.F1Pendientes.ω_pow_five
+alias ω_pow_five := _root_.F1Pending.ω_pow_five
 -- [proposition prop:artin-machinery] PCF_sesion_M12_unificado.lean
 alias norm_phi_pow := _root_.norm_phi_pow
 -- [proposition prop:artin-machinery] PCF_sesion_M12_unificado.lean
@@ -74572,11 +74572,11 @@ alias fib_value_from_mod5 := _root_.F1SpectraAnchorG.fib_value_from_mod5
 -- [remark] F1_compilado_sin_axiomas.lean
 alias fib_split_criterion := _root_.F1PCFUnified.fib_split_criterion
 -- [theorem thm:chi5-from-frobenius] F1_pendientes_2.lean
-alias coeffs_mod_p := _root_.F1Pendientes.coeffs_mod_p
+alias coeffs_mod_p := _root_.F1Pending.coeffs_mod_p
 -- [theorem thm:chi5-from-frobenius] F1_pendientes_2.lean
-alias chi5_from_frobenius := _root_.F1Pendientes.chi5_from_frobenius
+alias chi5_from_frobenius := _root_.F1Pending.chi5_from_frobenius
 -- [theorem thm:chi5-from-frobenius] F1_pendientes_2.lean
-alias lambda_structure_gives_chi5 := _root_.F1Pendientes.lambda_structure_gives_chi5
+alias lambda_structure_gives_chi5 := _root_.F1Pending.lambda_structure_gives_chi5
 -- [proposition prop:pisano] PCF_sesion_completa.lean
 alias pisano_five_is_twenty := _root_.F1PCFUnified.pisano_five_is_twenty
 -- [proposition prop:two-periods] PCF_sesion_completa.lean
@@ -74610,9 +74610,9 @@ alias G_pi2_is_chi5 := _root_.F1PCFUnified.G_pi2_is_chi5
 alias G_kernel := _root_.F1PCFUnified.G_kernel
 /-! ### The component that selects the Frobenius -/
 -- [proposition prop:G] F1_pendientes.lean
-alias ψ_of_split := _root_.F1Pendientes.ψ_of_split
+alias ψ_of_split := _root_.F1Pending.ψ_of_split
 -- [proposition prop:G] F1_pendientes.lean
-alias ψ_of_inert := _root_.F1Pendientes.ψ_of_inert
+alias ψ_of_inert := _root_.F1Pending.ψ_of_inert
 /-! ### The pentagonal values -/
 -- [theorem thm:pentagonal-values] F1_cw_equivalents.lean
 alias norm_cosine_phi := _root_.F1CW.norm_cosine_phi
