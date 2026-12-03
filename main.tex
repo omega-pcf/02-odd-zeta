@@ -308,6 +308,19 @@
       \fi
     \fi
   \fi}
+% ---------------------------------------------------------------------------
+% THE BLOCK -- the own-line mark with the scope note that belongs to it
+% (§6.12 S9).  Same box as the \ifvmode branch of \witness, and the note
+% (#3) is set inside it, in \small: a mark followed by a fragment that names
+% what its ids cover ("(i), (ii) from Mathlib", "on the counting law of the
+% corpus") was printing that fragment as a body paragraph indented under the
+% box.  An empty #3 renders exactly the plain block.
+\newcommand{\witnessblock}[3][]{\par\medskip\noindent\hfill
+  \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
+    \normalfont\footnotesize\bfseries\markcol{#2}#2%
+    \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\tierids{#1}]}\fi
+    \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small #3}\fi}%
+  \par\medskip}
 \makeatother
 \newcommand{\PCF}{\mathrm{PCF}}
 \newcommand{\C}{\mathbb{C}}
