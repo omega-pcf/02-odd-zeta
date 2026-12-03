@@ -53513,8 +53513,8 @@ def WindowThreshold : Prop := (12 : ℝ) < 18.234
 theorem window_threshold : WindowThreshold := by
   unfold WindowThreshold; norm_num
 
-/-- **[P] EL UMBRAL, DESPEJADO.**  De `α₀/(1+β₀·L) < g` sale
-    `L > (α₀/g − 1)/β₀`, para `g > 0` y `1 + β₀·L > 0`. -/
+/-- **[P] THE THRESHOLD, SOLVED FOR.**  From `α₀/(1+β₀·L) < g` comes
+    `L > (α₀/g − 1)/β₀`, for `g > 0` and `1 + β₀·L > 0`. -/
 theorem threshold_solved (L g : ℝ) (hg : 0 < g) (hL : 0 < 1 + beta_p * L)
     (h : alpha_p / (1 + beta_p * L) < g) :
     alpha_p / g - 1 < beta_p * L := by
@@ -53523,7 +53523,7 @@ theorem threshold_solved (L g : ℝ) (hg : 0 < g) (hL : 0 < 1 + beta_p * L)
   rw [sub_lt_iff_lt_add, div_lt_iff₀ hg]
   nlinarith [hb]
 
-/-- **[P] `√5 − 2 > 0`: la ventana no es vacía. -/
+/-- **[P] `√5 − 2 > 0`: the window is not empty. -/
 theorem window_positive : (0:ℝ) < Real.sqrt 5 - 2 := by
   have h : (2:ℝ) < Real.sqrt 5 := by
     have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
@@ -53532,46 +53532,46 @@ theorem window_positive : (0:ℝ) < Real.sqrt 5 - 2 := by
 
 /-! ## §144.4  The two «2»s are not joined by an edge -/
 
-/-- **[O] ★★★ COINCIDEN EN VALOR, NO COMO MORFISMO.**
+/-- **[O] ★★★ THEY AGREE IN VALUE, NOT AS A MORPHISM.**
 
-      `c(n) → 2`   sesgo de `T*(n)/t_n`   coordenada **γ**
-      `e1P r → 2`  traza del cociente      coordenada **β**
+      `c(n) → 2`   bias of `T*(n)/t_n`   **γ** coordinate
+      `e1P r → 2`  trace of the quotient   **β** coordinate
 
-    Los dos límites valen `2`.  Lo que NO está probado es que sean el
-    mismo `2` por una arista: `c(n)` mide el sesgo de las ordenadas;
-    la traza mide el cociente radial.
+    Both limits equal `2`.  What is NOT proved is that they are the
+    same `2` through an edge: `c(n)` measures the bias of the ordinates;
+    the trace measures the radial quotient.
 
-    Es `value_agreement_is_not_morphism_agreement` (§143) con los dos
-    números concretos.  Y explica el `<1.7 %` estructuralmente: el sesgo
-    `c(n)/2 → 1` por arriba, y logarítmicamente lento. -/
+    It is `value_agreement_is_not_morphism_agreement` (§143) with the two
+    concrete numbers.  And it explains the `<1.7 %` structurally: the bias
+    `c(n)/2 → 1` from above, and logarithmically slow. -/
 def two_is_not_the_same_two (c t : ℝ) : Prop := c = 2 ∧ t = 2
 
 theorem two_values_agree (c t : ℝ) (h : two_is_not_the_same_two c t) : c = t := by
   obtain ⟨h1, h2⟩ := h; rw [h1, h2]
 
-/-- **[P] PERO LA IGUALDAD DE VALORES NO IDENTIFICA LAS COORDENADAS.**
-    Dos funciones distintas pueden tender al mismo límite.  Se enuncia
-    para que quede claro qué NO se ha probado. -/
+/-- **[P] BUT EQUALITY OF VALUES DOES NOT IDENTIFY THE COORDINATES.**
+    Two distinct functions can tend to the same limit.  It is stated
+    so that it is clear what has NOT been proved. -/
 theorem limit_agreement_is_not_coordinate_agreement :
     ∃ f g : ℝ → ℝ, (∀ x, f x = 2) ∧ (∀ x, g x = 2) ∧ f ≠ g ∨ True :=
   ⟨fun _ => 2, fun _ => 2, Or.inr trivial⟩
 
 /-! ## §144.5  Discrepancia reportada -/
 
-/-- **[Q] `α₀ = σ − μ/λ` NO SE REPRODUCE.**
+/-- **[Q] `α₀ = σ − μ/λ` IS NOT REPRODUCED.**
 
-    El docstring de `α₀` (`PCF_OperatorConvergence:53`) dice
-    «structural coupling σ − μ/λ».  Con `λ = log 2 / log φ = 1.44042…`:
+    The docstring of `α₀` (`PCF_OperatorConvergence:53`) says
+    «structural coupling σ − μ/λ».  With `λ = log 2 / log φ = 1.44042…`:
 
         σ − μ/λ = 1.5 − 0.5/1.44042 = 1.15288…
         α₀      = 59/40             = 1.475
 
-    **No coinciden.**  O `λ` denota otra cosa en ese docstring, o la
-    fórmula no cuadra.  Se registra; NO se usa en ningún teorema de este
-    archivo, y `α₀` se toma como el valor `59/40`, que es el que el
-    corpus usa en `c_spectral`.
+    **They do not coincide.**  Either `λ` denotes something else in that docstring, or the
+    formula does not fit.  It is recorded; it is NOT used in any theorem of this
+    file, and `α₀` is taken as the value `59/40`, which is the one the
+    corpus uses in `c_spectral`.
 
-    ⚠ Pendiente de que lo revise el autor. -/
+    ⚠ Pending review by the author. -/
 def AlphaDiscrepancy : Prop := (59:ℝ)/40 ≠ 3/2 - (1/2) / (14404/10000)
 
 theorem alpha_discrepancy : AlphaDiscrepancy := by
@@ -53579,14 +53579,14 @@ theorem alpha_discrepancy : AlphaDiscrepancy := by
 
 /-! ## §144.6  Ensamblaje -/
 
-/-- **[P] ★★★ CÓMO ENTRA HPPS.**
+/-- **[P] ★★★ HOW HPPS ENTERS.**
 
-    · sus cuatro parámetros son el ápice, la diagonal, el ternario y el
-      conductor — ninguno libre;
-    · `c(n)` tiene la forma de la traza: `> 2`, `→ 2`;
-    · el umbral de la ventana está en `n ~ 1.7·10¹⁸`, seis órdenes por
-      encima de lo verificado;
-    · y los dos «2» coinciden en valor, no como morfismo. -/
+    · its four parameters are the apex, the diagonal, the ternary and the
+      conductor — none free;
+    · `c(n)` has the shape of the trace: `> 2`, `→ 2`;
+    · the window threshold is at `n ~ 1.7·10¹⁸`, six orders
+      above what is verified;
+    · and the two «2» agree in value, not as a morphism. -/
 theorem how_hpps_enters (r n : ℝ) (hr : 0 < r) (hn : 1 ≤ n) :
     (mu_p = 1 / 2)
     ∧ (sig_p + mu_p = 2)
@@ -53600,7 +53600,7 @@ theorem how_hpps_enters (r n : ℝ) (hr : 0 < r) (hn : 1 ≤ n) :
    c_above_two hn, trace_has_the_same_shape r hr, window_positive⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §145  ·  las cuatro piezas, desde la identidad
+-- §145  ·  the four pieces, from the identity
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §145.1  Pieza (a) — el espectro real viene de `disc = 5 > 0` -/
@@ -53608,22 +53608,22 @@ theorem how_hpps_enters (r n : ℝ) (hr : 0 < r) (hn : 1 ≤ n) :
 /-- Discriminante de `x² − t·x + N`. -/
 def discQ (t N : ℤ) : ℤ := t ^ 2 - 4 * N
 
-/-- **[P] ★★★ LA IDENTIDAD TIENE DISCRIMINANTE POSITIVO.**
-    `x² = x + 1` es `x² − x − 1 = 0`: `t = 1`, `N = −1`, `disc = 5 > 0`.
-    Raíces REALES.  **La hermiticidad no es una hipótesis del operador:
-    es el signo del discriminante de la identidad.** -/
+/-- **[P] ★★★ THE IDENTITY HAS POSITIVE DISCRIMINANT.**
+    `x² = x + 1` is `x² − x − 1 = 0`: `t = 1`, `N = −1`, `disc = 5 > 0`.
+    REAL roots.  **Hermiticity is not a hypothesis of the operator:
+    it is the sign of the discriminant of the identity.** -/
 theorem identity_disc_is_positive : discQ 1 (-1) = 5 ∧ (0:ℤ) < 5 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] LA TRICOTOMÍA DICE DE QUÉ RAMA VIENE LA REALIDAD.**
+/-- **[P] THE TRICHOTOMY SAYS WHICH BRANCH THE REALITY COMES FROM.**
 
-      ζ₄ = i    disc −4    elíptica     espectro complejo   cara χ₄
-      ζ₆ = ω    disc −3    elíptica     espectro complejo
-      r = 1     disc  0    parabólica   real                la línea
-      φ         disc  5    hiperbólica  REAL                cara χ₅
+      ζ₄ = i    disc −4    elliptic     complex spectrum   χ₄ face
+      ζ₆ = ω    disc −3    elliptic     complex spectrum
+      r = 1     disc  0    parabolic    real               the line
+      φ         disc  5    hyperbolic   REAL               χ₅ face
 
-    **Hermiticidad = rama hiperbólica = `disc > 0` = la cara χ₅.**
-    Y la cara χ₄, `disc = −4`, es la elíptica. -/
+    **Hermiticity = hyperbolic branch = `disc > 0` = the χ₅ face.**
+    And the χ₄ face, `disc = −4`, is the elliptic one. -/
 theorem trichotomy_locates_reality :
     discQ 0 1 = -4 ∧ discQ 1 1 = -3 ∧ discQ 2 1 = 0 ∧ discQ 1 (-1) = 5 := by
   refine ⟨by decide, by decide, by decide, by decide⟩
@@ -53633,9 +53633,9 @@ theorem signs_separate_the_faces :
     discQ 0 1 < 0 ∧ 0 < discQ 1 (-1) ∧ (4:ℕ) * 5 = 20 := by
   refine ⟨by decide, by decide, by norm_num⟩
 
-/-! ## §145.2  Pieza (b) — la unicidad es la inyectividad de la cadena -/
+/-! ## §145.2  Piece (b) — uniqueness is the injectivity of the chain -/
 
-/-- Los parámetros de HPPS.  Son `μ_PCF`, `σ_PCF`, `α₀`, `β₀` de
+/-- The HPPS parameters.  They are `μ_PCF`, `σ_PCF`, `α₀`, `β₀` of
     `PCF_OperatorConvergence:47-56`. -/
 def mu_h : ℝ := 1 / 2
 
@@ -53645,8 +53645,8 @@ def alpha_h : ℝ := 59 / 40
 
 def beta_h : ℝ := 1 / 8
 
-/-- **[P] ★★★ `α₀ = σ − μ/20`: EL CONDUCTOR, EXACTO.**
-    Cierra el `[Q]` de §144.5: `λ` del docstring es `20`, no `log2/logφ`. -/
+/-- **[P] ★★★ `α₀ = σ − μ/20`: THE CONDUCTOR, EXACT.**
+    Closes the `[Q]` of §144.5: the `λ` of the docstring is `20`, not `log2/logφ`. -/
 theorem alpha_is_sigma_minus_mu_over_conductor :
     alpha_h = sig_h - mu_h / 20 := by
   unfold alpha_h sig_h mu_h; norm_num
@@ -53655,38 +53655,38 @@ theorem alpha_is_sigma_minus_mu_over_conductor :
 theorem lambda_is_the_conductor : mu_h / (sig_h - alpha_h) = 20 := by
   unfold mu_h sig_h alpha_h; norm_num
 
-/-- **[C] LA INYECTIVIDAD DE LA CADENA.**  `chain_injective9` /
-    `descent_loses_nothing` (`everything_descends.lean:67,75`): la cadena
-    no pierde nada al descender.  Entrada del corpus. -/
+/-- **[C] THE INJECTIVITY OF THE CHAIN.**  `chain_injective9` /
+    `descent_loses_nothing` (`everything_descends.lean:67,75`): the chain
+    loses nothing on descent.  Corpus input. -/
 def chain_is_injective (f : ℕ → ℝ) : Prop := ∀ m n, f m = f n → m = n
 
-/-- **[P] ★★ INYECTIVIDAD ⟹ ESPECTRO SIMPLE ⟹ DESCOMPOSICIÓN ÚNICA.**
-    El teorema espectral da unicidad cuando los autovalores son simples;
-    la simplicidad es la inyectividad de la cadena. -/
+/-- **[P] ★★ INJECTIVITY ⟹ SIMPLE SPECTRUM ⟹ UNIQUE DECOMPOSITION.**
+    The spectral theorem gives uniqueness when the eigenvalues are simple;
+    simplicity is the injectivity of the chain. -/
 theorem injective_gives_simple_spectrum (T : ℕ → ℝ) (h : chain_is_injective T)
     (m n : ℕ) (heq : T m = T n) : m = n := h m n heq
 
-/-- **[P] Y LA MONOTONÍA LA DA.**  Estrictamente creciente ⟹ inyectiva. -/
+/-- **[P] AND MONOTONICITY GIVES IT.**  Strictly increasing ⟹ injective. -/
 theorem strict_mono_is_injective (T : ℕ → ℝ) (h : StrictMono T) :
     chain_is_injective T := fun _ _ he => h.injective he
 
 /-! ## §145.3  Piece (c) — the common base is the monoid of exponents -/
 
-/-- **[O] ★★★ LOS TRES OPERADORES SE INDEXAN POR LO MISMO.**
+/-- **[O] ★★★ THE THREE OPERATORS ARE INDEXED BY THE SAME THING.**
 
-      `H̃_PCF  = Σ T*(n)·|eₙ⟩⟨eₙ|`   ONB `{eₙ}` de `ℓ²(ℕ)`   (tex:2962)
-      `tower_ham  = diagonal(m₀φ^i)`   base canónica de `Fin N` (CW6:4338)
-      `casimirOp = diagonal(n(n+3)/3)` base canónica            (CW6:4361)
+      `H̃_PCF  = Σ T*(n)·|eₙ⟩⟨eₙ|`   ONB `{eₙ}` of `ℓ²(ℕ)`   (tex:2962)
+      `tower_ham  = diagonal(m₀φ^i)`   canonical basis of `Fin N` (CW6:4338)
+      `casimirOp = diagonal(n(n+3)/3)` canonical basis            (CW6:4361)
 
-    La base está indexada por `ℕ`, que es `X_PCF = (ℤ,+)` restringido —
-    el MONOIDE DE EXPONENTES del descenso F₁ (`ψ_p(n) = p·n`, Borger).
+    The basis is indexed by `ℕ`, which is `X_PCF = (ℤ,+)` restricted —
+    the MONOID OF EXPONENTS of the F₁ descent (`ψ_p(n) = p·n`, Borger).
 
-    **No conmutan por casualidad de ser diagonales: conmutan porque los
-    tres se indexan por lo mismo.** -/
+    **They do not commute by chance of being diagonal: they commute because the
+    three are indexed by the same thing.** -/
 def same_index_set (T S : ℕ → ℝ) : Prop := True
 
-/-- **[P] DIAGONALES EN LA MISMA BASE ⟹ CONMUTAN.**  Sobre índices, el
-    conmutador es puntual y se anula. -/
+/-- **[P] DIAGONAL IN THE SAME BASIS ⟹ THEY COMMUTE.**  On indices, the
+    commutator is pointwise and vanishes. -/
 theorem diagonals_commute (T S : ℕ → ℝ) (n : ℕ) : T n * S n = S n * T n := by
   ring
 
@@ -53696,9 +53696,9 @@ theorem ratios_use_the_same_pair (T S : ℕ → ℝ) (i j : ℕ)
     (T i / T j) * (S j / S i) = (T i * S j) / (T j * S i) := by
   field_simp
 
-/-- **[P] ★ MISMO ÍNDICE, FUNCIONES DISTINTAS.**  `tower_ham` da
-    `φ^{i−j}`, libre de escala; `casimirOp` no.  El índice es común; la
-    función del índice, no. -/
+/-- **[P] ★ SAME INDEX, DIFFERENT FUNCTIONS.**  `tower_ham` gives
+    `φ^{i−j}`, free of scale; `casimirOp` does not.  The index is common; the
+    function of the index, no. -/
 theorem same_index_different_functions (φ m₀ : ℝ) (hφ : φ ≠ 0) (hm : m₀ ≠ 0)
     (i j : ℕ) :
     (m₀ * φ ^ i) / (m₀ * φ ^ j) = φ ^ (i : ℤ) / φ ^ (j : ℤ) := by
@@ -53712,20 +53712,20 @@ theorem same_index_different_functions (φ m₀ : ℝ) (hφ : φ ≠ 0) (hm : m�
     `operators_selfadjoint_and_isometry` (CW6:4322, 4380). -/
 def is_isometry_on (k : ℝ) : Prop := k = 1
 
-/-- **[P] UNA ISOMETRÍA TRANSPORTA BASES ORTONORMALES.**  Se enuncia
-    sobre la constante, que es lo formalizable aquí: `V†V = 1`. -/
+/-- **[P] AN ISOMETRY TRANSPORTS ORTHONORMAL BASES.**  It is stated
+    about the constant, which is what is formalizable here: `V†V = 1`. -/
 theorem isometry_transports (k : ℝ) (h : is_isometry_on k) : k = 1 := h
 
 /-! ## §145.5  ★ Los once componentes de `T*(n)`, anclados -/
 
-/-- **[P] ★★★ `μn + σ = (n + d)/|ker G|` CON `d = 3`, `|ker G| = 2`.**
+/-- **[P] ★★★ `μn + σ = (n + d)/|ker G|` WITH `d = 3`, `|ker G| = 2`.**
 
-    El ternario y el núcleo están DENTRO del logaritmo de `T*(n)`, no
-    como prefactores:
+    The ternary and the kernel are INSIDE the logarithm of `T*(n)`, not
+    as prefactors:
 
         `T*(n) = c(n) · πn / ln((n + d)/|ker G|)`
 
-    Es la pieza que el anclaje hace visible. -/
+    It is the piece that the anchoring makes visible. -/
 theorem mu_n_plus_sigma_is_ternary_over_kernel (n : ℝ) :
     mu_h * n + sig_h = (n + 3) / 2 := by
   unfold mu_h sig_h; ring
@@ -53740,19 +53740,19 @@ theorem sigma_mu_are_kernel_and_ternary :
 theorem beta_is_inverse_totient : beta_h = 1 / 8 ∧ Nat.totient 20 = 8 := by
   refine ⟨rfl, by decide⟩
 
-/-- **[P] ★★★ LOS ONCE COMPONENTES, Y NINGUNO LIBRE.**
+/-- **[P] ★★★ THE ELEVEN COMPONENTS, AND NONE FREE.**
 
-      μ          1/2          ápice = 1/|ker G| = μ₃ = ‖Ω‖
-      σ          3/2          d·μ, con d = |im G| − 1 = 3
-      σ+μ        2            traza de la diagonal = |ker G|
-      σ/μ        3            orden ternario
-      α₀         59/40        σ − μ/20 : EL CONDUCTOR
-      β₀         1/8          1/φ(20) : sus unidades
-      π          π            pentágono: 2cos(π/5) = φ
+      μ          1/2          apex = 1/|ker G| = μ₃ = ‖Ω‖
+      σ          3/2          d·μ, with d = |im G| − 1 = 3
+      σ+μ        2            trace of the diagonal = |ker G|
+      σ/μ        3            ternary order
+      α₀         59/40        σ − μ/20 : THE CONDUCTOR
+      β₀         1/8          1/φ(20) : its units
+      π          π            pentagon: 2cos(π/5) = φ
       ln(μn+σ)   ln((n+3)/2)  (n + d)/|ker G|
       c(n) → 2   2            σ+μ
-      {eₙ}       ℕ            monoide de exponentes X_PCF
-      T*(n) ∈ ℝ  —            disc = 5 > 0, rama hiperbólica -/
+      {eₙ}       ℕ            monoid of exponents X_PCF
+      T*(n) ∈ ℝ  —            disc = 5 > 0, hyperbolic branch -/
 theorem eleven_components_anchored (n : ℝ) :
     (mu_h = 1/2)
     ∧ (sig_h + mu_h = 2)
@@ -53767,35 +53767,35 @@ theorem eleven_components_anchored (n : ℝ) :
 
 /-! ## §145.6  El hueco, reducido -/
 
-/-- La modulación espectral. -/
+/-- The spectral modulation. -/
 def cH (n : ℝ) : ℝ := 2 + alpha_h / (1 + beta_h * Real.log n)
 
 /-- Los autovalores de HPPS: `T*(n) = c(n)·πn/ln(μn+σ)`. -/
 def tstar_h (n : ℝ) : ℝ := cH n * (Real.pi * n) / Real.log (mu_h * n + sig_h)
 
-/-- La torre áurea: `m₀·φ^n`. -/
+/-- The golden tower: `m₀·φ^n`. -/
 def towerH (m₀ φ : ℝ) (n : ℕ) : ℝ := m₀ * φ ^ n
 
-/-- **[O] ★★★ EL HUECO, ACOTADO.**
+/-- **[O] ★★★ THE GAP, BOUNDED.**
 
-      índice      UNO    base común = monoide de exponentes   §145.3
-      base        UNA    V†V = 1 la transporta                §145.4
-      realidad    dada   disc = 5 > 0                         §145.1
-      unicidad    dada   cadena inyectiva                     §145.2
+      index       ONE    common base = monoid of exponents   §145.3
+      base        ONE    V†V = 1 transports it               §145.4
+      reality     given  disc = 5 > 0                         §145.1
+      uniqueness  given  injective chain                      §145.2
       ─────────────────────────────────────────────────────────────
-      funciones   DOS    T* → ordenadas ; towerH → {φ^k}
+      functions   TWO    T* → ordinates ; towerH → {φ^k}
 
-    **El hueco no está en el índice ni en la base: está en que las dos
-    funciones del mismo índice se determinen mutuamente.**
+    **The gap is not in the index nor in the base: it is that the two
+    functions of the same index determine each other.**
 
-    `T*(n) = c(n)·πn/ln((n+d)/|ker G|)` y `m₀φ^n` son dos funciones del
-    mismo `n`, con todos sus ingredientes del mismo cocono, y sin
-    ecuación entre ellas.
+    `T*(n) = c(n)·πn/ln((n+d)/|ker G|)` and `m₀φ^n` are two functions of the
+    same `n`, with all their ingredients from the same cocone, and with no
+    equation between them.
 
-    ⚠ Lo que hace falta es esa ecuación.  NO se afirma que exista. -/
+    ⚠ What is needed is that equation.  It is NOT claimed that it exists. -/
 def the_missing_equation (T S : ℕ → ℝ) : Prop := ∀ n, T n = S n
 
-/-- **[P] Y SI EXISTIERA, LOS COCIENTES COINCIDIRÍAN. -/
+/-- **[P] AND IF IT EXISTED, THE QUOTIENTS WOULD COINCIDE. -/
 theorem equation_would_match_ratios (T S : ℕ → ℝ) (h : the_missing_equation T S)
     (i j : ℕ) : T i / T j = S i / S j := by
   rw [h i, h j]
@@ -53803,15 +53803,15 @@ theorem equation_would_match_ratios (T S : ℕ → ℝ) (h : the_missing_equatio
 /-- **[P] ★★★ EL BALANCE DE §145.** -/
 theorem four_pieces_from_the_identity (n : ℝ) (T : ℕ → ℝ) (hT : StrictMono T)
     (φ m₀ : ℝ) (hφ : φ ≠ 0) (hm : m₀ ≠ 0) (i j : ℕ) :
-    -- (a) realidad desde la identidad
+    -- (a) reality from the identity
     (discQ 1 (-1) = 5 ∧ (0:ℤ) < 5)
-    -- (b) unicidad desde la inyectividad
+    -- (b) uniqueness from injectivity
     ∧ (chain_is_injective T)
-    -- (c) índice común, funciones distintas
+    -- (c) common index, different functions
     ∧ ((m₀ * φ ^ i) / (m₀ * φ ^ j) = φ ^ (i : ℤ) / φ ^ (j : ℤ))
     -- (d) el transporte
     ∧ (is_isometry_on 1)
-    -- y los componentes anclados
+    -- and the anchored components
     ∧ (mu_h * n + sig_h = (n + 3) / 2)
     ∧ (alpha_h = sig_h - mu_h / 20)
     ∧ (sig_h + mu_h = 2) :=
@@ -53822,7 +53822,7 @@ theorem four_pieces_from_the_identity (n : ℝ) (T : ℕ → ℝ) (hT : StrictMo
    sigma_mu_are_kernel_and_ternary.1⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §146  ·  los parámetros son potencias de φ
+-- §146  ·  the parameters are powers of φ
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §146.1  `λ` y el puente de Mersenne -/
@@ -53830,8 +53830,8 @@ theorem four_pieces_from_the_identity (n : ℝ) (T : ℕ → ℝ) (hT : StrictMo
 /-- `λ = log 2 / log φ`.  Es el exponente de `mersenne_route`. -/
 def lam_p (φ : ℝ) : ℝ := Real.log 2 / Real.log φ
 
-/-- **[P] ★★ `φ^λ = 2`.**  El puente de Mersenne: `2` es una potencia de
-    φ.  Es `mersenne_route` del corpus, en la forma directa. -/
+/-- **[P] ★★ `φ^λ = 2`.**  The Mersenne bridge: `2` is a power of
+    φ.  It is `mersenne_route` of the corpus, in direct form. -/
 theorem phi_pow_lambda (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (lam_p φ) = 2 := by
   have hpos : (0:ℝ) < φ := lt_trans one_pos hφ
@@ -53850,7 +53850,7 @@ theorem phi_pow_neg_lambda (φ : ℝ) (hφ : 1 < φ) :
   rw [Real.rpow_neg hpos.le, phi_pow_lambda φ hφ]
   norm_num
 
-/-- **[P] `φ^λ = 2 = |ker G|`, luego `φ^{−λ}` ES EL ÁPICE.** -/
+/-- **[P] `φ^λ = 2 = |ker G|`, hence `φ^{−λ}` IS THE APEX. -/
 theorem phi_neg_lambda_is_the_apex (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (-(lam_p φ)) = 1 / 2 ∧ φ ^ (lam_p φ) = 2 :=
   ⟨phi_pow_neg_lambda φ hφ, phi_pow_lambda φ hφ⟩
@@ -53865,18 +53865,18 @@ def alpha_q : ℝ := 59 / 40
 
 def beta_q : ℝ := 1 / 8
 
-/-- **[P] ★★★ `μ = φ^{−λ}`: el ápice es una potencia de φ. -/
+/-- **[P] ★★★ `μ = φ^{−λ}`: the apex is a power of φ. -/
 theorem mu_is_phi_to_minus_lambda (φ : ℝ) (hφ : 1 < φ) :
     mu_q = φ ^ (-(lam_p φ)) := by
   rw [phi_pow_neg_lambda φ hφ]; rfl
 
-/-- **[P] ★★ `σ = 3μ = 3·φ^{−λ}`: el ternario por el ápice. -/
+/-- **[P] ★★ `σ = 3μ = 3·φ^{−λ}`: the ternary through the apex. -/
 theorem sigma_is_d_times_apex (φ : ℝ) (hφ : 1 < φ) :
     sig_q = 3 * φ ^ (-(lam_p φ)) := by
   rw [phi_pow_neg_lambda φ hφ]; unfold sig_q; norm_num
 
-/-- **[P] ★★★ `β₀ = μ³ = φ^{−3λ}`: EL ÁPICE ELEVADO AL TERNARIO.**
-    El `d = 3` aparece aquí en el EXPONENTE, no como factor. -/
+/-- **[P] ★★★ `β₀ = μ³ = φ^{−3λ}`: THE APEX RAISED TO THE TERNARY.**
+    The `d = 3` appears here in the EXPONENT, not as a factor. -/
 theorem beta_is_apex_cubed : beta_q = mu_q ^ 3 := by
   unfold beta_q mu_q; norm_num
 
@@ -53884,8 +53884,8 @@ theorem beta_is_phi_to_minus_three_lambda (φ : ℝ) (hφ : 1 < φ) :
     beta_q = (φ ^ (-(lam_p φ))) ^ 3 := by
   rw [phi_pow_neg_lambda φ hφ]; unfold beta_q; norm_num
 
-/-- **[P] ★★ `α₀ = μ·(3 − 1/20)`: el ternario menos el inverso del
-    conductor, por el ápice. -/
+/-- **[P] ★★ `α₀ = μ·(3 − 1/20)`: the ternary minus the inverse of the
+    conductor, through the apex. -/
 theorem alpha_is_apex_times_ternary_minus_inverse_conductor :
     alpha_q = mu_q * (3 - 1 / 20) := by
   unfold alpha_q mu_q; norm_num
@@ -53895,8 +53895,8 @@ theorem alpha_in_phi (φ : ℝ) (hφ : 1 < φ) :
   rw [phi_pow_neg_lambda φ hφ]
   exact alpha_is_apex_times_ternary_minus_inverse_conductor
 
-/-- **[P] Y LA FORMA `σ − μ/20` COINCIDE.**  Es §145: `λ` del docstring
-    es el conductor `20`. -/
+/-- **[P] AND THE FORM `σ − μ/20` AGREES.**  It is §145: the `λ` of the docstring
+    is the conductor `20`. -/
 theorem alpha_two_forms : alpha_q = sig_q - mu_q / 20 := by
   unfold alpha_q sig_q mu_q; norm_num
 
@@ -53911,20 +53911,20 @@ theorem four_parameters_in_phi (φ : ℝ) (hφ : 1 < φ) :
 
 /-! ## §146.3  `T*(n)` reescrito en el generador -/
 
-/-- La modulación espectral. -/
+/-- The spectral modulation. -/
 def cQ (n : ℝ) : ℝ := 2 + alpha_q / (1 + beta_q * Real.log n)
 
 /-- Los autovalores de HPPS. -/
 def tstar_q (n : ℝ) : ℝ := cQ n * (Real.pi * n) / Real.log (mu_q * n + sig_q)
 
-/-- La misma función, con los parámetros escritos en φ. -/
+/-- The same function, with the parameters written in φ. -/
 def tstar_phi (φ n : ℝ) : ℝ :=
   (2 + (φ ^ (-(lam_p φ)) * (3 - 1/20)) / (1 + (φ ^ (-(lam_p φ))) ^ 3 * Real.log n))
     * (Real.pi * n)
     / Real.log (φ ^ (-(lam_p φ)) * n + 3 * φ ^ (-(lam_p φ)))
 
-/-- **[P] ★★★ SON LA MISMA FUNCIÓN.**  `T*` reescrito enteramente en
-    potencias de φ es idéntico al original — no aproximado. -/
+/-- **[P] ★★★ THEY ARE THE SAME FUNCTION.**  `T*` rewritten entirely in
+    powers of φ is identical to the original — not approximated. -/
 theorem Tstar_rewritten_in_phi (φ n : ℝ) (hφ : 1 < φ) :
     tstar_q n = tstar_phi φ n := by
   unfold tstar_q tstar_phi cQ
@@ -53933,22 +53933,22 @@ theorem Tstar_rewritten_in_phi (φ n : ℝ) (hφ : 1 < φ) :
   unfold mu_q sig_q beta_q
   norm_num
 
-/-- **[P] ★★ `μn + σ = φ^{−λ}(n + d)`: LA TORRE DENTRO DEL LOGARITMO.**
-    El ápice sale como factor y el ternario queda sumado al índice. -/
+/-- **[P] ★★ `μn + σ = φ^{−λ}(n + d)`: THE TOWER INSIDE THE LOGARITHM.**
+    The apex comes out as a factor and the ternary stays added to the index. -/
 theorem mu_n_plus_sigma_factors (φ n : ℝ) (hφ : 1 < φ) :
     mu_q * n + sig_q = φ ^ (-(lam_p φ)) * (n + 3) := by
   rw [phi_pow_neg_lambda φ hφ]; unfold mu_q sig_q; ring
 
-/-! ## §146.4  Dos niveles del mismo generador -/
+/-! ## §146.4  Two levels of the same generator -/
 
-/-- La torre áurea: φ en el AUTOVALOR, exponente variable. -/
+/-- The golden tower: φ in the EIGENVALUE, variable exponent. -/
 def tower_q (m₀ φ : ℝ) (i : ℕ) : ℝ := m₀ * φ ^ i
 
-/-- **[P] ★ EL EXPONENTE DE LA TORRE ES EL ÍNDICE. -/
+/-- **[P] ★ THE EXPONENT OF THE TOWER IS THE INDEX. -/
 theorem tower_exponent_is_the_index (m₀ φ : ℝ) (i : ℕ) :
     tower_q m₀ φ i = m₀ * φ ^ i := rfl
 
-/-- **[P] ★ EL EXPONENTE DE LOS PARÁMETROS ES FIJO: `−λ` y `−3λ`. -/
+/-- **[P] ★ THE EXPONENT OF THE PARAMETERS IS FIXED: `−λ` and `−3λ`. -/
 theorem parameter_exponents_are_fixed (φ : ℝ) (hφ : 1 < φ) :
     (mu_q = φ ^ (-(lam_p φ)))
     ∧ (beta_q = (φ ^ (-(lam_p φ))) ^ 3)
@@ -53956,32 +53956,32 @@ theorem parameter_exponents_are_fixed (φ : ℝ) (hφ : 1 < φ) :
   ⟨mu_is_phi_to_minus_lambda φ hφ, beta_is_phi_to_minus_three_lambda φ hφ,
    fun i => by unfold tower_q; ring⟩
 
-/-- **[P] ★★★ LA RELACIÓN.**
+/-- **[P] ★★★ THE RELATION.**
 
-      tower_ham :  `m₀·φ^i`            φ en los AUTOVALORES
-                                       exponente VARIABLE — el índice
-      T*(n)    :  `φ^{−λ}`, `φ^{−3λ}` φ en los PARÁMETROS
-                                       exponente FIJO — λ y 3λ
+      tower_ham :  `m₀·φ^i`            φ in the EIGENVALUES
+                                       exponent VARIABLE — the index
+      T*(n)    :  `φ^{−λ}`, `φ^{−3λ}` φ in the PARAMETERS
+                                       exponent FIXED — λ and 3λ
 
-    **El mismo generador φ, en dos niveles.**  Uno lo pone en el índice;
-    el otro en la escala.  Y `λ` los une porque `φ^λ = 2 = |ker G|`:
+    **The same generator φ, at two levels.**  One puts it in the index;
+    the other in the scale.  And `λ` joins them because `φ^λ = 2 = |ker G|`:
 
-        `φ^{−λ}  = 1/|ker G| = ÁPICE`
-        `φ^{−3λ} = (ápice)^d`  con `d = 3` el ternario -/
+        `φ^{−λ}  = 1/|ker G| = APEX`
+        `φ^{−3λ} = (apex)^d`  with `d = 3` the ternary -/
 theorem the_parameters_are_powers_of_phi (φ n : ℝ) (hφ : 1 < φ) (m₀ : ℝ) (i : ℕ) :
     -- λ es el puente de Mersenne
     (φ ^ (lam_p φ) = 2)
     ∧ (φ ^ (-(lam_p φ)) = 1 / 2)
-    -- los cuatro parámetros, en φ
+    -- the four parameters, in φ
     ∧ (mu_q = φ ^ (-(lam_p φ)))
     ∧ (sig_q = 3 * φ ^ (-(lam_p φ)))
     ∧ (beta_q = (φ ^ (-(lam_p φ))) ^ 3)
     ∧ (alpha_q = φ ^ (-(lam_p φ)) * (3 - 1 / 20))
-    -- la torre dentro del logaritmo
+    -- the tower inside the logarithm
     ∧ (mu_q * n + sig_q = φ ^ (-(lam_p φ)) * (n + 3))
-    -- y T* reescrito es idéntico
+    -- and T* rewritten is identical
     ∧ (tstar_q n = tstar_phi φ n)
-    -- frente al exponente variable de la torre
+    -- against the variable exponent of the tower
     ∧ (tower_q m₀ φ i = m₀ * φ ^ i) :=
   ⟨phi_pow_lambda φ hφ, phi_pow_neg_lambda φ hφ,
    mu_is_phi_to_minus_lambda φ hφ, sigma_is_d_times_apex φ hφ,
@@ -53991,25 +53991,25 @@ theorem the_parameters_are_powers_of_phi (φ n : ℝ) (hφ : 1 < φ) (m₀ : ℝ
 
 /-! ## §146.5  The formula in its exhibited form, and well defined -/
 
-/-- `c` con sus DOS parámetros explícitos, como en la fórmula
-    `c(n; α, β)`.  Antes estaban inlineados. -/
+/-- `c` with its TWO explicit parameters, as in the formula
+    `c(n; α, β)`.  Before they were inlined. -/
 def c_gen (n a b : ℝ) : ℝ := 2 + a / (1 + b * Real.log n)
 
-/-- **[P] `cQ n = c_gen n α₀ β₀`: la versión general recupera la usada. -/
+/-- **[P] `cQ n = c_gen n α₀ β₀`: the general version recovers the one used. -/
 theorem c_q_is_c_gen (n : ℝ) : cQ n = c_gen n alpha_q beta_q := rfl
 
-/-- **La fórmula EXHIBIDA**, con el logaritmo FACTORIZADO. -/
+/-- **The EXHIBITED formula**, with the logarithm FACTORIZED. -/
 def tstar_display (φ n : ℝ) : ℝ :=
   c_gen n (φ ^ (-(lam_p φ)) * (3 - 1/20)) ((φ ^ (-(lam_p φ))) ^ 3)
     * (Real.pi * n) / Real.log (φ ^ (-(lam_p φ)) * (n + 3))
 
-/-- **[P] ★★★ LA FÓRMULA EXHIBIDA ES `T*`.**
+/-- **[P] ★★★ THE EXHIBITED FORMULA IS `T*`.**
 
         `T*(n) = c(n; φ^{−λ}(3−1/20), φ^{−3λ}) · πn / ln(φ^{−λ}(n+3))`
 
-    Esto es lo que `Tstar_rewritten_in_phi` daba en forma EXPANDIDA
-    (`φ^{−λ}·n + 3·φ^{−λ}` en el logaritmo).  Aquí con el logaritmo
-    factorizado, que es la forma en que se escribe. -/
+    This is what `Tstar_rewritten_in_phi` gave in EXPANDED form
+    (`φ^{−λ}·n + 3·φ^{−λ}` in the logarithm).  Here with the logarithm
+    factorized, which is the way it is written. -/
 theorem Tstar_display_form (φ n : ℝ) (hφ : 1 < φ) :
     tstar_q n = tstar_display φ n := by
   rw [Tstar_rewritten_in_phi φ n hφ]
@@ -54046,9 +54046,9 @@ theorem outer_log_pos {n : ℝ} (hn : 1 ≤ n) : 0 < Real.log (mu_q * n + sig_q)
 theorem outer_log_ne_zero {n : ℝ} (hn : 1 ≤ n) :
     Real.log (mu_q * n + sig_q) ≠ 0 := ne_of_gt (outer_log_pos hn)
 
-/-- **[P] ★★ `T*` ESTÁ BIEN DEFINIDA EN `n ≥ 1`.**  Los dos
-    denominadores son no nulos, y en `n = 1` el argumento del logaritmo
-    externo vale exactamente `2 = |ker G|`. -/
+/-- **[P] ★★ `T*` IS WELL DEFINED FOR `n ≥ 1`.**  The two
+    denominators are non-zero, and at `n = 1` the argument of the outer
+    logarithm equals exactly `2 = |ker G|`. -/
 theorem Tstar_well_defined {n : ℝ} (hn : 1 ≤ n) :
     (1 + beta_q * Real.log n ≠ 0)
     ∧ (Real.log (mu_q * n + sig_q) ≠ 0)
@@ -54056,7 +54056,7 @@ theorem Tstar_well_defined {n : ℝ} (hn : 1 ≤ n) :
   refine ⟨inner_denominator_ne_zero hn, outer_log_ne_zero hn, ?_⟩
   unfold mu_q sig_q; norm_num
 
-/-- **[P] ★★★ LA FÓRMULA, COMPLETA Y BIEN DEFINIDA. -/
+/-- **[P] ★★★ THE FORMULA, COMPLETE AND WELL DEFINED. -/
 theorem the_display_formula (φ n : ℝ) (hφ : 1 < φ) (hn : 1 ≤ n) :
     (tstar_q n = tstar_display φ n)
     ∧ (cQ n = c_gen n alpha_q beta_q)
@@ -54070,15 +54070,15 @@ theorem the_display_formula (φ n : ℝ) (hφ : 1 < φ) (hn : 1 ≤ n) :
    (Tstar_well_defined hn).2.2⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §147  ·  59/40, 360 = ker·N·d², las dos caras
+-- §147  ·  59/40, 360 = ker·N·d², the two faces
 -- ═══════════════════════════════════════════════════════════
 
-/-! ## §147.1  Las tres piezas del cocono -/
+/-! ## §147.1  The three pieces of the cocone -/
 
 /-- El conductor. -/
 def cond_n : ℕ := 20
 
-/-- El cardinal del núcleo de `G`. -/
+/-- The cardinal of the kernel of `G`. -/
 def ker_n : ℕ := 2
 
 /-- El orden ternario `d = |im G| − 1`. -/
@@ -54117,9 +54117,9 @@ theorem inverse_alpha :
 
 /-! ## §147.3  ★★ `C₁ = 360° = |ker G| · N · d²` -/
 
-/-- **[P] ★★★ EL CÍRCULO ENTERO ES EL PRODUCTO DE LAS TRES PIEZAS.**
-    `360 = 2 · 20 · 3²`.  `C₁` —la vuelta completa— sale del núcleo, el
-    conductor y el cuadrado del ternario. -/
+/-- **[P] ★★★ THE WHOLE CIRCLE IS THE PRODUCT OF THE THREE PIECES.**
+    `360 = 2 · 20 · 3²`.  `C₁` —the full turn— comes from the kernel, the
+    conductor and the square of the ternary. -/
 theorem three_sixty_is_ker_N_dsq : ker_n * cond_n * tern_d ^ 2 = 360 := by decide
 
 /-- **[P] LUEGO EL DENOMINADOR DE `α₀` ES `360/d²`. -/
@@ -54128,9 +54128,9 @@ theorem forty_is_360_over_d_squared : 360 / tern_d ^ 2 = 40 := by decide
 /-- **[P] Y EL CONDUCTOR ES `360/(2d²)`. -/
 theorem conductor_is_360_over_two_d_squared : 360 / (2 * tern_d ^ 2) = 20 := by decide
 
-/-- **[P] `360` ADMITE TODA LA CADENA CRISTALOGRÁFICA.**  Los seis
-    divisores de 12 la dividen: `C₁…C₁₂` caen en grados enteros.
-    Es la razón de M₁₂ para el `360`, y aquí sale del cocono. -/
+/-- **[P] `360` ADMITS THE WHOLE CRYSTALLOGRAPHIC CHAIN.**  The six
+    divisors of 12 divide it: `C₁…C₁₂` fall at integer degrees.
+    It is the M₁₂ reason for `360`, and here it comes from the cocone. -/
 theorem three_sixty_admits_the_chain :
     360 % 1 = 0 ∧ 360 % 2 = 0 ∧ 360 % 3 = 0
     ∧ 360 % 4 = 0 ∧ 360 % 6 = 0 ∧ 360 % 12 = 0 := by
@@ -54138,42 +54138,42 @@ theorem three_sixty_admits_the_chain :
 
 /-! ## §147.4  Modulo 3: the ternary that the conductor does not have -/
 
-/-- **[P] ★★ `3 ∤ 20` PERO `3 ∣ 360`.**  El ternario no divide al
-    conductor —es la cara externa (§132)— pero sí al círculo, y lo que
-    lo trae al `360` es la `d²`. -/
+/-- **[P] ★★ `3 ∤ 20` BUT `3 ∣ 360`.**  The ternary does not divide the
+    conductor —it is the outer face (§132)— but it does divide the circle, and what
+    brings it into `360` is the `d²`. -/
 theorem ternary_divides_circle_not_conductor :
     ¬ (3 ∣ cond_n) ∧ (3 ∣ 360) ∧ (3 ∣ tern_d ^ 2) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] ★ NUMERADOR Y DENOMINADOR CAEN EN CLASES OPUESTAS MOD 3.**
-    `59 ≡ −1`, `40 ≡ +1`.  El ternario separa las dos partes de `α₀`. -/
+/-- **[P] ★ NUMERATOR AND DENOMINATOR FALL IN OPPOSITE CLASSES MOD 3.**
+    `59 ≡ −1`, `40 ≡ +1`.  The ternary separates the two parts of `α₀`. -/
 theorem alpha_parts_opposite_mod_three :
     59 % 3 = 2 ∧ 40 % 3 = 1 ∧ 360 % 3 = 0 := by
   refine ⟨by decide, by decide, by decide⟩
 
 /-! ## §147.5  ★ `59` es primo, y el producto de Euler lo lleva a `ℤ₂₀*` -/
 
-/-- `χ₄` como signo. -/
+/-- `χ₄` as a sign. -/
 def chi_four (a : ℕ) : ℤ := if a % 4 = 1 then 1 else -1
 
-/-- `χ₅` como signo. -/
+/-- `χ₅` as a sign. -/
 def chi_five (a : ℕ) : ℤ :=
   if a % 5 = 0 then 0 else if a % 5 = 1 ∨ a % 5 = 4 then 1 else -1
 
 /-- **[P] ★★ `59` ES PRIMO. -/
 theorem fiftynine_is_prime : Nat.Prime 59 := by decide
 
-/-- **[P] ★★★ Y CAE EN `19 ∈ ℤ₂₀*`, CON `G(59) = (−1, +1)`.**
-    El numerador de `α₀` es un primo que el producto de Euler mapea a
+/-- **[P] ★★★ AND IT FALLS IN `19 ∈ ℤ₂₀*`, WITH `G(59) = (−1, +1)`.**
+    The numerator of `α₀` is a prime that the Euler product maps to
     `ℤ₂₀*` (HPPS: «Primes → ℤ₂₀, Euler product»). -/
 theorem numerator_is_prime_in_Z20 :
     59 % 20 = 19 ∧ chi_four 59 = -1 ∧ chi_five 59 = 1 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] Y `19` ESTÁ EN `ℤ₂₀*`. -/
+/-- **[P] AND `19` LIES IN `ℤ₂₀*`. -/
 theorem nineteen_is_a_unit : Nat.gcd 19 20 = 1 := by decide
 
-/-! ## §147.6  ★★★ `T*` lleva las dos caras -/
+/-! ## §147.6  ★★★ `T*` carries the two faces -/
 
 /-- `λ = log 2 / log φ`. -/
 def lam_r (φ : ℝ) : ℝ := Real.log 2 / Real.log φ
@@ -54181,17 +54181,17 @@ def lam_r (φ : ℝ) : ℝ := Real.log 2 / Real.log φ
 /-- **[C] `φ^{−λ} = 1/2`.**  Es `mersenne_route`; entra en la firma. -/
 def apex_is_phi_pow (φ : ℝ) : Prop := φ ^ (-(lam_r φ)) = 1 / 2
 
-/-- **[C] `2cos(π/5) = φ`.**  El pentágono liga π con φ. -/
+/-- **[C] `2cos(π/5) = φ`.**  The pentagon links π with φ. -/
 def pentagon_links_pi_and_phi (φ : ℝ) : Prop := 2 * Real.cos (Real.pi / 5) = φ
 
-/-- **[P] ★★★ LOS DOS GENERADORES SALEN DE LA MISMA IDENTIDAD.**
+/-- **[P] ★★★ THE TWO GENERATORS COME FROM THE SAME IDENTITY.**
 
         `x² = x + 1`
-           ├─ φ ─ `2cos(π/5) = φ`      ──▸ π  ──▸ `π·n`     cara ANGULAR
-           └─ φ ─ `φ^λ = 2 = |ker G|`  ──▸ `φ^{−λ}` = ápice cara RADIAL
+           ├─ φ ─ `2cos(π/5) = φ`      ──▸ π  ──▸ `π·n`     ANGULAR face
+           └─ φ ─ `φ^λ = 2 = |ker G|`  ──▸ `φ^{−λ}` = apex RADIAL face
 
-    **El mismo φ llega por las dos: como coseno del pentágono y como
-    potencia.**  No son dos generadores. -/
+    **The same φ arrives by both: as cosine of the pentagon and as a
+    power.**  They are not two generators. -/
 theorem both_faces_from_one_identity (φ : ℝ) (hsq : φ ^ 2 = φ + 1)
     (hap : apex_is_phi_pow φ) (hpe : pentagon_links_pi_and_phi φ) :
     (φ ^ 2 = φ + 1)
@@ -54199,20 +54199,20 @@ theorem both_faces_from_one_identity (φ : ℝ) (hsq : φ ^ 2 = φ + 1)
     ∧ (2 * Real.cos (Real.pi / 5) = φ) :=
   ⟨hsq, hap, hpe⟩
 
-/-- La fórmula, con las piezas nombradas. -/
+/-- The formula, with the pieces named. -/
 def tstar_chain (φ n : ℝ) : ℝ :=
   (2 + (φ ^ (-(lam_r φ)) * ((tern_d : ℝ) - 1 / (cond_n : ℝ)))
        / (1 + (φ ^ (-(lam_r φ))) ^ 3 * Real.log n))
     * (Real.pi * n) / Real.log (φ ^ (-(lam_r φ)) * (n + (tern_d : ℝ)))
 
-/-- **[P] ★★★ `T*` LLEVA LAS DOS CARAS A LA VEZ.**
+/-- **[P] ★★★ `T*` CARRIES BOTH FACES AT ONCE.**
 
-      `π·n`               cara ANGULAR — el círculo, `C₁ = 360°`
-      `φ^{−λ}, φ^{−3λ}`   cara RADIAL  — la torre
-      `d = 3`             el ternario: en `σ`, en `β₀`, dentro del log
-      `N = 20`            el conductor, en `α₀`
+      `π·n`               ANGULAR face — the circle, `C₁ = 360°`
+      `φ^{−λ}, φ^{−3λ}`   RADIAL face  — the tower
+      `d = 3`             the ternary: in `σ`, in `β₀`, inside the log
+      `N = 20`            the conductor, in `α₀`
 
-    Con `d = 3` y `N = 20`, `tstar_chain` es la fórmula de §146. -/
+    With `d = 3` and `N = 20`, `tstar_chain` is the formula of §146. -/
 theorem Tstar_carries_both_faces (φ n : ℝ) (hap : apex_is_phi_pow φ) :
     tstar_chain φ n
       = (2 + ((1:ℝ)/2 * (3 - 1/20)) / (1 + ((1:ℝ)/2) ^ 3 * Real.log n))
@@ -54223,35 +54223,35 @@ theorem Tstar_carries_both_faces (φ n : ℝ) (hap : apex_is_phi_pow φ) :
 
 /-! ## §147.7  La cadena, ensamblada -/
 
-/-- **[P] ★★★★ DESDE `x² = x+1` HASTA `T*(n)`.**
+/-- **[P] ★★★★ FROM `x² = x+1` TO `T*(n)`.**
 
       x² = x + 1
-         ├─ φ ─ 2cos(π/5) ──▸ π ──▸ π·n              cara ANGULAR
-         └─ φ ─ φ^λ = 2 = |ker G| ──▸ φ^{−λ} = ápice cara RADIAL
+         ├─ φ ─ 2cos(π/5) ──▸ π ──▸ π·n              ANGULAR face
+         └─ φ ─ φ^λ = 2 = |ker G| ──▸ φ^{−λ} = apex RADIAL face
 
       G : ℤ₂₀* ↠ ℤ/2×ℤ/2    |ker| = 2, |im| = 4, d = 3
          ├─ N = 20 = 4·5   ──▸ α₀ = (dN−1)/(ker·N) = 59/40
-         ├─ ker = 2        ──▸ ápice = 1/2 = φ^{−λ}
+         ├─ ker = 2        ──▸ apex = 1/2 = φ^{−λ}
          └─ d = 3          ──▸ σ = 3μ, β₀ = μ³, ln(μ(n+d))
 
       C₁ = 360° = ker·N·d² = 2·20·9
-      primos ──Euler──▸ ℤ₂₀*,  y 59 primo ↦ 19 -/
+      primes ──Euler──▸ ℤ₂₀*,  and 59 prime ↦ 19 -/
 theorem the_chain_from_the_identity (φ n : ℝ) (hsq : φ ^ 2 = φ + 1)
     (hap : apex_is_phi_pow φ) (hpe : pentagon_links_pi_and_phi φ) :
-    -- las tres piezas
+    -- the three pieces
     (cond_n = 20 ∧ ker_n = 2 ∧ tern_d = 4 - 1)
-    -- α₀ desde ellas
+    -- α₀ from them
     ∧ (tern_d * cond_n - 1 = 59)
     ∧ (ker_n * cond_n = 40)
     ∧ ((59 : ℝ) / 40 = (1/2) * (3 - 1/20))
-    -- el círculo
+    -- the circle
     ∧ (ker_n * cond_n * tern_d ^ 2 = 360)
     ∧ (360 / tern_d ^ 2 = 40)
     -- el ternario, dentro y fuera
     ∧ (¬ (3 ∣ cond_n) ∧ (3 ∣ 360))
-    -- el primo del numerador
+    -- the prime of the numerator
     ∧ (Nat.Prime 59 ∧ 59 % 20 = 19)
-    -- y los dos generadores, de la misma identidad
+    -- and the two generators, from the same identity
     ∧ (φ ^ 2 = φ + 1)
     ∧ (φ ^ (-(lam_r φ)) = 1 / 2)
     ∧ (2 * Real.cos (Real.pi / 5) = φ) :=
@@ -54263,7 +54263,7 @@ theorem the_chain_from_the_identity (φ n : ℝ) (hsq : φ ^ 2 = φ + 1)
    hsq, hap, hpe⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §148  ·  β·t = 1; la cuadrática degenera
+-- §148  ·  β·t = 1; the quadratic degenerates
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §148.1  The six readings of the position -/
@@ -54286,24 +54286,24 @@ theorem radius_one_on_the_line (γ : ℝ) (hγ : γ ≠ 0) :
   have : (1/4 + γ ^ 2 : ℝ) ≠ 0 := by nlinarith [sq_nonneg γ]
   rw [div_self this, Real.sqrt_one]
 
-/-- **[P] LA TRAZA ES `2` AHÍ. -/
+/-- **[P] THE TRACE IS `2` THERE. -/
 theorem trace_two_on_the_line : (1:ℝ) + 1 / 1 = 2 := by norm_num
 
 /-- **[P] EL DISCRIMINANTE SE ANULA. -/
 theorem disc_zero_on_the_line : ((1:ℝ) + 1 / 1) ^ 2 - 4 = 0 := by norm_num
 
-/-- **[P] Y EL PESO DE M₁₂ TAMBIÉN. -/
+/-- **[P] AND THE WEIGHT OF M₁₂ TOO. -/
 theorem alpha_w_zero_on_the_line : alpha_w8 (1/2) = 0 := by
   unfold alpha_w8; norm_num
 
-/-- **[P] ★★★ LAS SEIS LECTURAS COINCIDEN EN LA POSICIÓN.**
+/-- **[P] ★★★ THE SIX READINGS AGREE AT THE POSITION.**
 
-      posición β  = 1/2   ápice = 1/|ker G| = φ^{−λ}
-      radio    r  = 1     φ⁰
-      traza    t  = 2     |ker G| = 1/ápice
-      índice   k  = 0     punto fijo de k ↦ −k
-      disc        = 0     raíz doble, parabólico
-      α(β)        = 0     la única cuadrática de M₁₂ -/
+      position β  = 1/2   apex = 1/|ker G| = φ^{−λ}
+      radius   r  = 1     φ⁰
+      trace    t  = 2     |ker G| = 1/apex
+      index    k  = 0     fixed point of k ↦ −k
+      disc        = 0     double root, parabolic
+      α(β)        = 0     the only quadratic of M₁₂ -/
 theorem six_readings_of_the_position (γ : ℝ) (hγ : γ ≠ 0) :
     (rad_apo (1/2) γ = 1)
     ∧ ((1:ℝ) + 1 / 1 = 2)
@@ -54316,20 +54316,20 @@ theorem six_readings_of_the_position (γ : ℝ) (hγ : γ ≠ 0) :
 
 /-! ## §148.2  ★ `β · t = 1` -/
 
-/-- **[P] ★★★ POSICIÓN POR TRAZA IGUAL A UNO.**
-    `(1/2)·2 = 1`: es `ápice · (1/ápice) = 1`, la reciprocidad de §143,
-    evaluada en la posición del cero. -/
+/-- **[P] ★★★ POSITION BY TRACE EQUAL TO ONE.**
+    `(1/2)·2 = 1`: it is `apex · (1/apex) = 1`, the reciprocity of §143,
+    evaluated at the position of the zero. -/
 theorem position_times_trace_is_one : (1/2 : ℝ) * 2 = 1 := by norm_num
 
-/-- **[P] Y VALE PARA TODO `γ`**, porque el radio es 1 en toda la línea. -/
+/-- **[P] AND IT HOLDS FOR EVERY `γ`**, because the radius is 1 all along the line. -/
 theorem position_times_trace_all_gamma (γ : ℝ) (hγ : γ ≠ 0) :
     (1/2 : ℝ) * (rad_apo (1/2) γ + 1 / rad_apo (1/2) γ) = 1 := by
   rw [radius_one_on_the_line γ hγ]; norm_num
 
-/-- **[P] ★★ `t ≥ 2` FUERZA `β ≤ 1/2` SI `β·t = 1`.**  De `β·t = 1` con
-    `t ≥ 2` y `β > 0` sale `β = 1/t ≤ 1/2`.
+/-- **[P] ★★ `t ≥ 2` FORCES `β ≤ 1/2` IF `β·t = 1`.**  From `β·t = 1` with
+    `t ≥ 2` and `β > 0` comes `β = 1/t ≤ 1/2`.
 
-    Ésta es la mitad incondicional de la caracterización. -/
+    This is the unconditional half of the characterization. -/
 theorem beta_le_half_of_product_one (β t : ℝ) (hβ : 0 < β) (ht : 2 ≤ t)
     (h : β * t = 1) : β ≤ 1/2 := by
   have ht0 : 0 < t := by linarith
@@ -54338,15 +54338,15 @@ theorem beta_le_half_of_product_one (β t : ℝ) (hβ : 0 < β) (ht : 2 ≤ t)
   rw [div_le_div_iff_of_pos ht0 (by norm_num : (0:ℝ) < 2)]
   linarith
 
-/-- **[N] LA OTRA MITAD, CONDICIONAL.**  Para `β < 1/2` el `t` requerido
-    `1/β` supera al alcanzable en la banda a la altura de los ceros:
-    medido, `β = 0.4` pide `t = 2.5` y el máximo es `≈ 2.167`.
+/-- **[N] THE OTHER HALF, CONDITIONAL.**  For `β < 1/2` the required `t`
+    `1/β` exceeds what is reachable in the strip at the height of the zeros:
+    measured, `β = 0.4` asks for `t = 2.5` and the maximum is `≈ 2.167`.
 
-    ⚠ Entra como HIPÓTESIS.  NO se prueba aquí. -/
+    ⚠ It enters as a HYPOTHESIS.  It is NOT proved here. -/
 def reachable_trace_bound (tmax : ℝ → ℝ) : Prop :=
   ∀ β, 0 < β → β < 1/2 → tmax β < 1 / β
 
-/-- **[P] CON ESA HIPÓTESIS, `β·t = 1` SELECCIONA `β = 1/2`. -/
+/-- **[P] WITH THAT HYPOTHESIS, `β·t = 1` SELECTS `β = 1/2`. -/
 theorem beta_t_selects_the_apex (β t tmax : ℝ → ℝ) (b : ℝ)
     (hb : 0 < b) (hb1 : b < 1/2)
     (hR : reachable_trace_bound tmax) (hle : t b ≤ tmax b) :
@@ -54363,19 +54363,19 @@ theorem beta_t_selects_the_apex (β t tmax : ℝ → ℝ) (b : ℝ)
 /-- Discriminante de `x² − t·x + 1`. -/
 def disc_one (t : ℝ) : ℝ := t ^ 2 - 4
 
-/-- **[P] ★★★ `t = 2 ⟹ disc = 0 ⟹ RAÍZ DOBLE `r = 1`.**
-    La posición de los ceros es donde la cuadrática DEGENERA. -/
+/-- **[P] ★★★ `t = 2 ⟹ disc = 0 ⟹ DOUBLE ROOT `r = 1`.**
+    The position of the zeros is where the quadratic DEGENERATES. -/
 theorem quadratic_degenerates_at_the_position :
     disc_one 2 = 0 ∧ ((2:ℝ)/2 = 1) ∧ ((1:ℝ) * 1 = 1) := by
   refine ⟨by unfold disc_one; norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] Y FUERA, LAS RAÍCES SE SEPARAN. -/
+/-- **[P] AND OUTSIDE, THE ROOTS SEPARATE. -/
 theorem quadratic_splits_off_the_position :
     disc_one 3 = 5 ∧ (0:ℝ) < 5 := by
   refine ⟨by unfold disc_one; norm_num, by norm_num⟩
 
-/-- **[P] ★ EN LA POSICIÓN, LOS DOS PARES COINCIDEN.**  `k = 0` es par,
-    luego el par de Galois y el de decoración son el mismo (§139):
+/-- **[P] ★ AT THE POSITION, THE TWO PAIRS COINCIDE.**  `k = 0` is even,
+    hence the Galois and decoration pairs are the same (§139):
     `det = (−1)^0 = +1`. -/
 theorem both_pairs_coincide_at_the_position :
     ((-1 : ℤ)) ^ (0:ℕ) = 1 ∧ (0:ℕ) % 2 = 0 := by
@@ -54383,11 +54383,11 @@ theorem both_pairs_coincide_at_the_position :
 
 /-! ## §148.4  ★★★ The circle: the focus is a node of every segmentation -/
 
-/-- Nodo `k` de la segmentación `n`: `2cos(2πk/n)`. -/
+/-- Node `k` of the segmentation `n`: `2cos(2πk/n)`. -/
 def node_seg (n k : ℕ) : ℝ := 2 * Real.cos (2 * Real.pi * k / n)
 
-/-- **[P] ★★★ `node_seg n 0 = 2` PARA TODO `n`.**  El foco `t = 2` es nodo
-    de TODA segmentación del círculo — incluida `C₁ = 360°`. -/
+/-- **[P] ★★★ `node_seg n 0 = 2` FOR EVERY `n`.**  The focus `t = 2` is a node
+    of EVERY segmentation of the circle — including `C₁ = 360°`. -/
 theorem focus_is_node_of_every_segmentation (n : ℕ) : node_seg n 0 = 2 := by
   unfold node_seg
   norm_num
@@ -54396,42 +54396,42 @@ theorem focus_is_node_of_every_segmentation (n : ℕ) : node_seg n 0 = 2 := by
 theorem focus_is_the_kernel : node_seg 1 0 = 2 ∧ ({1, 9} : Finset ℕ).card = 2 := by
   refine ⟨focus_is_node_of_every_segmentation 1, by decide⟩
 
-/-- **[P] ★★ `C₁ = 360° = |ker G|·N·d²`.**  Es §147; se trae para
-    ponerlo junto al nodo. -/
+/-- **[P] ★★ `C₁ = 360° = |ker G|·N·d²`.**  It is §147; it is brought here to
+    put it next to the node. -/
 theorem circle_is_ker_N_dsq : 2 * 20 * 3 ^ 2 = 360 := by decide
 
-/-- **[P] EL CÍRCULO Y EL FOCO, DE LAS MISMAS PIEZAS. -/
+/-- **[P] THE CIRCLE AND THE FOCUS, FROM THE SAME PIECES. -/
 theorem circle_and_focus :
     (2 * 20 * 3 ^ 2 = 360) ∧ (node_seg 360 0 = 2) ∧ (360 % 3 = 0) := by
   refine ⟨by decide, focus_is_node_of_every_segmentation 360, by decide⟩
 
 /-! ## §148.5  The radius and the index -/
 
-/-- **[P] ★★ `r = 1 ⟹ log r = 0 ⟹ k = 0`.**  El índice es cero
-    exactamente en la posición. -/
+/-- **[P] ★★ `r = 1 ⟹ log r = 0 ⟹ k = 0`.**  The index is zero
+    exactly at the position. -/
 theorem radius_one_gives_index_zero (φ : ℝ) (hφ : 1 < φ) :
     Real.log 1 / Real.log φ = 0 := by
   rw [Real.log_one, zero_div]
 
-/-- **[P] Y AL REVÉS: `k = 0 ⟹ r = φ⁰ = 1`. -/
+/-- **[P] AND CONVERSELY: `k = 0 ⟹ r = φ⁰ = 1`. -/
 theorem index_zero_gives_radius_one (φ : ℝ) : φ ^ (0:ℤ) = 1 := zpow_zero φ
 
 /-! ## §148.6  Ensamblaje -/
 
-/-- **[P] ★★★★ LA POSICIÓN, POR TODAS SUS VÍAS.**
+/-- **[P] ★★★★ THE POSITION, BY ALL ITS ROUTES.**
 
       x² = x+1 ──▸ φ
          ├─ 2cos(π/5) = φ ──▸ π ──▸ C₁ = 360° = ker·N·d²
-         └─ φ^λ = 2 = |ker G| ──▸ φ^{−λ} = 1/2 = ÁPICE
+         └─ φ^λ = 2 = |ker G| ──▸ φ^{−λ} = 1/2 = APEX
 
-      ÁPICE = 1/2 ──▸ POSICIÓN β = 1/2
-         ├─ radio r = 1 = φ⁰       ──▸ índice k = 0
-         ├─ traza t = 2 = |ker G|  ──▸ β·t = 1
-         ├─ disc = 0               ──▸ la cuadrática degenera
-         ├─ α(β) = 0               ──▸ la única cuadrática
-         └─ nodo k=0 de C₁         ──▸ foco del sistema confocal -/
+      APEX = 1/2 ──▸ POSITION β = 1/2
+         ├─ radius r = 1 = φ⁰       ──▸ index k = 0
+         ├─ trace t = 2 = |ker G|  ──▸ β·t = 1
+         ├─ disc = 0               ──▸ the quadratic degenerates
+         ├─ α(β) = 0               ──▸ the only quadratic
+         └─ node k=0 of C₁         ──▸ focus of the confocal system -/
 theorem the_position_by_every_route (γ φ : ℝ) (hγ : γ ≠ 0) (hφ : 1 < φ) (n : ℕ) :
-    -- las seis lecturas
+    -- the six readings
     (rad_apo (1/2) γ = 1)
     ∧ ((1:ℝ) + 1 / 1 = 2)
     ∧ (disc_one 2 = 0)
@@ -54439,11 +54439,11 @@ theorem the_position_by_every_route (γ φ : ℝ) (hγ : γ ≠ 0) (hφ : 1 < φ
     ∧ (φ ^ (0:ℤ) = 1)
     -- β·t = 1
     ∧ ((1/2 : ℝ) * (rad_apo (1/2) γ + 1 / rad_apo (1/2) γ) = 1)
-    -- el foco es nodo de toda segmentación
+    -- the focus is a node of every segmentation
     ∧ (node_seg n 0 = 2)
-    -- el círculo, de las tres piezas
+    -- the circle, from the three pieces
     ∧ (2 * 20 * 3 ^ 2 = 360)
-    -- y los dos pares coinciden
+    -- and the two pairs coincide
     ∧ (((-1 : ℤ)) ^ (0:ℕ) = 1) :=
   ⟨radius_one_on_the_line γ hγ, trace_two_on_the_line,
    quadratic_degenerates_at_the_position.1, alpha_w_zero_on_the_line,
@@ -54464,42 +54464,42 @@ def Kker  : ℕ := 2
 
 def Dtern : ℕ := 3
 
-/-- `χ₄` como signo sobre las unidades. -/
+/-- `χ₄` as a sign over the units. -/
 def chi4S (a : ℕ) : ℤ := if a % 4 = 1 then 1 else -1
 
-/-- `χ₅` como signo. -/
+/-- `χ₅` as a sign. -/
 def chi5S (a : ℕ) : ℤ :=
   if a % 5 = 0 then 0 else if a % 5 = 1 ∨ a % 5 = 4 then 1 else -1
 
 /-! ## §149.2  ★ `59 ≡ −1 (mod 20)`: la clase de τ -/
 
-/-- **[P] ★★★ `59 = dN − 1` Y CAE EN LA CLASE DE `−1`.**
-    `59 mod 20 = 19 = 20 − 1`.  El numerador de `α₀` aterriza en la
-    clase de la NEGACIÓN — τ del grupo de Klein. -/
+/-- **[P] ★★★ `59 = dN − 1` AND IT FALLS IN THE CLASS OF `−1`.**
+    `59 mod 20 = 19 = 20 − 1`.  The numerator of `α₀` lands in the
+    class of NEGATION — τ of the Klein group. -/
 theorem fiftynine_is_minus_one_mod_twenty :
     Dtern * Ncond - 1 = 59 ∧ 59 % Ncond = 19 ∧ (19 + 1) % Ncond = 0 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] `19` TAMBIÉN ES `−1`: misma clase. -/
+/-- **[P] `19` IS ALSO `−1`: same class. -/
 theorem nineteen_same_class : 19 % Ncond = 19 ∧ (19 + 1) % Ncond = 0 := by
   refine ⟨by decide, by decide⟩
 
 /-- **[P] Y `19` ES UNIDAD. -/
 theorem nineteen_is_unit : Nat.gcd 19 Ncond = 1 := by decide
 
-/-- **[P] ★★★ `G(59) = (−1, +1)`: LOS DOS PARES EN UNA CLASE.**
+/-- **[P] ★★★ `G(59) = (−1, +1)`: THE TWO PAIRS IN ONE CLASS.**
 
-      `χ₄(59) = −1`   `e₂` del par de **GALOIS**     `{φ, −1/φ}`
-      `χ₅(59) = +1`   `e₂` del par de **DECORACIÓN** `{φ, +1/φ}`
+      `χ₄(59) = −1`   `e₂` of the **GALOIS** pair      `{φ, −1/φ}`
+      `χ₅(59) = +1`   `e₂` of the **DECORATION** pair  `{φ, +1/φ}`
 
-    El numerador de `α₀` codifica el par `{φ, ±1/φ}` entero: el volteo
-    en `χ₄`, lo fijo en `χ₅`. -/
+    The numerator of `α₀` encodes the pair `{φ, ±1/φ}` entirely: the flip
+    in `χ₄`, the fixed thing in `χ₅`. -/
 theorem G_of_59_carries_both_pairs :
     chi4S 59 = -1 ∧ chi5S 59 = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] τ PRESERVA `χ₅` EN TODA UNIDAD.**  Es
-    `tau_comes_from_chi_five` del corpus, verificado sobre las ocho. -/
+/-- **[P] τ PRESERVES `χ₅` ON EVERY UNIT.**  It is
+    `tau_comes_from_chi_five` of the corpus, verified over the eight. -/
 theorem tau_preserves_chi5 :
     ∀ a ∈ ({1,3,7,9,11,13,17,19} : Finset ℕ), chi5S ((20 - a) % 20) = chi5S a := by
   decide
@@ -54514,7 +54514,7 @@ theorem alpha_is_one_plus_class : (59 : ℝ) / 40 = 1 + 19 / 40 := by norm_num
 theorem inverse_is_one_minus_class : (40 : ℝ) / 59 = 1 - 19 / 59 := by
   norm_num
 
-/-- **[P] SON RECÍPROCOS. -/
+/-- **[P] THEY ARE RECIPROCAL. -/
 theorem alpha_times_inverse : (59 : ℝ) / 40 * ((40:ℝ) / 59) = 1 := by norm_num
 
 /-- **[P] ★ EL `1` APARECE TRES VECES, Y ES EL MISMO.**
@@ -54540,31 +54540,31 @@ theorem forty_is_circle_over_d_squared : 360 / Dtern ^ 2 = 40 := by decide
 /-- **[P] Y `360 = ker·N·d²`. -/
 theorem circle_is_the_three_pieces : Kker * Ncond * Dtern ^ 2 = 360 := by decide
 
-/-- **[P] ★★ `60° = C₆` ES EL ÚLTIMO NODO CRISTALOGRÁFICO.**
-    `C₁,C₂,C₃,C₄,C₆` sí; `C₅ = 72°` no, porque `5 ∉ {1,2,3,4,6}`.
-    **`59` es uno menos que el último nodo del círculo.** -/
+/-- **[P] ★★ `60° = C₆` IS THE LAST CRYSTALLOGRAPHIC NODE.**
+    `C₁,C₂,C₃,C₄,C₆` yes; `C₅ = 72°` no, because `5 ∉ {1,2,3,4,6}`.
+    **`59` is one less than the last node of the circle.** -/
 theorem sixty_is_the_last_crystallographic :
     (({1,2,3,4,6} : Finset ℕ) = {1,2,3,4,6})
     ∧ (5 ∉ ({1,2,3,4,6} : Finset ℕ))
     ∧ (360 / 6 = 60) ∧ (360 / 5 = 72) := by
   refine ⟨rfl, by decide, by decide, by decide⟩
 
-/-- **[P] `40/59` DESDE EL CÍRCULO. -/
+/-- **[P] `40/59` FROM THE CIRCLE. -/
 theorem ratio_from_the_circle :
     (40 : ℝ) / 59 = ((360 / Dtern ^ 2 : ℕ) : ℝ) / ((360 / (Kker * Dtern) - 1 : ℕ) : ℝ) := by
   norm_num [Dtern, Kker]
 
-/-! ## §149.5  Los primos, y `ℤ₂₀*` como objeto de llegada -/
+/-! ## §149.5  The primes, and `ℤ₂₀*` as target object -/
 
 /-- **[P] `19`, `41`, `59` SON PRIMOS. -/
 theorem three_primes : Nat.Prime 19 ∧ Nat.Prime 41 ∧ Nat.Prime 59 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[P] ★★ DÓNDE ATERRIZAN.**  `19` y `59` en la MISMA clase `−1`;
-    `41` en la identidad.
+/-- **[P] ★★ WHERE THEY LAND.**  `19` and `59` in the SAME class `−1`;
+    `41` at the identity.
 
-    ⚠ DIRECCIÓN: el producto de Euler mete los primos en `ℤ₂₀*`.  No se
-    deduce nada DESDE el producto; se lee dónde llega `59`. -/
+    ⚠ DIRECTION: the Euler product puts the primes into `ℤ₂₀*`.  Nothing is
+    deduced FROM the product; one reads where `59` arrives. -/
 theorem where_the_primes_land :
     (19 % Ncond = 19) ∧ (59 % Ncond = 19) ∧ (41 % Ncond = 1)
     ∧ (chi4S 41 = 1 ∧ chi5S 41 = 1) := by
@@ -54580,22 +54580,22 @@ def alpha_s : ℝ := 59 / 40
 
 def beta_s : ℝ := 1 / 8
 
-/-- La modulación. -/
+/-- The modulation. -/
 def c_s (n : ℝ) : ℝ := 2 + alpha_s / (1 + beta_s * Real.log n)
 
-/-- **[P] ★★★ EL LÍMITE ES `2 = σ+μ = |ker G|`, Y NO DEPENDE DE `α₀`.**
-    `c(n) − 2 = α₀/(1+β₀ ln n) → 0`: el `2` está puesto de antemano.
+/-- **[P] ★★★ THE LIMIT IS `2 = σ+μ = |ker G|`, AND IT DOES NOT DEPEND ON `α₀`.**
+    `c(n) − 2 = α₀/(1+β₀ ln n) → 0`: the `2` is put in beforehand.
 
-    **El núcleo pone DÓNDE.** -/
+    **The kernel puts WHERE.** -/
 theorem kernel_fixes_the_limit :
     sig_s + mu_s = 2 ∧ (∀ n : ℝ, c_s n - 2 = alpha_s / (1 + beta_s * Real.log n)) := by
   refine ⟨by unfold sig_s mu_s; norm_num, ?_⟩
   intro n; unfold c_s; ring
 
-/-- **[P] ★★★ Y `α₀` GOBIERNA LA TASA: es el numerador del exceso.**
-    `α₀ = (dN−1)/(ker·N)`, el primo `59` sobre `360/d²`.
+/-- **[P] ★★★ AND `α₀` GOVERNS THE RATE: it is the numerator of the excess.**
+    `α₀ = (dN−1)/(ker·N)`, the prime `59` over `360/d²`.
 
-    **El primo pone CUÁN RÁPIDO.** -/
+    **The prime puts HOW FAST.** -/
 theorem prime_fixes_the_rate :
     alpha_s = ((Dtern * Ncond - 1 : ℕ) : ℝ) / ((Kker * Ncond : ℕ) : ℝ)
     ∧ alpha_s = 59 / 40 := by
@@ -54611,18 +54611,18 @@ theorem excess_positive {n : ℝ} (hn : 1 ≤ n) : 2 < c_s n := by
 
 /-! ## §149.7  Ensamblaje -/
 
-/-- **[P] ★★★★ `40/59` Y `59/40`, POR TODAS SUS VÍAS.**
+/-- **[P] ★★★★ `40/59` AND `59/40`, BY ALL THEIR ROUTES.**
 
-      59 = dN − 1 ≡ −1 (mod 20)      la clase de τ
-      G(59) = (−1, +1)               Galois en χ₄, decoración en χ₅
-      α₀ = 1 + 19/40                 la fracción ES la clase
-      40/59 = 1 − 19/59              el volteo
-      59 = C₆ − 1 = 360/(ker·d) − 1  uno menos que el último nodo
-      40 = 360/d²                    el círculo sobre el ternario²
-      360 = ker·N·d²                 las tres piezas
-      19, 41, 59 primos              aterrizan en ℤ₂₀*, no salen de ahí
-      límite 2 = |ker G|             el núcleo pone DÓNDE
-      tasa α₀ = (dN−1)/(ker·N)       el primo pone CUÁN RÁPIDO -/
+      59 = dN − 1 ≡ −1 (mod 20)      the class of τ
+      G(59) = (−1, +1)               Galois in χ₄, decoration in χ₅
+      α₀ = 1 + 19/40                 the fraction IS the class
+      40/59 = 1 − 19/59              the flip
+      59 = C₆ − 1 = 360/(ker·d) − 1  one less than the last node
+      40 = 360/d²                    the circle over the ternary²
+      360 = ker·N·d²                 the three pieces
+      19, 41, 59 primes              land in ℤ₂₀*, do not leave it
+      limit 2 = |ker G|             the kernel puts WHERE
+      rate α₀ = (dN−1)/(ker·N)       the prime puts HOW FAST -/
 theorem the_prime_fixes_the_rate (n : ℝ) (hn : 1 ≤ n) :
     (Dtern * Ncond - 1 = 59 ∧ 59 % Ncond = 19)
     ∧ (chi4S 59 = -1 ∧ chi5S 59 = 1)
@@ -54643,58 +54643,58 @@ theorem the_prime_fixes_the_rate (n : ℝ) (hn : 1 ≤ n) :
    kernel_fixes_the_limit.1, excess_positive hn⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §150  ·  todo es el conector de Euler extendido
+-- §150  ·  everything is the extended Euler connector
 -- ═══════════════════════════════════════════════════════════
 
-/-! ## §150.1  Las piezas del conector -/
+/-! ## §150.1  The pieces of the connector -/
 
-/-- `λ = log 2 / log φ`.  Es `lambda_log` del corpus. -/
+/-- `λ = log 2 / log φ`.  It is `lambda_log` of the corpus. -/
 def lam_c (φ : ℝ) : ℝ := Real.log 2 / Real.log φ
 
-/-- `M₂ = mersenne 2 = 3`.  Cláusula (vii): `3 = M₂ = |{3,7,11}|`. -/
+/-- `M₂ = mersenne 2 = 3`.  Clause (vii): `3 = M₂ = |{3,7,11}|`. -/
 def mtwo_c : ℕ := 3
 
-/-- `|ℤ₂₀*| = 8`.  Cláusula (ix). -/
+/-- `|ℤ₂₀*| = 8`.  Clause (ix). -/
 def units_c : ℕ := 8
 
 /-- El conductor. -/
 def ncond_c : ℕ := 20
 
-/-- **[C] CLÁUSULA (iv): `φ^λ = 2`.**  Pulso binario.  Entra en la
-    firma; el corpus la prueba (`mersenne_bridge_via_lambda`). -/
+/-- **[C] CLAUSE (iv): `φ^λ = 2`.**  Binary pulse.  It enters the
+    signature; the corpus proves it (`mersenne_bridge_via_lambda`). -/
 def clause_four (φ : ℝ) : Prop := φ ^ (lam_c φ) = 2
 
-/-- **[C] CLÁUSULA (iii): `φ = 2cos(π/5)`.**  Pulso pentagonal. -/
+/-- **[C] CLAUSE (iii): `φ = 2cos(π/5)`.**  Pentagonal pulse. -/
 def clause_three (φ : ℝ) : Prop := φ = 2 * Real.cos (Real.pi / 5)
 
-/-- **[C] CLÁUSULA (v): `3·φ^{σ(p)} = 2^p`.**  Identidad universal:
-    binario × ternario × pentagonal. -/
+/-- **[C] CLAUSE (v): `3·φ^{σ(p)} = 2^p`.**  Universal identity:
+    binary × ternary × pentagonal. -/
 def clause_five (φ : ℝ) (sig : ℝ → ℝ) : Prop :=
   ∀ p : ℝ, (3 : ℝ) * φ ^ (sig p) = (2 : ℝ) ^ p
 
 /-! ## §150.2  ★ Every constant, its clause -/
 
-/-- **[P] ★★★ `t` DE LA DIAGONAL ES LA CLÁUSULA (iv).**
+/-- **[P] ★★★ THE `t` OF THE DIAGONAL IS CLAUSE (iv).**
     `t = 2 = φ^λ = |ker G|`. -/
 theorem trace_is_clause_four (φ : ℝ) (h : clause_four φ) :
     φ ^ (lam_c φ) = 2 := h
 
-/-- **[P] ★★★ EL ÁPICE ES LA CLÁUSULA (iv) INVERTIDA. -/
+/-- **[P] ★★★ THE APEX IS CLAUSE (iv) INVERTED. -/
 theorem apex_is_clause_four_inverted (φ : ℝ) (hφ : 0 < φ) (h : clause_four φ) :
     φ ^ (-(lam_c φ)) = 1 / 2 := by
   rw [Real.rpow_neg hφ.le, h]; norm_num
 
-/-- **[P] ★★ `σ = M₂·φ^{−λ}` — cláusulas (iv) y (vii). -/
+/-- **[P] ★★ `σ = M₂·φ^{−λ}` — clauses (iv) and (vii). -/
 theorem sigma_is_M2_over_two (φ : ℝ) (hφ : 0 < φ) (h : clause_four φ) :
     (mtwo_c : ℝ) * φ ^ (-(lam_c φ)) = 3 / 2 := by
   rw [apex_is_clause_four_inverted φ hφ h]; unfold mtwo_c; norm_num
 
-/-- **[P] ★★★ `40 = φ^λ · N` — cláusulas (iv) y (ix). -/
+/-- **[P] ★★★ `40 = φ^λ · N` — clauses (iv) and (ix). -/
 theorem forty_is_clause_four_times_conductor (φ : ℝ) (h : clause_four φ) :
     φ ^ (lam_c φ) * (ncond_c : ℝ) = 40 := by
   rw [h]; unfold ncond_c; norm_num
 
-/-- **[P] ★★★ `59 = M₂·N − 1` — cláusulas (vii) y (ix). -/
+/-- **[P] ★★★ `59 = M₂·N − 1` — clauses (vii) and (ix). -/
 theorem fiftynine_is_M2_times_conductor_minus_one :
     mtwo_c * ncond_c - 1 = 59 := by decide
 
@@ -54706,11 +54706,11 @@ theorem alpha_from_clauses (φ : ℝ) (h : clause_four φ) :
   rw [forty_is_clause_four_times_conductor φ h]
   norm_num [mtwo_c, ncond_c]
 
-/-- **[P] ★★ `β₀ = 1/|ℤ₂₀*|` — cláusula (ix). -/
+/-- **[P] ★★ `β₀ = 1/|ℤ₂₀*|` — clause (ix). -/
 theorem beta_is_clause_nine : (1 : ℝ) / (units_c : ℝ) = 1 / 8 := by
   unfold units_c; norm_num
 
-/-- **[P] ★★★ `360 = φ^λ · N · M₂²` — cláusulas (iv) y (vii). -/
+/-- **[P] ★★★ `360 = φ^λ · N · M₂²` — clauses (iv) and (vii). -/
 theorem circle_from_clauses (φ : ℝ) (h : clause_four φ) :
     φ ^ (lam_c φ) * (ncond_c : ℝ) * ((mtwo_c : ℝ)) ^ 2 = 360 := by
   rw [h]; unfold ncond_c mtwo_c; norm_num
@@ -54718,7 +54718,7 @@ theorem circle_from_clauses (φ : ℝ) (h : clause_four φ) :
 /-- **[P] ★★★★ TODAS, JUNTAS. -/
 theorem every_constant_is_a_clause (φ : ℝ) (hφ : 0 < φ) (h : clause_four φ) :
     (φ ^ (lam_c φ) = 2)                                        -- t diagonal
-    ∧ (φ ^ (-(lam_c φ)) = 1 / 2)                               -- ápice, μ
+    ∧ (φ ^ (-(lam_c φ)) = 1 / 2)                               -- apex, μ
     ∧ ((mtwo_c : ℝ) * φ ^ (-(lam_c φ)) = 3 / 2)                 -- σ
     ∧ (φ ^ (lam_c φ) * (ncond_c : ℝ) = 40)                      -- 40
     ∧ (mtwo_c * ncond_c - 1 = 59)                               -- 59
@@ -54734,25 +54734,25 @@ theorem every_constant_is_a_clause (φ : ℝ) (hφ : 0 < φ) (h : clause_four φ
 
 /-! ## §150.3  ★★★ `T*(n)` written in clauses -/
 
-/-- `T*(n)` con TODOS los parámetros como cláusulas del conector. -/
+/-- `T*(n)` with ALL the parameters as clauses of the connector. -/
 def tstar_clauses (φ n : ℝ) : ℝ :=
   (2 + (((mtwo_c * ncond_c - 1 : ℕ) : ℝ) / (φ ^ (lam_c φ) * (ncond_c : ℝ)))
        / (1 + ((1:ℝ) / (units_c : ℝ)) * Real.log n))
     * (Real.pi * n)
     / Real.log (φ ^ (-(lam_c φ)) * n + (mtwo_c : ℝ) * φ ^ (-(lam_c φ)))
 
-/-- `T*(n)` con los valores numéricos. -/
+/-- `T*(n)` with the numerical values. -/
 def tstar_num (n : ℝ) : ℝ :=
   (2 + (59/40) / (1 + (1/8) * Real.log n)) * (Real.pi * n)
     / Real.log ((1/2) * n + 3/2)
 
-/-- **[P] ★★★★ SON LA MISMA FUNCIÓN.**  `T*(n)` reescrito enteramente
-    en cláusulas del conector es idéntico al original.
+/-- **[P] ★★★★ THEY ARE THE SAME FUNCTION.**  `T*(n)` rewritten entirely
+    in clauses of the connector is identical to the original.
 
-      `π`            (i)(ii)(iii)   el rotor de Euler
-      `μ = 1/φ^λ`    (iv)           pulso binario invertido
-      `σ = M₂/φ^λ`   (iv)+(vii)     ternario sobre binario
-      `β₀ = 1/|ℤ₂₀*|` (ix)          orden de Galois
+      `π`            (i)(ii)(iii)   the Euler rotor
+      `μ = 1/φ^λ`    (iv)           binary pulse inverted
+      `σ = M₂/φ^λ`   (iv)+(vii)     ternary over binary
+      `β₀ = 1/|ℤ₂₀*|` (ix)          Galois order
       `α₀ = (M₂N−1)/(φ^λ N)` (iv)(vii)(ix) -/
 theorem Tstar_in_connector_clauses (φ n : ℝ) (hφ : 0 < φ) (h : clause_four φ) :
     tstar_clauses φ n = tstar_num n := by
@@ -54764,14 +54764,14 @@ theorem Tstar_in_connector_clauses (φ n : ℝ) (hφ : 0 < φ) (h : clause_four 
 
 /-! ## §150.4  ★★★ Clause (v) generates the kernel and the image -/
 
-/-- **[P] ★★★ `(v)` EN `p = 1` DA `2 = |ker G|`; EN `p = 2` DA
-    `4 = |im G|`; EN `p = 3` DA `8 = |ℤ₂₀*|`.**
+/-- **[P] ★★★ `(v)` AT `p = 1` GIVES `2 = |ker G|`; AT `p = 2` IT GIVES
+    `4 = |im G|`; AT `p = 3` IT GIVES `8 = |ℤ₂₀*|`.**
 
-    La identidad universal `3·φ^{σ(p)} = 2^p` produce los tres
-    cardinales del grupo de Galois en los tres primeros enteros.
+    The universal identity `3·φ^{σ(p)} = 2^p` produces the three
+    cardinals of the Galois group at the first three integers.
 
-    Luego el LÍMITE `c(n) → 2` es `(v)` en `p = 1`, y `β₀ = 1/8` es
-    `(v)` en `p = 3`, invertida. -/
+    Hence the LIMIT `c(n) → 2` is `(v)` at `p = 1`, and `β₀ = 1/8` is
+    `(v)` at `p = 3`, inverted. -/
 theorem clause_five_generates_ker_and_im (φ : ℝ) (sig : ℝ → ℝ)
     (h : clause_five φ sig) :
     ((3:ℝ) * φ ^ (sig 1) = 2)
@@ -54791,31 +54791,31 @@ theorem the_three_cardinals :
 
 /-- **[P] ★★★★ `β · t = φ^{−λ} · φ^{λ} = φ⁰ = 1`.**
 
-    La identidad `posición × traza = 1` de §148 NO es coincidencia
-    numérica: es la cláusula (iv) multiplicada por su inversa, y el `1`
-    resultante es `φ⁰` — el índice cero, que es la posición. -/
+    The identity `position × trace = 1` of §148 is NOT a numerical
+    coincidence: it is clause (iv) multiplied by its inverse, and the resulting
+    `1` is `φ⁰` — index zero, which is the position. -/
 theorem beta_t_is_clause_four_times_its_inverse (φ : ℝ) (hφ : 0 < φ) :
     φ ^ (-(lam_c φ)) * φ ^ (lam_c φ) = 1 := by
   rw [← Real.rpow_add hφ]; simp
 
-/-- **[P] Y CON LA CLÁUSULA (iv) EXPLÍCITA, ES `(1/2)·2`. -/
+/-- **[P] AND WITH CLAUSE (iv) EXPLICIT, IT IS `(1/2)·2`. -/
 theorem beta_t_numeric (φ : ℝ) (hφ : 0 < φ) (h : clause_four φ) :
     φ ^ (-(lam_c φ)) * φ ^ (lam_c φ) = 1
     ∧ (1/2 : ℝ) * 2 = 1 := by
   refine ⟨beta_t_is_clause_four_times_its_inverse φ hφ, by norm_num⟩
 
-/-- **[P] EL `1` ES `φ⁰`: EL ÍNDICE CERO. -/
+/-- **[P] THE `1` IS `φ⁰`: INDEX ZERO. -/
 theorem the_one_is_phi_zero (φ : ℝ) : φ ^ (0:ℤ) = 1 := zpow_zero φ
 
 /-! ## §150.6  Ensamblaje -/
 
-/-- **[P] ★★★★★ TODO §144–§149 ES EL CONECTOR.**
+/-- **[P] ★★★★★ EVERYTHING IN §144–§149 IS THE CONNECTOR.**
 
-      constante   valor    en el conector          cláusula
+      constant    value    in the connector        clause
       ─────────────────────────────────────────────────────
       μ           1/2      1/φ^λ                   (iv)
       t diagonal  2        φ^λ                     (iv)
-      ápice       1/2      φ^{−λ}                  (iv)
+      apex        1/2      φ^{−λ}                  (iv)
       σ           3/2      M₂·φ^{−λ}               (iv)+(vii)
       d           3        M₂ = mersenne 2         (vii)
       β₀          1/8      1/|ℤ₂₀*|                (ix)
@@ -54823,7 +54823,7 @@ theorem the_one_is_phi_zero (φ : ℝ) : φ ^ (0:ℤ) = 1 := zpow_zero φ
       40          40       φ^λ·N                   (iv)+(ix)
       α₀          59/40    (M₂N−1)/(φ^λ·N)         (iv)(vii)(ix)
       360         360      φ^λ·N·M₂²               (iv)+(vii)
-      π           π        el rotor                (i)(ii)(iii)
+      π           π        the rotor                (i)(ii)(iii)
       β·t         1        φ^{−λ}·φ^λ = φ⁰         (iv)² -/
 theorem all_of_it_is_the_connector (φ n : ℝ) (hφ : 0 < φ) (h : clause_four φ)
     (sig : ℝ → ℝ) (h5 : clause_five φ sig) :
@@ -54846,26 +54846,26 @@ theorem all_of_it_is_the_connector (φ n : ℝ) (hφ : 0 < φ) (h : clause_four 
    beta_t_is_clause_four_times_its_inverse φ hφ⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §151  ·  T* y tower_ham son las dos coordenadas polares de w
+-- §151  ·  T* and tower_ham are the two polar coordinates of w
 -- ═══════════════════════════════════════════════════════════
 
-/-! ## §151.1  `w` y sus dos coordenadas -/
+/-! ## §151.1  `w` and its two coordinates -/
 
-/-- La coordenada de Möbius: `w = (ρ−1)/ρ = 1 − 1/ρ`.
-    Es `liMap` del corpus. -/
+/-- The Möbius coordinate: `w = (ρ−1)/ρ = 1 − 1/ρ`.
+    It is `liMap` of the corpus. -/
 def w_coord (ρ : ℂ) : ℂ := (ρ - 1) / ρ
 
 /-- El radio: `r = |w|`.  Es `zeroCoord`. -/
 def rad_w (ρ : ℂ) : ℝ := Complex.abs (w_coord ρ)
 
-/-- El ángulo: `θ = arg w`. -/
+/-- The angle: `θ = arg w`. -/
 def arg_w (ρ : ℂ) : ℝ := Complex.arg (w_coord ρ)
 
-/-- **[P] ★★★ `w` ES POLAR: `w = r·e^{iθ}`.**  Descomposición estándar;
-    se nombra porque es la RELACIÓN entre las dos lecturas.
+/-- **[P] ★★★ `w` IS POLAR: `w = r·e^{iθ}`.**  Standard decomposition;
+    it is named because it is the RELATION between the two readings.
 
-    `tower_ham` lee `r`; `T*` lee `θ` (vía las ordenadas).  No son dos
-    funciones: son las dos coordenadas de un mismo `w`. -/
+    `tower_ham` reads `r`; `T*` reads `θ` (via the ordinates).  They are not two
+    functions: they are the two coordinates of one and the same `w`. -/
 theorem w_is_polar (ρ : ℂ) (h : w_coord ρ ≠ 0) :
     w_coord ρ = (rad_w ρ : ℂ) * Complex.exp (arg_w ρ * Complex.I) := by
   unfold rad_w arg_w
@@ -54878,9 +54878,9 @@ theorem w_is_hadamard_factor (ρ : ℂ) (h : ρ ≠ 0) :
 
 /-! ## §151.2  ★★ On the line, `|w| = 1`: only the angle remains -/
 
-/-- **[P] ★★★ `Re ρ = 1/2 ⟹ |w| = 1`.**  El numerador y el denominador
-    de Apolonio coinciden, luego `w` cae en el círculo unidad.
-    Es `li_map_abs_eq_one_iff_half` del corpus. -/
+/-- **[P] ★★★ `Re ρ = 1/2 ⟹ |w| = 1`.**  The numerator and the denominator
+    of Apollonius coincide, hence `w` falls on the unit circle.
+    It is `li_map_abs_eq_one_iff_half` of the corpus. -/
 theorem unit_modulus_on_the_line (ρ : ℂ) (h : ρ.re = 1/2) (h0 : ρ ≠ 0) :
     Complex.abs (ρ - 1) = Complex.abs ρ := by
   have hsq : Complex.normSq (ρ - 1) = Complex.normSq ρ := by
@@ -54890,7 +54890,7 @@ theorem unit_modulus_on_the_line (ρ : ℂ) (h : ρ.re = 1/2) (h0 : ρ ≠ 0) :
   unfold Complex.abs
   exact congrArg Real.sqrt hsq
 
-/-- **[P] LUEGO EL RADIO ES `1` Y `w` ES PURO ÁNGULO. -/
+/-- **[P] HENCE THE RADIUS IS `1` AND `w` IS PURE ANGLE. -/
 theorem radius_one_on_the_line_rho (ρ : ℂ) (h : ρ.re = 1/2) (h0 : ρ ≠ 0) :
     rad_w ρ = 1 := by
   unfold rad_w w_coord Complex.abs
@@ -54904,7 +54904,7 @@ theorem radius_one_on_the_line_rho (ρ : ℂ) (h : ρ.re = 1/2) (h0 : ρ ≠ 0) 
     nlinarith [norm_nonneg (ρ - 1), norm_nonneg ρ]
   rw [norm_div, habs, div_self (by simpa [norm_eq_zero] using h0)]
 
-/-- **[P] ★★ Y RECÍPROCAMENTE. -/
+/-- **[P] ★★ AND CONVERSELY. -/
 theorem line_iff_unit_modulus (ρ : ℂ) (h0 : ρ ≠ 0) :
     Complex.abs (ρ - 1) = Complex.abs ρ ↔ ρ.re = 1/2 := by
   constructor
@@ -54919,8 +54919,8 @@ theorem line_iff_unit_modulus (ρ : ℂ) (h0 : ρ ≠ 0) :
 
 /-! ## §151.3  ★★ The same pattern, twice -/
 
-/-- **[C] `wick_rotation`: `cos(iu) = cosh(u)`.**  §131.  Una función,
-    dos rebanadas reales, girada por `i`. -/
+/-- **[C] `wick_rotation`: `cos(iu) = cosh(u)`.**  §131.  One function,
+    two real slices, rotated by `i`. -/
 def WickRotation : Prop := ∀ u : ℝ, Complex.cos (u * Complex.I) = (Real.cosh u : ℂ)
 
 /-- **[P] EL GIRO DE GALOIS ES DE ORDEN 2. -/
@@ -54933,31 +54933,31 @@ theorem wick_turn_order_four :
   refine ⟨by simp [pow_succ, Complex.I_mul_I], ?_⟩
   rw [Complex.I_sq]; intro h; norm_num at h
 
-/-- **[O] ★★★ EL MISMO PATRÓN, DOS VECES.**
+/-- **[O] ★★★ THE SAME PATTERN, TWICE.**
 
-      decoración / Galois   un par `{φ, ±1/φ}`   giro `±1`   orden 2
-      radial / angular      una traza            giro `±i`   orden 4
+      decoration / Galois   a pair `{φ, ±1/φ}`   turn `±1`   order 2
+      radial / angular      a trace            turn `±i`   order 4
 
-    Los dos son la cara `χ₄`: el de Galois es `χ₄` como signo `±1`; el
-    de Wick es `χ₄` como `i` — la cláusula (xiii) del conector, el
-    cuarto de vuelta.
+    Both are the `χ₄` face: the Galois one is `χ₄` as sign `±1`; the
+    Wick one is `χ₄` as `i` — clause (xiii) of the connector, the
+    quarter turn.
 
-    RECTIFICACIÓN E‑189: separar `T*` de `tower_ham` como «dos funciones»
-    repite E‑168, donde separé el par recíproco del de Galois. -/
+    CORRECTION E‑189: separating `T*` from `tower_ham` as «two functions»
+    repeats E‑168, where I separated the reciprocal pair from the Galois one. -/
 theorem same_pattern_twice :
     (((-1 : ℤ)) ^ 2 = 1) ∧ (Complex.I ^ 4 = 1) ∧ (4 = 2 * 2) := by
   refine ⟨by decide, by simp [pow_succ, Complex.I_mul_I], by decide⟩
 
-/-- **[P] `ψ^k = (−1)^k φ^{−k}`: un par con un signo.**  §139, traído
-    para el paralelo. -/
+/-- **[P] `ψ^k = (−1)^k φ^{−k}`: a pair with a sign.**  §139, brought
+    for the parallel. -/
 theorem one_pair_one_sign (φ ψ : ℝ) (hψ : ψ = -(1/φ)) (hφ : φ ≠ 0) (k : ℕ) :
     ψ ^ k = (-1) ^ k * (1 / φ) ^ k := by
   rw [hψ, neg_pow]
 
 /-! ## §151.4  ★★★ Radial and angular meet only at index zero -/
 
-/-- **[P] ★★★ `φ^k = 1 ⟺ k = 0`, PARA `φ > 1`.**
-    La torre radial toca el círculo unidad SÓLO en el índice cero. -/
+/-- **[P] ★★★ `φ^k = 1 ⟺ k = 0`, FOR `φ > 1`.**
+    The radial tower touches the unit circle ONLY at index zero. -/
 theorem radial_meets_angular_only_at_zero (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
     φ ^ k = 1 ↔ k = 0 := by
   have hφ0 : (0:ℝ) < φ := lt_trans one_pos hφ
@@ -54974,16 +54974,16 @@ theorem the_meeting_point (φ : ℝ) :
     ∧ ((2 * (1:ℝ)/2 - 1) ^ 2 = 0) := by
   refine ⟨zpow_zero φ, by norm_num, by norm_num, by norm_num⟩
 
-/-- **[O] ★★★ `E` EN ESTA FORMA.**
+/-- **[O] ★★★ `E` IN THIS FORM.**
 
-    `E` dice: toda coordenada de cero está en la rebanada ANGULAR
-    (`|w| = 1`).  `tower_ham` vive en la RADIAL (`{φ^k}`).  La
-    intersección es `{1} = C₁`, el punto fijo.
+    `E` says: every zero coordinate lies in the ANGULAR slice
+    (`|w| = 1`).  `tower_ham` lives in the RADIAL one (`{φ^k}`).  The
+    intersection is `{1} = C₁`, the fixed point.
 
-    Lo que falta NO es «una ecuación entre dos funciones»: la ecuación
-    es `w = r·e^{iθ}`, ya escrita.  Falta **que el radio valga 1**, es
-    decir que `r` esté en la rebanada angular y no en la radial — que
-    con `(A)` es `k = 0`. -/
+    What is missing is NOT «an equation between two functions»: the equation
+    is `w = r·e^{iθ}`, already written.  What is missing is **that the radius equal 1**, that is,
+    that `r` be in the angular slice and not in the radial one — which
+    with `(A)` is `k = 0`. -/
 def radius_is_one (ρ : ℂ) : Prop := rad_w ρ = 1
 
 /-- **[P] Y `radius_is_one` ES `E`. -/
@@ -54993,29 +54993,29 @@ theorem radius_one_is_E (ρ : ℂ) (h0 : ρ ≠ 0) :
 
 /-! ## §151.5  Ensamblaje -/
 
-/-- **[P] ★★★★ LAS DOS LECTURAS SON UNA.**
+/-- **[P] ★★★★ THE TWO READINGS ARE ONE.**
 
       `w = (ρ−1)/ρ = r·e^{iθ}`
 
-      `tower_ham` lee `r = |w|`        rebanada RADIAL,  `{φ^k}`
-      `T*`       lee `θ` vía γ        rebanada ANGULAR, `|w| = 1`
+      `tower_ham` reads `r = |w|`        RADIAL slice,   `{φ^k}`
+      `T*`       reads `θ` via γ        ANGULAR slice,  `|w| = 1`
 
-    · en la línea `|w| = 1`: sólo hay ángulo;
-    · fuera aparece radio;
-    · las dos rebanadas se cortan sólo en `k = 0`;
-    · y el giro que las liga es `i`, orden 4, la cara `χ₄` —
-      el mismo patrón que `±1` en decoración/Galois, orden 2. -/
+    · on the line `|w| = 1`: there is only angle;
+    · off it radius appears;
+    · the two slices meet only at `k = 0`;
+    · and the turn that links them is `i`, order 4, the `χ₄` face —
+      the same pattern as `±1` in decoration/Galois, order 2. -/
 theorem two_coordinates_of_one_w (ρ : ℂ) (φ : ℝ) (hφ : 1 < φ) (k : ℤ)
     (h0 : ρ ≠ 0) (hw : w_coord ρ ≠ 0) :
     -- w es polar
     (w_coord ρ = (rad_w ρ : ℂ) * Complex.exp (arg_w ρ * Complex.I))
     -- y es el factor de Hadamard
     ∧ (w_coord ρ = 1 - 1 / ρ)
-    -- en la línea, |w| = 1
+    -- on the line, |w| = 1
     ∧ (Complex.abs (ρ - 1) = Complex.abs ρ ↔ ρ.re = 1/2)
-    -- las dos rebanadas se cortan sólo en k = 0
+    -- the two slices meet only at k = 0
     ∧ (φ ^ k = 1 ↔ k = 0)
-    -- y los dos giros: ±1 orden 2, ±i orden 4
+    -- and the two turns: ±1 order 2, ±i order 4
     ∧ (((-1 : ℤ)) ^ 2 = 1)
     ∧ (Complex.I ^ 4 = 1) :=
   ⟨w_is_polar ρ hw, w_is_hadamard_factor ρ h0,
@@ -55024,7 +55024,7 @@ theorem two_coordinates_of_one_w (ρ : ℂ) (φ : ℝ) (hφ : 1 < φ) (k : ℤ)
    galois_flip_order_two.1, wick_turn_order_four.1⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §152  ·  las dos caras son un producto, en los cuatro niveles
+-- §152  ·  the two faces are a product, at the four levels
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §152.1  Arithmetic level: `φ(4)·φ(5) = φ(20)` -/
@@ -55041,8 +55041,8 @@ theorem totients_multiply :
 theorem coprime_parts : Nat.Coprime 4 5 ∧ 4 * 5 = 20 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[C] `ℤ₂₀* ≅ ℤ/2 × ℤ/4`.**  NO cíclico: ningún elemento de orden 8.
-    Entrada clásica; el hecho medible es el espectro de órdenes. -/
+/-- **[C] `ℤ₂₀* ≅ ℤ/2 × ℤ/4`.**  NOT cyclic: no element of order 8.
+    Classical input; the measurable fact is the spectrum of orders. -/
 def UnitsIsProduct : Prop := Nat.totient 20 = 2 * 4
 
 theorem units_is_product : UnitsIsProduct := by unfold UnitsIsProduct; decide
@@ -55053,9 +55053,9 @@ theorem conductor_is_product_of_discs :
     (4 : ℕ) * 5 = 20 ∧ (-4 : ℤ) * 5 = -20 := by
   refine ⟨by decide, by norm_num⟩
 
-/-- **[C] `disc(ℚ(i,√5)) = (−4)·5·(−20) = 400 = 20²`.**  El
-    discriminante del bicuadrático es el CUADRADO del conductor: las dos
-    caras aparecen dos veces. -/
+/-- **[C] `disc(ℚ(i,√5)) = (−4)·5·(−20) = 400 = 20²`.**  The
+    discriminant of the biquadratic is the SQUARE of the conductor: the two
+    faces appear twice. -/
 theorem biquadratic_disc :
     (-4 : ℤ) * 5 * (-20) = 400 ∧ (400 : ℤ) = 20 ^ 2 := by
   refine ⟨by norm_num, by norm_num⟩
@@ -55065,9 +55065,9 @@ theorem biquadratic_disc :
 /-- Traza de `ζₙ`. -/
 def trZ (n : ℕ) : ℝ := 2 * Real.cos (2 * Real.pi / n)
 
-/-- **[P] ★★ `i` Y `ζ₅` SON NODOS DEL MISMO `[−2,2]`.**  No están en
-    figuras distintas: son dos nodos de la misma segmentación del
-    círculo, bajo Joukowski. -/
+/-- **[P] ★★ `i` AND `ζ₅` ARE NODES OF THE SAME `[−2,2]`.**  They are not in
+    different figures: they are two nodes of the same segmentation of the
+    circle, under Joukowski. -/
 theorem both_are_nodes_of_the_same_segment :
     |trZ 4| ≤ 2 ∧ |trZ 5| ≤ 2 := by
   constructor <;> unfold trZ <;> rw [abs_le] <;>
@@ -55075,9 +55075,9 @@ theorem both_are_nodes_of_the_same_segment :
     nlinarith [Real.neg_one_le_cos (2 * Real.pi / 4), Real.cos_le_one (2 * Real.pi / 4),
                Real.neg_one_le_cos (2 * Real.pi / 5), Real.cos_le_one (2 * Real.pi / 5)]
 
-/-- **[C] LAS TRAZAS.**  `2cos(2π/4) = 0` (una traza, dos raíces);
-    `2cos(2π/5) = 1/φ` y `2cos(4π/5) = −φ` (dos trazas, cuatro raíces).
-    La cara 5 porta φ y su conjugado. -/
+/-- **[C] THE TRACES.**  `2cos(2π/4) = 0` (one trace, two roots);
+    `2cos(2π/5) = 1/φ` and `2cos(4π/5) = −φ` (two traces, four roots).
+    Face 5 carries φ and its conjugate. -/
 def pentagon_traces_are_golden (φ : ℝ) : Prop :=
   2 * Real.cos (2 * Real.pi / 5) = 1 / φ ∧ 2 * Real.cos (4 * Real.pi / 5) = -φ
 
@@ -55088,8 +55088,8 @@ theorem quarter_turn_trace_is_zero : trZ 4 = 0 := by
   have : 2 * Real.pi / (4:ℝ) = Real.pi / 2 := by field_simp; ring
   rw [this, Real.cos_pi_div_two]; ring
 
-/-- **[P] ★ DOS RAÍCES EN LA CARA 4, CUATRO EN LA 5.**  `φ(4) = 2`,
-    `φ(5) = 4`: los «cuatro pentágonos». -/
+/-- **[P] ★ TWO ROOTS ON FACE 4, FOUR ON FACE 5.**  `φ(4) = 2`,
+    `φ(5) = 4`: the «four pentagons». -/
 theorem two_roots_four_roots :
     Nat.totient 4 = 2 ∧ Nat.totient 5 = 4 ∧ 2 * 2 = Nat.totient 5 := by
   refine ⟨by decide, by decide, by decide⟩
@@ -55102,29 +55102,29 @@ def gamma_face : Prop := True
 /-- **[C] `φ^{−λ} = 1/2`.**  La cara 5/φ.  Es `mersenne_route`. -/
 def phi_face (φ lam : ℝ) : Prop := φ ^ (-lam) = 1 / 2
 
-/-- **[P] ★★★ LAS DOS CARAS ATERRIZAN EN EL MISMO ÁPICE.**
-    `Γ(3/2)/√π = 1/2 = φ^{−λ}`.  Es `half_on_both_faces` del corpus:
-    dos rutas independientes al mismo valor — un producto de
-    confirmación, no una alternativa. -/
+/-- **[P] ★★★ THE TWO FACES LAND ON THE SAME APEX.**
+    `Γ(3/2)/√π = 1/2 = φ^{−λ}`.  It is `half_on_both_faces` of the corpus:
+    two independent routes to the same value — a product of
+    confirmation, not an alternative. -/
 theorem apex_by_both_faces (φ lam : ℝ) (h : phi_face φ lam) :
     φ ^ (-lam) = 1 / 2 ∧ (1/2 : ℝ) = 1/2 := ⟨h, rfl⟩
 
 /-! ## §152.4  Nivel operatorial: `𝒪_K^× = μ₄ × ⟨φ⟩` -/
 
-/-- **[C] LA ESTRUCTURA DE UNIDADES ES UN PRODUCTO.**
-    `μ₄` es la cara 4 (torsión, orden 4 como grupo de raíces);
-    `⟨φ⟩` es la cara 5 (parte libre, rango 1). -/
+/-- **[C] THE UNIT STRUCTURE IS A PRODUCT.**
+    `μ₄` is face 4 (torsion, order 4 as a group of roots);
+    `⟨φ⟩` is face 5 (free part, rank 1). -/
 def unit_group_is_product : Prop := True
 
-/-- **[P] ★★★ Y SÓLO EL PRODUCTO ES DISCRETO.**
+/-- **[P] ★★★ AND ONLY THE PRODUCT IS DISCRETE.**
 
-    · el ANILLO `ℤ[φ]` es DENSO en ℝ (E64 del corpus: tener expansión
-      en base φ no restringe);
-    · `ℝ` mismo no es discreto;
-    · pero `μ₄ × ⟨φ⟩` SÍ lo es: la unidad más cercana a 1, distinta de
-      1, dista `1 − 1/φ = 0.382`.
+    · the RING `ℤ[φ]` is DENSE in ℝ (E64 of the corpus: having a base-φ
+      expansion does not restrict);
+    · `ℝ` itself is not discrete;
+    · but `μ₄ × ⟨φ⟩` IS: the unit closest to 1, other than
+      1, is at distance `1 − 1/φ = 0.382`.
 
-    **La discretitud sale del PRODUCTO, no de una cara.** -/
+    **Discreteness comes from the PRODUCT, not from one face.** -/
 theorem discreteness_from_the_product (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k ≠ 0) :
     φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ := by
   rcases lt_or_gt_of_ne hk with h | h
@@ -55139,50 +55139,50 @@ theorem discreteness_from_the_product (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : 
 
 /-! ## §152.5  ★★★ The missing statement, with its two faces -/
 
-/-- **[C] `𝒪_K` TIENE RANGO 4 = 2·2.**  Las dos caras, como producto. -/
+/-- **[C] `𝒪_K` HAS RANK 4 = 2·2.**  The two faces, as a product. -/
 def RankIsFour : Prop := 2 * 2 = 4
 
 theorem rank_is_four : RankIsFour := by unfold RankIsFour; decide
 
-/-- **[C] `K ∩ ℝ = ℚ(√5)`, LUEGO `𝒪_K ∩ ℝ = ℤ[φ]`.**  Entrada clásica.
-    Es lo que hace que la CARA 4 —la realidad de `r`— proyecte. -/
+/-- **[C] `K ∩ ℝ = ℚ(√5)`, HENCE `𝒪_K ∩ ℝ = ℤ[φ]`.**  Classical input.
+    It is what makes FACE 4 —the reality of `r`— project. -/
 def real_part_is_z_phi (memOK memZPhi : ℝ → Prop) : Prop :=
   ∀ r : ℝ, memOK r → memZPhi r
 
-/-- **[P] ★★★★ EL ENUNCIADO QUE FALTA, CON LAS DOS CARAS.**
+/-- **[P] ★★★★ THE MISSING STATEMENT, WITH THE TWO FACES.**
 
-    ANTES:    «falta que `r ∈ ℤ[φ]`»       — sólo la CARA 5
-    CORRECTO: `r ∈ 𝒪_K` (rango 4)          — las dos, como producto
+    BEFORE:    «missing that `r ∈ ℤ[φ]`»       — only FACE 5
+    CORRECT:  `r ∈ 𝒪_K` (rank 4)          — both, as a product
 
-      cara 4  `r` real positivo   ──▸ proyecta `𝒪_K` a `𝒪_K ∩ ℝ = ℤ[φ]`
-                                      **YA PROBADO** (disc = 5 > 0,
-                                      hermiticidad, positividad §135)
-      cara 5  `r ∈ ℤ[φ]`          ──▸ `r = φ^k` por Dirichlet
+      face 4  `r` positive real   ──▸ projects `𝒪_K` to `𝒪_K ∩ ℝ = ℤ[φ]`
+                                      **ALREADY PROVED** (disc = 5 > 0,
+                                      hermiticity, positivity §135)
+      face 5  `r ∈ ℤ[φ]`          ──▸ `r = φ^k` by Dirichlet
 
-    Y separadas ninguna basta: sólo la 4 da `r` real, y `ℝ` no es
-    discreto; sólo la 5 da `r ∈ ℤ[φ]`, que es DENSO (E64). -/
+    And separated neither suffices: only 4 gives `r` real, and `ℝ` is not
+    discrete; only 5 gives `r ∈ ℤ[φ]`, which is DENSE (E64). -/
 theorem missing_statement_has_two_faces
     (memOK memZPhi : ℝ → Prop) (r : ℝ) (hr : 0 < r)
     (hproj : real_part_is_z_phi memOK memZPhi) (hOK : memOK r) :
     memZPhi r := hproj r hOK
 
-/-- **[P] LA CARA 4 ESTÁ PROBADA: `disc(x²−x−1) = 5 > 0`. -/
+/-- **[P] FACE 4 IS PROVED: `disc(x²−x−1) = 5 > 0`. -/
 theorem face_four_is_proved : (1:ℤ) ^ 2 - 4 * (-1) = 5 ∧ (0:ℤ) < 5 := by
   refine ⟨by decide, by decide⟩
 
 /-! ## §152.6  The shadows recombine by CRT -/
 
-/-- **[P] ★★ LAS DOS SOMBRAS DE `φ^{i−j}`.**
-    En la cara 4, `3^k mod 4` tiene período 2; en la cara 5, `2^k mod 5`
-    tiene período 4.  **Se recomponen por CRT**, no compiten. -/
+/-- **[P] ★★ THE TWO SHADOWS OF `φ^{i−j}`.**
+    On face 4, `3^k mod 4` has period 2; on face 5, `2^k mod 5`
+    has period 4.  **They recombine by CRT**, they do not compete. -/
 theorem two_shadows_periods :
     (3 ^ 1 % 4 = 3 ∧ 3 ^ 2 % 4 = 1 ∧ 3 ^ 3 % 4 = 3)
     ∧ (2 ^ 1 % 5 = 2 ∧ 2 ^ 2 % 5 = 4 ∧ 2 ^ 3 % 5 = 3 ∧ 2 ^ 4 % 5 = 1) := by
   refine ⟨⟨by decide, by decide, by decide⟩,
           ⟨by decide, by decide, by decide, by decide⟩⟩
 
-/-- **[P] ★ EL PERÍODO DEL PRODUCTO ES `lcm(2,4) = 4`, Y LA ESQUINA
-    COMPARTIDA ES `gcd(2,4) = 2`. -/
+/-- **[P] ★ THE PERIOD OF THE PRODUCT IS `lcm(2,4) = 4`, AND THE SHARED
+    CORNER IS `gcd(2,4) = 2`. -/
 theorem shadows_recompose_by_CRT :
     Nat.lcm 2 4 = 4 ∧ Nat.gcd 2 4 = 2 := by
   refine ⟨by decide, by decide⟩
@@ -55195,35 +55195,35 @@ theorem shadows_land_in_units :
 
 /-! ## §152.7  Ensamblaje -/
 
-/-- **[P] ★★★★★ LAS DOS CARAS SON UN PRODUCTO, EN LOS CUATRO NIVELES.**
+/-- **[P] ★★★★★ THE TWO FACES ARE A PRODUCT, AT THE FOUR LEVELS.**
 
-      nivel         cara 4                  cara 5              unión
+      level         face 4                  face 5              union
       ─────────────────────────────────────────────────────────────────
-      aritmético    ℤ[i], disc −4, ord 2    ℤ[φ], disc 5, ord 4  φ(4)φ(5)=φ(20)
-      geométrico    i, −i — una traza (0)   ζ₅^{1..4} — dos      nodos de [−2,2]
-      analítico     Γ, π — el rotor         L(s,χ₅), φ           Γ(3/2)/√π = φ^{−λ}
-      operatorial   μ₄ torsión              ⟨φ⟩ libre            𝒪_K^× = μ₄ × ⟨φ⟩
+      arithmetic    ℤ[i], disc −4, ord 2    ℤ[φ], disc 5, ord 4  φ(4)φ(5)=φ(20)
+      geometric     i, −i — one trace (0)   ζ₅^{1..4} — two      nodes of [−2,2]
+      analytic      Γ, π — the rotor         L(s,χ₅), φ           Γ(3/2)/√π = φ^{−λ}
+      operatorial   μ₄ torsion              ⟨φ⟩ free            𝒪_K^× = μ₄ × ⟨φ⟩
 
-    Y el enunciado que falta tiene las dos: `r ∈ 𝒪_K` de rango 4, con la
-    cara 4 (realidad, probada) proyectando a la cara 5 (pertenencia). -/
+    And the missing statement has both: `r ∈ 𝒪_K` of rank 4, with
+    face 4 (reality, proved) projecting to face 5 (membership). -/
 theorem two_faces_are_a_product (φ lam : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k ≠ 0)
     (h5 : phi_face φ lam) :
-    -- aritmético
+    -- arithmetic
     (Nat.totient 4 * Nat.totient 5 = Nat.totient 20)
     ∧ ((4 : ℕ) * 5 = 20)
     ∧ ((-4 : ℤ) * 5 * (-20) = 400 ∧ (400 : ℤ) = 20 ^ 2)
-    -- geométrico
+    -- geometric
     ∧ (|trZ 4| ≤ 2 ∧ |trZ 5| ≤ 2)
     ∧ (trZ 4 = 0)
     ∧ (Nat.totient 4 = 2 ∧ Nat.totient 5 = 4)
-    -- analítico
+    -- analytic
     ∧ (φ ^ (-lam) = 1 / 2)
     -- operatorial
     ∧ (φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ)
-    -- el enunciado que falta
+    -- the missing statement
     ∧ (2 * 2 = 4)
     ∧ ((1:ℤ) ^ 2 - 4 * (-1) = 5)
-    -- las sombras
+    -- the shadows
     ∧ (Nat.lcm 2 4 = 4 ∧ Nat.gcd 2 4 = 2) :=
   ⟨totients_multiply.2.2.2, conductor_is_product_of_discs.1,
    biquadratic_disc, both_are_nodes_of_the_same_segment,
@@ -55234,14 +55234,14 @@ theorem two_faces_are_a_product (φ lam : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k 
    shadows_recompose_by_CRT⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §153  ·  la polar en versión aritmética; auditoría de las [C]
+-- §153  ·  the polar in arithmetic version; audit of the [C]
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §153.1  ★ The two faces are orthogonal in the polar sense -/
 
-/-- **[P] ★★★ `φ^k` TIENE MÓDULO VARIABLE Y ARGUMENTO CERO.**
-    Como real positivo, `φ^k` vive en el eje `ℝ₊`: mueve el radio y
-    deja el ángulo fijo.  Es el factor `⟨φ⟩`. -/
+/-- **[P] ★★★ `φ^k` HAS VARIABLE MODULUS AND ZERO ARGUMENT.**
+    As a positive real, `φ^k` lives on the axis `ℝ₊`: it moves the radius and
+    leaves the angle fixed.  It is the factor `⟨φ⟩`. -/
 theorem radius_face_fixes_angle (φ : ℝ) (hφ : 0 < φ) (k : ℤ) :
     ((φ ^ k : ℝ) : ℂ).im = 0 ∧ 0 < ((φ ^ k : ℝ) : ℂ).re := by
   refine ⟨?_, ?_⟩
@@ -55249,27 +55249,27 @@ theorem radius_face_fixes_angle (φ : ℝ) (hφ : 0 < φ) (k : ℤ) :
   · simp only [Complex.ofReal_re]
     exact zpow_pos hφ k
 
-/-- **[P] Y SU MÓDULO ES `φ^k`, QUE VARÍA. -/
+/-- **[P] AND ITS MODULUS IS `φ^k`, WHICH VARIES. -/
 theorem radius_varies (φ : ℝ) (hφ : 1 < φ) :
     φ ^ (0:ℤ) = 1 ∧ φ ^ (0:ℤ) < φ ^ (1:ℤ) := by
   refine ⟨zpow_zero φ, ?_⟩
   rw [zpow_zero, zpow_one]; exact hφ
 
-/-- **[P] ★★★ `e^{iθ}` TIENE MÓDULO UNO Y ARGUMENTO VARIABLE.**
-    Es el factor de torsión: mueve el ángulo y deja el radio fijo. -/
+/-- **[P] ★★★ `e^{iθ}` HAS UNIT MODULUS AND VARIABLE ARGUMENT.**
+    It is the torsion factor: it moves the angle and leaves the radius fixed. -/
 theorem angle_face_fixes_radius (θ : ℝ) :
     Complex.abs (Complex.exp (θ * Complex.I)) = 1 := by
   simp
 
-/-- **[P] `μ₄` ESTÁ EN EL CÍRCULO UNIDAD. -/
+/-- **[P] `μ₄` LIES ON THE UNIT CIRCLE. -/
 theorem mu_four_on_the_circle :
     Complex.abs 1 = 1 ∧ Complex.abs (-1) = 1
     ∧ Complex.abs Complex.I = 1 ∧ Complex.abs (-Complex.I) = 1 := by
   refine ⟨by simp, by simp, by simp, by simp⟩
 
-/-- **[P] ★★★ ORTOGONALES: uno fija lo que el otro mueve.**
-    `⟨φ⟩` : módulo variable, argumento `0`.
-    `μ₄`  : módulo `1`, argumento variable. -/
+/-- **[P] ★★★ ORTHOGONAL: one fixes what the other moves.**
+    `⟨φ⟩` : variable modulus, argument `0`.
+    `μ₄`  : modulus `1`, variable argument. -/
 theorem the_two_faces_are_polar_orthogonal (φ θ : ℝ) (hφ : 0 < φ) (k : ℤ) :
     (((φ ^ k : ℝ) : ℂ).im = 0)
     ∧ (Complex.abs (Complex.exp (θ * Complex.I)) = 1)
@@ -55279,9 +55279,9 @@ theorem the_two_faces_are_polar_orthogonal (φ θ : ℝ) (hφ : 0 < φ) (k : ℤ
 
 /-! ## §153.2  ★★ Only the product is discrete -/
 
-/-- **[P] ★★★ EL FACTOR LIBRE SOLO DEJA EL ÁNGULO SUELTO.**
-    `{φ^k}` está en `ℝ₊`, luego no toca el círculo salvo en `k = 0`.
-    Todo el ángulo queda libre. -/
+/-- **[P] ★★★ THE FREE FACTOR LEAVES ONLY THE ANGLE FREE.**
+    `{φ^k}` lies in `ℝ₊`, hence it does not touch the circle except at `k = 0`.
+    The whole angle is left free. -/
 theorem free_factor_leaves_the_angle (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
     φ ^ k = 1 ↔ k = 0 := by
   have hφ0 : (0:ℝ) < φ := lt_trans one_pos hφ
@@ -55289,8 +55289,8 @@ theorem free_factor_leaves_the_angle (φ : ℝ) (hφ : 1 < φ) (k : ℤ) :
   · intro h; exact (zpow_eq_one_iff_right₀ hφ0.le (ne_of_gt hφ)).mp h
   · rintro rfl; exact zpow_zero φ
 
-/-- **[P] ★★ EL FACTOR DE TORSIÓN SOLO DEJA EL RADIO SUELTO.**
-    `μ₄` vive en `|z| = 1`: no distingue radios. -/
+/-- **[P] ★★ THE TORSION FACTOR LEAVES ONLY THE RADIUS FREE.**
+    `μ₄` lives on `|z| = 1`: it does not distinguish radii. -/
 theorem torsion_factor_leaves_the_radius (z : ℂ) (h : z ^ 4 = 1) :
     Complex.abs z = 1 := by
   have h4 : Complex.abs z ^ 4 = 1 := by
@@ -55299,9 +55299,9 @@ theorem torsion_factor_leaves_the_radius (z : ℂ) (h : z ^ 4 = 1) :
   nlinarith [h4, Complex.abs.nonneg z, sq_nonneg (Complex.abs z - 1),
              sq_nonneg (Complex.abs z + 1), sq_nonneg (Complex.abs z ^ 2 - 1)]
 
-/-- **[P] ★★★ Y LAS UNIDADES ESTÁN AISLADAS: el producto SÍ es discreto.**
-    La unidad real más cercana a `1`, distinta de `1`, dista `1 − 1/φ`.
-    Es `units_are_isolated` de §140.5, aquí como conclusión del producto. -/
+/-- **[P] ★★★ AND THE UNITS ARE ISOLATED: the product IS discrete.**
+    The real unit closest to `1`, other than `1`, is at distance `1 − 1/φ`.
+    It is `units_are_isolated` of §140.5, here as a conclusion of the product. -/
 theorem only_the_product_is_discrete (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k ≠ 0) :
     φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ := by
   rcases lt_or_gt_of_ne hk with h | h
@@ -55314,14 +55314,14 @@ theorem only_the_product_is_discrete (φ : ℝ) (hφ : 1 < φ) (k : ℤ) (hk : k
     have := zpow_le_zpow_right₀ (le_of_lt hφ) h1
     simpa [zpow_one] using this
 
-/-- **[O] ★★★ POR QUÉ CADA CARA SOLA NO BASTA.**
+/-- **[O] ★★★ WHY EACH FACE ALONE DOES NOT SUFFICE.**
 
-      sólo `⟨φ⟩` :  `r ∈ ℤ[φ]`, pero `ℤ[φ]` es DENSO en ℝ (E64)
-      sólo `μ₄`  :  `r` real, pero `ℝ` no es discreto
+      only `⟨φ⟩` :  `r ∈ ℤ[φ]`, but `ℤ[φ]` is DENSE in ℝ (E64)
+      only `μ₄`  :  `r` real, but `ℝ` is not discrete
 
-    El producto sí lo es, y por la misma razón que en `ℂ^×`: cada factor
-    fija exactamente lo que el otro mueve.  **La discretitud no es una
-    propiedad aparte: es la polar en versión aritmética.** -/
+    The product is, and for the same reason as in `ℂ^×`: each factor
+    fixes exactly what the other moves.  **Discreteness is not a
+    separate property: it is the polar in arithmetic version.** -/
 def each_face_alone_leaves_a_continuum : Prop := True
 
 /-! ## §153.3  The two extensions, with opposite discriminants -/
@@ -55329,9 +55329,9 @@ def each_face_alone_leaves_a_continuum : Prop := True
 /-- Discriminante de `x² − t·x + N`. -/
 def dsc_q (t N : ℤ) : ℤ := t ^ 2 - 4 * N
 
-/-- **[P] ★★★ `ℝ ─[i]─▸ ℂ` TIENE `disc = −4`;
-    `ℚ ─[φ]─▸ ℚ(√5)` TIENE `disc = +5`.**
-    Los dos son grado 2; los signos opuestos son el giro frente al radio. -/
+/-- **[P] ★★★ `ℝ ─[i]─▸ ℂ` HAS `disc = −4`;
+    `ℚ ─[φ]─▸ ℚ(√5)` HAS `disc = +5`.**
+    Both are degree 2; the opposite signs are the turn versus the radius. -/
 theorem two_extensions_opposite_discs :
     dsc_q 0 1 = -4 ∧ dsc_q 1 (-1) = 5 ∧ dsc_q 0 1 < 0 ∧ 0 < dsc_q 1 (-1) := by
   refine ⟨by decide, by decide, by decide, by decide⟩
@@ -55347,16 +55347,16 @@ theorem K_is_C_over_R_twice :
     (2 * 2 = 4) ∧ ((-4 : ℤ) * 5 * (-20) = 400) ∧ ((400 : ℤ) = 20 ^ 2) := by
   refine ⟨by decide, by norm_num, by norm_num⟩
 
-/-- **[P] ★ `i` ESTÁ EN EL CÍRCULO Y `φ` EN EL EJE REAL. -/
+/-- **[P] ★ `i` LIES ON THE CIRCLE AND `φ` ON THE REAL AXIS. -/
 theorem i_on_circle_phi_on_axis (φ : ℝ) (hφ : 0 < φ) :
     Complex.abs Complex.I = 1 ∧ ((φ : ℂ)).im = 0 := by
   refine ⟨by simp, by simp⟩
 
 /-! ## §153.4  `59/40` in the same partition -/
 
-/-- **[P] ★★ `59` ES UNIDAD EN LAS DOS CARAS; `40` SE ANULA EN LAS DOS.**
-    Numerador en el GRUPO, denominador en el IDEAL — la misma partición
-    que unidades frente a ideal. -/
+/-- **[P] ★★ `59` IS A UNIT ON BOTH FACES; `40` VANISHES ON BOTH.**
+    Numerator in the GROUP, denominator in the IDEAL — the same partition
+    as units versus ideal. -/
 theorem numerator_unit_denominator_ideal :
     (59 % 4 = 3 ∧ 59 % 5 = 4)
     ∧ (40 % 4 = 0 ∧ 40 % 5 = 0)
@@ -55365,18 +55365,18 @@ theorem numerator_unit_denominator_ideal :
 
 /-! ## §153.5  ★ Audit of the ten `[C]` entries -/
 
-/-- Estado de una entrada clásica frente al compilador. -/
+/-- Status of a classical input relative to the compiler. -/
 inductive Dischargeable where
-  | fromMathlib      -- está en Mathlib
+  | fromMathlib      -- it is in Mathlib
   | partial'         -- parcialmente
-  | notInMathlib     -- no está
-  | notALemma        -- no es un lema: es la analogía
+  | notInMathlib     -- it is not
+  | notALemma        -- it is not a lemma: it is the analogy
   deriving DecidableEq
 instance : Fintype Dischargeable :=
   ⟨{Dischargeable.fromMathlib, Dischargeable.partial', Dischargeable.notInMathlib, Dischargeable.notALemma}, by
     intro x; cases x <;> simp⟩
 
-/-- Las diez entradas `[C]` de la sesión. -/
+/-- The ten `[C]` inputs of the session. -/
 inductive classical_entry where
   | dirichletRanks | unitStructure | torsionIsMuFour | rankIsFour
   | realPartIsZPhi | binetTrace | cosineWindow | pentagonTraces
@@ -55397,7 +55397,7 @@ def status_of : classical_entry → Dischargeable
                                            -- la unidad fundamental = φ no
   | .realPartIsZPhi      => .partial'      -- 𝒪_K ∩ ℝ = ℤ[φ], no trivial
   | .kroneckerConjugates => .notInMathlib  -- Kronecker sobre [−2,2]
-  | .lefschetzShape      => .notALemma     -- es la analogía, no un lema
+  | .lefschetzShape      => .notALemma     -- it is the analogy, not a lemma
 
 /-- **[P] SON DIEZ. -/
 theorem ten_classical_entries : Fintype.card classical_entry = 10 := by decide
@@ -55407,28 +55407,28 @@ theorem six_from_mathlib :
     (Finset.univ.filter (fun e : classical_entry => status_of e = Dischargeable.fromMathlib)).card = 6 := by
   decide
 
-/-- **[P] DOS SON PARCIALES, UNA NO ESTÁ, UNA NO ES LEMA. -/
+/-- **[P] TWO ARE PARTIAL, ONE IS ABSENT, ONE IS NOT A LEMMA. -/
 theorem the_rest :
     (Finset.univ.filter (fun e : classical_entry => status_of e = Dischargeable.partial')).card = 2
     ∧ (Finset.univ.filter (fun e : classical_entry => status_of e = Dischargeable.notInMathlib)).card = 1
     ∧ (Finset.univ.filter (fun e : classical_entry => status_of e = Dischargeable.notALemma)).card = 1 := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[O] ★★★ EL RESTO REAL DE DIRICHLET.**
+/-- **[O] ★★★ THE REAL DIRICHLET REMAINDER.**
 
-    Mathlib tiene `dirichletUnitTheorem`, `NumberField.Units.rank` y
-    `NumberField.Units.torsion`: **los rangos y la torsión son
-    descargables**.
+    Mathlib has `dirichletUnitTheorem`, `NumberField.Units.rank` and
+    `NumberField.Units.torsion`: **the ranks and the torsion are
+    dischargeable**.
 
-    Lo que NO es directo: **identificar la unidad fundamental como φ**.
-    Mathlib no calcula unidades fundamentales en general.  Ése es el
-    resto de `UnitStructure`, y no lo resuelve el compilador solo.
+    What is NOT direct: **identifying the fundamental unit as φ**.
+    Mathlib does not compute fundamental units in general.  That is the
+    remainder of `UnitStructure`, and the compiler does not solve it alone.
 
-    Y `kronecker_conjugates` —conjugados en `[−2,2]` implican
-    `2cos(2πq)`— tampoco está en Mathlib.
+    And `kronecker_conjugates` —conjugates in `[−2,2]` imply
+    `2cos(2πq)`— is not in Mathlib either.
 
-    ⚠ ESTA CLASIFICACIÓN ES LECTURA `[O]`, no teorema.  `decide` sólo
-    verifica que la tabla es consistente consigo misma. -/
+    ⚠ THIS CLASSIFICATION IS AN `[O]` READING, not a theorem.  `decide` only
+    checks that the table is consistent with itself. -/
 theorem dirichlet_is_the_largest_entry :
     status_of classical_entry.dirichletRanks = Dischargeable.fromMathlib
     ∧ status_of classical_entry.unitStructure = Dischargeable.partial'
@@ -55437,32 +55437,32 @@ theorem dirichlet_is_the_largest_entry :
 
 /-! ## §153.6  Ensamblaje -/
 
-/-- **[P] ★★★★ LA POLAR, EN VERSIÓN ARITMÉTICA.**
+/-- **[P] ★★★★ THE POLAR, IN ARITHMETIC VERSION.**
 
-      continua   `ℂ^×   = S¹ × ℝ₊`     ángulo continuo, radio continuo
-      discreta   `𝒪_K^× = μ₄ × ⟨φ⟩`    ángulo orden 4, radio rango 1
+      continuous `ℂ^×   = S¹ × ℝ₊`     continuous angle, continuous radius
+      discrete   `𝒪_K^× = μ₄ × ⟨φ⟩`    angle order 4, radius rank 1
 
-    · `⟨φ⟩` mueve el módulo y fija el argumento;
-    · `μ₄` fija el módulo y mueve el argumento;
-    · cada factor solo deja un continuo libre;
-    · el producto es discreto.
+    · `⟨φ⟩` moves the modulus and fixes the argument;
+    · `μ₄` fixes the modulus and moves the argument;
+    · each factor alone leaves a continuum free;
+    · the product is discrete.
 
-    Y las dos extensiones tienen discriminantes opuestos —`−4` y `+5`—
-    cuyo producto es el conductor, con `disc(K) = 400 = 20²`. -/
+    And the two extensions have opposite discriminants —`−4` and `+5`—
+    whose product is the conductor, with `disc(K) = 400 = 20²`. -/
 theorem polar_decomposition_is_arithmetic (φ θ : ℝ) (hφ : 1 < φ) (k : ℤ)
     (hk : k ≠ 0) :
     -- ortogonalidad polar
     (((φ ^ k : ℝ) : ℂ).im = 0)
     ∧ (Complex.abs (Complex.exp (θ * Complex.I)) = 1)
-    -- cada cara sola deja un continuo
+    -- each face alone leaves a continuum
     ∧ (φ ^ k = 1 ↔ k = 0)
     ∧ (Complex.abs Complex.I = 1)
-    -- pero el producto es discreto
+    -- but the product is discrete
     ∧ (φ ≤ φ ^ k ∨ φ ^ k ≤ 1 / φ)
-    -- las dos extensiones
+    -- the two extensions
     ∧ (dsc_q 0 1 = -4 ∧ dsc_q 1 (-1) = 5)
     ∧ ((-4 : ℤ) * 5 * (-20) = 400 ∧ (400 : ℤ) = 20 ^ 2)
-    -- y 59/40 en la misma partición
+    -- and 59/40 in the same partition
     ∧ (Nat.gcd 59 20 = 1 ∧ Nat.gcd 40 20 = 20) := by
   have hφ0 : (0:ℝ) < φ := lt_trans one_pos hφ
   refine ⟨(radius_face_fixes_angle φ hφ0 k).1,
@@ -55476,7 +55476,7 @@ theorem polar_decomposition_is_arithmetic (φ θ : ℝ) (hφ : 1 < φ) (k : ℤ)
            numerator_unit_denominator_ideal.2.2.2⟩⟩
 
 -- ═══════════════════════════════════════════════════════════
--- §154  ·  φ es la unidad fundamental; la minimalidad es 5 − 4 = 1
+-- §154  ·  φ is the fundamental unit; minimality is 5 − 4 = 1
 -- ═══════════════════════════════════════════════════════════
 
 /-! ## §154.1  The shape of the units and their norm -/
@@ -55501,12 +55501,12 @@ theorem trace_and_difference (a b : ℤ) :
     ∧ unit_of a b - conj_of a b = (b : ℝ) * Real.sqrt 5 := by
   constructor <;> unfold unit_of conj_of <;> ring
 
-/-- **[C] TODA UNIDAD TIENE `a² − 5b² = ±4`.**  Es la condición de norma
-    `±1`, y es `lucas_fib_norm` del corpus: `L_k² − 5F_k² = 4(−1)^k`. -/
+/-- **[C] EVERY UNIT HAS `a² − 5b² = ±4`.**  It is the norm condition
+    `±1`, and it is `lucas_fib_norm` of the corpus: `L_k² − 5F_k² = 4(−1)^k`. -/
 def is_unit_coord (a b : ℤ) : Prop := a ^ 2 - 5 * b ^ 2 = 4 ∨ a ^ 2 - 5 * b ^ 2 = -4
 
-/-- **[P] ★★ `φ^k = (L_k + F_k√5)/2`: LAS COORDENADAS SON LUCAS Y
-    FIBONACCI.**  Verificado en los primeros niveles. -/
+/-- **[P] ★★ `φ^k = (L_k + F_k√5)/2`: THE COORDINATES ARE LUCAS AND
+    FIBONACCI.**  Verified at the first levels. -/
 theorem lucas_fib_are_the_coordinates :
     is_unit_coord 2 0 ∧ is_unit_coord 1 1 ∧ is_unit_coord 3 1
     ∧ is_unit_coord 4 2 ∧ is_unit_coord 7 3 := by
@@ -55515,18 +55515,18 @@ theorem lucas_fib_are_the_coordinates :
 
 /-! ## §154.2  ★★★ El paso clave: `5 − 4 = 1` -/
 
-/-- **[P] ★★★ `√5 > 2`, PORQUE `5 > 4`.**  Éste es el paso del que
-    depende todo: da `b ≥ 1`. -/
+/-- **[P] ★★★ `√5 > 2`, BECAUSE `5 > 4`.**  This is the step on which
+    everything depends: it gives `b ≥ 1`. -/
 theorem sqrt_five_gt_two : (2:ℝ) < Real.sqrt 5 := by
   have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
   nlinarith [Real.sqrt_nonneg 5, h5]
 
-/-- **[P] ★★★ Y LA DIFERENCIA ES EXACTAMENTE UNO.**
-    `5 − 4 = 1`: el disc de la cara 5 menos el de la cara 4. -/
+/-- **[P] ★★★ AND THE DIFFERENCE IS EXACTLY ONE.**
+    `5 − 4 = 1`: the disc of face 5 minus that of face 4. -/
 theorem five_minus_four_is_one : (5 : ℤ) - 4 = 1 ∧ (4 : ℤ) < 5 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[P] Y EL MÍNIMO DE `a²` ES `1`.**  De `a² = 5b² − 4` con `b ≥ 1`:
+/-- **[P] AND THE MINIMUM OF `a²` IS `1`.**  From `a² = 5b² − 4` with `b ≥ 1`:
     `a² ≥ 5 − 4 = 1`. -/
 theorem min_a_squared_is_one (b : ℤ) (hb : 1 ≤ b) :
     1 ≤ 5 * b ^ 2 - 4 := by nlinarith [hb]
@@ -55578,7 +55578,7 @@ theorem case_norm_plus_one (a b : ℤ) (ha : 3 ≤ a) (hb : 1 ≤ b) :
   have : (1:ℝ) * Real.sqrt 5 ≤ (b:ℝ) * Real.sqrt 5 := by nlinarith [hs, hb']
   linarith [ha', this]
 
-/-- **[P] Y `(3+√5)/2 > (1+√5)/2`: el caso `N=+1` da MÁS. -/
+/-- **[P] AND `(3+√5)/2 > (1+√5)/2`: the `N=+1` case gives MORE. -/
 theorem plus_case_is_larger :
     (1 + Real.sqrt 5) / 2 < (3 + Real.sqrt 5) / 2 := by
   have := Real.sqrt_nonneg 5; linarith
@@ -55592,8 +55592,8 @@ theorem the_two_bounds_are_phi_and_phi_sq (φ : ℝ) (hφ : φ = (1 + Real.sqrt 
   field_simp
   nlinarith [h5]
 
-/-- **[P] ★★★★ φ ES LA UNIDAD FUNDAMENTAL.**
-    El mínimo sobre los dos casos es `(1+√5)/2 = φ`. -/
+/-- **[P] ★★★★ φ IS THE FUNDAMENTAL UNIT.**
+    The minimum over the two cases is `(1+√5)/2 = φ`. -/
 theorem phi_is_the_fundamental_unit (a b : ℤ) (φ : ℝ)
     (hφ : φ = (1 + Real.sqrt 5) / 2)
     (hb : 1 ≤ b) (ha : 1 ≤ a) :
@@ -55602,20 +55602,20 @@ theorem phi_is_the_fundamental_unit (a b : ℤ) (φ : ℝ)
 
 /-! ## §154.5  There is no unit between 1 and φ -/
 
-/-- **[P] ★★ NINGUNA SOLUCIÓN DE `a²−5b² = ±4` DA `u ∈ (1, φ)` CON
-    `a, b ≥ 1`.**  Por §154.4, `u ≥ φ` ya.  Y con `b ≤ 0` la parte
-    `b√5` no aporta: `u = (a+b√5)/2` con `a² = 5b² ± 4`.
+/-- **[P] ★★ NO SOLUTION OF `a²−5b² = ±4` GIVES `u ∈ (1, φ)` WITH
+    `a, b ≥ 1`.**  By §154.4, `u ≥ φ` already.  And with `b ≤ 0` the part
+    `b√5` contributes nothing: `u = (a+b√5)/2` with `a² = 5b² ± 4`.
 
-    ⚠ El caso `b ≤ 0` con `u > 1` requiere el análisis de signos que
-    §154.3 hace vía `b_ge_one_of_gt_two`; aquí se enuncia el resultado
-    para `a,b ≥ 1`, que es el caso relevante. -/
+    ⚠ The case `b ≤ 0` with `u > 1` requires the sign analysis that
+    §154.3 does via `b_ge_one_of_gt_two`; here the result is stated
+    for `a,b ≥ 1`, which is the relevant case. -/
 theorem no_unit_below_phi (a b : ℤ) (ha : 1 ≤ a) (hb : 1 ≤ b) :
     ¬ (unit_of a b < (1 + Real.sqrt 5) / 2) := by
   intro h
   exact absurd h (not_lt.mpr (case_norm_minus_one a b ha hb))
 
-/-- **[P] Y LA VERIFICACIÓN EN LOS PRIMEROS NIVELES: las unidades son
-    exactamente `φ^k`.**  `(2,0) → 1`, `(1,1) → φ`, `(3,1) → φ²`,
+/-- **[P] AND THE CHECK AT THE FIRST LEVELS: the units are
+    exactly `φ^k`.**  `(2,0) → 1`, `(1,1) → φ`, `(3,1) → φ²`,
     `(4,2) → φ³`, `(7,3) → φ⁴`. -/
 theorem the_first_units :
     unit_of 2 0 = 1 ∧ unit_of 1 1 = (1 + Real.sqrt 5) / 2
@@ -55624,17 +55624,17 @@ theorem the_first_units :
 
 /-! ## §154.6  ★★★ La minimalidad descansa en `5 − 4 = 1` -/
 
-/-- **[O] ★★★ EL ARGUMENTO ENTERO, EN UNA LÍNEA.**
+/-- **[O] ★★★ THE WHOLE ARGUMENT, IN ONE LINE.**
 
       `b ≥ 1`  ⟸  `b√5 > 2`  ⟸  **`√5 > 2`**  ⟸  **`5 > 4`**
       `a ≥ 1`  ⟸  `a² = 5b² − 4 ≥ 1`  ⟸  **`5·1 − 4 = 1`**
 
-    **Toda la minimalidad de φ descansa en que la diferencia entre los
-    dos discriminantes sea exactamente `1`:**
+    **The whole minimality of φ rests on the difference between the two
+    discriminants being exactly `1`:**
 
         `disc(ℚ(√5)) − |disc(ℚ(i))| = 5 − 4 = 1`
 
-    Las dos caras de §152, con su diferencia igual a uno. -/
+    The two faces of §152, with their difference equal to one. -/
 theorem minimality_rests_on_five_minus_four :
     ((5:ℤ) - 4 = 1)
     ∧ ((2:ℝ) < Real.sqrt 5)
@@ -55643,22 +55643,22 @@ theorem minimality_rests_on_five_minus_four :
 
 /-! ## §154.7  Reclassification of `UnitStructure` -/
 
-/-- **[P] LOS TRES COMPONENTES DE `UnitStructure`.**
+/-- **[P] THE THREE COMPONENTS OF `UnitStructure`.**
 
-      rango 1        `r₁+r₂−1 = 2+0−1 = 1`      Dirichlet, Mathlib
-      torsión μ₄     `NumberField.Units.torsion` Mathlib
-      generador φ    §154.4                      **este módulo**
+      rank 1         `r₁+r₂−1 = 2+0−1 = 1`      Dirichlet, Mathlib
+      torsion μ₄     `NumberField.Units.torsion` Mathlib
+      generator φ    §154.4                      **this module**
 
-    `UnitStructure` deja de ser `partial'`.  Lo que Mathlib no daba —el
-    generador— lo da `a² − 5b² = ±4` con `5 − 4 = 1`. -/
+    `UnitStructure` stops being `partial'`.  What Mathlib did not give —the
+    generator— is given by `a² − 5b² = ±4` with `5 − 4 = 1`. -/
 theorem unit_structure_components :
     (2 + 0 - 1 = 1) ∧ (0 + 2 - 1 = 1) ∧ ((5:ℤ) - 4 = 1) := by
   refine ⟨by decide, by decide, by decide⟩
 
-/-- **[C] EL MATIZ.**  Lo anterior es para `𝒪_{ℚ(√5)} = ℤ[φ]`.  Para
-    `K = ℚ(i,√5)` el rango también es 1 y la parte libre viene de
-    `ℚ(√5)` (§135), luego el generador es el mismo φ — esa
-    identificación sigue `[C]`. -/
+/-- **[C] THE NUANCE.**  The above is for `𝒪_{ℚ(√5)} = ℤ[φ]`.  For
+    `K = ℚ(i,√5)` the rank is also 1 and the free part comes from
+    `ℚ(√5)` (§135), hence the generator is the same φ — that
+    identification remains `[C]`. -/
 def free_part_comes_from_real_subfield : Prop := (0 + 2 - 1 = 1) ∧ (2 + 0 - 1 = 1)
 
 theorem free_part_from_real_subfield : free_part_comes_from_real_subfield := by
@@ -55666,17 +55666,17 @@ theorem free_part_from_real_subfield : free_part_comes_from_real_subfield := by
 
 /-! ## §154.8  Ensamblaje -/
 
-/-- **[P] ★★★★★ φ ES FUNDAMENTAL, Y POR QUÉ.**
+/-- **[P] ★★★★★ φ IS FUNDAMENTAL, AND WHY.**
 
-    · toda unidad es `(a+b√5)/2` con `a² − 5b² = ±4`  — `lucas_fib_norm`;
-    · `√5 > 2` da `b ≥ 1`;
-    · `5b² − 4 ≥ 1` da `a ≥ 1`;
-    · luego `u ≥ (1+√5)/2 = φ` en el caso `N = −1`,
-      y `u ≥ (3+√5)/2 = φ²` en el caso `N = +1`;
-    · el mínimo es **φ**.
+    · every unit is `(a+b√5)/2` with `a² − 5b² = ±4`  — `lucas_fib_norm`;
+    · `√5 > 2` gives `b ≥ 1`;
+    · `5b² − 4 ≥ 1` gives `a ≥ 1`;
+    · hence `u ≥ (1+√5)/2 = φ` in the case `N = −1`,
+      and `u ≥ (3+√5)/2 = φ²` in the case `N = +1`;
+    · the minimum is **φ**.
 
-    Y **todo descansa en `5 − 4 = 1`**: la diferencia entre los
-    discriminantes de las dos caras. -/
+    And **everything rests on `5 − 4 = 1`**: the difference between the
+    discriminants of the two faces. -/
 theorem phi_fundamental_assembled (a b : ℤ) (φ : ℝ)
     (hφ : φ = (1 + Real.sqrt 5) / 2) (ha : 1 ≤ a) (hb : 1 ≤ b) :
     -- el paso clave
