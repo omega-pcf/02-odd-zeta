@@ -22623,8 +22623,8 @@ theorem additive_level_one (φ : ℝ) (h : φ ^ 2 = φ + 1) : φ ^ 2 - φ = 1 :=
 def tower_integral (φ : ℝ) (fib : ℕ → ℕ) : Prop :=
   ∀ n : ℕ, φ ^ (n + 1) = (fib (n + 1) : ℝ) * φ + (fib n : ℝ)
 
-/-- **[C] NIVEL 2 --- ARITMÉTICA.**  `χ₅(p) ≡ F_p (mod p)`, para todo
-    primo. -/
+/-- **[C] LEVEL 2 --- ARITHMETIC.**  `χ₅(p) ≡ F_p (mod p)`, for every
+    prime. -/
 def fib_split_additive (chi fib : ℕ → ℤ) : Prop :=
   ∀ p : ℕ, p.Prime → p ≠ 5 → (chi p) % p = (fib p) % p
 
@@ -22759,7 +22759,7 @@ theorem the_state_of_the_union (r r' φ : ℝ) (hr : 0 < r) (hφ : 0 < φ)
     ║  compositions are what produces the results.                     ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §82.1  Los dos niveles, como tipos -/
+/-! ## §82.1  The two levels, as types -/
 
 /-- The level of a statement of the apparatus. -/
 inductive Level where
@@ -22776,7 +22776,7 @@ theorem two_levels_exist : Level.funcSide ≠ Level.zeroSide := by decide
 /-- El exceso. -/
 def exc₂ (r : ℝ) : ℝ := (r - 1) ^ 2 / r
 
-/-- **[P] `excess_nonneg` --- nivel FUNCIÓN.**  Para todo `r > 0`. -/
+/-- **[P] `excess_nonneg` --- FUNCTION level.**  For every `r > 0`. -/
 theorem exc_nonneg₂ (r : ℝ) (hr : 0 < r) : 0 ≤ exc₂ r :=
   div_nonneg (sq_nonneg _) hr.le
 
@@ -22916,7 +22916,7 @@ theorem zero_side_is_populated :
     ║  erased the arithmetic and the Euler product.                    ║
     ╚══════════════════════════════════════════════════════════════════╝ -/
 
-/-! ## §83.1  Los siete niveles, como tipo -/
+/-! ## §83.1  The seven levels, as a type -/
 
 /-- The levels of the descent, from the origin to `E`. -/
 inductive Descent where
@@ -22979,7 +22979,7 @@ deriving DecidableEq
 instance : Fintype my_collapse :=
   ⟨{my_collapse.funcSide, my_collapse.zeroSide}, by intro x; cases x <;> simp⟩
 
-/-- **[P] TENÍA DOS CASILLAS PARA SIETE NIVELES.** -/
+/-- **[P] IT HAD TWO BOXES FOR SEVEN LEVELS.** -/
 theorem collapse_had_two : Fintype.card my_collapse = 2 := by decide
 
 /-- **[P] AND THAT LOSES INFORMATION.**  `2 < 7`: no map from the seven
@@ -23779,7 +23779,7 @@ set_option linter.style.longLine false
 
 namespace F1PCFUnified
 
--- (2026-09-05) Los shims v4.30 (Complex.abs, Real.digamma) vienen del import
+-- (2026-09-05) The v4.30 shims (Complex.abs, Real.digamma) come from the import
 -- of PCF_sesion_completa — they are not re-declared here.
 
 noncomputable section
@@ -26394,7 +26394,7 @@ theorem counting_from_sum {ι : Type*} (S : Finset ι) (f : ι → ℝ)
         exact hnn i hi
     _ ≤ B := hsum
 
-/-! ## §95.2  Los cuatro atributos, como predicados -/
+/-! ## §95.2  The four attributes, as predicates -/
 
 /-- A handle is PER ZERO if its statement quantifies over each
     zero, not over the set. -/
@@ -27521,7 +27521,7 @@ instance : Fintype half_slot :=
   ⟨{half_slot.reflectionCentre, half_slot.decorationRadius, half_slot.liFixedRealPart, half_slot.orbitRatio, half_slot.gammaOverSqrtPi, half_slot.towerExponent, half_slot.muThree}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] SON SIETE, Y DISTINTAS COMO RANURAS.** -/
+/-- **[P] THERE ARE SEVEN, AND DISTINCT AS SLOTS.** -/
 theorem seven_slots : Fintype.card half_slot = 7 := by decide
 
 /-- **[P] AND THE PURELY ARITHMETIC ONES GIVE `1/2`.**  Three of the
