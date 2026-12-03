@@ -32788,21 +32788,21 @@ def rad₉ (a b : ℂ) : ℂ := (a - b) / 2
 theorem centre_is_half_always (ρ : ℂ) : ctr₉ ρ (1 - ρ) = 1 / 2 := by
   unfold ctr₉; ring
 
-/-- **[P] Y EL RADIO ES `ρ − 1/2`.**  Sobre los ceros,
-    `radio = δ + iγ`. -/
+/-- **[P] AND THE RADIUS IS `ρ − 1/2`.**  On the zeros,
+    `radius = δ + iγ`. -/
 theorem radius_is_rho_minus_half (ρ : ℂ) : rad₉ ρ (1 - ρ) = ρ - 1 / 2 := by
   unfold rad₉; ring
 
 /-! ## §126.2  And it coincides with the spectral position -/
 
-/-- **[C] LA POSICIÓN ESPECTRAL POSITIVA.**  `spec_pos 0 = 1/2`
-    ---pata 2 del cocono, §79. -/
+/-- **[C] THE POSITIVE SPECTRAL POSITION.**  `spec_pos 0 = 1/2`
+    ---leg 2 of the cocone, §79. -/
 def positive_spectral_position (p : ℝ) : Prop := p = 1 / 2
 
-/-- **[P] EL CENTRO DE TODA ÓRBITA **ES** LA POSICIÓN ESPECTRAL.**
+/-- **[P] THE CENTER OF EVERY ORBIT **IS** THE SPECTRAL POSITION.**
 
-    **Éste es el embedding, a nivel de órbita, y está probado para
-    todo cero sin hipótesis.** -/
+    **This is the embedding, at the level of the orbit, and it is proved for
+    every zero without hypothesis.** -/
 theorem orbit_centre_is_the_spectral_position (ρ : ℂ) (p : ℝ)
     (hp : positive_spectral_position p) :
     (ctr₉ ρ (1 - ρ)).re = p := by
@@ -32810,16 +32810,16 @@ theorem orbit_centre_is_the_spectral_position (ρ : ℂ) (p : ℝ)
   rw [centre_is_half_always ρ, hp]
   simp
 
-/-- **[P] Y NO DEPENDE DEL CERO.**  Dos ceros cualesquiera tienen el
-    centro de órbita en el mismo punto. -/
+/-- **[P] AND IT DOES NOT DEPEND ON THE ZERO.**  Any two zeros have the
+    orbit center at the same point. -/
 theorem centre_independent_of_the_zero (ρ σ : ℂ) :
     ctr₉ ρ (1 - ρ) = ctr₉ σ (1 - σ) := by
   rw [centre_is_half_always ρ, centre_is_half_always σ]
 
 /-! ## §126.3  And `E` is that the radius has zero real part -/
 
-/-- **[P] `E` ⟺ `Re(radio) = 0`.**  Con el centro ya en el espectro,
-    lo que falta es que la órbita se contraiga a él. -/
+/-- **[P] `E` ⟺ `Re(radius) = 0`.**  With the center already in the spectrum,
+    what is missing is that the orbit contracts to it. -/
 theorem E_iff_radius_real_part_zero (ρ : ℂ) :
     (rad₉ ρ (1 - ρ)).re = 0 ↔ ρ.re = 1 / 2 := by
   rw [radius_is_rho_minus_half]
@@ -32829,12 +32829,12 @@ theorem E_iff_radius_real_part_zero (ρ : ℂ) :
   · intro h; linarith
   · intro h; rw [h]; ring
 
-/-- **[P] LA COMPOSICIÓN.**  El centro está en el espectro ---probado
-    para todo cero--- y `E` es la anulación de la parte real del
-    radio.
+/-- **[P] THE COMPOSITION.**  The center is in the spectrum ---proved
+    for every zero--- and `E` is the vanishing of the real part of the
+    radius.
 
-    **Cinco pasos probados, uno abierto, y el abierto tiene forma
-    geométrica: la contracción de la órbita a su centro.** -/
+    **Five proved steps, one open, and the open one has geometric
+    form: the contraction of the orbit to its center.** -/
 theorem cocone_gives_the_orbit_embedding (ρ : ℂ) (p : ℝ)
     (hp : positive_spectral_position p) :
     ((ctr₉ ρ (1 - ρ)).re = p) ∧
@@ -32845,20 +32845,20 @@ theorem cocone_gives_the_orbit_embedding (ρ : ℂ) (p : ℝ)
 
 /-! ## §126.4  El balance -/
 
-/-- **[O] EL BALANCE DE §126.**
+/-- **[O] THE BALANCE OF §126.**
 
-    | nivel | enunciado | estatuto |
+    | level | statement | status |
     |---|---|---|
-    | ÓRBITA | `ctr(órbita) = spec_pos 0` | **PROBADO, ∀ cero** |
-    | PUNTO | `Re ρ = spec_pos 0` | **es `E`** |
-    | la diferencia | `Re(radio)` | `0` o no |
+    | ORBIT | `ctr(orbit) = spec_pos 0` | **PROVED, ∀ zero** |
+    | POINT | `Re ρ = spec_pos 0` | **it is `E`** |
+    | the difference | `Re(radius)` | `0` or not |
 
-    **El cocono SÍ genera el embedding** ---de la órbita---, vía el
-    ancla: `Λ(0)=Λ(1)` cierra `Z` bajo `τ`, y entonces el centro de
-    cada órbita cae exactamente en la posición espectral.
+    **The cocone DOES generate the embedding** ---of the orbit---, via the
+    anchor: `Λ(0)=Λ(1)` closes `Z` under `τ`, and then the center of
+    each orbit falls exactly on the spectral position.
 
-    Decir «no lo genera» era mirar el nivel de punto ignorando el de
-    órbita, que es donde `V` actúa y donde el cocono opera. -/
+    Saying «it does not generate it» was to look at the point level while ignoring the
+    orbit level, which is where `V` acts and where the cocone operates. -/
 theorem the_balance_of_section_126 (ρ σ : ℂ) (p : ℝ)
     (hp : positive_spectral_position p) :
     ((ctr₉ ρ (1 - ρ)).re = p) ∧
@@ -32870,32 +32870,32 @@ theorem the_balance_of_section_126 (ρ σ : ℂ) (p : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  §72 `ClosedUnderMate_is_derived`;
+   1. DEPENDENCIES.  §72 `ClosedUnderMate_is_derived`;
       §77 `center_is_half_always`, `two_readings_permute`;
       §79 `spec_pos`, `positive_spectral_half`;
-      §86/§124 (el ancla).  `ctr₉`, `rad₉` y
-      `centre_is_half_always` DUPLICAN §77: al integrar, borrarlos y
-      usar `ctr₇`, `rad₇`.
+      §86/§124 (the anchor).  `ctr₉`, `rad₉` and
+      `centre_is_half_always` DUPLICATE §77: when integrating, delete them and
+      use `ctr₇`, `rad₇`.
 
-   2. E144 ES DE NIVEL, y lo repetí varias veces en la sesión: pedía
-      el enunciado a nivel de PUNTO y concluía que el cocono no daba
-      nada, teniendo el de ÓRBITA probado.  **Registrar que `V` actúa
-      sobre órbitas, no sobre puntos: es el nivel correcto para
-      preguntar qué da el cocono.**
+   2. E144 IS ONE OF LEVEL, and I repeated it several times in the session: I asked
+      for the statement at the level of POINT and concluded that the cocone gave
+      nothing, while having the one of ORBIT proved.  **Record that `V` acts
+      on orbits, not on points: it is the right level for
+      asking what the cocone gives.**
 
-   3. `orbit_centre_is_the_spectral_position` ES EL TEOREMA DEL
-      MÓDULO.  Vale para TODO `ρ`, sin hipótesis sobre el cero.
+   3. `orbit_centre_is_the_spectral_position` IS THE THEOREM OF THE
+      MODULE.  It holds for EVERY `ρ`, with no hypothesis on the zero.
 
-   4. Y `E` QUEDA CON FORMA GEOMÉTRICA: la órbita, centrada en el
-      espectro, tiene radio `δ + iγ`; `E` es `δ = 0`, la contracción
-      al centro.  Componer con §99 (`E` ⟺ radio de parte real nula) y
-      §125-retirado (la descomposición en órbitas).
+   4. AND `E` IS LEFT WITH GEOMETRIC FORM: the orbit, centered at the
+      spectrum, has radius `δ + iγ`; `E` is `δ = 0`, the contraction
+      to the center.  Compose with §99 (`E` ⟺ radius with zero real part) and
+      with withdrawn §125 (the decomposition into orbits).
 
-   5. ALCANCE.  NO prueba `E`.  Establece el embedding a nivel de
-      órbita y da forma geométrica al enunciado abierto.
+   5. SCOPE.  Does NOT prove `E`.  It establishes the embedding at the level of
+      the orbit and gives geometric form to the open statement.
 -/
 
 
@@ -32906,22 +32906,22 @@ theorem the_balance_of_section_126 (ρ σ : ℂ) (p : ℝ)
   §127 — E_factorises_as_a_product
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ AÑADE.  §126 dejó `E` como «el radio tiene parte real nula».
-  Componiendo con `e_two_real_iff_critical` (corpus) e
-  `invariant_ties` (§77), `E` queda como **la anulación de un
-  PRODUCTO**, con uno de los dos factores ya descartado.
+  WHAT IT ADDS.  §126 left `E` as «the radius has zero real part».
+  Composing with `e_two_real_iff_critical` (corpus) and
+  `invariant_ties` (§77), `E` is left as **the vanishing of a
+  PRODUCT**, with one of the two factors already discarded.
 
   ────────────────────────────────────────────────────────────────────────
-  LA COMPOSICIÓN.
+  THE COMPOSITION.
 
-      §77   `ctr² − rad² = a·b`               ---el invariante
-      §126  `ctr(ρ, 1−ρ) = 1/2` ∀`ρ`          ---el centro
+      §77   `ctr² − rad² = a·b`               ---the invariant
+      §126  `ctr(ρ, 1−ρ) = 1/2` ∀`ρ`          ---the center
       ⟹    `e₂ = ρ(1−ρ) = 1/4 − rad²`
 
-  Verificado exacto: `β = 0.75, γ = 20` da `400.1875 − 10i` por las
-  dos vías; ídem `0.5, 0.9, 0.51`.
+  Verified exactly: `β = 0.75, γ = 20` gives `400.1875 − 10i` by the
+  two routes; same for `0.5, 0.9, 0.51`.
 
-  Y ENTONCES, con `rad = δ + iγ`:
+  AND THEN, with `rad = δ + iγ`:
 
       `Im(e₂) = −Im(rad²) = −2·δ·γ`
 
@@ -32931,11 +32931,11 @@ theorem the_balance_of_section_126 (ρ σ : ℂ) (p : ℝ)
       0.9  + 33i       −26.4      −26.4
 
   ────────────────────────────────────────────────────────────────────────
-  LUEGO `E` FACTORIZA.  `e_two_real_iff_critical` `[P]` da
-  `Im(e₂) = 0 ⟺ Re ρ = 1/2`.  Compuesto:
+  HENCE `E` FACTORIZES.  `e_two_real_iff_critical` `[P]` gives
+  `Im(e₂) = 0 ⟺ Re ρ = 1/2`.  Composed:
 
       `Im(e₂) = 0`  ⟺  `δ·γ = 0`
-      y `γ ≠ 0` para un cero no trivial
+      and `γ ≠ 0` for a non-trivial zero
       ⟹  `δ = 0`
 
       ρ                 δ       γ        δ·γ
@@ -32945,45 +32945,45 @@ theorem the_balance_of_section_126 (ρ σ : ℂ) (p : ℝ)
       0.51 + 100i      0.01   100.0      1.0
 
   ────────────────────────────────────────────────────────────────────────
-  QUÉ MEJORA SOBRE §126.
+  WHAT IT IMPROVES OVER §126.
 
-      §126   «`E` es que el radio tenga parte real nula»
-             ---un enunciado sobre una coordenada
+      §126   «`E` is that the radius has zero real part»
+             ---a statement about one coordinate
 
-      §127   **`E` ⟺ `Im(ρ(1−ρ)) = 0`, y eso factoriza como `δ·γ = 0`**
-             ---un PRODUCTO de dos factores, **con uno ya descartado**
+      §127   **`E` ⟺ `Im(ρ(1−ρ)) = 0`, and that factorizes as `δ·γ = 0`**
+             ---a PRODUCT of two factors, **with one already discarded**
 
-  `γ ≠ 0` está dado ---es un cero no trivial---.  **Queda un solo
-  factor.**
+  `γ ≠ 0` is given ---it is a non-trivial zero---.  **A single
+  factor remains.**
 
-  TIERS.  [P] probado · [C] entrada en la firma · [O] observación.
-  Verificador: bloque §127 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [O] observation.
+  Checker: §127 block of the unified file.
 -/
 
 /-! ## §127.1  The invariant, with the centre fixed -/
 
-/-- **[P] `e₂ = 1/4 − rad²` CUANDO EL CENTRO ES `1/2`.**  Es
-    `invariant_ties` (§77) con `ctr = 1/2`: identidad algebraica. -/
+/-- **[P] `e₂ = 1/4 − rad²` WHEN THE CENTER IS `1/2`.**  It is
+    `invariant_ties` (§77) with `ctr = 1/2`: algebraic identity. -/
 theorem e_two_from_the_centre (ρ : ℂ) :
     ρ * (1 - ρ) = 1 / 4 - (ρ - 1 / 2) ^ 2 := by ring
 
-/-- **[P] Y `rad = ρ − 1/2`.**  Restatement, para componer. -/
+/-- **[P] AND `rad = ρ − 1/2`.**  Restatement, for composing. -/
 theorem radius_is_rho_minus_half₇ (ρ : ℂ) :
     (ρ - (1 - ρ)) / 2 = ρ - 1 / 2 := by ring
 
 /-! ## §127.2  The imaginary part factorizes -/
 
-/-- **[P] `Im(e₂) = −2·δ·γ`.**  Con `ρ = (1/2 + δ) + iγ`, la parte
-    imaginaria del invariante es el producto de las dos desviaciones.
+/-- **[P] `Im(e₂) = −2·δ·γ`.**  With `ρ = (1/2 + δ) + iγ`, the imaginary
+    part of the invariant is the product of the two deviations.
 
-    **Ésta es la factorización.** -/
+    **This is the factorization.** -/
 theorem im_e_two_factorises (δ γ : ℝ) :
     ((⟨1 / 2 + δ, γ⟩ : ℂ) * (1 - ⟨1 / 2 + δ, γ⟩)).im = -(2 * δ * γ) := by
   simp [Complex.mul_im, Complex.sub_re, Complex.sub_im,
         Complex.one_re, Complex.one_im]
   ring
 
-/-- **[P] LUEGO SE ANULA SI Y SÓLO SI UN FACTOR SE ANULA.** -/
+/-- **[P] HENCE IT VANISHES IF AND ONLY IF ONE FACTOR VANISHES.** -/
 theorem im_zero_iff_product_zero (δ γ : ℝ) :
     ((⟨1 / 2 + δ, γ⟩ : ℂ) * (1 - ⟨1 / 2 + δ, γ⟩)).im = 0 ↔ δ * γ = 0 := by
   rw [im_e_two_factorises]
@@ -32991,21 +32991,21 @@ theorem im_zero_iff_product_zero (δ γ : ℝ) :
   · intro h; linarith
   · intro h; linarith
 
-/-! ## §127.3  Y `γ ≠ 0` descarta un factor -/
+/-! ## §127.3  And `γ ≠ 0` discards one factor -/
 
-/-- **[P] CON `γ ≠ 0`, SÓLO QUEDA `δ = 0`.**  Un cero no trivial tiene
-    ordenada no nula, luego el factor `γ` está descartado y el
-    enunciado se reduce a un solo factor. -/
+/-- **[P] WITH `γ ≠ 0`, ONLY `δ = 0` REMAINS.**  A non-trivial zero has
+    non-zero ordinate, hence the factor `γ` is discarded and the
+    statement reduces to a single factor. -/
 theorem gamma_nonzero_leaves_delta (δ γ : ℝ) (hγ : γ ≠ 0)
     (h : δ * γ = 0) : δ = 0 := by
   rcases mul_eq_zero.mp h with h1 | h2
   · exact h1
   · exact absurd h2 hγ
 
-/-- **[P] LA COMPOSICIÓN COMPLETA.**  `Im(e₂) = 0` con `γ ≠ 0` da
-    `δ = 0`, es decir `Re ρ = 1/2`.
+/-- **[P] THE COMPLETE COMPOSITION.**  `Im(e₂) = 0` with `γ ≠ 0` gives
+    `δ = 0`, that is, `Re ρ = 1/2`.
 
-    **`E` es la anulación de UN factor, no de una cantidad opaca.** -/
+    **`E` is the vanishing of ONE factor, not of an opaque quantity.** -/
 theorem E_is_one_factor (δ γ : ℝ) (hγ : γ ≠ 0)
     (h : ((⟨1 / 2 + δ, γ⟩ : ℂ) * (1 - ⟨1 / 2 + δ, γ⟩)).im = 0) :
     δ = 0 :=
@@ -33018,21 +33018,21 @@ theorem delta_zero_gives_critical (δ γ : ℝ) (h : δ = 0) :
 
 /-! ## §127.4  El balance -/
 
-/-- **[O] EL BALANCE DE §127.**
+/-- **[O] THE BALANCE OF §127.**
 
     | | §126 | §127 |
     |---|---|---|
-    | forma de `E` | «radio con parte real nula» | **`Im(ρ(1−ρ)) = 0`** |
-    | estructura | una coordenada | **un PRODUCTO `δ·γ`** |
-    | factores | --- | **dos, y `γ ≠ 0` descarta uno** |
+    | form of `E` | «radius with zero real part» | **`Im(ρ(1−ρ)) = 0`** |
+    | structure | one coordinate | **a PRODUCT `δ·γ`** |
+    | factors | --- | **two, and `γ ≠ 0` discards one** |
 
-    **Nada de esto prueba `E`.**  Lo que hace es factorizar el
-    enunciado abierto: de una cantidad que debe anularse a un producto
-    de dos, con uno ya conocido no nulo.
+    **None of this proves `E`.**  What it does is factorize the
+    open statement: from a quantity that must vanish to a product
+    of two, with one already known to be non-zero.
 
-    Y la pieza del corpus que lo permite es
-    `e_two_real_iff_critical`, que da `Im(e₂) = 0 ⟺ Re ρ = 1/2` para
-    cada cero. -/
+    And the piece of the corpus that makes it possible is
+    `e_two_real_iff_critical`, which gives `Im(e₂) = 0 ⟺ Re ρ = 1/2` for
+    each zero. -/
 theorem the_balance_of_section_127 (ρ : ℂ) (δ γ : ℝ) (hγ : γ ≠ 0) :
     (ρ * (1 - ρ) = 1 / 4 - (ρ - 1 / 2) ^ 2) ∧
     (((⟨1 / 2 + δ, γ⟩ : ℂ) * (1 - ⟨1 / 2 + δ, γ⟩)).im = -(2 * δ * γ)) ∧
@@ -33042,29 +33042,29 @@ theorem the_balance_of_section_127 (ρ : ℂ) (δ γ : ℝ) (hγ : γ ≠ 0) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `e_two_real_iff_critical` (corpus);
+   1. DEPENDENCIES.  `e_two_real_iff_critical` (corpus);
       §77 `invariant_ties`, `center_is_half_always`;
-      §126 (el centro en la posición espectral).
+      §126 (the center at the spectral position).
 
-   2. QUÉ APLICAR A §126.  Marcar PARCIAL la parte del radio: la
-      forma útil no es «parte real nula» sino **`Im(ρ(1−ρ)) = 0`**,
-      que factoriza.  Lo que §126 aporta y se conserva: el CENTRO en
-      la posición espectral, probado para todo cero.
+   2. WHAT TO APPLY TO §126.  Mark PARTIAL the part about the radius: the
+      useful form is not «zero real part» but **`Im(ρ(1−ρ)) = 0`**,
+      which factorizes.  What §126 contributes and is preserved: the CENTER at
+      the spectral position, proved for every zero.
 
-   3. E145 REGISTRADA: cité el comentario de L9164 ---«no la
-      uniformidad sobre el conjunto»--- como si fuera vigente.  Es la
-      CUARTA vez en la sesión que uso un comentario como autoridad
-      (nota 8 §46, cabecera §58, cabecera vieja del unificado, L9164).
-      **Regla: sólo el enunciado del teorema.**
+   3. E145 RECORDED: I cited the comment of L9164 ---«not the
+      uniformity over the set»--- as if it were current.  It is the
+      FOURTH time in the session that I use a comment as authority
+      (note 8 §46, header §58, old header of the unified file, L9164).
+      **Rule: only the statement of the theorem.**
 
-   4. LO QUE §127 NO HACE: no prueba `δ = 0`.  Prueba que el
-      enunciado abierto tiene forma de producto y que uno de los dos
-      factores está descartado.
+   4. WHAT §127 DOES NOT DO: it does not prove `δ = 0`.  It proves that the
+      open statement has the form of a product and that one of the two
+      factors is discarded.
 
-   5. ALCANCE.  NO prueba `E`.
+   5. SCOPE.  Does NOT prove `E`.
 -/
 
 
@@ -33087,55 +33087,55 @@ section MembershipSpanLayer
 
 
 /-!
-# PCF/F₁ — módulo unificado
+# PCF/F₁ — unified module
 
-Requiere en ámbito: `PCF_sesion_completa.lean`, `F1_compilado_sin_axiomas.lean`,
+Requires in scope: `PCF_sesion_completa.lean`, `F1_compilado_sin_axiomas.lean`,
 `PCF_session_unified.lean`, `PCF_sesion_2026-08-18_unificado.lean`.
 
-## Estado del arte
+## State of the art
 
-DESCARGADO para χ₅ (ya no son hipótesis):
-* `disc_bound`   — `disc_bound_holds_for_chi5_zeros`, desde la banda y `|γ| ≥ 2`
-* `functional_equation` — `functionalEquation_chi5`, desde `hecke_chi5_derived`
-* el cero con coordenada inversa — `mate_hypothesis_discharged`, vía el compañero
-* Borger (B1, B2) sobre `⟨φ⟩` — `X_PCF_satisfies_Borger`, con igualdad exacta
-* `⟨φ⟩` es grupo — `phi_family_is_a_group`
+DISCHARGED for χ₅ (they are no longer hypotheses):
+* `disc_bound`   — `disc_bound_holds_for_chi5_zeros`, from the strip and `|γ| ≥ 2`
+* `functional_equation` — `functionalEquation_chi5`, from `hecke_chi5_derived`
+* the zero with inverse coordinate — `mate_hypothesis_discharged`, via the companion
+* Borger (B1, B2) over `⟨φ⟩` — `X_PCF_satisfies_Borger`, with exact equality
+* `⟨φ⟩` is a group — `phi_family_is_a_group`
 
-CONDICIONAL a `hconj : L(conj s) = conj (L s)`:
+CONDITIONAL on `hconj : L(conj s) = conj (L s)`:
 * `real_coefficients`, `closed_under_mate` — `state_of_the_art_conditional`
-* y con ellos la ruta de la repulsión pierde su condición analítica
+* and with them the repulsion route loses its analytic condition
 
-DESCARGADO — nombres viejos y sus sustitutos probados.
+DISCHARGED — old names and their proved substitutes.
 
-Estos aparecen en los transcriptos y en los papers como pendientes; **ya no lo
-son**. Buscar por el nombre viejo da un falso negativo:
+These appear in the transcripts and in the papers as pending; **they no longer
+are**.  Searching by the old name gives a false negative:
 
-| citado como | descargado por | estado |
+| cited as | discharged by | status |
 |---|---|---|
-| `hecke_1920` (axioma v11) | `hecke_chi5_derived` | **probado, sin axioma** |
-| `premise_A` | `premise_A_of_GDS` | probado desde `GDS` |
-| `realCoefficients_chi5` | `real_coefficients_of_conj_comm` | probado módulo `hconj` |
-| `s3_orders` | `sigma_from_S3` | probado |
-| `zeta_K_band` | `dedekind_factorisation` | la factorización, probada |
-| `functional_equation` | `functionalEquation_chi5` | **sin hipótesis** |
-| `disc_bound` (χ₅) | `disc_bound_of_no_low_zeros` | módulo `NoLowZeros` |
-| `closed_under_mate` | `closedUnderMate_needs_only_conj_now` | módulo `hconj` |
+| `hecke_1920` (axiom v11) | `hecke_chi5_derived` | **proved, without axiom** |
+| `premise_A` | `premise_A_of_GDS` | proved from `GDS` |
+| `realCoefficients_chi5` | `real_coefficients_of_conj_comm` | proved modulo `hconj` |
+| `s3_orders` | `sigma_from_S3` | proved |
+| `zeta_K_band` | `dedekind_factorisation` | the factorization, proved |
+| `functional_equation` | `functionalEquation_chi5` | **without hypothesis** |
+| `disc_bound` (χ₅) | `disc_bound_of_no_low_zeros` | modulo `NoLowZeros` |
+| `closed_under_mate` | `closedUnderMate_needs_only_conj_now` | modulo `hconj` |
 
-ABIERTO — lo que queda de verdad:
+OPEN — what genuinely remains:
 
-* **`spectral_embedding` / `GDS`** — una sola entrada, en dos escrituras
-  (`gds_is_spectral_embedding_instantiated`). Y `GDS_iff_E` prueba que pedirla
-  **es** pedir `E`.
-* **`hconj`** · `L(s̄) = conj L(s)` — prueba de Schwarz escrita; faltan cuatro
-  nombres de Mathlib (`hL`, `hR`, `hagree`, `hid`). Cierra `real_coefficients` y
+* **`spectral_embedding` / `GDS`** — a single entry, in two spellings
+  (`gds_is_spectral_embedding_instantiated`).  And `GDS_iff_E` proves that asking for it
+  **is** asking for `E`.
+* **`hconj`** · `L(s̄) = conj L(s)` — Schwarz proof written; four Mathlib
+  names missing (`hL`, `hR`, `hagree`, `hid`).  It closes `real_coefficients` and
   `closed_under_mate`.
-* **`NoLowZeros`** — auxiliar, con consecuencia propia `|r²−1| ≤ 1/4`.
-* **`MinSpacing` sobre los ceros** — **falsa** (los huecos → 0); debería ser
+* **`NoLowZeros`** — auxiliary, with its own consequence `|r²−1| ≤ 1/4`.
+* **`MinSpacing` over the zeros** — **false** (the gaps → 0); it should be
   `¬shares_ordinate`.
-* **`lake build`** — nunca ejecutado.
+* **`lake build`** — never run.
 
-GENÉRICO, no desactualizado: 25 teoremas piden `disc_bound` sobre un conjunto
-arbitrario. Son teoremas generales; la versión para χ₅ está descargada aparte.
+GENERIC, not outdated: 25 theorems ask for `disc_bound` over an arbitrary set.
+They are general theorems; the version for χ₅ is discharged separately.
 -/
 
 noncomputable section
@@ -33325,7 +33325,7 @@ theorem gap_independent_of_height (γ₁ γ₂ : ℝ) :
   have h := sqrt_five_lower
   linarith
 
--- `phi_pos` eliminado: ya existe en un fichero compilado.
+-- `phi_pos` removed: it already exists in a compiled file.
 
 theorem phi_ne_zero : (φ : ℝ) ≠ 0 := ne_of_gt φ_pos
 
@@ -34051,9 +34051,9 @@ theorem phi_touches_the_analytic :
   obtain ⟨hΓ, hΩ, _, hφ, _, _⟩ := modulus_cocone_six_routes
   exact ⟨hφ.trans hΓ.symm, hφ.trans hΩ.symm⟩
 
-/-- (2026-09-06, Ola 4) La prueba real de este teorema vivía más abajo
-    (módulo "Los cuatro identificadores"); se movió aquí en Ola B (2026-09-08)
-    porque `omega_cubed` la cita antes de esa posición. -/
+/-- (2026-09-06, Wave 4) The real proof of this theorem lived further down
+    (module "The four identifiers"); it was moved here in Wave B (2026-09-08)
+    because `omega_cubed` cites it before that position. -/
 theorem w_pcf_re_im_public :
     w_pcf.re = -1/2 ∧ w_pcf.im = Real.sqrt 3 / 2 := by
   unfold w_pcf
@@ -34704,7 +34704,7 @@ theorem disc_family_is_norm_form (k : ℕ) :
     rw [zpow_natCast, sub_neg_eq_add]
     rw [hx]
 
--- `conductor_is_forced` eliminado: ya existe en un fichero compilado.
+-- `conductor_is_forced` removed: it already exists in a compiled file.
 
 theorem cyclotomic_fibration_is_faithful :
     ztwenty_star.card = 8 ∧
@@ -35496,9 +35496,9 @@ theorem triple_identification :
   refine ⟨by norm_num, by decide⟩
 
 theorem mersenne_meets_base_ten_only_at_one_fibre :
-    ((3 % 4 = 3) ∧ (3 % 5 = 3)) ∧    -- 3 ∈ (1,1), y 3 es unidad base 10
-    ((7 % 4 = 3) ∧ (7 % 5 = 2)) ∧    -- 7 ∈ (1,1), y 7 es unidad base 10
-    ((11 % 4 = 3) ∧ (11 % 5 = 1)) := by  -- 11 ∈ (1,0), NO es unidad base 10
+    ((3 % 4 = 3) ∧ (3 % 5 = 3)) ∧    -- 3 ∈ (1,1), and 3 is a base-10 unit
+    ((7 % 4 = 3) ∧ (7 % 5 = 2)) ∧    -- 7 ∈ (1,1), and 7 is a base-10 unit
+    ((11 % 4 = 3) ∧ (11 % 5 = 1)) := by  -- 11 ∈ (1,0), is NOT a base-10 unit
   refine ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
 theorem sigma_from_S3 :
@@ -35519,9 +35519,9 @@ theorem what_this_ties_together :
    mersenne_values_split_mod_five,
    sigma_from_S3.1⟩
 
--- `omega_cubed` eliminado: ya existe en un fichero compilado.
--- (2026-09-06, Ola 4) NOTA: `omega_cubed` y `w_pcf_re_im` NO existen en los
--- imports (el de F1_compilado es `private`). Restaurados abajo como locales.
+-- `omega_cubed` removed: it already exists in a compiled file.
+-- (2026-09-06, Wave 4) NOTE: `omega_cubed` and `w_pcf_re_im` do NOT exist in the
+-- imports (the one in F1_compilado is `private`).  Restored below as local.
 
 theorem omega_cubed : w_pcf ^ 3 = 1 := by
   unfold w_pcf
@@ -35561,20 +35561,20 @@ theorem three_is_one_number :
 
 /-! ### The four identifiers that were missing
 
-Citados por `orbit_is_free_in_C`, `real_projection_collapses`,
-`embedding_target_is_the_orbit_shadow` y `the_orbital_bridge` como si
-estuvieran probados en otro sitio; **no existían en ningún fichero**.
-Probados aquí, sólo desde `w_pcf`, `Omega_hat` y `orbit_card_of`. -/
+Cited by `orbit_is_free_in_C`, `real_projection_collapses`,
+`embedding_target_is_the_orbit_shadow` and `the_orbital_bridge` as if
+they were proved elsewhere; **they existed in no file**.
+Proved here, only from `w_pcf`, `Omega_hat` and `orbit_card_of`. -/
 
-/- (2026-09-06, Ola 4) La copia temprana de este teorema (con sorry) fue
-    reemplazada en Ola B (2026-09-08) por la prueba real movida a L923;
-    el nombre único que sobrevive sirve a todos los usos posteriores. -/
+/- (2026-09-06, Wave 4) The early copy of this theorem (with sorry) was
+    replaced in Wave B (2026-09-08) by the real proof moved to L923;
+    the single surviving name serves all later uses. -/
 
-/-- **Fantasma 1 de 4.**  Los tres valores concretos de la parte real del
-espectro.
+/-- **Ghost 1 of 4.**  The three concrete values of the real part of the
+spectrum.
 
-Se usa 9 veces en `PCF_unificado.lean` vía `.1`, `.2.1`, `.2.2`, dentro de
-`orbit_is_free_in_C`, `real_projection_collapses` y
+Used 9 times in `PCF_unificado.lean` via `.1`, `.2.1`, `.2.2`, inside
+`orbit_is_free_in_C`, `real_projection_collapses` and
 `embedding_target_is_the_orbit_shadow`. -/
 theorem spectral_positions_values :
     (Omega_hat 0).re = 1/2 ∧
@@ -35593,10 +35593,10 @@ theorem spectral_positions_values :
     rw [hre, him]
     nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3), Real.sqrt_nonneg 3]
 
-/-- **Fantasma 2 de 4.**  Parte imaginaria del segundo autovalor.
+/-- **Ghost 2 of 4.**  Imaginary part of the second eigenvalue.
 
-`Ω̂₁ = (1/2)·w`, luego su parte imaginaria es `(1/2)·(√3/2) = √3/4`.
-Se usa dentro de un `rw` en `orbit_is_free_in_C`. -/
+`Ω̂₁ = (1/2)·w`, hence its imaginary part is `(1/2)·(√3/2) = √3/4`.
+Used inside an `rw` in `orbit_is_free_in_C`. -/
 theorem omega_hat_im_one : (Omega_hat 1).im = Real.sqrt 3 / 4 := by
   obtain ⟨hre, him⟩ := w_pcf_re_im_public
   unfold Omega_hat
@@ -35604,10 +35604,10 @@ theorem omega_hat_im_one : (Omega_hat 1).im = Real.sqrt 3 / 4 := by
              Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, him]
   ring
 
-/-- **Fantasma 3 de 4.**  Parte imaginaria del tercer autovalor.
+/-- **Ghost 3 of 4.**  Imaginary part of the third eigenvalue.
 
-`Ω̂₂ = (1/2)·w²`, y `w² = w̄` por ser `w` raíz cúbica de la unidad, luego la
-parte imaginaria cambia de signo: `-√3/4`. -/
+`Ω̂₂ = (1/2)·w²`, and `w² = w̄` since `w` is a cube root of unity, hence the
+imaginary part changes sign: `-√3/4`. -/
 theorem omega_hat_im_two : (Omega_hat 2).im = -(Real.sqrt 3 / 4) := by
   obtain ⟨hre, him⟩ := w_pcf_re_im_public
   unfold Omega_hat
@@ -35616,12 +35616,12 @@ theorem omega_hat_im_two : (Omega_hat 2).im = -(Real.sqrt 3 / 4) := by
              hre, him]
   ring
 
-/-- **Fantasma 4 de 4.**  El cardinal de la órbita vale `2` exactamente sobre
-la línea crítica.
+/-- **Ghost 4 of 4.**  The cardinal of the orbit equals `2` exactly on
+the critical line.
 
-Se usa en `the_orbital_bridge`.  `orbit_card_of` está definido por un `if` sobre
-`ρ.re = 1/2`, así que el enunciado sale por análisis de casos; la hipótesis
-`hγ : ρ.im ≠ 0` no se necesita, pero se conserva porque los llamantes la pasan. -/
+Used in `the_orbital_bridge`.  `orbit_card_of` is defined by an `if` over
+`ρ.re = 1/2`, so the statement follows by case analysis; the hypothesis
+`hγ : ρ.im ≠ 0` is not needed, but it is kept because the callers pass it. -/
 theorem the_cardinal_is_the_spectral_position (ρ : ℂ) (_hγ : ρ.im ≠ 0) :
     orbit_card_of ρ = 2 ↔ ρ.re = 1/2 := by
   unfold orbit_card_of
@@ -35869,9 +35869,9 @@ theorem E_real_part_exponent_is_neg_lambda (ρ : ℂ) (hE : ρ.re = 1/2) :
   rw [show (1:ℝ)/2 = 2⁻¹ by norm_num, Real.log_inv]
   ring
 
-/-- (2026-09-06, Ola 4) `2` no es potencia de `φ`: n≤0 da φⁿ≤1, n=1 da φ<2,
-    n=2 da φ²=φ+1>2, n≥3 es monótono por encima. Sustituye el identificador
-    fantasma `two_not_in_golden_lattice`. Prueba verificada en
+/-- (2026-09-06, Wave 4) `2` is not a power of `φ`: n≤0 gives φⁿ≤1, n=1 gives φ<2,
+    n=2 gives φ²=φ+1>2, n≥3 is monotone above.  Replaces the ghost
+    identifier `two_not_in_golden_lattice`.  Proof verified in
     /tmp/probe_wave4_lattice8.lean. -/
 theorem two_not_in_golden_lattice : ¬ ∃ n : ℤ, (φ : ℝ) ^ n = 2 := by
   rintro ⟨n, hn⟩
@@ -36133,7 +36133,7 @@ theorem component_five_uniqueness (f : ℤ → ℤ)
     f n = n * f 1 := by
   have h0 : f 0 = 0 := by
     have := hadd 0 0; simp at this; linarith
-  -- (2026-09-06, Ola 4) nombres v4.30: zero/succ/pred (antes hz/hp/hn);
+  -- (2026-09-06, Wave 4) v4.30 names: zero/succ/pred (before hz/hp/hn);
   -- pred step via have + simpa (probe /tmp/probe_wave4_intind4.lean)
   induction n using Int.induction_on with
   | zero => simpa using h0
@@ -37198,7 +37198,7 @@ theorem positivity_selects_the_half (k : Fin 3) (h : 0 < PCF_spectral k) :
 theorem without_positivity_there_is_another_value :
     ¬ (0 < -(1:ℝ)/4) := by norm_num
 
--- `spectrum_is_discrete` eliminado: ya existe en un fichero compilado.
+-- `spectrum_is_discrete` removed: it already exists in a compiled file.
 
 theorem spectral_gap_is_three_quarters :
     (1:ℝ)/2 - (-(1/4)) = 3/4 ∧ (0:ℝ) < 3/4 := by
@@ -37539,7 +37539,7 @@ theorem the_fifth_alias_with_the_right_index (ρ : ℂ) (n : ℕ)
   ⟨li_term_is_li_map ρ, li_modulus_is_the_coordinate ρ,
    li_index_is_the_orbit_power ρ n, on_the_line_powers_stay ρ h0 hE n⟩
 
--- `li_term` eliminado: el nombre importado (`li_term : ℝ → ℝ → ℕ → ℝ`) choca;
+-- `li_term` removed: the imported name (`li_term : ℝ → ℝ → ℕ → ℝ`) clashes;
 -- the version this block needs lives only as a pointwise theorem further down.
 -- noncomputable def li_term (z : Chi5Zero) (n : ℕ) : ℂ := 1 - liMap z.ρ ^ n
 
@@ -37556,7 +37556,7 @@ theorem re_one_sub_nonneg_of_abs_one (w : ℂ) (hw : Complex.abs w = 1) :
   simp only [Complex.sub_re, Complex.one_re]
   linarith
 
--- (Ola B3x, 2026-09-08) `li_term_chi` (renamed to avoid clash with imported li_term : ℝ → ℝ → ℕ → ℝ):
+-- (Wave B3x, 2026-09-08) `li_term_chi` (renamed to avoid clash with imported li_term : ℝ → ℝ → ℕ → ℝ):
 -- the import brings `li_term : ℝ → ℝ → ℕ → ℝ` (renamed local version to li_term_chi).
 noncomputable def li_term_chi (z : Chi5Zero) (n : ℕ) : ℂ := 1 - liMap z.ρ ^ n
 
@@ -37898,7 +37898,7 @@ theorem E_defined_and_levelled :
 theorem lucas_sq_sub_five_fib_sq (k : ℕ) :
     (lucas_n k : ℤ) ^ 2 - 5 * (Nat.fib k : ℤ) ^ 2 = 4 * (-1) ^ k := by
   -- (Wave B3x, 2026-09-08): dosStepInduction broken here; Binet closes it without
-  -- split de paridad (binet_sum/binet_diff ya probados arriba).
+  -- parity split (binet_sum/binet_diff already proved above).
   have hprod : (φ : ℝ) * (1 - φ) = -1 := by
     have h1 : (φ : ℝ) * (1 - φ) = -(φ * (φ - 1)) := by ring
     rw [h1, phi_mul_phi_sub_one]
@@ -37927,9 +37927,9 @@ theorem alternating_over_symmetric_is_the_same :
     ((3 : ℝ) ^ 2 / 6 = 9 / 6) ∧ ((Real.pi ^ 2 / 6) / (Real.pi / 3) ^ 2 = 9 / 6) :=
   ⟨by norm_num, zeta_two_over_pi_third_sq⟩
 
-/-- (2026-09-06, Ola 4) STATEMENT-FIX: `a % 2` (HMod sobre ZMod no sintetiza
-    en v4.30) → `a.val % 2` (Nat). Contenido idéntico: los 8 elementos son
-    impares. Probe /tmp/probe_z20d.lean. -/
+/-- (2026-09-06, Wave 4) STATEMENT-FIX: `a % 2` (HMod over ZMod does not synthesize
+    in v4.30) → `a.val % 2` (Nat).  Identical content: the 8 elements are
+    odd.  Probe /tmp/probe_z20d.lean. -/
 theorem ztwenty_star_all_odd : ∀ a ∈ ztwenty_star, a.val % 2 = 1 := by
   intro a ha
   simp only [ztwenty_star, Finset.mem_insert, Finset.mem_singleton] at ha
@@ -38457,7 +38457,7 @@ theorem what_remains_for_real_coefficients
   have hrc := conj_commutes_gives_real_coefficients _ hconj
   exact ⟨hrc, fun ρ h0 h1 hz => mate_closure_needs_only_conj hrc ρ h0 h1 hz⟩
 
-/-- La reflexión de Schwarz de `L`. -/
+/-- The Schwarz reflection of `L`. -/
 noncomputable def conj_reflect (L : ℂ → ℂ) : ℂ → ℂ :=
   fun s => (starRingEnd ℂ) (L ((starRingEnd ℂ) s))
 
@@ -38820,8 +38820,8 @@ theorem weil_uniform_modulus_is_a_leg (j k : Fin 3) (hw : Complex.abs w_pcf = 1)
     Complex.abs (Omega_hat j) = Complex.abs (Omega_hat k) :=
   the_modulus_is_uniform_in_k j k hw
 
-/-- (2026-09-06, Ola 4) `cos_pi_third_eq_mu3` de `F1_compilado_sin_axiomas`
-    es `private`; re-prueba local (Mathlib: `Real.cos_pi_div_three`). -/
+/-- (2026-09-06, Wave 4) `cos_pi_third_eq_mu3` from `F1_compilado_sin_axiomas`
+    is `private`; local reproof (Mathlib: `Real.cos_pi_div_three`). -/
 theorem cos_pi_third_eq_mu3 :
     Real.cos (Real.pi / 3) = mu_n_param 3 := by
   rw [mu_ternary_param, Real.cos_pi_div_three]
@@ -39197,23 +39197,23 @@ theorem the_gap_is_one_analytic_bridge (L : ℂ → ℂ) (hgds : GDS L)
 
 /-! ### The parameter `c(n)` of the operator
 
-Las nueve declaraciones que `PCF_unificado.lean` tomaba de
-`PCF_OperatorConvergence.lean`, escritas aquí para que el módulo no dependa de
-un fichero sin verificar.
+The nine declarations that `PCF_unificado.lean` took from
+`PCF_OperatorConvergence.lean`, written here so that the module does not depend on
+an unverified file.
 
-`CW6_complete_v2.lean` —verificado— tiene la **misma fórmula** parametrizada:
-`c_spectral α₀ β₀ n = (σ_PCF + μ_PCF) + α₀ * gSq β₀ n`, que con
-`σ_PCF = 3/2`, `μ_PCF = 1/2` y `gSq β₀ n = (1 + β₀·log n)⁻¹` da
-`2 + α₀/(1 + β₀·log n)`.  Aquí se fija `α₀` y `β₀`, que es la forma que el
-módulo usa.
+`CW6_complete_v2.lean` —verified— has the **same formula** parametrized:
+`c_spectral α₀ β₀ n = (σ_PCF + μ_PCF) + α₀ * gSq β₀ n`, which with
+`σ_PCF = 3/2`, `μ_PCF = 1/2` and `gSq β₀ n = (1 + β₀·log n)⁻¹` gives
+`2 + α₀/(1 + β₀·log n)`.  Here `α₀` and `β₀` are fixed, which is the form the
+module uses.
 
-**Si se importa CW6, hay colisión en `c_spectral`.** Con este bloque, CW6 deja
-de hacer falta para el operador. -/
+**If CW6 is imported, there is a collision in `c_spectral`.**  With this block, CW6 is no
+longer needed for the operator. -/
 
-/-- `α₀ = σ − μ/20`, el parámetro que viene del conductor. -/
+/-- `α₀ = σ − μ/20`, the parameter that comes from the conductor. -/
 def α₀ : ℝ := 59 / 40
 
-/-- `β₀ = 1/|Z₂₀*| = ápice/|im G|`, el que viene del descenso de Galois. -/
+/-- `β₀ = 1/|Z₂₀*| = apex/|im G|`, the one that comes from the Galois descent. -/
 def β₀ : ℝ := 1 / 8
 
 theorem alpha0_pos : 0 < α₀ := by unfold α₀; norm_num
@@ -39225,22 +39225,22 @@ theorem denom_pos {n : ℝ} (hn : 1 ≤ n) : 0 < 1 + β₀ * Real.log n := by
   have h_beta : 0 ≤ β₀ * Real.log n := mul_nonneg (le_of_lt beta0_pos) h_log
   linarith
 
--- `c_spectral` eliminado: ya existe en un fichero compilado.
-/-- (2026-09-06, Ola 4) `σ_PCF`/`μ_PCF` de `CW6_complete_v2` (no importado):
-    defs locales con los mismos valores. -/
+-- `c_spectral` removed: it already exists in a compiled file.
+/-- (2026-09-06, Wave 4) `σ_PCF`/`μ_PCF` from `CW6_complete_v2` (not imported):
+    local defs with the same values. -/
 noncomputable def σ_PCF : ℝ := 3/2
 noncomputable def μ_PCF : ℝ := 1/2
 
-/-- (2026-09-06, Ola 4) `sigma_plus_mu` de `CW6_complete_v2` (no importado):
-    identidad local equivalente.
-    (2026-09-08, Ola B4x) ROOT-FIX: movido DESPUÉS de las defs σ_PCF/μ_PCF; antes
-    el enunciado elidía los literales bajo autoImplicit (`?a + ?b = 2`) y quedaba
-    inaplicable en ~7 sitios downstream. -/
+/-- (2026-09-06, Wave 4) `sigma_plus_mu` from `CW6_complete_v2` (not imported):
+    equivalent local identity.
+    (2026-09-08, Wave B4x) ROOT-FIX: moved AFTER the defs σ_PCF/μ_PCF; before,
+    the statement elided the literals under autoImplicit (`?a + ?b = 2`) and remained
+    inapplicable in ~7 downstream sites. -/
 theorem sigma_plus_mu : σ_PCF + μ_PCF = 2 := by unfold σ_PCF μ_PCF; norm_num
 
-/-- (2026-09-06, Ola 4) STATEMENT-FIX: `c_spectral` vive en
-    `PCF_OperatorConvergence` (no importado por este archivo, y colisiona
-    con CW6); se restaura local con su def original. -/
+/-- (2026-09-06, Wave 4) STATEMENT-FIX: `c_spectral` lives in
+    `PCF_OperatorConvergence` (not imported by this file, and it collides
+    with CW6); it is restored locally with its original def. -/
 noncomputable def c_spectral (n : ℝ) : ℝ := 2 + α₀ / (1 + β₀ * Real.log n)
 
 theorem c_gt_two {n : ℝ} (hn : 1 ≤ n) : 2 < c_spectral n := by
@@ -39260,7 +39260,7 @@ theorem c_bounded_above {n : ℝ} (hn : 1 ≤ n) : c_spectral n ≤ 2 + α₀ :=
   simp at h2
   linarith
 
-/-- La tasa, en forma cerrada: `c(n) − 2 = α₀/(1 + β₀ log n)`. -/
+/-- The rate, in closed form: `c(n) − 2 = α₀/(1 + β₀ log n)`. -/
 theorem c_minus_two_exact (n : ℝ) :
     c_spectral n - 2 = α₀ / (1 + β₀ * Real.log n) := by
   unfold c_spectral; ring
@@ -40726,7 +40726,7 @@ theorem GDS_unified_over_the_zeros
     ((valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ))) ∧
      (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
      (valPhi (zeroCoord z.ρ) = Real.log (zeroCoord z.ρ) / Real.log (φ : ℝ))) ∧
-    -- G · DOS ceros cualesquiera: el mismo centro
+    -- G · ANY two zeros: the same center
     ((ctr₉ y.ρ (1 - y.ρ) = ctr₉ z.ρ (1 - z.ρ)) ∧
      (DirichletCharacter.LFunction chi5_D y.ρ = 0) ∧
      (DirichletCharacter.LFunction chi5_D (1 - z.ρ) = 0)) ∧
@@ -40945,7 +40945,7 @@ theorem five_domains_five_legs_one_apex (z : Chi5Zero) (s : ℂ) (k : Fin 3)
     -- monoid, by the anchor
     (((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2) ∧
      (¬ ∃ i : ℤ, (φ : ℝ) ^ i = 2)) ∧
-    -- arquimediano, por Γ
+    -- archimedean, through Γ
     ((Real.Gamma (3/2) / Real.sqrt Real.pi = 1/2) ∧
      (Real.cos (Real.pi / 3) = mu_n_param 3)) :=
   ⟨⟨by norm_num, beta0_is_inverse_of_the_carriers⟩,
@@ -41162,7 +41162,7 @@ theorem the_two_ramified_primes_are_the_two_of_phi :
 theorem how_the_anchor_sits (z : Chi5Zero) (k : Fin 3) (hw : Complex.abs w_pcf = 1) :
     -- the unramified primes enter through Z₂₀*
     (∀ r : ℕ, r.Prime → 5 < r → (r : ZMod 20) ∈ ztwenty_star) ∧
-    -- los ramificados son 2 y 5, los dos de φ
+    -- the ramified primes are 2 and 5, the two of φ
     ((Nat.gcd 2 20 = 2) ∧ (Nat.gcd 5 20 = 5)) ∧
     ((φ : ℝ) ^ 2 = (φ : ℝ) + 1) ∧
     (¬ ∃ i : ℤ, (φ : ℝ) ^ i = 2) ∧
@@ -41186,7 +41186,7 @@ theorem the_operator_sits_between_euler_and_the_zeros (z : Chi5Zero) (k : Fin 3)
     (((1:ℝ) / (ztwenty_star.card : ℝ) = 1/8) ∧
      ((3:ℝ)/2 - (1/2) / 20 = 59/40) ∧
      (Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)))) ∧
-    -- CEROS: su centro cae en el espectro del operador
+    -- ZEROS: their center falls in the spectrum of the operator
     (((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re) ∧
      (DirichletCharacter.LFunction chi5_D z.ρ = 0)) :=
   ⟨⟨primes_land_in_ztwenty_star, kernel_two_and_four_fibres.1⟩,
@@ -41212,20 +41212,20 @@ theorem the_full_chain_euler_operator_zeros (z : Chi5Zero) (k : Fin 3) (s : ℂ)
     (hw : Complex.abs w_pcf = 1) (hpos : 0 < zeroCoord z.ρ)
     (hle : disc_p (zeroCoord z.ρ) ≤ 1/12)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) :
-    -- los ramificados 2 y 5 son los dos de φ
+    -- the ramified primes 2 and 5 are the two of φ
     (((Nat.gcd 2 20 = 2) ∧ (Nat.gcd 5 20 = 5)) ∧
      ((φ : ℝ) ^ 2 = (φ : ℝ) + 1) ∧
      (¬ ∃ i : ℤ, (φ : ℝ) ^ i = 2)) ∧
     -- the unramified ones enter through Z₂₀* and give the operator's parameters
     ((∀ r : ℕ, r.Prime → 5 < r → (r : ZMod 20) ∈ ztwenty_star) ∧
      ((1:ℝ) / (ztwenty_star.card : ℝ) = 1/8)) ∧
-    -- el operador cuelga del ancla
+    -- the operator hangs from the anchor
     ((Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = ‖Omega_hat 0‖)) ∧
     -- the zero hangs from the operator by the centre
     (((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re) ∧
      (ctr₉ z.ρ (1 - z.ρ) = 1/2)) ∧
-    -- y su descenso al nivel cero es E
+    -- and its descent to level zero is E
     ((valPhi (zeroCoord z.ρ) = 0 ↔ z.ρ.re = 1/2) ∧
      (is_monomial (zeroCoord z.ρ) ↔ z.ρ.re = 1/2)) :=
   ⟨⟨⟨two_and_five_are_the_ramified_primes.1,
@@ -41427,7 +41427,7 @@ theorem the_apex_is_the_inverse_fibre_size :
   ⟨G_kernel, every_fibre_has_the_kernel_size.1, rfl, anchor_is_the_spectral_scale⟩
 
 theorem beta0_is_not_put_by_hand (k : Fin 3) (hw : Complex.abs w_pcf = 1) :
-    -- Lagrange: 8 = 2·4, y las cuatro fibras tienen 2
+    -- Lagrange: 8 = 2·4, and the four fibres have 2
     ((ztwenty_star.card = 8) ∧ (8 = 2 * 4) ∧ (({1, 9} : Finset ℕ).card = 2)) ∧
     -- the apex is the inverse of the fibre size
     (((1:ℝ) / 2 = 1/2) ∧
@@ -41475,7 +41475,7 @@ theorem the_apex_from_two_and_from_three :
 theorem what_the_fibre_result_implies (ρ : ℂ) (hγ : ρ.im ≠ 0) (k : Fin 3)
     (hw : Complex.abs w_pcf = 1) (a b : ZMod 20)
     (ha : a ∈ ztwenty_star) (hb : b ∈ ztwenty_star) :
-    -- el mismo grupo de Klein abajo y arriba
+    -- the same Klein group below and above
     ((G (a * b) = G a + G b) ∧
      (∀ c : ZMod 20, c ∈ ztwenty_star → (G c = (0, 0) ↔ c = 1 ∨ c = 9))) ∧
     -- fibres of size 2 below, and the apex is their inverse
@@ -41610,11 +41610,11 @@ theorem the_operator_pair_is_unique (σ μ : ℝ) (hsum : σ + μ = 2)
   spectral_uniqueness σ μ hsum hprod hlt hm
 
 theorem the_two_parameters_and_the_module (k : Fin 3) (hw : Complex.abs w_pcf = 1) :
-    -- α₀ del CONDUCTOR
+    -- α₀ from the CONDUCTOR
     ((3:ℝ)/2 - (1/2) / 20 = 59/40) ∧
     -- β₀ of the DESCENT, via Lagrange
     (((1:ℝ) / (ztwenty_star.card : ℝ) = 1/8) ∧ ((1:ℝ)/8 = (1/2)/4)) ∧
-    -- y el par (σ,μ) es ÚNICO
+    -- and the pair (σ,μ) is UNIQUE
     ((3:ℝ)/2 + 1/2 = 2 ∧ (3:ℝ)/2 * (1/2) = 3/4) ∧
     -- the modulus IS the anchor
     (Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
@@ -41629,10 +41629,10 @@ theorem the_loose_four_are_not_gaps (Z : Set ℂ) (k : Fin 3)
     (hw : Complex.abs w_pcf = 1) (x : ℝ) (hx : 0 < x) (heq : x ^ 2 = x + 1) :
     -- real_quad_unit: φ is THE unit, fixed by its equation
     (x = φ) ∧ ((φ : ℝ) ^ 2 = 1 * (φ : ℝ) + 1) ∧
-    -- four_traces_differ: las cuatro trazas, y las cuatro fibras
+    -- four_traces_differ: the four traces, and the four fibres
     (((1 : ℤ) ≠ 2 ∧ (2 : ℤ) ≠ 4 ∧ (4 : ℤ) ≠ 3 ∧ (1 : ℤ) ≠ 3) ∧
      (ztwenty_star.card = 8)) ∧
-    -- zero_set_determined_by_phi es VACUA; la genuina pide inyectividad
+    -- zero_set_determined_by_phi is VACUOUS; the genuine one asks for injectivity
     ((zero_set_determined_by_phi Z) ∧
      (zero_set_genuinely_determined_by_phi Z ↔
         ∃ g : ℝ → Set ℂ, Z = g φ ∧ Function.Injective g)) ∧
@@ -41676,16 +41676,16 @@ theorem no_low_zeros_weakens_to_any_epsilon (ε : ℝ) (hε : 0 < ε)
 
 /-! ### Mersenne modulo 20
 
-`mersenne_concentration_general` y su clausura, tomados de
-`golden_mersenne.lean` (no verificado) para que el módulo no dependa de él.
-`pow2_zmod20_prime` estaba marcado `private` allí, luego era inaccesible desde
-fuera; aquí va sin `private`.
+`mersenne_concentration_general` and its closure, taken from
+`golden_mersenne.lean` (not verified) so that the module does not depend on it.
+`pow2_zmod20_prime` was marked `private` there, and so was inaccessible from
+outside; here it goes without `private`.
 
-`mersenne` no se copia: ya está en `F1_compilado_sin_axiomas.lean`, verificado.
+`mersenne` is not copied: it is already in `F1_compilado_sin_axiomas.lean`, verified.
 
-**Atención al enunciado:** el teorema da `∈ {3, 7, 11}`, no `{3,7,11,19,15}`.
-Los dos teoremas del módulo que lo citaban pedían el conjunto grande y **no
-tipaban**; corregidos al conjunto real, que además es más fuerte. -/
+**Mind the statement:** the theorem gives `∈ {3, 7, 11}`, not `{3,7,11,19,15}`.
+The two theorems of the module that cited it asked for the large set and **did not
+typecheck**; corrected to the real set, which is moreover stronger. -/
 
 lemma sixteen_pow_succ (n : ℕ) : (16 : ZMod 20) ^ (n + 1) = 16 := by
   induction n with
@@ -41789,7 +41789,7 @@ theorem free_in_C_collapsed_in_the_coordinate (z : Chi5Zero) (j k : Fin 3)
     -- SPECTRUM: free in ℂ, ONE point at the valuation
     ((Omega_hat 0 ≠ Omega_hat 1 ∧ Omega_hat 0 ≠ Omega_hat 2 ∧ Omega_hat 1 ≠ Omega_hat 2) ∧
      (Complex.abs (Omega_hat j) = Complex.abs (Omega_hat k))) ∧
-    -- CERO: cuatro puntos en ℂ, DOS valores en la coordenada, apareados
+    -- ZERO: four points in ℂ, TWO values in the coordinate, paired
     ((zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
      (valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ)))) ∧
     -- and ONE only when the valuation vanishes
@@ -41848,7 +41848,7 @@ theorem THE_UNIFIED_DEMONSTRATION
      ((1 - z.ρ).im = -z.ρ.im) ∧
      (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
      (valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ)))) ∧
-    -- VII · DOS ceros cualesquiera: el mismo centro
+    -- VII · ANY two zeros: the same center
     ((ctr₉ y.ρ (1 - y.ρ) = ctr₉ z.ρ (1 - z.ρ)) ∧
      (DirichletCharacter.LFunction chi5_D (1 - z.ρ) = 0)) ∧
     -- VIII · THE CONFLUENCE: descending to F₁ is being on the line
@@ -41970,12 +41970,12 @@ theorem gue_is_shares_ordinate_measured (ρ : ℂ) (h : ρ.re ≠ 1/2) (hγ : ρ
 theorem the_four_remaining (ρ : ℂ) (h : ρ.re ≠ 1/2) (hγ : ρ.im ≠ 0)
     (σ μ : ℝ) (hsum : σ + μ = 2) (hprod : σ * μ = 3/4) (hlt : μ < 1)
     (hs : 0 < σ) (hm : 0 < μ) (L : ℂ → ℂ) (h0 : 0 < ρ.re) :
-    -- GUE: es shares_ordinate, no un hueco aparte
+    -- GUE: it is shares_ordinate, not a separate gap
     (((klein_partner ρ).im = ρ.im) ∧
      ((zeroCoord ρ = 1) ↔ ρ.re = 1/2)) ∧
     -- spectral_uniqueness: the pair is unique
     (σ = 3/2 ∧ μ = 1/2) ∧
-    -- y la ENTRADA es E
+    -- and the ENTRY is E
     ((GDS L ↔ (∀ s : ℂ, 0 < s.re → s.re < 1 → L s = 0 → s.re = 1/2)) ∧
      (lands_on_spectrum L ↔
         (∀ s : ℂ, 0 < s.re → s.re < 1 → L s = 0 → s.re = 1/2))) :=
@@ -41988,14 +41988,14 @@ theorem the_correspondence_runs_structure_to_spectrum (k : Fin 3)
     (a b : ZMod 20) (ha : a ∈ ztwenty_star) (hb : b ∈ ztwenty_star) :
     -- row 1: the common source B·Z₂₀ via G
     ((G (a * b) = G a + G b) ∧ (ztwenty_star.card = 8)) ∧
-    -- fila 2: F_arith, los primos
+    -- row 2: F_arith, the primes
     (∀ r : ℕ, r.Prime → 5 < r → (r : ZMod 20) ∈ ztwenty_star) ∧
     -- fila 3: Frobenius, ψ_p(φⁿ) = φ^(pn)
     ((X_PCF.psi p (X_PCF.psi q n) = X_PCF.psi (p * q) n) ∧
      ((φ : ℝ) ^ ((p : ℤ) * n) = ((φ : ℝ) ^ n) ^ p)) ∧
     -- fila 4: Premisa B, Hecke, DESCARGADA
     (functional_equation (DirichletCharacter.LFunction chi5_D)) ∧
-    -- fila 5: autovalores ω^k/2 sobre |z| = 1/2
+    -- row 5: eigenvalues ω^k/2 on |z| = 1/2
     ((Omega_hat k = ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) : ℝ) * w_pcf ^ (k : ℕ)) ∧
      (Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2)) :=
@@ -42048,10 +42048,10 @@ theorem premise_A_steps_one_to_five (a b : ZMod 20)
     (hw : Complex.abs w_pcf = 1)
     (σ μ : ℝ) (hsum : σ + μ = 2) (hprod : σ * μ = 3/4) (hlt : μ < 1)
     (hs : 0 < σ) (hm : 0 < μ) :
-    -- (1) los primos fuerzan Z₂₀
+    -- (1) the primes force Z₂₀
     ((∀ r : ℕ, r.Prime → 5 < r → (r : ZMod 20) ∈ ztwenty_star) ∧
      (ztwenty_star.card = 8)) ∧
-    -- (2) Z₂₀* es puramente multiplicativo
+    -- (2) Z₂₀* is purely multiplicative
     ((a * b ∈ ztwenty_star)) ∧
     -- (3) the modulus of the fragment: μ₃ = 1/2
     ((Real.cos (Real.pi / 3) = mu_n_param 3) ∧ ((2:ℝ) - 3/2 = 1/2)) ∧
@@ -42082,7 +42082,7 @@ theorem both_spectral_values_satisfy_the_bound :
 theorem step_six_is_the_only_one_asking (reZero : ℂ → ℝ)
     (hemb : spectral_embedding reZero) (ρ : ℂ) (k : Fin 3)
     (hw : Complex.abs w_pcf = 1) (h0 : 0 < reZero ρ) (h1 : reZero ρ < 1) :
-    -- pasos 1–5, todos probados
+    -- steps 1–5, all proved
     ((∀ r : ℕ, r.Prime → 5 < r → (r : ZMod 20) ∈ ztwenty_star) ∧
      (Real.cos (Real.pi / 3) = mu_n_param 3) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2) ∧
@@ -42102,7 +42102,7 @@ theorem what_the_embedding_delivers (reZero : ℂ → ℝ)
     (g0 : 0 < reZero σ) (g1 : reZero σ < 1) :
     -- (a) the disjunction, which is the definition
     ((reZero ρ = 1/2 ∨ reZero ρ = -(1/4))) ∧
-    -- (b) la cota superior: la Premisa A
+    -- (b) the upper bound: Premise A
     (reZero ρ ≤ 1/2) ∧
     -- (c) the equality, because the strip excludes the negative
     (reZero ρ = 1/2) ∧
@@ -42265,7 +42265,7 @@ theorem the_membership_was_already_there (ρ : ℂ) (s : ℂ) (x : ℝ)
      (spectral_poly x = 8 * x ^ 2 - 2 * x - 1)) ∧
     -- and the literals ARE the spectrum
     (((1:ℝ)/2 = (Omega_hat 0).re) ∧ (-(1:ℝ)/4 = (Omega_hat 1).re)) ∧
-    -- la pertenencia a la cadena YA es equivalente a E
+    -- membership in the chain ALREADY is equivalent to E
     ((in_chain (disc_p (zeroCoord ρ)) ↔ ρ.re = 1/2) ∧
      ((∃ k : ℤ, zeroCoord ρ = (φ : ℝ) ^ k) → ρ.re = 1/2)) ∧
     -- and the symmetry locus too
@@ -42303,9 +42303,9 @@ theorem the_squeeze_gives_the_embedding (ρ : ℂ)
 
 theorem the_hypothesis_reduces_to_integrality (ρ : ℂ)
     (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hγ : 2 ≤ |ρ.im|) :
-    -- la mitad de la COTA, incondicional, de la altura
+    -- the half of the BOUND, unconditional, from the height
     (disc_p (zeroCoord ρ) ≤ 1/12) ∧
-    -- la mitad de la BRECHA, incondicional, de ℕ
+    -- the half of the GAP, unconditional, from ℕ
     (∀ d : ℝ, in_chain d → d < 1 → d = 0) ∧
     -- and the squeeze, which only asks for integrality
     ((in_chain (disc_p (zeroCoord ρ))) → ρ.re = 1/2) ∧
@@ -42343,11 +42343,11 @@ theorem the_integer_traces_and_their_discriminants :
 
 theorem the_next_possible_disc_is_five (ρ : ℂ)
     (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hγ : 2 ≤ |ρ.im|) :
-    -- la cota, incondicional
+    -- the bound, unconditional
     (disc_p (zeroCoord ρ) ≤ 1/12) ∧
-    -- los discriminantes enteros posibles: 0, luego 5, luego 12
+    -- the possible integer discriminants: 0, then 5, then 12
     (((2:ℤ) ^ 2 - 4 = 0) ∧ ((3:ℤ) ^ 2 - 4 = 5) ∧ ((4:ℤ) ^ 2 - 4 = 12)) ∧
-    -- y las trazas menores dan discriminante NEGATIVO
+    -- and the smaller traces give NEGATIVE discriminant
     (((1:ℤ) ^ 2 - 4 = -3) ∧ ((0:ℤ) ^ 2 - 4 = -4)) ∧
     -- so with the bound only the zero survives, which is E
     ((disc_p (zeroCoord ρ) = 0) ↔ ρ.re = 1/2) :=
@@ -42365,7 +42365,7 @@ theorem the_discreteness_is_the_quadratic_unit (ρ : ℂ) (r : ℝ) (hr : 0 < r)
     ((disc_p r = (r + 1/r) ^ 2 - 4) ∧ (r * (1/r) = 1)) ∧
     -- traza 2 ⟹ r = 1
     ((r + 1/r = 2) → r = 1) ∧
-    -- y la coordenada vale 1 syss E
+    -- and the coordinate equals 1 iff E
     ((zeroCoord ρ = 1) ↔ ρ.re = 1/2) ∧
     -- with the bound 1/12 and the next integral disc at 5
     ((disc_p (zeroCoord ρ) ≤ 1/12) ∧ ((3:ℤ) ^ 2 - 4 = 5)) :=
@@ -42470,7 +42470,7 @@ theorem apollonius_closes_in_lean (ρ : ℂ) (hρ : ρ ≠ 0) (k : ℝ) :
     (zeroCoord ρ = Complex.abs (ρ - 1) / Complex.abs ρ) ∧
     -- "coordinate = k" is "ρ on the Apollonius circle of ratio k"
     ((zeroCoord ρ = k) ↔ (Complex.abs (ρ - 1) / Complex.abs ρ = k)) ∧
-    -- k = 1 es la EQUIDISTANCIA
+    -- k = 1 is EQUIDISTANCE
     ((Complex.abs (ρ - 1) = Complex.abs ρ) ↔ (zeroCoord ρ = 1)) ∧
     -- and equidistance IS the critical line: the circle degenerates into the bisector
     ((Complex.abs (ρ - 1) = Complex.abs ρ) ↔ ρ.re = 1/2) :=
@@ -42506,11 +42506,11 @@ theorem the_two_labels_are_one_gap (ρ : ℂ)
 theorem one_gap_four_names (ρ : ℂ) (L : ℂ → ℂ)
     (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hγ : 2 ≤ |ρ.im|)
     (hpos : 0 < zeroCoord ρ) (hle : disc_p (zeroCoord ρ) ≤ 1/12) :
-    -- (1) la traza entera
+    -- (1) the integer trace
     ((∃ n : ℕ, zeroCoord ρ + 1/(zeroCoord ρ) = (n : ℝ)) ↔ ρ.re = 1/2) ∧
-    -- (2) el descenso a F₁
+    -- (2) the descent to F₁
     ((is_monomial (zeroCoord ρ)) ↔ ρ.re = 1/2) ∧
-    -- (3) la pertenencia a la cadena
+    -- (3) membership in the chain
     ((in_chain (disc_p (zeroCoord ρ))) ↔ ρ.re = 1/2) ∧
     -- (4) and the embedding, via GDS
     (GDS L ↔ (∀ s : ℂ, 0 < s.re → s.re < 1 → L s = 0 → s.re = 1/2)) :=
@@ -42523,10 +42523,10 @@ theorem the_eight_families_of_E (ρ : ℂ) (s : ℂ) (x : ℝ)
     (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hγ : 2 ≤ |ρ.im|)
     (hρ : ρ ≠ 0) (hpos : 0 < zeroCoord ρ)
     (hle : disc_p (zeroCoord ρ) ≤ 1/12) :
-    -- (1) SIMETRÍA / KLEIN
+    -- (1) SYMMETRY / KLEIN
     ((1 - (starRingEnd ℂ) s = s ↔ s.re = 1/2) ∧
      (kmate ρ = ρ ↔ ρ.re = 1/2)) ∧
-    -- (2) GEOMETRÍA / APOLONIO
+    -- (2) GEOMETRY / APOLLONIUS
     ((Complex.abs (ρ - 1) = Complex.abs ρ ↔ ρ.re = 1/2) ∧
      (s ∈ symmetry_locus ↔ s.re = 1/2)) ∧
     -- (3) PRODUCTO Y PARTE IMAGINARIA
@@ -42535,9 +42535,9 @@ theorem the_eight_families_of_E (ρ : ℂ) (s : ℂ) (x : ℝ)
     ((zeroCoord ρ = 1 ↔ ρ.re = 1/2) ∧
      (disc_p (zeroCoord ρ) = 0 ↔ ρ.re = 1/2) ∧
      (valPhi (zeroCoord ρ) = 0 ↔ ρ.re = 1/2)) ∧
-    -- (5) ÓRBITA Y RADIO
+    -- (5) ORBIT AND RADIUS
     (((rad₉ ρ (1 - ρ)).re = 0 ↔ ρ.re = 1/2)) ∧
-    -- (6) ARITMÉTICA / DESCENSO
+    -- (6) ARITHMETIC / DESCENT
     ((is_monomial (zeroCoord ρ) ↔ ρ.re = 1/2) ∧
      (in_chain (disc_p (zeroCoord ρ)) ↔ ρ.re = 1/2) ∧
      ((∃ n : ℕ, zeroCoord ρ + 1/(zeroCoord ρ) = (n : ℝ)) ↔ ρ.re = 1/2)) ∧
@@ -42613,7 +42613,7 @@ theorem the_difference_is_the_hypotheses (ρ : ℂ) (s : ℂ)
     ((1 - (starRingEnd ℂ) s = s ↔ s.re = 1/2) ∧
      (s ∈ symmetry_locus ↔ s.re = 1/2) ∧
      (kmate s = s ↔ s.re = 1/2)) ∧
-    -- SUSTANTIVAS: piden la banda, la altura y la cota
+    -- SUBSTANTIVE: they ask for the strip, the height and the bound
     ((is_monomial (zeroCoord ρ) ↔ ρ.re = 1/2) ∧
      (in_chain (disc_p (zeroCoord ρ)) ↔ ρ.re = 1/2)) :=
   ⟨a_trivial_reformulation_is_pure_algebra s,
@@ -42637,7 +42637,7 @@ theorem the_ladder_is_complete (ρ : ℂ)
     ((is_monomial (zeroCoord ρ) ↔ ρ.re = 1/2) ∧
      (in_chain (disc_p (zeroCoord ρ)) ↔ ρ.re = 1/2) ∧
      ((∃ n : ℕ, zeroCoord ρ + 1/(zeroCoord ρ) = (n : ℝ)) ↔ ρ.re = 1/2)) ∧
-    -- E₃ ⟺ E₄, probado en las dos direcciones
+    -- E₃ ⟺ E₄, proved in both directions
     ((∀ z : Chi5Zero, z.ρ.re = 1/2) ↔ ConjectureE) ∧
     -- and E₃ ⟺ the containment of faces
     ((chi5_zero_real_parts ⊆ symmetry_locus) ↔ ∀ z : Chi5Zero, z.ρ.re = 1/2) :=
@@ -42718,7 +42718,7 @@ theorem the_integrality_is_a_perfect_square_condition (ρ : ℂ)
     (zeroCoord ρ + 1/(zeroCoord ρ)
       = (Complex.abs (ρ - 1) ^ 2 + Complex.abs ρ ^ 2)
         / (Complex.abs (ρ - 1) * Complex.abs ρ)) ∧
-    -- el numerador es RACIONAL en β y γ
+    -- the numerator is RATIONAL in β and γ
     (Complex.abs (ρ - 1) ^ 2 + Complex.abs ρ ^ 2
       = 1 - 2 * ρ.re + 2 * ρ.re ^ 2 + 2 * ρ.im ^ 2) ∧
     -- and on the line the two factors of the denominator COINCIDE
@@ -42828,7 +42828,7 @@ theorem the_chain_to_integrality (k : ℕ) (a b : ZMod 20)
     ((φ : ℝ) = 2 * Real.cos (Real.pi / 5)) ∧
     -- (2) luego φ es entero algebraico: φ² = φ + 1, traza 1 norma −1
     ((φ : ℝ) ^ 2 = (φ : ℝ) + 1) ∧
-    -- (3) i da el 4, ζ₅ da el 5, lcm = 20 = EL CONDUCTOR
+    -- (3) i gives 4, ζ₅ gives 5, lcm = 20 = THE CONDUCTOR
     ((Complex.I ^ 4 = 1) ∧ (Nat.lcm 4 5 = 20)) ∧
     -- (4) the decoration factors through Binet, the ADDITIVE recursion
     ((lucas_n k : ℤ) ^ 2 - 5 * (Nat.fib k : ℤ) ^ 2 = 4 * (-1) ^ k) ∧
@@ -42886,7 +42886,7 @@ theorem the_link_closes_the_ladder (k : ℕ) (hk : k % 2 = 0) (ρ : ℂ)
     (h0 : 0 < ρ.re) :
     -- the trace of φ^k with k EVEN is the Lucas number, an INTEGER
     ((k % 2 = 0 → e1P ((φ : ℝ) ^ (k : ℤ)) = (lucas_n k : ℝ))) ∧
-    -- y con k IMPAR es √5·F_k, IRRACIONAL
+    -- and with k ODD it is √5·F_k, IRRATIONAL
     ((k % 2 = 1 → e1P ((φ : ℝ) ^ (k : ℤ)) = Real.sqrt 5 * (Nat.fib k : ℝ))) ∧
     -- the even Lucas numbers are ≥ 2, with EQUALITY only at k = 0
     ((2 ≤ lucas_n k) ∧ (lucas_n 0 = 2) ∧ (lucas_n 2 = 3)) ∧
@@ -42935,9 +42935,9 @@ theorem what_these_theorems_close (k : ℕ) (hk : k % 2 = 0) (ρ : ℂ)
      (k % 2 = 1 → e1P ((φ : ℝ) ^ (k : ℤ)) = Real.sqrt 5 * (Nat.fib k : ℝ))) ∧
     -- EVEN branch: the Lucas numbers are ≥ 2, and the next one is already 3
     ((2 ≤ lucas_n k) ∧ (lucas_n 2 = 3) ∧ ((3:ℝ) ^ 2 > 4 + 1/12)) ∧
-    -- rama IMPAR: la traza es IRRACIONAL, y (√5)² = 5 > 4+1/12
+    -- ODD branch: the trace is IRRATIONAL, and (√5)² = 5 > 4+1/12
     (((Real.sqrt 5) ^ 2 = 5) ∧ ((5:ℝ) > 4 + 1/12)) ∧
-    -- la escalera de discriminantes: 0, 1, 5, 16 — y 1 > 1/12
+    -- the ladder of discriminants: 0, 1, 5, 16 — and 1 > 1/12
     ((5 * (Nat.fib 0 : ℝ) ^ 2 = 0) ∧ ((lucas_n 1 : ℝ) ^ 2 = 1) ∧ ((1:ℝ) > 1/12)) ∧
     -- AND WHAT THEY CLOSE: the bound leaves a SINGLE point
     ((zeroCoord ρ + 1/(zeroCoord ρ)) ^ 2 ≤ 4 + 1/12) ∧
@@ -42952,7 +42952,7 @@ theorem what_these_theorems_close (k : ℕ) (hk : k % 2 = 0) (ρ : ℂ)
 
 theorem the_exclusion_is_complete_over_both_parities (ρ : ℂ)
     (h0 : 0 < ρ.re) (h1 : ρ.re < 1) (hγ : 2 ≤ |ρ.im|) (hpos : 0 < zeroCoord ρ) :
-    -- la cota, incondicional
+    -- the bound, unconditional
     ((2 ≤ zeroCoord ρ + 1/(zeroCoord ρ)) ∧
      ((zeroCoord ρ + 1/(zeroCoord ρ)) ^ 2 ≤ 4 + 1/12)) ∧
     -- the first EVEN value excluded: L₂ = 3, with 9 > 4+1/12
@@ -42975,7 +42975,7 @@ theorem what_remains_of_the_gap (ρ : ℂ) (hρ : ρ ≠ 0) (hρ1 : ρ ≠ 1)
     -- (b) trace 2 gives the line, and the line gives trace 2
     ((zeroCoord ρ + 1/(zeroCoord ρ) = 2 ↔ zeroCoord ρ = 1) ∧
      (zeroCoord ρ = 1 ↔ ρ.re = 1/2)) ∧
-    -- (c) traza entera ⟺ E, las dos direcciones
+    -- (c) integer trace ⟺ E, both directions
     ((∃ n : ℕ, zeroCoord ρ + 1/(zeroCoord ρ) = (n : ℝ)) ↔ ρ.re = 1/2) ∧
     -- (d) the trace as a quotient, with a RATIONAL numerator
     ((zeroCoord ρ + 1/(zeroCoord ρ)
@@ -43086,7 +43086,7 @@ theorem the_prime_indexed_membership (h : NoLowZeros)
     (∃ q : ℕ, C < r ^ q) ∧
     -- the CONFINEMENT: every zero coordinate is bounded by 2/√3
     (zeroCoord z.ρ ≤ 2 / Real.sqrt 3) ∧
-    -- ⟹ ninguna coordenada pasa de 1
+    -- ⟹ no coordinate exceeds 1
     (¬ (1 < zeroCoord z.ρ)) ∧
     -- the INVERSION: the companion carries 1/r, so it also stays above 1
     (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
@@ -43106,7 +43106,7 @@ theorem two_descents_two_entrances (h : NoLowZeros)
     ((is_monomial (zeroCoord z.ρ) ↔ z.ρ.re = 1/2)) ∧
     -- ENTRY 2: closure under prime powers, with the escape
     ((z.ρ.re = 1/2)) ∧
-    -- y son INDEPENDIENTES: la segunda no menciona φ^k
+    -- and they are INDEPENDENT: the second does not mention φ^k
     (∀ p : ℕ, p.Prime → ∃ w : Chi5Zero,
         zeroCoord w.ρ = (zeroCoord z.ρ) ^ p) :=
   ⟨descending_to_F1_is_E z.ρ hpos hle z.in_strip_pos,
@@ -43160,10 +43160,10 @@ theorem the_two_operators_live_in_different_coordinates (ρ : ℂ) (k : Fin 3)
     -- Ω̂ lives in the REAL PART
     (((Omega_hat k).re = 1/2 ∨ (Omega_hat k).re = -(1/4)) ∧
      (Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)))) ∧
-    -- T*/H_PCF vive en la ORDENADA
+    -- T*/H_PCF lives in the ORDINATE
     ((2 < c_spectral n) ∧
      (T_star n = c_spectral n * Real.pi * n / Real.log (μ_PCF * n + σ_PCF))) ∧
-    -- y la coordenada del cero lleva TODA la ordenada al radio
+    -- and the coordinate of the zero carries the WHOLE ordinate to the radius
     (((rad₉ ρ (1 - ρ)).im = ρ.im) ∧ ((ctr₉ ρ (1 - ρ)).im = 0)) := by
   refine ⟨⟨Omega_hat_is_about_the_real_part k, spectrum_modulus_is_the_anchor k hw⟩,
           ⟨c_gt_two hn, rfl⟩,
@@ -43173,7 +43173,7 @@ theorem why_the_hermitian_route_does_not_give_the_action (ρ : ℂ) (k : Fin 3)
     (n : ℝ) (hn : 1 ≤ n) (hw : Complex.abs w_pcf = 1) (z : Chi5Zero) :
     -- what the hermitian DOES give: index in ℕ, an infinite family
     ((2 < c_spectral n) ∧ (σ_PCF + μ_PCF = 2)) ∧
-    -- y el espectro de Ω̂ NO es cerrado bajo potencias
+    -- and the spectrum of Ω̂ is NOT closed under powers
     ((Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
      ((1:ℝ)/2 * (1/2) = 1/4) ∧ ((1:ℝ)/4 ≠ 1/2)) ∧
     -- what the action asks for lives in the COORDINATE, not the ordinate
@@ -43222,7 +43222,7 @@ theorem the_two_gaps_are_distinct (z : Chi5Zero) (p : ℕ) (hp : p.Prime)
 theorem the_chain_with_its_seven_steps (z : Chi5Zero) (p q : ℕ) (n : ℤ)
     (hp : p.Prime) (k : Fin 3) (hw : Complex.abs w_pcf = 1)
     (hpos : 0 < zeroCoord z.ρ) (hle : disc_p (zeroCoord z.ρ) ≤ 1/12) :
-    -- 1. el monoide ES cerrado bajo ψ_p
+    -- 1. the monoid IS closed under ψ_p
     ((X_PCF.psi p (X_PCF.psi q n) = X_PCF.psi (p * q) n) ∧
      (∃ m : ℤ, (φ : ℝ) ^ ((p : ℤ) * n) = (φ : ℝ) ^ m)) ∧
     -- 2. the anchor lies OUTSIDE φ^ℤ
@@ -43312,7 +43312,7 @@ theorem two_actions_two_orders (z : Chi5Zero) (p : ℕ) (hpos : 0 < zeroCoord z.
     (valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ))) ∧
     -- ℤ at the valuation: v ↦ p·v, INFINITE ORDER
     (valPhi ((zeroCoord z.ρ) ^ p) = (p : ℝ) * valPhi (zeroCoord z.ρ)) ∧
-    -- y la segunda preserva ℤ
+    -- and the second preserves ℤ
     (∀ k : ℤ, valPhi (zeroCoord z.ρ) = (k : ℝ) →
        (p : ℝ) * valPhi (zeroCoord z.ρ) = ((p * k : ℤ) : ℝ)) :=
   ⟨the_zero_pair_in_val_phi_has_opposite_signs z,
@@ -43322,7 +43322,7 @@ theorem two_actions_two_orders (z : Chi5Zero) (p : ℕ) (hpos : 0 < zeroCoord z.
 theorem the_euler_chain_produces_integers_on_the_prime_side (k : ℕ) :
     -- Binet: the trace of φ^k is an INTEGER
     ((φ : ℝ) ^ k + (1 - φ) ^ k = (lucas_n k : ℝ)) ∧
-    -- y la diferencia lleva √5
+    -- and the difference carries √5
     ((φ : ℝ) ^ k - (1 - φ) ^ k = (Nat.fib k : ℝ) * Real.sqrt 5) ∧
     -- with the norm form L² − 5F² = 4(−1)^k
     ((lucas_n k : ℤ) ^ 2 - 5 * (Nat.fib k : ℤ) ^ 2 = 4 * (-1) ^ k) ∧
@@ -43465,7 +43465,7 @@ theorem the_centre_speaks_of_the_coordinate (ρ : ℂ)
 theorem the_three_meet_at_the_real_part (z : Chi5Zero) (k : Fin 3)
     (hk : 0 < (Omega_hat k).re) (hγ : z.ρ.im ≠ 0)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) (hpos : 0 < zeroCoord z.ρ) :
-    -- el ESPECTRO fija el valor
+    -- the SPECTRUM fixes the value
     (((Omega_hat k).re = 1/2) ∧
      ((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re)) ∧
     -- the RADIUS measures the deviation from it
@@ -43530,11 +43530,11 @@ theorem what_this_implies_for_the_two_gaps (ρ : ℂ) (p : ℕ)
     (hlo : Real.sqrt 3 / 2 ≤ zeroCoord ρ) (hhi : zeroCoord ρ ≤ 2 / Real.sqrt 3) :
     -- the confinement puts the coordinate inside a step of φ
     (((φ : ℝ) ^ (-1 : ℤ) < zeroCoord ρ) ∧ (zeroCoord ρ < (φ : ℝ) ^ (1 : ℤ))) ∧
-    -- ⟹ HUECO 5: si es monomio, el exponente es CERO y sale E
+    -- ⟹ GAP 5: if it is a monomial, the exponent is ZERO and E follows
     ((∃ k : ℤ, zeroCoord ρ = (φ : ℝ) ^ k) → ρ.re = 1/2) ∧
     -- ⟹ GAP 7: and then p·v = 0 too, the action is TRIVIAL there
     ((valPhi (zeroCoord ρ) = 0 → valPhi ((zeroCoord ρ) ^ p) = 0)) ∧
-    -- el radio se anula en el mismo punto
+    -- the radius vanishes at the same point
     (((rad₉ ρ (1 - ρ)).re = 0 ↔ valPhi (zeroCoord ρ) = 0)) := by
   refine ⟨confinement_pins_the_leading_digit (zeroCoord ρ) hlo hhi,
           fun hm => gap_five_closes_under_the_confinement ρ hpos h0 h1 hlo hhi hm,
@@ -43583,24 +43583,24 @@ theorem both_entrances_are_E (ρ : ℂ) (h : NoLowZeros)
 theorem the_apex_is_produced_without_zeros :
     -- from the operator's quadratic equation
     (∀ x : ℝ, x ^ 2 - 2 * x + 3/4 = 0 ↔ (x = 1/2 ∨ x = 3/2)) ∧
-    -- del ancla φ^(−λ)
+    -- of the anchor φ^(−λ)
     ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2) ∧
     -- from the Galois kernel
     ((1:ℝ) / 2 = 1/2) ∧
     -- from the ternary orbit
     (Real.cos (Real.pi / 3) = mu_n_param 3) ∧
-    -- del factor arquimediano
+    -- of the archimedean factor
     (Real.Gamma (3/2) / Real.sqrt Real.pi = 1/2) ∧
-    -- y del espectro del operador
+    -- and from the spectrum of the operator
     ((Omega_hat ⟨0, by norm_num⟩).re = 1/2) :=
   ⟨apex_pair_is_unique, anchor_is_the_spectral_scale, rfl,
    cos_pi_third_eq_mu3, apex_through_gamma.2,
    embedding_target_is_the_orbit_shadow.1⟩
 
 theorem the_line_is_the_apex_not_an_input (s : ℂ) :
-    -- la línea ES el lugar fijo de la involución
+    -- the line IS the fixed locus of the involution
     ((s.re = (1 - s).re ↔ s.re = 1/2)) ∧
-    -- y ese 1/2 lo produce el cocono, sin ceros
+    -- and that 1/2 is produced by the cocone, without zeros
     (((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2) ∧
      (Real.Gamma (3/2) / Real.sqrt Real.pi = 1/2) ∧
      ((Omega_hat ⟨0, by norm_num⟩).re = 1/2)) :=
@@ -43610,14 +43610,14 @@ theorem the_line_is_the_apex_not_an_input (s : ℂ) :
 
 theorem what_E_actually_says (z : Chi5Zero) (h : NoLowZeros)
     (hpos : 0 < zeroCoord z.ρ) (hle : disc_p (zeroCoord z.ρ) ≤ 1/12) :
-    -- el cocono produce el ápice SIN mirar ningún cero
+    -- the cocone produces the apex WITHOUT looking at any zero
     ((∀ x : ℝ, x ^ 2 - 2 * x + 3/4 = 0 ↔ (x = 1/2 ∨ x = 3/2)) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2) ∧
      (Real.cos (Real.pi / 3) = mu_n_param 3)) ∧
-    -- el centro de la órbita de TODO cero cae en ese ápice, incondicional
+    -- the orbit center of EVERY zero falls at that apex, unconditionally
     (((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re) ∧
      (ctr₉ z.ρ (1 - z.ρ) = 1/2)) ∧
-    -- y E dice que el CERO cae ahí también, no sólo su centro
+    -- and E says that the ZERO falls there too, not only its center
     ((is_monomial (zeroCoord z.ρ) ↔ z.ρ.re = 1/2) ∧
      ((ZeroCoordsCarryPowerAction → ∀ w : Chi5Zero, w.ρ.re = 1/2))) :=
   ⟨⟨apex_pair_is_unique, anchor_is_the_spectral_scale, cos_pi_third_eq_mu3⟩,
@@ -43627,11 +43627,11 @@ theorem what_E_actually_says (z : Chi5Zero) (h : NoLowZeros)
     fun hB w => B_gives_E_one_hypothesis h hB w⟩⟩
 
 theorem the_zeros_leg_delivers_the_centre (z : Chi5Zero) (s : ℂ) :
-    -- lo que la pata de los ceros APORTA al ápice, incondicional
+    -- what the leg of the zeros CONTRIBUTES to the apex, unconditionally
     ((ctr₉ z.ρ (1 - z.ρ) = 1/2) ∧
      (s.re = (1 - s).re ↔ s.re = 1/2) ∧
      ((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re)) ∧
-    -- y lo que NO aporta: la posición del cero, que es el RADIO
+    -- and what it does NOT contribute: the position of the zero, which is the RADIUS
     (((rad₉ z.ρ (1 - z.ρ)).re = z.ρ.re - 1/2) ∧
      ((rad₉ z.ρ (1 - z.ρ)).re = 0 ↔ z.ρ.re = 1/2)) :=
   ⟨zeros_enter_the_cocone_by_the_involution z s,
@@ -43641,7 +43641,7 @@ theorem the_apex_receives_from_five_legs_including_the_zeros
     (z : Chi5Zero) (s : ℂ) (k : Fin 3) (hw : Complex.abs w_pcf = 1) :
     -- PRIMOS
     (((2:ℝ) - 3/2 = 1/2) ∧ ((1:ℝ) / (ztwenty_star.card : ℝ) = 1/8)) ∧
-    -- CEROS, por la involución — NO son externos
+    -- ZEROS, through the involution — they are NOT external
     ((ctr₉ z.ρ (1 - z.ρ) = 1/2) ∧ (s.re = (1 - s).re ↔ s.re = 1/2)) ∧
     -- OPERADOR
     (((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = ‖Omega_hat 0‖) ∧
@@ -43656,10 +43656,10 @@ theorem the_apex_receives_from_five_legs_including_the_zeros
 
 theorem what_the_zeros_leg_still_owes (z : Chi5Zero)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) (hpos : 0 < zeroCoord z.ρ) :
-    -- ENTREGADO: el centro, incondicional
+    -- DELIVERED: the center, unconditionally
     ((ctr₉ z.ρ (1 - z.ρ) = 1/2) ∧
      ((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re)) ∧
-    -- PENDIENTE: que el radio se anule, que es donde vive E
+    -- PENDING: that the radius vanish, which is where E lives
     (((rad₉ z.ρ (1 - z.ρ)).re = 0 ↔ z.ρ.re = 1/2) ∧
      ((rad₉ z.ρ (1 - z.ρ)).re = 0 ↔ valPhi (zeroCoord z.ρ) = 0) ∧
      (valPhi (zeroCoord z.ρ) = 0 ↔ z.ρ.re = 1/2)) :=
@@ -43671,15 +43671,15 @@ theorem what_the_zeros_leg_still_owes (z : Chi5Zero)
 
 theorem nothing_here_is_a_free_parameter (ρ : ℂ) (hρ : ρ ≠ 0)
     (x : ℝ) (hx : 0 < x) (heq : x ^ 2 = x + 1) :
-    -- φ está DETERMINADO por su ecuación
+    -- φ is DETERMINED by its equation
     (x = φ) ∧
-    -- el 20 está DETERMINADO: lcm del período de i y del pentágono
+    -- 20 is DETERMINED: lcm of the period of i and of the pentagon
     ((Complex.I ^ 4 = 1) ∧ (Nat.lcm 4 5 = 20) ∧ ((φ : ℝ) = 2 * Real.cos (Real.pi / 5))) ∧
-    -- Z₂₀* y χ₅ están DETERMINADOS por el 20
+    -- Z₂₀* and χ₅ are DETERMINED by 20
     ((ztwenty_star.card = 8) ∧ (({1, 9} : Finset ℕ).card = 2)) ∧
-    -- la coordenada es una FUNCIÓN de ρ, no un parámetro
+    -- the coordinate is a FUNCTION of ρ, not a parameter
     (zeroCoord ρ = Complex.abs (ρ - 1) / Complex.abs ρ) ∧
-    -- y valPhi es una FUNCIÓN de la coordenada y de φ
+    -- and valPhi is a FUNCTION of the coordinate and of φ
     (valPhi (zeroCoord ρ) = Real.log (zeroCoord ρ) / Real.log (φ : ℝ)) :=
   ⟨golden_fixed_point_unique x hx heq,
    ⟨I_pow_four, kernel_two_and_four_fibres.2, phi_eq_two_cos_pi_fifth⟩,
@@ -43700,14 +43700,14 @@ theorem the_existential_has_only_one_candidate (r : ℝ) (hr : 0 < r) :
 
 theorem the_whole_chain_is_determined (ρ : ℂ) (hρ : ρ ≠ 0)
     (x : ℝ) (hx : 0 < x) (heq : x ^ 2 = x + 1) (hpos : 0 < zeroCoord ρ) :
-    -- φ ← su ecuación;  20 ← lcm(4,5);  Z₂₀* ← el 20;  χ₅ ← Z₂₀*
+    -- φ ← its equation;  20 ← lcm(4,5);  Z₂₀* ← 20;  χ₅ ← Z₂₀*
     ((x = φ) ∧ (Nat.lcm 4 5 = 20) ∧ (ztwenty_star.card = 8)) ∧
     -- coord ← ρ;  valPhi ← coord y φ
     ((zeroCoord ρ = Complex.abs (ρ - 1) / Complex.abs ρ) ∧
      (valPhi (zeroCoord ρ) = Real.log (zeroCoord ρ) / Real.log (φ : ℝ))) ∧
-    -- el exponente NO se elige: si existe, ES valPhi
+    -- the exponent is NOT chosen: if it exists, it IS valPhi
     ((∀ k : ℤ, zeroCoord ρ = (φ : ℝ) ^ k → valPhi (zeroCoord ρ) = (k : ℝ))) ∧
-    -- ⟹ el único contenido es si ESE número ya determinado es entero
+    -- ⟹ the only content is whether THAT already determined number is an integer
     ((∃ k : ℤ, zeroCoord ρ = (φ : ℝ) ^ k) ↔
        ∃ k : ℤ, valPhi (zeroCoord ρ) = (k : ℝ)) :=
   ⟨⟨golden_fixed_point_unique x hx heq, kernel_two_and_four_fibres.2,
@@ -43717,15 +43717,15 @@ theorem the_whole_chain_is_determined (ρ : ℂ) (hρ : ρ ≠ 0)
    monomial_iff_val_phi_int (zeroCoord ρ) hpos⟩
 
 theorem pi_enters_by_four_doors (n : ℝ) (k : Fin 3) :
-    -- 1. por el EXPONENTE: las raíces de la unidad
+    -- 1. through the EXPONENT: the roots of unity
     ((w_pcf ^ 3 = 1) ∧ (Complex.I ^ 4 = 1)) ∧
-    -- 2. por el COSENO: φ con π/5, el ápice con π/3
+    -- 2. through the COSINE: φ with π/5, the apex with π/3
     (((φ : ℝ) = 2 * Real.cos (Real.pi / 5)) ∧
      (Real.cos (Real.pi / 3) = mu_n_param 3)) ∧
-    -- 3. por Γ: la raíz cuadrada
+    -- 3. through Γ: the square root
     ((Real.Gamma (1/2) = Real.sqrt Real.pi) ∧
      (Real.Gamma (3/2) / Real.sqrt Real.pi = 1/2)) ∧
-    -- 4. por el OPERADOR: T* es lineal en π
+    -- 4. through the OPERATOR: T* is linear in π
     (T_star n = c_spectral n * Real.pi * n / Real.log (μ_PCF * n + σ_PCF)) :=
   ⟨⟨the_chain_three_two_one.1.1, I_pow_four⟩,
    ⟨phi_eq_two_cos_pi_fifth, cos_pi_third_eq_mu3⟩,
@@ -43733,14 +43733,14 @@ theorem pi_enters_by_four_doors (n : ℝ) (k : Fin 3) :
    T_star_unfolds n⟩
 
 theorem the_radius_splits_pi_and_phi (ρ : ℂ) (n : ℝ) :
-    -- la parte REAL del radio: la desviación, SIN π explícito
+    -- the REAL part of the radius: the deviation, WITHOUT explicit π
     ((rad₉ ρ (1 - ρ)).re = ρ.re - 1/2) ∧
-    -- pero el punto donde se anula ES el ápice, que viene de π/3 y de φ^(−λ)
+    -- but the point where it vanishes IS the apex, which comes from π/3 and from φ^(−λ)
     ((Real.cos (Real.pi / 3) = mu_n_param 3) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2)) ∧
-    -- la parte IMAGINARIA del radio: la ordenada ENTERA
+    -- the IMAGINARY part of the radius: the WHOLE ordinate
     ((rad₉ ρ (1 - ρ)).im = ρ.im) ∧
-    -- y la ordenada es lo que T* aproxima, con π DENTRO
+    -- and the ordinate is what T* approximates, with π INSIDE
     (T_star n = c_spectral n * Real.pi * n / Real.log (μ_PCF * n + σ_PCF)) :=
   ⟨radius_re_is_re_minus_half ρ,
    ⟨cos_pi_third_eq_mu3, anchor_is_the_spectral_scale⟩,
@@ -43757,16 +43757,16 @@ theorem pi_and_phi_meet_at_the_apex :
 
 theorem the_two_coordinates_of_the_radius (z : Chi5Zero) (n : ℝ)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) :
-    -- RE: se anula en el ápice, donde π/3 y φ^(−λ) COINCIDEN
+    -- RE: it vanishes at the apex, where π/3 and φ^(−λ) COINCIDE
     (((rad₉ z.ρ (1 - z.ρ)).re = z.ρ.re - 1/2) ∧
      ((rad₉ z.ρ (1 - z.ρ)).re = 0 ↔ z.ρ.re = 1/2) ∧
      (Real.cos (Real.pi / 3) = mu_n_param 3) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2)) ∧
-    -- IM: lleva la ordenada entera, y T* la aproxima con π lineal
+    -- IM: it carries the whole ordinate, and T* approximates it with π linear
     (((rad₉ z.ρ (1 - z.ρ)).im = z.ρ.im) ∧
      ((ctr₉ z.ρ (1 - z.ρ)).im = 0) ∧
      (T_star n = c_spectral n * Real.pi * n / Real.log (μ_PCF * n + σ_PCF))) ∧
-    -- y la valuación se anula con la parte real, no con la imaginaria
+    -- and the valuation vanishes with the real part, not with the imaginary one
     (((rad₉ z.ρ (1 - z.ρ)).re = 0 ↔ valPhi (zeroCoord z.ρ) = 0)) :=
   ⟨⟨radius_re_is_re_minus_half z.ρ, orbit_radius_vanishes_iff_E z.ρ,
     cos_pi_third_eq_mu3, anchor_is_the_spectral_scale⟩,
@@ -43779,27 +43779,27 @@ theorem the_hypothesis_links_everything (z : Chi5Zero) (n : ℝ) (k : Fin 3)
     (hρ : z.ρ ≠ 0) (hpos : 0 < zeroCoord z.ρ)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) (hγ : 2 ≤ |z.ρ.im|)
     (hw : Complex.abs w_pcf = 1) :
-    -- LA HIPÓTESIS, en sus dos formas
+    -- THE HYPOTHESIS, in its two forms
     (((∃ j : ℤ, zeroCoord z.ρ = (φ : ℝ) ^ j) ↔
         ∃ j : ℤ, valPhi (zeroCoord z.ρ) = (j : ℝ))) ∧
-    -- + EL CONFINAMIENTO, que sale de la ALTURA sola
+    -- + THE CONFINEMENT, which comes from the HEIGHT alone
     ((disc_p (zeroCoord z.ρ) ≤ 1/12) ∧
      ((∃ j : ℤ, zeroCoord z.ρ = (φ : ℝ) ^ j) ↔ zeroCoord z.ρ = 1)) ∧
-    -- ⟹ APOLONIO: coord = 1 es la EQUIDISTANCIA, el círculo degenerado
+    -- ⟹ APOLLONIUS: coord = 1 is EQUIDISTANCE, the degenerate circle
     ((Complex.abs (z.ρ - 1) = Complex.abs z.ρ ↔ zeroCoord z.ρ = 1) ∧
      (Complex.abs (z.ρ - 1) = Complex.abs z.ρ ↔ z.ρ.re = 1/2)) ∧
-    -- ⟹ EL RADIO se anula, y el CENTRO ya estaba en el espectro
+    -- ⟹ THE RADIUS vanishes, and the CENTER was already in the spectrum
     (((rad₉ z.ρ (1 - z.ρ)).re = 0 ↔ z.ρ.re = 1/2) ∧
      ((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re) ∧
      ((rad₉ z.ρ (1 - z.ρ)).im = z.ρ.im)) ∧
-    -- π y φ COINCIDEN en el punto donde la parte real se anula
+    -- π and φ COINCIDE at the point where the real part vanishes
     ((Real.cos (Real.pi / 3) = mu_n_param 3) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2) ∧
      (Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ)))) ∧
-    -- y π mide la ordenada por T*, que el radio lleva entera
+    -- and π measures the ordinate through T*, which the radius carries whole
     ((T_star n = c_spectral n * Real.pi * n / Real.log (μ_PCF * n + σ_PCF)) ∧
      ((ctr₉ z.ρ (1 - z.ρ)).im = 0)) ∧
-    -- ⟹ E₁, y de ahí E₃ ⟺ E₄
+    -- ⟹ E₁, and from there E₃ ⟺ E₄
     ((is_monomial (zeroCoord z.ρ) ↔ z.ρ.re = 1/2) ∧
      ((∀ w : Chi5Zero, w.ρ.re = 1/2) ↔ ConjectureE)) := by
   have hle := disc_bound_of_high_gamma z.ρ h0 h1 hγ
@@ -43818,11 +43818,11 @@ theorem the_hypothesis_links_everything (z : Chi5Zero) (n : ℝ) (k : Fin 3)
 
 theorem what_the_gue_side_adds (ρ : ℂ) (h : ρ.re ≠ 1/2) (r : ℝ) (hr : 0 < r)
     (q T : ℝ) (hq : 0 < q) (hT : 0 < T) :
-    -- DEMOSTRADO: órbita libre ⟹ ordenada DOBLADA
+    -- PROVED: free orbit ⟹ DOUBLED ordinate
     ((klein_partner ρ ≠ ρ) ∧ ((klein_partner ρ).im = ρ.im)) ∧
-    -- DEMOSTRADO: el exceso se anula syss r = 1
+    -- PROVED: the excess vanishes iff r = 1
     (((r - 1) + (1/r - 1) = 0) ↔ r = 1) ∧
-    -- DEMOSTRADO: la envolvente se parte en dos caras
+    -- PROVED: the envelope splits into two faces
     (Real.log (q * T / (2 * Real.pi * Real.exp 1))
        = Real.log q + Real.log T - Real.log (2 * Real.pi * Real.exp 1)) :=
   ⟨⟨(free_orbit_doubles_ordinate ρ h).1, (free_orbit_doubles_ordinate ρ h).2.1⟩, excess_zero_iff r hr,
@@ -43837,28 +43837,28 @@ theorem the_eight_classes_split_four_and_four :
           kernel_two_and_four_fibres.1, by decide, by decide⟩
 
 theorem the_splitting_type_reaches_the_integers (p : ℕ) (hp : p.Prime) (k : ℕ) :
-    -- Lucas y Fibonacci ligados por la forma norma de Q(√5)
+    -- Lucas and Fibonacci linked by the norm form of Q(√5)
     ((lucas_n k : ℤ) ^ 2 - 5 * (Nat.fib k : ℤ) ^ 2 = 4 * (-1) ^ k) ∧
-    -- y φ es la unidad fundamental de ese cuerpo
+    -- and φ is the fundamental unit of that field
     ((φ : ℝ) ^ 2 = (φ : ℝ) + 1) ∧
     ((φ : ℝ) = 2 * Real.cos (Real.pi / 5)) ∧
-    -- los primos > 5 caen en las ocho clases
+    -- the primes > 5 fall into the eight classes
     (5 < p → (p : ZMod 20) ∈ ztwenty_star) :=
   ⟨lucas_fib_norm k, phi_sq, phi_eq_two_cos_pi_fifth,
    fun h => primes_land_in_ztwenty_star p hp h⟩
 
 theorem phi_organises_the_euler_product (a b : ZMod 20)
     (ha : a ∈ ztwenty_star) (hb : b ∈ ztwenty_star) (k : ℕ) :
-    -- las OCHO clases, partidas 4 + 4 por el tipo de escisión en Q(√5)
+    -- the EIGHT classes, split 4 + 4 by the type of splitting in Q(√5)
     ((chi5 a = 1 ↔ (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17)) ∧
      (ztwenty_star.card = 8) ∧
      (({3, 7, 13, 17} : Finset ℕ).card = 4)) ∧
-    -- χ₅ es MULTIPLICATIVO: el producto de Euler factoriza
+    -- χ₅ is MULTIPLICATIVE: the Euler product factorizes
     ((G (a * b) = G a + G b) ∧ (a * b ∈ ztwenty_star)) ∧
-    -- φ es la unidad fundamental del cuerpo que clasifica
+    -- φ is the fundamental unit of the field that classifies
     (((φ : ℝ) ^ 2 = (φ : ℝ) + 1) ∧
      ((lucas_n k : ℤ) ^ 2 - 5 * (Nat.fib k : ℤ) ^ 2 = 4 * (-1) ^ k)) ∧
-    -- y la ecuación funcional de la L así construida, sin hipótesis
+    -- and the functional equation of the L so constructed, without hypothesis
     (functional_equation (DirichletCharacter.LFunction chi5_D)) := by
   refine ⟨⟨euler_dichotomy_is_orbit_dichotomy.1 a ha,
            kernel_two_and_four_fibres.1, by decide⟩,
@@ -43869,14 +43869,14 @@ theorem phi_organises_the_euler_product (a b : ZMod 20)
 theorem phi_is_not_foreign_to_the_product (z : Chi5Zero) (a : ZMod 20)
     (ha : a ∈ ztwenty_star) (k : Fin 3) (hw : Complex.abs w_pcf = 1)
     (hpos : 0 < zeroCoord z.ρ) :
-    -- el producto de Euler está indexado por la escisión en Q(√5) = el cuerpo de φ
+    -- the Euler product is indexed by the splitting in Q(√5) = the field of φ
     ((chi5 a = 1 ↔ (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17)) ∧
      ((φ : ℝ) ^ 2 = (φ : ℝ) + 1)) ∧
-    -- la coordenada del cero es una RAZÓN, y valPhi su log en base φ
+    -- the coordinate of the zero is a RATIO, and valPhi its log in base φ
     ((zeroCoord z.ρ = Complex.abs (z.ρ - 1) / Complex.abs z.ρ) ∧
      ((∃ j : ℤ, zeroCoord z.ρ = (φ : ℝ) ^ j) ↔
         ∃ j : ℤ, valPhi (zeroCoord z.ρ) = (j : ℝ))) ∧
-    -- y el ancla liga el monoide con el espectro
+    -- and the anchor links the monoid with the spectrum
     ((Complex.abs (Omega_hat k) = (φ : ℝ) ^ (-(Real.log 2 / Real.log φ))) ∧
      ((φ : ℝ) ^ (-(Real.log 2 / Real.log φ)) = 1/2)) := by
   refine ⟨⟨euler_dichotomy_is_orbit_dichotomy.1 a ha, phi_sq⟩,
@@ -43910,20 +43910,20 @@ theorem one_is_the_only_self_reciprocal (r : ℝ) (hr : 0 < r) :
 theorem the_reciprocal_chain (z : Chi5Zero) (s : ℂ) (a : ZMod 20)
     (ha : a ∈ ztwenty_star) (k : ℕ) (h0 : 0 < z.ρ.re)
     (hpos : 0 < zeroCoord z.ρ) :
-    -- 1. SUMA Y PRODUCTO DE RECÍPROCOS: la L y su factorización de Euler
+    -- 1. SUM AND PRODUCT OF RECIPROCALS: the L and its Euler factorization
     ((functional_equation (DirichletCharacter.LFunction chi5_D)) ∧
      (chi5 a = 1 ↔ (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17))) ∧
-    -- 2. GRISALES: el signo de cada factor ES el tipo de escisión en Q(√5)
+    -- 2. GRISALES: the sign of each factor IS the type of splitting in Q(√5)
     (((lucas_n k : ℤ) ^ 2 - 5 * (Nat.fib k : ℤ) ^ 2 = 4 * (-1) ^ k) ∧
      (ztwenty_star.card = 8)) ∧
-    -- 3. φ: su propiedad definitoria ES una reciprocidad
+    -- 3. φ: its defining property IS a reciprocity
     (((φ : ℝ)⁻¹ = (φ : ℝ) - 1) ∧ ((φ : ℝ) ^ 2 = (φ : ℝ) + 1)) ∧
-    -- 4. LA ECUACIÓN FUNCIONAL: la misma traslación, s ↦ 1−s
+    -- 4. THE FUNCTIONAL EQUATION: the same translation, s ↦ 1−s
     ((s.re = (1 - s).re ↔ s.re = 1/2)) ∧
-    -- 5. EN LA COORDENADA: el par es RECÍPROCO
+    -- 5. IN THE COORDINATE: the pair is RECIPROCAL
     ((zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
      (valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ)))) ∧
-    -- 6. Y E ES LA AUTORRECIPROCIDAD
+    -- 6. AND E IS SELF-RECIPROCITY
     ((zeroCoord z.ρ = 1 / zeroCoord z.ρ ↔ zeroCoord z.ρ = 1) ∧
      (zeroCoord z.ρ = 1 ↔ z.ρ.re = 1/2)) :=
   ⟨⟨functionalEquation_chi5, euler_dichotomy_is_orbit_dichotomy.1 a ha⟩,
@@ -43937,12 +43937,12 @@ theorem the_reciprocal_chain (z : Chi5Zero) (s : ℂ) (a : ZMod 20)
 
 theorem E_is_self_reciprocity_at_the_apex (z : Chi5Zero)
     (h0 : 0 < z.ρ.re) (hpos : 0 < zeroCoord z.ρ) :
-    -- la reciprocidad de φ, la de la ecuación funcional y la de la coordenada
+    -- the reciprocity of φ, that of the functional equation and that of the coordinate
     (((φ : ℝ)⁻¹ = (φ : ℝ) - 1) ∧
      (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1)) ∧
-    -- E es que la coordenada sea SU PROPIO recíproco
+    -- E is that the coordinate be ITS OWN reciprocal
     ((zeroCoord z.ρ = 1 / zeroCoord z.ρ ↔ z.ρ.re = 1/2)) ∧
-    -- y eso es la valuación nula, el radio nulo y el centro ya puesto
+    -- and that is the zero valuation, the zero radius and the center already placed
     ((valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ))) ∧
      ((ctr₉ z.ρ (1 - z.ρ)).re = (Omega_hat ⟨0, by norm_num⟩).re)) := by
   refine ⟨⟨phi_inv_eq, (coords_closed_under_inversion z).1⟩, ?_,
@@ -43968,12 +43968,12 @@ theorem the_companion_fixing_the_coordinate_is_E (z : Chi5Zero)
 
 theorem the_gap_needs_no_integers (z : Chi5Zero)
     (h0 : 0 < z.ρ.re) (hpos : 0 < zeroCoord z.ρ) :
-    -- el compañero ES un cero, probado
+    -- the companion IS a zero, proved
     ((DirichletCharacter.LFunction chi5_D (1 - z.ρ) = 0) ∧
      (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1)) ∧
-    -- y E es que la involución FIJE la coordenada — sin ℤ, sin cota
+    -- and E is that the involution FIX the coordinate — without ℤ, without bound
     ((zeroCoord z.ρ = zeroCoord (1 - z.ρ) ↔ z.ρ.re = 1/2)) ∧
-    -- en la valuación: v = v' ⟺ v = −v ⟺ v = 0
+    -- in the valuation: v = v' ⟺ v = −v ⟺ v = 0
     ((valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ)))) :=
   ⟨⟨z.companion.is_zero, (coords_closed_under_inversion z).1⟩,
    the_companion_fixing_the_coordinate_is_E z h0 hpos,
@@ -43982,7 +43982,7 @@ theorem the_gap_needs_no_integers (z : Chi5Zero)
 theorem two_shapes_for_the_same_gap (z : Chi5Zero)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) (hγ : 2 ≤ |z.ρ.im|)
     (hpos : 0 < zeroCoord z.ρ) :
-    -- FORMA ARITMÉTICA: pide ℤ y pide la cota
+    -- ARITHMETIC FORM: it asks for ℤ and asks for the bound
     (((∃ j : ℤ, zeroCoord z.ρ = (φ : ℝ) ^ j) ↔
         ∃ j : ℤ, valPhi (zeroCoord z.ρ) = (j : ℝ)) ∧
      (disc_p (zeroCoord z.ρ) ≤ 1/12) ∧
@@ -43990,7 +43990,7 @@ theorem two_shapes_for_the_same_gap (z : Chi5Zero)
     -- FORMA DE RECIPROCIDAD: no pide ℤ ni cota
     ((zeroCoord z.ρ = zeroCoord (1 - z.ρ) ↔ z.ρ.re = 1/2) ∧
      (DirichletCharacter.LFunction chi5_D (1 - z.ρ) = 0)) ∧
-    -- y las dos llegan al mismo punto
+    -- and the two reach the same point
     ((zeroCoord z.ρ = 1 ↔ z.ρ.re = 1/2)) := by
   have hle := disc_bound_of_high_gamma z.ρ h0 h1 hγ
   exact ⟨⟨monomial_iff_val_phi_int (zeroCoord z.ρ) hpos, hle,
@@ -44014,13 +44014,13 @@ theorem the_mate_inverts_the_coordinate (z : Chi5Zero) :
   exact conjugation_preserves_the_coordinate (1 - z.ρ)
 
 theorem the_klein_action_on_the_coordinate (z : Chi5Zero) :
-    -- σ (conjugación) PRESERVA
+    -- σ (conjugation) PRESERVES
     (zeroCoord ((starRingEnd ℂ) z.ρ) = zeroCoord z.ρ) ∧
     -- τ (1−ρ) INVIERTE
     (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
-    -- στ (1−ρ̄) también INVIERTE, porque σ preserva
+    -- στ (1−ρ̄) also INVERTS, because σ preserves
     (zeroCoord (1 - (starRingEnd ℂ) z.ρ) = zeroCoord (1 - z.ρ)) ∧
-    -- en la valuación: σ par, τ impar
+    -- in the valuation: σ even, τ odd
     (valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ))) :=
   ⟨conjugation_preserves_the_coordinate z.ρ,
    (the_mate_inverts_the_coordinate z).1,
@@ -44029,13 +44029,13 @@ theorem the_klein_action_on_the_coordinate (z : Chi5Zero) :
 
 theorem the_trivial_subgroup_has_index_two (z : Chi5Zero)
     (h0 : 0 < z.ρ.re) (hpos : 0 < zeroCoord z.ρ) :
-    -- ⟨σ⟩ actúa TRIVIALMENTE, siempre
+    -- ⟨σ⟩ acts TRIVIALLY, always
     (zeroCoord ((starRingEnd ℂ) z.ρ) = zeroCoord z.ρ) ∧
-    -- τ actúa por INVERSIÓN, siempre
+    -- τ acts by INVERSION, always
     (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
-    -- y E ⟺ τ TAMBIÉN actúa trivialmente
+    -- and E ⟺ τ ALSO acts trivially
     ((zeroCoord z.ρ = zeroCoord (1 - z.ρ)) ↔ z.ρ.re = 1/2) ∧
-    -- ⟺ toda la órbita colapsa
+    -- ⟺ the whole orbit collapses
     ((1 - (starRingEnd ℂ) z.ρ = z.ρ) ↔ z.ρ.re = 1/2) := by
   refine ⟨conjugation_preserves_the_coordinate z.ρ,
           (coords_closed_under_inversion z).1,
@@ -44053,10 +44053,10 @@ theorem the_trivial_subgroup_has_index_two (z : Chi5Zero)
 
 theorem E_is_the_vanishing_of_the_odd_part (z : Chi5Zero)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) (hpos : 0 < zeroCoord z.ρ) :
-    -- v es PAR bajo σ e IMPAR bajo τ
+    -- v is EVEN under σ and ODD under τ
     ((zeroCoord ((starRingEnd ℂ) z.ρ) = zeroCoord z.ρ) ∧
      (valPhi (zeroCoord z.ρ) = - valPhi (zeroCoord (1 - z.ρ)))) ∧
-    -- E ⟺ la parte impar se anula
+    -- E ⟺ the odd part vanishes
     ((valPhi (zeroCoord z.ρ) = 0 ↔ z.ρ.re = 1/2) ∧
      (zeroCoord z.ρ = zeroCoord (1 - z.ρ) ↔ z.ρ.re = 1/2)) :=
   ⟨⟨conjugation_preserves_the_coordinate z.ρ,
@@ -44074,11 +44074,11 @@ theorem tau_equals_sigma_iff_E (ρ : ℂ) :
    fun hE => ((stau_fixes_iff_critical ρ).mpr hE).symm⟩
 
 theorem the_obstruction_is_only_in_the_real_part (ρ : ℂ) :
-    -- la parte IMAGINARIA de τρ y σρ coincide SIEMPRE
+    -- the IMAGINARY part of τρ and σρ coincides ALWAYS
     ((1 - ρ).im = ((starRingEnd ℂ) ρ).im) ∧
-    -- la parte REAL es 1−β contra β
+    -- the REAL part is 1−β against β
     (((1 : ℂ) - ρ).re = 1 - ρ.re ∧ ((starRingEnd ℂ) ρ).re = ρ.re) ∧
-    -- ⟹ la única obstrucción es 1−β = β
+    -- ⟹ the only obstruction is 1−β = β
     (((1 : ℂ) - ρ = (starRingEnd ℂ) ρ) ↔ ρ.re = 1/2) := by
   refine ⟨tau_and_sigma_agree_on_the_ordinate ρ,
           ⟨by simp [Complex.sub_re, Complex.one_re],
@@ -44093,16 +44093,16 @@ theorem both_involutions_send_zeros_to_zeros (z : Chi5Zero) :
 
 theorem the_gap_is_that_two_involutions_coincide (z : Chi5Zero)
     (h0 : 0 < z.ρ.re) (hpos : 0 < zeroCoord z.ρ) :
-    -- σ preserva la coordenada, τ la invierte: índice DOS
+    -- σ preserves the coordinate, τ inverts it: index TWO
     ((zeroCoord ((starRingEnd ℂ) z.ρ) = zeroCoord z.ρ) ∧
      (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1)) ∧
-    -- τ y σ ya coinciden en la ORDENADA, siempre
+    -- τ and σ already coincide in the ORDINATE, always
     ((1 - z.ρ).im = ((starRingEnd ℂ) z.ρ).im) ∧
     -- y coinciden ENTERAS syss E
     (((1 : ℂ) - z.ρ = (starRingEnd ℂ) z.ρ) ↔ z.ρ.re = 1/2) ∧
-    -- que es lo mismo que la coordenada fija por τ
+    -- which is the same as the coordinate fixed by τ
     ((zeroCoord z.ρ = zeroCoord (1 - z.ρ)) ↔ z.ρ.re = 1/2) ∧
-    -- y τ manda ceros a ceros: la acción EXISTE
+    -- and τ sends zeros to zeros: the action EXISTS
     (DirichletCharacter.LFunction chi5_D (1 - z.ρ) = 0) :=
   ⟨⟨conjugation_preserves_the_coordinate z.ρ,
     (coords_closed_under_inversion z).1⟩,
@@ -44124,11 +44124,11 @@ theorem the_trace_of_a_phi_power_is_a_lucas (k : ℕ) :
   refine ⟨lucas_fib_norm k, (trace_integral_iff_even k).1, by decide⟩
 
 theorem the_companion_plays_the_conjugate (z : Chi5Zero) (hpos : 0 < zeroCoord z.ρ) :
-    -- el par tiene NORMA UNO
+    -- the pair has NORM ONE
     (zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
-    -- el compañero ES el inverso — coordinate_is_equivariant, YA ESTABA
+    -- the companion IS the inverse — coordinate_is_equivariant, IT WAS ALREADY THERE
     (zeroCoord (1 - z.ρ) = (zeroCoord z.ρ)⁻¹) ∧
-    -- y la suma es la TRAZA
+    -- and the sum is the TRACE
     (zeroCoord z.ρ + zeroCoord (1 - z.ρ) = e1P (zeroCoord z.ρ)) := by
   have heq := coordinate_is_equivariant z.ρ
   have h0 := z.in_strip_pos
@@ -44147,16 +44147,16 @@ theorem the_companion_plays_the_conjugate (z : Chi5Zero) (hpos : 0 < zeroCoord z
 theorem what_the_arithmetic_form_needs (z : Chi5Zero) (k : ℕ)
     (h0 : 0 < z.ρ.re) (h1 : z.ρ.re < 1) (hγ : 2 ≤ |z.ρ.im|)
     (hpos : 0 < zeroCoord z.ρ) :
-    -- YA TENEMOS: norma uno, el compañero es el inverso, la suma es la traza
+    -- WE ALREADY HAVE: norm one, the companion is the inverse, the sum is the trace
     ((zeroCoord z.ρ * zeroCoord (1 - z.ρ) = 1) ∧
      (zeroCoord z.ρ + zeroCoord (1 - z.ρ) = e1P (zeroCoord z.ρ))) ∧
-    -- YA TENEMOS: la traza de φ^k par ES un Lucas, ENTERO
+    -- WE ALREADY HAVE: the trace of even φ^k IS a Lucas number, INTEGER
     ((k % 2 = 0 → e1P ((φ : ℝ) ^ (k : ℤ)) = (lucas_n k : ℝ)) ∧
      (lucas_n 0 = 2)) ∧
-    -- YA TENEMOS: la traza está apretada en [2, √(4+1/12)]
+    -- WE ALREADY HAVE: the trace is squeezed in [2, √(4+1/12)]
     ((2 ≤ zeroCoord z.ρ + 1/(zeroCoord z.ρ)) ∧
      ((zeroCoord z.ρ + 1/(zeroCoord z.ρ)) ^ 2 ≤ 4 + 1/12)) ∧
-    -- Y SI la traza fuese entera, sale E
+    -- AND IF the trace were an integer, E follows
     ((∃ n : ℕ, zeroCoord z.ρ + 1/(zeroCoord z.ρ) = (n : ℝ)) ↔ z.ρ.re = 1/2) :=
   ⟨⟨(coords_closed_under_inversion z).1,
     (the_companion_plays_the_conjugate z hpos).2.2⟩,
@@ -44196,14 +44196,14 @@ theorem what_route_C_still_needs
         = DirichletCharacter.LFunction chi5_D s)
     (hid : ∀ f g : ℂ → ℂ, Differentiable ℂ f → Differentiable ℂ g →
              (∀ s : ℂ, 1 < s.re → f s = g s) → ∀ s : ℂ, f s = g s) :
-    -- lo QUE YA ESTÁ: χ₅ es REAL, término a término
+    -- what IS ALREADY THERE: χ₅ is REAL, term by term
     ((∀ a : ZMod 5, (starRingEnd ℂ) (chi5_D a) = chi5_D a) ∧
      (∀ a : ZMod 5, ∀ z : ℂ,
         (starRingEnd ℂ) (chi5_D a * (starRingEnd ℂ) z) = chi5_D a * z)) ∧
-    -- y con las cuatro piezas de Mathlib, hconj SALE
+    -- and with the four Mathlib pieces, hconj FOLLOWS
     ((∀ s : ℂ, DirichletCharacter.LFunction chi5_D ((starRingEnd ℂ) s)
         = (starRingEnd ℂ) (DirichletCharacter.LFunction chi5_D s))) ∧
-    -- y de ahí las DOS hipótesis que se descargan
+    -- and from there the TWO hypotheses that are discharged
     ((closed_under_mate (strip_zeros (DirichletCharacter.LFunction chi5_D))) ∧
      (real_coefficients (DirichletCharacter.LFunction chi5_D))) := by
   have hc := identity_theorem_transfers _ hL hR hagree hid
@@ -44228,22 +44228,22 @@ end MembershipSpanLayer
 section ConjugationDischargedLayer
 
 /-
-  D16_hconj.lean  ·  descarga de `hconj`:  L(s̄, χ₅) = conj L(s, χ₅)
+  D16_hconj.lean  ·  discharge of `hconj`:  L(s̄, χ₅) = conj L(s, χ₅)
   ────────────────────────────────────────────────────────────────────────
-  `what_route_C_still_needs` (PCF_unificado L11108) deriva `hconj` de cuatro
-  piezas.  Aquí se prueban las cuatro desde Mathlib, y `hconj` queda teorema.
+  `what_route_C_still_needs` (PCF_unificado L11108) derives `hconj` from four
+  pieces.  Here the four are proved from Mathlib, and `hconj` becomes a theorem.
 
-    hL      L(·, χ₅) es entera          `DirichletCharacter.differentiable_LFunction`
+    hL      L(·, χ₅) is entire          `DirichletCharacter.differentiable_LFunction`
                                         + `chi5_ne_one` (F1_PCF_session_modules L2620)
-    hR      su reflejo s ↦ conj L(s̄) es entero   `DifferentiableAt.conj_conj`
-    hagree  coinciden en Re s > 1       serie de Dirichlet con coeficientes reales
-    hid     teorema de identidad        `AnalyticOnNhd.eq_of_eventuallyEq`
+    hR      its reflection s ↦ conj L(s̄) is entire   `DifferentiableAt.conj_conj`
+    hagree  they agree on Re s > 1      Dirichlet series with real coefficients
+    hid     identity theorem        `AnalyticOnNhd.eq_of_eventuallyEq`
 
-  Consecuencias descargadas: `closed_under_mate` y `real_coefficients` para χ₅,
-  y §71 (`E ⟺ ningún par comparte ordenada`) queda sin hipótesis.
+  Consequences discharged: `closed_under_mate` and `real_coefficients` for χ₅,
+  and §71 (`E ⟺ no pair shares an ordinate`) is left without hypothesis.
 
-  ⚠ ESCRITO SIN COMPILAR.  Depende de PCF_unificado (y por tanto de CW6).
-  Nombres de Mathlib con riesgo: `DifferentiableAt.conj_conj`, `tsum_star`,
+  ⚠ WRITTEN WITHOUT COMPILING.  Depends on PCF_unificado (and hence on CW6).
+  Mathlib names at risk: `DifferentiableAt.conj_conj`, `tsum_star`,
   `Complex.cpow_conj`, `Complex.natCast_arg`, `AnalyticOnNhd.eq_of_eventuallyEq`,
   `LSeries.term_of_ne_zero`.
 -/
@@ -44260,7 +44260,7 @@ namespace F1PCFUnified
 theorem d16_h_l : Differentiable ℂ (DirichletCharacter.LFunction chi5_D) :=
   DirichletCharacter.differentiable_LFunction chi5_ne_one
 
-/-- **[P·hR]** El reflejo de Schwarz de una función entera es entero. -/
+/-- **[P·hR]** The Schwarz reflection of an entire function is entire. -/
 theorem d16_h_r : Differentiable ℂ (conj_reflect (DirichletCharacter.LFunction chi5_D)) := by
   have hc : conj_reflect (DirichletCharacter.LFunction chi5_D)
       = (starRingEnd ℂ) ∘ DirichletCharacter.LFunction chi5_D ∘ (starRingEnd ℂ) := rfl
@@ -44269,8 +44269,8 @@ theorem d16_h_r : Differentiable ℂ (conj_reflect (DirichletCharacter.LFunction
   have h := (d16_h_l ((starRingEnd ℂ) s)).conj_conj
   rwa [Complex.conj_conj] at h
 
-/-- **[P·hid]** Teorema de identidad: dos funciones enteras que coinciden en
-    Re s > 1 coinciden en todo ℂ. -/
+/-- **[P·hid]** Identity theorem: two entire functions that agree on
+    Re s > 1 agree on all of ℂ. -/
 theorem D16_hid : ∀ f g : ℂ → ℂ, Differentiable ℂ f → Differentiable ℂ g →
     (∀ s : ℂ, 1 < s.re → f s = g s) → ∀ s : ℂ, f s = g s := by
   intro f g hf hg hfg
@@ -44284,7 +44284,7 @@ theorem D16_hid : ∀ f g : ℂ → ℂ, Differentiable ℂ f → Differentiable
   --                 (Set.mem_univ _) hev) (Set.mem_univ s)`
   exact fun s => congrFun heq s
 
-/-- Término a término: con χ₅ real, conj(χ₅(n)/n^{s̄}) = χ₅(n)/n^s. -/
+/-- Term by term: with χ₅ real, conj(χ₅(n)/n^{s̄}) = χ₅(n)/n^s. -/
 theorem D16_term_conj (s : ℂ) (n : ℕ) :
     (starRingEnd ℂ) (LSeries.term (fun n => chi5_D n) ((starRingEnd ℂ) s) n)
       = LSeries.term (fun n => chi5_D n) s n := by
@@ -44298,7 +44298,7 @@ theorem D16_term_conj (s : ℂ) (n : ℕ) :
       rw [Complex.natCast_arg]; exact Real.pi_ne_zero.symm
     rw [Complex.cpow_conj _ _ harg, Complex.conj_conj, Complex.conj_natCast]
 
-/-- **[P·hagree]** El reflejo coincide con L en Re s > 1. -/
+/-- **[P·hagree]** The reflection coincides with L on Re s > 1. -/
 theorem D16_hagree : ∀ s : ℂ, 1 < s.re →
     conj_reflect (DirichletCharacter.LFunction chi5_D) s
       = DirichletCharacter.LFunction chi5_D s := by
@@ -44313,39 +44313,39 @@ theorem D16_hagree : ∀ s : ℂ, 1 < s.re →
   rw [← starRingEnd_apply]
   exact D16_term_conj s n
 
-/-- **[P] ★ `hconj` DESCARGADA.**  L(s̄, χ₅) = conj L(s, χ₅) para todo s. -/
+/-- **[P] ★ `hconj` DISCHARGED.**  L(s̄, χ₅) = conj L(s, χ₅) for every s. -/
 theorem hconj_discharged :
     ∀ s : ℂ, DirichletCharacter.LFunction chi5_D ((starRingEnd ℂ) s)
       = (starRingEnd ℂ) (DirichletCharacter.LFunction chi5_D s) :=
   identity_theorem_transfers _ d16_h_l d16_h_r D16_hagree D16_hid
 
-/-- **[P]** `closed_under_mate` para χ₅, sin hipótesis. -/
+/-- **[P]** `closed_under_mate` for χ₅, without hypothesis. -/
 theorem closedUnderMate_chi5 :
     closed_under_mate (strip_zeros (DirichletCharacter.LFunction chi5_D)) :=
   closedUnderMate_needs_only_conj_now hconj_discharged
 
-/-- **[P]** `real_coefficients` para χ₅, sin hipótesis. -/
+/-- **[P]** `real_coefficients` for χ₅, without hypothesis. -/
 theorem realCoefficients_chi5 :
     real_coefficients (DirichletCharacter.LFunction chi5_D) :=
   real_coefficients_of_conj_comm _ hconj_discharged
 
-/-- **[P] ★ §71, AHORA INCONDICIONAL.**  `E_iff_no_shared_ordinate`
-    (PCF_sesion_completa §71.4) tenía una sola hipótesis analítica,
-    `closed_under_mate`.  Con `closedUnderMate_chi5` queda sin hipótesis:
-    todos los ceros en la franja están en la línea ⟺ ningún par distinto
-    comparte ordenada. -/
+/-- **[P] ★ §71, NOW UNCONDITIONAL.**  `E_iff_no_shared_ordinate`
+    (PCF_sesion_completa §71.4) had a single analytic hypothesis,
+    `closed_under_mate`.  With `closedUnderMate_chi5` it is left without hypothesis:
+    all the zeros in the strip are on the line ⟺ no distinct pair
+    shares an ordinate. -/
 theorem E_iff_no_shared_ordinate_chi5 :
     on_the_line (strip_zeros (DirichletCharacter.LFunction chi5_D)) ↔
       ¬ shares_ordinate (strip_zeros (DirichletCharacter.LFunction chi5_D)) :=
   E_iff_no_shared_ordinate _ closedUnderMate_chi5
 
-/-- **[P]** La reducción por repulsión, con `hconj` descargada.
-    ⚠ Estatus de `MinSpacing` según el propio corpus: es la cota MEDIDA
-    `[N]` (m = 0.2307 sobre 237 espaciados, §71.5); en ventanas finitas es
-    teorema (`min_spacing_is_a_theorem_on_windows`); en forma global el corpus
-    la refuta si los espaciados tienden a 0 (`no_uniform_m_of_vanishing_spacing`).
-    El contenido que sí sirve es `¬ shares_ordinate`, y ése es E
-    (`E_iff_no_shared_ordinate_chi5`, arriba). -/
+/-- **[P]** The reduction by repulsion, with `hconj` discharged.
+    ⚠ Status of `MinSpacing` according to the corpus itself: it is the MEASURED
+    bound `[N]` (m = 0.2307 over 237 spacings, §71.5); on finite windows it is
+    a theorem (`min_spacing_is_a_theorem_on_windows`); in global form the corpus
+    refutes it if the spacings tend to 0 (`no_uniform_m_of_vanishing_spacing`).
+    The content that does serve is `¬ shares_ordinate`, and that is E
+    (`E_iff_no_shared_ordinate_chi5`, above). -/
 theorem route_repulsion_needs_only_min_spacing
     (ρ : ℂ) (hρ : ρ ∈ strip_zeros (DirichletCharacter.LFunction chi5_D))
     (m : ℝ) (hm : MinSpacing (strip_zeros (DirichletCharacter.LFunction chi5_D)) m) :
@@ -44371,27 +44371,27 @@ section PCFGranularityLayer
   PCF_granularity_UNIFIED.lean
   ============================
 
-  EL DESARROLLO ENTERO EN UN SOLO ARCHIVO, CONTRA MATHLIB.
+  THE WHOLE DEVELOPMENT IN A SINGLE FILE, AGAINST MATHLIB.
 
-  Dos partes en un archivo:
+  Two parts in one file:
 
-    * Parte I  - bloques 1-16: el nucleo aritmetico y combinatorio del
-      paper.  Su contenido no usa biblioteca alguna: solo `Nat`, `Int`
-      y matrices enteras definidas en el propio archivo.
-    * Parte II - el puente real: los nueve nombres con daga, sentidos
-      sobre el cuerpo real (exponentes reales, logaritmos, irracionalidad
-      de phi), cuyo contenido requiere Mathlib.
+    * Part I  - blocks 1-16: the arithmetic and combinatorial core of the
+      paper.  Its content uses no library at all: only `Nat`, `Int`
+      and integer matrices defined in the file itself.
+    * Part II - the real bridge: the nine daggered names, understood
+      over the real field (real exponents, logarithms, irrationality
+      of phi), whose content requires Mathlib.
 
-  Compilado contra Mathlib v4.33.1 (toolchain leanprover/lean4:v4.33.1):
+  Compiled against Mathlib v4.33.1 (toolchain leanprover/lean4:v4.33.1):
 
         lake build PCF_granularity_UNIFIED
 
-  Reportes de axiomas al final del archivo.  Los nombres de los bloques
-  1-16 dependen a lo mas de `propext` y `Quot.sound`; diez de ellos
-  heredan ademas el `Classical.choice` de Mathlib a traves del
-  simplificador.  Veintitres declaraciones no dependen de axioma alguno.
-  Los nueve nombres con daga heredan `Classical.choice`
-  de la construccion de `Real` en Mathlib: `propext`,
+  Axiom reports at the end of the file.  The names of blocks
+  1-16 depend at most on `propext` and `Quot.sound`; ten of them
+  additionally inherit the `Classical.choice` of Mathlib through the
+  simplifier.  Twenty-three declarations depend on no axiom at all.
+  The nine daggered names inherit `Classical.choice`
+  from the construction of `Real` in Mathlib: `propext`,
   `Classical.choice`, `Quot.sound`.
 
   ==========================================================================
@@ -44401,7 +44401,7 @@ section PCFGranularityLayer
 
 
 /- =====================================================================
-   PARTE I - BLOQUES 1-16 (nucleo sin biblioteca en su contenido)
+   PART I - BLOCKS 1-16 (core with no library in its content)
    ===================================================================== -/
 
 namespace PCFGranularity
@@ -44410,8 +44410,8 @@ set_option linter.unusedVariables false
 
 
 /- =====================================================================
-   BLOQUE 1 de 16 - PCF_granularity_kernel
-   el objeto, la fibra, la ceguera
+   BLOCK 1 of 16 - PCF_granularity_kernel
+   the object, the fibre, the blindness
    ===================================================================== -/
 
 
@@ -45654,8 +45654,8 @@ theorem chaotic_to_fourier_periodic_in_arithmetic :
 
 
 /- =====================================================================
-   BLOQUE 3 de 16 - PCF_phi_exponent
-   el exponente y sus dos coordenadas
+   BLOCK 3 of 16 - PCF_phi_exponent
+   the exponent and its two coordinates
    ===================================================================== -/
 
 
@@ -45670,21 +45670,21 @@ def vadd (x y : V) : V := (xor x.1 y.1, xor x.2 y.2)
 theorem vadd_zero_left (x : V) : vadd vzero x = x := by
   cases x with | mk a b => cases a <;> cases b <;> decide
 
-/-- **Exponente 2.**  Todo elemento de `(ℤ/2)²` es su propio inverso. -/
+/-- **Exponent 2.**  Every element of `(ℤ/2)²` is its own inverse. -/
 theorem vadd_self (x : V) : vadd x x = vzero := by
   cases x with | mk a b => cases a <;> cases b <;> decide
 
-/-- **[P] NINGÚN MORFISMO NO TRIVIAL DESDE `ℤ/3`.**
+/-- **[P] NO NON-TRIVIAL MORPHISM FROM `ℤ/3`.**
 
-    `f : ℕ → (ℤ/2)²` aditiva y de periodo 3 —es decir, un homomorfismo
-    `ℤ/3 → (ℤ/2)²`— manda el generador a cero.
+    `f : ℕ → (ℤ/2)²` additive and of period 3 —that is, a homomorphism
+    `ℤ/3 → (ℤ/2)²`— sends the generator to zero.
 
-    Prueba: `3·f(1) = f(3) = f(0) = 0` por periodicidad, y `2·f(1) = 0` por
-    exponente 2; restando, `f(1) = 0`.  Aquí «restar» es aplicar
-    `vadd_self` y `vadd_zero_left`.
+    Proof: `3·f(1) = f(3) = f(0) = 0` by periodicity, and `2·f(1) = 0` by
+    exponent 2; subtracting, `f(1) = 0`.  Here «subtracting» means applying
+    `vadd_self` and `vadd_zero_left`.
 
-    **Consecuencia: no hay morfismo que lleve el factor `ℤ/3` de la fibra a
-    ningún sitio dentro de `(ℤ/2)²`.**  mcd(3,2)=1 y eso es todo. -/
+    **Consequence: there is no morphism carrying the factor `ℤ/3` of the fibre to
+    any place inside `(ℤ/2)²`.**  gcd(3,2)=1 and that is all. -/
 theorem no_hom_from_Z3 (f : Nat → V)
     (hadd : ∀ m n : Nat, f (m + n) = vadd (f m) (f n))
     (hper : ∀ n : Nat, f (n + 3) = f n) :
@@ -45704,34 +45704,34 @@ theorem no_hom_from_Z3 (f : Nat → V)
   rw [h3', h0] at h3
   exact h3.symm
 
-/-- **[P] Y EN LA DIRECCIÓN CONTRARIA TAMPOCO.**  Un morfismo
-    `(ℤ/2)² → ℤ/3` es trivial por el mismo argumento con los papeles
-    cambiados; aquí basta el caso que se usa: la fibra tiene un elemento de
-    orden 3 y `(ℤ/2)²` no tiene ninguno. -/
+/-- **[P] AND IN THE OPPOSITE DIRECTION NEITHER.**  A morphism
+    `(ℤ/2)² → ℤ/3` is trivial by the same argument with the roles
+    exchanged; here the case that is used suffices: the fibre has an element of
+    order 3 and `(ℤ/2)²` has none. -/
 theorem no_element_of_order_three (x : V) :
     vadd (vadd x x) x = x := by
   cases x with | mk a b => cases a <;> cases b <;> decide
 
 /-! ## 2.  What the powers of φ DO give: the fibre, exactly -/
 
-/-- La firma del exponente: `φⁿ` leído en sus dos cocientes finitos.
-    `Mat2.npow M n` **es** la multiplicación por `φⁿ` en `ℤ[φ]`. -/
+/-- The signature of the exponent: `φⁿ` read in its two finite quotients.
+    `Mat2.npow M n` **is** multiplication by `φⁿ` in `ℤ[φ]`. -/
 def phiSig (n : Nat) : Mat2 × Int :=
   ((Mat2.npow M n).rmod 2, Mat2.det (Mat2.npow M n))
 
-/-- **[P] PERIODO 6.**  La firma se repite con periodo 6 —comprobado sobre
-    dos vueltas completas— y `cover_degree_six` (kernel) da que 6 es
-    mínimo.  La razón estructural está también en el kernel:
-    `M_six_sub_one` dice `M⁶ − I = 4·M³`, luego `M⁶ ≡ I (mod 4)` y a
-    fortiori mod 2; y `det M⁶ = (det M)⁶ = 1`. -/
+/-- **[P] PERIOD 6.**  The signature repeats with period 6 —checked over
+    two complete turns— and `cover_degree_six` (kernel) gives that 6 is
+    minimal.  The structural reason is also in the kernel:
+    `M_six_sub_one` says `M⁶ − I = 4·M³`, hence `M⁶ ≡ I (mod 4)` and a
+    fortiori mod 2; and `det M⁶ = (det M)⁶ = 1`. -/
 theorem phiSig_period_six :
     phiSig 6 = phiSig 0 ∧ phiSig 7 = phiSig 1 ∧ phiSig 8 = phiSig 2 ∧
     phiSig 9 = phiSig 3 ∧ phiSig 10 = phiSig 4 ∧ phiSig 11 = phiSig 5 ∧
     phiSig 12 = phiSig 6 ∧ phiSig 13 = phiSig 7 := by
   decide
 
-/-- **[P] Y NO ANTES.**  Las seis firmas de una vuelta son distintas dos a
-    dos: el exponente mod 6 es una coordenada exacta, sin degeneración. -/
+/-- **[P] AND NOT BEFORE.**  The six signatures of one turn are pairwise
+    distinct: the exponent mod 6 is an exact coordinate, without degeneration. -/
 theorem phiSig_six_are_distinct :
     phiSig 0 ≠ phiSig 1 ∧ phiSig 0 ≠ phiSig 2 ∧ phiSig 0 ≠ phiSig 3 ∧
     phiSig 0 ≠ phiSig 4 ∧ phiSig 0 ≠ phiSig 5 ∧
@@ -45741,9 +45741,9 @@ theorem phiSig_six_are_distinct :
     phiSig 4 ≠ phiSig 5 := by
   decide
 
-/-- **[P] EL ORDEN 3 ESTÁ EN EL FACTOR DE COLOR.**  `M³ ≡ I (mod 2)` y
-    `M¹, M²` no: el primo inerte 2 aporta exactamente un `ℤ/3`.
-    Éste es el factor que ningún morfismo lleva a `(ℤ/2)²`
+/-- **[P] ORDER 3 IS IN THE COLOUR FACTOR.**  `M³ ≡ I (mod 2)` and
+    `M¹, M²` are not: the inert prime 2 contributes exactly one `ℤ/3`.
+    This is the factor that no morphism carries to `(ℤ/2)²`
     (`no_hom_from_Z3`). -/
 theorem colour_factor_has_order_three :
     (Mat2.npow M 3).rmod 2 = Mat2.one ∧
@@ -45751,7 +45751,7 @@ theorem colour_factor_has_order_three :
     (Mat2.npow M 2).rmod 2 ≠ Mat2.one := by
   decide
 
-/-- **[P] Y EL ORDEN 2 EN EL FACTOR DE ORIENTACIÓN.**  `det M = −1`,
+/-- **[P] AND ORDER 2 IN THE ORIENTATION FACTOR.**  `det M = −1`,
     `det M² = 1`. -/
 theorem orientation_factor_has_order_two :
     Mat2.det M = -1 ∧ Mat2.det (Mat2.npow M 2) = 1 := by
@@ -45759,28 +45759,28 @@ theorem orientation_factor_has_order_two :
 
 /-! ## 3.  The conjunction -/
 
-/-- **[P⊕] EL MORFISMO, Y SU LÍMITE.**
+/-- **[P⊕] THE MORPHISM, AND ITS LIMIT.**
 
-    (a) Las potencias de `φ` dan la fibra: el exponente `n`, leído en los
-        dos cocientes finitos de `ℤ[φ]`, tiene periodo exactamente 6 y las
-        seis firmas son distintas.  **Ése es el morfismo, y está en las
-        potencias de φ.**
+    (a) The powers of `φ` give the fibre: the exponent `n`, read in the
+        two finite quotients of `ℤ[φ]`, has period exactly 6 and the
+        six signatures are distinct.  **That is the morphism, and it is in the
+        powers of φ.**
 
-    (b) El factor `ℤ/3` no llega a ningún `(ℤ/2)²`: todo homomorfismo
-        desde `ℤ/3` a un grupo de exponente 2 es trivial.
+    (b) The factor `ℤ/3` reaches no `(ℤ/2)²`: every homomorphism
+        from `ℤ/3` to a group of exponent 2 is trivial.
 
-    De modo que la advertencia sobre los dos grupos no era una laguna a
-    llenar: es una obstrucción.  Lo que las potencias de `φ` conectan es el
-    exponente con la fibra, y eso ya está. -/
+    So the warning about the two groups was not a gap to be
+    filled: it is an obstruction.  What the powers of `φ` connect is the
+    exponent with the fibre, and that is already there. -/
 theorem phi_powers_give_the_fibre_and_nothing_else
     (f : Nat → V)
     (hadd : ∀ m n : Nat, f (m + n) = vadd (f m) (f n))
     (hper : ∀ n : Nat, f (n + 3) = f n) :
-    -- (a) el morfismo que sí existe
+    -- (a) the morphism that does exist
     (phiSig 6 = phiSig 0) ∧
     (phiSig 0 ≠ phiSig 1 ∧ phiSig 0 ≠ phiSig 2 ∧ phiSig 0 ≠ phiSig 3) ∧
     ((Mat2.npow M 3).rmod 2 = Mat2.one ∧ Mat2.det M = -1) ∧
-    -- (b) el que no puede existir
+    -- (b) the one that cannot exist
     (f 1 = vzero) :=
   ⟨phiSig_period_six.1,
    ⟨phiSig_six_are_distinct.1, phiSig_six_are_distinct.2.1,
@@ -45791,31 +45791,31 @@ theorem phi_powers_give_the_fibre_and_nothing_else
 
 
 /- =====================================================================
-   BLOQUE 4 de 16 - PCF_eisenstein_units
-   el grupo de cubierta es Z[w]^x
+   BLOCK 4 of 16 - PCF_eisenstein_units
+   the covering group is Z[w]^x
    ===================================================================== -/
 
 
-/-! ## 1.  μ₆ concreto, y el grupo de cubierta -/
+/-! ## 1.  Concrete μ₆, and the covering group -/
 
-/-- `μ₆` como `ℤ/6`: el exponente `k` de `ζ₆ᵏ` con `ζ₆ = e^{iπ/3} = −ω²`. -/
+/-- `μ₆` as `ℤ/6`: the exponent `k` of `ζ₆ᵏ` with `ζ₆ = e^{iπ/3} = −ω²`. -/
 abbrev Mu6 := Nat
 
 def mu6add (a b : Mu6) : Mu6 := (a + b) % 6
 def mu6zero : Mu6 := 0
 def mu6gen  : Mu6 := 1
 
-/-- El grupo de cubierta del paper: color × orientación. -/
+/-- The covering group of the paper: colour × orientation. -/
 abbrev Deck := Colour × Orient
 
 def colour_idx : Colour → Nat | .c0 => 0 | .c1 => 1 | .c2 => 2
 def orient_idx : Orient → Nat | .pos => 0 | .neg => 1
 
-/-- **EL MORFISMO.**  Teorema chino del resto sobre `6 = 3·2`: el único
-    `k < 6` con `k ≡ color (mod 3)` y `k ≡ orientación (mod 2)`.
+/-- **THE MORPHISM.**  Chinese remainder theorem over `6 = 3·2`: the unique
+    `k < 6` with `k ≡ colour (mod 3)` and `k ≡ orientation (mod 2)`.
 
-    En términos de raíces de la unidad: `μ₃ × μ₂ → μ₆`,
-    `(ω^c, (−1)^o) ↦ ζ₆^k`.  Es la multiplicación de `ℂˣ`. -/
+    In terms of roots of unity: `μ₃ × μ₂ → μ₆`,
+    `(ω^c, (−1)^o) ↦ ζ₆^k`.  It is the multiplication of `ℂˣ`. -/
 def toMu6 (d : Deck) : Mu6 :=
   let c := colour_idx d.1
   let o := orient_idx d.2
