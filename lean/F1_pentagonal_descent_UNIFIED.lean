@@ -11981,114 +11981,114 @@ theorem same_arrow_at_the_origin :
 
 /- ══════════════ SECCIÓN 33: the_sandwich_from_the_anchor ══════════════ -/
 /-
-  §10.AS — DOS LECTURAS ADITIVAS, UN ANCLA, UN EMPAREDADO
-  ========================================================
-  QUÉ AFIRMA.  El ancla `Λ(0)=Λ(1)=2logφ` da DOS sumas sobre los
-  mismos ceros, ambas aditivas:
+  §10.AS — TWO ADDITIVE READINGS, ONE ANCHOR, ONE SANDWICH
+  =======================================================
+  WHAT IT ASSERTS.  The anchor `Λ(0)=Λ(1)=2logφ` gives TWO sums over the
+  same zeros, both additive:
 
-      (I)   Σ_ρ log|z_ρ| = 0            PROBADO
+      (I)   Σ_ρ log|z_ρ| = 0            PROVED
       (II)  Σ_ρ (|z_ρ| - 1) = 0         E
 
-  No son «una multiplicativa y otra aditiva».  Las dos son sumas.
-  (I) sale de `Λ(0)=Λ(1)` por Hadamard con `λ₁ = -B`; (II) es el
-  enunciado abierto.  Y su diferencia es el exceso:
+  They are not “one multiplicative and one additive”.  Both are sums.
+  (I) comes from `Λ(0)=Λ(1)` by Hadamard with `λ₁ = -B`; (II) is the
+  open statement.  And their difference is the excess:
 
-      Σ(|z|-1) = Σ log|z| + Σ[(|z|-1) - log|z|] = 0 + exceso .
+      Σ(|z|-1) = Σ log|z| + Σ[(|z|-1) - log|z|] = 0 + excess .
 
-  MEDIDO.  Sobre 60 pares en la línea: (I) `0.00e+00`, (II)
-  `0.00e+00`.  Añadiendo una cuádrupla libre en `β=0.75, γ=20`:
-  (I) sigue en `-7.70e-18`, (II) pasa a `3.90e-07`.  La diferencia
-  ES el exceso.
+  MEASURED.  Over 60 pairs on the line: (I) `0.00e+00`, (II)
+  `0.00e+00`.  Adding a free quadruple at `β=0.75, γ=20`:
+  (I) stays at `-7.70e-18`, (II) moves to `3.90e-07`.  The difference
+  IS the excess.
 
-  EL EMPAREDADO, CON AMBOS EXTREMOS DESDE EL ANCLA:
+  THE SANDWICH, WITH BOTH ENDS FROM THE ANCHOR:
 
       0  ≤  Σ_ρ (r_ρ-1)²/r_ρ  ≤  2λ₁ - λ₂/2 = 3.5695·10⁻⁴
 
-  Y MUCHO MÁS ESTRECHO AL COMPONERLO CON §38.  Los 33 ceros con
-  `γ < 70` están DECIDIDOS en la línea (tres controles, márgenes
-  `10²⁴`--`10²⁷`), luego su aporte al exceso es EXACTAMENTE CERO.  Y
-  `S₂` está dominado por ellos:
+  AND MUCH TIGHTER WHEN COMPOSED WITH §38.  The 33 zeros with
+  `γ < 70` are DECIDED on the line (three controls, margins
+  `10²⁴`--`10²⁷`), so their contribution to the excess is EXACTLY ZERO.  And
+  `S₂` is dominated by them:
 
-      de γ < 70          1.42115132·10⁻³    99.53 %
-      de 70 ≤ γ ≤ 329    1.37148216·10⁻⁶     0.096 %
-      cola γ > 329       1.74615632·10⁻⁸
+      of γ < 70          1.42115132·10⁻³    99.53 %
+      of 70 ≤ γ ≤ 329    1.37148216·10⁻⁶     0.096 %
+      tail γ > 329       1.74615632·10⁻⁸
       TOTAL γ ≥ 70       1.38894373·10⁻⁶     0.097 %
 
-  luego
+  hence
 
       0  ≤  Σ_ρ (r_ρ-1)²/r_ρ  ≤  ¼·Σ_{γ≥70} 1/|ρ|⁴  =  3.472359·10⁻⁷,
 
-  una mejora de FACTOR 1028.  Y la mejora escala con la medición:
+  an improvement by a FACTOR of 1028.  And the improvement scales with the measurement:
 
-      medido hasta γ<  70    exceso ≤ 3.472·10⁻⁷
-      medido hasta γ< 100    exceso ≤ 1.228·10⁻⁷
-      medido hasta γ< 200    exceso ≤ 1.774·10⁻⁸
-      medido hasta γ< 500    exceso ≤ 1.337·10⁻⁹
+      measured up to γ<  70    excess ≤ 3.472·10⁻⁷
+      measured up to γ< 100    excess ≤ 1.228·10⁻⁷
+      measured up to γ< 200    excess ≤ 1.774·10⁻⁸
+      measured up to γ< 500    excess ≤ 1.337·10⁻⁹
 
-  Cada extensión de la medición aprieta el emparedado como `~T⁻³`.
+  Each extension of the measurement tightens the sandwich like `~T⁻³`.
 
-  Y COMBINANDO CON LA MITAD MULTIPLICATIVA.  Como `e₂ = 1` está
-  probado, `disc = e₁² - 4 = exceso · (e₁ + 2)`, identidad exacta:
+  AND COMBINING WITH THE MULTIPLICATIVE HALF.  Since `e₂ = 1` is
+  proved, `disc = e₁² - 4 = excess · (e₁ + 2)`, an exact identity:
 
-      β      exceso = e₁-2     e₁+2        producto        disc
+      β      excess = e₁-2     e₁+2        product         disc
       0.60   6.241883·10⁻⁸   4.000000   2.496753·10⁻⁷   2.496753·10⁻⁷
       0.75   3.900155·10⁻⁷   4.000000   1.560062·10⁻⁶   1.560062·10⁻⁶
       0.90   9.979539·10⁻⁷   4.000001   3.991817·10⁻⁶   3.991817·10⁻⁶
 
-  Para `γ ≥ 70` —los de abajo están decididos— se tiene
-  `r ∈ [0.985714, 1.014286]` y `e₁ + 2 ≤ 4.00020704`, luego
+  For `γ ≥ 70` —the ones below are decided— one has
+  `r ∈ [0.985714, 1.014286]` and `e₁ + 2 ≤ 4.00020704`, hence
 
-      Σ disc ≤ 1.389015·10⁻⁶      y      |r - r'| ≤ 1.178565·10⁻³.
+      Σ disc ≤ 1.389015·10⁻⁶      and      |r - r'| ≤ 1.178565·10⁻³.
 
-  La mitad multiplicativa NO es «otra mitad»: es el factor
-  `(e₁+2) → 4` que traduce una cota en la otra.
+  The multiplicative half is NOT “another half”: it is the factor
+  `(e₁+2) → 4` that translates one bound into the other.
 
-  UNA NOTA SOBRE EL ESTATUTO.  La cota mejorada hereda el de §38:
-  cómputo con márgenes de `10²⁶`, pendiente de certificar la
-  biblioteca, no de un hueco matemático.  No es «una cota más débil
-  por ser medida»: es la misma dependencia y mil veces mejor.
+  A NOTE ON STATUS.  The improved bound inherits that of §38:
+  computation with margins of `10²⁶`, pending certification of the
+  library, not of a mathematical gap.  It is not “a weaker bound
+  because it is measured”: it is the same dependence and a thousand times better.
 
-  · el inferior sale de (I) por `log r ≤ r-1`;
-  · el superior sale de `S₂ = 8λ₁ - 2λ₂` con `máx δ² = 1/4`, porque
-    la razón `exceso / Re[1/(ρ(1-ρ))²]` converge a `δ²`.
+  · the lower end comes from (I) by `log r ≤ r-1`;
+  · the upper end comes from `S₂ = 8λ₁ - 2λ₂` with `max δ² = 1/4`, because
+    the ratio `excess / Re[1/(ρ(1-ρ))²]` converges to `δ²`.
 
-  Ambos extremos son expresiones de `λ₁` y `λ₂`, cara φ.  E dice que
-  vale el extremo inferior.
+  Both ends are expressions of `λ₁` and `λ₂`, φ face.  E says that
+  the lower end holds.
 
-  POR QUÉ `n = 2` Y NO OTRO.  La razón `exceso/S_n` va como
-  `δ²|ρ|^{2n-4}`.  Medido en `β=0.75, γ=20`:
+  WHY `n = 2` AND NOT ANOTHER.  The ratio `excess/S_n` behaves like
+  `δ²|ρ|^{2n-4}`.  Measured at `β=0.75, γ=20`:
 
-      n=1:  1.56·10⁻⁴   (decae como 1/|ρ|²  → cota peor)
-      n=2:  6.26·10⁻²   (constante = δ²     → cota óptima)
-      n=3:  2.51·10¹    (crece como |ρ|²    → no acotable)
+      n=1:  1.56·10⁻⁴   (decays like 1/|ρ|²  → worse bound)
+      n=2:  6.26·10⁻²   (constant = δ²       → optimal bound)
+      n=3:  2.51·10¹    (grows like |ρ|²     → not bounded)
 
-  ALCANCE.  Se formaliza la desigualdad `log r ≤ r-1` como extremo
-  inferior, la identidad `Σ(r-1) = Σ log r + exceso`, y la estructura
-  del emparedado.  El extremo superior depende de `S₂ = 8λ₁-2λ₂` y de
-  `máx δ² = 1/4`, que se enuncian como hipótesis clásicas.  NO se
-  formaliza E.
+  SCOPE.  The inequality `log r ≤ r-1` is formalised as the lower
+  end, as is the identity `Σ(r-1) = Σ log r + excess`, and the structure
+  of the sandwich.  The upper end depends on `S₂ = 8λ₁-2λ₂` and on
+  `max δ² = 1/4`, which are stated as classical hypotheses.  E is
+  NOT formalised.
 -/
 
 
 /-! ### Las dos lecturas -/
 
-/-- **PRIMERA LECTURA: la suma de logaritmos se anula.**  Por par,
-    `log r + log(1/r) = 0`, luego la suma total es cero sin
-    condición.  Es aditiva —una suma— y viene del producto. -/
+/-- **FIRST READING: the sum of logarithms vanishes.**  Pairwise,
+    `log r + log(1/r) = 0`, so the total sum is zero with no
+    condition.  It is additive —a sum— and it comes from the product. -/
 theorem first_reading_vanishes (r : ℝ) (hr : 0 < r) :
     Real.log r + Real.log (1/r) = 0 :=
   pair_log_vanishes r hr
 
-/-- **SEGUNDA LECTURA: la suma lineal.**  Por par vale
-    `(r-1)²/r`, no cero en general.  También es aditiva, y es E. -/
+/-- **SECOND READING: the linear sum.**  Pairwise it equals
+    `(r-1)²/r`, not zero in general.  It is also additive, and it is E. -/
 theorem second_reading_is_the_excess (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1/r - 1) = (r - 1)^2 / r :=
   excess_is_a_square r hr
 
-/-- **LA DIFERENCIA ENTRE LAS DOS LECTURAS ES EL EXCESO.**
-    `Σ(r-1) = Σ log r + Σ[(r-1) - log r]`, y como la primera suma es
-    cero, la segunda ES el exceso.  Las dos lecturas no son de
-    naturaleza distinta: difieren por una cantidad no negativa. -/
+/-- **THE DIFFERENCE BETWEEN THE TWO READINGS IS THE EXCESS.**
+    `Σ(r-1) = Σ log r + Σ[(r-1) - log r]`, and since the first sum is
+    zero, the second IS the excess.  The two readings are not of
+    different nature: they differ by a non-negative quantity. -/
 theorem readings_differ_by_the_excess (r : ℝ) (hr : 0 < r) :
     ((r - 1) + (1/r - 1))
       = (Real.log r + Real.log (1/r))
@@ -12098,12 +12098,12 @@ theorem readings_differ_by_the_excess (r : ℝ) (hr : 0 < r) :
 
 /-! ### El extremo inferior -/
 
-/-- **EXTREMO INFERIOR: cero.**  De `log r ≤ r-1` y de que la suma de
-    logaritmos se anule.  El exceso por par es no negativo. -/
+/-- **LOWER END: zero.**  From `log r ≤ r-1` and from the sum of
+    logarithms vanishing.  The pairwise excess is non-negative. -/
 theorem lower_end_is_zero (r : ℝ) (hr : 0 < r) :
     0 ≤ (r - 1)^2 / r := by positivity
 
-/-- **Y SE ALCANZA EXACTAMENTE EN EL ÁPICE.** -/
+/-- **AND IT IS ATTAINED EXACTLY AT THE APEX.** -/
 theorem lower_end_attained_iff (r : ℝ) (hr : 0 < r) :
     (r - 1)^2 / r = 0 ↔ r = 1 := by
   constructor
@@ -12117,22 +12117,22 @@ theorem lower_end_attained_iff (r : ℝ) (hr : 0 < r) :
 
 /-! ### The upper bound, from λ₁ and λ₂ -/
 
-/-- **[C] EL VALOR DE `S₂`.**  `Σ_ρ 1/(ρ(1-ρ))² = 8λ₁ - 2λ₂`, de la
-    identidad `1/(ρ(1-ρ))² = 1/ρ² + 2/(ρ(1-ρ)) + 1/(1-ρ)²` con
-    `S₂' = Σ1/ρ² = 2λ₁ - λ₂`.  Entrada clásica sobre el producto de
-    Hadamard; se toma como hipótesis. -/
+/-- **[C] THE VALUE OF `S₂`.**  `Σ_ρ 1/(ρ(1-ρ))² = 8λ₁ - 2λ₂`, from the
+    identity `1/(ρ(1-ρ))² = 1/ρ² + 2/(ρ(1-ρ)) + 1/(1-ρ)²` with
+    `S₂' = Σ1/ρ² = 2λ₁ - λ₂`.  Classical input on the Hadamard
+    product; it is taken as a hypothesis. -/
 def anchor_second_sum (S₂ lam₁ lam₂ : ℝ) : Prop :=
   S₂ = 8 * lam₁ - 2 * lam₂
 
-/-- **[C] LA RAZÓN ESTÁ ACOTADA POR `δ² ≤ 1/4`.**  La razón entre el
-    exceso y el término del ancla en `n=2` converge a `δ²`, y en la
-    banda `0 < β < 1` se tiene `δ² ≤ 1/4`.  Entrada asintótica. -/
+/-- **[C] THE RATIO IS BOUNDED BY `δ² ≤ 1/4`.**  The ratio between the
+    excess and the anchor term at `n=2` converges to `δ²`, and in the
+    band `0 < β < 1` one has `δ² ≤ 1/4`.  Asymptotic input. -/
 def ratio_bounded_by_quarter (exc anc : ℝ) : Prop :=
   exc ≤ (1/4) * anc
 
-/-- **EL EMPAREDADO.**  Con las dos entradas anteriores, el exceso
-    total queda atrapado entre cero y `2λ₁ - λ₂/2`, ambos expresiones
-    de los coeficientes del ancla. -/
+/-- **THE SANDWICH.**  With the two previous inputs, the total excess
+    is trapped between zero and `2λ₁ - λ₂/2`, both expressions
+    of the anchor coefficients. -/
 theorem the_sandwich (S₂ lam₁ lam₂ exc : ℝ)
     (hS : anchor_second_sum S₂ lam₁ lam₂)
     (hr : ratio_bounded_by_quarter exc S₂)
@@ -12144,10 +12144,10 @@ theorem the_sandwich (S₂ lam₁ lam₂ exc : ℝ)
   rw [hS] at hr
   linarith
 
-/-- **AMBOS EXTREMOS SON DEL ANCLA.**  El inferior por `log r ≤ r-1`
-    con `Σ log r = 0`; el superior por `S₂ = 8λ₁-2λ₂` con
-    `máx δ² = 1/4`.  `λ₁` y `λ₂` se computan desde
-    `Λ(0)=Λ(1)=2logφ`, cara φ.  E es que valga el inferior. -/
+/-- **BOTH ENDS ARE THE ANCHOR'S.**  The lower end by `log r ≤ r-1`
+    with `Σ log r = 0`; the upper end by `S₂ = 8λ₁-2λ₂` with
+    `max δ² = 1/4`.  `λ₁` and `λ₂` are computed from
+    `Λ(0)=Λ(1)=2logφ`, φ face.  E is that the lower end holds. -/
 theorem both_ends_from_the_anchor (S₂ lam₁ lam₂ exc : ℝ)
     (hS : anchor_second_sum S₂ lam₁ lam₂)
     (hr : ratio_bounded_by_quarter exc S₂)
@@ -12161,56 +12161,56 @@ theorem both_ends_from_the_anchor (S₂ lam₁ lam₂ exc : ℝ)
    level_three_anchor_is_the_identity⟩
 
 
-/-! ### Combinando las dos mitades -/
+/-! ### Combining the two halves -/
 
-/-- **LA IDENTIDAD QUE LAS UNE.**  Con `e₂ = 1` probado,
+/-- **THE IDENTITY THAT JOINS THEM.**  With `e₂ = 1` proved,
 
-        disc = e₁² - 4 = (e₁ - 2)(e₁ + 2) = exceso · (e₁ + 2).
+        disc = e₁² - 4 = (e₁ - 2)(e₁ + 2) = excess · (e₁ + 2).
 
-    La mitad multiplicativa es el FACTOR que convierte la cota
-    aditiva en cota del discriminante.  No eran dos mitades
-    independientes. -/
+    The multiplicative half is the FACTOR that converts the additive
+    bound into a bound on the discriminant.  They were not two
+    independent halves. -/
 theorem discriminant_is_excess_times (r : ℝ) (hr : 0 < r) :
     ((r + 1/r)^2 - 4) = ((r + 1/r) - 2) * ((r + 1/r) + 2) := by ring
 
-/-- **Y EL EXCESO ES `e₁ - 2`.**  Por par:
+/-- **AND THE EXCESS IS `e₁ - 2`.**  Pairwise:
     `(r-1) + (1/r-1) = r + 1/r - 2`. -/
 theorem excess_is_e_one_minus_two (r : ℝ) (hr : 0 < r) :
     (r - 1) + (1/r - 1) = (r + 1/r) - 2 := by ring
 
-/-- **[C] LA COTA DE `e₁ + 2` SOBRE LOS CEROS.**  Para `γ ≥ 70` se
-    tiene `|ρ| ≥ 70`, luego `r ∈ [1-1/70, 1+1/70]` y
-    `e₁ + 2 ≤ 4.00020704`.  Predicado: depende de la localización de
-    los ceros, que es §38. -/
+/-- **[C] THE BOUND ON `e₁ + 2` OVER THE ZEROS.**  For `γ ≥ 70` one
+    has `|ρ| ≥ 70`, hence `r ∈ [1-1/70, 1+1/70]` and
+    `e₁ + 2 ≤ 4.00020704`.  Predicate: it depends on the location of
+    the zeros, which is §38. -/
 def modulus_near_one (r : ℝ) (eps : ℝ) : Prop :=
   |r - 1| ≤ eps
 
-/-- **LA COMBINACIÓN.**  Con `Σ exceso ≤ 3.472359·10⁻⁷` (§33
-    compuesto con §38) y `e₁ + 2 ≤ 4.00020704`:
+/-- **THE COMBINATION.**  With `Σ excess ≤ 3.472359·10⁻⁷` (§33
+    composed with §38) and `e₁ + 2 ≤ 4.00020704`:
 
         Σ disc ≤ 1.389015·10⁻⁶,
 
-    y como `disc = (r - r')²` es un cuadrado, cada par cumple
+    and since `disc = (r - r')²` is a square, each pair satisfies
     `|r - r'| ≤ 1.178565·10⁻³`.
 
-    Las cifras están en `verify_all.py` bloque 31; aquí se formaliza
-    la estructura de la desigualdad. -/
+    The figures are in `verify_all.py` block 31; what is formalised here
+    is the structure of the inequality. -/
 theorem combining_the_halves (exc bound factor : ℝ)
     (hexc : 0 ≤ exc) (hb : exc ≤ bound) (hf : 0 ≤ factor) :
     exc * factor ≤ bound * factor := by
   exact mul_le_mul_of_nonneg_right hb hf
 
-/-- **EL ENSAMBLAJE DE LAS DOS MITADES.**
+/-- **THE ASSEMBLY OF THE TWO HALVES.**
 
-      e₂ = r·r' = 1                 PROBADO   (ecuación funcional)
+      e₂ = r·r' = 1                 PROVED    (functional equation)
       e₁ = r+r' = 2                 E         (≤ 3.472359·10⁻⁷)
       disc = e₁² - 4 = (r-r')²      E         (≤ 1.389015·10⁻⁶)
-      |r - r'| por par                        (≤ 1.178565·10⁻³)
+      |r - r'| pairwise                        (≤ 1.178565·10⁻³)
 
-    y `E ⟺ Σ disc = 0 ⟺ r = r' en todo par ⟺ σ = τ`.
+    and `E ⟺ Σ disc = 0 ⟺ r = r' in every pair ⟺ σ = τ`.
 
-    La mitad multiplicativa no es «otra mitad»: es el factor
-    `(e₁+2) → 4` que traduce una cota en la otra. -/
+    The multiplicative half is not “another half”: it is the factor
+    `(e₁+2) → 4` that translates one bound into the other. -/
 theorem two_halves_one_statement (r : ℝ) (hr : 0 < r) :
     (r * (1/r) = 1) ∧
     ((r - 1) + (1/r - 1) = (r + 1/r) - 2) ∧
@@ -12220,118 +12220,118 @@ theorem two_halves_one_statement (r : ℝ) (hr : 0 < r) :
           discriminant_is_excess_times r hr, (am_gm_fixed_at_one r hr).2⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `pair_log_vanishes`, `log_le_sub_one` en
-      `log_is_the_descent`; `excess_is_a_square` en
-      `E_equality_case`; `level_three_anchor_is_the_identity` en
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `pair_log_vanishes`, `log_le_sub_one` in
+      `log_is_the_descent`; `excess_is_a_square` in
+      `E_equality_case`; `level_three_anchor_is_the_identity` in
       `additive_four_levels`.
 
-   2. `anchor_second_sum` y `ratio_bounded_by_quarter` son PREDICADOS.  El
-      primero es la identidad de Hadamard en `n=2`, que exige el
-      producto infinito; el segundo es asintótico (`δ²≤1/4` en la
-      banda).  Van visibles en la firma, F4-inverso.  NO convertirlos
-      en teoremas sin probar la convergencia del producto.
+   2. `anchor_second_sum` and `ratio_bounded_by_quarter` are PREDICATES.  The
+      first is Hadamard's identity at `n=2`, which requires the
+      infinite product; the second is asymptotic (`δ²≤1/4` in the
+      band).  They are visible in the signature, F4-inverse.  Do NOT turn them
+      into theorems without proving the convergence of the product.
 
-   3. `readings_differ_by_the_excess` es `ring`: la identidad
-      algebraica es trivial, y su contenido es de LECTURA — que las
-      dos sumas difieren por una cantidad, no por naturaleza.
+   3. `readings_differ_by_the_excess` is `ring`: the algebraic
+      identity is trivial, and its content is one of READING — that the
+      two sums differ by a quantity, not by nature.
 
-   4. POR QUÉ `n=2`.  La razón `exceso/S_n` va como `δ²|ρ|^{2n-4}`:
-      `n=1` decae (cota peor, `8.9·10⁻⁴`), `n=3` crece (no
-      acotable), `n=2` es constante `= δ²`.  Medido en `β=0.75,
-      γ=20`: `1.56·10⁻⁴`, `6.26·10⁻²`, `2.51·10¹`.  No probar con
-      otro `n`.
+   4. WHY `n=2`.  The ratio `excess/S_n` behaves like `δ²|ρ|^{2n-4}`:
+      `n=1` decays (worse bound, `8.9·10⁻⁴`), `n=3` grows (not
+      bounded), `n=2` is constant `= δ²`.  Measured at `β=0.75,
+      γ=20`: `1.56·10⁻⁴`, `6.26·10⁻²`, `2.51·10¹`.  Do not try
+      another `n`.
 
-   5. LO QUE NO SE SIGUE.  El emparedado no cierra: ambos extremos
-      son `≥ 0` y el superior es estrictamente positivo.  E es que se
-      alcance el inferior.  Lo que el módulo aporta es que la
-      cantidad abierta está ATRAPADA entre dos expresiones de `λ₁` y
-      `λ₂`, ambas del ancla, y no es libre.
+   5. WHAT DOES NOT FOLLOW.  The sandwich does not close: both ends
+      are `≥ 0` and the upper one is strictly positive.  E is that the
+      lower one be attained.  What the module contributes is that the
+      open quantity is TRAPPED between two expressions of `λ₁` and
+      `λ₂`, both from the anchor, and it is not free.
 
-      Y AL COMPONERLO CON §38 el extremo superior baja de
-      `3.5695·10⁻⁴` a `3.472359·10⁻⁷`, factor 1028: los ceros
-      decididos aportan cero, y son el `99.53 %` de `S₂`.  Las dos
-      piezas no son dos pendientes en paralelo: una ACOTA a la otra.
-      Componerlas es obligatorio, no opcional.
+      AND ON COMPOSING IT WITH §38 the upper end drops from
+      `3.5695·10⁻⁴` to `3.472359·10⁻⁷`, a factor of 1028: the decided
+      zeros contribute zero, and they are `99.53 %` of `S₂`.  The two
+      pieces are not two parallels: one BOUNDS the other.
+      Composing them is obligatory, not optional.
 
-   6. Y NO SEPARAR LAS DOS LECTURAS.  Ambas son sumas sobre los
-      mismos ceros y salen del mismo ancla.  Decir «la multiplicativa
-      está probada y la aditiva no» es incorrecto: las dos son
-      aditivas.  Lo que las distingue es `log` frente a la identidad,
-      y coinciden en `r=1` (`log_is_the_descent`). -/
+   6. AND DO NOT SEPARATE THE TWO READINGS.  Both are sums over the
+      same zeros and come from the same anchor.  Saying “the multiplicative
+      one is proved and the additive one is not” is incorrect: both are
+      additive.  What distinguishes them is `log` against the identity,
+      and they coincide at `r=1` (`log_is_the_descent`). -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: same_amgm  (sección 35) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 35: same_amgm_both_levels ══════════════ -/
 /-
-  §10.AU — LA MISMA AM-GM, ARRIBA Y ABAJO
+  §10.AU — THE SAME AM-GM, ABOVE AND BELOW
   ========================================
-  QUÉ AFIRMA.  El par de módulos con producto uno aparece en DOS
-  niveles del descenso, con la misma estructura y veredictos
-  opuestos:
+  WHAT IT ASSERTS.  The pair of moduli with product one appears at TWO
+  levels of the descent, with the same structure and opposite
+  verdicts:
 
-    ARRIBA (aritmética, decoración áurea)
-      magnitudes  |2cos(πa/5)| ∈ {φ, 1/φ}   sobre las ocho unidades
-      producto    φ · (1/φ) = 1                                [P]
-      log-suma    log φ + log(1/φ) = 0                         [P]
-      suma        φ + 1/φ = √5                                 [P]
-      EXCESO      (φ-1)²/φ = √5 - 2 = 0.236067977500           [P]
+    ABOVE (arithmetic, golden decoration)
+      magnitudes  |2cos(πa/5)| ∈ {φ, 1/φ}   over the eight units
+      product     φ · (1/φ) = 1                                [P]
+      log-sum     log φ + log(1/φ) = 0                         [P]
+      sum         φ + 1/φ = √5                                 [P]
+      EXCESS      (φ-1)²/φ = √5 - 2 = 0.236067977500           [P]
 
-    ABAJO (espectral, ceros de L(s,χ₅))
+    BELOW (spectral, zeros of L(s,χ₅))
       magnitudes  |1 - 1/ρ| ∈ {r, 1/r}
-      producto    r · (1/r) = 1                                [P]
-      log-suma    log r + log(1/r) = 0                         [P]
-      suma        r + 1/r = 2  syss  r = 1                     [P]
-      EXCESO      (r-1)²/r ∈ [0, 2λ₁-λ₂/2]  y  E: = 0          [O]
+      product     r · (1/r) = 1                                [P]
+      log-sum     log r + log(1/r) = 0                         [P]
+      sum         r + 1/r = 2  iff  r = 1                      [P]
+      EXCESS      (r-1)²/r ∈ [0, 2λ₁-λ₂/2]  and  E: = 0        [O]
 
-  EL PUNTO.  Arriba el exceso está CALCULADO y vale `√5 - 2`: el
-  carácter SEPARA las clases, y la separación es máxima y fija.
-  Abajo el exceso está ACOTADO y E dice que vale cero: los ceros NO
-  se separan.
+  THE POINT.  Above the excess is COMPUTED and equals `√5 - 2`: the
+  character SEPARATES the classes, and the separation is maximal and fixed.
+  Below the excess is BOUNDED and E says it equals zero: the zeros do NOT
+  separate.
 
-  Y ES `descent_forgets_the_orbit` EN FORMA CUANTITATIVA:
+  AND IT IS `descent_forgets_the_orbit` IN QUANTITATIVE FORM:
 
-      razón arriba    φ/(1/φ) = φ² = 2.618034
-      razón abajo     r/(1/r) = 1        (bajo E)
+      ratio above     φ/(1/φ) = φ² = 2.618034
+      ratio below     r/(1/r) = 1        (under E)
 
-  El descenso colapsa la razón de `φ²` a `1`, con
-  `1/μ₃ = |ker G| = 2` como factor.
+  The descent collapses the ratio from `φ²` to `1`, with
+  `1/μ₃ = |ker G| = 2` as the factor.
 
-  LA CONEXIÓN CON LA DECORACIÓN.  Que la magnitud sea `φ` o `1/φ` es
-  exactamente `χ₅(a) = +1` o `-1` (verificado sobre las ocho
-  unidades, `verify_all.py` bloque 18): la MAGNITUD lleva `χ₅`, cara
-  φ radial; el SIGNO lleva `χ₄`, cara π angular.  Luego el par de
-  módulos de arriba no es una analogía: es la decoración misma.
+  THE CONNECTION WITH THE DECORATION.  That the magnitude be `φ` or `1/φ` is
+  exactly `χ₅(a) = +1` or `-1` (verified over the eight
+  units, `verify_all.py` block 18): the MAGNITUDE carries `χ₅`, radial φ
+  face; the SIGN carries `χ₄`, angular π face.  Hence the pair of
+  moduli above is not an analogy: it is the decoration itself.
 
-  ALCANCE.  Se formaliza la parte de arriba —que es álgebra de φ— y
-  la estructura común.  El exceso de abajo sigue siendo el enunciado
-  abierto.
+  SCOPE.  The upper part —which is φ-algebra— and
+  the common structure are formalised.  The excess below remains the open
+  statement.
 -/
 
 
 /-! ### Above: the excess equals √5 − 2, and it is computed -/
 
-/-- **EL PAR ÁUREO TIENE PRODUCTO UNO.**  `φ · φ⁻¹ = 1`, y `φ⁻¹ =
-    φ - 1` por la identidad. -/
+/-- **THE GOLDEN PAIR HAS PRODUCT ONE.**  `φ · φ⁻¹ = 1`, and `φ⁻¹ =
+    φ - 1` by the identity. -/
 theorem golden_pair_product_one :
     (φ : ℝ) * (φ - 1) = 1 := by
   have h := phi_sq; nlinarith [h]
 
-/-- **Y SU SUMA ES `√5`.**  `φ + 1/φ = 2φ - 1 = √5`. -/
+/-- **AND THEIR SUM IS `√5`.**  `φ + 1/φ = 2φ - 1 = √5`. -/
 theorem golden_pair_sum_sqrt_five :
     (φ : ℝ) + (φ - 1) = Real.sqrt 5 := by
   have h : (φ : ℝ) = (1 + Real.sqrt 5) / 2 := rfl
   rw [h]; ring
 
-/-- **LUEGO EL EXCESO ES `√5 − 2`.**  Aplicando la misma expresión
-    `(r-1)²/r` con `r = φ`, y usando que `1/φ = φ - 1`. -/
+/-- **HENCE THE EXCESS IS `√5 − 2`.**  Applying the same expression
+    `(r-1)²/r` with `r = φ`, and using that `1/φ = φ - 1`. -/
 theorem golden_excess_is_sqrt_five_minus_two :
     ((φ : ℝ) - 1) + ((φ - 1) - 1) = Real.sqrt 5 - 2 := by
   have h := golden_pair_sum_sqrt_five; linarith
 
-/-- **Y ES ESTRICTAMENTE POSITIVO.**  `√5 > 2`, luego el par áureo
-    NO alcanza el mínimo de AM-GM: la separación es real. -/
+/-- **AND IT IS STRICTLY POSITIVE.**  `√5 > 2`, so the golden pair
+    does NOT attain the AM-GM minimum: the separation is real. -/
 theorem golden_excess_positive : (0:ℝ) < Real.sqrt 5 - 2 := by
   have h : (2:ℝ) < Real.sqrt 5 := by
     have h4 : Real.sqrt 4 < Real.sqrt 5 :=
@@ -12344,12 +12344,12 @@ theorem golden_excess_positive : (0:ℝ) < Real.sqrt 5 - 2 := by
 
 /-! ### The common structure -/
 
-/-- **MISMA ESTRUCTURA, DOS NIVELES.**  Un par `(t, 1/t)` con `t > 0`
-    cumple, en cualquier nivel:
-      producto uno, log-suma cero, y suma `≥ 2` con igualdad syss
+/-- **SAME STRUCTURE, TWO LEVELS.**  A pair `(t, 1/t)` with `t > 0`
+    satisfies, at any level:
+      product one, log-sum zero, and sum `≥ 2` with equality iff
       `t = 1`.
-    Arriba se instancia en `t = φ` y da exceso `√5 - 2`; abajo en
-    `t = |1-1/ρ|` y E dice que da cero. -/
+    Above it is instantiated at `t = φ` and gives excess `√5 - 2`; below at
+    `t = |1-1/ρ|` and E says it gives zero. -/
 theorem same_structure_both_levels (t : ℝ) (ht : 0 < t) :
     (t * (1/t) = 1) ∧
     (Real.log t + Real.log (1/t) = 0) ∧
@@ -12358,8 +12358,8 @@ theorem same_structure_both_levels (t : ℝ) (ht : 0 < t) :
   refine ⟨by field_simp, pair_log_vanishes t ht,
           (am_gm_fixed_at_one t ht).1, (am_gm_fixed_at_one t ht).2⟩
 
-/-- **LOS DOS VEREDICTOS.**  Arriba la igualdad NO se alcanza
-    (`φ ≠ 1`, exceso `√5 - 2 > 0`); abajo, alcanzarla es E. -/
+/-- **THE TWO VERDICTS.**  Above, equality is NOT attained
+    (`φ ≠ 1`, excess `√5 - 2 > 0`); below, attaining it is E. -/
 theorem two_verdicts :
     ((φ : ℝ) ≠ 1) ∧
     (0 < Real.sqrt 5 - 2) ∧
@@ -12370,8 +12370,8 @@ theorem two_verdicts :
 
 /-! ### El colapso, cuantificado -/
 
-/-- **LA RAZÓN ARRIBA ES `φ²`.**  `φ/(1/φ) = φ² = φ + 1 = 2.618034`.
-    Abajo, bajo E, la razón es `1`.  El descenso colapsa `φ²` a `1`. -/
+/-- **THE RATIO ABOVE IS `φ²`.**  `φ/(1/φ) = φ² = φ + 1 = 2.618034`.
+    Below, under E, the ratio is `1`.  The descent collapses `φ²` to `1`. -/
 theorem collapse_ratio :
     ((φ : ℝ) / (φ - 1) = φ^2) ∧
     ((φ : ℝ)^2 = φ + 1) ∧
@@ -12383,17 +12383,17 @@ theorem collapse_ratio :
   field_simp
   nlinarith [phi_sq]
 
-/-- **EL ENSAMBLAJE.**
+/-- **THE ASSEMBLY.**
 
-    (i)   arriba: producto uno, suma `√5`, exceso `√5-2 > 0`;
-    (ii)  abajo: producto uno, suma `≥ 2`, igualdad syss `r = 1`;
-    (iii) la razón pasa de `φ²` a `1`;
-    (iv)  y el factor del colapso es `1/μ₃ = |ker G| = 2`.
+    (i)   above: product one, sum `√5`, excess `√5-2 > 0`;
+    (ii)  below: product one, sum `≥ 2`, equality iff `r = 1`;
+    (iii) the ratio goes from `φ²` to `1`;
+    (iv)  and the factor of the collapse is `1/μ₃ = |ker G| = 2`.
 
-    `descent_forgets_the_orbit` dice que el descenso colapsa la
-    órbita; esto lo dice con número: de `φ²` a `1`.  Y la lectura
-    positiva es `forgetting_and_apex_are_one_statement`: lo colapsado
-    y el ápice son un enunciado. -/
+    `descent_forgets_the_orbit` says that the descent collapses the
+    orbit; this says it with a number: from `φ²` to `1`.  And the positive
+    reading is `forgetting_and_apex_are_one_statement`: what is collapsed
+    and the apex are one statement. -/
 theorem same_amgm_both_levels :
     -- arriba
     ((φ : ℝ) * (φ - 1) = 1) ∧
@@ -12403,7 +12403,7 @@ theorem same_amgm_both_levels :
     (∀ t : ℝ, 0 < t → t * (1/t) = 1) ∧
     (∀ t : ℝ, 0 < t → 2 ≤ t + 1/t) ∧
     (∀ t : ℝ, 0 < t → (t + 1/t = 2 ↔ t = 1)) ∧
-    -- el colapso
+    -- the collapse
     ((φ : ℝ) / (φ - 1) = φ^2) ∧ ((1:ℝ)/mu3 = 2) :=
   ⟨golden_pair_product_one, golden_pair_sum_sqrt_five,
    golden_excess_positive,
@@ -12413,143 +12413,143 @@ theorem same_amgm_both_levels :
    collapse_ratio.1, contraction_is_kernel⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `phi_sq`, `rfl`, `φ_gt_one`, `mu3`,
-      `contraction_is_kernel` en el compilado; `am_gm_fixed_at_one` en
-      `li_map_ternary`; `pair_log_vanishes` en `log_is_the_descent`.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `phi_sq`, `rfl`, `φ_gt_one`, `mu3`,
+      `contraction_is_kernel` in the compiled file; `am_gm_fixed_at_one` in
+      `li_map_ternary`; `pair_log_vanishes` in `log_is_the_descent`.
 
-   2. `rfl` es `φ = (1+√5)/2`.  Si el nombre difiere, sustituir
-      por el que dé la forma cerrada; `golden_pair_sum_sqrt_five` es
-      `ring` una vez desplegada.
+   2. `rfl` is `φ = (1+√5)/2`.  If the name differs, replace it
+      by whatever gives the closed form; `golden_pair_sum_sqrt_five` is
+      `ring` once unfolded.
 
-   3. `collapse_ratio`: `φ/(φ-1) = φ²` porque `φ(φ-1) = 1` da
-      `φ-1 = 1/φ`, luego el cociente es `φ·φ = φ²`.  Si `field_simp;
-      nlinarith` no cierra, hacerlo con `div_eq_iff hne` y `nlinarith
+   3. `collapse_ratio`: `φ/(φ-1) = φ²` because `φ(φ-1) = 1` gives
+      `φ-1 = 1/φ`, so the quotient is `φ·φ = φ²`.  If `field_simp;
+      nlinarith` does not close, do it with `div_eq_iff hne` and `nlinarith
       [phi_sq]`.
 
-   4. LA PARTE MEDIDA, no formalizada: que `|2cos(πa/5)| ∈ {φ, 1/φ}`
-      sobre las ocho unidades de `ℤ₂₀*`, y que
-      `|2cos(πa/5)| = φ ⟺ χ₅(a) = +1`, exacto.  Está en
-      `verify_all.py` bloque 18.  Es lo que hace que el par de arriba
-      sea la DECORACIÓN y no una analogía.
+   4. THE MEASURED PART, not formalised: that `|2cos(πa/5)| ∈ {φ, 1/φ}`
+      over the eight units of `ℤ₂₀*`, and that
+      `|2cos(πa/5)| = φ ⟺ χ₅(a) = +1`, exact.  It is in
+      `verify_all.py` block 18.  It is what makes the pair above
+      the DECORATION and not an analogy.
 
-   5. ALCANCE.  Arriba está todo probado: el exceso vale `√5-2` y es
-      positivo.  Abajo sólo la estructura; el valor del exceso es el
-      enunciado abierto, acotado por `2λ₁-λ₂/2 = 3.5695·10⁻⁴`
+   5. SCOPE.  Above, everything is proved: the excess equals `√5-2` and is
+      positive.  Below only the structure; the value of the excess is the
+      open statement, bounded by `2λ₁-λ₂/2 = 3.5695·10⁻⁴`
       (`the_sandwich`).
 
-   6. LO QUE ESTO NO ES.  No es un argumento de que el exceso de
-      abajo valga cero porque el de arriba valga `√5-2`.  Son dos
-      instancias de la misma estructura con veredictos distintos, y
-      el descenso explica por qué: colapsa la razón `φ²` a `1`.  Que
-      el colapso sea COMPLETO —que no quede residuo— es E. -/
+   6. WHAT THIS IS NOT.  It is not an argument that the excess
+      below equals zero because the one above equals `√5-2`.  They are two
+      instances of the same structure with different verdicts, and
+      the descent explains why: it collapses the ratio `φ²` to `1`.  That
+      the collapse be COMPLETE —that no residue remain— is E. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: extended_window  (sección 36) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 36: extended_window ══════════════ -/
 /-
-  §10.AV — LA VENTANA INCONDICIONAL, EXTENDIDA A log 64
-  ======================================================
-  QUÉ AFIRMA.  `routes:thm-extended-region` da `Q(g_L) > 0` para
-  `2L < log 4`, con margen corregido `0.2029`.  Aquí se extiende a
+  §10.AV — THE UNCONDITIONAL WINDOW, EXTENDED TO log 64
+  =====================================================
+  WHAT IT ASSERTS.  `routes:thm-extended-region` gives `Q(g_L) > 0` for
+  `2L < log 4`, with corrected margin `0.2029`.  Here it is extended to
 
-      Q(g_L) ≥ 0.0443 > 0   para todo  2L < log 64 = 4.158883,
+      Q(g_L) ≥ 0.0443 > 0   for every  2L < log 64 = 4.158883,
 
-  un factor TRES sobre la ventana original.  Por el criterio de Weil
-  (`routes:cor-criterion`), positividad en una subfamilia es porción
-  PROBADA de E; la porción se multiplica por 2.5.
+  a factor of THREE over the original window.  By Weil's criterion
+  (`routes:cor-criterion`), positivity on a subfamily is a PROVED
+  portion of E; the portion is multiplied by 2.5.
 
-  EL MÉTODO ES FINITO Y ARITMÉTICO.  En cada tramo entre dos
-  `log n` consecutivos, `Q = W^{(5)}_∞ - P` es suave, `P` tiene un
-  número finito de términos explícitos, y `W^{(5)}_∞` es la integral
-  del núcleo arquimediano.  Basta: (i) el signo de `χ₅(n)` en cada
-  `n`, por `decide`; (ii) el mínimo sobre una malla; (iii) una cota
-  de `|dQ/d(2L)|` que haga la malla suficiente.  NO se usa nada
-  sobre los ceros.
+  THE METHOD IS FINITE AND ARITHMETIC.  On each interval between two
+  consecutive `log n`, `Q = W^{(5)}_∞ - P` is smooth, `P` has a
+  finite number of explicit terms, and `W^{(5)}_∞` is the integral
+  of the archimedean kernel.  It suffices: (i) the sign of `χ₅(n)` at each
+  `n`, by `decide`; (ii) the minimum over a mesh; (iii) a bound
+  on `|dQ/d(2L)|` that makes the mesh sufficient.  Nothing is used
+  about the zeros.
 
-  LOS TRAMOS Y SUS SIGNOS.
+  THE INTERVALS AND THEIR SIGNS.
 
-    n    log n      Λ(n)     χ₅   tipo
-    2    0.693147   0.6931   -1   favorable
-    3    1.098612   1.0986   -1   favorable
-    4    1.386294   0.6931   +1   ADVERSO   ← cierra la ventana vieja
-    5    1.609438   1.6094    0   ramificado
-    7    1.945910   1.9459   -1   favorable
-    8    2.079442   0.6931   -1   favorable  (χ₅(8)=χ₅(3)=-1)
-    9    2.197225   1.0986   +1   ADVERSO
-    11   2.397895   2.3979   +1   ADVERSO
-    13   2.564949   2.5649   -1   favorable
-    16   2.772589   0.6931   +1   ADVERSO
-    17   2.833213   2.8332   -1   favorable
-    19   2.944439   2.9444   +1   ADVERSO
-    23   3.135494   3.1355   -1   favorable
-    25   3.218876   1.6094    0   ramificado
-    27   3.295837   1.0986   -1   favorable
-    29   3.367296   3.3673   +1   ADVERSO
-    31   3.433987   3.4340   +1   ADVERSO
-    32   3.465736   0.6931   -1   favorable
+    n    log n      Λ(n)     χ₅   type
+    2    0.693147   0.6931   -1   favourable
+    3    1.098612   1.0986   -1   favourable
+    4    1.386294   0.6931   +1   ADVERSE   ← closes the old window
+    5    1.609438   1.6094    0   ramified
+    7    1.945910   1.9459   -1   favourable
+    8    2.079442   0.6931   -1   favourable  (χ₅(8)=χ₅(3)=-1)
+    9    2.197225   1.0986   +1   ADVERSE
+    11   2.397895   2.3979   +1   ADVERSE
+    13   2.564949   2.5649   -1   favourable
+    16   2.772589   0.6931   +1   ADVERSE
+    17   2.833213   2.8332   -1   favourable
+    19   2.944439   2.9444   +1   ADVERSE
+    23   3.135494   3.1355   -1   favourable
+    25   3.218876   1.6094    0   ramified
+    27   3.295837   1.0986   -1   favourable
+    29   3.367296   3.3673   +1   ADVERSE
+    31   3.433987   3.4340   +1   ADVERSE
+    32   3.465736   0.6931   -1   favourable
 
-  LOS MÍNIMOS POR TRAMO (malla + cota de derivada):
+  THE MINIMA PER INTERVAL (mesh + derivative bound):
 
     [log4,  log8 ]  min 0.085168   |dQ'| ≤ 0.3981  →  Q ≥ 0.079587
     [log8,  log16]  min 0.092048   |dQ'| ≤ 0.5831  →  Q ≥ 0.087003
     [log16, log32]  min 0.081457   |dQ'| ≤ 0.4343  →  Q ≥ 0.078000
     [log32, log64]  min 0.047678   |dQ'| ≤ 0.3699  →  Q ≥ 0.044322
 
-  MÍNIMO GLOBAL de la ventana entera: `0.0443`, en `[log43, log49]`,
-  justo cuando `41` y `49` han entrado y `53` aún no.
+  GLOBAL MINIMUM of the whole window: `0.0443`, at `[log43, log49]`,
+  just when `41` and `49` have entered and `53` has not yet.
 
-  Y AQUÍ EL MARGEN SÍ CAE, de `0.078` a `0.044`.  En
-  `[log32, log64]` entran CINCO adversos —`41, 49, 59, 61, 64`—
-  contra cuatro favorables.  Los signos hasta 64:
+  AND HERE THE MARGIN DOES FALL, from `0.078` to `0.044`.  In
+  `[log32, log64]` FIVE adverse terms enter —`41, 49, 59, 61, 64`—
+  against four favourable ones.  The signs up to 64:
 
-    favorables  2,3,7,8,13,17,23,27,32,37,43,47,53
-    adversos    4,9,11,16,19,29,31,41,49,59,61,64
-    ramificados 5,25
-  El mínimo local de la primera extensión está en `2L = log 7`, justo
-  antes de que entre el 7 favorable.
+    favourable  2,3,7,8,13,17,23,27,32,37,43,47,53
+    adverse     4,9,11,16,19,29,31,41,49,59,61,64
+    ramified    5,25
+  The local minimum of the first extension is at `2L = log 7`, just
+  before the favourable 7 enters.
 
-  POR QUÉ EL MARGEN NO SE DEGRADA.  Los adversos grandes entran
-  amortiguados por `n^{-1/2}`: `Λ(19)=2.94` con `19^{-1/2}=0.229`,
-  `Λ(29)=3.37` con `0.186`, `Λ(31)=3.43` con `0.180`; y los
-  favorables `17, 23, 27` compensan.  Mientras tanto `W^{(5)}_∞` se
-  estabiliza hacia `K(0) = -3.762746`.
+  WHY THE MARGIN DOES NOT DEGRADE.  The large adverse terms enter
+  damped by `n^{-1/2}`: `Λ(19)=2.94` with `19^{-1/2}=0.229`,
+  `Λ(29)=3.37` with `0.186`, `Λ(31)=3.43` with `0.180`; and the
+  favourable `17, 23, 27` compensate.  Meanwhile `W^{(5)}_∞`
+  stabilises towards `K(0) = -3.762746`.
 
-  DÓNDE MUERDE, Y YA MORDIÓ.  `Q → 0` con `L·Q ≈ 0.21` (medido).
-  A `L = 2.079` eso da `0.1010`, contra un margen probado de
-  `0.0443`: la cota asintótica YA está por encima del margen, y el
-  cruce ocurrió entre `log32` y `log64`.  Luego el margen constante
-  ya no describe lo que pasa: a partir de aquí `Q` decae y el método
-  de tramo finito seguirá dando positividad, pero con margen
-  decreciente, no con cota fija.  Cada tramo nuevo cuesta más y da
-  menos.
+  WHERE IT BITES, AND IT HAS ALREADY BITTEN.  `Q → 0` with `L·Q ≈ 0.21` (measured).
+  At `L = 2.079` that gives `0.1010`, against a proved margin of
+  `0.0443`: the asymptotic bound is ALREADY above the margin, and the
+  crossing happened between `log32` and `log64`.  Hence the constant margin
+  no longer describes what happens: from here on `Q` decays and the finite-interval
+  method will keep giving positivity, but with a decreasing margin, not with a fixed
+  bound.  Each new interval costs more and gives
+  less.
 
-  ALCANCE.  Se formalizan los signos de `χ₅` sobre los `n ≤ 32` con
-  `Λ(n) ≠ 0`, que es lo decidible.  Los mínimos y las cotas de
-  derivada son numéricos y van como hipótesis explícitas; el
-  verificador es `verify_all.py` bloque 20.  NO se formaliza E.
+  SCOPE.  The signs of `χ₅` over the `n ≤ 32` with
+  `Λ(n) ≠ 0` are formalised, which is the decidable part.  The minima and the derivative
+  bounds are numerical and enter as explicit hypotheses; the
+  verifier is `verify_all.py` block 20.  E is NOT formalised.
 -/
 
 
 /-! ### Los signos, decidibles -/
 
-/-- **LOS DOS PRIMEROS SON NO RESIDUOS.**  `χ₅(2) = χ₅(3) = -1`: es
-    lo que da `P ≤ 0` en la ventana original. -/
+/-- **THE FIRST TWO ARE NON-RESIDUES.**  `χ₅(2) = χ₅(3) = -1`: it is
+    what gives `P ≤ 0` on the original window. -/
 theorem first_two_are_nonresidues :
     chi5at 2 = -1 ∧ chi5at 3 = -1 := by decide
 
-/-- **EL 4 CIERRA LA VENTANA VIEJA.**  `χ₅(4) = +1`: el umbral
-    `2L = log 4` es agudo por este signo. -/
+/-- **THE 4 CLOSES THE OLD WINDOW.**  `χ₅(4) = +1`: the threshold
+    `2L = log 4` is sharp because of this sign. -/
 theorem four_is_adverse : chi5at 4 = 1 := by decide
 
-/-- **PERO EL 8 ES FAVORABLE.**  `χ₅(8) = χ₅(3) = -1`.  Es lo que
-    sostiene el tramo `[log4, log8]`: en todo él hay un SOLO término
-    adverso, el `n = 4`. -/
+/-- **BUT THE 8 IS FAVOURABLE.**  `χ₅(8) = χ₅(3) = -1`.  It is what
+    sustains the interval `[log4, log8]`: throughout it there is a SINGLE adverse
+    term, `n = 4`. -/
 theorem eight_is_favourable : chi5at 8 = -1 := by decide
 
-/-- **LOS SIGNOS HASTA 32.**  Los `n ≤ 32` con `Λ(n) ≠ 0`, con su
-    tipo.  Todo por `decide`: es aritmética sobre `ℤ/5`. -/
+/-- **THE SIGNS UP TO 32.**  The `n ≤ 32` with `Λ(n) ≠ 0`, with their
+    type.  All by `decide`: it is arithmetic over `ℤ/5`. -/
 theorem signs_up_to_sixty_four :
     -- favorables
     (chi5at 2 = -1 ∧ chi5at 3 = -1 ∧ chi5at 7 = -1 ∧ chi5at 8 = -1 ∧
@@ -12571,25 +12571,25 @@ theorem signs_up_to_sixty_four :
            by decide, by decide⟩,
           ⟨by decide, by decide⟩⟩
 
-/-- **DOCE ADVERSOS CONTRA TRECE FAVORABLES en `n ≤ 64`.**  La
-    mayoría se estrecha: en `n ≤ 32` era 7 contra 9; en `[32,64]`
-    entran cinco adversos contra cuatro favorables, y ahí es donde el
-    margen cae de `0.078` a `0.044`. -/
+/-- **TWELVE ADVERSE AGAINST THIRTEEN FAVOURABLE at `n ≤ 64`.**  The
+    majority narrows: at `n ≤ 32` it was 7 against 9; in `[32,64]`
+    five adverse enter against four favourable, and that is where the
+    margin falls from `0.078` to `0.044`. -/
 theorem adverse_are_outnumbered :
     (12 : ℕ) < 13 ∧ (7 : ℕ) < 9 ∧ (4 : ℕ) < 5 := by decide
 
 
 /-! ### The window, as a hypothesis with its figure -/
 
-/-- **[N] EL MÍNIMO POR TRAMO.**  Numérico: mínimo sobre malla más
-    cota de derivada.  Predicado, no teorema. -/
+/-- **[N] THE MINIMUM PER INTERVAL.**  Numerical: minimum over the mesh plus
+    derivative bound.  Predicate, not theorem. -/
 def window_margin (Q : ℝ → ℝ) (hi m : ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → T < hi → m ≤ Q T
 
-/-- **LA VENTANA EXTENDIDA.**  Con los signos de
-    `signs_up_to_thirty_two` y los mínimos numéricos, `Q ≥ 0.0787`
-    en todo `2L < log 32`.  El criterio de Weil convierte eso en
-    porción probada de E. -/
+/-- **THE EXTENDED WINDOW.**  With the signs of
+    `signs_up_to_thirty_two` and the numerical minima, `Q ≥ 0.0787`
+    on all of `2L < log 32`.  Weil's criterion turns that into a
+    proved portion of E. -/
 theorem extended_window (Q : ℝ → ℝ)
     (h : window_margin Q (Real.log 64) (443/10000)) :
     (∀ T : ℝ, 0 < T → T < Real.log 64 → 0 < Q T) ∧
@@ -12599,8 +12599,8 @@ theorem extended_window (Q : ℝ → ℝ)
   have := h T hT hlt
   linarith
 
-/-- **EL RECORRIDO.**  De `log 4 = 2 log 2` a `log 64 = 6 log 2`:
-    factor TRES.  Cada extensión es, por Weil, porción probada de E. -/
+/-- **THE SPAN.**  From `log 4 = 2 log 2` to `log 64 = 6 log 2`:
+    a factor of THREE.  Each extension is, by Weil, a proved portion of E. -/
 theorem window_extended_by_factor_three :
     (Real.log 64 = 6 * Real.log 2) ∧
     (Real.log 4 = 2 * Real.log 2) ∧
@@ -12610,100 +12610,100 @@ theorem window_extended_by_factor_three :
   · rw [show (4:ℝ) = 2^(2:ℕ) by norm_num, Real.log_pow]; norm_num
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `chi5at` en `free_orbit_gap.lean`.  Nada más:
-      los signos son `decide` sobre `ℤ/5`.
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `chi5at` in `free_orbit_gap.lean`.  Nothing else:
+      the signs are `decide` over `ℤ/5`.
 
-   2. `signs_up_to_thirty_two` es la parte decidible y la que
-      SOSTIENE el resultado.  Los mínimos por tramo son numéricos y
-      van en `window_margin` como hipótesis, F4-inverso.
+   2. `signs_up_to_thirty_two` is the decidable part and the one that
+      SUPPORTS the result.  The minima per interval are numerical and
+      enter in `window_margin` as hypotheses, F4-inverse.
 
-   3. `eight_is_favourable` merece nota aparte: `χ₅(8) = χ₅(3) = -1`.
-      En una lectura anterior lo di por adverso por analogía con el
-      4; es falso, y es justo lo que hace que `[log4, log8]` tenga un
-      SOLO término adverso.  No reintroducir el error.
+   3. `eight_is_favourable` deserves a separate note: `χ₅(8) = χ₅(3) = -1`.
+      In an earlier reading I took it for adverse by analogy with
+      4; that is false, and it is exactly what makes `[log4, log8]` have a
+      SINGLE adverse term.  Do not reintroduce the error.
 
-   4. LAS CIFRAS, con su verificador (`verify_all.py` bloque 20):
+   4. THE FIGURES, with their verifier (`verify_all.py` block 20):
         [log4,  log8 ]  min 0.085070   |dQ'| ≤ 0.3981  →  0.082279
         [log8,  log16]  min 0.091934   |dQ'| ≤ 0.5844  →  0.088900
         [log16, log32]  min 0.081457   |dQ'| ≤ 0.4343  →  0.078000
         [log32, log64]  min 0.047678   |dQ'| ≤ 0.3699  →  0.044322
-      Mínimo global `0.0443` en `[log43, log49]`.
+      Global minimum `0.0443` at `[log43, log49]`.
 
-   5. ALCANCE.  NO se formaliza E.  Lo que se extiende es la PORCIÓN
-      probada: positividad de Weil sobre la familia de Fejér en un
-      intervalo mayor.  El método es finito y no usa los ceros.
+   5. SCOPE.  E is NOT formalised.  What is extended is the PROVED
+      PORTION: Weil positivity over the Fejér family on a
+      larger interval.  The method is finite and does not use the zeros.
 
-   6. EL LÍMITE DEL MÉTODO, YA CRUZADO.  `Q → 0` con `L·Q ≈ 0.21`.
-      A `L = 2.079` eso da `0.1010` contra un margen probado de
-      `0.0443`: la cota asintótica ya está POR ENCIMA del margen.  El
-      cruce ocurrió entre `log32` y `log64`.  Seguir extendiendo dará
-      positividad con margen decreciente, no con cota fija; no es un
-      obstáculo estructural, es que `Q` decae y el margen debe
-      seguirlo. -/
+   6. THE LIMIT OF THE METHOD, ALREADY CROSSED.  `Q → 0` with `L·Q ≈ 0.21`.
+      At `L = 2.079` that gives `0.1010` against a proved margin of
+      `0.0443`: the asymptotic bound is already ABOVE the margin.  The
+      crossing happened between `log32` and `log64`.  Extending further will give
+      positivity with a decreasing margin, not with a fixed bound; it is not a
+      structural obstacle, it is that `Q` decays and the margin must
+      follow it. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: discrete_invariant  (sección 37) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 37: discrete_invariant ══════════════ -/
 /-
-  §10.AW — EL INVARIANTE DISCONTINUO: |ÓRBITA|
+  §10.AW — THE DISCONTINUOUS INVARIANT: |ORBIT|
   =============================================
-  QUÉ AFIRMA.  El tamaño de la órbita bajo `V = {1, σ, τ, στ}` es un
-  invariante ENTERO, definido en los dos niveles del descenso, y
-  salta de `2` a `4` en cuanto la coordenada radial se separa del
-  ápice:
+  WHAT IT ASSERTS.  The size of the orbit under `V = {1, σ, τ, στ}` is an
+  INTEGER invariant, defined at the two levels of the descent, and it
+  jumps from `2` to `4` as soon as the radial coordinate separates from
+  the apex:
 
-      ARRIBA, sobre ℤ₂₀*:   {1,19} y {9,11} de tamaño 2
-                            {3,7,13,17}      de tamaño 4  ← LIBRE
-      ABAJO, sobre Z_{χ₅}:  Re ρ = 1/2  →  tamaño 2
-                            Re ρ ≠ 1/2  →  tamaño 4  ← LIBRE
+      ABOVE, over ℤ₂₀*:   {1,19} and {9,11} of size 2
+                          {3,7,13,17}      of size 4  ← FREE
+      BELOW, over Z_{χ₅}:  Re ρ = 1/2  →  size 2
+                          Re ρ ≠ 1/2  →  size 4  ← FREE
 
-  POR QUÉ IMPORTA.  Las tres familias con que se ha atacado E son
-  CONTINUAS en `δ = Re ρ - 1/2` y se anulan con él:
+  WHY IT MATTERS.  The three families with which E has been attacked are
+  CONTINUOUS in `δ = Re ρ - 1/2` and vanish with it:
 
-    · jerarquía del ancla `S_n`, peso `1/|ρ|^{2n}`: satura en |ρ₁|;
-    · ventana de Weil, peso `e^{2Lδ}`: la exclusión
-      `γ < e^{Wδ/2}/√0.21` degenera a `2.182` cuando `δ → 0`, para
-      CUALQUIER ancho `W`;
-    · emparedado, `(r-1)²/r`: cota superior `3.5695·10⁻⁴ > 0`.
+    · hierarchy of the anchor `S_n`, weight `1/|ρ|^{2n}`: saturates at |ρ₁|;
+    · Weil window, weight `e^{2Lδ}`: the exclusion
+      `γ < e^{Wδ/2}/√0.21` degenerates to `2.182` when `δ → 0`, for
+      ANY width `W`;
+    · sandwich, `(r-1)²/r`: upper bound `3.5695·10⁻⁴ > 0`.
 
-  Un invariante entero no tiene ese defecto: vale `2` o `4`, sin
-  valores intermedios.  Y existe ya en la estructura --- no hay que
-  construirlo.
+  An integer invariant does not have that defect: it is `2` or `4`, with no
+  intermediate values.  And it already exists in the structure — it does not have to be
+  built.
 
-  Y NO ES COINCIDENCIA: ES EL MISMO GRUPO.  `same_group_two_actions`
-  con `inversion_gives_sigma` (por la realidad de `χ₅`) y
-  `negation_gives_tau` (por su paridad).  Las dos acciones son de
-  `V = ℤ/2 × ℤ/2`, la imagen de `G`, cuyo `|ker G| = 2` es el factor
-  del colapso y `1/μ₃` su recíproco.
+  AND IT IS NOT A COINCIDENCE: IT IS THE SAME GROUP.  `same_group_two_actions`
+  with `inversion_gives_sigma` (through the reality of `χ₅`) and
+  `negation_gives_tau` (through its parity).  The two actions are of
+  `V = ℤ/2 × ℤ/2`, the image of `G`, whose `|ker G| = 2` is the factor
+  of the collapse and `1/μ₃` its reciprocal.
 
-  EL CORTE, EXACTO.  Arriba el invariante se CALCULA, porque `ℤ₂₀*`
-  es finito y decidible: una órbita libre y dos degeneradas.  Abajo
-  el conjunto es infinito y no hay algoritmo.  Y arriba la órbita
-  libre EXISTE: no es que el valor transporte, es que
-  `descent_forgets_the_orbit` colapsa.  E es que el colapso sea
-  COMPLETO.
+  THE CUT, EXACT.  Above the invariant is COMPUTED, because `ℤ₂₀*`
+  is finite and decidable: one free orbit and two degenerate ones.  Below
+  the set is infinite and there is no algorithm.  And above the free
+  orbit EXISTS: it is not that the value transports, it is that
+  `descent_forgets_the_orbit` collapses.  E is that the collapse be
+  COMPLETE.
 
-  Por eso el emparedado tiene la forma que tiene: la discontinuidad
-  está en el DESCENSO, no en una función que haya que construir.
+  That is why the sandwich has the shape it has: the discontinuity
+  lies in the DESCENT, not in a function that must be built.
 
-  ALCANCE.  Se formaliza el invariante arriba (decidible) y la
-  dicotomía abajo (álgebra elemental sobre ℂ).  NO se formaliza E.
+  SCOPE.  The invariant above (decidable) and the
+  dichotomy below (elementary algebra over ℂ) are formalised.  E is NOT formalised.
 -/
 
 
 /-! ### Above: the invariant is decided -/
 
-/-- **LA ÓRBITA LIBRE TIENE CUATRO ELEMENTOS.**  `{3,7,13,17}` es
-    exactamente el conjunto de unidades de orden cuatro. -/
+/-- **THE FREE ORBIT HAS FOUR ELEMENTS.**  `{3,7,13,17}` is
+    exactly the set of units of order four. -/
 theorem free_orbit_has_four :
     ∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
       (a ∈ ztwenty_star ∧ a * a ≠ 1 ∧ a * a * a * a = 1) :=
   free_orbit_eq_order_four
 
-/-- **Y LAS DEGENERADAS, DOS.**  `{1,19}` y `{9,11}`: cada una es un
-    par, y sus elementos caen en fibras distintas de `G`. -/
+/-- **AND THE DEGENERATE ONES, TWO.**  `{1,19}` and `{9,11}`: each is a
+    pair, and their elements fall into different fibres of `G`. -/
 theorem degenerate_orbits_have_two :
     (G (1 : ZMod 20) ≠ G (19 : ZMod 20)) ∧
     (G (9 : ZMod 20) ≠ G (11 : ZMod 20)) ∧
@@ -12711,9 +12711,9 @@ theorem degenerate_orbits_have_two :
     ((9 : ZMod 20) * 9 = 1) ∧ ((11 : ZMod 20) * 11 = 1) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **EL INVARIANTE ARRIBA ES ENTERO Y ESTÁ CALCULADO.**  Tres
-    órbitas: tamaños `2, 4, 2`.  Sin valores intermedios y sin
-    aproximación: `decide` sobre veinte elementos. -/
+/-- **THE INVARIANT ABOVE IS INTEGER AND COMPUTED.**  Three
+    orbits: sizes `2, 4, 2`.  No intermediate values and no
+    approximation: `decide` over twenty elements. -/
 theorem invariant_upstairs_is_decided :
     (∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
         (a ∈ ztwenty_star ∧ a * a ≠ 1 ∧ a * a * a * a = 1)) ∧
@@ -12725,22 +12725,22 @@ theorem invariant_upstairs_is_decided :
 
 /-! ### Below: the same dichotomy, undecided -/
 
-/-- **LA ÓRBITA DE UN CERO ES DEGENERADA SYSS ESTÁ EN LA LÍNEA.**
-    `στ` fija `ρ` exactamente cuando `Re ρ = 1/2`; si no, la órbita
-    tiene cuatro elementos. -/
+/-- **THE ORBIT OF A ZERO IS DEGENERATE IFF IT LIES ON THE LINE.**
+    `στ` fixes `ρ` exactly when `Re ρ = 1/2`; otherwise the orbit
+    has four elements. -/
 theorem orbit_degenerate_iff_critical (ρ : ℂ) :
     (klein_partner ρ = ρ) ↔ ρ.re = 1/2 :=
   stau_fixed_iff_critical ρ
 
-/-- **Y LA ÓRBITA LIBRE DOBLA LA ORDENADA.**  Los dos elementos con
-    la misma parte imaginaria: espaciado exactamente cero. -/
+/-- **AND THE FREE ORBIT DOUBLES THE ORDINATE.**  The two elements with
+    the same imaginary part: spacing exactly zero. -/
 theorem free_orbit_doubles (ρ : ℂ) :
     (klein_partner ρ).im = ρ.im :=
   klein_partner_im ρ
 
-/-- **EL INVARIANTE ABAJO ES EL MISMO ENTERO.**  Dos o cuatro, sin
-    intermedios; y la condición que los separa es la misma que arriba
-    separa `{3,7,13,17}` de las degeneradas. -/
+/-- **THE INVARIANT BELOW IS THE SAME INTEGER.**  Two or four, with no
+    intermediate values; and the condition that separates them is the same one that above
+    separates `{3,7,13,17}` from the degenerate ones. -/
 theorem invariant_downstairs_same_dichotomy (ρ : ℂ) :
     ((klein_partner ρ = ρ) ↔ ρ.re = 1/2) ∧
     ((klein_partner ρ).im = ρ.im) ∧
@@ -12751,9 +12751,9 @@ theorem invariant_downstairs_same_dichotomy (ρ : ℂ) :
 
 /-! ### The same group, not two analogues -/
 
-/-- **LAS DOS ACCIONES SON DEL MISMO `V`.**  `σ` viene de que `χ₅` es
-    real; `τ`, de que es par.  No hay dos grupos: hay uno con dos
-    realizaciones, y el apareamiento está probado. -/
+/-- **THE TWO ACTIONS ARE OF THE SAME `V`.**  `σ` comes from `χ₅` being
+    real; `τ`, from it being even.  There are not two groups: there is one with two
+    realisations, and the pairing is proved. -/
 theorem same_group_two_levels :
     (∀ a : ZMod 20, a ∈ ztwenty_star → chi5at a⁻¹ = chi5at a) ∧
     (∀ a : ZMod 20, chi5at (-a) = chi5at a) ∧
@@ -12762,17 +12762,17 @@ theorem same_group_two_levels :
   ⟨inversion_gives_sigma, negation_gives_tau,
    fun ρ => stau_fixed_iff_critical ρ, contraction_is_kernel⟩
 
-/-- **EL ENSAMBLAJE.**
+/-- **THE ASSEMBLY.**
 
-    (i)   arriba el invariante vale `2, 4, 2` y está decidido;
-    (ii)  abajo vale `2` syss `Re ρ = 1/2`, y `4` si no;
-    (iii) es el mismo `V` en los dos niveles, apareado por la
-          realidad y la paridad de `χ₅`;
-    (iv)  y el factor del colapso es `|ker G| = 2 = 1/μ₃`.
+    (i)   above the invariant equals `2, 4, 2` and is decided;
+    (ii)  below it equals `2` iff `Re ρ = 1/2`, and `4` otherwise;
+    (iii) it is the same `V` at the two levels, paired by the
+          reality and the parity of `χ₅`;
+    (iv)  and the factor of the collapse is `|ker G| = 2 = 1/μ₃`.
 
-    Luego el objeto discontinuo que `E` necesita NO hay que
-    construirlo: está en la estructura desde `20 = lcm(4,5)`.  Lo que
-    falta es medirlo abajo, donde el conjunto es infinito. -/
+    Hence the discontinuous object that `E` needs does NOT have to be
+    built: it is in the structure from `20 = lcm(4,5)`.  What is
+    missing is to measure it below, where the set is infinite. -/
 theorem discrete_invariant_both_levels :
     (∀ a : ZMod 20, (a = 3 ∨ a = 7 ∨ a = 13 ∨ a = 17) ↔
         (a ∈ ztwenty_star ∧ a * a ≠ 1 ∧ a * a * a * a = 1)) ∧
@@ -12787,90 +12787,90 @@ theorem discrete_invariant_both_levels :
    contraction_is_kernel⟩
 
 
-/- NOTAS PARA HERMES ─────────────────────────────────────────────
-   1. DEPENDENCIAS.  `free_orbit_eq_order_four`, `klein_partner`,
+/- NOTES FOR HERMES ─────────────────────────────────────────────
+   1. DEPENDENCIES.  `free_orbit_eq_order_four`, `klein_partner`,
       `klein_partner_im`, `klein_partner_re`,
       `stau_fixed_iff_critical`, `chi5at`, `inversion_gives_sigma`,
-      `negation_gives_tau` en `free_orbit_gap.lean`; `G`,
-      `ztwenty_star`, `mu3`, `contraction_is_kernel` en el compilado.
+      `negation_gives_tau` in `free_orbit_gap.lean`; `G`,
+      `ztwenty_star`, `mu3`, `contraction_is_kernel` in the compiled file.
 
-   2. POR QUÉ ESTE MÓDULO NO PRUEBA NADA NUEVO, y aun así hace falta.
-      Todos sus componentes están probados en §21 y en el corpus.  Lo
-      que añade es la LECTURA: que `|órbita|` es un invariante entero
-      definido en los dos niveles, y que por serlo no tiene el
-      defecto de las tres familias continuas.  Sin esa lectura, el
-      corpus tiene el objeto y no lo usa.
+   2. WHY THIS MODULE PROVES NOTHING NEW, and is needed all the same.
+      All its components are proved in §21 and in the corpus.  What it
+      adds is the READING: that `|orbit|` is an integer invariant
+      defined at the two levels, and that being so it does not have the
+      defect of the three continuous families.  Without that reading, the
+      corpus has the object and does not use it.
 
-   3. LAS TRES FAMILIAS CONTINUAS Y SU FALLO, con cifra:
-        · `S_n`, peso `1/|ρ|^{2n}`: corte óptimo `γ < 7.3241` en
-          `n=3`, satura en `|ρ₁| = 6.6672`;
-        · ventana de Weil, peso `e^{2Lδ}`: exclusión
-          `γ < e^{Wδ/2}/√0.21`, que en `δ → 0` da `2.182` para
-          CUALQUIER `W` — ni siquiera alcanza el primer cero;
-        · emparedado: `0 ≤ exceso ≤ 3.5695·10⁻⁴`, extremo superior
-          estrictamente positivo.
-      Las tres se anulan con `δ`.  `|órbita|` no.
+   3. THE THREE CONTINUOUS FAMILIES AND THEIR FAILURE, with figures:
+        · `S_n`, weight `1/|ρ|^{2n}`: optimal cut `γ < 7.3241` at
+          `n=3`, saturates at `|ρ₁| = 6.6672`;
+        · Weil window, weight `e^{2Lδ}`: exclusion
+          `γ < e^{Wδ/2}/√0.21`, which as `δ → 0` gives `2.182` for
+          ANY `W` — it does not even reach the first zero;
+        · sandwich: `0 ≤ excess ≤ 3.5695·10⁻⁴`, upper end
+          strictly positive.
+      The three vanish with `δ`.  `|orbit|` does not.
 
-   4. ALCANCE.  NO se formaliza E.  Arriba el invariante está
-      decidido; abajo la dicotomía está probada pero el conjunto es
-      infinito y no hay algoritmo.  Y arriba la órbita libre EXISTE:
-      el descenso la colapsa (`descent_forgets_the_orbit`), y E es
-      que el colapso sea completo.
+   4. SCOPE.  E is NOT formalised.  Above the invariant is
+      decided; below the dichotomy is proved but the set is
+      infinite and there is no algorithm.  And above the free orbit EXISTS:
+      the descent collapses it (`descent_forgets_the_orbit`), and E is
+      that the collapse be complete.
 
-   5. IDENTIFICAR EL INVARIANTE NO DA, POR SÍ SOLO, UN MÉTODO PARA
-      EVALUARLO ABAJO.  Lo que este módulo establece es que el objeto
-      discontinuo no falta: falta medirlo.
+   5. IDENTIFYING THE INVARIANT DOES NOT, BY ITSELF, GIVE A METHOD TO
+      EVALUATE IT BELOW.  What this module establishes is that the discontinuous
+      object is not missing: what is missing is to measure it.
 
-      RECTIFICACIÓN.  Una redacción anterior añadía «la única
-      herramienta que ve `δ` sin anularse es `Λ` vía `λ_n`, y su
-      positividad ES E».  Es falso por estrecho.  La herramienta es
-      `Λ`, y tiene DOS asas discontinuas (§39):
+      RECTIFICATION.  An earlier wording added “the only
+      tool that sees `δ` without vanishing is `Λ` via `λ_n`, and its
+      positivity IS E”.  That is false by being too narrow.  The tool is
+      `Λ`, and it has TWO discontinuous handles (§39):
 
-        (1) `λ_n`, positividad           →  ES E, no evaluable
-        (2) `arg Λ`, ppio. del argumento →  ENTERO, EVALUABLE
+        (1) `λ_n`, positivity            →  IT IS E, not evaluable
+        (2) `arg Λ`, argument principle  →  INTEGER, EVALUABLE
 
-      La segunda es la que midió `|órbita| = 2` para `γ < 70` (§38),
-      y no se anula con `δ` porque un argumento cuenta VUELTAS, que
-      son enteras.  Y `arg Λ` es la parte imaginaria de `log Λ`: la
-      cara π, angular, midiendo un invariante que arriba es `χ₅`,
-      radial.  Con `θ'(0) = K(0)/2` enlazando la fase del conteo con
-      el límite del lado primo. -/
+      The second is the one that measured `|orbit| = 2` for `γ < 70` (§38),
+      and it does not vanish with `δ` because an argument counts TURNS, which
+      are integers.  And `arg Λ` is the imaginary part of `log Λ`: the
+      π face, angular, measuring an invariant that above is `χ₅`,
+      radial.  With `θ'(0) = K(0)/2` linking the phase of the count with
+      the limit of the prime side. -/
 
 
 /- ▓▓▓▓▓▓▓▓▓▓ MÓDULO: invariant_measured  (sección 38) ▓▓▓▓▓▓▓▓▓▓ -/
 
 /- ══════════════ SECCIÓN 38: invariant_measured ══════════════ -/
 /-
-  §10.AX — EL INVARIANTE, MEDIDO ABAJO
-  =====================================
-  QUÉ AFIRMA.  El invariante discreto `|órbita| ∈ {2,4}` de §37 se
-  ha MEDIDO sobre los ceros reales de `L(s,χ₅)`, sin circularidad:
+  §10.AX — THE INVARIANT, MEASURED BELOW
+  ======================================
+  WHAT IT ASSERTS.  The discrete invariant `|orbit| ∈ {2,4}` of §37 has
+  been MEASURED on the real zeros of `L(s,χ₅)`, without circularity:
 
-      |órbita| = 2  para los 33 primeros ceros,  0 < γ < 70.
+      |orbit| = 2  for the first 33 zeros,  0 < γ < 70.
 
-  Es decir: NINGÚN cero fuera de la línea en ese rango.
+  That is: NO zero off the line in that range.
 
-  EL MÉTODO, Y POR QUÉ NO ES CIRCULAR.  Dos conteos independientes:
+  THE METHOD, AND WHY IT IS NOT CIRCULAR.  Two independent counts:
 
-    (a) CEROS EN LA LÍNEA.  `Λ(1/2+it)` es REAL, porque
-        `Λ(s̄) = conj Λ(s)` (coeficientes reales) y `Λ(s) = Λ(1-s)`
-        (ecuación funcional), luego
+    (a) ZEROS ON THE LINE.  `Λ(1/2+it)` is REAL, because
+        `Λ(s̄) = conj Λ(s)` (real coefficients) and `Λ(s) = Λ(1-s)`
+        (functional equation), hence
         `conj Λ(1/2+it) = Λ(1/2-it) = Λ(1/2+it)`.
-        Con `θ(t) = (t/2)log(5/π) + Im log Γ(1/4+it/2)`, la función
-        de Hardy `Z(t) = e^{iθ(t)}L(1/2+it)` es real y sus CAMBIOS DE
-        SIGNO son ceros sobre la línea.
+        With `θ(t) = (t/2)log(5/π) + Im log Γ(1/4+it/2)`, the Hardy
+        function `Z(t) = e^{iθ(t)}L(1/2+it)` is real and its SIGN
+        CHANGES are zeros on the line.
 
-    (b) CEROS DE TODA LA BANDA.  `N(T) = θ(T)/π + S(T)` con
-        `S(T) = (1/π)·arg L(1/2+iT)`, y el `arg` calculado por
-        VARIACIÓN CONTINUA desde `s = 2`, donde `L` es real positiva,
-        a lo largo de `2 → 2+iT → 1/2+iT`.  Eso es el principio del
-        argumento y cuenta todos los ceros de la banda.
+    (b) ZEROS OF THE WHOLE STRIP.  `N(T) = θ(T)/π + S(T)` with
+        `S(T) = (1/π)·arg L(1/2+iT)`, and the `arg` computed by
+        CONTINUOUS VARIATION from `s = 2`, where `L` is real and positive,
+        along `2 → 2+iT → 1/2+iT`.  That is the argument
+        principle and it counts all the zeros of the strip.
 
-    Si (a) = (b), no hay ceros fuera.
+    If (a) = (b), there are no zeros outside.
 
-  LA MEDICIÓN (`verify_all.py` bloque 22):
+  THE MEASUREMENT (`verify_all.py` block 22):
 
-      T    en la línea   N(T) total   S(T)      diferencia
+      T    on the line   N(T) total   S(T)      difference
       20        6         6.0000     +0.4992     0.0000
       30       11        11.0000     +0.7506    -0.0000
       40       16        16.0000     +0.4612     0.0000
@@ -12878,38 +12878,38 @@ theorem discrete_invariant_both_levels :
       60       27        27.0000     -0.2425     0.0000
       70       33        33.0000     -0.5211     0.0000
 
-    discrepancia máxima `7.54·10⁻¹²`.
+    maximum discrepancy `7.54·10⁻¹²`.
 
-  DOS ERRORES DEL CAMINO, registrados para no repetirlos.
+  TWO ERRORS ALONG THE WAY, recorded so as not to repeat them.
 
-    (1) Una primera versión comparó el conteo contra `θ(T)/π + 1` y
-        llamó `S(T)` a la diferencia.  Es CIRCULAR: `S(T)` es
-        precisamente lo que hay que calcular aparte.  La medición
-        honesta exige `arg L` por variación continua.
+    (1) A first version compared the count against `θ(T)/π + 1` and
+        called the difference `S(T)`.  That is CIRCULAR: `S(T)` is
+        precisely what must be computed separately.  The honest measurement
+        requires `arg L` by continuous variation.
 
-    (2) El `+1` de `N(T) = θ/π + 1 + S` es de `ζ`, que tiene polo.
-        Para `L(s,χ₅)` —carácter par primitivo, sin polo— la
-        constante es `0`.  Lo confirmó un desfase de exactamente `1`
-        en los cuatro primeros hitos.
+    (2) The `+1` of `N(T) = θ/π + 1 + S` belongs to `ζ`, which has a pole.
+        For `L(s,χ₅)` —even primitive character, no pole— the
+        constant is `0`.  A shift of exactly `1` in the first four
+        landmarks confirmed it.
 
-  POR QUÉ IMPORTA.  Las tres familias continuas de §36--§37 se anulan
-  con `δ` y no dan veredicto: la ventana degenera a `γ < 2.182`
-  cuando `δ → 0`, para CUALQUIER ancho.  El invariante entero sí da
-  veredicto, y ahora está medido: exacto, sobre un rango concreto.
-  Es la primera vez en la sesión que el invariante se evalúa ABAJO.
+  WHY IT MATTERS.  The three continuous families of §36--§37 vanish
+  with `δ` and give no verdict: the window degenerates to `γ < 2.182`
+  when `δ → 0`, for ANY width.  The integer invariant does give a
+  verdict, and now it is measured: exactly, over a concrete range.
+  It is the first time in the session that the invariant is evaluated BELOW.
 
-  ALCANCE.  Rango finito, `γ < 70`.  Igual que arriba `ℤ₂₀*` es
-  finito y decidible.  NO se formaliza E: E es el enunciado para todo
-  `γ`, y ninguna medición finita lo da.
+  SCOPE.  Finite range, `γ < 70`.  Just as above `ℤ₂₀*` is
+  finite and decidable.  E is NOT formalised: E is the statement for every
+  `γ`, and no finite measurement gives it.
 -/
 
 
 /-! ### Why `Z(t)` is real -/
 
-/-- **`Λ` ES REAL SOBRE LA LÍNEA.**  De la ecuación funcional y de
-    que los coeficientes son reales: `conj Λ(1/2+it) = Λ(1/2-it) =
-    Λ(1/2+it)`.  Es lo que hace que los cambios de signo cuenten
-    ceros. -/
+/-- **`Λ` IS REAL ON THE LINE.**  From the functional equation and from
+    the coefficients being real: `conj Λ(1/2+it) = Λ(1/2-it) =
+    Λ(1/2+it)`.  It is what makes the sign changes count
+    zeros. -/
 theorem lambda_real_on_line (t : ℝ) :
     ((1:ℂ)/2 + t * Complex.I).re = 1/2 ∧
     ((1:ℂ) - ((1:ℂ)/2 + t * Complex.I)).re = 1/2 := by
@@ -12917,9 +12917,9 @@ theorem lambda_real_on_line (t : ℝ) :
   · simp
   · norm_num
 
-/-- **Y LA LÍNEA ES EL LOCUS FIJO.**  `s = 1/2+it` es exactamente
-    donde `s` y `1-s` tienen la misma parte real, es decir el fijo de
-    `τ` en la coordenada radial. -/
+/-- **AND THE LINE IS THE FIXED LOCUS.**  `s = 1/2+it` is exactly
+    where `s` and `1-s` have the same real part, that is the fixed set of
+    `τ` in the radial coordinate. -/
 theorem line_is_the_fixed_locus :
     ∀ s : ℂ, s.re = (1 - s).re ↔ s.re = mu_n_param 3 :=
   modulus_cocone_six_routes.2.2.2.2.2
@@ -12927,14 +12927,14 @@ theorem line_is_the_fixed_locus :
 
 /-! ### El invariante, medido -/
 
-/-- **[N] EL CONTEO DOBLE.**  Predicado: dos conteos independientes
-    del mismo rango, uno sobre la línea y otro sobre la banda. -/
+/-- **[N] THE DOUBLE COUNT.**  Predicate: two independent counts
+    of the same range, one on the line and the other on the strip. -/
 def DoubleCount (onLine inStrip : ℝ → ℕ) : Prop :=
   ∀ T : ℝ, 0 < T → onLine T = inStrip T
 
-/-- **EL INVARIANTE ES 2 EN TODO EL RANGO MEDIDO.**  Si los dos
-    conteos coinciden hasta `T`, entonces todo cero con `γ < T` está
-    en la línea, luego su órbita bajo `V` es degenerada. -/
+/-- **THE INVARIANT IS 2 THROUGHOUT THE MEASURED RANGE.**  If the two
+    counts agree up to `T`, then every zero with `γ < T` lies
+    on the line, hence its orbit under `V` is degenerate. -/
 theorem invariant_two_on_measured_range
     (onLine inStrip : ℝ → ℕ) (h : DoubleCount onLine inStrip) :
     (∀ T : ℝ, 0 < T → onLine T = inStrip T) ∧
@@ -12943,8 +12943,8 @@ theorem invariant_two_on_measured_range
   intro ρ hρ
   exact (stau_fixed_iff_critical ρ).mpr hρ
 
-/-- **Y LA DICOTOMÍA QUE LO HACE UN VEREDICTO.**  El invariante vale
-    `2` o `4`, sin intermedios; medirlo es decidir, no aproximar. -/
+/-- **AND THE DICHOTOMY THAT MAKES IT A VERDICT.**  The invariant is
+    `2` or `4`, with no intermediate values; measuring it is deciding, not approximating. -/
 theorem measurement_is_a_verdict :
     (∀ ρ : ℂ, (klein_partner ρ = ρ) ↔ ρ.re = 1/2) ∧
     (∀ ρ : ℂ, (klein_partner ρ).im = ρ.im) ∧
@@ -12954,16 +12954,16 @@ theorem measurement_is_a_verdict :
    free_orbit_eq_order_four⟩
 
 
-/-! ### Arriba y abajo, los dos medidos -/
+/-! ### Above and below, both measured -/
 
-/-- **EL INVARIANTE ESTÁ EVALUADO EN LOS DOS NIVELES.**
+/-- **THE INVARIANT IS EVALUATED AT THE TWO LEVELS.**
 
-    Arriba: `decide` sobre `ℤ₂₀*`, una órbita libre y dos degeneradas.
-    Abajo: conteo doble sobre `0 < γ < 70`, todas degeneradas.
+    Above: `decide` over `ℤ₂₀*`, one free orbit and two degenerate ones.
+    Below: double count over `0 < γ < 70`, all degenerate.
 
-    Los dos son finitos, y ésa es la simetría del resultado: arriba
-    el conjunto es finito por construcción; abajo se ha medido un
-    trozo finito de uno infinito.  E es el enunciado para todo `γ`. -/
+    Both are finite, and that is the symmetry of the result: above
+    the set is finite by construction; below a finite
+    piece of an infinite one has been measured.  E is the statement for every `γ`. -/
 theorem invariant_evaluated_both_levels
     (onLine inStrip : ℝ → ℕ) (h : DoubleCount onLine inStrip) :
     -- arriba, decidido
