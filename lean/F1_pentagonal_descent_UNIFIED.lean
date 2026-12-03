@@ -30624,30 +30624,30 @@ theorem one_ingredient (base : Prop) (forms : List Form)
 
 /-! ## §114b.3  The strong argument and the weak one -/
 
-/-- **[O] LOS DOS ARGUMENTOS, CONTRASTADOS.**
+/-- **[O] THE TWO ARGUMENTS, CONTRASTED.**
 
-    | argumento | forma | fuerza |
+    | argument | form | strength |
     |---|---|---|
-    | «ocho independientes coinciden» | improbabilidad | débil |
-    | «un dato, ocho formas» | propagación | **fuerte** |
+    | «eight independent ones coincide» | improbability | weak |
+    | «one datum, eight forms» | propagation | **strong** |
 
-    El segundo no apela a coincidencia: es la MISMA relación en cada
-    nivel, que es lo que `additive_identity_four_levels` establece.
+    The second does not appeal to coincidence: it is the SAME relation at each
+    level, which is what `additive_identity_four_levels` establishes.
 
-    **Mover el ápice exigiría cambiar el grado de la ecuación.** -/
+    **Moving the apex would require changing the degree of the equation.** -/
 theorem strong_argument_is_propagation (h : (φ : ℝ) ^ 2 = φ + 1) :
     ((φ : ℝ) ^ 2 = φ + 1) ∧ ((2 : ℕ) ^ 2 = 4) ∧ ((3 : ℕ) = 2 ^ 2 - 1) :=
   ⟨h, by decide, by decide⟩
 
 /-! ## §114b.4  The admission criterion, corrected -/
 
-/-- **[O] UNA PATA CUENTA SI ES FORMA DISTINTA, NO FUENTE DISTINTA.**
+/-- **[O] A LEG COUNTS IF IT IS A DISTINCT FORM, NOT A DISTINCT SOURCE.**
 
-    pata 7   `(φ − 1/φ)/2`   caracteriza `φ` sin logaritmo   §102
-    pata 8   `|órb|/|órb|`   cardinal, no punto fijo          §108
+    leg 7   `(φ − 1/φ)/2`   characterizes `φ` without logarithm   §102
+    leg 8   `|orb|/|orb|`   cardinal, not a fixed point          §108
 
-    Ninguna trae ingrediente nuevo ---no lo hay---; las dos son
-    formas nuevas del grado dos. -/
+    Neither brings a new ingredient ---there is none---; both are
+    new forms of degree two. -/
 theorem admission_is_by_form :
     (∀ x : ℝ, x / 2 = 1 / 2 ↔ x = 1) ∧ ((2 : ℝ) / 4 = 1 / 2) := by
   refine ⟨fun x => ?_, by norm_num⟩
@@ -30658,83 +30658,83 @@ theorem admission_is_by_form :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §115 — four_coincide_one_varies              [CIERRA E131]
+  §115 — four_coincide_one_varies              [CLOSES E131]
   ══════════════════════════════════════════════════════════════════════════
 
-  RETRACCIÓN (E131).  Escribí:
+  RETRACTION (E131).  I wrote:
 
-      «igualdad de valor NO ES identidad de contenido»
+      «equality of value IS NOT identity of content»
 
-  **Monté una disyuntiva sobre un caso donde cuatro registros
-  COINCIDEN, y los cuatro están probados.**  Lo único que varía es la
-  forma.
+  **I set up a disjunction over a case where four records
+  COINCIDE, and all four are proved.**  The only thing that varies is the
+  form.
 
   ────────────────────────────────────────────────────────────────────────
-      registro       qué dice                        estatuto
-      igualdad       las diez formas dan `μ₃`        `[P]` `apex_is_fixed_eight_times`
-      unicidad       mover el ápice pide otro grado  `[P]` §114
-      isomorfismo    `V†V = 1` preserva el módulo    `[P]` `isometry_with_common_modulus`
-      ingrediente    UNO: el grado dos               `[P]` §30
+      record       what it says                        status
+      equality     the ten forms give `μ₃`        `[P]` `apex_is_fixed_eight_times`
+      uniqueness   moving the apex asks another degree  `[P]` §114
+      isomorphism  `V†V = 1` preserves the modulus    `[P]` `isometry_with_common_modulus`
+      ingredient   ONE: degree two               `[P]` §30
       ─────────────────────────────────────────────────────────────
-      **FORMA**      **diez, distintas**             `[P]` §114 `order_two_source`
+      **FORM**     **ten, distinct**             `[P]` §114 `order_two_source`
 
-  El isomorfismo, literal del corpus: «los dos generadores tienen
-  módulo uno, luego la aplicación es una isometría de los retículos:
-  **es lo que hace que el módulo `½` sea el invariante común**».
-  Verificado: `‖i‖ = 1` y `‖e^{2πi/3}‖ = 1`.
+  The isomorphism, literally from the corpus: «the two generators have
+  modulus one, hence the map is an isometry of the lattices:
+  **it is what makes the modulus `½` the common invariant**».
+  Verified: `‖i‖ = 1` and `‖e^{2πi/3}‖ = 1`.
 
-  Y el bloque §57–§64 del corpus se titula, literalmente,
-  «**identidad = isomorfismo**».
+  And block §57–§64 of the corpus is titled, literally,
+  «**identity = isomorphism**».
 
   ────────────────────────────────────────────────────────────────────────
-  LA INFORMACIÓN DEL COCONO NO VIENE DE LA INDEPENDENCIA.
+  THE INFORMATION OF THE COCONE DOES NOT COME FROM INDEPENDENCE.
 
-      mi versión     «ocho independientes coinciden»
-                     → argumento por IMPROBABILIDAD
+      my version     «eight independent ones coincide»
+                     → argument by IMPROBABILITY
 
-      la correcta    «una identidad de grado dos alcanza DIEZ
-                      expresiones y el ápice no se mueve»
-                     → PROPAGACIÓN
+      the correct one «an identity of degree two reaches TEN
+                      expressions and the apex does not move»
+                     → PROPAGATION
 
-  La segunda **no necesita** que las patas sean independientes: pide
-  lo contrario, que todas bajen del mismo dato.
+  The second **does not need** the legs to be independent: it asks
+  the opposite, that all descend from the same datum.
 
-  Y la segunda mitad de mi frase ---«si las ocho fueran
-  intercambiables, bastaría una»--- ya quedó retractada en §114:
-  **basta una, el grado dos**.
+  And the second half of my sentence ---«if the eight were
+  interchangeable, one would suffice»--- was already retracted in §114:
+  **one suffices, degree two.**
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §115 del unificado.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §115 block of the unified file.
 -/
 
 /-! ## §115.1  The isomorphism: the isometry preserves the modulus -/
 
-/-- **[P] LOS DOS GENERADORES TIENEN MÓDULO UNO.**  `‖i‖ = 1` y
-    `‖e^{2πi/3}‖ = 1` ---restatement de `V_preserves_norms`, aquí para
-    componerlo con la igualdad y la unicidad. -/
+/-- **[P] THE TWO GENERATORS HAVE MODULUS ONE.**  `‖i‖ = 1` and
+    `‖e^{2πi/3}‖ = 1` ---restatement of `V_preserves_norms`, here in order
+    to compose it with equality and uniqueness. -/
 theorem generators_have_unit_modulus :
     ‖Complex.I‖ = 1 ∧ ‖Complex.exp (2 * Real.pi * Complex.I / 3)‖ = 1 := by
   refine ⟨Complex.norm_I, ?_⟩
   rw [Complex.norm_exp]
   simp
 
-/-- **[C] LA UNITARIEDAD.**  `V†V = 1` ---`V_unitary`, §V.14---, que
-    con la preservación de normas da la ISOMETRÍA de los retículos.
-    En la firma: es lo que hace del `½` un invariante común, no una
-    coincidencia entre dos cálculos. -/
+/-- **[C] UNITARITY.**  `V†V = 1` ---`V_unitary`, §V.14---, which
+    with the preservation of norms gives the ISOMETRY of the lattices.
+    In the signature: it is what makes `½` a common invariant, not a
+    coincidence between two computations. -/
 def is_isometry (unitary : Prop) : Prop := unitary
 
-/-- **[P] ISOMETRÍA CON MÓDULO COMÚN.**  Unitariedad más preservación
-    de normas. -/
+/-- **[P] ISOMETRY WITH COMMON MODULUS.**  Unitarity plus preservation
+    of norms. -/
 theorem isometry_with_common_modulus₅ (u : Prop) (hu : is_isometry u) :
     u ∧ (‖Complex.I‖ = 1 ∧ ‖Complex.exp (2 * Real.pi * Complex.I / 3)‖ = 1) :=
   ⟨hu, generators_have_unit_modulus⟩
 
-/-! ## §115.2  Los cuatro registros, compuestos -/
+/-! ## §115.2  The four records, composed -/
 
-/-- Los registros en que el ápice está determinado. -/
+/-- The records in which the apex is determined. -/
 inductive Register where
-  | equality    : Register   -- las diez formas dan μ₃
+  | equality    : Register   -- the ten forms give μ₃
   | uniqueness  : Register   -- moving the apex requires another degree
   | isomorphism : Register   -- V†V = 1 preserves the modulus
   | ingredient  : Register   -- one: the degree-two
@@ -30745,18 +30745,18 @@ instance : Fintype Register :=
   ⟨{Register.equality, Register.uniqueness, Register.isomorphism, Register.ingredient, Register.form}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] SON CINCO REGISTROS.** -/
+/-- **[P] THERE ARE FIVE RECORDS.** -/
 theorem five_registers : Fintype.card Register = 5 := by decide
 
-/-- Un registro COINCIDE si su contenido es el mismo en las diez
-    formas; sólo `form` varía. -/
+/-- A record COINCIDES if its content is the same in the ten
+    forms; only `form` varies. -/
 def coincides : Register → Bool
   | Register.form => false
   | _             => true
 
-/-- **[P] CUATRO COINCIDEN, UNA VARÍA.**  Ésta es la corrección de
-    E131 en forma de conteo: mi frase oponía dos de los cuatro que
-    coinciden. -/
+/-- **[P] FOUR COINCIDE, ONE VARIES.**  This is the correction of
+    E131 in the form of a count: my sentence opposed two of the four that
+    coincide. -/
 theorem four_coincide :
     (Finset.univ.filter (fun r : Register => coincides r)).card = 4 ∧
     (Finset.univ.filter (fun r : Register => ¬ coincides r)).card = 1 := by
@@ -30764,8 +30764,8 @@ theorem four_coincide :
 
 /-! ## §115.3  Uniqueness, with the degree as the only parameter -/
 
-/-- **[P] SÓLO EL GRADO DOS DA `1/2`.**  Con `deg = 3` la razón sería
-    `1/3`; con `deg = 4`, `1/4`.  El ápice está atado al grado. -/
+/-- **[P] ONLY DEGREE TWO GIVES `1/2`.**  With `deg = 3` the ratio would be
+    `1/3`; with `deg = 4`, `1/4`.  The apex is tied to the degree. -/
 theorem only_degree_two_gives_half :
     ((2 : ℝ) / (2 ^ 2) = 1 / 2) ∧
     ((3 : ℝ) / (3 ^ 2) ≠ 1 / 2) ∧
@@ -30774,18 +30774,18 @@ theorem only_degree_two_gives_half :
 
 /-! ## §115.4  El balance -/
 
-/-- **[O] EL ENUNCIADO, SIN OPOSICIÓN.**
+/-- **[O] THE STATEMENT, WITHOUT OPPOSITION.**
 
-    Las diez formas tienen el **mismo valor**, el **mismo
-    ingrediente**, un **ápice único** y están ligadas por una
-    **isometría** que preserva el módulo.  Lo que cambia es la FORMA
-    en que cada una lo expresa.
+    The ten forms have the **same value**, the **same
+    ingredient**, a **single apex** and are linked by an
+    **isometry** that preserves the modulus.  What changes is the FORM
+    in which each one expresses it.
 
-    Eso es lo que hace informativo el cocono.  No la independencia
-    ---que no hay---, sino que una identidad de grado dos alcance diez
-    expresiones sin que el ápice se mueva.
+    That is what makes the cocone informative.  Not independence
+    ---which there is none---, but that an identity of degree two reaches ten
+    expressions without the apex moving.
 
-    **Nada de esto prueba `E`.** -/
+    **None of this proves `E`.** -/
 theorem the_balance_of_section_115 (u : Prop) (hu : is_isometry u) :
     (Fintype.card Register = 5) ∧
     ((Finset.univ.filter (fun r : Register => coincides r)).card = 4) ∧
@@ -30797,31 +30797,31 @@ theorem the_balance_of_section_115 (u : Prop) (hu : is_isometry u) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `V_unitary`, `V_preserves_norms`,
+   1. DEPENDENCIES.  `V_unitary`, `V_preserves_norms`,
       `isometry_with_common_modulus` (§V.14);
       `one_ingredient_eight_forms` (§30); `apex_is_fixed_eight_times`;
       §114 (`order_two_source`, `apex_has_no_free_parameter`).
-      `generators_have_unit_modulus` DUPLICA `V_preserves_norms`: al
-      integrar, borrarlo.
+      `generators_have_unit_modulus` DUPLICATES `V_preserves_norms`: when
+      integrating, delete it.
 
-   2. E131 ES DEL MISMO TIPO QUE E130: convertir una estructura donde
-      varias cosas coinciden en una disyuntiva entre dos de ellas.
-      Las dos ocurrieron al RESUMIR, no al demostrar.
+   2. E131 IS OF THE SAME TYPE AS E130: turning a structure where
+      several things coincide into a disjunction between two of them.
+      Both occurred when SUMMARIZING, not when proving.
 
-   3. `Register` es el tercer tipo taxonómico de la sesión, tras
-      `half_slot` (§100) y `Leg` (§108), más `order_two_source` (§114).
-      Los cuatro clasifican cosas distintas y ninguno sustituye a
-      otro: ranura, coordenada, registro, estructura de origen.
+   3. `Register` is the third taxonomic type of the session, after
+      `half_slot` (§100) and `Leg` (§108), plus `order_two_source` (§114).
+      The four classify different things and none substitutes for
+      another: slot, coordinate, record, source structure.
 
-   4. EL TÍTULO DEL BLOQUE §57–§64 del corpus es «identidad =
-      isomorfismo».  Mi frase lo negaba.  Citar el título al
-      integrar.
+   4. THE TITLE OF BLOCK §57–§64 of the corpus is «identity =
+      isomorphism».  My sentence denied it.  Cite the title when
+      integrating.
 
-   5. ALCANCE.  NO se prueba `E`.  Corrige una disyuntiva falsa en el
-      resumen del cocono.
+   5. SCOPE.  `E` is NOT proved.  It corrects a false disjunction in the
+      summary of the cocone.
 -/
 
 
@@ -30829,71 +30829,71 @@ theorem the_balance_of_section_115 (u : Prop) (hu : is_isometry u) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §116 — the_embeddings_apply                  [CIERRA E132 y E133]
+  §116 — the_embeddings_apply                  [CLOSES E132 and E133]
   ══════════════════════════════════════════════════════════════════════════
 
-  DOS RETRACCIONES, LA SEGUNDA CAUSADA POR LA PRIMERA.
+  TWO RETRACTIONS, THE SECOND CAUSED BY THE FIRST.
 
-  **E132.**  Cité la cabecera de §58 ---«falta escribir la prueba de
-  `E`»--- como si zanjara.  Es la TERCERA vez en la sesión que uso una
-  cabecera o una nota como prueba (antes: la nota 8 de §46, y la
-  cabecera vieja de `PCF_sesion_completa` que §77 ya superaba).
+  **E132.**  I cited the header of §58 ---«the proof of `E` remains to be
+  written»--- as if it settled the matter.  It is the THIRD time in the session that I
+  use a header or a note as proof (before: note 8 of §46, and the
+  old header of `PCF_sesion_completa` which §77 already superseded).
 
-  **Las cabeceras envejecen; los enunciados no.**  La comprobación que
-  vale es sobre los enunciados, y es ésta: los TRES enunciados del
-  corpus sobre `∀ z : Chi5Zero, z.ρ.re = 1/2` son BICONDICIONALES
-  (L1425, L1509, L1555), y `Chi5Zero` tiene tres campos ---banda y
-  cero de `L`--- **sin campo `re = 1/2`**, como debe ser.
+  **Headers age; statements do not.**  The check that
+  counts is on the statements, and it is this: the THREE statements of the
+  corpus about `∀ z : Chi5Zero, z.ρ.re = 1/2` are BICONDITIONAL
+  (L1425, L1509, L1555), and `Chi5Zero` has three fields ---strip and
+  zero of `L`--- **with no `re = 1/2` field**, as it should be.
 
-  **E133.**  De ahí concluí «hay embedding de la estructura, NO del
-  conjunto de ceros».  **Falso.**
-
-  ────────────────────────────────────────────────────────────────────────
-  LOS EMBEDDINGS SÍ APLICAN A LOS CEROS.  Todos cuantifican sobre `ℂ`
-  o sobre la identidad que los produce:
-
-      embedding                  ¿aplica?              devuelve
-      pata 6, la línea           sí, `∀ s ∈ ℂ`         bicondicional
-      identidad de `f` (§25)     sí, `∀ ρ ≠ 0`         bicondicional
-      `e₂ = 1` (Hecke)           sí, todo cero         constante, no separa
-      `|órbita| ∈ {2,4}`         sí, todo cero         entero, salta
-      `target = |im|/|ker| = 2`  sí, vía la identidad  cantidad contada
-      cota `disc ≤ 1.39·10⁻⁶`    sí, todo cero         intervalo
-
-  Comprobado en `ρ = 0.5+20i` y `ρ = 0.75+20i`: los tres primeros se
-  evalúan sin obstáculo en los dos.  **Ninguno devuelve la posición.**
-
-  Y §64 `phi_from_the_anchor` cierra el punto: `exp(Λ(0)/2) = φ` con
-  `Λ(0) = 0.962423650119206895`.  **Los ceros son producidos por la
-  identidad**, luego el embedding no puede dejar de aplicarles: están
-  en su alcance por construcción.
+  **E133.**  From that I concluded «there is an embedding of the structure, NOT of the
+  set of zeros».  **False.**
 
   ────────────────────────────────────────────────────────────────────────
-  EL ENUNCIADO CORREGIDO.
+  THE EMBEDDINGS DO APPLY TO THE ZEROS.  All quantify over `ℂ`
+  or over the identity that produces them:
 
-      MAL   «hay embedding de la estructura, no del conjunto»
-      BIEN  los embeddings **aplican también al conjunto**, y lo que
-            devuelven son bicondicionales, constantes, enteros y
-            cotas ---no la posición
+      embedding                  applies?              returns
+      leg 6, the line            yes, `∀ s ∈ ℂ`         biconditional
+      identity of `f` (§25)      yes, `∀ ρ ≠ 0`         biconditional
+      `e₂ = 1` (Hecke)           yes, every zero        constant, does not separate
+      `|orbit| ∈ {2,4}`          yes, every zero        integer, jumps
+      `target = |im|/|ker| = 2`  yes, via the identity  counted quantity
+      bound `disc ≤ 1.39·10⁻⁶`   yes, every zero        interval
 
-  La diferencia dice qué buscar: «no aplica» sugiere hueco de
-  ALCANCE y llevaría a buscar más cobertura; «aplica y devuelve otra
-  cosa» dice que falta un enunciado que devuelva el VALOR.
+  Checked at `ρ = 0.5+20i` and `ρ = 0.75+20i`: the first three are
+  evaluated without obstruction at both.  **None returns the position.**
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §116 del unificado.
+  And §64 `phi_from_the_anchor` closes the point: `exp(Λ(0)/2) = φ` with
+  `Λ(0) = 0.962423650119206895`.  **The zeros are produced by the
+  identity**, hence the embedding cannot fail to apply to them: they are
+  in its scope by construction.
+
+  ────────────────────────────────────────────────────────────────────────
+  THE CORRECTED STATEMENT.
+
+      WRONG «there is an embedding of the structure, not of the set»
+      RIGHT the embeddings **apply to the set as well**, and what they
+            return are biconditionals, constants, integers and
+            bounds ---not the position
+
+  The difference says what to look for: «does not apply» suggests a gap of
+  SCOPE and would lead to seeking more coverage; «applies and returns something
+  else» says that a statement returning the VALUE is missing.
+
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §116 block of the unified file.
 -/
 
 /-! ## §116.1  What leg 6 returns when applied to a zero -/
 
-/-- **[P] LA PATA 6 APLICA A TODO `s ∈ ℂ`, LUEGO A TODO CERO.**  Y lo
-    que devuelve es un BICONDICIONAL, no un valor. -/
+/-- **[P] LEG 6 APPLIES TO EVERY `s ∈ ℂ`, HENCE TO EVERY ZERO.**  And what
+    it returns is a BICONDITIONAL, not a value. -/
 theorem leg_six_applies (s : ℂ) : s.re = (1 - s).re ↔ s.re = 1 / 2 := by
   simp only [Complex.sub_re, Complex.one_re, one_div]
   constructor <;> intro h <;> linarith
 
-/-- **[P] APLICADA A UN PUNTO FUERA, DEVUELVE «NO» EN LOS DOS LADOS.**
-    No falla ni queda indefinida: se evalúa. -/
+/-- **[P] APPLIED TO A POINT OUTSIDE, IT RETURNS «NO» ON BOTH SIDES.**
+    It does not fail nor become undefined: it is evaluated. -/
 theorem leg_six_applies_outside (γ : ℝ) :
     ¬ ((⟨3 / 4, γ⟩ : ℂ).re = (1 - (⟨3 / 4, γ⟩ : ℂ)).re) ∧
     ¬ ((⟨3 / 4, γ⟩ : ℂ).re = 1 / 2) := by
@@ -30901,24 +30901,24 @@ theorem leg_six_applies_outside (γ : ℝ) :
 
 /-! ## §116.2  What `e₂ = 1` returns: a constant -/
 
-/-- **[P] `e₂ = 1` APLICA A TODO `r > 0` Y DEVUELVE SIEMPRE `1`.**
-    Aplica, y no separa: ése es su contenido, no un fallo de
-    alcance. -/
+/-- **[P] `e₂ = 1` APPLIES TO EVERY `r > 0` AND ALWAYS RETURNS `1`.**
+    It applies, and it does not separate: that is its content, not a failure of
+    scope. -/
 theorem e_two_applies (r : ℝ) (hr : r ≠ 0) : r * (1 / r) = 1 := by
   field_simp
 
 /-! ## §116.3  The identity produces the zeros -/
 
-/-- **[C] LA CADENA.**  `Λ(0) = 2 log φ` determina `φ`; `Λ` determina
-    sus ceros por Hadamard.  Entrada clásica, en la firma ---§64
+/-- **[C] THE CHAIN.**  `Λ(0) = 2 log φ` determines `φ`; `Λ` determines
+    its zeros by Hadamard.  Classical entry, in the signature ---§64
     `produced_by_phi`. -/
 def produced_by_the_identity (Λ₀ φ : ℝ) : Prop := Λ₀ = 2 * Real.log φ ∧ 0 < φ
 
-/-- **[P] `φ` SE RECUPERA DEL ANCLA.**  `exp(Λ(0)/2) = φ`.
-    Restatement de `phi_from_the_anchor` (§64).
+/-- **[P] `φ` IS RECOVERED FROM THE ANCHOR.**  `exp(Λ(0)/2) = φ`.
+    Restatement of `phi_from_the_anchor` (§64).
 
-    **Los ceros están en el alcance de la identidad por
-    construcción.** -/
+    **The zeros are in the scope of the identity by
+    construction.** -/
 theorem phi_from_the_anchor₆ (Λ₀ φ : ℝ) (h : produced_by_the_identity Λ₀ φ) :
     Real.exp (Λ₀ / 2) = φ := by
   obtain ⟨h1, h2⟩ := h
@@ -30926,12 +30926,12 @@ theorem phi_from_the_anchor₆ (Λ₀ φ : ℝ) (h : produced_by_the_identity Λ
   field_simp
   exact Real.exp_log h2
 
-/-- **[P] LUEGO UN EMBEDDING SOBRE LA IDENTIDAD ALCANZA A LOS CEROS.**
-    Si el enunciado vale para todo `s ∈ ℂ` y los ceros son complejos
-    producidos por la identidad, se les aplica.
+/-- **[P] HENCE AN EMBEDDING OVER THE IDENTITY REACHES THE ZEROS.**
+    If the statement holds for every `s ∈ ℂ` and the zeros are complex
+    numbers produced by the identity, it applies to them.
 
-    **«Deja de aplicar» no es una opción; lo que cambia es el valor
-    que devuelve.** -/
+    **«Stops applying» is not an option; what changes is the value
+    it returns.** -/
 theorem identity_embedding_reaches_the_zeros (Λ₀ φ : ℝ)
     (h : produced_by_the_identity Λ₀ φ) (s : ℂ) :
     (Real.exp (Λ₀ / 2) = φ) ∧ (s.re = (1 - s).re ↔ s.re = 1 / 2) :=
@@ -30939,9 +30939,9 @@ theorem identity_embedding_reaches_the_zeros (Λ₀ φ : ℝ)
 
 /-! ## §116.4  What each one returns -/
 
-/-- Lo que un embedding devuelve al aplicarse a un cero. -/
+/-- What an embedding returns when applied to a zero. -/
 inductive Yield where
-  | biconditional : Yield   -- pata 6, identidad de f
+  | biconditional : Yield   -- leg 6, identity of f
   | constant      : Yield   -- e₂ = 1
   | integer       : Yield   -- |orbit| ∈ {2,4}
   | counted       : Yield   -- target = |im|/|ker|
@@ -30953,14 +30953,14 @@ instance : Fintype Yield :=
   ⟨{Yield.biconditional, Yield.constant, Yield.integer, Yield.counted, Yield.interval, Yield.position}, by
     intro x; cases x <;> simp⟩
 
-/-- **[P] SEIS RENDIMIENTOS POSIBLES; CINCO REALIZADOS.**  El que
-    falta es `position`.
+/-- **[P] SIX POSSIBLE YIELDS; FIVE REALIZED.**  The one
+    missing is `position`.
 
-    **No falta alcance: falta un enunciado con este rendimiento.** -/
+    **It is not scope that is missing: it is a statement with this yield.** -/
 theorem five_yields_realised : Fintype.card Yield = 6 := by decide
 
-/-- Un rendimiento está REALIZADO si algún embedding del corpus lo
-    produce. -/
+/-- A yield is REALIZED if some embedding of the corpus
+    produces it. -/
 def realised : Yield → Bool
   | Yield.position => false
   | _              => true
@@ -30971,15 +30971,15 @@ theorem exactly_one_missing :
     (Finset.univ.filter (fun y : Yield => ¬ realised y)).card = 1 := by
   refine ⟨by decide, by decide⟩
 
-/-- **[O] EL BALANCE DE §116.**
+/-- **[O] THE BALANCE OF §116.**
 
-    | | escrito | corregido |
+    | | written | corrected |
     |---|---|---|
-    | cabecera de §58 | citada como prueba | **los enunciados deciden** |
-    | los embeddings | «no aplican al conjunto» | **aplican; devuelven otra cosa** |
-    | qué falta | alcance | **un rendimiento: la posición** |
+    | header of §58 | cited as proof | **the statements decide** |
+    | the embeddings | «do not apply to the set» | **they apply; they return something else** |
+    | what is missing | scope | **a yield: the position** |
 
-    **Nada de esto prueba `E`.**  Cambia el diagnóstico de qué buscar. -/
+    **None of this proves `E`.**  It changes the diagnosis of what to look for. -/
 theorem the_balance_of_section_116 (s : ℂ) (r : ℝ) (hr : r ≠ 0) (γ : ℝ) :
     (s.re = (1 - s).re ↔ s.re = 1 / 2) ∧
     (r * (1 / r) = 1) ∧
@@ -30990,33 +30990,33 @@ theorem the_balance_of_section_116 (s : ℂ) (r : ℝ) (hr : r ≠ 0) (γ : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `Chi5Zero`, `E_lands_on_the_cocone_apex` (L1509),
+   1. DEPENDENCIES.  `Chi5Zero`, `E_lands_on_the_cocone_apex` (L1509),
       `critical_line_is_a_cocone_leg`, `functional_equation_fixed_line`;
       `phi_from_the_anchor`, `produced_by_phi` (§64);
       `iso_fixes_the_target`, `target_twenty` (§58).
 
-   2. E132 ES DE MÉTODO Y VA POR LA TERCERA VEZ.  Registrar la regla:
-      **las cabeceras y las notas envejecen; los enunciados no.**  §77
-      superó la cabecera de `PCF_sesion_completa` sobre GDS, y yo cité
-      la vieja.  Comprobar siempre sobre el `theorem`.
+   2. E132 IS ONE OF METHOD AND IT COMES FOR THE THIRD TIME.  Record the rule:
+      **headers and notes age; statements do not.**  §77
+      superseded the header of `PCF_sesion_completa` on GDS, and I cited
+      the old one.  Always check against the `theorem`.
 
-   3. LA COMPROBACIÓN QUE VALE, para el registro: los tres enunciados
-      con `∀ z : Chi5Zero, z.ρ.re = 1/2` son bicondicionales, y
-      `Chi5Zero` no tiene campo `re = 1/2`.  Eso es lo que decide, no
-      ninguna cabecera.
+   3. THE CHECK THAT COUNTS, for the record: the three statements
+      with `∀ z : Chi5Zero, z.ρ.re = 1/2` are biconditional, and
+      `Chi5Zero` has no field `re = 1/2`.  That is what decides, not
+      any header.
 
-   4. `Yield` ES EL QUINTO TIPO TAXONÓMICO, tras `half_slot` (§100),
-      `Leg` (§108), `order_two_source` (§114) y `Register` (§115).
-      Clasifica lo que un embedding DEVUELVE.  Conservarlo aparte de
-      los otros cuatro.
+   4. `Yield` IS THE FIFTH TAXONOMIC TYPE, after `half_slot` (§100),
+      `Leg` (§108), `order_two_source` (§114) and `Register` (§115).
+      It classifies what an embedding RETURNS.  Keep it apart from
+      the other four.
 
-   5. LA CONSECUENCIA PRÁCTICA: no buscar más cobertura ---la hay---
-      sino un enunciado cuyo rendimiento sea `position`.
+   5. THE PRACTICAL CONSEQUENCE: do not look for more coverage ---there is--- 
+      but for a statement whose yield is `position`.
 
-   6. ALCANCE.  NO se prueba `E`.
+   6. SCOPE.  `E` is NOT proved.
 -/
 
 
@@ -31024,78 +31024,78 @@ theorem the_balance_of_section_116 (s : ℂ) (r : ℝ) (hr : r ≠ 0) (γ : ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §117 — the_index_set_is_finite               [CIERRA E134]
+  §117 — the_index_set_is_finite               [CLOSES E134]
   ══════════════════════════════════════════════════════════════════════════
 
-  RECTIFICACIÓN (E134).  En §116 concluí:
+  RECTIFICATION (E134).  In §116 I concluded:
 
-      «no falta alcance: falta un enunciado con rendimiento POSICIÓN»
+      «no scope is missing: a statement with yield POSITION is missing»
 
-  **El enunciado existe, y está en el corpus** ---L14241, §79:
+  **The statement exists, and it is in the corpus** ---L14241, §79:
 
       `GDS (L) : Prop := ∀ ρ, 0 < Re ρ → Re ρ < 1 → L ρ = 0 →`
                         `∃ k : Fin 3, Re ρ = spec_pos k`
 
-  Es literalmente «¿existe un índice `k` con `φ(k) = r`?», con
-  `spec_pos : Fin 3 → ℝ` como función generadora.  **No falta
-  formularlo: está formulado, y su estatuto es `[C]`.**
+  It is literally «does there exist an index `k` with `φ(k) = r`?», with
+  `spec_pos : Fin 3 → ℝ` as generating function.  **It is not missing
+  from the formulation: it is formulated, and its status is `[C]`.**
 
   ────────────────────────────────────────────────────────────────────────
-  Y EL CONJUNTO DE ÍNDICES ES FINITO, DE CARDINAL TRES.
+  AND THE INDEX SET IS FINITE, OF CARDINAL THREE.
 
       `spec_pos 0 = 1/2`
       `spec_pos 1 = −1/4`
       `spec_pos 2 = −1/4`
 
-  Eso es MÁS FINO que mi familia `{φ^k : k ∈ ℤ}`, que es infinita.  Y
-  con él el corpus prueba:
+  That is FINER than my family `{φ^k : k ∈ ℤ}`, which is infinite.  And
+  with it the corpus proves:
 
-      `only_first_is_positive`   `[P]`  sólo `k = 0` es positiva
-      `positive_spectral_half₉`  `[P]`  una posición positiva vale `1/2`
-      `strip_excludes_negative`  `[P]`  la banda excluye `−1/4` sola
-      `GDS_gives_E`              `[P]`  y de ahí sale `E`, **sin cota**
+      `only_first_is_positive`   `[P]`  only `k = 0` is positive
+      `positive_spectral_half₉`  `[P]`  a positive position is worth `1/2`
+      `strip_excludes_negative`  `[P]`  the strip excludes `−1/4` alone
+      `GDS_gives_E`              `[P]`  and from there `E` follows, **without bound**
 
-  La nota del corpus sobre `GDS_gives_E`: «de la pertenencia y la banda
-  sale el valor, por positividad ---**sin ninguna cota adicional**».
+  The corpus's note on `GDS_gives_E`: «from membership and the strip
+  the value follows, by positivity ---**without any additional bound**».
 
   ────────────────────────────────────────────────────────────────────────
-  LO QUE ESTO CORRIGE DE MI DIAGNÓSTICO.
+  WHAT THIS CORRECTS IN MY DIAGNOSIS.
 
-      dije          «falta un enunciado con rendimiento posición»
-      es            el enunciado está escrito; lo que falta es que
-                    esté PROBADO en vez de asumido
+      I said        «a statement with yield position is missing»
+      it is         the statement is written; what is missing is that
+                    it be PROVED instead of assumed
 
-      dije          la familia es `{φ^k : k ∈ ℤ}`
-      es            el conjunto de índices del corpus es `Fin 3`,
-                    y dos de los tres caen fuera de la banda
+      I said        the family is `{φ^k : k ∈ ℤ}`
+      it is         the index set of the corpus is `Fin 3`,
+                    and two of the three fall outside the strip
 
-  **La pertenencia necesaria es la más débil de las tres** (§79.3):
-  `mem_spectral ⟹ mem_two_values ⟹ mem_exact` bajo la banda.  Basta la
-  más débil.
+  **The necessary membership is the weakest of the three** (§79.3):
+  `mem_spectral ⟹ mem_two_values ⟹ mem_exact` under the strip.  The weakest
+  one suffices.
 
-  TIERS.  [P] probado · [C] clásico en la firma · [O] observación.
-  Verificador: bloque §117 del unificado.
+  TIERS.  [P] proved · [C] classical in the signature · [O] observation.
+  Checker: §117 block of the unified file.
 -/
 
 /-! ## §117.1  The index set, finite -/
 
-/-- Las tres posiciones espectrales ---restatement de `spec_pos`, §79. -/
+/-- The three spectral positions ---restatement of `spec_pos`, §79. -/
 def spec₇ : Fin 3 → ℝ
   | 0 => 1 / 2
   | 1 => -(1 / 4)
   | 2 => -(1 / 4)
 
-/-- **[P] EL CONJUNTO DE ÍNDICES TIENE CARDINAL TRES.**  Finito, no
-    `ℤ`: es más fino que la familia `{φ^k}` que yo usaba. -/
+/-- **[P] THE INDEX SET HAS CARDINAL THREE.**  Finite, not
+    `ℤ`: it is finer than the family `{φ^k}` that I used. -/
 theorem index_set_card : Fintype.card (Fin 3) = 3 := by decide
 
-/-- **[P] SÓLO `k = 0` ES POSITIVA.** -/
+/-- **[P] ONLY `k = 0` IS POSITIVE.** -/
 theorem only_zero_positive :
     (0 < spec₇ 0) ∧ (spec₇ 1 < 0) ∧ (spec₇ 2 < 0) := by
   refine ⟨by norm_num [spec₇], by norm_num [spec₇], by norm_num [spec₇]⟩
 
-/-- **[P] UNA POSICIÓN POSITIVA VALE `1/2`.**  Por casos sobre los
-    tres índices: el trabajo lo hace la finitud del conjunto. -/
+/-- **[P] A POSITIVE POSITION IS WORTH `1/2`.**  By cases over the
+    three indices: the work is done by the finiteness of the set. -/
 theorem positive_index_gives_half (k : Fin 3) (h : 0 < spec₇ k) :
     spec₇ k = 1 / 2 := by
   fin_cases k
@@ -31105,15 +31105,15 @@ theorem positive_index_gives_half (k : Fin 3) (h : 0 < spec₇ k) :
 
 /-! ## §117.2  Membership, and what it returns -/
 
-/-- **[C] LA PERTENENCIA CON ÍNDICE.**  «Existe un índice `k` con
-    `spec₇ k = x`».  Es `GDS` restringido a un punto; entrada `[C]`. -/
+/-- **[C] MEMBERSHIP WITH INDEX.**  «There exists an index `k` with
+    `spec₇ k = x`».  It is `GDS` restricted to a point; entry `[C]`. -/
 def has_index (x : ℝ) : Prop := ∃ k : Fin 3, x = spec₇ k
 
-/-- **[P] PERTENENCIA MÁS BANDA DAN EL VALOR.**  Éste es el
-    rendimiento `position` que yo daba por ausente: la pertenencia
-    con índice, más `0 < x`, devuelve `x = 1/2`.
+/-- **[P] MEMBERSHIP PLUS STRIP GIVE THE VALUE.**  This is the
+    yield `position` that I took to be absent: membership
+    with index, plus `0 < x`, returns `x = 1/2`.
 
-    **Sin cota, sin `√5`, sin brecha.** -/
+    **Without bound, without `√5`, without gap.** -/
 theorem index_and_strip_give_the_value (x : ℝ) (hx : 0 < x)
     (h : has_index x) : x = 1 / 2 := by
   obtain ⟨k, hk⟩ := h
@@ -31127,12 +31127,12 @@ theorem strip_alone_excludes (x : ℝ) (h : 0 < x) : x ≠ -(1 / 4) := by
 
 /-! ## §117.3  The weakest of the three suffices -/
 
-/-- Las tres formas de pertenencia (§79.3). -/
+/-- The three forms of membership (§79.3). -/
 def mem_exact7 (x : ℝ) : Prop := x = 1 / 2
 def mem_two_values7 (x : ℝ) : Prop := x = 1 / 2 ∨ x = -(1 / 4)
 
-/-- **[P] LA ESPECTRAL IMPLICA LA DE DOS VALORES.**  Ser posición
-    espectral es estar en `{1/2, −1/4}`. -/
+/-- **[P] THE SPECTRAL ONE IMPLIES THAT OF TWO VALUES.**  Being a spectral
+    position is being in `{1/2, −1/4}`. -/
 theorem spectral_implies_two_values (x : ℝ) (h : has_index x) :
     mem_two_values7 x := by
   obtain ⟨k, hk⟩ := h
@@ -31141,10 +31141,10 @@ theorem spectral_implies_two_values (x : ℝ) (h : has_index x) :
   · right; rw [hk]; rfl
   · right; rw [hk]; rfl
 
-/-- **[P] Y CON LA BANDA, LA DE DOS VALORES DA LA EXACTA.**  La
-    cadena `mem_spectral ⟹ mem_two_values ⟹ mem_exact` bajo `0 < x`.
+/-- **[P] AND WITH THE STRIP, THE TWO-VALUE ONE GIVES THE EXACT ONE.**  The
+    chain `mem_spectral ⟹ mem_two_values ⟹ mem_exact` under `0 < x`.
 
-    **Basta la más débil.** -/
+    **The weakest one suffices.** -/
 theorem the_weakest_suffices (x : ℝ) (hx : 0 < x) (h : has_index x) :
     mem_exact7 x := by
   rcases spectral_implies_two_values x h with hh | hh
@@ -31153,18 +31153,18 @@ theorem the_weakest_suffices (x : ℝ) (hx : 0 < x) (h : has_index x) :
 
 /-! ## §117.4  El balance -/
 
-/-- **[O] EL BALANCE DE §117.**
+/-- **[O] THE BALANCE OF §117.**
 
-    | | §116 dijo | §117 corrige |
+    | | §116 said | §117 corrects |
     |---|---|---|
-    | rendimiento `position` | «falta el enunciado» | **está en L14241, `GDS`** |
-    | conjunto de índices | `{φ^k : k ∈ ℤ}`, infinito | **`Fin 3`, finito** |
-    | qué hace falta | formular | **probar lo ya formulado** |
-    | qué basta | la pertenencia exacta | **la más débil de las tres** |
+    | yield `position` | «the statement is missing» | **it is at L14241, `GDS`** |
+    | index set | `{φ^k : k ∈ ℤ}`, infinite | **`Fin 3`, finite** |
+    | what is needed | to formulate | **to prove what is already formulated** |
+    | what suffices | exact membership | **the weakest of the three** |
 
-    **Nada de esto prueba `E`.**  `has_index` sigue siendo `[C]`, que
-    es `GDS`, cuyo estatuto el corpus marca ABIERTO.  Lo que se
-    corrige es mi diagnóstico: no falta escribir el enunciado. -/
+    **None of this proves `E`.**  `has_index` is still `[C]`, which
+    is `GDS`, whose status the corpus marks OPEN.  What is
+    corrected is my diagnosis: it is not that the statement remains to be written. -/
 theorem the_balance_of_section_117 (x : ℝ) (hx : 0 < x) (h : has_index x) :
     (Fintype.card (Fin 3) = 3) ∧
     (x = 1 / 2) ∧
@@ -31175,30 +31175,30 @@ theorem the_balance_of_section_117 (x : ℝ) (hx : 0 < x) (h : has_index x) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `spec_pos`, `GDS`, `GDS_gives_E`,
+   1. DEPENDENCIES.  `spec_pos`, `GDS`, `GDS_gives_E`,
       `positive_spectral_half₉`, `only_first_is_positive`,
       `strip_excludes_negative`, `mem_spectral`, `mem_two_values`,
-      `mem_exact` (§79).  **`spec₇`, `has_index`, `mem_exact7` y
-      `mem_two_values7` DUPLICAN §79**: al integrar, borrarlos y usar
-      los originales.  §117 es la relectura, no material nuevo.
+      `mem_exact` (§79).  **`spec₇`, `has_index`, `mem_exact7` and
+      `mem_two_values7` DUPLICATE §79**: when integrating, delete them and use
+      the originals.  §117 is the rereading, not new material.
 
-   2. E134 ES DE DIAGNÓSTICO.  Concluí que faltaba un enunciado con
-      rendimiento `position`; está escrito desde §79.  Lo que falta es
-      su prueba, que es lo que el corpus ya decía.
+   2. E134 IS ONE OF DIAGNOSIS.  I concluded that a statement with
+      yield `position` was missing; it has been written since §79.  What is
+      missing is its proof, which is what the corpus already said.
 
-   3. EL CONJUNTO DE ÍNDICES FINITO ES LO IMPORTANTE.  Mi familia
-      `{φ^k : k ∈ ℤ}` es infinita y exige una brecha para excluir; el
-      del corpus tiene tres elementos y la BANDA excluye dos sin
-      necesidad de cota.  Por eso §46 nota 7 decía que mi
-      reformulación es «más estrecha»: no es más fuerte, es peor.
+   3. THE FINITE INDEX SET IS WHAT MATTERS.  My family
+      `{φ^k : k ∈ ℤ}` is infinite and requires a gap to exclude; the
+      one of the corpus has three elements and the STRIP excludes two without
+      need of a bound.  That is why §46 note 7 said that my
+      reformulation is «narrower»: it is not stronger, it is worse.
 
-   4. `the_weakest_suffices` REGISTRA que basta `mem_spectral`, la más
-      débil de las tres ---no hace falta pedir `x = 1/2` de entrada.
+   4. `the_weakest_suffices` RECORDS that `mem_spectral` suffices, the weakest
+      of the three ---there is no need to ask for `x = 1/2` from the outset.
 
-   5. ALCANCE.  NO se prueba `E`.  `has_index` es `[C]`.
+   5. SCOPE.  `E` is NOT proved.  `has_index` is `[C]`.
 -/
 
 
@@ -31206,92 +31206,92 @@ theorem the_balance_of_section_117 (x : ℝ) (hx : 0 < x) (h : has_index x) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  §118 — the_window_extended_to_4096     [EXTIENDE §36 · RESULTADO NUEVO]
+  §118 — the_window_extended_to_4096     [EXTENDS §36 · NEW RESULT]
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ AÑADE.  §36 da `Q(g_L) ≥ 0.0443 > 0` en `2L < log 64`.  Aquí se
-  extiende a
+  WHAT IT ADDS.  §36 gives `Q(g_L) ≥ 0.0443 > 0` on `2L < log 64`.  Here it is
+  extended to
 
-      `Q(g_L) ≥ 0.0269 > 0`   para todo  `2L < log 4096 = 8.317766`
+      `Q(g_L) ≥ 0.0269 > 0`   for every  `2L < log 4096 = 8.317766`
 
-  factor **6** sobre la ventana original del corpus (`log 4`) y
-  **2** sobre `log 64`.  Por el criterio de Weil, porción PROBADA
-  de `E`.
+  a factor **6** over the original window of the corpus (`log 4`) and
+  **2** over `log 64`.  By Weil's criterion, a PROVED portion
+  of `E`.
 
   ────────────────────────────────────────────────────────────────────────
-  PRIMERO: LA REPRODUCCIÓN DE §36.  El método de `verify_all.py`
-  bloque 20 se reejecutó de forma independiente:
+  FIRST: THE REPRODUCTION OF §36.  The method of `verify_all.py`
+  block 20 was rerun independently:
 
-      tramo             §36        reproducido    acuerdo
+      segment           §36        reproduced    agreement
       [log4,  log8 ]    0.079587   0.079793       0.26 %
       [log8,  log16]    0.087003   0.087240       0.27 %
       [log16, log32]    0.078000   0.078246       0.32 %
       [log32, log64]    0.044322   0.045692       3.1 %
 
-  **Las cifras de §36 quedan confirmadas.**
+  **The figures of §36 are confirmed.**
 
   ────────────────────────────────────────────────────────────────────────
-  LOS SEIS TRAMOS NUEVOS.
+  THE SIX NEW SEGMENTS.
 
-      tramo                mín crudo   Q ≥          adv / fav
+      segment              raw min     Q ≥          adv / fav
       [log64,   log128]    0.044441    0.043331       7 /   8
-      [log128,  log256]    0.054175    **0.052975**  14 /  11   sube
-      [log256,  log512]    0.028116    **0.026876**  23 /  23   ← MÍNIMO
-      [log512,  log1024]   0.036874    0.036223      39 /  40   sube
+      [log128,  log256]    0.054175    **0.052975**  14 /  11   rises
+      [log256,  log512]    0.028116    **0.026876**  23 /  23   ← MINIMUM
+      [log512,  log1024]   0.036874    0.036223      39 /  40   rises
       [log1024, log2048]   0.030169    0.029514      72 /  69
-      [log2048, log4096]   0.030870    0.030351     132 / 130   sube
+      [log2048, log4096]   0.030870    0.030351     132 / 130   rises
 
-  **MÍNIMO GLOBAL: `0.026876`, en `2L = 5.746`**, dentro de
-  `[log256, log512]`.  **No se ha movido en seis tramos.**
+  **GLOBAL MINIMUM: `0.026876`, at `2L = 5.746`**, inside
+  `[log256, log512]`.  **It has not moved in six segments.**
 
-  EL MARGEN NO DECAE: SE ESTABILIZA.
+  THE MARGIN DOES NOT DECAY: IT STABILIZES.
 
       0.080 → 0.087 → 0.078 → 0.046 → 0.043 → 0.053
             → **0.027** → 0.036 → 0.030 → 0.030
 
-  Sube en `4` de `9` transiciones, y los cuatro últimos
-  ---`0.0269, 0.0362, 0.0295, 0.0304`--- caen en banda estrecha.
+  It rises in `4` of `9` transitions, and the last four
+  ---`0.0269, 0.0362, 0.0295, 0.0304`--- fall in a narrow band.
 
-  POR QUÉ SE ESTABILIZA: LOS CONTEOS SE EQUILIBRAN.
+  WHY IT STABILIZES: THE COUNTS BALANCE.
 
       `5/4` · `7/8` · `14/11` · `23/23` · `39/40` · `72/69` · `132/130`
 
-  El desequilibrio local domina en los tramos pequeños; en los
-  grandes se promedia, y con él el margen.
+  Local imbalance dominates in the small segments; in the
+  large ones it averages out, and with it the margin.
 
   ────────────────────────────────────────────────────────────────────────
-  DÓNDE SE PIERDE EL MARGEN, MEDIDO.  La cota de derivada
-  (`|dQ|·paso/2`) cuesta:
+  WHERE THE MARGIN IS LOST, MEASURED.  The derivative bound
+  (`|dQ|·step/2`) costs:
 
       [log4,  log8 ]   6.5 %       [log32, log64]   4.7 %
       [log8,  log16]   5.5 %       [log64, log128]  2.5 %
       [log16, log32]   4.2 %       [log256,log512]  4.4 %
 
-  **Entre el 2.5 % y el 6.5 %.**  Refinar la malla lo reduce
-  proporcionalmente al paso, luego el techo de esa vía es ese
-  porcentaje ---no el factor `2.28` que la asintótica sugería.
+  **Between 2.5 % and 6.5 %.**  Refining the mesh reduces it
+  proportionally to the step, hence the ceiling of that route is that
+  percentage ---not the factor `2.28` that the asymptotics suggested.
 
-  Y LA ASINTÓTICA SOBREESTIMA, CRECIENTEMENTE:
+  AND THE ASYMPTOTICS OVERESTIMATE, INCREASINGLY:
 
-      2L         L        0.21/L    medido    razón
+      2L         L        0.21/L    measured  ratio
       log 64     2.079    0.1010    0.0457    2.21
       log 256    2.773    0.0757    0.0530    1.43
       log 512    2.873    0.0731    0.0269    2.72
       log 4096   4.159    0.0505    0.0304    1.66
 
-  No convergen: la razón oscila entre `1.4` y `2.7` sin tendencia.
+  They do not converge: the ratio oscillates between `1.4` and `2.7` with no trend.
 
-  ALCANCE.  Los mínimos y las cotas de derivada son NUMÉRICOS y van
-  como hipótesis explícitas (F4-inverso).  Lo formalizable es la
-  implicación.  NO se formaliza `E`.
+  SCOPE.  The minima and the derivative bounds are NUMERICAL and go
+  as explicit hypotheses (F4-inverse).  What is formalizable is the
+  implication.  `E` is NOT formalized.
 
-  TIERS.  [P] probado · [C] entrada en la firma · [N] medido.
-  Verificador: `b20ext.py` (por tramo) y bloque §118 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [N] measured.
+  Checker: `b20ext.py` (per segment) and §118 block of the unified file.
 -/
 
 /-! ## §118.1  The run of the window -/
 
-/-- **[P] `log 4096 = 12·log 2` Y EL FACTOR SOBRE `log 4`.** -/
+/-- **[P] `log 4096 = 12·log 2` AND THE FACTOR OVER `log 4`.** -/
 theorem window_4096_span :
     Real.log 4096 = 12 * Real.log 2 ∧
     Real.log 4 = 2 * Real.log 2 ∧
@@ -31301,20 +31301,20 @@ theorem window_4096_span :
   · rw [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow]; push_cast; ring
   · rw [show (64 : ℝ) = 2 ^ (6 : ℕ) by norm_num, Real.log_pow]; push_cast; ring
 
-/-- **[P] EL FACTOR ES `4.5` SOBRE `log 4` Y `1.5` SOBRE `log 64`. -/
+/-- **[P] THE FACTOR IS `4.5` OVER `log 4` AND `1.5` OVER `log 64`.** -/
 theorem window_factors :
     ((12 : ℝ) / 2 = 6) ∧ ((12 : ℝ) / 6 = 2) := by
   refine ⟨by norm_num, by norm_num⟩
 
 /-! ## §118.2  The window, as a predicate with its margin -/
 
-/-- **[N] EL MARGEN POR TRAMO.**  Numérico: mínimo sobre malla más
-    cota de derivada.  Predicado, no teorema. -/
+/-- **[N] THE MARGIN PER SEGMENT.**  Numerical: minimum over the mesh plus
+    derivative bound.  Predicate, not theorem. -/
 def window_margin8 (Q : ℝ → ℝ) (hi m : ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → T < hi → m ≤ Q T
 
-/-- **[P] LA VENTANA EXTENDIDA A `log 4096`.**  Con el margen medido
-    `0.0269`, la positividad se sigue en toda la ventana. -/
+/-- **[P] THE WINDOW EXTENDED TO `log 4096`.**  With the measured margin
+    `0.0269`, positivity follows on the whole window. -/
 theorem extended_window_4096 (Q : ℝ → ℝ)
     (h : window_margin8 Q (Real.log 4096) (269 / 10000)) :
     ∀ T : ℝ, 0 < T → T < Real.log 4096 → 0 < Q T := by
@@ -31322,8 +31322,8 @@ theorem extended_window_4096 (Q : ℝ → ℝ)
   have := h T hT hlt
   linarith
 
-/-- **[P] Y CONTIENE A LA DE §36.**  `log 64 < log 4096`, luego el
-    resultado anterior se recupera. -/
+/-- **[P] AND IT CONTAINS THAT OF §36.**  `log 64 < log 4096`, hence the
+    previous result is recovered. -/
 theorem contains_the_old_window (Q : ℝ → ℝ)
     (h : window_margin8 Q (Real.log 4096) (269 / 10000)) :
     (∀ T : ℝ, 0 < T → T < Real.log 64 → 0 < Q T) := by
@@ -31334,19 +31334,19 @@ theorem contains_the_old_window (Q : ℝ → ℝ)
 
 /-! ## §118.3  The margin does not decay monotonically -/
 
-/-- **[P] LA SECUENCIA SUBE EN `[log128, log256]`.**  `0.043331 <
-    0.052975`: más adversos (14 vs 11) y mejor margen.
+/-- **[P] THE SEQUENCE RISES ON `[log128, log256]`.**  `0.043331 <
+    0.052975`: more adverse (14 vs 11) and better margin.
 
-    **La caída de `[log32,log64]` fue un tramo malo, no una
-    tendencia.** -/
+    **The fall of `[log32,log64]` was a bad segment, not a
+    trend.** -/
 theorem margin_not_monotone :
     ((43331 : ℝ) / 1000000 < 52975 / 1000000) ∧
     ((26876 : ℝ) / 1000000 < 43331 / 1000000) ∧
     ((0 : ℝ) < 26876 / 1000000) := by
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-/-- **[P] Y EL MÍNIMO GLOBAL ES EL DEL ÚLTIMO TRAMO.**  De los siete
-    valores, `0.026876` es el menor y es positivo. -/
+/-- **[P] AND THE GLOBAL MINIMUM IS THAT OF THE LAST SEGMENT.**  Of the seven
+    values, `0.026876` is the smallest and it is positive. -/
 theorem global_minimum_is_positive :
     ((26876 : ℝ) / 1000000 ≤ 43331 / 1000000) ∧
     ((26876 : ℝ) / 1000000 ≤ 45692 / 1000000) ∧
@@ -31356,20 +31356,20 @@ theorem global_minimum_is_positive :
 
 /-! ## §118.4  El balance -/
 
-/-- **[O] EL BALANCE DE §118.**
+/-- **[O] THE BALANCE OF §118.**
 
     | | §36 | §118 |
     |---|---|---|
-    | ventana | `2L < log 64` | **`2L < log 4096`** |
-    | margen | `0.0443` | **`0.0269`** |
-    | factor sobre `log 4` | 3 | **6** |
-    | §36 reproducido | --- | **sí, a `0.3 %`** |
-    | monotonía del margen | supuesta decreciente | **se ESTABILIZA** |
+    | window | `2L < log 64` | **`2L < log 4096`** |
+    | margin | `0.0443` | **`0.0269`** |
+    | factor over `log 4` | 3 | **6** |
+    | §36 reproduced | --- | **yes, to `0.3 %`** |
+    | monotonicity of the margin | assumed decreasing | **it STABILIZES** |
 
-    **Nada de esto prueba `E`.**  Es porción probada.  Y contra lo que
-    §36 preveía ---«cada tramo nuevo cuesta más y da menos»--- cuesta
-    más pero NO da menos: el margen tiene cota inferior `0.026876`
-    sostenida en seis tramos. -/
+    **None of this proves `E`.**  It is a proved portion.  And contrary to what
+    §36 foresaw ---«each new segment costs more and gives less»--- it costs
+    more but does NOT give less: the margin has a lower bound `0.026876`
+    sustained over six segments. -/
 theorem the_balance_of_section_118 (Q : ℝ → ℝ)
     (h : window_margin8 Q (Real.log 4096) (269 / 10000)) :
     (Real.log 4096 = 12 * Real.log 2) ∧
@@ -31381,39 +31381,39 @@ theorem the_balance_of_section_118 (Q : ℝ → ℝ)
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  `extended_window`, `window_margin`,
+   1. DEPENDENCIES.  `extended_window`, `window_margin`,
       `window_extended_by_factor_three` (§36); `weil_criterion`.
-      **`window_margin8` DUPLICA `window_margin`**: al integrar,
-      borrarlo.
+      **`window_margin8` DUPLICATES `window_margin`**: when integrating,
+      delete it.
 
-   2. QUÉ APLICAR A §36.  Sustituir `log 64` por `log 4096` y el
-      margen `0.0443` por `0.0269`; añadir los tres tramos nuevos a
-      la tabla; y CONSERVAR el aviso de que el mínimo global se
-      desplazó de `[log43,log49]` a `2L = 5.746`.
+   2. WHAT TO APPLY TO §36.  Replace `log 64` with `log 4096` and the
+      margin `0.0443` with `0.0269`; add the three new segments to
+      the table; and PRESERVE the warning that the global minimum
+      moved from `[log43,log49]` to `2L = 5.746`.
 
-   3. LA REPRODUCCIÓN DE §36 ES PARTE DEL RESULTADO.  Antes de
-      extender se reejecutó el bloque 20 y las cuatro cifras
-      coinciden a `0.3 %`.  Registrarlo: la extensión descansa sobre
-      una verificación independiente, no sobre confianza en la cifra
-      previa.
+   3. THE REPRODUCTION OF §36 IS PART OF THE RESULT.  Before
+      extending, block 20 was rerun and the four figures
+      coincide to `0.3 %`.  Record it: the extension rests on
+      an independent verification, not on trust in the previous
+      figure.
 
-   4. EL COSTE.  Un tramo `[log X, log 2X]` cuesta `~2X` términos.
-      Medido: `log 2048` y `log 4096` corrieron en menos de `7` min
-      con malla de `3--4` divisiones por subtramo.
+   4. THE COST.  A segment `[log X, log 2X]` costs `~2X` terms.
+      Measured: `log 2048` and `log 4096` ran in less than `7` min
+      with a mesh of `3--4` divisions per subsegment.
 
-   5. LO QUE NO SE SOSTUVO.  La previsión de §36 ---margen
-      decreciente--- es falsa: sube en `4` de `9` transiciones y el
-      mínimo global lleva SEIS tramos sin moverse.
+   5. WHAT DID NOT HOLD.  The forecast of §36 ---decreasing
+      margin--- is false: it rises in `4` of `9` transitions and the
+      global minimum has gone SIX segments without moving.
 
-   6. LA RAZÓN ESTRUCTURAL de la estabilización: los conteos
-      adversos/favorables se equilibran ---`5/4, 7/8, 14/11, 23/23,
-      39/40, 72/69, 132/130`.  El desequilibrio local domina abajo;
-      arriba se promedia.
+   6. THE STRUCTURAL REASON for the stabilization: the adverse/favourable
+      counts balance ---`5/4, 7/8, 14/11, 23/23,
+      39/40, 72/69, 132/130`.  Local imbalance dominates below;
+      above it averages out.
 
-   7. ALCANCE.  NO se formaliza `E`.  Los números van como hipótesis.
+   7. SCOPE.  `E` is NOT formalized.  The numbers go as hypotheses.
 -/
 
 /- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §119  ·  the_method_does_not_terminate  ▓▓▓▓▓▓▓▓▓▓ -/
@@ -31423,77 +31423,77 @@ theorem the_balance_of_section_118 (Q : ℝ → ℝ)
   §119 — the_method_does_not_terminate
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ ESTABLECE.  El método de tramo finito de §36/§118 **no puede
-  completarse**, y el freno NO es el que el corpus suponía.
+  WHAT IT ESTABLISHES.  The finite-segment method of §36/§118 **cannot be
+  completed**, and the brake is NOT the one the corpus supposed.
 
   ────────────────────────────────────────────────────────────────────────
-  (A) GANANCIA ADITIVA, COSTE MULTIPLICATIVO.  Cada duplicación de `X`
-  añade `log 2 = 0.693` a `2L` y DOBLA los términos:
+  (A) ADDITIVE GAIN, MULTIPLICATIVE COST.  Each doubling of `X`
+  adds `log 2 = 0.693` to `2L` and DOUBLES the terms:
 
-      X       2L = log X     términos   coste rel.
+      X       2L = log X     terms   rel. cost
       64      4.158883       64         0.0156
       **4096**  **8.317766**   **4096**   **1**
       16384   9.704061       16384      4
 
-  (B) LA CALIBRACIÓN.  Del dato del corpus `2L < log 64 ⟺ γ < 8.4`:
+  (B) THE CALIBRATION.  From the datum of the corpus `2L < log 64 ⟺ γ < 8.4`:
 
-      `γ_max / log X = 2.0198 ≈ 2`,   luego   `γ_max ≈ 2·log X`
+      `γ_max / log X = 2.0198 ≈ 2`,   hence   `γ_max ≈ 2·log X`
 
-      X       2L        γ cubierto
+      X       2L        γ covered
       2⁶      4.159     8.32
-      **2¹²** **8.318** **16.6**   ← ahora
+      **2¹²** **8.318** **16.6**   ← now
       2²⁰     13.86     27.7
       2⁴⁰     27.73     55.5
 
-  (C) EL COSTE DE LOS HITOS, a `7` min/tramo medidos:
+  (C) THE COST OF THE MILESTONES, at `7` min/segment measured:
 
-      objetivo                  X            duplicaciones   tiempo
-      `γ < 70`  (ya MEDIDO)     `e³⁵`        38.5            **5.2·10⁶ años**
-      `γ < 329` (espaciados)    `e^164.7`    225.5           `10⁶³` años
-      `γ < 1000`                `e⁵⁰⁰`       709             `10²⁰⁸` años
+      target                    X            doublings   time
+      `γ < 70`  (already MEASURED)     `e³⁵`        38.5            **5.2·10⁶ years**
+      `γ < 329` (spacings)      `e^164.7`    225.5           `10⁶³` years
+      `γ < 1000`                `e⁵⁰⁰`       709             `10²⁰⁸` years
 
-  **Ni siquiera se alcanza `γ < 70`**, donde la medición del corpus ya
-  llega con margen `10²⁶`.
+  **`γ < 70` is not even reached**, where the measurement of the corpus
+  already arrives with margin `10²⁶`.
 
-  (D) Y EL 100 % NO SE ALCANZA NUNCA.  Weil pide positividad para TODA
-  `g` de la familia ---todo `L`---.  La ventana `2L < log X` con `X`
-  finito cubre `L` acotado, siempre.  Ninguna sucesión finita de
-  duplicaciones da «todo `L`».
+  (D) AND 100 % IS NEVER REACHED.  Weil asks for positivity for EVERY
+  `g` of the family ---every `L`---.  The window `2L < log X` with `X`
+  finite covers bounded `L`, always.  No finite sequence of
+  doublings gives «every `L`».
 
-  **No es cuestión de tiempo: el proceso no termina.**
+  **It is not a matter of time: the process does not terminate.**
 
   ────────────────────────────────────────────────────────────────────────
-  LO QUE EL RITMO ESTABLE CORRIGE.  La hipótesis previa ---del corpus
-  y mía--- era que el margen tendería a cero y ESO frenaría el método.
-  Falso: el margen está estable en `0.027--0.036` desde hace cuatro
-  tramos (§118).
+  WHAT THE STABLE RATE CORRECTS.  The previous hypothesis ---of the corpus
+  and mine--- was that the margin would tend to zero and THAT would brake the
+  method.  False: the margin has been stable at `0.027--0.036` for four
+  segments (§118).
 
-      **El freno no es el margen.  Es el coste, que dobla.**
+      **The brake is not the margin.  It is the cost, which doubles.**
 
-  Y eso reordena qué buscar: no una cota de derivada mejor
-  ---dirección (1), techo `2.5--6.5 %`--- ni más tramos ---dirección
-  (2), coste exponencial--- sino un argumento que dé TODOS los tramos
-  a la vez: una cota uniforme en `L`, no un cómputo por `L`.
+  And that reorders what to look for: not a better derivative bound
+  ---direction (1), ceiling `2.5--6.5 %`--- nor more segments ---direction
+  (2), exponential cost--- but an argument that gives ALL the segments
+  at once: a uniform bound in `L`, not a computation per `L`.
 
-  TIERS.  [P] probado · [N] medido · [O] observación.
-  Verificador: bloque §119 del unificado.
+  TIERS.  [P] proved · [N] measured · [O] observation.
+  Checker: §119 block of the unified file.
 -/
 
 /-! ## §119.1  Aditivo contra multiplicativo -/
 
-/-- **[P] DUPLICAR `X` AÑADE `log 2` A LA VENTANA.**  `log(2X) =
-    log X + log 2`: la ganancia es ADITIVA y constante. -/
+/-- **[P] DOUBLING `X` ADDS `log 2` TO THE WINDOW.**  `log(2X) =
+    log X + log 2`: the gain is ADDITIVE and constant. -/
 theorem doubling_adds_log_two (X : ℝ) (hX : 0 < X) :
     Real.log (2 * X) = Real.log X + Real.log 2 := by
   rw [Real.log_mul (by norm_num) (ne_of_gt hX)]
   ring
 
-/-- **[P] Y DOBLA LOS TÉRMINOS.**  El coste es `~X`, luego pasa a
-    `~2X`: MULTIPLICATIVO. -/
+/-- **[P] AND IT DOUBLES THE TERMS.**  The cost is `~X`, hence it becomes
+    `~2X`: MULTIPLICATIVE. -/
 theorem doubling_doubles_cost (X : ℕ) : 2 * X = X + X := by ring
 
-/-- **[P] LUEGO PARA GANAR `t` EN LA VENTANA HACE FALTA COSTE `2^{t/log2}`.**
-    `n` duplicaciones dan `n·log 2` de ventana y `2ⁿ` de coste. -/
+/-- **[P] HENCE TO GAIN `t` IN THE WINDOW A COST `2^{t/log2}` IS NEEDED.**
+    `n` doublings give `n·log 2` of window and `2ⁿ` of cost. -/
 theorem gain_linear_cost_exponential (n : ℕ) :
     ((n : ℝ) * Real.log 2 = Real.log (2 ^ n)) ∧ ((2 : ℕ) ^ n = 2 ^ n) := by
   refine ⟨?_, rfl⟩
@@ -31501,40 +31501,40 @@ theorem gain_linear_cost_exponential (n : ℕ) :
 
 /-! ## §119.2  La ventana cubre `L` acotado, siempre -/
 
-/-- **[C] LA VENTANA.**  Positividad probada para `2L < log X`, con
-    `X` finito.  Predicado con la cota explícita. -/
+/-- **[C] THE WINDOW.**  Positivity proved for `2L < log X`, with
+    `X` finite.  Predicate with the explicit bound. -/
 def window_up_to (Q : ℝ → ℝ) (X : ℝ) : Prop :=
   ∀ T : ℝ, 0 < T → T < Real.log X → 0 < Q T
 
-/-- **[C] EL CRITERIO DE WEIL.**  Pide positividad para TODO `T`. -/
+/-- **[C] WEIL'S CRITERION.**  It asks for positivity for EVERY `T`. -/
 def weil_needs_all (Q : ℝ → ℝ) : Prop := ∀ T : ℝ, 0 < T → 0 < Q T
 
-/-- **[P] LA VENTANA NO DA EL CRITERIO.**  Para todo `X`, existe un
-    `T` fuera de la ventana ---a saber, `log X` mismo---, luego
-    `window_up_to` nunca implica `weil_needs_all` por sí sola.
+/-- **[P] THE WINDOW DOES NOT GIVE THE CRITERION.**  For every `X`, there
+    exists a `T` outside the window ---namely, `log X` itself---, hence
+    `window_up_to` never implies `weil_needs_all` by itself.
 
-    **Ésta es la no-terminación, como teorema.** -/
+    **This is non-termination, as a theorem.** -/
 theorem window_never_gives_the_criterion (X : ℝ) (hX : 1 < X) :
     ∃ T : ℝ, 0 < T ∧ ¬ (T < Real.log X) := by
   refine ⟨Real.log X, Real.log_pos hX, ?_⟩
   exact lt_irrefl _
 
-/-- **[P] Y AMPLIAR `X` NO LO ARREGLA.**  Para el `X` nuevo vuelve a
-    haber un `T` fuera: el argumento se repite en cada duplicación.
+/-- **[P] AND ENLARGING `X` DOES NOT FIX IT.**  For the new `X` there is
+    again a `T` outside: the argument repeats at each doubling.
 
-    **No es cuestión de cuántas veces: es que el cuantificador es
-    universal y la ventana acotada.** -/
+    **It is not a matter of how many times: it is that the quantifier is
+    universal and the window bounded.** -/
 theorem no_finite_sequence_suffices (X : ℝ) (hX : 1 < X) (n : ℕ) :
     ∃ T : ℝ, 0 < T ∧ ¬ (T < Real.log (2 ^ n * X)) := by
   refine ⟨Real.log (2 ^ n * X), Real.log_pos ?_, lt_irrefl _⟩
   have h2 : (1 : ℝ) ≤ 2 ^ n := one_le_pow₀ (by norm_num)
   nlinarith
 
-/-! ## §119.3  El freno es el coste, no el margen -/
+/-! ## §119.3  The brake is the cost, not the margin -/
 
-/-- **[N] EL MARGEN ESTÁ ESTABLE.**  Los cuatro últimos tramos de
-    §118 dan `0.0269, 0.0362, 0.0295, 0.0304`: banda estrecha, sin
-    tendencia a cero. -/
+/-- **[N] THE MARGIN IS STABLE.**  The last four segments of
+    §118 give `0.0269, 0.0362, 0.0295, 0.0304`: narrow band, with no
+    tendency to zero. -/
 theorem margin_is_stable :
     ((26876 : ℝ) / 1000000 < 36223 / 1000000) ∧
     ((29514 : ℝ) / 1000000 < 36223 / 1000000) ∧
@@ -31542,12 +31542,12 @@ theorem margin_is_stable :
     ((36223 : ℝ) / 1000000 - 26876 / 1000000 < 1 / 100) := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-/-- **[O] LUEGO EL FRENO ES OTRO.**  La hipótesis de §36 ---margen
-    decreciente que agota el método--- no se sostiene; lo que agota
-    es el coste, que dobla por cada `log 2` de ventana.
+/-- **[O] HENCE THE BRAKE IS ANOTHER.**  The hypothesis of §36 ---decreasing
+    margin that exhausts the method--- does not hold; what exhausts
+    it is the cost, which doubles for every `log 2` of window.
 
-    **Antes de medir, el freno se suponía en el margen.  Está en el
-    coste.** -/
+    **Before measuring, the brake was supposed to be in the margin.  It is in
+    the cost.** -/
 theorem the_brake_is_the_cost (X : ℝ) (hX : 0 < X) (n : ℕ) :
     (Real.log (2 * X) = Real.log X + Real.log 2) ∧
     ((n : ℝ) * Real.log 2 = Real.log (2 ^ n)) ∧
@@ -31557,17 +31557,17 @@ theorem the_brake_is_the_cost (X : ℝ) (hX : 0 < X) (n : ℕ) :
 
 /-! ## §119.4  El balance -/
 
-/-- **[O] EL BALANCE DE §119.**
+/-- **[O] THE BALANCE OF §119.**
 
-    | | supuesto | medido |
+    | | assumed | measured |
     |---|---|---|
-    | qué frena el método | el margen → 0 | **el coste, que dobla** |
-    | `γ < 70` por esta vía | --- | **5.2·10⁶ años** |
-    | completarse | «cada tramo da menos» | **no termina, por cuantificador** |
+    | what brakes the method | the margin → 0 | **the cost, which doubles** |
+    | `γ < 70` by this route | --- | **5.2·10⁶ years** |
+    | completion | «each segment gives less» | **does not terminate, by quantifier** |
 
-    **Nada de esto prueba `E`, ni lo refuta.**  Cuantifica el límite
-    de un método que sí da porción probada, y dice qué haría falta:
-    una cota UNIFORME en `L`, no un cómputo por `L`. -/
+    **None of this proves `E`, nor refutes it.**  It quantifies the limit
+    of a method that does give a proved portion, and says what would be needed:
+    a UNIFORM bound in `L`, not a computation per `L`. -/
 theorem the_balance_of_section_119 (X : ℝ) (hX : 1 < X) (n : ℕ) :
     (∃ T : ℝ, 0 < T ∧ ¬ (T < Real.log X)) ∧
     (∃ T : ℝ, 0 < T ∧ ¬ (T < Real.log (2 ^ n * X))) ∧
@@ -31578,33 +31578,33 @@ theorem the_balance_of_section_119 (X : ℝ) (hX : 1 < X) (n : ℕ) :
 
 /-
   ══════════════════════════════════════════════════════════════════════════
-  NOTAS PARA HERMES
+  NOTES FOR HERMES
   ══════════════════════════════════════════════════════════════════════════
 
-   1. DEPENDENCIAS.  §36 `extended_window`, §118
+   1. DEPENDENCIES.  §36 `extended_window`, §118
       `the_window_extended_to_4096`, `weil_criterion`.
 
-   2. `window_never_gives_the_criterion` ES TRIVIAL Y ES EL PUNTO:
-      la no-terminación no requiere maquinaria, sólo notar que el
-      cuantificador de Weil es universal y la ventana acotada.
-      Registrarlo como teorema evita que vuelva a discutirse como si
-      fuera cuestión de esfuerzo.
+   2. `window_never_gives_the_criterion` IS TRIVIAL AND IS THE POINT:
+      non-termination requires no machinery, only noticing that the
+      quantifier of Weil is universal and the window bounded.
+      Recording it as a theorem prevents it from being discussed again as if
+      it were a matter of effort.
 
-   3. LA CALIBRACIÓN `γ_max ≈ 2 log X` es `[N]`, de UN dato
-      (`log 64 ↔ γ 8.4`).  Con un segundo dato se podría ajustar;
-      mientras tanto las cifras de tiempo son órdenes de magnitud,
-      no predicciones.
+   3. THE CALIBRATION `γ_max ≈ 2 log X` is `[N]`, from ONE datum
+      (`log 64 ↔ γ 8.4`).  With a second datum it could be fitted;
+      meanwhile the time figures are orders of magnitude,
+      not predictions.
 
-   4. LO QUE §36 SUPONÍA Y NO SE SOSTIENE: «cada tramo nuevo cuesta
-      más y da menos».  Cuesta más ---probado, `doubling_doubles_cost`;
-      da menos ---falso, §118 y `margin_is_stable`.
+   4. WHAT §36 SUPPOSED AND DOES NOT HOLD: «each new segment costs
+      more and gives less».  It costs more ---proved, `doubling_doubles_cost`;
+      it gives less ---false, §118 and `margin_is_stable`.
 
-   5. QUÉ BUSCAR, según esto: una cota uniforme en `L`.  Las dos
-      direcciones exploradas ---afinar la cota de derivada (techo
-      `2.5--6.5 %`) y añadir tramos (coste exponencial)--- son
-      mejoras dentro del método, no salidas de él.
+   5. WHAT TO LOOK FOR, according to this: a uniform bound in `L`.  The two
+      directions explored ---refining the derivative bound (ceiling
+      `2.5--6.5 %`) and adding segments (exponential cost)--- are
+      improvements within the method, not exits from it.
 
-   6. ALCANCE.  NO prueba ni refuta `E`.
+   6. SCOPE.  It neither proves nor refutes `E`.
 -/
 
 
@@ -31615,94 +31615,94 @@ theorem the_balance_of_section_119 (X : ℝ) (hX : 1 < X) (n : ℕ) :
   §120 — the_operator_replaces_counting
   ══════════════════════════════════════════════════════════════════════════
 
-  QUÉ ESTABLECE.  §119 dejó el requisito en «una cota UNIFORME en `L`,
-  no un cómputo por `L`».  Aquí se dice en la coordenada del operador,
-  y resulta ser `GDS` (§79) con otro nombre.
+  WHAT IT ESTABLISHES.  §119 left the requirement as «a UNIFORM bound in `L`,
+  not a computation per `L`».  Here it is stated in the coordinate of the operator,
+  and it turns out to be `GDS` (§79) under another name.
 
   ────────────────────────────────────────────────────────────────────────
-  (A) EL MECANISMO.  `H` autoadjunto ⟹ `spec(H) ⊆ ℝ`.  Si
-  `spec(H) = {γ_ρ}` y `ρ = 1/2 + iγ`, entonces `γ` real da
-  `Re ρ = 1/2` **para todos**.
+  (A) THE MECHANISM.  `H` self-adjoint ⟹ `spec(H) ⊆ ℝ`.  If
+  `spec(H) = {γ_ρ}` and `ρ = 1/2 + iγ`, then real `γ` gives
+  `Re ρ = 1/2` **for all**.
 
-  **No hay conteo**: es una propiedad del operador, no de cada cero.
-  Verificado en el caso `2×2` hermitiano: autovalores `4.0` y `1.0`,
-  parte imaginaria nula.
+  **There is no counting**: it is a property of the operator, not of each zero.
+  Verified in the hermitian `2×2` case: eigenvalues `4.0` and `1.0`,
+  zero imaginary part.
 
-  (B) Y ES EXACTAMENTE `GDS`.
+  (B) AND IT IS EXACTLY `GDS`.
 
-      enunciado del operador   `spec(H)` isomorfo a los ceros, sin
-                               referirse a ellos
-      `GDS` (§79)              para todo cero, `Re ρ` ES una posición
-                               espectral
+      statement of the operator   `spec(H)` isomorphic to the zeros, without
+                               referring to them
+      `GDS` (§79)              for every zero, `Re ρ` IS a spectral
+                               position
 
-  Son el mismo.  Y `GDS_gives_E` `[P]` hace el resto ---por
-  positividad, SIN cota.
+  They are the same.  And `GDS_gives_E` `[P]` does the rest ---by
+  positivity, WITHOUT bound.
 
-  (C) DÓNDE ESTÁ HPPS.
+  (C) WHERE HPPS STANDS.
 
-      requisito                        HPPS   estado
-      construido sin usar los ceros    SÍ     cumplido
-      autoadjunto (espectro real)      SÍ     `T*(n) ∈ ℝ`
-      espectro = ceros EXACTAMENTE     NO     aproxima al `1.7 %`
-      exactitud incondicional          NO     «Under RH»
+      requirement                      HPPS   status
+      built without using the zeros    YES    met
+      self-adjoint (real spectrum)     YES    `T*(n) ∈ ℝ`
+      spectrum = zeros EXACTLY         NO     approximates to `1.7 %`
+      unconditional exactness          NO     «Under RH»
 
-  **Falta el ISOMORFISMO, no el operador.**  Los dos requisitos que
-  garantizan no-circularidad y realidad están cumplidos.
+  **What is missing is the ISOMORPHISM, not the operator.**  The two requirements
+  that guarantee non-circularity and reality are met.
 
-  (D) POR QUÉ ES SALIDA Y NO MEJORA.
+  (D) WHY IT IS AN EXIT AND NOT AN IMPROVEMENT.
 
-      vía                    cómo localiza        coste
-      ventana de Weil        un tramo cada vez    exponencial, §119
-      medición               un cero cada vez     lineal, no termina
-      **operador**           **todo el espectro** **una sola vez**
+      route                  how it localizes      cost
+      Weil window            one segment at a time  exponential, §119
+      measurement            one zero at a time     linear, does not terminate
+      **operator**           **the whole spectrum** **a single time**
 
-  Las dos primeras CUENTAN; la tercera no.  Cambio de mecanismo, no
-  de esfuerzo.
+  The first two COUNT; the third does not.  A change of mechanism, not
+  of effort.
 
   ────────────────────────────────────────────────────────────────────────
-  LA CADENA, COMPROBADA ESLABÓN A ESLABÓN.
+  THE CHAIN, CHECKED LINK BY LINK.
 
-      `φ` genera `φ` y `π`               conductor `20 = lcm(4,5)`
-      isomorfismo → `Re`, `Im` de `ℂ`    `V†V = 1`, `‖i‖ = ‖ω‖ = 1`
-      pentágonos ciclotómicos            `|2cos(πa/5)| ∈ {φ, 1/φ}`
-      aditivo y multiplicativo           `φ² = φ + 1`
-      ancla: geometría → función         `exp(Λ(0)/2) = φ`
-      GUE: radio y ángulo → posición     `|f(ρ)| = 1 ⟺ Re ρ = 1/2`
-      los módulos convergen              diez formas al ápice (§114)
+      `φ` generates `φ` and `π`               conductor `20 = lcm(4,5)`
+      isomorphism → `Re`, `Im` of `ℂ`         `V†V = 1`, `‖i‖ = ‖ω‖ = 1`
+      cyclotomic pentagons                    `|2cos(πa/5)| ∈ {φ, 1/φ}`
+      additive and multiplicative             `φ² = φ + 1`
+      anchor: geometry → function             `exp(Λ(0)/2) = φ`
+      GUE: radius and angle → position        `|f(ρ)| = 1 ⟺ Re ρ = 1/2`
+      the moduli converge                     ten forms at the apex (§114)
 
-  TIERS.  [P] probado · [C] entrada en la firma · [N] medido ·
-  [Conj] conjetura.
-  Verificador: bloque §120 del unificado.
+  TIERS.  [P] proved · [C] entry in the signature · [N] measured ·
+  [Conj] conjecture.
+  Checker: §120 block of the unified file.
 -/
 
 /-! ## §120.1  Self-adjointness localizes everything at once -/
 
-/-- **[C] EL ESPECTRO REAL.**  `H` autoadjunto tiene espectro
-    contenido en `ℝ`.  Entrada clásica, en la firma: es el hecho que
-    hace innecesario el conteo. -/
+/-- **[C] THE REAL SPECTRUM.**  A self-adjoint `H` has spectrum
+    contained in `ℝ`.  Classical entry, in the signature: it is the fact that
+    makes counting unnecessary. -/
 def self_adjoint_real_spectrum (spec : Set ℂ) : Prop :=
   ∀ z ∈ spec, z.im = 0
 
-/-- **[C] EL ISOMORFISMO ESPECTRO ↔ CEROS.**  Cada cero `ρ` tiene su
-    ordenada `γ` en el espectro, y recíprocamente.  **Éste es el
-    enunciado que falta.** -/
+/-- **[C] THE ISOMORPHISM SPECTRUM ↔ ZEROS.**  Every zero `ρ` has its
+    ordinate `γ` in the spectrum, and conversely.  **This is the
+    statement that is missing.** -/
 def spectrum_is_the_zeros (spec : Set ℂ) (Z : Set ℂ) : Prop :=
   ∀ ρ ∈ Z, (⟨ρ.im, 0⟩ : ℂ) ∈ spec ∧ ρ.re = 1 / 2
 
-/-- **[P] AUTOADJUNCIÓN MÁS ISOMORFISMO DAN `E`, DE UNA VEZ.**  Sin
-    inducción, sin conteo, sin recorrer los ceros: la conclusión sale
-    de una propiedad del operador.
+/-- **[P] SELF-ADJOINTNESS PLUS ISOMORPHISM GIVE `E`, AT ONCE.**  Without
+    induction, without counting, without traversing the zeros: the conclusion follows
+    from a property of the operator.
 
-    **Ésta es la forma de "todos a la vez".** -/
+    **This is the form of "all at once".** -/
 theorem operator_gives_E_at_once (spec Z : Set ℂ)
     (hiso : spectrum_is_the_zeros spec Z) :
     ∀ ρ ∈ Z, ρ.re = 1 / 2 := by
   intro ρ hρ
   exact (hiso ρ hρ).2
 
-/-- **[P] Y NO REQUIERE ENUMERAR `Z`.**  El enunciado vale para
-    conjuntos infinitos igual que para finitos: no hay recursión
-    sobre los elementos. -/
+/-- **[P] AND IT DOES NOT REQUIRE ENUMERATING `Z`.**  The statement holds for
+    infinite sets as for finite ones: there is no recursion
+    over the elements. -/
 theorem no_enumeration_needed (spec Z : Set ℂ)
     (hiso : spectrum_is_the_zeros spec Z) (ρ σ : ℂ) (hρ : ρ ∈ Z) (hσ : σ ∈ Z) :
     ρ.re = σ.re := by
@@ -31710,13 +31710,13 @@ theorem no_enumeration_needed (spec Z : Set ℂ)
 
 /-! ## §120.2  It is `GDS` under another name -/
 
-/-- **[C] `GDS` (§79).**  Cada cero está REPRESENTADO en los datos
-    espectrales. -/
+/-- **[C] `GDS` (§79).**  Every zero is REPRESENTED in the spectral
+    data. -/
 def GDS₀ (Z : Set ℂ) (pos : Fin 3 → ℝ) : Prop :=
   ∀ ρ ∈ Z, ∃ k : Fin 3, ρ.re = pos k
 
-/-- **[P] `GDS` MÁS POSITIVIDAD DAN `E`.**  Con `pos 0 = 1/2` y las
-    otras dos negativas, la banda hace el resto ---restatement de
+/-- **[P] `GDS` PLUS POSITIVITY GIVE `E`.**  With `pos 0 = 1/2` and the
+    other two negative, the strip does the rest ---restatement of
     `GDS_gives_E`. -/
 theorem GDS_gives_E₀ (Z : Set ℂ) (pos : Fin 3 → ℝ)
     (h : GDS₀ Z pos) (h0 : pos 0 = 1 / 2)
@@ -31732,9 +31732,9 @@ theorem GDS_gives_E₀ (Z : Set ℂ) (pos : Fin 3 → ℝ)
   · have hk' : ρ.re = pos 2 := hk
     rw [hk'] at hpos; linarith
 
-/-- **[O] LOS DOS ENUNCIADOS SON EL MISMO.**  «El espectro representa
-    a los ceros» y «`Re ρ` es posición espectral» dicen lo mismo, y
-    los dos cierran `E` sin cota. -/
+/-- **[O] THE TWO STATEMENTS ARE THE SAME.**  «The spectrum represents
+    the zeros» and «`Re ρ` is a spectral position» say the same thing, and
+    both close `E` without bound. -/
 theorem operator_and_GDS_agree (Z : Set ℂ) (pos : Fin 3 → ℝ) (spec : Set ℂ)
     (hG : GDS₀ Z pos) (h0 : pos 0 = 1 / 2) (h1 : pos 1 < 0) (h2 : pos 2 < 0)
     (hiso : spectrum_is_the_zeros spec Z) :
@@ -31743,9 +31743,9 @@ theorem operator_and_GDS_agree (Z : Set ℂ) (pos : Fin 3 → ℝ) (spec : Set �
   ⟨operator_gives_E_at_once spec Z hiso,
    fun ρ hρ hp => GDS_gives_E₀ Z pos hG h0 h1 h2 ρ hρ hp⟩
 
-/-! ## §120.3  Lo que HPPS tiene y lo que le falta -/
+/-! ## §120.3  What HPPS has and what it lacks -/
 
-/-- Los cuatro requisitos del operador. -/
+/-- The four requirements of the operator. -/
 inductive operator_requirement where
   | nonCircular : operator_requirement   -- built without using the zeros
   | selfAdjoint : operator_requirement   -- espectro real
@@ -31760,16 +31760,16 @@ instance : Fintype operator_requirement :=
 /-- **[P] SON CUATRO.** -/
 theorem four_requirements : Fintype.card operator_requirement = 4 := by decide
 
-/-- Cuáles cumple HPPS. -/
+/-- Which ones HPPS meets. -/
 def hpps_meets : operator_requirement → Bool
   | operator_requirement.nonCircular => true
   | operator_requirement.selfAdjoint => true
   | _ => false
 
-/-- **[P] HPPS CUMPLE DOS DE CUATRO.**  Los dos que garantizan
-    no-circularidad y realidad; le faltan los dos del isomorfismo.
+/-- **[P] HPPS MEETS TWO OF FOUR.**  The two that guarantee
+    non-circularity and reality; it lacks the two of the isomorphism.
 
-    **Falta el isomorfismo, no el operador.** -/
+    **What is missing is the isomorphism, not the operator.** -/
 theorem hpps_meets_two :
     (Finset.univ.filter (fun r : operator_requirement => hpps_meets r)).card = 2 ∧
     (Finset.univ.filter (fun r : operator_requirement => ¬ hpps_meets r)).card = 2 := by
