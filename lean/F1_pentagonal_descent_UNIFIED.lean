@@ -5150,7 +5150,7 @@ section ConductorAndPlacesLayer
    16  statistics_transport    §10.AC statistical transport criterion
    17  two_threads             §10.AD two strands, not two sets
    18  transport_and_residual  §10.AE transport, arity, two constants
-   19  OBJETIVO_secundario            derivable upper bound
+   19  secondary_OBJECTIVE            derivable upper bound
   ============================================================================
 -/
 
@@ -5160,7 +5160,7 @@ open Real Complex
 set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
-/- ══════════════ SECCIÓN 1: identity_preservation ══════════════ -/
+/- ══════════════ SECTION 1: identity_preservation ══════════════ -/
 /-
   §10.P — PRESERVATION OF THE UNIVERSAL IDENTITY ACROSS F₁
   ========================================================
@@ -5323,7 +5323,7 @@ theorem identity_extends_to_spectrum :
       clause uses the fields of `Chi5Zero` as they stand. -/
 
 
-/- ══════════════ SECCIÓN 2: quarter_turn_module ══════════════ -/
+/- ══════════════ SECTION 2: quarter_turn_module ══════════════ -/
 /-
   §10.Q — THE QUARTER TURN AND THE 4×5 SPLIT OF THE CONDUCTOR
   ===========================================================
@@ -5451,7 +5451,7 @@ theorem quarter_turn_and_pentagon_split :
 -/
 
 
-/- ══════════════ SECCIÓN 3: perpetual_invariance ══════════════ -/
+/- ══════════════ SECTION 3: perpetual_invariance ══════════════ -/
 /-
   §10.R — PERPETUAL INVARIANCE: the conductor is the joint period
   ===============================================================
@@ -5584,7 +5584,7 @@ theorem perpetual_invariance :
       consequence. -/
 
 
-/- ══════════════ SECCIÓN 4: integer_orbits ══════════════ -/
+/- ══════════════ SECTION 4: integer_orbits ══════════════ -/
 /-
   §10.S — THE KLEIN ORBITS ON ℤ/20
   ================================
@@ -5742,7 +5742,7 @@ theorem integer_orbit_structure :
       free orbit. -/
 
 
-/- ══════════════ SECCIÓN 5: ring_growth_dual ══════════════ -/
+/- ══════════════ SECTION 5: ring_growth_dual ══════════════ -/
 /-
   §10.T — RING GROWTH AND THE SIMULTANEITY OF THE TWO OPERATIONS
   ==============================================================
@@ -5889,7 +5889,7 @@ theorem ring_growth_dual_structure (m n : ℕ) :
       are independent of it and already are the content of F4. -/
 
 
-/- ══════════════ SECCIÓN 6: isometry_module ══════════════ -/
+/- ══════════════ SECTION 6: isometry_module ══════════════ -/
 /-
   §10.O — THE ISOMETRY FACE: two lattices, one modulus, φ-mediated
   ================================================================
@@ -6016,7 +6016,7 @@ theorem one_modulus_two_lattices :
       that already worked in `modulus_cocone_six_routes` (v7). -/
 
 
-/- ══════════════ SECCIÓN 7: klein_action_module ══════════════ -/
+/- ══════════════ SECTION 7: klein_action_module ══════════════ -/
 /-
   §10.N — THE KLEIN ACTION ON THE ZERO SET
   ========================================
@@ -6133,7 +6133,7 @@ theorem E_iff_no_free_orbit :
       If (a) appears in Mathlib, formalize both and report. -/
 
 
-/- ══════════════ SECCIÓN 8: no_uniform_margin ══════════════ -/
+/- ══════════════ SECTION 8: no_uniform_margin ══════════════ -/
 /-
   §10.U — WHY WEIL POSITIVITY CARRIES NO UNIFORM MARGIN
   =====================================================
@@ -6259,7 +6259,7 @@ theorem no_uniform_margin_mechanism (A : ℝ) (_hA : 0 < A) :
       re-prove the count. -/
 
 
-/- ══════════════ SECCIÓN 9: half_two_faces ══════════════ -/
+/- ══════════════ SECTION 9: half_two_faces ══════════════ -/
 /-
   §10.V — THE HALF ON BOTH FACES, AND THE DOUBLE SPECTRUM
   =======================================================
@@ -6399,7 +6399,7 @@ theorem phi_generates_disc_five : (φ : ℝ) ^ 2 = φ + 1 := phi_sq
       `half_two_roles`, `mu_from_tower` — do NOT depend on note 4. -/
 
 
-/- ══════════════ SECCIÓN 10: conductor_bilevel ══════════════ -/
+/- ══════════════ SECTION 10: conductor_bilevel ══════════════ -/
 /-
   §10.W — THE BILEVEL THEOREM: the conductor governs value and constant
   =====================================================================
@@ -6517,7 +6517,7 @@ theorem half_three_roles :
       some component fails it is because of the piece, not because of the assembly. -/
 
 
-/- ══════════════ SECCIÓN 11: two_coordinates ══════════════ -/
+/- ══════════════ SECTION 11: two_coordinates ══════════════ -/
 /-
   §10.X — ONE OBJECT, TWO COORDINATES
   ===================================
@@ -6668,7 +6668,7 @@ theorem one_object_two_coordinates :
       statement and it does not follow from here. -/
 
 
-/- ══════════════ SECCIÓN 12: conductor_as_classifier ══════════════ -/
+/- ══════════════ SECTION 12: conductor_as_classifier ══════════════ -/
 /-
   §10.Y — THE CONDUCTOR CLASSIFIES; IT IS NOT A TERM
   ==================================================
@@ -6800,7 +6800,7 @@ theorem conductor_classifies :
       the header as a measurement, with its cross control. -/
 
 
-/- ══════════════ SECCIÓN 13: ring_signature ══════════════ -/
+/- ══════════════ SECTION 13: ring_signature ══════════════ -/
 /-
   §10.Z — THE RING SUPPORT, AND WHAT IS LEGIBLE FROM THE ORDINATES
   ================================================================
@@ -6932,7 +6932,7 @@ theorem ring_support_structure :
       in the header with their figures and controls. -/
 
 
-/- ══════════════ SECCIÓN 14: iceberg_layers ══════════════ -/
+/- ══════════════ SECTION 14: iceberg_layers ══════════════ -/
 /-
   §10.AA — THE FIVE LAYERS: FROM THE VISIBLE TO THE ORIGIN
   ========================================================
@@ -7095,7 +7095,7 @@ theorem iceberg_five_layers :
       0.8838 instead of 0.9949). -/
 
 
-/- ══════════════ SECCIÓN 15: derived_unit ══════════════ -/
+/- ══════════════ SECTION 15: derived_unit ══════════════ -/
 /-
   §10.AB — THE DERIVED UNIT: rigidity (v) and transport (vi)
   ==========================================================
@@ -7235,7 +7235,7 @@ theorem no_chosen_link_in_the_chain :
       with its cross-conductor control. -/
 
 
-/- ══════════════ SECCIÓN 16: statistics_transport ══════════════ -/
+/- ══════════════ SECTION 16: statistics_transport ══════════════ -/
 /-
   §10.AC — WHEN A STATISTICAL PROPERTY TRANSPORTS
   ===============================================
@@ -7431,7 +7431,7 @@ theorem margin_properties_are_the_stable_ones :
       the header. -/
 
 
-/- ══════════════ SECCIÓN 17: two_threads ══════════════ -/
+/- ══════════════ SECTION 17: two_threads ══════════════ -/
 /-
   §10.AD — TWO THREADS, NOT TWO SETS OF LAYERS
   ============================================
@@ -7586,7 +7586,7 @@ theorem two_threads_not_two_layer_sets :
       10× — are empirical and go in the header. -/
 
 
-/- ══════════════ SECCIÓN 18: transport_and_residual ══════════════ -/
+/- ══════════════ SECTION 18: transport_and_residual ══════════════ -/
 /-
   §10.AE — TRANSPORT, ARITY, AND THE TWO CONSTANTS OF THE ENVELOPE
   ================================================================
@@ -7720,7 +7720,7 @@ theorem residual_two_sources :
       equivalent note in `derived_unit.lean`. -/
 
 
-/- ══════════════ SECCIÓN 19: OBJETIVO_secundario ══════════════ -/
+/- ══════════════ SECTION 19: secondary_OBJECTIVE ══════════════ -/
 /-
   SECONDARY GOAL — deriving the upper bound of the strip
   ======================================================
@@ -8507,7 +8507,7 @@ theorem fundamental_pentagonal_numeration :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: no_free_parameter  (section 20) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 20: no_free_parameter ══════════════ -/
+/- ══════════════ SECTION 20: no_free_parameter ══════════════ -/
 /-
   §10.AF — THE SPECTRAL MEASUREMENT CARRIES NO FREE PARAMETER
   ===========================================================
@@ -8797,7 +8797,7 @@ theorem agreement_is_not_a_fit :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: free_orbit_gap  (section 21) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 21: free_orbit_doubles_ordinate ══════════════ -/
+/- ══════════════ SECTION 21: free_orbit_doubles_ordinate ══════════════ -/
 /-
   §10.AG — THE FREE QUADRUPLE IS A DOUBLED ORDINATE
   ==================================================
@@ -9603,7 +9603,7 @@ theorem two_faces_one_object :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: fibres_and_the_apex  (section 22) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 22: fibres_and_the_apex ══════════════ -/
+/- ══════════════ SECTION 22: fibres_and_the_apex ══════════════ -/
 /-
   §10.AH — THE FREE ORBIT IS A UNION OF FIBRES, AND THE APEX IS THE
            RECIPROCAL OF WHAT THE DESCENT FORGETS
@@ -9800,7 +9800,7 @@ theorem kernel_apex_and_critical_locus :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: euler_components_without_primes  (section 23) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 23: euler_components_without_primes ══════════════ -/
+/- ══════════════ SECTION 23: euler_components_without_primes ══════════════ -/
 /-
   §10.AI — THE COMPONENTS OF THE EULER PRODUCT, BEFORE ANY PRIME
   ================================================================
@@ -10012,7 +10012,7 @@ theorem chain_is_isomorphism_invariant :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: mertens_forced  (section 24) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 24: mertens_forces_the_leading_term ══════════════ -/
+/- ══════════════ SECTION 24: mertens_forces_the_leading_term ══════════════ -/
 /-
   §10.AJ — THE LEADING COEFFICIENT OF THE CHARACTER BLOCK IS FORCED
   ==================================================================
@@ -10212,7 +10212,7 @@ theorem the_target_is_the_conductor (h : gauss_digamma_quarter) :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: li_map_ternary  (section 25) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 25: li_map_is_ternary ══════════════ -/
+/- ══════════════ SECTION 25: li_map_is_ternary ══════════════ -/
 /-
   §10.AK — THE LI MAP IS THE TERNARY ELEMENT, AND IT CARRIES THE
            CRITICAL LINE TO THE UNIT CIRCLE
@@ -10481,7 +10481,7 @@ theorem li_coordinate_reads_E :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: ternary_from_conductor  (section 26) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 26: ternary_comes_from_the_conductor ══════════════ -/
+/- ══════════════ SECTION 26: ternary_comes_from_the_conductor ══════════════ -/
 /-
   §10.AL — THE TERNARY IS PRODUCED BY THE CONDUCTOR
   ==================================================
@@ -10636,7 +10636,7 @@ theorem ternary_comes_from_the_conductor :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: determination  (section 27) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 27: determination ══════════════ -/
+/- ══════════════ SECTION 27: determination ══════════════ -/
 /-
   §10.AM — DETERMINATION, AS AN INDEPENDENT THEOREM
   ==================================================
@@ -10907,7 +10907,7 @@ theorem determination_from_the_identity :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: E_additive  (section 28) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 28: E_is_the_additive_statement ══════════════ -/
+/- ══════════════ SECTION 28: E_is_the_additive_statement ══════════════ -/
 /-
   §10.AN — E IS THE ADDITIVE STATEMENT THE DESCENT FORGETS
   =========================================================
@@ -11193,7 +11193,7 @@ theorem E_is_the_additive_statement (ρ : ℂ)
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: additive_four_levels  (section 29) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 29: additive_identity_four_levels ══════════════ -/
+/- ══════════════ SECTION 29: additive_identity_four_levels ══════════════ -/
 /-
   §10.AO — THE ADDITIVE IDENTITY, IN FOUR LEVELS
   ===============================================
@@ -11398,7 +11398,7 @@ theorem descent_transports_the_identity :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: one_ingredient  (section 30) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 30: one_ingredient_eight_forms ══════════════ -/
+/- ══════════════ SECTION 30: one_ingredient_eight_forms ══════════════ -/
 /-
   §10.AP — THE COMMON INGREDIENT IS THE DEGREE TWO
   ================================================
@@ -11600,7 +11600,7 @@ theorem degree_two_is_the_additive :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: E_equality_case  (section 31) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 31: E_is_the_equality_case ══════════════ -/
+/- ══════════════ SECTION 31: E_is_the_equality_case ══════════════ -/
 /-
   §10.AQ — THE PRODUCT IS PROVED; E IS THE EQUALITY CASE
   ======================================================
@@ -11783,7 +11783,7 @@ theorem equality_case_in_the_chain :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: log_is_the_descent  (section 32) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 32: log_is_the_descent ══════════════ -/
+/- ══════════════ SECTION 32: log_is_the_descent ══════════════ -/
 /-
   §10.AR — THE LOGARITHM IS THE DESCENT, AND IT COINCIDES WITH THE IDENTITY
            AT THE APEX
@@ -11979,7 +11979,7 @@ theorem same_arrow_at_the_origin :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: the_sandwich  (section 33) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 33: the_sandwich_from_the_anchor ══════════════ -/
+/- ══════════════ SECTION 33: the_sandwich_from_the_anchor ══════════════ -/
 /-
   §10.AS — TWO ADDITIVE READINGS, ONE ANCHOR, ONE SANDWICH
   =======================================================
@@ -12263,7 +12263,7 @@ theorem two_halves_one_statement (r : ℝ) (hr : 0 < r) :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: same_amgm  (section 35) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 35: same_amgm_both_levels ══════════════ -/
+/- ══════════════ SECTION 35: same_amgm_both_levels ══════════════ -/
 /-
   §10.AU — THE SAME AM-GM, ABOVE AND BELOW
   ========================================
@@ -12447,7 +12447,7 @@ theorem same_amgm_both_levels :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: extended_window  (section 36) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 36: extended_window ══════════════ -/
+/- ══════════════ SECTION 36: extended_window ══════════════ -/
 /-
   §10.AV — THE UNCONDITIONAL WINDOW, EXTENDED TO log 64
   =====================================================
@@ -12645,7 +12645,7 @@ theorem window_extended_by_factor_three :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: discrete_invariant  (section 37) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 37: discrete_invariant ══════════════ -/
+/- ══════════════ SECTION 37: discrete_invariant ══════════════ -/
 /-
   §10.AW — THE DISCONTINUOUS INVARIANT: |ORBIT|
   =============================================
@@ -12839,7 +12839,7 @@ theorem discrete_invariant_both_levels :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: invariant_measured  (section 38) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 38: invariant_measured ══════════════ -/
+/- ══════════════ SECTION 38: invariant_measured ══════════════ -/
 /-
   §10.AX — THE INVARIANT, MEASURED BELOW
   ======================================
@@ -13083,7 +13083,7 @@ theorem invariant_evaluated_both_levels
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: log_lambda_two_parts  (section 39) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 39: log_lambda_two_parts ══════════════ -/
+/- ══════════════ SECTION 39: log_lambda_two_parts ══════════════ -/
 /-
   §10.AY — THE TWO FACES ARE THE TWO PARTS OF log Λ
   ==================================================
@@ -13284,7 +13284,7 @@ theorem log_lambda_two_parts (h : gauss_digamma_quarter) :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: angular_determination  (section 40) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 40: angular_determination ══════════════ -/
+/- ══════════════ SECTION 40: angular_determination ══════════════ -/
 /-
   §10.AZ — DETERMINATION THROUGH THE ANGULAR ROUTE
   =================================================
@@ -13504,7 +13504,7 @@ theorem both_routes_one_object (h : gauss_digamma_quarter) :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: deviation_is_chi_four  (section 41) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 41: deviation_is_chi_four ══════════════ -/
+/- ══════════════ SECTION 41: deviation_is_chi_four ══════════════ -/
 /-
   §10.BA — THE DEVIATION IS THE GAUSSIAN COORDINATE
   ==================================================
@@ -13707,7 +13707,7 @@ theorem deviation_is_the_gaussian_coordinate :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: spectrum_is_the_product  (section 42) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 42: spectrum_is_the_product ══════════════ -/
+/- ══════════════ SECTION 42: spectrum_is_the_product ══════════════ -/
 /-
   §10.BB — THE SPECTRUM IS THE PRODUCT OF THE TWO FACES
   =====================================================
@@ -13888,7 +13888,7 @@ theorem same_duality_three_places :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: crossed_vanishings  (section 43) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 43: crossed_vanishings ══════════════ -/
+/- ══════════════ SECTION 43: crossed_vanishings ══════════════ -/
 /-
   §10.BC — THE TWO VANISHINGS, CROSSED
   =====================================
@@ -14087,7 +14087,7 @@ theorem omega_and_lambda_are_one_pair (h : gauss_digamma_quarter) (r : ℝ)
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: discriminant_chain  (section 44) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 44: discriminant_chain ══════════════ -/
+/- ══════════════ SECTION 44: discriminant_chain ══════════════ -/
 /-
   §10.BD — THE CHAIN OF DISCRIMINANTS: 5 → 1 → 0
   ==============================================
@@ -14268,7 +14268,7 @@ theorem the_discriminant_chain (r : ℝ) (hr : 0 < r) :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: radial_quantisation  (section 45) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 45: radial_quantisation ══════════════ -/
+/- ══════════════ SECTION 45: radial_quantisation ══════════════ -/
 /-
   §10.BE — RADIAL QUANTISATION EXISTS, AT EVERY LEVEL
   ====================================================
@@ -14447,7 +14447,7 @@ theorem radial_quantisation_exists (reZero : ℂ → ℝ)
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: one_family_one_exponent  (section 46) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 46: one_family_one_exponent ══════════════ -/
+/- ══════════════ SECTION 46: one_family_one_exponent ══════════════ -/
 /-
   §10.BF — ONE FAMILY, ONE EXPONENT: E ⟺ k = 0
   ==============================================
@@ -14736,7 +14736,7 @@ theorem one_identity_five_levels :
 
 /- ▓▓▓▓▓▓▓▓▓▓ MODULE: unformalized_register  (section 34) ▓▓▓▓▓▓▓▓▓▓ -/
 
-/- ══════════════ SECCIÓN 34: unformalized_register ══════════════ -/
+/- ══════════════ SECTION 34: unformalized_register ══════════════ -/
 /-
   §10.AT — REGISTER OF WHAT IS NOT FORMALISED
   ===========================================
@@ -16113,7 +16113,7 @@ theorem polar_on_the_line (c₁ c₂ : ℝ) (h : pentagon_cosines c₁ c₂) :
 /-- The fixed point of the Li transform in the upper half-plane. -/
 def liFix : ℂ := ⟨1 / 2, Real.sqrt 3 / 2⟩
 
-/-- **[P] `liFix` TIENE MÓDULO UNO.** -/
+/-- **[P] `liFix` TIENE MODULE UNO.** -/
 theorem li_fix_abs_one : normSq liFix = 1 := by
   simp only [liFix, normSq_apply]
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
@@ -23784,7 +23784,7 @@ namespace F1PCFUnified
 
 noncomputable section
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §85.6  ·  the_gap_is_the_founding_identity  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §85.6  ·  the_gap_is_the_founding_identity  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §85.6 — the_gap_is_the_founding_identity      [PATCH on §85]
@@ -23978,7 +23978,7 @@ theorem the_balance_of_the_patch :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §85.7  ·  the_anchor_in_the_conjecture  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §85.7  ·  the_anchor_in_the_conjecture  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §85.7 — the_anchor_in_the_conjecture           [PATCH on §85]
@@ -24241,7 +24241,7 @@ theorem the_balance_of_the_anchor_patch (zeros : Set ℝ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §87  ·  the_sign_is_the_displacement  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §87  ·  the_sign_is_the_displacement  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §87 — the_sign_is_the_displacement
@@ -24544,7 +24544,7 @@ theorem the_balance_of_section_87 (r : ℝ) (hr : r ≠ 0) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §87.6  ·  the_invariant_dies_exactly_at_E  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §87.6  ·  the_invariant_dies_exactly_at_E  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §87.6 — the_invariant_dies_exactly_at_E        [ADDENDUM to §87]
@@ -24710,7 +24710,7 @@ theorem the_table_is_complete (r : ℝ) (hr : 0 < r) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §88  ·  the_numeration_layer  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §88  ·  the_numeration_layer  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §88 — the_numeration_layer
@@ -24933,7 +24933,7 @@ theorem the_balance_of_section_88 (x : ℝ) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §89  ·  two_invariants_one_conductor  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §89  ·  two_invariants_one_conductor  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §89 — two_invariants_one_conductor
@@ -25200,7 +25200,7 @@ theorem the_balance_of_section_89 (r : ℝ) (hr : 0 < r) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §90  ·  jump_vs_continuity  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §90  ·  jump_vs_continuity  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §90 — jump_vs_continuity
@@ -25434,7 +25434,7 @@ theorem the_balance_of_section_90 (ε : ℝ) (hε : 0 < ε) (k : ℕ) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §91  ·  type_not_halves  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §91  ·  type_not_halves  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §91 — type_not_halves
@@ -25655,7 +25655,7 @@ theorem the_partition_belongs_to_its_level (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §92  ·  four_discriminants_at_the_origin  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §92  ·  four_discriminants_at_the_origin  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §92 — four_discriminants_at_the_origin
@@ -25862,7 +25862,7 @@ theorem the_balance_of_section_92 (a : ℝ) (ha : a ≠ 0) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §93  ·  the_gaussian_face_separates  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §93  ·  the_gaussian_face_separates  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §93 — the_gaussian_face_separates
@@ -26053,7 +26053,7 @@ theorem the_balance_of_section_93 (a : ℝ) (ha : 0 < a) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §94  ·  why_the_apex_is_one_half  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §94  ·  why_the_apex_is_one_half  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §94 — why_the_apex_is_one_half
@@ -26259,7 +26259,7 @@ theorem the_balance_of_section_94 (ρ : ℂ) (him : ρ.im ≠ 0) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §95  ·  four_axes_one_missing_cell  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §95  ·  four_axes_one_missing_cell  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §95 — four_axes_one_missing_cell
@@ -26513,7 +26513,7 @@ theorem the_balance_of_section_95 {ι : Type*} (S : Finset ι) (f : ι → ℝ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §96  ·  the_contribution_has_closed_form  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §96  ·  the_contribution_has_closed_form  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §96 — the_contribution_has_closed_form
@@ -26732,7 +26732,7 @@ theorem the_balance_of_section_96 (r δ D γ : ℝ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §97  ·  two_equalities_not_four  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §97  ·  two_equalities_not_four  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §97 — two_equalities_not_four
@@ -26950,7 +26950,7 @@ theorem the_balance_of_section_97 (r : ℝ) (hr : 0 < r) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §98  ·  cancellation_versus_positivity  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §98  ·  cancellation_versus_positivity  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §98 — cancellation_versus_positivity
@@ -27186,7 +27186,7 @@ theorem the_balance_of_section_98 (r : ℝ) (hr : 0 < r) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §99  ·  the_step_in_centre_radius  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §99  ·  the_step_in_centre_radius  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §99 — the_step_in_centre_radius
@@ -27394,7 +27394,7 @@ theorem the_balance_of_section_99 (x s : ℝ) (k : ℤ) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §100  ·  one_half_in_seven_slots  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §100  ·  one_half_in_seven_slots  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §100 — one_half_in_seven_slots
@@ -27599,7 +27599,7 @@ theorem the_balance_of_section_100 (m : ℂ → ℝ) (h : line_to_circle m)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §101  ·  the_seventh_route  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §101  ·  the_seventh_route  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §101 — the_seventh_route
@@ -27796,7 +27796,7 @@ theorem the_balance_of_section_101 (x : ℝ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §102  ·  the_seventh_route_characterises_phi  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §102  ·  the_seventh_route_characterises_phi  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §102 — the_seventh_route_characterises_phi        [PATCH on §101]
@@ -27986,7 +27986,7 @@ theorem the_balance_of_section_102 (b : ℝ) (hb : 0 < b) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §103  ·  the_apex_is_the_fixed_locus  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §103  ·  the_apex_is_the_fixed_locus  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §103 — the_apex_is_the_fixed_locus
@@ -28192,7 +28192,7 @@ theorem the_balance_of_section_103 (ρ : ℂ) (γ : ℝ) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §104  ·  the_locus_is_not_autonomous  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §104  ·  the_locus_is_not_autonomous  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §104 — the_locus_is_not_autonomous
@@ -28402,7 +28402,7 @@ theorem the_balance_of_section_104 (Z : Set ℂ) (hZ : zero_set_determined_by_ph
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §105  ·  membership_is_equivalent_to_E  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §105  ·  membership_is_equivalent_to_E  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §105 — membership_is_equivalent_to_E
@@ -28608,7 +28608,7 @@ theorem the_balance_of_section_105 (r B : ℝ) (hr : 0 < r)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §106  ·  collapse_eigenvalue_repulsion  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §106  ·  collapse_eigenvalue_repulsion  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §106 — collapse_eigenvalue_repulsion
@@ -28828,7 +28828,7 @@ theorem the_balance_of_section_106 (ρ : ℂ) (h : ρ.re ≠ 1 / 2) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §107  ·  the_line_is_a_leg_not_a_destination  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §107  ·  the_line_is_a_leg_not_a_destination  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §107 — the_line_is_a_leg_not_a_destination
@@ -29034,7 +29034,7 @@ theorem the_balance_of_section_107 (s : ℂ) (x : ℝ) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §108  ·  eight_legs_one_apex  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §108  ·  eight_legs_one_apex  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §108 — eight_legs_one_apex
@@ -29274,7 +29274,7 @@ theorem the_balance_of_section_108 (x : ℝ) (s : ℂ) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §109  ·  li_one_corrected  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §109  ·  li_one_corrected  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §109 — li_one_corrected                       [CORRECTION over §86]
@@ -29499,7 +29499,7 @@ theorem the_balance_of_section_109 (q γ : ℝ) (hq : 0 < q) (hγ : γ ≠ 0) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §110  ·  two_routes_one_lambda_one  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §110  ·  two_routes_one_lambda_one  ▓▓▓▓▓▓▓▓▓▓ -/
 /-
   ══════════════════════════════════════════════════════════════════════════
   §110 — two_routes_one_lambda_one
@@ -29715,7 +29715,7 @@ theorem the_balance_of_section_110 (LlogD : ℝ → ℝ) (Ssum : ℝ → ℝ) (B
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §111  ·  the_four_unfiled  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §111  ·  the_four_unfiled  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -29912,7 +29912,7 @@ theorem the_narrow_open_statement (x B : ℝ) (hC : Confined x B)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §112  ·  the_interval_has_one_member  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §112  ·  the_interval_has_one_member  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -30107,7 +30107,7 @@ theorem third_constant (h : (φ : ℝ) ^ 2 = φ + 1)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §113  ·  equivalence_does_not_close_routes  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §113  ·  equivalence_does_not_close_routes  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -30369,7 +30369,7 @@ theorem the_balance_of_section_113 (A B : Prop) (h : A ↔ B) (x : ℝ) :
    The v1 balance was the wrong reading that v2 corrects. -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §114  ·  one_ingredient_ten_forms  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §114  ·  one_ingredient_ten_forms  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -30654,7 +30654,7 @@ theorem admission_is_by_form :
   constructor <;> intro hh <;> linarith
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §115  ·  four_coincide_one_varies  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §115  ·  four_coincide_one_varies  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -30825,7 +30825,7 @@ theorem the_balance_of_section_115 (u : Prop) (hu : is_isometry u) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §116  ·  the_embeddings_apply  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §116  ·  the_embeddings_apply  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -31020,7 +31020,7 @@ theorem the_balance_of_section_116 (s : ℂ) (r : ℝ) (hr : r ≠ 0) (γ : ℝ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §117  ·  the_index_set_is_finite  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §117  ·  the_index_set_is_finite  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -31202,7 +31202,7 @@ theorem the_balance_of_section_117 (x : ℝ) (hx : 0 < x) (h : has_index x) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §118  ·  the_window_extended_to_4096  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §118  ·  the_window_extended_to_4096  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -31416,7 +31416,7 @@ theorem the_balance_of_section_118 (Q : ℝ → ℝ)
    7. SCOPE.  `E` is NOT formalized.  The numbers go as hypotheses.
 -/
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §119  ·  the_method_does_not_terminate  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §119  ·  the_method_does_not_terminate  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -31608,7 +31608,7 @@ theorem the_balance_of_section_119 (X : ℝ) (hX : 1 < X) (n : ℕ) :
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §120  ·  the_operator_replaces_counting  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §120  ·  the_operator_replaces_counting  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -31832,7 +31832,7 @@ theorem the_balance_of_section_120 (spec Z : Set ℂ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §121  ·  the_operator_is_a_leg  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §121  ·  the_operator_is_a_leg  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -32052,7 +32052,7 @@ theorem the_balance_of_section_121 (v r : ℝ) (hv : phi_face_is_half v)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §122  ·  the_operator_in_the_identity  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §122  ·  the_operator_in_the_identity  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -32267,7 +32267,7 @@ theorem the_balance_of_section_122 (v : ℝ) (hv : v = 1 / 2) (c i : ℕ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §123  ·  the_two_coordinates_do_not_object  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §123  ·  the_two_coordinates_do_not_object  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -32455,7 +32455,7 @@ theorem the_balance_of_section_123 (m p : ℝ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §124  ·  one_coordinate_five_levels  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §124  ·  one_coordinate_five_levels  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -32657,7 +32657,7 @@ theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §125  ·  RETIRADO  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §125  ·  RETIRED   ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -32721,7 +32721,7 @@ theorem the_balance_of_section_124 (Z : Set ℂ) (h : z_is_av_set Z)
 
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §126  ·  the_cocone_generates_the_orbit_embedding  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §126  ·  the_cocone_generates_the_orbit_embedding  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -32899,7 +32899,7 @@ theorem the_balance_of_section_126 (ρ σ : ℂ) (p : ℝ)
 -/
 
 
-/- ▓▓▓▓▓▓▓▓▓▓  MÓDULO §127  ·  E_factorises_as_a_product  ▓▓▓▓▓▓▓▓▓▓ -/
+/- ▓▓▓▓▓▓▓▓▓▓  MODULE §127  ·  E_factorises_as_a_product  ▓▓▓▓▓▓▓▓▓▓ -/
 
 /-
   ══════════════════════════════════════════════════════════════════════════
@@ -67684,12 +67684,12 @@ end
      `only_two_fits` (§137).  ⚠ **SIXTH copy of the closure.**
 
   5. `ratio_set198` duplicates `ratio_set_g` (§163), `MonomialHalfP` (§140),
-     `mon_half193` (§193).  ⚠ **SEXTA copia.**
+     `mon_half193` (§193).  ⚠ **SIXTH copy.**
 
-  6. `phi_pow_is_eigenvalue` — el `nlinarith [hφ]` sobre
-     `(φ²)² − 3φ² + 1 = 0`.  De `φ² = φ+1`: `φ⁴ = (φ+1)² = φ²+2φ+1 =
-     3φ+2`, y `3φ² = 3φ+3`, luego `φ⁴ − 3φ² + 1 = 3φ+2−3φ−3+1 = 0` ✓.
-     Si resiste, darlo así.
+  6. `phi_pow_is_eigenvalue` — the `nlinarith [hφ]` over
+     `(φ²)² − 3φ² + 1 = 0`.  From `φ² = φ+1`: `φ⁴ = (φ+1)² = φ²+2φ+1 =
+     3φ+2`, and `3φ² = 3φ+3`, hence `φ⁴ − 3φ² + 1 = 3φ+2−3φ−3+1 = 0` ✓.
+     If it resists, leave it like that.
 
   7. `seventh_name`, `is_the_same_statement`, `phi_pow_is_sl2_eigenvalue`,
      `E227_…` son tablas y marcadores.  ⚠ `[O]`.
@@ -70557,13 +70557,13 @@ def FieldFejerDecay (Z1 Z4 Z5 Z20 : ℝ → ℝ) : Prop :=
   ∧ FejerDecay (fun L => Z1 L + Z4 L + Z5 L + Z20 L)
 
 
-/-! ## §17  Basta la positividad
+/-! ## §17  Positivity suffices
 
-  Un cero fuera de la línea, con ρ = ½ + δ + iγ, entra en la suma de Fejér con
-  un término de tamaño ≈ e^{2Lδ}/(2Lγ²) que oscila en signo con cos(2Lγ).  Para L
-  del orden de log(γ)/δ ese término domina y la suma se vuelve negativa.  Por
-  eso la positividad para TODO L ya obliga a la línea, y el decaimiento a 0
-  viene después, porque con todos los ceros en la línea
+  A zero off the line, with ρ = ½ + δ + iγ, enters the Fejér sum with
+  a term of size ≈ e^{2Lδ}/(2Lγ²) whose sign oscillates with cos(2Lγ).  For L
+  of order log(γ)/δ that term dominates and the sum becomes negative.  So
+  positivity for ALL L already forces the line, and the decay to 0
+  comes afterwards, because with all the zeros on the line
   Z(L) = (1/L)·Σ 2 sin²(Lγ)/γ² ≤ (1/L)·Σ 2/γ². -/
 
 /-- **[C] Fejér positivity detects any zero off the line**
@@ -72759,23 +72759,23 @@ theorem the_angular_part_in_the_framework :
 /-! ## §9  Why the fluctuation only sees χ(p^k), p^(−k/2), log p and the angle, and
     why the angular part of φ does not enter
 
-  (a) Lema local.  El factor de Euler en p es (1 − χ(p)·p^(−s))⁻¹; en
-      s = σ + it, su logaritmo es −log(1 − z) con z = r·e^(−iθ), r = χ(p)·p^(−σ),
-      θ = t·log p.  Su parte imaginaria —la contribución de p al argumento de L, es
-      decir a S = arg L/π— es exactamente −Σ_k r^k·sin(kθ)/k: depende de χ(p)^k,
-      de p^(−kσ), de k y del ÁNGULO kθ = k·t·log p medido en el círculo (el seno,
-      periodo 2π).  Nada más de p interviene.  (Para σ > 0 y |r| < 1 es exacto; en
-      σ = ½ la suma sobre p se toma con la fórmula explícita, [C].)
-  (b) El factor local sólo ve la clase: det(1 − t·M) = (1 − t)(1 − χ t), que es
-      `F1FrobeniusEigen.euler_factor_is_char_poly` del corpus.
-  (c) La parte angular de φ en p (el orden e_p de φ módulo p) NO es función de la
-      clase: primos de la misma clase tienen órdenes distintos.  No aparece en (a).
-  (d) Lo que sí lleva e_p es la posición de p: e_p·i_p = p − 1 (descompuesto) o
-      2(p + 1) (inerte), con i_p el índice.  [N] i_p = 1 en el 66.5 % de los primos
-      < 2·10⁵ y ≤ 6 en el 90.3 % (`t1_index.py`). -/
+  (a) Local lemma.  The Euler factor at p is (1 − χ(p)·p^(−s))⁻¹; at
+      s = σ + it, its logarithm is −log(1 − z) with z = r·e^(−iθ), r = χ(p)·p^(−σ),
+      θ = t·log p.  Its imaginary part —the contribution of p to the argument of L, that
+      is, to S = arg L/π— is exactly −Σ_k r^k·sin(kθ)/k: it depends on χ(p)^k,
+      on p^(−kσ), on k and on the ANGLE kθ = k·t·log p measured on the circle (the sine,
+      period 2π).  Nothing else about p intervenes.  (For σ > 0 and |r| < 1 it is exact; at
+      σ = ½ the sum over p is taken with the explicit formula, [C].)
+  (b) The local factor only sees the class: det(1 − t·M) = (1 − t)(1 − χ t), which is
+      `F1FrobeniusEigen.euler_factor_is_char_poly` of the corpus.
+  (c) The angular part of φ at p (the order e_p of φ modulo p) is NOT a function of the
+      class: primes of the same class have different orders.  It does not appear in (a).
+  (d) What does carry e_p is the position of p: e_p·i_p = p − 1 (split) or
+      2(p + 1) (inert), with i_p the index.  [N] i_p = 1 for 66.5 % of the primes
+      < 2·10⁵ and ≤ 6 for 90.3 % (`t1_index.py`). -/
 
-/-- **[P*] (a) La contribución local al argumento: sólo χ, el módulo, k y el ángulo.**
-    Para r real con |r| < 1 y θ real,
+/-- **[P*] (a) The local contribution to the argument: only χ, the modulus, k and the angle.**
+    For r real with |r| < 1 and θ real,
     Im(−log(1 − r·e^(−iθ))) = Σ_k −r^k·sin(kθ)/k. -/
 theorem local_phase_contribution (r θ : ℝ) (hr : |r| < 1) :
     HasSum (fun n : ℕ => -(r ^ n * Real.sin (n * θ)) / n)
@@ -72916,9 +72916,9 @@ theorem mersenne_frobenius_three_lattices (n : ℕ) (hn : 1 ≤ n) :
       The missing exactness is gluing the places: the archimedean one (π, E) and the
       p-adic ones (φ, the valuation and the Frobenius). -/
 
-/-- **[P*] (2) El término de un primo, escrito en la torre de φ:** para p ≥ 2,
-    χ = ±1 y σ > 0, la contribución de p al argumento es −Σ (χ p^(−σ))^k sin(k t σ_p log φ)/k,
-    con σ_p = `log_phi p` la coordenada de p en la torre. -/
+/-- **[P*] (2) The term of a prime, written in the tower of φ:** for p ≥ 2,
+    χ = ±1 and σ > 0, the contribution of p to the argument is −Σ (χ p^(−σ))^k sin(k t σ_p log φ)/k,
+    with σ_p = `log_phi p` the coordinate of p in the tower. -/
 theorem prime_term_from_tower (p : ℕ) (hp : 2 ≤ p) (χ σ t : ℝ) (hχ : χ = 1 ∨ χ = -1)
     (hσ : 0 < σ) :
     HasSum (fun n : ℕ => -((χ * (p : ℝ) ^ (-σ)) ^ n *
@@ -73986,12 +73986,12 @@ theorem fontaine_bound_saturated :
 
 /-! ## The Kisin module of the Kummer layer of φ, and its 5-adic version -/
 
-/-- **[P*] La clase de φ en 5, módulo 5:** φ⁴ = 1 + 4·√5 + 5·(1 − φ) (con √5 = 2φ − 1).  Como
-    φ⁴ = ⟨φ⟩⁴ ([3]⁴ = 1), ⟨φ⟩⁴ ≡ 1 + 4√5 y ⟨φ⟩ ≡ 1 + √5 (mód 5) [T]: la unidad principal de φ es
-    1 + √5·(unidad ≡ 1).  En el módulo de Kisin mod 5 (sub étale, cociente multiplicativo,
-    φ(b) = u²b + h(u)a sobre 𝔽₅[[u]]), las clases son h ∈ 𝔽₅u ⊕ 𝔽₅u² (conúcleo de
-    g ↦ g⁵ − u²g, calculado en `kisin/kisin.py`), y la de φ es h = u, de orden u-ádico 1 [C + N]:
-    salto superior sobre K = 5·2/4 − 1 = 3/2, la cota de Fontaine. -/
+/-- **[P*] The class of φ at 5, modulo 5:** φ⁴ = 1 + 4·√5 + 5·(1 − φ) (with √5 = 2φ − 1).  Since
+    φ⁴ = ⟨φ⟩⁴ ([3]⁴ = 1), ⟨φ⟩⁴ ≡ 1 + 4√5 and ⟨φ⟩ ≡ 1 + √5 (mod 5) [T]: the principal unit of φ is
+    1 + √5·(unit ≡ 1).  In the Kisin module mod 5 (sub étale, multiplicative quotient,
+    φ(b) = u²b + h(u)a over 𝔽₅[[u]]), the classes are h ∈ 𝔽₅u ⊕ 𝔽₅u² (cokernel of
+    g ↦ g⁵ − u²g, computed in `kisin/kisin.py`), and that of φ is h = u, of u-adic order 1 [C + N]:
+    upper ramification jump over K = 5·2/4 − 1 = 3/2, Fontaine's bound. -/
 theorem phi_four_kisin_class {R : Type*} [CommRing R] (φ : R) (hφ : φ ^ 2 = φ + 1) :
     φ ^ 4 = 1 + 4 * (2 * φ - 1) + 5 * (1 - φ) := by
   linear_combination (φ ^ 2 + φ + 2) * hφ
@@ -76211,19 +76211,19 @@ open F1PCFUnified F1PaperTorus
 
 /-! ## 1. The triangle transform does not vanish off the real axis -/
 
-/-- **[P*, riesgo de nombres: `Complex.sin_eq_zero_iff`] sen z ≠ 0 si z no es real.**  Los
-    ceros del seno complejo son los kπ, todos reales. -/
+/-- **[P*, name risk: `Complex.sin_eq_zero_iff`] sin z ≠ 0 if z is not real.**  The
+    zeros of the complex sine are the kπ, all real. -/
 theorem sin_ne_zero_off_real (z : ℂ) (hz : z.im ≠ 0) : Complex.sin z ≠ 0 := by
   intro h
   obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.mp h
   first
     | exact hz (by simpa using congrArg Complex.im hk)
 
-/-- **[P*] La transformada del triángulo de anchura a > 0,
-    ĝ_a(z) = a·(sen(az/2)/(az/2))², no se anula en ningún z con Im z ≠ 0.**  Un cero ρ fuera de
-    la recta entra en la fórmula explícita en γ_c = (ρ − ½)/i, cuya parte imaginaria es
-    −(Re ρ − ½) ≠ 0; así que TODA anchura ve TODO cero fuera de la recta.  Es la razón por la que
-    en el teorema de cierre basta una sola anchura (`the_line_from_W4_one_width`). -/
+/-- **[P*] The transform of the triangle of width a > 0,
+    ĝ_a(z) = a·(sin(az/2)/(az/2))², does not vanish at any z with Im z ≠ 0.**  A zero ρ off
+    the line enters the explicit formula at γ_c = (ρ − ½)/i, whose imaginary part is
+    −(Re ρ − ½) ≠ 0; so EVERY width sees EVERY zero off the line.  This is the reason why
+    in the closing theorem a single width suffices (`the_line_from_W4_one_width`). -/
 theorem triangle_transform_ne_zero (a : ℝ) (ha : 0 < a) (z : ℂ) (hz : z.im ≠ 0) :
     (a : ℂ) * (Complex.sin (((a / 2 : ℝ) : ℂ) * z) / (((a / 2 : ℝ) : ℂ) * z)) ^ 2 ≠ 0 := by
   have him : (((a / 2 : ℝ) : ℂ) * z).im ≠ 0 := by
@@ -80583,18 +80583,18 @@ theorem weil_positivity_by_class :
    ⟨kernel_classes_isotropic.1.2.2, kernel_classes_isotropic.2.1.2.2⟩⟩
 
 /- ═══════════════════════════════════════════════════════════════════════════
-   §15  EL 120: EL NÚCLEO QUE NINGÚN NIVEL ABELIANO QUITA, Y LA CUBIERTA DOBLE
-   (1) Ningún nivel abeliano quita el núcleo: en nivel 120 = 2·60 los
-       cuadrados de las unidades siguen siendo dos, {1, 49}; y la clase 1
-       tiene todos los caracteres en +1 en cualquier nivel.
-   (2) [Retirado en §16.] El 120 que falta es |SL₂(𝔽₅)| = 2·|PSL₂(𝔽₅)| = 2·60: la cubierta doble
-       del icosaedro, con centro {±1}, el bit que falta.
-   (3) En la cubierta doble φ es una traza de determinante +1:
-       x² − φ x + 1, con φ² ≤ 4, cumple la desigualdad de Weil, y sus raíces
-       e^{±iπ/5} están en el círculo, de orden 10 (los dos pentágonos del
-       decimal).  Con determinante −1 (x² − x − 1, la torre) la desigualdad
-       falla (`golden_fails_weil`).  La cubierta doble cambia la orientación
-       −1 de la norma de φ por el +1 de SU(2).
+   §15  THE 120: THE KERNEL THAT NO ABELIAN LEVEL REMOVES, AND THE DOUBLE COVER
+   (1) No abelian level removes the kernel: at level 120 = 2·60 the
+       squares of the units are still two, {1, 49}; and the class 1
+       has all characters at +1 at any level.
+   (2) [Withdrawn in §16.] The missing 120 is |SL₂(𝔽₅)| = 2·|PSL₂(𝔽₅)| = 2·60: the double cover
+       of the icosahedron, with centre {±1}, the missing bit.
+   (3) On the double cover φ is a trace of determinant +1:
+       x² − φ x + 1, with φ² ≤ 4, satisfies the Weil inequality, and its roots
+       e^{±iπ/5} lie on the circle, of order 10 (the two pentagons of the
+       decimal).  With determinant −1 (x² − x − 1, the tower) the inequality
+       fails (`golden_fails_weil`).  The double cover exchanges the orientation
+       −1 of the norm of φ for the +1 of SU(2).
    ═══════════════════════════════════════════════════════════════════════════ -/
 
 theorem phi_sq' : phi ^ 2 = phi + 1 := by
@@ -82791,44 +82791,44 @@ theorem pow_coprime_eq_one_iff {G : Type*} [Monoid G] (u : G) (n e : ℕ)
 
 /-! ## §49  The class 5 | floor: the quintic of De Moivre and the group F₂₀
 
-  Ahora el 5 del 60.  Solo los primos p ≡ 1 mod 5 pueden tener 5 | piso:
-  si p ≡ 4 mod 5, 5 ∤ p − 1, y si p es inerte, 5 ∤ 2(p+1).  Sea
-  w = v₅(p − 1).  Medido en los 78 495 primos p < 10⁶
-  (W3_clase5_quintico.py), sin fallos:
-  1. Clase:  1[5 | piso] = 1 − 1[5^w | índice]  (prime_dvd_floor_iff, q = 5).
-  2. Capa:   5^w | índice  ⇔  (φ/𝔭)_{5^w} = 1.
-  3. Capas, en unidades de √X:
+  Now the 5 of the 60.  Only primes p ≡ 1 mod 5 can have 5 | floor:
+  if p ≡ 4 mod 5, 5 ∤ p − 1, and if p is inert, 5 ∤ 2(p+1).  Let
+  w = v₅(p − 1).  Measured on the 78 495 primes p < 10⁶
+  (W3_clase5_quintico.py), with no failures:
+  1. Class:  1[5 | floor] = 1 − 1[5^w | index]  (prime_dvd_floor_iff, q = 5).
+  2. Layer:  5^w | index  ⇔  (φ/𝔭)_{5^w} = 1.
+  3. Layers, in units of √X:
        w        1       2       3       4
        E_w   +0,115  −0,029  −0,038  −0,002
        Pois   0,664   0,146   0,030   0,006
-     Error de la clase = −Σ_w E_w = −0,045, igual al −0,04 de §44.
-  Lo especial del 5: el reloj como polinomios.  dickson n es el polinomio
-  de Dickson de parámetro −1 (D₀ = 2, D₁ = x, D_{n+2} = x·D_{n+1} + D_n).
-  Demostrado aquí:
+     Error of the class = −Σ_w E_w = −0,045, equal to the −0,04 of §44.
+  What is special about 5: the clock as polynomials.  dickson n is the
+  Dickson polynomial of parameter −1 (D₀ = 2, D₁ = x, D_{n+2} = x·D_{n+1} + D_n).
+  Proved here:
   * dickson_sub_inv:   D_n(t − t⁻¹) = tⁿ + (−t⁻¹)ⁿ.
-  * dickson_one_lucas: D_{n+1}(1) = F_n + F_{n+2} = L_{n+1}: en x = 1 los
-    polinomios de Dickson dan los números de Lucas, es decir el reloj.
+  * dickson_one_lucas: D_{n+1}(1) = F_n + F_{n+2} = L_{n+1}: at x = 1 the
+    Dickson polynomials give the Lucas numbers, that is, the clock.
   * dickson_five:      D₅(x) = x⁵ + 5x³ + 5x.
-  * de_moivre_quintic: si t⁵ = φ, entonces β = t − t⁻¹ cumple
+  * de_moivre_quintic: if t⁵ = φ, then β = t − t⁻¹ satisfies
                        β⁵ + 5β³ + 5β = 1.
-  Es decir, el piso 5 de la torre de Kummer, ℚ(ζ₅, φ^{1/5}), es el campo
-  de descomposición del quíntico de De Moivre x⁵ + 5x³ + 5x − 1, preimagen
-  de 1 por D₅.  Su grupo es F₂₀ = μ₅ ⋊ (ℤ/5)*, el grupo de Frobenius de
-  orden 20.  Es fiel porque σ₂ manda φ a φ' ≡ φ⁻¹ (módulo potencias
-  quintas) y no a φ².  Comprobado contando raíces módulo p, p < 3·10⁵:
-    p ≡ 1 mod 5:     0 raíces (5 197 primos) o 5 raíces (1 281 primos), y
-                     5 raíces ⇔ φ es potencia quinta, sin fallos.
-    p ≡ 2, 3, 4 mod 5: exactamente 1 raíz (6 519, 6 510 y 6 487 primos).
-  Es el patrón de F₂₀ (identidad: 5 raíces; orden 5: 0; órdenes 2 y 4: 1),
-  y la proporción 1 281/6 478 ≈ 0,198 es la densidad 1/5.
-  Lectura: las tres clases del 60 tienen la misma forma.  Cada una es una
-  suma, piso por piso, sobre los símbolos de potencia q-ádica de φ, con
-  q = 2, 3, 5.  El primer símbolo de cada familia es un objeto concreto:
-  la forma de nivel 80 (q = 2), la de nivel 135 (q = 3) y la
-  representación de dimensión 4 de F₂₀ (q = 5).  Para q impar, el piso q
-  es la preimagen de D_q(x) = 1 (dickson_sub_inv con q impar), y D_q(1) = L_q.
-  Abierto: la ecuación funcional y los ceros de la función L de dimensión
-  4 de F₂₀, de grado 4 sobre ℚ, no están calculados.
+  That is, the floor 5 of the Kummer tower, ℚ(ζ₅, φ^{1/5}), is the splitting
+  field of the quintic of De Moivre x⁵ + 5x³ + 5x − 1, the preimage
+  of 1 under D₅.  Its group is F₂₀ = μ₅ ⋊ (ℤ/5)*, the Frobenius group of
+  order 20.  It is faithful because σ₂ sends φ to φ' ≡ φ⁻¹ (modulo fifth
+  powers) and not to φ².  Checked by counting roots modulo p, p < 3·10⁵:
+    p ≡ 1 mod 5:     0 roots (5 197 primes) or 5 roots (1 281 primes), and
+                     5 roots ⇔ φ is a fifth power, with no failures.
+    p ≡ 2, 3, 4 mod 5: exactly 1 root (6 519, 6 510 and 6 487 primes).
+  This is the pattern of F₂₀ (identity: 5 roots; order 5: 0; orders 2 and 4: 1),
+  and the ratio 1 281/6 478 ≈ 0,198 is the density 1/5.
+  Reading: the three classes of the 60 have the same shape.  Each one is a
+  sum, floor by floor, over the q-adic power symbols of φ, with
+  q = 2, 3, 5.  The first symbol of each family is a concrete object:
+  the form of level 80 (q = 2), that of level 135 (q = 3) and the
+  representation of dimension 4 of F₂₀ (q = 5).  For odd q, the floor q
+  is the preimage of D_q(x) = 1 (dickson_sub_inv with q odd), and D_q(1) = L_q.
+  Open: the functional equation and the zeros of the L-function of dimension
+  4 of F₂₀, of degree 4 over ℚ, have not been computed.
 -/
 
 /-- Dickson polynomials with parameter −1: D₀ = 2, D₁ = x, D_{n+2} = x·D_{n+1} + D_n.
