@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.2.0](https://github.com/omega-pcf/02-odd-zeta/compare/v2.1.0...v2.2.0) (2026-12-04)
+
+### Features
+
+* **build:** date the document by the last change to its sources ([765978d](https://github.com/omega-pcf/02-odd-zeta/commit/765978d0880a7b5c0476e88d79e0cf955da98148))
+
+### Bug Fixes
+
+* **release:** date the release artifact by the release commit ([776dc9d](https://github.com/omega-pcf/02-odd-zeta/commit/776dc9d585b3eefb859825a4b7f36c23c79a6507))
+
 ## [2.1.0](https://github.com/omega-pcf/02-odd-zeta/compare/v2.0.2...v2.1.0) (2026-12-04)
 
 ### Features
