@@ -1,5 +1,56 @@
 # Changelog
 
+## [2.1.0](https://github.com/omega-pcf/02-odd-zeta/compare/v2.0.2...v2.1.0) (2026-12-04)
+
+### Features
+
+* **build:** add pnpm run build:cleanup for on-demand artifact purging ([2c0a9ea](https://github.com/omega-pcf/02-odd-zeta/commit/2c0a9ea665094156afa8ba5b84ca9ed421180c1c))
+* **build:** derive the dev identifier from the source content ([364ce10](https://github.com/omega-pcf/02-odd-zeta/commit/364ce1052f3a7155b65ba29d4eb750d2a8307446))
+* **build:** derive the epoch from the source content ([4b0a216](https://github.com/omega-pcf/02-odd-zeta/commit/4b0a21672fc5ab34afe976a96a4dc98ae0f4c542))
+* **build:** extend build:cleanup to the derived release files ([55e2aaf](https://github.com/omega-pcf/02-odd-zeta/commit/55e2aafaad179104bafd641912b7c9af262cd6d8))
+* **build:** skip csl validation when no csl file exists ([268912b](https://github.com/omega-pcf/02-odd-zeta/commit/268912bc62420d72086180978f24a14a001efe6f))
+* **build:** skip the preprint notes when no csl file exists ([f1f1f05](https://github.com/omega-pcf/02-odd-zeta/commit/f1f1f05812906e3581f8c83be304009076024e77))
+* **build:** swap the pdf atomically after a successful compile ([8ada025](https://github.com/omega-pcf/02-odd-zeta/commit/8ada025a2e48e3ade2b224d475ec0eb1da91cd37))
+* **build:** validate the csl data against the official schema ([949f648](https://github.com/omega-pcf/02-odd-zeta/commit/949f6482462c356d1dd04b1975effd5c044061d2))
+* **keywords:** declare the printed keyword line and gate it against main.tex ([32cf9a9](https://github.com/omega-pcf/02-odd-zeta/commit/32cf9a9b991e44ada794c9fc802b5fc5b23c2bda))
+* **paper:** mark the verified zones of chapter four ([057a0db](https://github.com/omega-pcf/02-odd-zeta/commit/057a0db811c3e13ccfb07fdea9d14793fbeedf3f))
+* **release:** write the preprint version into the csl notes ([b0ed38b](https://github.com/omega-pcf/02-odd-zeta/commit/b0ed38bb90d0251e908969f2389e17303fbf39a0))
+* **typography:** add the witnessblock form ([094a676](https://github.com/omega-pcf/02-odd-zeta/commit/094a676e8d201f1daaac5443e7691f85696caa50))
+* **typography:** port the witnessblock form to the family ([353f596](https://github.com/omega-pcf/02-odd-zeta/commit/353f596016a930b0625ca26d80d0075161d1caaa))
+
+### Bug Fixes
+
+* **build:** derive the printed date from the content epoch ([6a00930](https://github.com/omega-pcf/02-odd-zeta/commit/6a0093096f43109ca56a1bfdc18f4dad6e9bbd69))
+* **build:** find docker when the shell PATH has lost the system directories ([816f19c](https://github.com/omega-pcf/02-odd-zeta/commit/816f19c7210ca542b19a3a9d80679d013067c8e0))
+* **build:** retry a spawn-level latexmk failure and name its cause ([fe2e6cc](https://github.com/omega-pcf/02-odd-zeta/commit/fe2e6cc1aaf60a3e08ed17b84c72edea01b58252))
+* **citations:** normalize the notes of our own preprints ([5470dfa](https://github.com/omega-pcf/02-odd-zeta/commit/5470dfa88bb14d0c32567983d405d7c3d94e10a9))
+* **citations:** repair the entries the schema flags ([1e85820](https://github.com/omega-pcf/02-odd-zeta/commit/1e858203647229655f614b2a307baceb7d928681))
+* **citations:** retire the unverifiable granularity entry ([50c24e0](https://github.com/omega-pcf/02-odd-zeta/commit/50c24e0fcab0636fff902c54565ef9e19a5f208a))
+* **citations:** use article for preprints per csl appendix iii ([fea2651](https://github.com/omega-pcf/02-odd-zeta/commit/fea2651a62be5f16a9dcb31985d7a70fc21eedf8))
+* **citations:** use the registered title of the crystalline worldsheet ([b9e8fe3](https://github.com/omega-pcf/02-odd-zeta/commit/b9e8fe3403201eb06b11d519a9396698f357e395))
+* **frontmatter:** restore the clean version token ([1d2d02d](https://github.com/omega-pcf/02-odd-zeta/commit/1d2d02d580fd5fa65905b60eca4a8c88e6a99726))
+* **lean:** rename uncited spanish declarations ([6d4e12d](https://github.com/omega-pcf/02-odd-zeta/commit/6d4e12d2a196d18d9d1cd02225a2df2a9977abc2))
+* **paper:** carry the check identifier in the abstract ([c99a8a4](https://github.com/omega-pcf/02-odd-zeta/commit/c99a8a4d8e13360432dde78865312c14956acd5b))
+* **paper:** drop the code mention beside the span witness ([a3454a3](https://github.com/omega-pcf/02-odd-zeta/commit/a3454a3e0a1f8ad3fc52d6119e3ea1ab51a44a35))
+* **paper:** drop the retired corpus map from the appendix source table ([3cabdf6](https://github.com/omega-pcf/02-odd-zeta/commit/3cabdf6aebb079bf970d5affcf7934b7b0ec16cc))
+* **paper:** replace script names by their test references ([8fdfc59](https://github.com/omega-pcf/02-odd-zeta/commit/8fdfc5949fc54b12146ee5988494d3c33a0ce1fa))
+* **paper:** rewrite the verb uses of the evidence marks ([3fc5983](https://github.com/omega-pcf/02-odd-zeta/commit/3fc5983aedef2c20f784e0653e0b02e71ea49f99))
+* **paper:** state P as a certificate of derivation in the tally sentence ([0c9dc9e](https://github.com/omega-pcf/02-odd-zeta/commit/0c9dc9e1d1719bef8d5046c6027f8abaa2e58ace))
+* **paper:** state the certification instead of proving in lean ([dc8e376](https://github.com/omega-pcf/02-odd-zeta/commit/dc8e376766cccdd1fa41ac9981fd762bed2b4762))
+* **paper:** state the derivation certificate in the four-requirements sentence ([9438bc0](https://github.com/omega-pcf/02-odd-zeta/commit/9438bc09058c5e4748a068d2fdc9b77c8d23775b))
+* **paper:** update the preamble error message ([18391dd](https://github.com/omega-pcf/02-odd-zeta/commit/18391dd98ecc1db2a0e7275a6366deb3f13d9acf))
+* **release:** point the preprint notes at the canonical citation keys ([85e1c79](https://github.com/omega-pcf/02-odd-zeta/commit/85e1c7912d81f15c148ca76995078992421764cd))
+* **typography:** certify the registry labels ([99c82e7](https://github.com/omega-pcf/02-odd-zeta/commit/99c82e7949ef735aeee2a5c531264953f753885f))
+* **typography:** fold the own-line witnesses into one box ([f2f4902](https://github.com/omega-pcf/02-odd-zeta/commit/f2f49026b8c049358accd9cfa56fd3a989b76837))
+* **typography:** fold the single-id witness notes as well ([fe4e144](https://github.com/omega-pcf/02-odd-zeta/commit/fe4e1447419f5e653c511efcc957fd2a66348887))
+* **typography:** restore the note of the proposition in place ([36f943c](https://github.com/omega-pcf/02-odd-zeta/commit/36f943c33fa1ab01092b34ba15a27e9bd329dbdc))
+* **witness:** execute beta option A ([2488719](https://github.com/omega-pcf/02-odd-zeta/commit/24887194bc16d678c0101139610404672c2e2f32))
+* **witness:** merge the duplicate marks ([f7904f5](https://github.com/omega-pcf/02-odd-zeta/commit/f7904f53942589d510b859a40b267fb4baa2505c))
+* **witness:** retarget tags ([56f0e1b](https://github.com/omega-pcf/02-odd-zeta/commit/56f0e1bca4491f3fdaf0880f313841dcbd761aa3))
+* **witness:** retarget tags and prose to the english names ([b32a0c9](https://github.com/omega-pcf/02-odd-zeta/commit/b32a0c9fb60c72db3d1be983e328993c6ae2c8b7))
+* **witness:** retarget the loose ids ([ea054b4](https://github.com/omega-pcf/02-odd-zeta/commit/ea054b4ec6ee7c2364feeb111e23a98660f215f0))
+* **witness:** split the packed test references ([6c4013e](https://github.com/omega-pcf/02-odd-zeta/commit/6c4013e6782f43419c7e5917dec386bb5ea86175))
+
 ## [2.0.2](https://github.com/omega-pcf/02-odd-zeta/compare/v2.0.1...v2.0.2) (2026-11-29)
 
 ### Bug Fixes
