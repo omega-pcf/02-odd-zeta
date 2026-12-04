@@ -171,3 +171,12 @@ family (`dh_logderiv.py`, `oz_carried.py`, `W3_orbita_lado_primos.py`) have
 no committed output and are recomputed outright; the Bernoulli, Gauss--Lerch
 and digamma claims of `oz_carried.py` stay with
 `test_l_function_values.py`, which already asserts them.
+
+## Shared TypeScript harness
+
+`pnpm run test:build` runs the TypeScript property tests that are not manuscript
+claims. `scripts/tests/preprint-notes.test.ts` — a family-shared file, pinned in
+`scripts/shared-files.json` — runs the release hook against synthetic fixtures:
+the concept DOI decides whatever the key is called, the key list is the fallback
+only when `package.json` has no `metadata.doi`, and a second pass is
+byte-identical (`--check` then reports `up to date`).
