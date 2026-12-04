@@ -44417,37 +44417,37 @@ set_option linter.unusedVariables false
 
 /-! ## 0. Integer 2×2 matrices -/
 
-structure Mat2 where
+structure Matrix2 where
   a : Int
   b : Int
   c : Int
   d : Int
 deriving DecidableEq, Repr
 
-namespace Mat2
+namespace Matrix2
 
-def mul (X Y : Mat2) : Mat2 :=
+def mul (X Y : Matrix2) : Matrix2 :=
   ⟨X.a * Y.a + X.b * Y.c, X.a * Y.b + X.b * Y.d,
    X.c * Y.a + X.d * Y.c, X.c * Y.b + X.d * Y.d⟩
 
-def add (X Y : Mat2) : Mat2 := ⟨X.a + Y.a, X.b + Y.b, X.c + Y.c, X.d + Y.d⟩
-def sub (X Y : Mat2) : Mat2 := ⟨X.a - Y.a, X.b - Y.b, X.c - Y.c, X.d - Y.d⟩
+def add (X Y : Matrix2) : Matrix2 := ⟨X.a + Y.a, X.b + Y.b, X.c + Y.c, X.d + Y.d⟩
+def sub (X Y : Matrix2) : Matrix2 := ⟨X.a - Y.a, X.b - Y.b, X.c - Y.c, X.d - Y.d⟩
 
-def one : Mat2 := ⟨1, 0, 0, 1⟩
-def det (X : Mat2) : Int := X.a * X.d - X.b * X.c
-def tr  (X : Mat2) : Int := X.a + X.d
+def one : Matrix2 := ⟨1, 0, 0, 1⟩
+def det (X : Matrix2) : Int := X.a * X.d - X.b * X.c
+def tr  (X : Matrix2) : Int := X.a + X.d
 
 /-- Entrywise reduction mod `m`. -/
-def rmod (X : Mat2) (m : Int) : Mat2 := ⟨X.a % m, X.b % m, X.c % m, X.d % m⟩
+def rmod (X : Matrix2) (m : Int) : Matrix2 := ⟨X.a % m, X.b % m, X.c % m, X.d % m⟩
 
-def npow (X : Mat2) : Nat → Mat2
+def npow (X : Matrix2) : Nat → Matrix2
   | 0 => one
   | n + 1 => mul (npow X n) X
 
-end Mat2
+end Matrix2
 
 /-- The golden substitution matrix. -/
-def M : Mat2 := ⟨0, 1, 1, 1⟩
+def M : Matrix2 := ⟨0, 1, 1, 1⟩
 
 /-! ## 1. The generating identity  M² = M + I
 
@@ -44455,18 +44455,18 @@ def M : Mat2 := ⟨0, 1, 1, 1⟩
   form of `φ² = φ + 1`. -/
 
 /-- **The generating identity.**  `M² = M + I`. -/
-theorem M_char : Mat2.mul M M = Mat2.add M Mat2.one := by decide
+theorem M_char : Matrix2.mul M M = Matrix2.add M Matrix2.one := by decide
 
 /-- The characteristic data: `tr M = 1`, `det M = -1`.
     `λ² − (tr)λ + det = λ² − λ − 1`, whose positive root is φ. -/
-theorem M_trace : Mat2.tr M = 1 := by decide
+theorem M_trace : Matrix2.tr M = 1 := by decide
 
 /-- **Orientation reversal.**  `det M = −1`: `M` does not preserve orientation
     of the torus, hence its mapping torus is non-orientable. (Claim 4.) -/
-theorem M_det : Mat2.det M = -1 := by decide
+theorem M_det : Matrix2.det M = -1 := by decide
 
 /-- `det M = −1 ≠ 1`: the reversal is genuine, not a degenerate case. -/
-theorem M_det_ne_one : Mat2.det M ≠ 1 := by decide
+theorem M_det_ne_one : Matrix2.det M ≠ 1 := by decide
 
 /-! ## 2. Claim 1 — Fourier is a quotient:  H₁ of the mapping torus is ℤ
 
@@ -44477,14 +44477,14 @@ theorem M_det_ne_one : Mat2.det M ≠ 1 := by decide
 
 /-- `(M − I)·M = I`: `M − I` is invertible over ℤ and its inverse is `M`.
     This is `M² − M = I`, i.e. `M_char` rearranged. -/
-theorem msub_i_mul_m : Mat2.mul (Mat2.sub M Mat2.one) M = Mat2.one := by decide
+theorem msub_i_mul_m : Matrix2.mul (Matrix2.sub M Matrix2.one) M = Matrix2.one := by decide
 
 /-- `M·(M − I) = I`: the two-sided inverse. -/
-theorem m_mul_msub_i : Mat2.mul M (Mat2.sub M Mat2.one) = Mat2.one := by decide
+theorem m_mul_msub_i : Matrix2.mul M (Matrix2.sub M Matrix2.one) = Matrix2.one := by decide
 
 /-- `det (M − I) = −1`: a unit of ℤ, so the cokernel of `M − I` on ℤ² is trivial.
     Consequently `H₁(T²_M ; ℤ) = ℤ`. -/
-theorem det_msub_i : Mat2.det (Mat2.sub M Mat2.one) = -1 := by decide
+theorem det_msub_i : Matrix2.det (Matrix2.sub M Matrix2.one) = -1 := by decide
 
 /-! ## 3. Claim 4 — the orientation double cover
 
@@ -44495,12 +44495,12 @@ theorem det_msub_i : Mat2.det (Mat2.sub M Mat2.one) = -1 := by decide
 
 /-- `det M² = +1`: the square is orientation preserving, so the double cover of
     the mapping torus is orientable. -/
-theorem det_M_sq : Mat2.det (Mat2.mul M M) = 1 := by decide
+theorem det_M_sq : Matrix2.det (Matrix2.mul M M) = 1 := by decide
 
 /-- The orientation character `σ ↦ (det M)^σ` has order exactly two:
     it is nontrivial at one step and trivial at two. -/
 theorem orientation_order_two :
-    Mat2.det M ≠ 1 ∧ Mat2.det (Mat2.mul M M) = 1 := by decide
+    Matrix2.det M ≠ 1 ∧ Matrix2.det (Matrix2.mul M M) = 1 := by decide
 
 /-! ## 4. Claim 1/4 — the fibre: the colour triad is the order of M mod 2
 
@@ -44509,19 +44509,19 @@ theorem orientation_order_two :
   of the corpus — it is derived here, not posited. -/
 
 /-- `M mod 2` is not the identity. -/
-theorem M_mod2_ne_one : (Mat2.npow M 1).rmod 2 ≠ Mat2.one := by decide
+theorem M_mod2_ne_one : (Matrix2.npow M 1).rmod 2 ≠ Matrix2.one := by decide
 
 /-- `M² mod 2` is not the identity. -/
-theorem M_sq_mod2_ne_one : (Mat2.npow M 2).rmod 2 ≠ Mat2.one := by decide
+theorem M_sq_mod2_ne_one : (Matrix2.npow M 2).rmod 2 ≠ Matrix2.one := by decide
 
 /-- `M³ mod 2` IS the identity: the order of `M` in `GL₂(𝔽₂)` is exactly 3. -/
-theorem M_cube_mod2_eq_one : (Mat2.npow M 3).rmod 2 = Mat2.one := by decide
+theorem M_cube_mod2_eq_one : (Matrix2.npow M 3).rmod 2 = Matrix2.one := by decide
 
 /-- **The colour triad, derived.**  The order of `M` modulo 2 is exactly three. -/
 theorem colour_order_three :
-    (Mat2.npow M 1).rmod 2 ≠ Mat2.one ∧
-    (Mat2.npow M 2).rmod 2 ≠ Mat2.one ∧
-    (Mat2.npow M 3).rmod 2 = Mat2.one :=
+    (Matrix2.npow M 1).rmod 2 ≠ Matrix2.one ∧
+    (Matrix2.npow M 2).rmod 2 ≠ Matrix2.one ∧
+    (Matrix2.npow M 3).rmod 2 = Matrix2.one :=
   ⟨M_mod2_ne_one, M_sq_mod2_ne_one, M_cube_mod2_eq_one⟩
 
 /-! ## 5. Fibonacci and the φ-adic lattice -/
@@ -44777,10 +44777,10 @@ theorem refinement_strict :
           only at the identity (Claim 2); and no integer ratio is closed under
           adjacent addition, which singles out `r² = r + 1` (Claim 3). -/
 theorem kernel_theorem :
-    (Mat2.mul M M = Mat2.add M Mat2.one) ∧
-    (Mat2.det M = -1) ∧
-    (Mat2.mul (Mat2.sub M Mat2.one) M = Mat2.one) ∧
-    ((Mat2.npow M 3).rmod 2 = Mat2.one ∧ (Mat2.npow M 1).rmod 2 ≠ Mat2.one) ∧
+    (Matrix2.mul M M = Matrix2.add M Matrix2.one) ∧
+    (Matrix2.det M = -1) ∧
+    (Matrix2.mul (Matrix2.sub M Matrix2.one) M = Matrix2.one) ∧
+    ((Matrix2.npow M 3).rmod 2 = Matrix2.one ∧ (Matrix2.npow M 1).rmod 2 ≠ Matrix2.one) ∧
     (∀ x, step_iter 6 x = x) ∧
     (∀ n : Nat, 0 < (phi_coef (n + 1)).2) ∧
     (∀ r : Nat, r * r ≠ r + 1) ∧
@@ -45068,7 +45068,7 @@ theorem norm_form_mul_phi : norm_form_mul 0 1 = -1 := by decide
 /-- **The hook.**  `det M = N(φ) = −1` stated against the corpus norm form.
     Claim 4 therefore rests on a function already verified in
     `F1_PCF_Unified.lean` rather than on a new definition. -/
-theorem det_m_eq_norm_form_mul : Mat2.det M = norm_form_mul 0 1 := by decide
+theorem det_m_eq_norm_form_mul : Matrix2.det M = norm_form_mul 0 1 := by decide
 
 /-- `N(1) = 1`. -/
 theorem znorm_one : znorm z_one = 1 := by decide
@@ -45079,7 +45079,7 @@ theorem znorm_phi : znorm z_phi = -1 := by decide
 /-- **The orientation reversal is the norm.**  `det M = N(φ) = −1`: the
     non-orientability of the mapping torus (Claim 4) is the arithmetic fact that
     the fundamental unit of ℤ[φ] has norm `−1`. -/
-theorem det_M_eq_norm_phi : Mat2.det M = znorm z_phi := by decide
+theorem det_M_eq_norm_phi : Matrix2.det M = znorm z_phi := by decide
 
 /-! ### 11.2 ℤ[φ]/(2) is the field 𝔽₄
 
@@ -45181,7 +45181,7 @@ theorem colour_shift_is_mul_phi (k : Colour) :
   These are not rhetorical replies; each is a theorem. -/
 
 /-- The action of a matrix on the coordinate lattice `ℤ[φ] ≅ ℤ²`. -/
-def act (X : Mat2) (v : Zphi) : Zphi :=
+def act (X : Matrix2) (v : Zphi) : Zphi :=
   (X.a * v.1 + X.b * v.2, X.c * v.1 + X.d * v.2)
 
 /-- **`M − I` is SURJECTIVE on ℤ²**, with explicit preimage `M·v`.
@@ -45196,9 +45196,9 @@ def act (X : Mat2) (v : Zphi) : Zphi :=
     This is the quantitative answer to "H₁ = ℤ is trivial, where is the
     content?": the content is `rank [π₁,π₁] = 2`. -/
 theorem msub_i_surjective (v : Zphi) :
-    act (Mat2.sub M Mat2.one) (act M v) = v := by
+    act (Matrix2.sub M Matrix2.one) (act M v) = v := by
   obtain ⟨x, y⟩ := v
-  simp [act, Mat2.sub, M, Mat2.one]
+  simp [act, Matrix2.sub, M, Matrix2.one]
 
 /-- **The multiresolution obstruction IS `no_nat_closure`.**
 
@@ -45251,50 +45251,50 @@ theorem no_integer_dilation_satisfies_golden : ∀ r : Nat, r * r ≠ r + 1 :=
   factors of the deck group — sharper than saying H₁ "cannot see" the fibre. -/
 
 /-- Scalar multiple of a matrix. -/
-def Mat2.smul (k : Int) (X : Mat2) : Mat2 := ⟨k * X.a, k * X.b, k * X.c, k * X.d⟩
+def Matrix2.smul (k : Int) (X : Matrix2) : Matrix2 := ⟨k * X.a, k * X.b, k * X.c, k * X.d⟩
 
 /-- `M³ = 2M + I`, hence `M³ − I = 2M`. -/
-theorem M_cube_sub_one : Mat2.sub (Mat2.npow M 3) Mat2.one = Mat2.smul 2 M := by
+theorem M_cube_sub_one : Matrix2.sub (Matrix2.npow M 3) Matrix2.one = Matrix2.smul 2 M := by
   decide
 
 /-- `M⁶ = 4M³ + I`, hence `M⁶ − I = 4M³`. -/
 theorem M_six_sub_one :
-    Mat2.sub (Mat2.npow M 6) Mat2.one = Mat2.smul 4 (Mat2.npow M 3) := by decide
+    Matrix2.sub (Matrix2.npow M 6) Matrix2.one = Matrix2.smul 4 (Matrix2.npow M 3) := by decide
 
 /-- `det M³ = −1`: `M³` is unimodular, so it does not change the image lattice. -/
-theorem det_M_cube : Mat2.det (Mat2.npow M 3) = -1 := by decide
+theorem det_M_cube : Matrix2.det (Matrix2.npow M 3) = -1 := by decide
 
 /-- An explicit inverse of `M³` over ℤ. -/
-theorem M_cube_inv : Mat2.mul (Mat2.npow M 3) ⟨-3, 2, 2, -1⟩ = Mat2.one := by decide
+theorem M_cube_inv : Matrix2.mul (Matrix2.npow M 3) ⟨-3, 2, 2, -1⟩ = Matrix2.one := by decide
 
 /-- The orientation double cover still has trivial cokernel: `det(M² − I) = −1`. -/
-theorem det_M_sq_sub_one : Mat2.det (Mat2.sub (Mat2.npow M 2) Mat2.one) = -1 := by
+theorem det_M_sq_sub_one : Matrix2.det (Matrix2.sub (Matrix2.npow M 2) Matrix2.one) = -1 := by
   decide
 
 /-- The colour triple cover has cokernel of order 4, the joint cover order 16. -/
 theorem det_covers :
-    Mat2.det (Mat2.sub (Mat2.npow M 3) Mat2.one) = -4 ∧
-    Mat2.det (Mat2.sub (Mat2.npow M 6) Mat2.one) = -16 := by decide
+    Matrix2.det (Matrix2.sub (Matrix2.npow M 3) Matrix2.one) = -4 ∧
+    Matrix2.det (Matrix2.sub (Matrix2.npow M 6) Matrix2.one) = -16 := by decide
 
 /-- **Six is minimal.**  For `n = 1,…,5` at least one of the two characters
     (reduction mod 2, determinant) is nontrivial on `Mⁿ`; both are trivial at
     `n = 6`.  So the joint cover has degree exactly 6. -/
 theorem cover_degree_six :
-    ((Mat2.npow M 6).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 6) = 1) ∧
-    ¬((Mat2.npow M 1).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 1) = 1) ∧
-    ¬((Mat2.npow M 2).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 2) = 1) ∧
-    ¬((Mat2.npow M 3).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 3) = 1) ∧
-    ¬((Mat2.npow M 4).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 4) = 1) ∧
-    ¬((Mat2.npow M 5).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 5) = 1) := by
+    ((Matrix2.npow M 6).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 6) = 1) ∧
+    ¬((Matrix2.npow M 1).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 1) = 1) ∧
+    ¬((Matrix2.npow M 2).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 2) = 1) ∧
+    ¬((Matrix2.npow M 3).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 3) = 1) ∧
+    ¬((Matrix2.npow M 4).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 4) = 1) ∧
+    ¬((Matrix2.npow M 5).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 5) = 1) := by
   decide
 
 /-- The image of `M³ − I` on the lattice is `2·(image of M)`; since `M` is
     unimodular (`msub_i_surjective` gives its inverse) that image is `2ℤ²`. -/
 theorem act_M_cube_sub_one (v : Zphi) :
-    act (Mat2.sub (Mat2.npow M 3) Mat2.one) v
+    act (Matrix2.sub (Matrix2.npow M 3) Matrix2.one) v
       = (2 * (act M v).1, 2 * (act M v).2) := by
   obtain ⟨x, y⟩ := v
-  simp [act, Mat2.sub, Mat2.npow, Mat2.mul, Mat2.one, M]
+  simp [act, Matrix2.sub, Matrix2.npow, Matrix2.mul, Matrix2.one, M]
   omega
 
 /-! ### 11.4 The Teichmüller ambiguity is NOT the orientation
@@ -45325,14 +45325,14 @@ theorem frob_swaps_generators :
     `det I = 1` have the same reduction mod 2, so the ℤ/2 of Claim 4 does not
     factor through `GL₂(𝔽₂)`: it is a different quotient of `π₁(S¹) = ℤ` from
     the one carrying the colour. -/
-theorem det_invisible_mod2 : Mat2.det M % 2 = Mat2.det Mat2.one % 2 := by decide
+theorem det_invisible_mod2 : Matrix2.det M % 2 = Matrix2.det Matrix2.one % 2 := by decide
 
 /-- **The two ℤ/2's are distinct.**  The Frobenius acts nontrivially on the
     colour (it swaps the generators) while the orientation character acts
     trivially on it; conversely the orientation character is nontrivial over ℤ
     while being trivial mod 2. -/
 theorem two_distinct_Z2 :
-    frob f4phi ≠ f4phi ∧ Mat2.det M ≠ 1 ∧ Mat2.det M % 2 = 1 := by decide
+    frob f4phi ≠ f4phi ∧ Matrix2.det M ≠ 1 ∧ Matrix2.det M % 2 = 1 := by decide
 
 /-! ### 11.4b D3′ — the archimedean place breaks the Teichmüller tie
 
@@ -45408,12 +45408,12 @@ theorem colour_step_preserves_level (i : joint_idx) : (deck_step i).1 = i.1 := r
           (`det`, invisible mod 2). -/
 theorem golden_ring_theorem :
     (∀ x : Zphi, (M.a * x.1 + M.b * x.2, M.c * x.1 + M.d * x.2) = mul_phi x) ∧
-    (Mat2.det M = znorm z_phi) ∧
+    (Matrix2.det M = znorm z_phi) ∧
     (∀ t : Bool, Bool.xor (Bool.xor (t && t) t) true = true) ∧
     (∀ x : F4, x ≠ f4zero → ∃ y, f4mul x y = f4one) ∧
     (f4pow f4phi 3 = f4one ∧ f4pow f4phi 1 ≠ f4one) ∧
     (∀ k : Colour, colour_to_f4 (Colour.shift k) = f4mul f4phi (colour_to_f4 k)) ∧
-    (frob f4phi ≠ f4phi ∧ Mat2.det M % 2 = Mat2.det Mat2.one % 2) :=
+    (frob f4phi ≠ f4phi ∧ Matrix2.det M % 2 = Matrix2.det Matrix2.one % 2) :=
   ⟨M_is_mul_by_phi, det_M_eq_norm_phi, golden_poly_no_root_mod2,
    f4_every_nonzero_invertible,
    ⟨f4phi_order_three.2.2, f4phi_order_three.1⟩,
@@ -45438,23 +45438,23 @@ def coef : Nat → Int × Int
   | n + 1 => ((coef n).1 + (coef n).2, (coef n).1)
 
 /-- `p·M + q·I`, written out. -/
-def lin (p q : Int) : Mat2 := ⟨q, p, p, p + q⟩
+def lin (p q : Int) : Matrix2 := ⟨q, p, p, p + q⟩
 
 theorem lin_eq (p q : Int) :
-    lin p q = Mat2.add (Mat2.smul p M) (Mat2.smul q Mat2.one) := by
-  simp [lin, Mat2.add, Mat2.smul, Mat2.one, M]
+    lin p q = Matrix2.add (Matrix2.smul p M) (Matrix2.smul q Matrix2.one) := by
+  simp [lin, Matrix2.add, Matrix2.smul, Matrix2.one, M]
 
 /-- **`Mⁿ` is a ℤ-linear combination of `M` and `I`.** -/
-theorem npow_eq_lin : ∀ n : Nat, Mat2.npow M n = lin (coef n).1 (coef n).2
-  | 0 => by simp [Mat2.npow, coef, lin, Mat2.one]
+theorem npow_eq_lin : ∀ n : Nat, Matrix2.npow M n = lin (coef n).1 (coef n).2
+  | 0 => by simp [Matrix2.npow, coef, lin, Matrix2.one]
   | n + 1 => by
       have ih := npow_eq_lin n
-      have hstep : Mat2.npow M (n + 1) = Mat2.mul (Mat2.npow M n) M := rfl
+      have hstep : Matrix2.npow M (n + 1) = Matrix2.mul (Matrix2.npow M n) M := rfl
       rw [hstep, ih]
-      change Mat2.mul (lin (coef n).1 (coef n).2) M
+      change Matrix2.mul (lin (coef n).1 (coef n).2) M
          = lin ((coef n).1 + (coef n).2) (coef n).1
-      unfold lin Mat2.mul M
-      simp only [Mat2.mk.injEq]
+      unfold lin Matrix2.mul M
+      simp only [Matrix2.mk.injEq]
       refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
 /-- Consistency with the kernel: `M³ = 2M + I`, `M⁶ = 8M + 5I`. -/
@@ -45478,8 +45478,8 @@ theorem coef_pos (n : Nat) (hn : 0 < n) : 1 ≤ (coef n).1 ∧ 0 ≤ (coef n).2 
 
 /-- `det(p·M + q·I) = N(q, p) = q² + qp − p²`.  The characteristic polynomial
     of `M` and the norm form of `ℤ[φ]` are the same polynomial. -/
-theorem det_lin (p q : Int) : Mat2.det (lin p q) = norm_form_mul q p := by
-  simp [Mat2.det, lin, norm_form_mul, Int.mul_add]
+theorem det_lin (p q : Int) : Matrix2.det (lin p q) = norm_form_mul q p := by
+  simp [Matrix2.det, lin, norm_form_mul, Int.mul_add]
   omega
 
 /-! ## 3.  The norm form has only the trivial zero
@@ -45541,8 +45541,8 @@ theorem norm_form_mul_eq_zero {a b : Int} (h : norm_form_mul a b = 0) :
 /-! ## 4.  No nonzero frequency is periodic -/
 
 /-- Cramer, written out for `2×2` over ℤ: if `X·v = 0` then `det X · v = 0`. -/
-theorem det_smul_of_act_zero (X : Mat2) (v : Zphi) (h : act X v = (0, 0)) :
-    Mat2.det X * v.1 = 0 ∧ Mat2.det X * v.2 = 0 := by
+theorem det_smul_of_act_zero (X : Matrix2) (v : Zphi) (h : act X v = (0, 0)) :
+    Matrix2.det X * v.1 = 0 ∧ Matrix2.det X * v.2 = 0 := by
   obtain ⟨x, y⟩ := v
   simp [act, Prod.mk.injEq] at h
   obtain ⟨h1, h2⟩ := h
@@ -45559,23 +45559,23 @@ theorem det_smul_of_act_zero (X : Mat2) (v : Zphi) (h : act X v = (0, 0)) :
     have q2 : X.b * (X.c * x) = X.b * X.c * x := by rw [← Int.mul_assoc]
     have q3 : X.d * (X.b * y) = X.b * (X.d * y) := by
       rw [← Int.mul_assoc, ← Int.mul_assoc, Int.mul_comm X.d X.b]
-    simp only [Mat2.det, Int.sub_mul]
+    simp only [Matrix2.det, Int.sub_mul]
     omega
   · have q1 : X.c * (X.a * x) = X.a * (X.c * x) := by
       rw [← Int.mul_assoc, ← Int.mul_assoc, Int.mul_comm X.c X.a]
     have q2 : X.c * (X.b * y) = X.b * X.c * y := by
       rw [← Int.mul_assoc, Int.mul_comm X.c X.b]
     have q3 : X.a * (X.d * y) = X.a * X.d * y := by rw [← Int.mul_assoc]
-    simp only [Mat2.det, Int.sub_mul]
+    simp only [Matrix2.det, Int.sub_mul]
     omega
 
 /-- `Mⁿ − I = lin pₙ (qₙ − 1)`, so its determinant is `N(qₙ−1, pₙ)`. -/
 theorem det_npow_sub_one (n : Nat) :
-    Mat2.det (Mat2.sub (Mat2.npow M n) Mat2.one)
+    Matrix2.det (Matrix2.sub (Matrix2.npow M n) Matrix2.one)
       = norm_form_mul ((coef n).2 - 1) (coef n).1 := by
   rw [npow_eq_lin n]
   have key : ∀ p q : Int,
-      Mat2.det (Mat2.sub (lin p q) Mat2.one) = norm_form_mul (q - 1) p := by
+      Matrix2.det (Matrix2.sub (lin p q) Matrix2.one) = norm_form_mul (q - 1) p := by
     intro p q
     change (q - 1) * (p + q - 1) - (p - 0) * (p - 0)
        = (q - 1) * (q - 1) + (q - 1) * p - p * p
@@ -45587,7 +45587,7 @@ theorem det_npow_sub_one (n : Nat) :
 
 /-- The determinant of `Mⁿ − I` is nonzero for every `n ≥ 1`. -/
 theorem det_npow_sub_one_ne_zero (n : Nat) (hn : 0 < n) :
-    Mat2.det (Mat2.sub (Mat2.npow M n) Mat2.one) ≠ 0 := by
+    Matrix2.det (Matrix2.sub (Matrix2.npow M n) Matrix2.one) ≠ 0 := by
   rw [det_npow_sub_one n]
   intro h
   obtain ⟨h1, h2⟩ := norm_form_mul_eq_zero h
@@ -45605,10 +45605,10 @@ theorem det_npow_sub_one_ne_zero (n : Nat) (hn : 0 < n) :
     countable Lebesgue — the spectral invariant of a Bernoulli shift.
     Fourier cannot distinguish this deterministic integer matrix from noise. -/
 theorem no_periodic_frequency (n : Nat) (hn : 0 < n) (v : Zphi)
-    (h : act (Mat2.npow M n) v = v) : v = (0, 0) := by
-  have hz : act (Mat2.sub (Mat2.npow M n) Mat2.one) v = (0, 0) := by
+    (h : act (Matrix2.npow M n) v = v) : v = (0, 0) := by
+  have hz : act (Matrix2.sub (Matrix2.npow M n) Matrix2.one) v = (0, 0) := by
     obtain ⟨x, y⟩ := v
-    simp [act, Mat2.sub, Mat2.one, Int.sub_mul, Prod.mk.injEq] at h ⊢
+    simp [act, Matrix2.sub, Matrix2.one, Int.sub_mul, Prod.mk.injEq] at h ⊢
     refine ⟨?_, ?_⟩ <;> omega
   obtain ⟨c1, c2⟩ := det_smul_of_act_zero _ v hz
   have hd := det_npow_sub_one_ne_zero n hn
@@ -45631,7 +45631,7 @@ theorem no_periodic_frequency (n : Nat) (hn : 0 < n) (v : Zphi)
     statement in two languages. -/
 theorem blindness_is_irrationality :
     (∀ f m : Nat, 0 < f → m * m ≠ m * f + f * f) ∧
-    (∀ n : Nat, 0 < n → ∀ v : Zphi, act (Mat2.npow M n) v = v → v = (0, 0)) :=
+    (∀ n : Nat, 0 < n → ∀ v : Zphi, act (Matrix2.npow M n) v = v → v = (0, 0)) :=
   ⟨no_golden_rational, no_periodic_frequency⟩
 
 /-- **THE CONJUNCTION.**  The same matrix, at the same time:
@@ -45644,10 +45644,10 @@ theorem blindness_is_irrationality :
     `GL₂(𝔽₂) × {±1}` cycles with period 6.  Granularity is the second datum,
     and it is invisible to the first. -/
 theorem chaotic_to_fourier_periodic_in_arithmetic :
-    (∀ n : Nat, 0 < n → ∀ v : Zphi, act (Mat2.npow M n) v = v → v = (0, 0)) ∧
-    ((Mat2.npow M 6).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 6) = 1) ∧
-    ¬((Mat2.npow M 3).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 3) = 1) ∧
-    ¬((Mat2.npow M 2).rmod 2 = Mat2.one ∧ Mat2.det (Mat2.npow M 2) = 1) :=
+    (∀ n : Nat, 0 < n → ∀ v : Zphi, act (Matrix2.npow M n) v = v → v = (0, 0)) ∧
+    ((Matrix2.npow M 6).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 6) = 1) ∧
+    ¬((Matrix2.npow M 3).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 3) = 1) ∧
+    ¬((Matrix2.npow M 2).rmod 2 = Matrix2.one ∧ Matrix2.det (Matrix2.npow M 2) = 1) :=
   ⟨no_periodic_frequency, cover_degree_six.1,
    cover_degree_six.2.2.2.1, cover_degree_six.2.2.1⟩
 
@@ -45715,9 +45715,9 @@ theorem no_element_of_order_three (x : V) :
 /-! ## 2.  What the powers of φ DO give: the fibre, exactly -/
 
 /-- The signature of the exponent: `φⁿ` read in its two finite quotients.
-    `Mat2.npow M n` **is** multiplication by `φⁿ` in `ℤ[φ]`. -/
-def phiSig (n : Nat) : Mat2 × Int :=
-  ((Mat2.npow M n).rmod 2, Mat2.det (Mat2.npow M n))
+    `Matrix2.npow M n` **is** multiplication by `φⁿ` in `ℤ[φ]`. -/
+def phiSig (n : Nat) : Matrix2 × Int :=
+  ((Matrix2.npow M n).rmod 2, Matrix2.det (Matrix2.npow M n))
 
 /-- **[P] PERIOD 6.**  The signature repeats with period 6 —checked over
     two complete turns— and `cover_degree_six` (kernel) gives that 6 is
@@ -45746,15 +45746,15 @@ theorem phiSig_six_are_distinct :
     This is the factor that no morphism carries to `(ℤ/2)²`
     (`no_hom_from_Z3`). -/
 theorem colour_factor_has_order_three :
-    (Mat2.npow M 3).rmod 2 = Mat2.one ∧
-    (Mat2.npow M 1).rmod 2 ≠ Mat2.one ∧
-    (Mat2.npow M 2).rmod 2 ≠ Mat2.one := by
+    (Matrix2.npow M 3).rmod 2 = Matrix2.one ∧
+    (Matrix2.npow M 1).rmod 2 ≠ Matrix2.one ∧
+    (Matrix2.npow M 2).rmod 2 ≠ Matrix2.one := by
   decide
 
 /-- **[P] AND ORDER 2 IN THE ORIENTATION FACTOR.**  `det M = −1`,
     `det M² = 1`. -/
 theorem orientation_factor_has_order_two :
-    Mat2.det M = -1 ∧ Mat2.det (Mat2.npow M 2) = 1 := by
+    Matrix2.det M = -1 ∧ Matrix2.det (Matrix2.npow M 2) = 1 := by
   decide
 
 /-! ## 3.  The conjunction -/
@@ -45779,7 +45779,7 @@ theorem phi_powers_give_the_fibre_and_nothing_else
     -- (a) the morphism that does exist
     (phiSig 6 = phiSig 0) ∧
     (phiSig 0 ≠ phiSig 1 ∧ phiSig 0 ≠ phiSig 2 ∧ phiSig 0 ≠ phiSig 3) ∧
-    ((Mat2.npow M 3).rmod 2 = Mat2.one ∧ Mat2.det M = -1) ∧
+    ((Matrix2.npow M 3).rmod 2 = Matrix2.one ∧ Matrix2.det M = -1) ∧
     -- (b) the one that cannot exist
     (f 1 = vzero) :=
   ⟨phiSig_period_six.1,
@@ -45917,7 +45917,7 @@ theorem mu3_embeds_nontrivially :
 
     The colour `ℤ/3` is purely Eisenstein; it does not live in Gauss. -/
 theorem gauss_meets_eisenstein_in_the_orientation :
-    Nat.gcd 6 4 = 2 ∧ Nat.gcd 3 4 = 1 ∧ Mat2.det M = -1 := by
+    Nat.gcd 6 4 = 2 ∧ Nat.gcd 3 4 = 1 ∧ Matrix2.det M = -1 := by
   refine ⟨by decide, by decide, by decide⟩
 
 /-! ## 4.  The conjunction -/
@@ -46219,90 +46219,90 @@ theorem D1prime_dynamical (k : Nat) (hk0 : 0 < k) (hk : k < 6)
 /-! ## 1.  The ring `ℤ[ω]` -/
 
 /-- `a + b·ω` with `ω² = −1 − ω`, that is, `ω = e^{2πi/3}`. -/
-structure Eis where
+structure Eisenstein where
   a : Int
   b : Int
 deriving DecidableEq, Repr
 
-namespace Eis
+namespace Eisenstein
 
-def zero : Eis := ⟨0, 0⟩
-def one  : Eis := ⟨1, 0⟩
-def w    : Eis := ⟨0, 1⟩
+def zero : Eisenstein := ⟨0, 0⟩
+def one  : Eisenstein := ⟨1, 0⟩
+def w    : Eisenstein := ⟨0, 1⟩
 
-def add (x y : Eis) : Eis := ⟨x.a + y.a, x.b + y.b⟩
-def neg (x : Eis)   : Eis := ⟨-x.a, -x.b⟩
-def sub (x y : Eis) : Eis := add x (neg y)
+def add (x y : Eisenstein) : Eisenstein := ⟨x.a + y.a, x.b + y.b⟩
+def neg (x : Eisenstein)   : Eisenstein := ⟨-x.a, -x.b⟩
+def sub (x y : Eisenstein) : Eisenstein := add x (neg y)
 
 /-- `(a+bω)(c+dω) = (ac−bd) + (ad+bc−bd)ω`, usando `ω² = −1−ω`. -/
-def mul (x y : Eis) : Eis :=
+def mul (x y : Eisenstein) : Eisenstein :=
   ⟨x.a * y.a - x.b * y.b, x.a * y.b + x.b * y.a - x.b * y.b⟩
 
 /-- `ω̄ = ω² = −1−ω`, luego `conj(a+bω) = (a−b) − bω`. -/
-def conj (x : Eis) : Eis := ⟨x.a - x.b, -x.b⟩
+def conj (x : Eisenstein) : Eisenstein := ⟨x.a - x.b, -x.b⟩
 
 /-- The field norm: `N(a+bω) = a² − ab + b²`. -/
-def norm (x : Eis) : Int := x.a * x.a - x.a * x.b + x.b * x.b
+def norm (x : Eisenstein) : Int := x.a * x.a - x.a * x.b + x.b * x.b
 
-def smul (k : Int) (x : Eis) : Eis := ⟨k * x.a, k * x.b⟩
+def smul (k : Int) (x : Eisenstein) : Eisenstein := ⟨k * x.a, k * x.b⟩
 
-theorem add_comm (x y : Eis) : add x y = add y x := by
-  simp [add, Eis.mk.injEq]; refine ⟨?_, ?_⟩ <;> omega
+theorem add_comm (x y : Eisenstein) : add x y = add y x := by
+  simp [add, Eisenstein.mk.injEq]; refine ⟨?_, ?_⟩ <;> omega
 
-theorem add_assoc (x y z : Eis) : add (add x y) z = add x (add y z) := by
-  simp [add, Eis.mk.injEq]; refine ⟨?_, ?_⟩ <;> omega
+theorem add_assoc (x y z : Eisenstein) : add (add x y) z = add x (add y z) := by
+  simp [add, Eisenstein.mk.injEq]; refine ⟨?_, ?_⟩ <;> omega
 
-theorem add_zero (x : Eis) : add x zero = x := by
+theorem add_zero (x : Eisenstein) : add x zero = x := by
   simp [add, zero]
 
-theorem mul_comm (x y : Eis) : mul x y = mul y x := by
+theorem mul_comm (x y : Eisenstein) : mul x y = mul y x := by
   obtain ⟨xa, xb⟩ := x
   obtain ⟨ya, yb⟩ := y
   have c1 : xa * ya = ya * xa := Int.mul_comm _ _
   have c2 : xb * yb = yb * xb := Int.mul_comm _ _
   have c3 : xa * yb = yb * xa := Int.mul_comm _ _
   have c4 : xb * ya = ya * xb := Int.mul_comm _ _
-  simp [mul, Eis.mk.injEq]
+  simp [mul, Eisenstein.mk.injEq]
   refine ⟨?_, ?_⟩ <;> omega
 
-theorem mul_one (x : Eis) : mul x one = x := by
+theorem mul_one (x : Eisenstein) : mul x one = x := by
   simp [mul, one]
 
 /-- Conjugation is an involution. -/
-theorem conj_conj (x : Eis) : conj (conj x) = x := by
+theorem conj_conj (x : Eisenstein) : conj (conj x) = x := by
   simp [conj]
 
 /-- `ω³ = 1`: `ω` is a primitive cube root of unity. -/
 theorem w_cubed : mul (mul w w) w = one := by decide
 theorem w_order_three : w ≠ one ∧ mul w w ≠ one := by decide
 
-end Eis
+end Eisenstein
 
 /-! ## 2.  `ζ₆ = 1 + ω` and the six characters -/
 
 /-- `ζ₆ = −ω² = 1 + ω = e^{iπ/3}`, the generator of `μ₆`. -/
-def z6 : Eis := ⟨1, 1⟩
+def z6 : Eisenstein := ⟨1, 1⟩
 
-def epow : Nat → Eis
-  | 0     => Eis.one
-  | n + 1 => Eis.mul (epow n) z6
+def epow : Nat → Eisenstein
+  | 0     => Eisenstein.one
+  | n + 1 => Eisenstein.mul (epow n) z6
 
 /-- **[P] `ζ₆` HAS ORDER EXACTLY 6.**  It is the generator of
     `μ₆ = ℤ[ω]ˣ`, the covering group. -/
 theorem z6_order_six :
-    epow 6 = Eis.one ∧
-    epow 1 ≠ Eis.one ∧ epow 2 ≠ Eis.one ∧ epow 3 ≠ Eis.one ∧
-    epow 4 ≠ Eis.one ∧ epow 5 ≠ Eis.one := by decide
+    epow 6 = Eisenstein.one ∧
+    epow 1 ≠ Eisenstein.one ∧ epow 2 ≠ Eisenstein.one ∧ epow 3 ≠ Eisenstein.one ∧
+    epow 4 ≠ Eisenstein.one ∧ epow 5 ≠ Eisenstein.one := by decide
 
 /-- **[P] AND `ζ₆ = −ω²`, that is, `ζ₆` lives in the same ring. -/
-theorem z6_is_minus_w_squared : z6 = Eis.neg (Eis.mul Eis.w Eis.w) := by decide
+theorem z6_is_minus_w_squared : z6 = Eisenstein.neg (Eisenstein.mul Eisenstein.w Eisenstein.w) := by decide
 
 /-- The `k`-th character, evaluated at the point `n` of the fibre:
     `χ_k(n) = ζ₆^{kn}`. -/
-def chi (k n : Nat) : Eis := epow ((k * n) % 6)
+def chi (k n : Nat) : Eisenstein := epow ((k * n) % 6)
 
 /-- **[P] `χ₀ ≡ 1`: the trivial character.** -/
-theorem chi_zero_is_one : ∀ n ∈ [0,1,2,3,4,5], chi 0 n = Eis.one := by decide
+theorem chi_zero_is_one : ∀ n ∈ [0,1,2,3,4,5], chi 0 n = Eisenstein.one := by decide
 
 /-- **[P] AND `χ₁` GENERATES: its values are the six units, distinct. -/
 theorem chi_one_is_faithful :
@@ -46312,8 +46312,8 @@ theorem chi_one_is_faithful :
 /-! ## 3.  Orthogonality: the 36 entries -/
 
 /-- `Σ_{n<6} x n`, written without `Finset`. -/
-def sum6 (f : Nat → Eis) : Eis :=
-  Eis.add (Eis.add (Eis.add (Eis.add (Eis.add (f 0) (f 1)) (f 2)) (f 3)) (f 4)) (f 5)
+def sum6 (f : Nat → Eisenstein) : Eisenstein :=
+  Eisenstein.add (Eisenstein.add (Eisenstein.add (Eisenstein.add (Eisenstein.add (f 0) (f 1)) (f 2)) (f 3)) (f 4)) (f 5)
 
 /-- **[P] THE ORTHOGONALITY RELATION.**
 
@@ -46324,19 +46324,19 @@ def sum6 (f : Nat → Eis) : Eis :=
     from the inversion everything else. -/
 theorem orthogonality :
     ∀ k ∈ [0,1,2,3,4,5], ∀ l ∈ [0,1,2,3,4,5],
-      sum6 (fun n => Eis.mul (chi k n) (Eis.conj (chi l n)))
-        = (if k = l then Eis.smul 6 Eis.one else Eis.zero) := by
+      sum6 (fun n => Eisenstein.mul (chi k n) (Eisenstein.conj (chi l n)))
+        = (if k = l then Eisenstein.smul 6 Eisenstein.one else Eisenstein.zero) := by
   decide
 
 /-! ## 4.  Analysis, synthesis, inversion -/
 
 /-- **ANALYSIS.**  `f̂(k) = Σₙ f(n)·conj(χ_k(n))`. -/
-def analysis (f : Nat → Eis) (k : Nat) : Eis :=
-  sum6 (fun n => Eis.mul (f n) (Eis.conj (chi k n)))
+def analysis (f : Nat → Eisenstein) (k : Nat) : Eisenstein :=
+  sum6 (fun n => Eisenstein.mul (f n) (Eisenstein.conj (chi k n)))
 
 /-- **SYNTHESIS.**  `(Ǧ)(n) = Σ_k g(k)·χ_k(n)`. -/
-def synthesis (g : Nat → Eis) (n : Nat) : Eis :=
-  sum6 (fun k => Eis.mul (g k) (chi k n))
+def synthesis (g : Nat → Eisenstein) (n : Nat) : Eisenstein :=
+  sum6 (fun k => Eisenstein.mul (g k) (chi k n))
 
 /-- **[P] THE INVERSION.  `synthesis ∘ analysis = 6 · id` on the fibre.**
 
@@ -46347,41 +46347,41 @@ def synthesis (g : Nat → Eis) (n : Nat) : Eis :=
     **With this the transform is complete: it analyzes, synthesizes and
     reconstructs, all with coefficients in the ring of the object
     itself.** -/
-theorem inversion (f : Nat → Eis) (n : Nat) (hn : n < 6) :
-    synthesis (analysis f) n = Eis.smul 6 (f n) := by
+theorem inversion (f : Nat → Eisenstein) (n : Nat) (hn : n < 6) :
+    synthesis (analysis f) n = Eisenstein.smul 6 (f n) := by
   match n, hn with
   | 0, _ =>
-      simp [synthesis, analysis, sum6, chi, epow, z6, Eis.mul, Eis.add,
-            Eis.conj, Eis.smul, Eis.one, Eis.mk.injEq]
+      simp [synthesis, analysis, sum6, chi, epow, z6, Eisenstein.mul, Eisenstein.add,
+            Eisenstein.conj, Eisenstein.smul, Eisenstein.one, Eisenstein.mk.injEq]
       refine ⟨?_, ?_⟩ <;> omega
   | 1, _ =>
-      simp [synthesis, analysis, sum6, chi, epow, z6, Eis.mul, Eis.add,
-            Eis.conj, Eis.smul, Eis.one, Eis.mk.injEq]
+      simp [synthesis, analysis, sum6, chi, epow, z6, Eisenstein.mul, Eisenstein.add,
+            Eisenstein.conj, Eisenstein.smul, Eisenstein.one, Eisenstein.mk.injEq]
       refine ⟨?_, ?_⟩ <;> omega
   | 2, _ =>
-      simp [synthesis, analysis, sum6, chi, epow, z6, Eis.mul, Eis.add,
-            Eis.conj, Eis.smul, Eis.one, Eis.mk.injEq]
+      simp [synthesis, analysis, sum6, chi, epow, z6, Eisenstein.mul, Eisenstein.add,
+            Eisenstein.conj, Eisenstein.smul, Eisenstein.one, Eisenstein.mk.injEq]
       refine ⟨?_, ?_⟩ <;> omega
   | 3, _ =>
-      simp [synthesis, analysis, sum6, chi, epow, z6, Eis.mul, Eis.add,
-            Eis.conj, Eis.smul, Eis.one, Eis.mk.injEq]
+      simp [synthesis, analysis, sum6, chi, epow, z6, Eisenstein.mul, Eisenstein.add,
+            Eisenstein.conj, Eisenstein.smul, Eisenstein.one, Eisenstein.mk.injEq]
       refine ⟨?_, ?_⟩ <;> omega
   | 4, _ =>
-      simp [synthesis, analysis, sum6, chi, epow, z6, Eis.mul, Eis.add,
-            Eis.conj, Eis.smul, Eis.one, Eis.mk.injEq]
+      simp [synthesis, analysis, sum6, chi, epow, z6, Eisenstein.mul, Eisenstein.add,
+            Eisenstein.conj, Eisenstein.smul, Eisenstein.one, Eisenstein.mk.injEq]
       refine ⟨?_, ?_⟩ <;> omega
   | 5, _ =>
-      simp [synthesis, analysis, sum6, chi, epow, z6, Eis.mul, Eis.add,
-            Eis.conj, Eis.smul, Eis.one, Eis.mk.injEq]
+      simp [synthesis, analysis, sum6, chi, epow, z6, Eisenstein.mul, Eisenstein.add,
+            Eisenstein.conj, Eisenstein.smul, Eisenstein.one, Eisenstein.mk.injEq]
       refine ⟨?_, ?_⟩ <;> omega
   | m + 6, h => exact absurd h (by omega)
 
 /-- **[P] AND THE TORSION DOES NOT OBSTRUCT: `6·x = 6·y ⟹ x = y`.** -/
-theorem smul_six_injective (x y : Eis) (h : Eis.smul 6 x = Eis.smul 6 y) : x = y := by
+theorem smul_six_injective (x y : Eisenstein) (h : Eisenstein.smul 6 x = Eisenstein.smul 6 y) : x = y := by
   obtain ⟨xa, xb⟩ := x
   obtain ⟨ya, yb⟩ := y
-  simp [Eis.smul, Eis.mk.injEq] at h
-  simp only [Eis.mk.injEq]
+  simp [Eisenstein.smul, Eisenstein.mk.injEq] at h
+  simp only [Eisenstein.mk.injEq]
   refine ⟨?_, ?_⟩ <;> omega
 
 /-! ## 5.  What this gives, together -/
@@ -46398,12 +46398,12 @@ theorem smul_six_injective (x y : Eis) (h : Eis.smul 6 x = Eis.smul 6 y) : x = y
     **Executable**, because `analysis` and `synthesis` are
     computable functions, and **verified**, because (b), (c) and (d) are
     theorems and not numerical checks. -/
-theorem the_transform_is_complete (f : Nat → Eis) :
-    (epow 6 = Eis.one ∧ epow 3 ≠ Eis.one ∧ epow 2 ≠ Eis.one) ∧
-    (sum6 (fun n => Eis.mul (chi 1 n) (Eis.conj (chi 1 n))) = Eis.smul 6 Eis.one) ∧
-    (sum6 (fun n => Eis.mul (chi 1 n) (Eis.conj (chi 2 n))) = Eis.zero) ∧
-    (∀ n : Nat, n < 6 → synthesis (analysis f) n = Eis.smul 6 (f n)) ∧
-    (∀ x y : Eis, Eis.smul 6 x = Eis.smul 6 y → x = y) :=
+theorem the_transform_is_complete (f : Nat → Eisenstein) :
+    (epow 6 = Eisenstein.one ∧ epow 3 ≠ Eisenstein.one ∧ epow 2 ≠ Eisenstein.one) ∧
+    (sum6 (fun n => Eisenstein.mul (chi 1 n) (Eisenstein.conj (chi 1 n))) = Eisenstein.smul 6 Eisenstein.one) ∧
+    (sum6 (fun n => Eisenstein.mul (chi 1 n) (Eisenstein.conj (chi 2 n))) = Eisenstein.zero) ∧
+    (∀ n : Nat, n < 6 → synthesis (analysis f) n = Eisenstein.smul 6 (f n)) ∧
+    (∀ x y : Eisenstein, Eisenstein.smul 6 x = Eisenstein.smul 6 y → x = y) :=
   ⟨⟨z6_order_six.1, z6_order_six.2.2.2.1, z6_order_six.2.2.1⟩,
    by decide, by decide, inversion f, smul_six_injective⟩
 
@@ -46683,7 +46683,7 @@ theorem golden_from_the_form (m f : Nat) (hf : 0 < f) :
     `det(Mⁿ − I) = N(qₙ − 1, pₙ)`.  (It is `det_npow_sub_one`; re-exposed here
     because it is the second evaluation.) -/
 theorem aperiodicity_is_the_form_at_coef (n : Nat) :
-    Mat2.det (Mat2.sub (Mat2.npow M n) Mat2.one)
+    Matrix2.det (Matrix2.sub (Matrix2.npow M n) Matrix2.one)
       = norm_form_mul ((coef n).2 - 1) (coef n).1 :=
   det_npow_sub_one n
 
@@ -46695,14 +46695,14 @@ theorem aperiodicity_is_the_form_at_coef (n : Nat) :
     construction under hypothesis. -/
 theorem a_periodic_frequency_would_zero_the_form
     (n : Nat) (hn : 0 < n) (v : Zphi) (hv : v ≠ (0, 0))
-    (h : act (Mat2.npow M n) v = v) :
+    (h : act (Matrix2.npow M n) v = v) :
     norm_form_mul ((coef n).2 - 1) (coef n).1 = 0 ∧ 1 ≤ (coef n).1 := by
-  have hz : act (Mat2.sub (Mat2.npow M n) Mat2.one) v = (0, 0) := by
+  have hz : act (Matrix2.sub (Matrix2.npow M n) Matrix2.one) v = (0, 0) := by
     obtain ⟨x, y⟩ := v
-    simp [act, Mat2.sub, Mat2.one, Int.sub_mul, Prod.mk.injEq] at h ⊢
+    simp [act, Matrix2.sub, Matrix2.one, Int.sub_mul, Prod.mk.injEq] at h ⊢
     refine ⟨?_, ?_⟩ <;> omega
   obtain ⟨c1, c2⟩ := det_smul_of_act_zero _ v hz
-  have hdet : Mat2.det (Mat2.sub (Mat2.npow M n) Mat2.one) = 0 := by
+  have hdet : Matrix2.det (Matrix2.sub (Matrix2.npow M n) Matrix2.one) = 0 := by
     obtain ⟨x, y⟩ := v
     simp [Prod.mk.injEq] at hv c1 c2
     rcases c1 with h1 | h1
@@ -46740,10 +46740,10 @@ theorem the_one_form_two_places :
     (∀ a b : Int, norm_form_mul a (-b) = a * a - a * b - b * b) ∧
     (∀ m f : Nat, 0 < f → norm_form_mul (m : Int) (-(f : Int)) ≠ 0) ∧
     (∀ m f : Nat, 0 < f → m * m ≠ m * f + f * f) ∧
-    (∀ n : Nat, Mat2.det (Mat2.sub (Mat2.npow M n) Mat2.one)
+    (∀ n : Nat, Matrix2.det (Matrix2.sub (Matrix2.npow M n) Matrix2.one)
         = norm_form_mul ((coef n).2 - 1) (coef n).1) ∧
     (∀ n : Nat, 0 < n → ∀ v : Zphi, v ≠ (0, 0) →
-        act (Mat2.npow M n) v = v →
+        act (Matrix2.npow M n) v = v →
         norm_form_mul ((coef n).2 - 1) (coef n).1 = 0 ∧ 1 ≤ (coef n).1) ∧
     (∀ a b : Int, norm_form_mul a b = 0 → a = 0 ∧ b = 0) :=
   ⟨norm_form_mul_neg_snd, irrationality_is_the_form_at_neg, golden_from_the_form,
@@ -47353,30 +47353,30 @@ theorem the_arithmetic_half_of_the_MRA_obstruction :
     invertible matrix.  The 36 entries. -/
 theorem completeness :
     ∀ m ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
-      sum6 (fun k => Eis.mul (chi k m) (Eis.conj (chi k n)))
-        = (if m = n then Eis.smul 6 Eis.one else Eis.zero) := by
+      sum6 (fun k => Eisenstein.mul (chi k m) (Eisenstein.conj (chi k n)))
+        = (if m = n then Eisenstein.smul 6 Eisenstein.one else Eisenstein.zero) := by
   decide
 
 /-! ## 2.  Linearity of the analysis -/
 
 /-- **[P] ADITIVIDAD.**  `(f + g)^ = f̂ + ĝ`. -/
-theorem analysis_additive (f g : Nat → Eis) (k : Nat) :
-    analysis (fun n => Eis.add (f n) (g n)) k
-      = Eis.add (analysis f k) (analysis g k) := by
+theorem analysis_additive (f g : Nat → Eisenstein) (k : Nat) :
+    analysis (fun n => Eisenstein.add (f n) (g n)) k
+      = Eisenstein.add (analysis f k) (analysis g k) := by
   unfold analysis sum6
-  simp [Eis.add, Eis.mul, Int.add_mul]
+  simp [Eisenstein.add, Eisenstein.mul, Int.add_mul]
   refine ⟨by omega, by omega⟩
 
 /-- **[P] INTEGER HOMOGENEITY.**  `(c·f)^ = c·f̂` for `c ∈ ℤ`. -/
-theorem analysis_smul (c : Int) (f : Nat → Eis) (k : Nat) :
-    analysis (fun n => Eis.smul c (f n)) k = Eis.smul c (analysis f k) := by
+theorem analysis_smul (c : Int) (f : Nat → Eisenstein) (k : Nat) :
+    analysis (fun n => Eisenstein.smul c (f n)) k = Eisenstein.smul c (analysis f k) := by
   unfold analysis sum6
-  simp [Eis.smul, Eis.add, Eis.mul, Int.mul_add, Int.mul_sub, Int.mul_assoc]
+  simp [Eisenstein.smul, Eisenstein.add, Eisenstein.mul, Int.mul_add, Int.mul_sub, Int.mul_assoc]
 
 /-! ## 3.  The delta basis -/
 
 /-- `δ_j`, the delta at the point `j` of the fibre. -/
-def delta (j : Nat) : Nat → Eis := fun n => if n = j then Eis.one else Eis.zero
+def delta (j : Nat) : Nat → Eisenstein := fun n => if n = j then Eisenstein.one else Eisenstein.zero
 
 /-- **[P] PARSEVAL ON THE BASIS.**  `Σ_k δ̂_m(k)·conj(δ̂_n(k)) = 6·δ_{mn}`.
 
@@ -47384,13 +47384,13 @@ def delta (j : Nat) : Nat → Eis := fun n => if n = j then Eis.one else Eis.zer
     for every `f`: `Σ_k N(f̂(k)) = 6·Σ_n N(f(n))`. -/
 theorem parseval_on_the_basis :
     ∀ m ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
-      sum6 (fun k => Eis.mul (analysis (delta m) k) (Eis.conj (analysis (delta n) k)))
-        = (if m = n then Eis.smul 6 Eis.one else Eis.zero) := by
+      sum6 (fun k => Eisenstein.mul (analysis (delta m) k) (Eisenstein.conj (analysis (delta n) k)))
+        = (if m = n then Eisenstein.smul 6 Eisenstein.one else Eisenstein.zero) := by
   decide
 
 /-- `(f ∗ g)(n) = Σ_m f(m)·g(n − m)`, with the difference taken in `μ₆`. -/
-def conv (f g : Nat → Eis) (n : Nat) : Eis :=
-  sum6 (fun m => Eis.mul (f m) (g ((n + 6 - m) % 6)))
+def conv (f g : Nat → Eisenstein) (n : Nat) : Eisenstein :=
+  sum6 (fun m => Eisenstein.mul (f m) (g ((n + 6 - m) % 6)))
 
 /-- **[P] CONVOLUTION ON THE BASIS.**  `(δ_i ∗ δ_j)^(k) = δ̂_i(k)·δ̂_j(k)`.
 
@@ -47399,57 +47399,57 @@ def conv (f g : Nat → Eis) (n : Nat) : Eis :=
 theorem convolution_on_the_basis :
     ∀ i ∈ [0,1,2,3,4,5], ∀ j ∈ [0,1,2,3,4,5], ∀ k ∈ [0,1,2,3,4,5],
       analysis (conv (delta i) (delta j)) k
-        = Eis.mul (analysis (delta i) k) (analysis (delta j) k) := by
+        = Eisenstein.mul (analysis (delta i) k) (analysis (delta j) k) := by
   decide
 
 /-! ## 3b.  Parseval, FOR EVERY `f` — derived from the inversion -/
 
 /-- Pointwise sum of two functions of the fibre. -/
-def fadd (g h : Nat → Eis) : Nat → Eis := fun n => Eis.add (g n) (h n)
+def fadd (g h : Nat → Eisenstein) : Nat → Eisenstein := fun n => Eisenstein.add (g n) (h n)
 
-@[simp] theorem fadd_def (g h : Nat → Eis) : fadd g h = fun n => Eis.add (g n) (h n) := rfl
+@[simp] theorem fadd_def (g h : Nat → Eisenstein) : fadd g h = fun n => Eisenstein.add (g n) (h n) := rfl
 
 /-- Product by a scalar of `ℤ[ω]`. -/
-def fsmul (c : Eis) (g : Nat → Eis) : Nat → Eis := fun n => Eis.mul c (g n)
+def fsmul (c : Eisenstein) (g : Nat → Eisenstein) : Nat → Eisenstein := fun n => Eisenstein.mul c (g n)
 
 /-- The sesquilinear form of the dual: `⟨f, g⟩ = Σ_k f̂(k)·conj(ĝ(k))`. -/
-def sesq (f g : Nat → Eis) : Eis :=
-  sum6 (fun k => Eis.mul (analysis f k) (Eis.conj (analysis g k)))
+def sesq (f g : Nat → Eisenstein) : Eisenstein :=
+  sum6 (fun k => Eisenstein.mul (analysis f k) (Eisenstein.conj (analysis g k)))
 
 /-- The sesquilinear form of the fibre: `Σ_n f(n)·conj(g(n))`. -/
-def inner (f g : Nat → Eis) : Eis :=
-  sum6 (fun n => Eis.mul (f n) (Eis.conj (g n)))
+def inner (f g : Nat → Eisenstein) : Eisenstein :=
+  sum6 (fun n => Eisenstein.mul (f n) (Eisenstein.conj (g n)))
 
-/-- `Eis.mul` distributes over `Eis.add`. -/
-theorem mul_add_left (x y z : Eis) :
-    Eis.mul x (Eis.add y z) = Eis.add (Eis.mul x y) (Eis.mul x z) := by
-  simp [Eis.mul, Eis.add, Int.mul_add]
+/-- `Eisenstein.mul` distributes over `Eisenstein.add`. -/
+theorem mul_add_left (x y z : Eisenstein) :
+    Eisenstein.mul x (Eisenstein.add y z) = Eisenstein.add (Eisenstein.mul x y) (Eisenstein.mul x z) := by
+  simp [Eisenstein.mul, Eisenstein.add, Int.mul_add]
   refine ⟨by omega, by omega⟩
 
-/-- `Eis.add` is associative and commutative. -/
-theorem eadd_comm (x y : Eis) : Eis.add x y = Eis.add y x := by
-  simp [Eis.add]; omega
+/-- `Eisenstein.add` is associative and commutative. -/
+theorem eadd_comm (x y : Eisenstein) : Eisenstein.add x y = Eisenstein.add y x := by
+  simp [Eisenstein.add]; omega
 
-theorem eadd_assoc (x y z : Eis) :
-    Eis.add (Eis.add x y) z = Eis.add x (Eis.add y z) := by
-  simp [Eis.add]; omega
+theorem eadd_assoc (x y z : Eisenstein) :
+    Eisenstein.add (Eisenstein.add x y) z = Eisenstein.add x (Eisenstein.add y z) := by
+  simp [Eisenstein.add]; omega
 
 /-- `conj` is additive. -/
-theorem conj_add (x y : Eis) : Eis.conj (Eis.add x y)
-    = Eis.add (Eis.conj x) (Eis.conj y) := by
-  simp [Eis.conj, Eis.add]; omega
+theorem conj_add (x y : Eisenstein) : Eisenstein.conj (Eisenstein.add x y)
+    = Eisenstein.add (Eisenstein.conj x) (Eisenstein.conj y) := by
+  simp [Eisenstein.conj, Eisenstein.add]; omega
 
 /-- **[P] THE TRANSFORM OF A DELTA IS A CHARACTER.**  `conj(δ̂_n(k)) = χ_k(n)`.
     From here everything else follows without a single expansion. -/
 theorem conj_analysis_delta (n : Nat) (hn : n < 6) (k : Nat) :
-    Eis.conj (analysis (delta n) k) = chi k n := by
+    Eisenstein.conj (analysis (delta n) k) = chi k n := by
   match n, hn with
-  | 0,_ => simp [analysis, sum6, delta, Eis.mul, Eis.add, Eis.conj, Eis.one, Eis.zero]
-  | 1,_ => simp [analysis, sum6, delta, Eis.mul, Eis.add, Eis.conj, Eis.one, Eis.zero]
-  | 2,_ => simp [analysis, sum6, delta, Eis.mul, Eis.add, Eis.conj, Eis.one, Eis.zero]
-  | 3,_ => simp [analysis, sum6, delta, Eis.mul, Eis.add, Eis.conj, Eis.one, Eis.zero]
-  | 4,_ => simp [analysis, sum6, delta, Eis.mul, Eis.add, Eis.conj, Eis.one, Eis.zero]
-  | 5,_ => simp [analysis, sum6, delta, Eis.mul, Eis.add, Eis.conj, Eis.one, Eis.zero]
+  | 0,_ => simp [analysis, sum6, delta, Eisenstein.mul, Eisenstein.add, Eisenstein.conj, Eisenstein.one, Eisenstein.zero]
+  | 1,_ => simp [analysis, sum6, delta, Eisenstein.mul, Eisenstein.add, Eisenstein.conj, Eisenstein.one, Eisenstein.zero]
+  | 2,_ => simp [analysis, sum6, delta, Eisenstein.mul, Eisenstein.add, Eisenstein.conj, Eisenstein.one, Eisenstein.zero]
+  | 3,_ => simp [analysis, sum6, delta, Eisenstein.mul, Eisenstein.add, Eisenstein.conj, Eisenstein.one, Eisenstein.zero]
+  | 4,_ => simp [analysis, sum6, delta, Eisenstein.mul, Eisenstein.add, Eisenstein.conj, Eisenstein.one, Eisenstein.zero]
+  | 5,_ => simp [analysis, sum6, delta, Eisenstein.mul, Eisenstein.add, Eisenstein.conj, Eisenstein.one, Eisenstein.zero]
   | (m+6),h => exact absurd h (by omega)
 
 /-- **[P] PARSEVAL AGAINST A DELTA — AND IT IS INVERSION.**
@@ -47460,8 +47460,8 @@ theorem conj_analysis_delta (n : Nat) (hn : n < 6) (k : Nat) :
     form **is** the synthesis, and the synthesis is already inverted
     (`inversion`).  Parseval is not a new expansion: it is the inversion read
     in the other variable. -/
-theorem sesq_delta (f : Nat → Eis) (n : Nat) (hn : n < 6) :
-    sesq f (delta n) = Eis.smul 6 (f n) := by
+theorem sesq_delta (f : Nat → Eisenstein) (n : Nat) (hn : n < 6) :
+    sesq f (delta n) = Eisenstein.smul 6 (f n) := by
   have h : sesq f (delta n) = synthesis (analysis f) n := by
     simp only [sesq, synthesis, sum6, conj_analysis_delta n hn]
   rw [h, inversion f n hn]
@@ -47469,56 +47469,56 @@ theorem sesq_delta (f : Nat → Eis) (n : Nat) (hn : n < 6) :
 /-! ### From the delta to every `g`: the interchange of sums
 
   The route that does close.  The obstacle was never mathematical: it was that `omega`
-  did not pair atoms when expanding products of `Eis` into integer components.
+  did not pair atoms when expanding products of `Eisenstein` into integer components.
   The solution is not to expand them: the interchange of sums is proved with
   the summand as an OPAQUE ATOM `F k n`, where there are only sums and `omega` closes it
   without seeing a single product.  Everything else is rewriting six terms.
 -/
 
 /-- `conj` commutes with the sum of six. -/
-theorem conj_sum6 (F : Nat → Eis) :
-    Eis.conj (sum6 F) = sum6 (fun n => Eis.conj (F n)) := by
-  simp [sum6, Eis.conj, Eis.add]; refine ⟨by omega, by omega⟩
+theorem conj_sum6 (F : Nat → Eisenstein) :
+    Eisenstein.conj (sum6 F) = sum6 (fun n => Eisenstein.conj (F n)) := by
+  simp [sum6, Eisenstein.conj, Eisenstein.add]; refine ⟨by omega, by omega⟩
 
 /-- `conj` is multiplicative. -/
-theorem conj_mul (x y : Eis) :
-    Eis.conj (Eis.mul x y) = Eis.mul (Eis.conj x) (Eis.conj y) := by
-  simp [Eis.conj, Eis.mul, Int.mul_sub, Int.sub_mul]
+theorem conj_mul (x y : Eisenstein) :
+    Eisenstein.conj (Eisenstein.mul x y) = Eisenstein.mul (Eisenstein.conj x) (Eisenstein.conj y) := by
+  simp [Eisenstein.conj, Eisenstein.mul, Int.mul_sub, Int.sub_mul]
   refine ⟨by omega, by omega⟩
 
 /-- The product distributes over the sum of six. -/
-theorem mul_sum6_left (a : Eis) (F : Nat → Eis) :
-    Eis.mul a (sum6 F) = sum6 (fun n => Eis.mul a (F n)) := by
-  simp [sum6, Eis.mul, Eis.add, Int.mul_add]
+theorem mul_sum6_left (a : Eisenstein) (F : Nat → Eisenstein) :
+    Eisenstein.mul a (sum6 F) = sum6 (fun n => Eisenstein.mul a (F n)) := by
+  simp [sum6, Eisenstein.mul, Eisenstein.add, Int.mul_add]
   refine ⟨by omega, by omega⟩
 
 /-- **[P] THE INTERCHANGE OF SUMS.**  With the opaque summand: there are only sums. -/
-theorem sum6_swap (F : Nat → Nat → Eis) :
+theorem sum6_swap (F : Nat → Nat → Eisenstein) :
     sum6 (fun k => sum6 (fun n => F k n)) = sum6 (fun n => sum6 (fun k => F k n)) := by
-  simp [sum6, Eis.add]; refine ⟨by omega, by omega⟩
+  simp [sum6, Eisenstein.add]; refine ⟨by omega, by omega⟩
 
-theorem emul_comm (x y : Eis) : Eis.mul x y = Eis.mul y x := by
-  simp [Eis.mul, Int.mul_comm]; omega
+theorem emul_comm (x y : Eisenstein) : Eisenstein.mul x y = Eisenstein.mul y x := by
+  simp [Eisenstein.mul, Int.mul_comm]; omega
 
-theorem emul_left_comm (x y z : Eis) :
-    Eis.mul x (Eis.mul y z) = Eis.mul y (Eis.mul x z) := by
-  simp [Eis.mul, Int.mul_add, Int.mul_sub,
+theorem emul_left_comm (x y z : Eisenstein) :
+    Eisenstein.mul x (Eisenstein.mul y z) = Eisenstein.mul y (Eisenstein.mul x z) := by
+  simp [Eisenstein.mul, Int.mul_add, Int.mul_sub,
         Int.mul_comm, Int.mul_left_comm]
   refine ⟨by omega, by omega⟩
 
-theorem mul_smul_right (x y : Eis) (c : Int) :
-    Eis.mul x (Eis.smul c y) = Eis.smul c (Eis.mul x y) := by
-  simp [Eis.mul, Eis.smul, Int.mul_comm, Int.mul_left_comm,
+theorem mul_smul_right (x y : Eisenstein) (c : Int) :
+    Eisenstein.mul x (Eisenstein.smul c y) = Eisenstein.smul c (Eisenstein.mul x y) := by
+  simp [Eisenstein.mul, Eisenstein.smul, Int.mul_comm, Int.mul_left_comm,
         Int.mul_sub, Int.mul_add]
 
-theorem smul_sum6 (c : Int) (F : Nat → Eis) :
-    sum6 (fun n => Eis.smul c (F n)) = Eis.smul c (sum6 F) := by
-  simp [sum6, Eis.smul, Eis.add, Int.mul_add]
+theorem smul_sum6 (c : Int) (F : Nat → Eisenstein) :
+    sum6 (fun n => Eisenstein.smul c (F n)) = Eisenstein.smul c (sum6 F) := by
+  simp [sum6, Eisenstein.smul, Eisenstein.add, Int.mul_add]
 
 /-- **[P] THE CONJUGATE OF THE ANALYSIS.**  `conj(ĝ(k)) = Σ_n conj(g(n))·χ_k(n)`. -/
-theorem conj_analysis (g : Nat → Eis) (k : Nat) :
-    Eis.conj (analysis g k) = sum6 (fun n => Eis.mul (Eis.conj (g n)) (chi k n)) := by
-  simp only [analysis, conj_sum6, conj_mul, Eis.conj_conj]
+theorem conj_analysis (g : Nat → Eisenstein) (k : Nat) :
+    Eisenstein.conj (analysis g k) = sum6 (fun n => Eisenstein.mul (Eisenstein.conj (g n)) (chi k n)) := by
+  simp only [analysis, conj_sum6, conj_mul, Eisenstein.conj_conj]
 
 /-- **[P] PARSEVAL, SESQUILINEAR FORM, FOR EVERY `f` AND EVERY `g`.**
 
@@ -47530,14 +47530,14 @@ theorem conj_analysis (g : Nat → Eis) (k : Nat) :
     the SYNTHESIS, which the inversion already evaluates.
 
     **Parseval is the inversion, read in the other variable.** -/
-theorem parseval_sesquilinear (f g : Nat → Eis) :
-    sesq f g = Eis.smul 6 (inner f g) := by
+theorem parseval_sesquilinear (f g : Nat → Eisenstein) :
+    sesq f g = Eisenstein.smul 6 (inner f g) := by
   have step1 : sesq f g
       = sum6 (fun k => sum6 (fun n =>
-          Eis.mul (Eis.conj (g n)) (Eis.mul (analysis f k) (chi k n)))) := by
+          Eisenstein.mul (Eisenstein.conj (g n)) (Eisenstein.mul (analysis f k) (chi k n)))) := by
     simp only [sesq, conj_analysis, mul_sum6_left, emul_left_comm]
   have step2 : sesq f g
-      = sum6 (fun n => Eis.mul (Eis.conj (g n)) (synthesis (analysis f) n)) := by
+      = sum6 (fun n => Eisenstein.mul (Eisenstein.conj (g n)) (synthesis (analysis f) n)) := by
     rw [step1, sum6_swap]
     simp only [synthesis, mul_sum6_left]
   rw [step2]
@@ -47545,13 +47545,13 @@ theorem parseval_sesquilinear (f g : Nat → Eis) :
              inversion f 2 (by omega), inversion f 3 (by omega),
              inversion f 4 (by omega), inversion f 5 (by omega),
              sum6, mul_smul_right]
-  simp only [inner, sum6, emul_comm (Eis.conj (g _)) (f _)]
-  simp [Eis.smul, Eis.add]; refine ⟨by omega, by omega⟩
+  simp only [inner, sum6, emul_comm (Eisenstein.conj (g _)) (f _)]
+  simp [Eisenstein.smul, Eisenstein.add]; refine ⟨by omega, by omega⟩
 
 /-- **[P] PARSEVAL, QUADRATIC FORM.**  `Σ_k N(f̂(k)) = 6·Σ_n N(f(n))` for
     every `f`: the previous one with `g = f`, in the real part, which is where the
     Eisenstein norm `N(x) = (x·conj x).a` lives. -/
-theorem parseval (f : Nat → Eis) : (sesq f f).a = 6 * (inner f f).a := by
+theorem parseval (f : Nat → Eisenstein) : (sesq f f).a = 6 * (inner f f).a := by
   rw [parseval_sesquilinear f f]; rfl
 
 /-! ## 4.  Uncertainty: the Donoho–Stark equality case at `μ₆` -/
@@ -47568,14 +47568,14 @@ theorem parseval (f : Nat → Eis) : (sesq f f).a = 6 * (inner f f).a := by
     resolution but for uncertainty. -/
 theorem delta_needs_all_six :
     ∀ j ∈ [0,1,2,3,4,5], ∀ k ∈ [0,1,2,3,4,5],
-      analysis (delta j) k ≠ Eis.zero := by
+      analysis (delta j) k ≠ Eisenstein.zero := by
   decide
 
 /-- **[P] AND THE SUPPORT OF THE DELTA IS ONE.**  Together with the above, the
     product of supports is exactly `6`. -/
 theorem delta_support_is_one :
     ∀ j ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
-      (delta j n ≠ Eis.zero) ↔ n = j := by
+      (delta j n ≠ Eisenstein.zero) ↔ n = j := by
   decide
 
 /-- **[P] THE OTHER FACE.**  If only the coefficient `k = 0` survives, the
@@ -47584,8 +47584,8 @@ theorem delta_support_is_one :
     from the other side. -/
 theorem trivial_coefficient_alone_is_constant :
     ∀ n ∈ [0,1,2,3,4,5], ∀ m ∈ [0,1,2,3,4,5],
-      synthesis (fun k => if k = 0 then Eis.one else Eis.zero) n
-        = synthesis (fun k => if k = 0 then Eis.one else Eis.zero) m := by
+      synthesis (fun k => if k = 0 then Eisenstein.one else Eisenstein.zero) n
+        = synthesis (fun k => if k = 0 then Eisenstein.one else Eisenstein.zero) m := by
   decide
 
 /-! ## 4b.  Why `φ` and no other irrational: the convergents ARE the powers
@@ -47612,7 +47612,7 @@ theorem trivial_coefficient_alone_is_constant :
     the same matrix.  The Diophantine approximation of `φ` and the dynamics of `M`
     are not two subjects: they are the same object read twice. -/
 theorem convergents_are_the_entries_of_M_pow (n : Nat) :
-    Mat2.npow M n = ⟨(coef n).2, (coef n).1, (coef n).1, (coef n).1 + (coef n).2⟩ := by
+    Matrix2.npow M n = ⟨(coef n).2, (coef n).1, (coef n).1, (coef n).1 + (coef n).2⟩ := by
   rw [npow_eq_lin n]; rfl
 
 /-- **[P] AND THEY ARE FIBONACCI, IN BOTH COORDINATES.**  `(p₀,q₀) = (0,1)` and
@@ -47634,8 +47634,8 @@ theorem convergent_recursion (n : Nat) :
     the number that is worst approximated is exactly the one that makes fail the
     transform paired with translations. -/
 theorem one_identity_three_readings :
-    (Mat2.mul M M = Mat2.add M Mat2.one) ∧
-    (∀ n : Nat, Mat2.npow M n
+    (Matrix2.mul M M = Matrix2.add M Matrix2.one) ∧
+    (∀ n : Nat, Matrix2.npow M n
         = ⟨(coef n).2, (coef n).1, (coef n).1, (coef n).1 + (coef n).2⟩) ∧
     (∀ f m : Nat, 0 < f → m * m ≠ m * f + f * f) :=
   ⟨M_char, convergents_are_the_entries_of_M_pow, no_golden_rational⟩
@@ -47703,16 +47703,16 @@ theorem the_paper_object_is_the_primitive_minimum :
     of the group. -/
 theorem the_conventional_apparatus :
     (∀ m ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
-      sum6 (fun k => Eis.mul (chi k m) (Eis.conj (chi k n)))
-        = (if m = n then Eis.smul 6 Eis.one else Eis.zero)) ∧
-    (∀ f g : Nat → Eis, ∀ k : Nat,
-      analysis (fun n => Eis.add (f n) (g n)) k
-        = Eis.add (analysis f k) (analysis g k)) ∧
+      sum6 (fun k => Eisenstein.mul (chi k m) (Eisenstein.conj (chi k n)))
+        = (if m = n then Eisenstein.smul 6 Eisenstein.one else Eisenstein.zero)) ∧
+    (∀ f g : Nat → Eisenstein, ∀ k : Nat,
+      analysis (fun n => Eisenstein.add (f n) (g n)) k
+        = Eisenstein.add (analysis f k) (analysis g k)) ∧
     (∀ i ∈ [0,1,2,3,4,5], ∀ j ∈ [0,1,2,3,4,5], ∀ k ∈ [0,1,2,3,4,5],
       analysis (conv (delta i) (delta j)) k
-        = Eis.mul (analysis (delta i) k) (analysis (delta j) k)) ∧
+        = Eisenstein.mul (analysis (delta i) k) (analysis (delta j) k)) ∧
     (∀ j ∈ [0,1,2,3,4,5], ∀ k ∈ [0,1,2,3,4,5],
-      analysis (delta j) k ≠ Eis.zero) :=
+      analysis (delta j) k ≠ Eisenstein.zero) :=
   ⟨completeness, analysis_additive, convolution_on_the_basis, delta_needs_all_six⟩
 
 
@@ -47778,7 +47778,7 @@ theorem el_relleno :
 theorem one_single_cause :
     (∀ a b : Int, norm_form_mul a (-b) = a * a - a * b - b * b) ∧
     (∀ m f : Nat, 0 < f → norm_form_mul (m : Int) (-(f : Int)) ≠ 0) ∧
-    (∀ n : Nat, Mat2.det (Mat2.sub (Mat2.npow M n) Mat2.one)
+    (∀ n : Nat, Matrix2.det (Matrix2.sub (Matrix2.npow M n) Matrix2.one)
         = norm_form_mul ((coef n).2 - 1) (coef n).1) ∧
     (∀ a b : Int, norm_form_mul a b = 0 → a = 0 ∧ b = 0) :=
   ⟨norm_form_mul_neg_snd, irrationality_is_the_form_at_neg,
@@ -47795,16 +47795,16 @@ theorem one_single_cause :
         support —the equality case of Donoho–Stark—. -/
 theorem el_aparato :
     (∀ k ∈ [0,1,2,3,4,5], ∀ l ∈ [0,1,2,3,4,5],
-      sum6 (fun n => Eis.mul (chi k n) (Eis.conj (chi l n)))
-        = (if k = l then Eis.smul 6 Eis.one else Eis.zero)) ∧
+      sum6 (fun n => Eisenstein.mul (chi k n) (Eisenstein.conj (chi l n)))
+        = (if k = l then Eisenstein.smul 6 Eisenstein.one else Eisenstein.zero)) ∧
     (∀ m ∈ [0,1,2,3,4,5], ∀ n ∈ [0,1,2,3,4,5],
-      sum6 (fun k => Eis.mul (chi k m) (Eis.conj (chi k n)))
-        = (if m = n then Eis.smul 6 Eis.one else Eis.zero)) ∧
-    (∀ f : Nat → Eis, ∀ n : Nat, n < 6 →
-      synthesis (analysis f) n = Eis.smul 6 (f n)) ∧
+      sum6 (fun k => Eisenstein.mul (chi k m) (Eisenstein.conj (chi k n)))
+        = (if m = n then Eisenstein.smul 6 Eisenstein.one else Eisenstein.zero)) ∧
+    (∀ f : Nat → Eisenstein, ∀ n : Nat, n < 6 →
+      synthesis (analysis f) n = Eisenstein.smul 6 (f n)) ∧
     (∀ j ∈ [0,1,2,3,4,5], ∀ k ∈ [0,1,2,3,4,5],
-      analysis (delta j) k ≠ Eis.zero) ∧
-    (∀ f g : Nat → Eis, sesq f g = Eis.smul 6 (inner f g)) :=
+      analysis (delta j) k ≠ Eisenstein.zero) ∧
+    (∀ f g : Nat → Eisenstein, sesq f g = Eisenstein.smul 6 (inner f g)) :=
   ⟨orthogonality, completeness, inversion, delta_needs_all_six,
    parseval_sesquilinear⟩
 
@@ -47830,8 +47830,8 @@ theorem main_theorem :
        ¬ (∀ a b : Nat, a < 6 → b < 6 → f a = f b → a = b)) ∧
     (∀ a ∈ fib6, ∀ b ∈ fib6, a ≠ b → ∃ k ∈ dual6, chr k a ≠ chr k b) ∧
     (∀ a b : Int, norm_form_mul a b = 0 → a = 0 ∧ b = 0) ∧
-    (∀ f : Nat → Eis, ∀ n : Nat, n < 6 →
-       synthesis (analysis f) n = Eis.smul 6 (f n)) :=
+    (∀ f : Nat → Eisenstein, ∀ n : Nat, n < 6 →
+       synthesis (analysis f) n = Eisenstein.smul 6 (f n)) :=
   ⟨el_hueco.2.1, el_relleno.2.1, one_single_cause.2.2.2, el_aparato.2.2.1⟩
 
 /- =====================================================================
@@ -75045,9 +75045,9 @@ alias tstarPhi_is_the_bridge := _root_.tstarPhi_is_the_bridge
 -- [theorem thm:operator-forms] PCF_sesion_M12_unificado.lean
 alias five_faces_four_land := _root_.five_faces_four_land
 -- [proposition prop:eisenstein-deck] PCF_granularity_UNIFIED_with_mathlib_verified.lean
-alias w_cubed := _root_.PCFGranularity.Eis.w_cubed
+alias w_cubed := _root_.PCFGranularity.Eisenstein.w_cubed
 -- [proposition prop:eisenstein-deck] PCF_granularity_UNIFIED_with_mathlib_verified.lean
-alias w_order_three := _root_.PCFGranularity.Eis.w_order_three
+alias w_order_three := _root_.PCFGranularity.Eisenstein.w_order_three
 -- [proposition prop:eisenstein-deck] PCF_granularity_UNIFIED_with_mathlib_verified.lean
 alias z6_is_minus_w_squared := _root_.PCFGranularity.z6_is_minus_w_squared
 -- [proposition prop:eisenstein-deck] PCF_granularity_UNIFIED_with_mathlib_verified.lean
@@ -78951,7 +78951,7 @@ end M12F1Circle
 
 end M12CircleLayer
 
-/- F1Paper/PhiCelda.lean — φ and the cell in its three faces, standalone (October 13) [P*] -/
+/- F1Paper/PhiCell.lean — φ and the cell in its three faces, standalone (October 13) [P*] -/
 section PhiCellLayer
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
@@ -78963,7 +78963,7 @@ section PhiCellLayer
   STANDALONE.  It imports only Mathlib.  Each object is defined here, and each
   statement can be read without consulting any other file or document.
 
-  INTEGRATION (F1Paper/PhiCelda.lean, October 13, 2026).  It still imports
+  INTEGRATION (F1Paper/PhiCell.lean, October 13, 2026).  It still imports
   only Mathlib.  Changes with respect to the file received, none in a statement:
     · `set_option maxRecDepth` inside the namespace;
     · docstrings: `chi_gauss` said «0 fuera de las unidades» (it is the
@@ -79064,7 +79064,7 @@ section PhiCellLayer
   M12_F1_SESION_COMPLETA.lean; tactics only, no statement.
 -/
 
-namespace PhiCelda
+namespace PhiCell
 
 set_option maxRecDepth 100000
 
@@ -79699,7 +79699,7 @@ theorem rho_alt_comp (ω : ℂ) (h1 : 1 + ω + ω ^ 2 = 0) (a b c : ℝ) :
 
 end
 
-end PhiCelda
+end PhiCell
 
 end PhiCellLayer
 
@@ -86483,15 +86483,15 @@ end ClosureByHeight
 end ClosureByHeightLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S11. MasaDelReloj.lean  (session modules of 2026-11, compiled)
+-- BLOCK S11. ClockMass.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section ClockMassLayer
 
 /-
-MasaDelReloj.lean — prop:clock-mass (i), sprint 70. Status P* (uncompiled: Claude's environment does not
+ClockMass.lean — prop:clock-mass (i), sprint 70. Status P* (uncompiled: Claude's environment does not
 reach the Mathlib cache and Jorge's computer was not connected). Compile with:
-  lake env lean MasaDelReloj.lean
+  lake env lean ClockMass.lean
 
 Abstract statement, instantiated with a d = log Q(d), c = log φ, η n = η_n:
 if the weight of the levels dividing n is n·c + η n, then level d weighs
@@ -86502,7 +86502,7 @@ Mathlib names used: `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`, `Nat.sum
 open ArithmeticFunction
 open scoped ArithmeticFunction.Moebius
 
-namespace MasaDelReloj
+namespace ClockMass
 
 /-- **The Archimedean size of each level.**  If `Σ_{d|n} a d = n c + η n` for all `n > 0`,
 then `a n = φ(n) c + Σ_{(x,y), x y = n} μ(x) η(y)`. -/
@@ -86531,19 +86531,19 @@ theorem level_size_main (c : ℝ) (a : ℕ → ℝ)
   have := level_size c a (fun _ => 0) (by intro m hm; simpa using h m hm) n hn
   simpa using this
 
-end MasaDelReloj
+end ClockMass
 
 end ClockMassLayer
 
 -- ════════════════════════════════════════════════════════════════════════════
--- BLOCK S12. NivelesYOrientacion.lean  (session modules of 2026-11, compiled)
+-- BLOCK S12. LevelsAndOrientation.lean  (session modules of 2026-11, compiled)
 -- ════════════════════════════════════════════════════════════════════════════
 
 section LevelsAndOrientationLayer
 
 /-!
 ═══════════════════════════════════════════════════════════════════════════════
-  NivelesYOrientacion.lean   (sprint 59)
+  LevelsAndOrientation.lean   (sprint 59)
   The parity of the clock level is the orientation (det = −1).
 ═══════════════════════════════════════════════════════════════════════════════
 
@@ -86566,7 +86566,7 @@ section LevelsAndOrientationLayer
   NUMERICAL MIRROR: block M1 of `retro59.py` (levels 3…110).
 -/
 
-namespace NivelesYOrientacion
+namespace LevelsAndOrientation
 
 /-! ## 1. Inerte ⇒ nivel par -/
 
@@ -86664,7 +86664,7 @@ theorem eleven_one_ideal_at_level_five :
     (4 * 4 : ZMod 11) = 4 + 1 ∧ (1 - 4 : ZMod 11) = 8 ∧ (4 * 8 : ZMod 11) = -1
     ∧ (4 : ZMod 11) ^ 5 = 1 ∧ (8 : ZMod 11) ^ 5 = -1 ∧ (8 : ZMod 11) ^ 10 = 1 := by decide
 
-end NivelesYOrientacion
+end LevelsAndOrientation
 
 end LevelsAndOrientationLayer
 
