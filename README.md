@@ -42,7 +42,7 @@ González García, J. A., González García, V. M., Dressler Pérez, I. M., & Ga
 
 - `/src`: LaTeX manuscript sources.
 - `/lean`: Formal verification of the arithmetic structures.
-- `/scripts`: Verification and figure generation tools.
+- `/scripts`: Verification and pipeline tooling (no figure generator is registered — this manuscript generates no figures).
 - `/tests`: Numerical analysis and spectral validation (Python).
 - `/docs`: Detailed environment setup and requirement guides.
 
@@ -59,7 +59,7 @@ pnpm run validate
 
 ## Build and Compilation
 
-The project uses a Docker-based LaTeX environment (`kjarosh/latex:2024.4-full`) to ensure consistent results across different systems. The pipeline orchestrates metadata synchronization from `citation.csl.json` and `CITATION.cff`, generates all figures and assets, and runs LaTeX passes to produce the production-ready manuscript.
+The project uses a Docker-based LaTeX environment (`kjarosh/latex:2024.4-full`) to ensure consistent results across different systems. The pipeline orchestrates metadata synchronization from `citation.csl.json` and `CITATION.cff` and runs LaTeX passes to produce the production-ready manuscript.
 
 ```bash
 pnpm build
@@ -67,7 +67,7 @@ pnpm build
 
 > [!IMPORTANT]
 > - **Metadata Flow**: `citation.csl.json` provides the source references, which are synchronized into `src/bibliography.bib`, `CITATION.cff`, and `.zenodo.json` during the build.
-> - **Figures**: Assets are generated automatically; manual execution of `pnpm run generate:figures` is only required for auditing.
+> - **Figures**: none — this manuscript generates no figures (see [`docs/figures.md`](docs/figures.md)); `pnpm run generate:figures` has nothing to regenerate.
 > - **Verification**: While `build` produces the documentation artifacts, formal proof verification must be executed via `pnpm run validate`.
 
 ## Release
