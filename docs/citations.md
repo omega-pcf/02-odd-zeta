@@ -6,7 +6,7 @@
 | **status** | active |
 | **version** | 1.0 (port of the family guide, adapted to this repository's measured state) |
 | **date** | 2026-11-23 |
-| **scope** | The citation pipeline of `02-odd-zeta` (179 records) and the witness contract its manuscript applies (alphabet P and N) |
+| **scope** | The citation pipeline of `02-odd-zeta` and the witness contract its manuscript applies (alphabet P and N) |
 
 This document describes how citations flow from a single source of truth to
 the PDF, CITATION.cff, and .zenodo.json, and the conventions for adding new
@@ -20,12 +20,12 @@ Two companion documents hold what this one deliberately does not: the
 per-site material** — inventories, sentence tails, applied states, verdict
 tables — lives in [`docs/reports/`](reports/README.md). This file states
 only the generic, portable rule, plus the facts of this repository that the
-rule is applied to (every count below was measured on 2026-11-23).
+rule is applied to.
 
 ## 1. Single source of truth
 
-Two raw files, no more: `citation.csl.json` (a CSL JSON array of **179
-records**) is the ONLY place where citation *records* are edited, and
+Two raw files, no more: `citation.csl.json` (a CSL JSON array) is the
+ONLY place where citation *records* are edited, and
 `package.json` — its `description`, `keywords`, `license`, `repository` and
 `metadata` block, the latter gated by
 `scripts/schemas/package-metadata.schema.json` — is the ONLY place where the

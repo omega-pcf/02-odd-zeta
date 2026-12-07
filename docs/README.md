@@ -28,7 +28,7 @@ inventories, decision logs, verdict tables — goes to `docs/reports/`.
 ## Contents
 
 - **architecture.md**: Tech stack, execution flow, reproducibility measures, scripts structure.
-- **citations.md**: How `citation.csl.json` (179 records) drives the bibliography,
+- **citations.md**: How `citation.csl.json` drives the bibliography,
   CITATION.cff and .zenodo.json (§1–§7); §8 is an index: it points to the family standard in
   `witness-contract.md` §6 and to this repository's measured state in `docs/reports/`.
 - **counts.md**: The measured counts of this repository — the pytest suite
@@ -38,12 +38,12 @@ inventories, decision logs, verdict tables — goes to `docs/reports/`.
   The marked regions live in `tests/README.md` (`commands`, `suite-total`,
   `suite-not-slow`); the manuscript itself does state counts in prose — the
   appendix's corpus counts (proved, open and classical statements) and the
-  forty `\witness[\testref{…}]{N}` anchors that cite test ids — but those live
+  `\witness[\testref{…}]{N}` anchors that cite test ids — but those live
   outside the mechanism, which measures only the ledger's counters.
 - **installation.md**: Prerequisites and setup instructions.
 - **numerical-port.md**: `NUMPORT-001`, the reconciliation of the port campaign that moved the
   numerical evidence of `hipotesis/pruebas/` into `tests/` — the final counts of the 83 scripts
-  against the suite's 228 tests, the closing note, the `git rm` that removed the fully ported
+  against the suite's tests, the closing note, the `git rm` that removed the fully ported
   folder and the rows still open with the author. It records state only: `tests/` is not edited
   from it.
 - **usage.md**: Daily workflow, conventional commits, build and release commands.
