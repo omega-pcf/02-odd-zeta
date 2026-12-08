@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.3.0](https://github.com/omega-pcf/02-odd-zeta/compare/v2.2.0...v2.3.0) (2026-12-08)
+
+### Features
+
+* **dataplane:** adopt the one-way data model (SPEC-006 phase 0) ([94fc1c9](https://github.com/omega-pcf/02-odd-zeta/commit/94fc1c9181d540eade5302221f36dbf68922b106))
+* **release:** guard the published artifacts against the tag, locally ([e38117c](https://github.com/omega-pcf/02-odd-zeta/commit/e38117cd3a6abe94552354727ff12c510656ec4a))
+
+### Bug Fixes
+
+* **manifest:** validate the exclusion registry and name the whole family ([8f017f9](https://github.com/omega-pcf/02-odd-zeta/commit/8f017f953cabdbffd03cf3fba76de18d957ade6f))
+* **paper:** date the page from the first Zenodo deposit ([61b8a2f](https://github.com/omega-pcf/02-odd-zeta/commit/61b8a2f2667287ea2f7290332d3b2cfe2433213b))
+* **release:** run non-interactive by design and keep the config loadable ([32ad9eb](https://github.com/omega-pcf/02-odd-zeta/commit/32ad9eb14f4fa067d450887fde6eb946e49f681a))
+* **typography:** keep the scope note of a witness block out of the mark's colour ([f03c784](https://github.com/omega-pcf/02-odd-zeta/commit/f03c7843da3e71b16a58606492de80c849e60cb8))
+
 ## [2.2.0](https://github.com/omega-pcf/02-odd-zeta/compare/v2.1.0...v2.2.0) (2026-12-04)
 
 ### Features
