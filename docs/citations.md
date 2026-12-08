@@ -55,7 +55,7 @@ pnpm run build
 Order of operations (`scripts/build.ts`):
 
 1. `cleanupOldVersions` — clears `build/`.
-2. `syncCitationMetadata` — reads `citation.csl.json`, writes
+2. `syncCitationMetadata` — reads `package.json` and `citation.csl.json`, writes
    `src/bibliography.bib` (BibLaTeX, keys renamed to the CSL `id`s), updates
    `CITATION.cff` and `.zenodo.json`.
 3. `syncSelfCitations` — rewrites the marked self-citation regions of
@@ -184,7 +184,7 @@ fails the build otherwise.
   standard, §3); rendered author names: **initials** (`giveninits=true` in
   this repository's `main.tex`).
 - The gates that keep every layer honest: `pnpm run selfcitations:check`,
-  `parity`, `counts:check`, `manifest:check` and `verify`, chained by
+  `parity`, `counts:check`, `manifest:check`, `csl:check` and `verify`, chained by
   `pnpm run validate`.
 ## 8. Witnesses (tiers)
 

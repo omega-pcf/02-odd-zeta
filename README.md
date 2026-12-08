@@ -63,6 +63,7 @@ The project uses a Docker-based LaTeX environment (`kjarosh/latex:2024.4-full`) 
 
 ```bash
 pnpm build
+pnpm metadata      # metadata only: re-render CITATION.cff + .zenodo.json, no LaTeX
 ```
 
 > [!IMPORTANT]

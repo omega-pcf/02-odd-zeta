@@ -8,7 +8,7 @@ This directory contains technical documentation for the shared build and release
 docs/
 ├── README.md          # This file
 ├── architecture.md    # Release system architecture
-├── citations.md       # CSL single-source citation pipeline (§1–§7) + witness index (§8)
+├── citations.md       # two-raw-file citation pipeline (§1–§7) + witness index (§8)
 ├── counts.md          # Generated counts ledger (pnpm run counts; never edited by hand)
 ├── installation.md    # Prerequisites and setup
 ├── numerical-port.md  # NUMPORT-001: reconciliation of the ported hipotesis/pruebas campaign
@@ -28,7 +28,7 @@ inventories, decision logs, verdict tables — goes to `docs/reports/`.
 ## Contents
 
 - **architecture.md**: Tech stack, execution flow, reproducibility measures, scripts structure.
-- **citations.md**: How `citation.csl.json` drives the bibliography,
+- **citations.md**: How `package.json` and `citation.csl.json` drive the bibliography,
   CITATION.cff and .zenodo.json (§1–§7); §8 is an index: it points to the family standard in
   `witness-contract.md` §6 and to this repository's measured state in `docs/reports/`.
 - **counts.md**: The measured counts of this repository — the pytest suite
