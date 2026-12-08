@@ -59,14 +59,14 @@ pnpm run validate
 
 ## Build and Compilation
 
-The project uses a Docker-based LaTeX environment (`kjarosh/latex:2024.4-full`) to ensure consistent results across different systems. The pipeline orchestrates metadata synchronization from `citation.csl.json` and `CITATION.cff` and runs LaTeX passes to produce the production-ready manuscript.
+The project uses a Docker-based LaTeX environment (`kjarosh/latex:2024.4-full`) to ensure consistent results across different systems. The pipeline orchestrates metadata synchronization from `package.json` and `citation.csl.json` and runs LaTeX passes to produce the production-ready manuscript.
 
 ```bash
 pnpm build
 ```
 
 > [!IMPORTANT]
-> - **Metadata Flow**: `citation.csl.json` provides the source references, which are synchronized into `src/bibliography.bib`, `CITATION.cff`, and `.zenodo.json` during the build.
+> - **Metadata Flow**: `package.json` (identity) and `citation.csl.json` (references) are the two hand-edited metadata sources; the build derives `CITATION.cff` and `.zenodo.json` from both, and `src/bibliography.bib` from `citation.csl.json`.
 > - **Figures**: none — this manuscript generates no figures (see [`docs/figures.md`](docs/figures.md)); `pnpm run generate:figures` has nothing to regenerate.
 > - **Verification**: While `build` produces the documentation artifacts, formal proof verification must be executed via `pnpm run validate`.
 
