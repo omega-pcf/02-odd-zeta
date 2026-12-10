@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.4.0](https://github.com/omega-pcf/02-odd-zeta/compare/v2.3.0...v2.4.0) (2026-12-10)
+
+### Features
+
+* **deposit:** add the Figshare mirror dataplane (SPEC-006 phase 2) ([9b9e293](https://github.com/omega-pcf/02-odd-zeta/commit/9b9e293dc95c4d89c50977401cf68bc8ef22753d))
+* **deposit:** source the Dataverse contact email from package.json ([8c21d10](https://github.com/omega-pcf/02-odd-zeta/commit/8c21d1035258f2c88f4ebcbaefb7d19255096d1c))
+
+### Bug Fixes
+
+* **deposit:** pin the live catalog hosts in the test ([0f7a326](https://github.com/omega-pcf/02-odd-zeta/commit/0f7a32644dfecfa975cae4ebdc717ba05f8729cb))
+* **deposit:** point Harvard at omega-pcf and Recherche at its entrepot host ([4d12399](https://github.com/omega-pcf/02-odd-zeta/commit/4d12399ed39e99fe3b44b7bbad55eead02f41871))
+* **deposit:** read the Dataverse upload response in its real shape ([07f2e02](https://github.com/omega-pcf/02-odd-zeta/commit/07f2e026953c2284fd02ea6e4b3e8dac6b0e7b25))
+* **deposit:** tolerate gated Dataverse endpoints instead of failing ([818b85f](https://github.com/omega-pcf/02-odd-zeta/commit/818b85ffd3160ce463eba91cea680ee577875dd5))
+* **release:** guard the pyproject bump and relock uv.lock ([dc496f6](https://github.com/omega-pcf/02-odd-zeta/commit/dc496f6340df8e37431233e28b54f855fad6618f))
+
 ## [2.3.0](https://github.com/omega-pcf/02-odd-zeta/compare/v2.2.0...v2.3.0) (2026-12-08)
 
 ### Features

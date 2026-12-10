@@ -3,8 +3,8 @@ message: If you use this software, please cite it using these metadata.
 title: "Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the
   character χ₅, and the zeta function"
 type: software
-version: 2.3.0
-date-released: 2026-12-07
+version: 2.4.0
+date-released: 2026-12-09
 authors:
   - family-names: González García
     given-names: Jorge Armando
@@ -94,7 +94,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint, version 2.3.0
+    notes: Preprint, version 2.4.0
     publisher:
       name: Preprint, Zenodo
     type: article
