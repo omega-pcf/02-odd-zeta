@@ -52,23 +52,26 @@ _SNAKE_CASE = re.compile(r"^[a-z][a-z0-9_]*$")
 # B8 and added their sixteen ids here, in the same commit that cites them.  The
 # final editorial layer closed five bare marks (four with the id whose
 # docstring cites that line, one on the certified-orbit figures), again in the
-# same commit that cites them.
+# same commit that cites them.  The witness pass of 2026-12-13 re-pointed the
+# seven misfiled citations to the test that actually asserts the claim next to
+# it: six ids left the manuscript and this list, and the six fitting tests
+# joined it here, in the same commit that cites them.
 PINNED_CITED_IDS = (
     "test_additive_side_statistics_are_pinned",
     "test_angular_index_statistics_are_pinned",
     "test_arch_window_crossings_are_pinned",
+    "test_bridge_log_seven_scales_the_members_as_the_manuscript_says",
     "test_castelnuovo_golden_values",
     "test_castelnuovo_matches_manuscript_claim",
     "test_castelnuovo_window_maxima",
     "test_cert_lp_flipped_frobenius_sign_gives_negative_optimum",
     "test_cert_lp_reaches_l_one_point_zero_eight_with_margin",
-    "test_certificate_json_declares_the_manuscript_pairs_and_lipschitz",
     "test_circle_and_detect_golden_values",
     "test_circle_and_detect_matches_manuscript_claim",
-    "test_clock_index_hyperbola_holds_for_all_seven_primes",
+    "test_classes_test_removing_any_class_worsens_the_error",
+    "test_clock_mertens_identity_holds_to_the_manuscript_order",
     "test_corrected_operator_golden_values",
     "test_corrected_operator_matches_manuscript_claim",
-    "test_cyclotomic_clock_scope_matches_the_manuscript",
     "test_delta_p_tower_ratios_are_pinned",
     "test_dh_logderiv_leaves_130_coefficients_off_the_prime_powers",
     "test_envelope_inverts_the_forty_declared_zeros",
@@ -86,9 +89,8 @@ PINNED_CITED_IDS = (
     "test_law_resolution_golden_values",
     "test_law_resolution_matches_manuscript_claim",
     "test_layer_family_identities_hold_to_the_manuscript_precision",
-    "test_layer_fluctuations_cover_the_twenty_declared_layers",
+    "test_layer_fluctuation_exponent_matches_the_manuscript",
     "test_mersenne_bridge_phi_lambda_log_two",
-    "test_mersenne_bridge_s_bh_is_log_two",
     "test_offline_minimum_stays_positive",
     "test_operator_replay_validates_the_three_window_margins",
     "test_orbit_balance_is_pinned",
@@ -98,7 +100,6 @@ PINNED_CITED_IDS = (
     "test_oz_carried_polylog_forms_match_the_hurwitz_sums",
     "test_phi_unit_norm_negative_one",
     "test_pythagoras_inequality_holds_at_every_measured_scale",
-    "test_regulator_form_of_bridge_equals_l_one_form",
     "test_residual_scales_are_pinned",
     "test_retro101_index_is_zero_up_to_the_stated_window_and_one_each_from_the_next",
     "test_retro102_growth_rate_is_the_real_part_of_the_first_off_line_zero",
@@ -123,6 +124,8 @@ PINNED_CITED_IDS = (
     "test_rigorous_chain_reproduces_the_manuscript_table",
     "test_sigma_mu_polynomial_root_one_half",
     "test_sigma_mu_polynomial_root_three_halves",
+    "test_sweep_bound_holds_on_every_orbit_value",
+    "test_tower_bound_covers_the_large_index_mass",
     "test_tstar_agrees_with_the_zeta_zero_ordinates",
     "test_two_cos_pi_over_five_equals_phi",
     "test_verify_iv_replays_the_certificate_in_interval_arithmetic",

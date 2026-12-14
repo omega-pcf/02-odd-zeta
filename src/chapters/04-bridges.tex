@@ -168,7 +168,7 @@ $233$ spacings of $L(s,\chiv)$.  The zeros of $\zeta_K=\zeta\cdot L(s,\chiv)$, t
 spacings below $0.1$ out of $388$, the smallest $0.017$, and no ordinate is shared by the two factors in this range.  So
 the Galois symmetry of order two that splits $\zeta_K$ into its two factors (\cref{eq:dedekind}) shows in its zeros as
 two sectors, as \cref{prop:symmetry-spectrum}\textup{(i)} says a commuting symmetry does; and neither $L(s,\chiv)$ nor
-$\zeta$ shows a sector, a doublet, or the multiplicity six of an operator of the level (\testref{test\_retro105\_the\_two\_factors\_have\_the\_counts\_and\_spacings\_of\_the\_manuscript}).
+$\zeta$ shows a sector, a doublet, or the multiplicity six of an operator of the level \witness[\testref{test\_retro105\_the\_two\_factors\_have\_the\_counts\_and\_spacings\_of\_the\_manuscript}]{N}.
 If the zeros of $L(s,\chiv)$ are the spectrum of a self-adjoint operator, the data
 then make it neither an operator of the level nor an operator with a commuting symmetry of order two or six whose
 sectors are independent: the fibre, if it acts on it, acts through an operator that does not commute with its symmetry, as in
@@ -373,7 +373,7 @@ The formula is classical (, \cite{weil52}; \cite[Thm.~5.12]{iwaniec04});
 that its prime coefficients are Frobenius traces carries a certificate of derivation (\witness[prime\_side\_is\_frobenius\_trace]{P}).  $\Lambda(s,\chiv)$ is entire, so
 there are no pole terms.  The normalisation is checked numerically: with the
 $40$ zeros of height $\le80$ (first $\gamma=6.6484533447$) and Gaussian $g$,
-both sides agree to $10^{-18}$ (\testref{test\_verify\_weil\_chi5\_normalisation\_agrees\_to\_ten\_minus\_18}).
+both sides agree to $10^{-18}$ \witness[\testref{test\_verify\_weil\_chi5\_normalisation\_agrees\_to\_ten\_minus\_18}]{N}.
 \end{theorem}
 
 \begin{theorem}[The core as a prime-side bound]\label{thm:core-positivity}
@@ -423,7 +423,7 @@ eigenvalue.  The evidence is the window test
     archimedean positivity alone holds up to $L_c=0.9251$ and fails beyond;
   \item with the primes, $\lambda_{\min}(L)>0$ on every window computed, but it
     decays super-exponentially ($0.097$ at $L=1$, $5.3\cdot10^{-3}$ at $1.4$,
-    $\sim10^{-6}$ at $2$; \testref{test\_weil\_window\_chi5\_threshold\_and\_floor});
+    $\sim10^{-6}$ at $2$; \witness[\testref{test\_weil\_window\_chi5\_threshold\_and\_floor}]{N});
   \item if the Frobenius at $2$ is replaced by the identity ($\chiv(2)=+1$),
     positivity fails from $L\approx0.9$.
 \end{enumerate}
@@ -445,7 +445,7 @@ form of $L(s,\chiv)$ satisfies
 the second term only when $L>\log2$.  At $L=\log2$, $m=0.0841$.
 \witness[F1V2.first\_window\_integral, F1V2.dirichlet\_localisation, F1V2.midpoint\_bound, F1V2.potential\_integral\_bound, F1V2.absorption]{P}, given the explicit formula with Gauss's integral
 for the digamma function and the numerical values of the potential
-(\testref{test\_weil\_window\_rigorous\_check\_constants}); the value $\psi(\tfrac12)=-\gamma_E-2\log2$ it
+\witness[\testref{test\_weil\_window\_rigorous\_check\_constants}]{N}; the value $\psi(\tfrac12)=-\gamma_E-2\log2$ it
 uses is certified (\witness[digamma\_half\_is\_negative]{P})
 \end{theorem}
 
@@ -485,7 +485,7 @@ $Q\ge\int_{I\setminus S}f^2V+\int_S f^2\bigl(V-\frac{\log2}{\sqrt2}\bigr)\ge m(L
 
 \begin{theorem}[Positivity up to $L=1$, through the Frobenius at $2$]\label{thm:second-window}
 For every $f\in L^2(\mathbb{R})$ supported in an interval of length $L\le1$,
-the Weil form of $L(s,\chiv)$ satisfies $Q(f)\ge0.0445\,\|f\|^2$\witness[\testref{test\_certificate\_json\_declares\_the\_manuscript\_pairs\_and\_lipschitz}]{N}.  Computer-assisted in interval arithmetic, with outward rounding (\cref{rmk:rigour}); certificate \texttt{weil\_certificates/cert\_L1.0.json}, replay \testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}.
+the Weil form of $L(s,\chiv)$ satisfies $Q(f)\ge0.0445\,\|f\|^2$\witness[\testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}]{N}.  Computer-assisted in interval arithmetic, with outward rounding (\cref{rmk:rigour}); certificate \texttt{weil\_certificates/cert\_L1.0.json}, replay \witness[\testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}]{N}.
 \end{theorem}
 
 \begin{proof}
@@ -546,7 +546,7 @@ $\psi(\tfrac14)=-\gamma_E-\frac\pi2-3\log2$; so $W$ is never evaluated by a
 library routine, only bounded below (\testref{test\_rig\_w\_bounds\_the\_archimedean\_weight\_below}), and its monotonicity lets
 a coarse grid of such bounds serve every fine cell.  \emph{Discretisation}: the
 trigonometric part enters through its Lipschitz constant, and the midpoint quadrature of $G$ and $\eta_J$ through the bound $L^3$ on the second derivatives of $\hat\varphi_j\overline{\hat\varphi_k}$ and $|\hat\varphi_j|^2$ --- each is $\iint\varphi_j(x)\varphi_k(y)e^{-ir(x-y)}$, with $|x-y|\le L$ and $\|\varphi_j\|_1^2\le L$ --- which give errors below $4\cdot10^{-5}$.  \emph{Floating point}: an explicit margin of $10^{-9}$ per
-evaluated quantity is subtracted.  The pointwise certificate at $L=1$ is replayed in interval arithmetic with outward rounding (\testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}), which gives $0.0445$; no floating-point step remains in it.  The operator certificates are replayed with validated numerics (\testref{test\_operator\_replay\_validates\_the\_three\_window\_margins}): the accumulation of $G$, the evaluation of the $\hat\varphi_j$ (relative error below $10^{-9}$, the grid staying at least $2.8\cdot10^{-6}$ from every $k_j$) and the symmetrisation are bounded explicitly, and the top eigenvalue by a verified Cholesky factorisation; the margins are $0.0261$, $0.0077$, $0.0027$ at $L=1.1,1.2,1.3$, all positive, and no step depends on unbounded rounding.
+evaluated quantity is subtracted.  The pointwise certificate at $L=1$ is replayed in interval arithmetic with outward rounding (\testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}), which gives $0.0445$; no floating-point step remains in it.  The operator certificates are replayed with validated numerics \witness[\testref{test\_operator\_replay\_validates\_the\_three\_window\_margins}]{N}: the accumulation of $G$, the evaluation of the $\hat\varphi_j$ (relative error below $10^{-9}$, the grid staying at least $2.8\cdot10^{-6}$ from every $k_j$) and the symmetrisation are bounded explicitly, and the top eigenvalue by a verified Cholesky factorisation; the margins are $0.0261$, $0.0077$, $0.0027$ at $L=1.1,1.2,1.3$, all positive, and no step depends on unbounded rounding.
 \end{remark}
 
 \begin{remark}[What the window contains]
@@ -592,7 +592,7 @@ length $L$, autocorrelation in $[-L,L]$) that range is $L\le\log2$.  Zhu has rec
 $L(s,\chiv)$ case, and two differences with $\zeta$ are visible in the numbers.  The
 floor for $\chiv$ is far larger at the same window ($\lambda_{\min}\approx0.097$ at
 $L=1$, stable under basis refinement and confirmed from the zero side,
-\testref{test\_weil\_window\_chi5\_threshold\_and\_floor}, \testref{test\_zero\_side\_reproduces\_the\_l\_one\_floor}), because the
+\witness[\testref{test\_weil\_window\_chi5\_threshold\_and\_floor}]{N}, \witness[\testref{test\_zero\_side\_reproduces\_the\_l\_one\_floor}]{N}), because the
 first zero sits at $6.65$ rather than $14.13$ and a band-limited function cannot
 avoid it; and $\Lambda(s,\chiv)$ has no pole term.  The first window,
 $L\le0.7447$, already passes the classical range, and the certificates reach
@@ -898,7 +898,7 @@ Klein group, and \cref{prop:orbits}, \cref{thm:shared-ordinate} and \cref{prop:a
 it word for word; its zeros off the line, at $0.8085+85.699i$ and $0.6508+114.163i$, are free orbits
 (\testref{test\_retro99\_the\_off\_line\_zeros\_are\_where\_the\_manuscript\_places\_them}).  What it lacks is on the prime side: the coefficients of $-L'/L$ of an Euler
 product are supported on prime powers, and for this series $130$ of the coefficients with $n\le400$ fall
-outside them, the first at $n=6$ (\testref{test\_dh\_logderiv\_leaves\_130\_coefficients\_off\_the\_prime\_powers}).  An argument that reaches the line must
+outside them, the first at $n=6$ \witness[\testref{test\_dh\_logderiv\_leaves\_130\_coefficients\_off\_the\_prime\_powers}]{N}.  An argument that reaches the line must
 therefore use the support on prime powers, as the windows of \cref{ssec:weil-route} and the orbit of
 \cref{thm:weil-closure} do; a statement that holds equally for this sequence is a form of the open
 statement, not a step towards it.  The exponent $0.788$ measured for its inverse is close to the real part
@@ -1039,7 +1039,7 @@ as the translation by $\log p$, which on the zero side multiplies by $p^{i\gamma
 
 A quadruple placed at $\gamma=20$ with $\delta=0.1$ contributes the eigenvalues
 $-1.4\cdot10^{-4}$ and $+5.3\cdot10^{-4}$, a hyperbolic plane; the translation by $\log7$ scales
-its two members by $1.2148$ and $0.8232$, with product $1$ \witness[\testref{test\_mersenne\_bridge\_phi\_lambda\_log\_two}, \testref{test\_mersenne\_bridge\_s\_bh\_is\_log\_two}, \testref{test\_regulator\_form\_of\_bridge\_equals\_l\_one\_form}]{N}.  With
+its two members by $1.2148$ and $0.8232$, with product $1$ \witness[\testref{test\_bridge\_log\_seven\_scales\_the\_members\_as\_the\_manuscript\_says}]{N}.  With
 eight test functions the total form stays positive: the negative direction is covered by
 the positive contribution of the zeros on the line, and resolving it needs a window of
 length of order $1/\delta$, the scale already met in \cref{ssec:field-positivity}.
@@ -1068,7 +1068,7 @@ odd ones, and $4\Re(A^2)=4(\Re A)^2-4(\Im A)^2$.
 On the zeros of the Davenport--Heilbronn sequence of \cref{ssec:two-sides} below height $100$, which carry one
 free orbit at $\gamma=85.70$, $\delta=0.3085$, the truncated zero side has index $0$ up to window $2$ and one even and
 one odd negative direction from window $3$, against $1/\delta=3.24$; with the second orbit, at height $114.16$,
-two of each (\testref{test\_retro101\_index\_is\_zero\_up\_to\_the\_stated\_window\_and\_one\_each\_from\_the\_next}).  In the form of $L(s,\chiv)$ with two zeros replaced by a quadruple, the index is $0$ or $2$ on every window tried, never $1$ (\testref{test\_retro93\_the\_index\_is\_zero\_or\_two\_and\_never\_one}).
+two of each \witness[\testref{test\_retro101\_index\_is\_zero\_up\_to\_the\_stated\_window\_and\_one\_each\_from\_the\_next}]{N}.  In the form of $L(s,\chiv)$ with two zeros replaced by a quadruple, the index is $0$ or $2$ on every window tried, never $1$ \witness[\testref{test\_retro93\_the\_index\_is\_zero\_or\_two\_and\_never\_one}]{N}.
 
 So the dictionary is exact.  A zero off the line would turn every Frobenius translation into
 a boost on a hyperbolic plane of the Weil form, of the same kind as the golden boost of the
@@ -1155,7 +1155,7 @@ negative from support length $0.453$; with it, the pole removes the ground mode 
 positivity asks that the second eigenvalue of $D$ exceed $|C_0|$, which holds up to support length
 $1.647$, beyond the prime-free range $[0,\log4]$; both crossings are measured on a Galerkin basis
 of $30$ Legendre polynomials in double precision, unchanged to three digits on bases of $24$ to $80$
-(\testref{test\_arch\_window\_crossings\_are\_pinned}).
+\witness[\testref{test\_arch\_window\_crossings\_are\_pinned}]{N}.
 
 \paragraph{The first windows, over the whole function space.}  For $g$ supported in an interval
 of length $S$ (the convention of \cref{thm:first-window}), the Weil form is
@@ -1303,8 +1303,8 @@ hypothesis.  The model in which $\golden$ falls on a uniform vertex of the $n$-g
 gives the measured mass of index above $j$ to within $8\%$ for $3\leq j\leq1000$, and the layer
 densities $0.1237$ and $0.1666$ against $0.1243$ and $0.1667$; the forms of level $135$ and of the
 quintic layer are $3([3\mid i_p]-\tfrac13)$ and $5([5\mid i_p]-\tfrac15)$ in the sums up to $10^9$,
-to $2\cdot10^{-10}$ and $6\cdot10^{-12}$ (\testref{test\_vertex\_model\_tracks\_the\_index\_tail\_within\_eight\_percent},
-\testref{test\_layer\_family\_identities\_hold\_to\_the\_manuscript\_precision}).  What the geometry does not give is that $\golden$ spreads over
+to $2\cdot10^{-10}$ and $6\cdot10^{-12}$ \witness[\testref{test\_vertex\_model\_tracks\_the\_index\_tail\_within\_eight\_percent}]{N},
+\witness[\testref{test\_layer\_family\_identities\_hold\_to\_the\_manuscript\_precision}]{N}.  What the geometry does not give is that $\golden$ spreads over
 the vertices uniformly as $p$ varies, with an error of size $\sqrt X$: that is the
 equidistribution of Chebotarev in the Kummer fields $\Q(\zeta_i,\golden^{1/i})$, the piece that
 Hooley obtains from the generalised Riemann hypothesis~\cite{hooley67}.
@@ -1462,7 +1462,7 @@ layer (\cref{prop:index-ngon}(iv) for level $80$;
 numerically for $135$ and the quintic layer), and up to $10^9$ the
 twenty layers $2\leq i\leq60$ measured show no systematic
 term and a fluctuation of mean exponent $0.520$
-(range $0.42$--$0.59$) (\testref{test\_layer\_fluctuations\_cover\_the\_twenty\_declared\_layers}).  With the family taken to
+(range $0.42$--$0.59$) (\testref{test\_layer\_fluctuation\_exponent\_matches\_the\_manuscript}).  With the family taken to
 be the characters modulo $20$ and the power-residue
 symbols of $\golden$, the hypothesis is clause~(ii) and
 GRH for the $L$-functions of the forms of levels $80$ and
@@ -1485,7 +1485,7 @@ line, the positivity of the window functional.  That positivity is a global canc
 archimedean and polar part alone is indefinite, its negative direction being that of the pole,
 and in the window $e^L=10^3$ removing any one of $108$ of the $127$ levels breaks it; along the
 direction of the pole a single prime ideal contributes with the sign of its size, negative below
-$\log N\approx0.38\,L$ and positive above, whatever its level (\testref{test\_retro67\_a\_single\_ideal\_changes\_sign\_at\_the\_stated\_fraction\_of\_the\_window}).
+$\log N\approx0.38\,L$ and positive above, whatever its level \witness[\testref{test\_retro67\_a\_single\_ideal\_changes\_sign\_at\_the\_stated\_fraction\_of\_the\_window}]{N}.
 The norms and the bound on the index, \witness[StepsOfTheText.window\_split, StepsOfTheText.window\_inert]{P}.
 \end{remark}
 
@@ -1614,7 +1614,7 @@ weight $1-\log n/\log X$ on each prime power $n$ \witness[\testref{test\_x\_swee
 $\delta=10^{-3}$ and $3\cdot10^{-4}$, the scale $1/T$ of the heights measured ($T\approx240$ to
 $3700$): at
 height $T$ the law has to resolve a scale of order $1/T$.  Taking the primes one by one is not
-the law: it is the explicit formula, and as a construction it is circular; the classes are the part of the law that is not, and they are needed --- removing any one of the eight worsens the error \witness[\testref{test\_law\_resolution\_golden\_values}, \testref{test\_law\_resolution\_matches\_manuscript\_claim}]{N}.
+the law: it is the explicit formula, and as a construction it is circular; the classes are the part of the law that is not, and they are needed --- removing any one of the eight worsens the error \witness[\testref{test\_law\_resolution\_golden\_values}, \testref{test\_classes\_test\_removing\_any\_class\_worsens\_the\_error}]{N}.
 What the law has to predict, and nothing else, is fixed by the local factors.
 
 \begin{proposition}[What the fluctuation takes from each prime]\label{prop:what-fluctuation-takes}
@@ -1695,7 +1695,7 @@ The Fibonacci steps, $t-2=L_n^2$ or $5F_n^2$, $F_{5n}/5F_n\equiv1$ and $F_{4m'}\
 step of the chain for $k\le7$, and the traces themselves exactly for $k\le9$.  Their modulus is
 $|\ker(M^{2n}-1)|^{1/2}$, as \cite{thomas08} predicts.  The restriction count for the $300$ primes $7\le p<2000$;
 the Fourier step for $k\le7$; the whole statement against the diagonalisation
-(\testref{test\_retro81\_the\_index\_identity\_holds\_at\_the\_primes}, \testref{test\_retro87\_every\_step\_of\_the\_chain\_holds\_up\_to\_the\_stated\_k}).  The systematic degeneracies of the quantised map are those of
+\witness[\testref{test\_retro81\_the\_index\_identity\_holds\_at\_the\_primes}]{N}, \witness[\testref{test\_retro87\_every\_step\_of\_the\_chain\_holds\_up\_to\_the\_stated\_k}]{N}.  The systematic degeneracies of the quantised map are those of
 \cite{kurlbergrudnick00}.\par}
 \end{proof}
 
@@ -1716,12 +1716,12 @@ On $\operatorname{Reg}(T_p)$, the functions on a finite circle of $p-\chiv(p)$ p
 $\varpi$ of $T_p$ is an isometry with $\varpi\,U\,\varpi^{-1}=\varpi(\golden^2)^{\pm1}U$: it permutes the eigenspaces of $U$
 cyclically, and they are equal.  If $p$ splits, in the basis of the torus $U$ is the scaling
 $f(x)\mapsto(\tfrac{a}{p})f(x/a)$ of $\mathbb F_p$ by $a=\golden^2$, $\varpi$ is a Dirichlet character modulo $p$, and the
-extra state is the delta at the fixed point $0$ (\testref{test\_retro88\_at\_split\_primes\_the\_operator\_is\_scaling\_and\_zero\_is\_the\_extra\_state}).  At $5^k$ the same holds layer by layer:
+extra state is the delta at the fixed point $0$ \witness[\testref{test\_retro88\_at\_split\_primes\_the\_operator\_is\_scaling\_and\_zero\_is\_the\_extra\_state}]{N}.  At $5^k$ the same holds layer by layer:
 the shift of the phases by $5^{v+1}$ preserves the layer $v_5(j)=v$ and its occupation, and one state is left over.
 The local models glue by the Chinese remainder theorem: for odd $N$, $W_N=\bigotimes_{p^k\,\|\,N}W_{p^k}$, the trace of
 $U_N^{\,n}$ is the product of the local traces --- at $5^k$ twisted by $(\tfrac{c}{5})$, $c=(N/5^k)^{-1}$ --- and
 $|\operatorname{tr}U_N^{\,n}|^2$ is the number of fixed points of $M^{2n}$ on $(\Z/N)^2$, the part of the count of
-\cref{prop:clock-cyclotomic} at the primes of $N$ whose clock divides $n$ (\testref{test\_retro89\_the\_glued\_trace\_is\_the\_product\_of\_the\_local\_traces}).
+\cref{prop:clock-cyclotomic} at the primes of $N$ whose clock divides $n$ \witness[\testref{test\_retro89\_the\_glued\_trace\_is\_the\_product\_of\_the\_local\_traces}]{N}.
 \end{remark}
 
 \begin{remark}[Where the open step lies]\label{rmk:open-step}
@@ -1828,7 +1828,7 @@ archimedean side in the variable $u$, so no interpolation enters \witness[\testr
 primes $p\in\{2,3,7,11,13\}$ and every $k$ with $k\log p+2a\le14.2$ --- $2208$ orbit values --- the
 bound holds everywhere, with $\max|t_k|/t_0$ between $0.929$ ($\zeta$) and $0.986$ ($\psi_5,\psi_5^3$), and
 every Toeplitz matrix is positive definite, with smallest eigenvalue at least $1.27\cdot10^{-4}\,t_0$
-\witness[\testref{test\_circle\_and\_detect\_golden\_values}, \testref{test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.  On the circle of $p=3$ the Fej\'er density is positive in all eight
+\witness[\testref{test\_sweep\_bound\_holds\_on\_every\_orbit\_value}]{N}.  On the circle of $p=3$ the Fej\'er density is positive in all eight
 blocks, $\zeta$ included, with minima from $1.2\cdot10^{-4}$ ($\zeta$) to $0.032$ ($\chi_{20}$)
 \witness[\testref{test\_circle\_and\_detect\_golden\_values}, \testref{test\_circle\_and\_detect\_matches\_manuscript\_claim}]{N}.
 
@@ -1893,7 +1893,7 @@ what separates what is proved and certified from \textup{(W5)} is that the orbit
 the Davenport--Heilbronn zeros below height $130$, with the triangles $g_a$ and $p=7$, $|t_k|/t_0$ grows like
 $7^{0.326k}$, against the real part $0.8085$ of its first zero off the line, the growth that
 \cref{thm:weil-closure} assumes; without the two free orbits, $|t_k|\le t_0$ for every $k\le60$
-(\testref{test\_retro102\_growth\_rate\_is\_the\_real\_part\_of\_the\_first\_off\_line\_zero}).
+\witness[\testref{test\_retro102\_growth\_rate\_is\_the\_real\_part\_of\_the\_first\_off\_line\_zero}]{N}.
 
 \begin{theorem}[The closing theorem]\label{thm:weil-closure}
 Fix one prime $p$.  For the triangles $g_a(x)=(1-|x|/a)^+$ of every width $a>0$, let

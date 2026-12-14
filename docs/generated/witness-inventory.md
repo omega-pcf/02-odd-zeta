@@ -15,12 +15,12 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
 | inline `\witness[ids]{P}` | 281 |
-| inline `\witness[ids]{N}` | 51 |
+| inline `\witness[ids]{N}` | 97 |
 | inline `\witness{P}` (bare) | 24 |
 | inline `\witness{N}` (bare) | 2 |
-| `\witness[\testref{…}]{N}` marks | 51 |
+| `\witness[\testref{…}]{N}` marks | 97 |
 
-Ids carried by `N` marks: **64 ids over 48 distinct**.
+Ids carried by `N` marks: **107 ids over 78 distinct**.
 
 ## Decoration and accounting macros
 
@@ -32,8 +32,8 @@ Ids carried by `N` marks: **64 ids over 48 distinct**.
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 163 |
-| `\testref` | 119 |
-| `\witness` | 446 |
+| `\testref` | 120 |
+| `\witness` | 492 |
 | `\witnessblock` | 34 |
 
 ## Gates measured here
@@ -126,9 +126,9 @@ Open sites:
 |---|--:|
 | `src/chapters/01-introduction.tex` | 6 |
 | `src/chapters/02-foundations.tex` | 23 |
-| `src/chapters/03-mechanisms.tex` | 270 |
-| `src/chapters/04-bridges.tex` | 115 |
+| `src/chapters/03-mechanisms.tex` | 281 |
+| `src/chapters/04-bridges.tex` | 135 |
 | `src/chapters/05-categorical.tex` | 54 |
-| `src/chapters/appendix.tex` | 9 |
+| `src/chapters/appendix.tex` | 24 |
 
 Re-generate with `pnpm run witness:inventory`; a hand-edited figure is a defect.
