@@ -39,7 +39,7 @@ Amplitude of clause (ii) & Lean & \texttt{W4Isometry.pair\_defect}, \texttt{ampl
 Second step of the closure, in the form of the clock & Lean; Stmt & \texttt{F1PaperClosureClock.ClockLayerEnergyBounded}; \witness[family\_energy\_of\_clock\_layers]{P}& New (\cref{conj:closure,rmk:closure-status}).\\
 W3 on the angles of $\golden$ & Lean & \texttt{F1PaperClosureClock.clock\_angles\_W3\_W4} & New (\cref{ssec:bridge-boosts}).\\
 Window $L\le1$, $Q\ge0.0445\|f\|^2$ & Num & \witness[\testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}]{N} & Interval arithmetic; supersedes the double-precision $0.0431$.\\
-Windows $L\le1.1,1.2,1.3$ & Num & \testref{test\_operator\_replay\_validates\_the\_three\_window\_margins} & Validated numerics, eigenvalue verified by Cholesky; margins $0.0261$, $0.0077$, $0.0027$.\\
+Windows $L\le1.1,1.2,1.3$ & Num & \witness[\testref{test\_operator\_replay\_validates\_the\_three\_window\_margins}]{N} & Validated numerics, eigenvalue verified by Cholesky; margins $0.0261$, $0.0077$, $0.0027$.\\
 $G$ is the quotient of $\Zst$ by its squares: $\ker G=\{1,9\}$ & Lean & \texttt{F1PaperCorrected.G\_kernel\_eq\_squares}, \texttt{squares\_of\_units\_twenty} & \cref{prop:G}\\
 The $n$-th power residue symbol of $\golden$ at a split $p$ is the image of its angular part in $\mu_n$ & Lean & \texttt{F1PaperCorrected.units\_pow\_iff}, \texttt{phi\_residue\_symbol} & \cref{prop:phi-residue}\\
 The fifth-power residue symbol of $\golden$ is not a function of the class mod $20$ ($p=11$, $211$) & Lean & \texttt{F1PaperCorrected.phi\_residue\_not\_class\_function} & \cref{ssec:disc-binary}\\

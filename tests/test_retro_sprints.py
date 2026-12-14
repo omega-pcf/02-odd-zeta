@@ -1815,7 +1815,7 @@ def test_retro99_the_klein_orbit_of_the_zero_is_free() -> None:
     Klein images are distinct zeros (no element of the group fixes it)."""
     _claim(
         "04-bridges.tex",
-        r"are free orbits\s*\(\\testref\{test\\_retro99\\_the\\_off\\_line\\_zeros\\_are\\_where\\_the\\_manuscript\\_places\\_them\}\)",
+        r"are free orbits\s*\\witness\[\\testref\{test\\_retro99\\_the\\_off\\_line\\_zeros\\_are\\_where\\_the\\_manuscript\\_places\\_them\}\]\{N\}",
         "the free-orbit clause",
     )
     mp.mp.dps = 30

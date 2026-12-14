@@ -543,10 +543,10 @@ Three sources of error are controlled explicitly.  \emph{The archimedean weight}
 from $\Re\psi(x+iy)=\psi(x)+\sum_{k\ge0}\frac{y^2}{(k+x)((k+x)^2+y^2)}$, all of whose
 terms are positive, every partial sum is a lower bound for $W$, with
 $\psi(\tfrac14)=-\gamma_E-\frac\pi2-3\log2$; so $W$ is never evaluated by a
-library routine, only bounded below (\testref{test\_rig\_w\_bounds\_the\_archimedean\_weight\_below}), and its monotonicity lets
+library routine, only bounded below \witness[\testref{test\_rig\_w\_bounds\_the\_archimedean\_weight\_below}]{N}, and its monotonicity lets
 a coarse grid of such bounds serve every fine cell.  \emph{Discretisation}: the
 trigonometric part enters through its Lipschitz constant, and the midpoint quadrature of $G$ and $\eta_J$ through the bound $L^3$ on the second derivatives of $\hat\varphi_j\overline{\hat\varphi_k}$ and $|\hat\varphi_j|^2$ --- each is $\iint\varphi_j(x)\varphi_k(y)e^{-ir(x-y)}$, with $|x-y|\le L$ and $\|\varphi_j\|_1^2\le L$ --- which give errors below $4\cdot10^{-5}$.  \emph{Floating point}: an explicit margin of $10^{-9}$ per
-evaluated quantity is subtracted.  The pointwise certificate at $L=1$ is replayed in interval arithmetic with outward rounding (\testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}), which gives $0.0445$; no floating-point step remains in it.  The operator certificates are replayed with validated numerics \witness[\testref{test\_operator\_replay\_validates\_the\_three\_window\_margins}]{N}: the accumulation of $G$, the evaluation of the $\hat\varphi_j$ (relative error below $10^{-9}$, the grid staying at least $2.8\cdot10^{-6}$ from every $k_j$) and the symmetrisation are bounded explicitly, and the top eigenvalue by a verified Cholesky factorisation; the margins are $0.0261$, $0.0077$, $0.0027$ at $L=1.1,1.2,1.3$, all positive, and no step depends on unbounded rounding.
+evaluated quantity is subtracted.  The pointwise certificate at $L=1$ is replayed in interval arithmetic with outward rounding \witness[\testref{test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic}]{N}, which gives $0.0445$; no floating-point step remains in it.  The operator certificates are replayed with validated numerics \witness[\testref{test\_operator\_replay\_validates\_the\_three\_window\_margins}]{N}: the accumulation of $G$, the evaluation of the $\hat\varphi_j$ (relative error below $10^{-9}$, the grid staying at least $2.8\cdot10^{-6}$ from every $k_j$) and the symmetrisation are bounded explicitly, and the top eigenvalue by a verified Cholesky factorisation; the margins are $0.0261$, $0.0077$, $0.0027$ at $L=1.1,1.2,1.3$, all positive, and no step depends on unbounded rounding.
 \end{remark}
 
 \begin{remark}[What the window contains]
@@ -564,11 +564,11 @@ The window $L\le1$ passes the archimedean threshold $L_c=0.925$
 $a_2=-2\log2\cdot\chiv(2)/\sqrt2=+0.980$.  Its sign is $-\chiv(2)$, and $\chiv(2)$
 is the eigenvalue of $\Frob_2$ on $\sqrt5$ (\cref{thm:frob-eigen}): the statement is
 that $2$ is inert.  Replacing that sign, the same linear programme has optimum
-$-0.573$ (\testref{test\_cert\_lp\_flipped\_frobenius\_sign\_gives\_negative\_optimum}).  The replaced sequence is not the character of any $L$-function, so this
+$-0.573$ \witness[\testref{test\_cert\_lp\_flipped\_frobenius\_sign\_gives\_negative\_optimum}]{N}.  The replaced sequence is not the character of any $L$-function, so this
 is a statement about the certificate, not about another $L$-function: it shows
 which term of the prime side carries the positivity past $L_c$.  \Cref{thm:second-window} is the
 first statement in which the Frobenius of $\Zphi$ does work inside Weil
-positivity.  The certificate method reaches $L=1.08$ (margin $0.013$, \testref{test\_cert\_lp\_reaches\_l\_one\_point\_zero\_eight\_with\_margin}); beyond,
+positivity.  The certificate method reaches $L=1.08$ (margin $0.013$, \witness[\testref{test\_cert\_lp\_reaches\_l\_one\_point\_zero\_eight\_with\_margin}]{N}); beyond,
 the pointwise criterion is too lossy and the operator form of the next step is
 needed.
 \end{remark}
@@ -896,7 +896,7 @@ The same sequence separates the equivalent forms of the open statement from the 
 the functional equation, real coefficients and bounded partial sums, so its zero set is closed under the
 Klein group, and \cref{prop:orbits}, \cref{thm:shared-ordinate} and \cref{prop:additive-side} hold for
 it word for word; its zeros off the line, at $0.8085+85.699i$ and $0.6508+114.163i$, are free orbits
-(\testref{test\_retro99\_the\_off\_line\_zeros\_are\_where\_the\_manuscript\_places\_them}).  What it lacks is on the prime side: the coefficients of $-L'/L$ of an Euler
+\witness[\testref{test\_retro99\_the\_off\_line\_zeros\_are\_where\_the\_manuscript\_places\_them}]{N}.  What it lacks is on the prime side: the coefficients of $-L'/L$ of an Euler
 product are supported on prime powers, and for this series $130$ of the coefficients with $n\le400$ fall
 outside them, the first at $n=6$ \witness[\testref{test\_dh\_logderiv\_leaves\_130\_coefficients\_off\_the\_prime\_powers}]{N}.  An argument that reaches the line must
 therefore use the support on prime powers, as the windows of \cref{ssec:weil-route} and the orbit of

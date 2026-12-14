@@ -447,7 +447,7 @@ def test_cert_lp_reaches_l_one_point_zero_eight_with_margin() -> None:
     """
     L_str, margin_str, cite = _claim(
         "04-bridges.tex",
-        r"reaches \$L=([\d.]+)\$ \(margin \$([\d.]+)\$, \\testref\{([^}]*)\}\)",
+        r"reaches \$L=([\d.]+)\$ \(margin \$([\d.]+)\$, \\witness\[\\testref\{([^}]*)\}\]\{N\}\)",
         "the certificate's level and margin (04-bridges:577)",
     )
     assert cite.replace(r"\_", "_") == "test_cert_lp_reaches_l_one_point_zero_eight_with_margin"
@@ -470,7 +470,7 @@ def test_cert_lp_flipped_frobenius_sign_gives_negative_optimum() -> None:
     )[0]
     opt_str, cite = _claim(
         "04-bridges.tex",
-        r"optimum\s*\$(-?[\d.]+)\$ \(\\testref\{([^}]*)\}\)",
+        r"optimum\s*\$(-?[\d.]+)\$ \\witness\[\\testref\{([^}]*)\}\]\{N\}",
         "the replaced-sign optimum (04-bridges:573)",
     )
     assert cite.replace(r"\_", "_") == "test_cert_lp_flipped_frobenius_sign_gives_negative_optimum"
@@ -537,7 +537,7 @@ def test_rig_w_bounds_the_archimedean_weight_below() -> None:
     at dps=40, and $\\psi(1/4)$ is the closed form the remark prints.
     """
     assert re.search(
-        r"bounded below \(\\testref\{test\\_rig\\_w\\_bounds\\_the\\_archimedean\\_weight\\_below\}\)",
+        r"bounded below \\witness\[\\testref\{test\\_rig\\_w\\_bounds\\_the\\_archimedean\\_weight\\_below\}\]\{N\}",
         read_tex("04-bridges.tex"),
     ), "rmk:rigour must cite the rigW test (04-bridges:552)"
     assert re.search(
@@ -781,7 +781,7 @@ def test_op_cert_rig_certifies_the_two_windows_rigorously() -> None:
     printed figure to one unit of the last digit.
     """
     assert re.search(
-        r"Windows \$L\\le1\.1,1\.2,1\.3\$ & Num & \\testref\{test\\_operator\\_replay\\_validates",
+        r"Windows \$L\\le1\.1,1\.2,1\.3\$ & Num & \\witness\[\\testref\{test\\_operator\\_replay\\_validates",
         read_tex("appendix.tex"),
     ), "appendix:42 must point at the validated replay of the two windows"
     fig_12 = _claim(
@@ -840,7 +840,7 @@ def test_verify_iv_replays_the_certificate_in_interval_arithmetic() -> None:
     )
     cite, gives_str = _claim(
         "04-bridges.tex",
-        r"\(\\testref\{(test\\_verify\\_iv\\_replays\\_the\\_certificate\\_in\\_interval\\_arithmetic)\}\), which gives \$([\d.]+)\$",
+        r"\\witness\[\\testref\{(test\\_verify\\_iv\\_replays\\_the\\_certificate\\_in\\_interval\\_arithmetic)\}\]\{N\}, which gives \$([\d.]+)\$",
         "verify_iv's figure (04-bridges:555)",
     )
     assert cite == r"test\_verify\_iv\_replays\_the\_certificate\_in\_interval\_arithmetic"
