@@ -95,7 +95,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint, version 2.4.0
+    notes: "Registry check: DataCite, 2026-12-20; discrepancy reported (CIT-004).
+      Preprint, version 2.4.0"
     publisher:
       name: Preprint, Zenodo
     type: article
@@ -117,7 +118,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint
+    notes: "Preprint. Registry check: DataCite, 2026-12-20; fields match."
     publisher:
       name: Preprint, Zenodo
     type: article
@@ -139,7 +140,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint
+    notes: "Preprint. Registry check: DataCite, 2026-12-20; discrepancy reported
+      (CIT-004)."
     publisher:
       name: Preprint, Zenodo
     type: article
@@ -160,7 +162,8 @@ references:
       defended (acta, grade 4.3); repository category 'Tesis y Trabajos de
       Grado' (English: undergraduate thesis). The later Zenodo deposit 'Golden
       Prime Symmetry Theory' (2025-09-11, doi:10.5281/zenodo.17100303, typed
-      'journal article' by Zenodo) is a separate version."
+      'journal article' by Zenodo) is a separate version. Registry check:
+      Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
     institution:
       name: Universidad del Tolima
     type: thesis
@@ -177,6 +180,7 @@ references:
     year: 2020
     issue: "32"
     journal: Revista Politécnica
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "111"
     end: "119"
     type: article
@@ -193,6 +197,7 @@ references:
     year: 2021
     issue: "1"
     journal: JP Journal of Algebra, Number Theory and Applications
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "127"
     end: "161"
     type: article
@@ -213,6 +218,7 @@ references:
     year: 2023
     issue: "37"
     journal: Revista Politécnica
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "102"
     end: "110"
     type: article
@@ -225,6 +231,8 @@ references:
     year: 1859
     journal: Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu
       Berlin
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "671"
     end: "680"
     type: article
@@ -234,7 +242,8 @@ references:
     title: Letter to Andrew Odlyzko, 3 January 1982
     date-published: 1982-01-01
     year: 1982
-    notes: Correspondence
+    notes: "Correspondence. Registry check: Crossref and DataCite, 2026-12-20; no
+      DOI record (negative title search)."
     type: personal-communication
   - authors:
       - family-names: Odlyzko
@@ -248,6 +257,7 @@ references:
     year: 1987
     issue: "177"
     journal: Mathematics of Computation
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "273"
     end: "308"
     type: article
@@ -264,6 +274,7 @@ references:
     date-published: 2001-01-01
     year: 2001
     journal: Dynamical, Spectral, and Arithmetic Zeta Functions
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Amer. Math. Soc.
     start: "139"
@@ -282,6 +293,7 @@ references:
     date-published: 1973-01-01
     year: 1973
     journal: Analytic Number Theory
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Amer. Math. Soc.
     start: "181"
@@ -299,6 +311,7 @@ references:
     date-published: 1962-01-01
     year: 1962
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "140"
     end: "156"
     type: article
@@ -316,6 +329,7 @@ references:
     date-published: 2000-01-01
     year: 2000
     journal: Communications in Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "57"
     end: "89"
     type: article
@@ -329,6 +343,8 @@ references:
     collection-title: AMS Colloquium Publications
     date-published: 1999-01-01
     year: 1999
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Amer. Math. Soc.
     type: book
@@ -340,7 +356,8 @@ references:
     date-published: 1986-01-01
     year: 1986
     edition: 2nd
-    notes: Revised by D. R. Heath-Brown
+    notes: "Revised by D. R. Heath-Brown. Registry check: Crossref and DataCite,
+      2026-12-20; no DOI record (negative title search)."
     publisher:
       name: Oxford University Press
     type: book
@@ -351,6 +368,8 @@ references:
     date-published: 1914-01-01
     year: 1914
     journal: C. R. Acad. Sci. Paris
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "1012"
     end: "1014"
     type: article
@@ -362,7 +381,8 @@ references:
     collection-title: Trudy Mat. Inst. Steklov.
     date-published: 1947-01-01
     year: 1947
-    notes: "English translation: Interscience, London, 1954"
+    notes: "English translation: Interscience, London, 1954. Registry check:
+      Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
     publisher:
       name: Izdat. Akad. Nauk SSSR
     type: book
@@ -381,6 +401,7 @@ references:
     year: 1999
     issue: "2"
     journal: SIAM Review
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "236"
     end: "266"
     type: article
@@ -400,6 +421,7 @@ references:
     date-published: 2017-01-01
     year: 2017
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "130201"
     type: article
     volume: "118"
@@ -415,6 +437,7 @@ references:
     year: 2024
     issue: "23"
     journal: "Journal of Physics A: Mathematical and Theoretical"
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "235204"
     type: article
     volume: "57"
@@ -425,6 +448,8 @@ references:
     date-published: 2000-01-01
     year: 2000
     journal: "Mathematics: Frontiers and Perspectives"
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: American Mathematical Society
       city: Providence
@@ -443,6 +468,7 @@ references:
     date-published: 1999-01-01
     year: 1999
     journal: Selecta Mathematica
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "29"
     end: "106"
     type: article
@@ -463,6 +489,7 @@ references:
     year: 2009
     issue: "6"
     journal: Journal of Number Theory
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "1532"
     end: "1561"
     type: article
@@ -481,6 +508,7 @@ references:
     year: 2014
     issue: "12"
     journal: C. R. Acad. Sci. Paris
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "971"
     end: "975"
     type: article
@@ -498,6 +526,7 @@ references:
     date-published: 2016-01-01
     year: 2016
     journal: Advances in Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "274"
     end: "329"
     type: article
@@ -513,6 +542,7 @@ references:
     date-published: 2016-01-01
     year: 2016
     journal: Open Problems in Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     publisher:
       name: Springer
     start: "225"
@@ -534,6 +564,7 @@ references:
     year: 1998
     issue: "02"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "003"
     type: article
     volume: "1998"
@@ -544,7 +575,8 @@ references:
     date-published: 2009-01-01
     year: 2009
     journal: arXiv
-    notes: arXiv:0906.3146
+    notes: "arXiv:0906.3146. Registry check: Crossref and DataCite, 2026-12-20; no
+      DOI record (negative title search)."
     type: article
   - authors:
       - family-names: Borger
@@ -558,6 +590,7 @@ references:
     year: 2011
     issue: "2"
     journal: Algebra & Number Theory
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "231"
     end: "285"
     type: article
@@ -574,6 +607,7 @@ references:
     year: 2013
     issue: "4"
     journal: P-Adic Numbers, Ultrametric Analysis and Applications
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "313"
     end: "325"
     type: article
@@ -589,6 +623,7 @@ references:
     date-published: 2004-01-01
     year: 2004
     journal: The Legacy of Niels Henrik Abel
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Springer
     start: "685"
@@ -605,6 +640,7 @@ references:
     collection-title: Math. Surveys Monogr.
     date-published: 2005-01-01
     year: 2005
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     publisher:
       name: Amer. Math. Soc.
     type: book
@@ -623,7 +659,8 @@ references:
     date-published: 2020-01-01
     year: 2020
     journal: "Dynamics: Topology and Numbers"
-    notes: arXiv:1806.10801
+    notes: "arXiv:1806.10801. Registry check: Crossref, 2026-12-20; discrepancy
+      reported (CIT-004)."
     publisher:
       name: American Mathematical Society
     start: "27"
@@ -642,6 +679,7 @@ references:
     year: 2004
     issue: "1"
     journal: Moscow Mathematical Journal
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "217"
     end: "244"
     type: article
@@ -653,6 +691,8 @@ references:
     date-published: 1957-01-01
     year: 1957
     journal: Colloque d'algèbre supérieure, Bruxelles
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "261"
     end: "289"
     type: conference-paper
@@ -668,6 +708,7 @@ references:
     year: 2007
     issue: "3"
     journal: Compositio Mathematica
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "618"
     end: "688"
     type: article
@@ -686,6 +727,7 @@ references:
     year: 2009
     issue: "3"
     journal: Journal of K-Theory
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "437"
     end: "500"
     type: article
@@ -701,6 +743,7 @@ references:
     date-published: 2014-01-01
     year: 2014
     journal: Journal of Number Theory
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "408"
     end: "421"
     type: article
@@ -719,6 +762,7 @@ references:
     year: 2011
     issue: "3"
     journal: Mathematische Zeitschrift
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "605"
     end: "643"
     type: article
@@ -733,6 +777,8 @@ references:
     date-published: 2011-01-01
     year: 2011
     journal: Noncommutative Geometry, Arithmetic, and Related Topics
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Johns Hopkins Univ. Press
     start: "241"
@@ -753,6 +799,7 @@ references:
     date-published: 2003-01-01
     year: 2003
     journal: Documenta Mathematica
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "565"
     end: "584"
     type: article
@@ -767,7 +814,8 @@ references:
     journal: arXiv
     notes: "See also his book <i>The Riemann Hypothesis for Function Fields:
       Frobenius Flow and Shift Operators</i>, London Math. Soc. Student Texts
-      80, Cambridge University Press, 2014; arXiv:0806.0044"
+      80, Cambridge University Press, 2014; arXiv:0806.0044. Registry check:
+      Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
     type: article
   - authors:
       - family-names: Hasse
@@ -781,6 +829,7 @@ references:
     date-published: 1934-01-01
     year: 1934
     journal: Abh. Math. Sem. Univ. Hamburg
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "325"
     end: "348"
     type: article
@@ -791,6 +840,8 @@ references:
     title: Sur les courbes algébriques et les variétés qui s'en déduisent
     date-published: 1948-01-01
     year: 1948
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Hermann
     type: book
@@ -801,6 +852,8 @@ references:
     date-published: 1940-01-01
     year: 1940
     journal: C. R. Acad. Sci. Paris
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "592"
     end: "594"
     type: article
@@ -816,7 +869,7 @@ references:
     date-published: 1979-01-01
     year: 1979
     journal: Œuvres Scientifiques / Collected Papers
-    notes: Letter of 1940
+    notes: "Letter of 1940. Registry check: Crossref, 2026-12-20; fields match."
     publisher:
       name: Springer
     start: "244"
@@ -834,6 +887,7 @@ references:
     date-published: 1974-01-01
     year: 1974
     journal: Publications Mathématiques de l'IHÉS
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "273"
     end: "307"
     type: article
@@ -845,6 +899,8 @@ references:
     date-published: 2015-01-01
     year: 2015
     journal: arXiv
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: arXiv:1509.00797
     type: article
@@ -858,6 +914,8 @@ references:
     date-published: 2016-01-01
     year: 2016
     journal: The Legacy of Bernhard Riemann after One Hundred and Fifty Years
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: International Press
     type: generic
@@ -877,6 +935,7 @@ references:
     date-published: 2020-01-01
     year: 2020
     journal: Proc. CPP 2020
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     type: conference-paper
   - authors:
       - family-names: Scholze
@@ -890,6 +949,7 @@ references:
     year: 2022
     issue: "2"
     journal: Experimental Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "349"
     end: "354"
     type: article
@@ -908,6 +968,7 @@ references:
     year: 2019
     issue: "16"
     journal: Mathematical Methods in the Applied Sciences
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "5535"
     end: "5550"
     type: article
@@ -919,6 +980,8 @@ references:
     date-published: 1952-01-01
     year: 1952
     journal: Comm. Sém. Math. Univ. Lund
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "252"
     end: "265"
     type: article
@@ -931,6 +994,8 @@ references:
     collection-title: AMS Colloquium Publications
     date-published: 2004-01-01
     year: 2004
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Amer. Math. Soc.
     type: book
@@ -948,6 +1013,7 @@ references:
     date-published: 2021-01-01
     year: 2021
     journal: Selecta Mathematica
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "77"
     type: article
     volume: "27"
@@ -963,6 +1029,7 @@ references:
     date-published: 1992-01-01
     year: 1992
     journal: Zeta Functions in Geometry
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Kinokuniya
     start: "281"
@@ -977,6 +1044,8 @@ references:
     year: 2000
     journal: Atti Accad. Naz. Lincei Cl. Sci. Fis. Mat. Natur. Rend. Lincei (9) Mat.
       Appl.
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "183"
     end: "233"
     type: article
@@ -989,6 +1058,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: arXiv
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: arXiv:2608.24827v2 [math.NT]
     type: article
@@ -1006,6 +1077,7 @@ references:
     year: 2010
     issue: "6"
     journal: Compositio Mathematica
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "1383"
     end: "1415"
     type: article
@@ -1024,6 +1096,7 @@ references:
     year: 2011
     issue: "3"
     journal: Journal of Algebraic Geometry
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "525"
     end: "557"
     type: article
@@ -1036,6 +1109,8 @@ references:
     date-published: 2005-01-01
     year: 2005
     journal: Number Fields and Function Fields—Two Parallel Worlds
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Birkhäuser
     start: "87"
@@ -1053,6 +1128,7 @@ references:
     date-published: 1991-01-01
     year: 1991
     journal: Inventiones Mathematicae
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "245"
     end: "261"
     type: article
@@ -1068,6 +1144,7 @@ references:
     date-published: 1992-01-01
     year: 1992
     journal: Inventiones Mathematicae
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "135"
     end: "150"
     type: article
@@ -1079,6 +1156,8 @@ references:
     date-published: 2007-01-01
     year: 2007
     journal: arXiv
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: arXiv:0704.2030
     type: article
@@ -1096,6 +1175,7 @@ references:
     year: 2016
     issue: "18"
     journal: Duke Mathematical Journal
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "3379"
     end: "3433"
     type: article
@@ -1112,6 +1192,7 @@ references:
     date-published: 1920-01-01
     year: 1920
     journal: Mathematische Zeitschrift
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "11"
     end: "51"
     type: article
@@ -1124,7 +1205,8 @@ references:
     title: "Cohomology determinants and reciprocity laws: number field case"
     date-published: 1995-01-01
     year: 1995
-    notes: Unpublished preprint
+    notes: "Unpublished preprint. Registry check: Crossref and DataCite, 2026-12-20;
+      no DOI record (negative title search)."
     type: historical-work
   - authors:
       - family-names: Lorscheid
@@ -1137,6 +1219,7 @@ references:
     date-published: 2018-01-01
     year: 2018
     journal: Jahresbericht der DMV
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: 83–116
     type: article
     volume: "120"
@@ -1148,6 +1231,8 @@ references:
     date-published: 1995-01-01
     year: 1995
     journal: Columbia University Number Theory Seminar
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Société Mathématique de France
     start: "121"
@@ -1161,6 +1246,8 @@ references:
     date-published: 2008-01-01
     year: 2008
     journal: arXiv
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: arXiv:0809.1564
     type: article
@@ -1170,6 +1257,8 @@ references:
     title: Algebraic Number Theory
     date-published: 1999-01-01
     year: 1999
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Springer
     type: book
@@ -1179,6 +1268,8 @@ references:
     title: Introduction to Analytic Number Theory
     date-published: 1976-01-01
     year: 1976
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Springer-Verlag
     type: book
@@ -1198,7 +1289,7 @@ references:
     year: 2026
     issue: "07"
     journal: Journal of High Energy Physics
-    notes: arXiv:2601.11705
+    notes: "arXiv:2601.11705. Registry check: Crossref, 2026-12-20; fields match."
     start: "105"
     type: article
     volume: "2026"
@@ -1214,6 +1305,7 @@ references:
     date-published: 1968-01-01
     year: 1968
     journal: Il Nuovo Cimento A
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "190"
     end: "197"
     type: article
@@ -1231,6 +1323,7 @@ references:
     date-published: 1996-01-01
     year: 1996
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "283"
     end: "291"
     type: article
@@ -1244,7 +1337,8 @@ references:
     date-published: 2025-01-01
     year: 2025
     journal: Journal of High Energy Physics
-    notes: arXiv:2502.02661
+    notes: "arXiv:2502.02661. Registry check: Crossref and DataCite, 2026-12-20;
+      discrepancy reported (CIT-004)."
     start: "281"
     type: article
     volume: "07"
@@ -1260,7 +1354,8 @@ references:
     date-published: 2025-01-01
     year: 2025
     journal: Journal of High Energy Physics
-    notes: arXiv:2507.08788
+    notes: "arXiv:2507.08788. Registry check: Crossref and DataCite, 2026-12-20;
+      discrepancy reported (CIT-004)."
     start: "160"
     type: article
     volume: "11"
@@ -1275,6 +1370,7 @@ references:
     date-published: 1990-01-01
     year: 1990
     journal: Number Theory and Physics
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Springer
     start: "276"
@@ -1294,6 +1390,7 @@ references:
     date-published: 1986-01-01
     year: 1986
     journal: Communications in Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "207"
     end: "226"
     type: article
@@ -1309,7 +1406,8 @@ references:
     date-published: 2019-01-01
     year: 2019
     journal: arXiv
-    notes: arXiv:1903.11115
+    notes: "arXiv:1903.11115. Registry check: Crossref and DataCite, 2026-12-20; no
+      DOI record (negative title search)."
     type: article
   - authors:
       - family-names: Cooper
@@ -1318,7 +1416,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: arXiv
-    notes: arXiv:2602.12265
+    notes: "arXiv:2602.12265. Registry check: Crossref and DataCite, 2026-12-20;
+      discrepancy reported (CIT-004)."
     type: article
   - authors:
       - family-names: Bost
@@ -1335,6 +1434,7 @@ references:
     year: 1995
     issue: "3"
     journal: Selecta Mathematica (N.S.)
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "411"
     end: "457"
     type: article
@@ -1354,6 +1454,7 @@ references:
     year: 2008
     issue: "3"
     journal: Bulletin of the London Mathematical Society
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "439"
     end: "446"
     type: article
@@ -1364,13 +1465,16 @@ references:
     title: De divina proportione
     date-published: 1509-01-01
     year: 1509
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Paganino Paganini
     type: book
   - authors:
       - family-names: Vitruvius
     title: De architectura
-    notes: Book III treats the proportions of the human figure
+    notes: "Book III treats the proportions of the human figure. Registry check:
+      Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
     publisher:
       name: Written c. 30–15 BC
     type: book
@@ -1384,7 +1488,8 @@ references:
     year: 2022
     issue: "3"
     journal: Annals of Mathematics
-    notes: arXiv:1905.08229
+    notes: "arXiv:1905.08229. Registry check: Crossref and DataCite, 2026-12-20;
+      discrepancy reported (CIT-004)."
     start: "1135"
     end: "1275"
     type: article
@@ -1396,6 +1501,8 @@ references:
     date-published: 2012-01-01
     year: 2012
     journal: Publications Mathématiques de l'IHÉS
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "245"
     end: "313"
     type: article
@@ -1416,6 +1523,7 @@ references:
     year: 2007
     issue: "3"
     journal: Duke Mathematical Journal
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "507"
     end: "549"
     type: article
@@ -1429,6 +1537,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: arXiv
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: arXiv:2606.06604
     type: article
@@ -1441,6 +1551,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: arXiv
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: arXiv:2608.13637
     type: article
@@ -1455,7 +1567,8 @@ references:
     date-published: 2002-01-01
     year: 2002
     edition: 2nd
-    notes: Thm. 10.3
+    notes: "Thm. 10.3. Registry check: Crossref, 2026-12-20; discrepancy reported
+      (CIT-004)."
     publisher:
       name: SIAM
     type: book
@@ -1470,6 +1583,8 @@ references:
     date-published: 2021-01-01
     year: 2021
     journal: Automated Deduction – CADE 28
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Springer
     start: "625"
@@ -1487,6 +1602,7 @@ references:
     year: 2020
     journal: Proceedings of the 9th ACM SIGPLAN International Conference on
       Certified Programs and Proofs (CPP 2020)
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "367"
     end: "381"
     type: conference-paper
@@ -1497,6 +1613,8 @@ references:
     date-published: 1979-01-01
     year: 1979
     journal: Astérisque
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "11"
     end: "13"
     type: article
@@ -1516,6 +1634,7 @@ references:
     year: 2001
     issue: "1"
     journal: Inventiones Mathematicae
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "193"
     end: "207"
     type: article
@@ -1528,6 +1647,8 @@ references:
     year: 2001
     issue: "4"
     journal: Russian Mathematical Surveys
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "774"
     end: "776"
     type: article
@@ -1540,6 +1661,8 @@ references:
     date-published: 1997-01-01
     year: 1997
     edition: 2nd
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Springer
     type: book
@@ -1551,6 +1674,8 @@ references:
     date-published: 1878-01-01
     year: 1878
     journal: American Journal of Mathematics
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "184"
     end: 240, 289–321
     type: article
@@ -1567,6 +1692,7 @@ references:
     year: 1930
     issue: "3"
     journal: Annals of Mathematics (2)
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "419"
     end: "448"
     type: article
@@ -1581,7 +1707,8 @@ references:
     url: https://www.mersenne.org/primes/
     date-published: 2026-01-01
     year: 2026
-    notes: Consulted October 2026
+    notes: "Consulted October 2026. Registry check: Crossref and DataCite,
+      2026-12-20; no DOI record (negative title search)."
     type: website
   - authors:
       - family-names: Gelfond
@@ -1591,6 +1718,8 @@ references:
     year: 1934
     issue: "4"
     journal: Bulletin de l'Académie des Sciences de l'URSS
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "623"
     end: "634"
     type: article
@@ -1606,6 +1735,7 @@ references:
     date-published: 1935-01-01
     year: 1935
     journal: Journal für die reine und angewandte Mathematik
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "65"
     end: "69"
     type: article
@@ -1618,6 +1748,8 @@ references:
     year: 1960
     issue: "6"
     journal: American Mathematical Monthly
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "525"
     end: "532"
     type: article
@@ -1631,7 +1763,8 @@ references:
     url: https://dlmf.nist.gov/5.4
     date-published: 2026-01-01
     year: 2026
-    notes: §5.4(iii), eq. 5.4.19 (Gauss's digamma theorem)
+    notes: "§5.4(iii), eq. 5.4.19 (Gauss's digamma theorem). Registry check:
+      Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
     type: website
   - authors:
       - family-names: Lawvere
@@ -1645,6 +1778,7 @@ references:
     date-published: 1969-01-01
     year: 1969
     journal: Category Theory, Homology Theory and their Applications II
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Springer
     start: "134"
@@ -1664,6 +1798,7 @@ references:
     year: 2003
     issue: "3"
     journal: Bulletin of Symbolic Logic
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "362"
     end: "386"
     type: article
@@ -1675,6 +1810,8 @@ references:
     date-published: 1951-01-01
     year: 1951
     edition: 2nd
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: University of California Press
     type: book
@@ -1690,6 +1827,7 @@ references:
     date-published: 1994-01-01
     year: 1994
     journal: First European Congress of Mathematics, Vol. I (Paris, 1992)
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     publisher:
       name: Birkhäuser
     start: "491"
@@ -1708,6 +1846,7 @@ references:
     date-published: 1998-01-01
     year: 1998
     journal: Documenta Mathematica
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "163"
     end: "186"
     type: article
@@ -1719,6 +1858,8 @@ references:
     date-published: 1878-01-01
     year: 1878
     journal: Journal für die reine und angewandte Mathematik
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "1"
     end: "63"
     type: article
@@ -1731,6 +1872,8 @@ references:
     year: 1898
     journal: Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen,
       Mathematisch-Physikalische Klasse
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "309"
     end: "316"
     type: article
@@ -1748,6 +1891,7 @@ references:
     year: 1958
     issue: "3"
     journal: Bulletin of the American Mathematical Society
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "87"
     end: "89"
     type: article
@@ -1764,6 +1908,7 @@ references:
     year: 1958
     issue: "3"
     journal: Proceedings of the National Academy of Sciences of the USA
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "280"
     end: "283"
     type: article
@@ -1780,6 +1925,7 @@ references:
     year: 2002
     issue: "2"
     journal: Bulletin of the American Mathematical Society
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "145"
     end: "205"
     type: article
@@ -1797,6 +1943,7 @@ references:
     year: 1962
     issue: "6"
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1199"
     end: "1215"
     type: article
@@ -1812,6 +1959,7 @@ references:
     date-published: 1998-01-01
     year: 1998
     journal: Advances in Theoretical and Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "231"
     end: "252"
     type: article
@@ -1832,6 +1980,7 @@ references:
     year: 2015
     issue: "4"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "163"
     type: article
     volume: "2015"
@@ -1854,6 +2003,7 @@ references:
     year: 2015
     issue: "6"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "149"
     type: article
     volume: "2015"
@@ -1864,7 +2014,8 @@ references:
     date-published: 1744-01-01
     year: 1744
     journal: Commentarii Academiae Scientiarum Petropolitanae
-    notes: Presented 1737 (E72)
+    notes: "Presented 1737 (E72). Registry check: Crossref and DataCite, 2026-12-20;
+      no DOI record (negative title search)."
     start: "160"
     end: "188"
     type: article
@@ -1877,6 +2028,8 @@ references:
     year: 1941
     issue: "1"
     journal: Matematicheskii Sbornik (N.S.)
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "3"
     end: "24"
     type: article
@@ -1889,6 +2042,8 @@ references:
     title: "Linear Operators, Part I: General Theory"
     date-published: 1958-01-01
     year: 1958
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Interscience
     type: book
@@ -1903,6 +2058,7 @@ references:
     date-published: 1882-01-01
     year: 1882
     journal: Mathematische Annalen
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "213"
     end: "225"
     type: article
@@ -1920,6 +2076,7 @@ references:
     year: 1951
     issue: "4"
     journal: Mathematical Proceedings of the Cambridge Philosophical Society
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "790"
     end: "798"
     type: article
@@ -1941,6 +2098,7 @@ references:
     year: 1984
     issue: "1"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1"
     end: "4"
     type: article
@@ -1956,6 +2114,7 @@ references:
     date-published: 1949-01-01
     year: 1949
     journal: Bulletin of the American Mathematical Society
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "497"
     end: "508"
     type: article
@@ -1974,6 +2133,7 @@ references:
     year: 1979
     issue: "3"
     journal: Annals of Mathematics (2)
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "569"
     end: "581"
     type: article
@@ -1989,6 +2149,7 @@ references:
     date-published: 1846-01-01
     year: 1846
     journal: Journal für die reine und angewandte Mathematik
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "341"
     end: "359"
     type: article
@@ -2004,6 +2165,7 @@ references:
     date-published: 1978-01-01
     year: 1978
     journal: Journal für die reine und angewandte Mathematik
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "126"
     end: "143"
     type: article
@@ -2021,6 +2183,7 @@ references:
     date-published: 1979-01-01
     year: 1979
     journal: Journal für die reine und angewandte Mathematik
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "111"
     end: "130"
     type: article
@@ -2039,6 +2202,7 @@ references:
     year: 2024
     issue: "3"
     journal: Annals of Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "967"
     end: "1057"
     type: article
@@ -2050,6 +2214,8 @@ references:
     collection-title: Lectures in Mathematics, Kyoto University
     date-published: 1969-01-01
     year: 1969
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Kinokuniya
     type: book
@@ -2058,9 +2224,10 @@ references:
     title: The quasi-Riemann hypothesis
     date-published: 2026-01-01
     year: 2026
-    notes: Manuscript, 30 September 2026, in the repository
+    notes: "Manuscript, 30 September 2026, in the repository
       https://github.com/openai/math; main theorem formalised in Lean by its
-      authors
+      authors. Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     type: historical-work
   - authors:
       - family-names: Patterson
@@ -2075,6 +2242,7 @@ references:
     year: 1987
     issue: "2"
     journal: Proceedings of the London Mathematical Society (3)
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "193"
     end: "215"
     type: article
@@ -2087,6 +2255,8 @@ references:
     date-published: 2013-01-01
     year: 2013
     edition: "2"
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Wiley
     type: book
@@ -2102,6 +2272,7 @@ references:
     year: 1972
     issue: "1"
     journal: Rocky Mountain Journal of Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "151"
     end: "157"
     type: article
@@ -2118,6 +2289,7 @@ references:
     year: 1992
     issue: "199"
     journal: Mathematics of Computation
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "259"
     end: "282"
     type: article
@@ -2136,6 +2308,7 @@ references:
     year: 1994
     issue: "3"
     journal: Experimental Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "173"
     end: "197"
     type: article
@@ -2148,6 +2321,8 @@ references:
     year: 1985
     issue: "3"
     journal: Inventiones Mathematicae
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "515"
     end: "538"
     type: article
@@ -2164,6 +2339,7 @@ references:
     date-published: 2006-01-01
     year: 2006
     journal: Algebraic Geometry and Number Theory
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Birkhäuser
     start: "459"
@@ -2177,6 +2353,8 @@ references:
     date-published: 1967-01-01
     year: 1967
     journal: Journal für die reine und angewandte Mathematik
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "209"
     end: "220"
     type: article
@@ -2190,6 +2368,8 @@ references:
     collection-title: Cambridge Studies in Advanced Mathematics
     date-published: 2007-01-01
     year: 2007
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Cambridge University Press
     type: book
@@ -2211,7 +2391,7 @@ references:
     year: 2008
     issue: "9"
     journal: IEEE Transactions on Information Theory
-    notes: arXiv:0808.1495
+    notes: "arXiv:0808.1495. Registry check: Crossref, 2026-12-20; fields match."
     start: "4239"
     end: "4253"
     type: article
@@ -2228,7 +2408,7 @@ references:
     year: 2008
     issue: "1"
     journal: Journal of the London Mathematical Society (2)
-    notes: arXiv:math/0610644
+    notes: "arXiv:math/0610644. Registry check: Crossref, 2026-12-20; fields match."
     start: "221"
     end: "239"
     type: article
@@ -2248,6 +2428,7 @@ references:
     year: 2000
     issue: "1"
     journal: Duke Mathematical Journal
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "47"
     end: "77"
     type: article
@@ -2264,6 +2445,7 @@ references:
     year: 1932
     issue: "3"
     journal: Annals of Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "643"
     end: "648"
     type: article
@@ -2279,7 +2461,8 @@ references:
     year: 1943
     journal: Matematicheskii Sbornik (N.S.)
     notes: "Reprinted in <i>C<sup>*</sup>-Algebras: 1943–1993</i>, Contemp. Math.
-      167, AMS, 1994, doi:10.1090/conm/167/16"
+      167, AMS, 1994, doi:10.1090/conm/167/16. Registry check: Crossref and
+      DataCite, 2026-12-20; no DOI record (negative title search)."
     start: "197"
     end: "217"
     type: article
@@ -2296,6 +2479,7 @@ references:
     year: 1991
     issue: "2"
     journal: Nonlinearity
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "309"
     end: "341"
     type: article
@@ -2318,6 +2502,7 @@ references:
     year: 1992
     issue: "10"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1477"
     end: "1480"
     type: article
@@ -2336,6 +2521,7 @@ references:
     year: 2001
     issue: "3"
     journal: Adv. Theor. Math. Phys.
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "617"
     end: "650"
     type: article
@@ -2360,6 +2546,7 @@ references:
     year: 2017
     issue: "3"
     journal: Comm. Math. Phys.
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "1019"
     end: "1059"
     type: article
@@ -2379,6 +2566,8 @@ references:
     year: 2018
     issue: "1"
     journal: Adv. Theor. Math. Phys.
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "93"
     end: "176"
     type: article
@@ -2390,6 +2579,8 @@ references:
     date-published: 2018-01-01
     year: 2018
     journal: arXiv
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported
+      (CIT-004)."
     publisher:
       name: arXiv:1801.09623
     type: article
@@ -2411,6 +2602,7 @@ references:
     year: 2021
     issue: "3"
     journal: Adv. Theor. Math. Phys.
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "591"
     end: "721"
     type: article
@@ -2433,7 +2625,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint
+    notes: "Preprint. Registry check: DataCite, 2026-12-20; discrepancy reported
+      (CIT-004)."
     publisher:
       name: Preprint
     type: article
@@ -2465,6 +2658,7 @@ references:
     year: 2017
     issue: "5"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "118"
     type: article
     volume: "2017"
@@ -2481,6 +2675,7 @@ references:
     collection-title: Annals of Mathematics Studies
     date-published: 2020-01-01
     year: 2020
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     publisher:
       name: Princeton University Press
     type: book
@@ -2493,7 +2688,8 @@ references:
       perspectiva de tendencia realista crítica
     date-published: 2026-01-01
     year: 2026
-    notes: In preparation
+    notes: "In preparation. Registry check: Crossref and DataCite, 2026-12-20; no
+      DOI record (negative title search)."
     type: historical-work
   - authors:
       - family-names: González García
@@ -2502,7 +2698,8 @@ references:
       programa de investigación sobre el problema de la unificación
     date-published: 2026-01-01
     year: 2026
-    notes: In preparation
+    notes: "In preparation. Registry check: Crossref and DataCite, 2026-12-20; no
+      DOI record (negative title search)."
     type: historical-work
   - authors:
       - family-names: Baker
@@ -2516,6 +2713,7 @@ references:
     year: 1966
     issue: "2"
     journal: Mathematika
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "204"
     end: "216"
     type: article
@@ -2531,6 +2729,7 @@ references:
     date-published: 1966-01-01
     year: 1966
     journal: Publications Mathématiques de l'IHÉS
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "95"
     end: "103"
     type: article
@@ -2553,6 +2752,7 @@ references:
       - family-names: Schmid
         given-names: Wilfried
     journal: Mathematics Unlimited—2001 and Beyond
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     publisher:
       name: Springer
     start: "771"
@@ -2569,6 +2769,7 @@ references:
     date-published: 1958-01-01
     year: 1958
     journal: Nuclear Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "677"
     end: "683"
     type: article
@@ -2585,6 +2786,7 @@ references:
     year: 1957
     issue: "1"
     journal: Physical Review
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "328"
     end: "329"
     type: article
@@ -2596,6 +2798,8 @@ references:
       constructions géométriques
     date-published: 1806-01-01
     year: 1806
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported
+      (CIT-004)."
     publisher:
       name: Paris
     type: book
@@ -2607,6 +2811,8 @@ references:
     year: 1977
     issue: "4"
     journal: Annali della Scuola Normale Superiore di Pisa, Classe di Scienze (4)
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "613"
     end: "636"
     type: article
@@ -2622,6 +2828,7 @@ references:
     date-published: 1975-01-01
     year: 1975
     journal: Mathematische Annalen
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "153"
     end: "184"
     type: article
@@ -2640,6 +2847,7 @@ references:
     year: 2005
     issue: "1"
     journal: Annales Scientifiques de l'École Normale Supérieure (4)
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1"
     end: "56"
     type: article
@@ -2656,6 +2864,7 @@ references:
     year: 2012
     issue: "2"
     journal: Annals of Mathematics
+    notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "949"
     end: "976"
     type: article
@@ -2666,6 +2875,8 @@ references:
     title: Novae quadraturae arithmeticae, seu de additione fractionum
     date-published: 1650-01-01
     year: 1650
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Giacomo Monti
     type: book
@@ -2676,7 +2887,8 @@ references:
     date-published: 1740-01-01
     year: 1740
     journal: Commentarii Academiae Scientiarum Petropolitanae
-    notes: Read 1735 (E41); Opera Omnia I.14, 73–86
+    notes: "Read 1735 (E41); Opera Omnia I.14, 73–86. Registry check: Crossref and
+      DataCite, 2026-12-20; no DOI record (negative title search)."
     start: "123"
     end: "134"
     type: article
@@ -2688,7 +2900,8 @@ references:
     date-published: 1773-01-01
     year: 1773
     journal: Novi Commentarii Academiae Scientiarum Petropolitanae
-    notes: Written 1772 (E432); Opera Omnia I.15, 131–167
+    notes: "Written 1772 (E432); Opera Omnia I.15, 131–167. Registry check: Crossref
+      and DataCite, 2026-12-20; no DOI record (negative title search)."
     start: "173"
     end: "204"
     type: article
@@ -2705,6 +2918,7 @@ references:
     year: 2013
     issue: "4"
     journal: Bulletin of the American Mathematical Society
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "527"
     end: "628"
     type: article
@@ -2715,7 +2929,8 @@ references:
     title: "String Theory, Vol. 1: An Introduction to the Bosonic String"
     date-published: 1998-01-01
     year: 1998
-    notes: §1.3
+    notes: "§1.3. Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Cambridge University Press
     type: book
@@ -2731,6 +2946,7 @@ references:
     year: 1977
     issue: "2"
     journal: Communications in Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "133"
     end: "148"
     type: article
@@ -2749,6 +2965,8 @@ references:
     title: Zeta Regularization Techniques with Applications
     date-published: 1994-01-01
     year: 1994
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: World Scientific
     type: book
@@ -2767,6 +2985,7 @@ references:
     year: 1997
     issue: 3–4
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "403"
     end: "412"
     type: article
