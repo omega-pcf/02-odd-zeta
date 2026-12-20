@@ -33,7 +33,7 @@
         ]
       ]
     },
-    "note": "Preprint, version 2.1.2",
+    "note": "Preprint, version 2.1.2. Registry check: DataCite, 2026-12-20; fields match.",
     "publisher": "Preprint, Zenodo",
     "title": "The Hilbert–Pólya Operator and the Primitive Structure of the Complex Plane: Between 𝔽₁, String Theory, and Ancient Geometry",
     "container-title": "Zenodo"
@@ -68,7 +68,7 @@
         ]
       ]
     },
-    "note": "Preprint, version 2.4.0",
+    "note": "Registry check: DataCite, 2026-12-20; discrepancy reported (CIT-004). Preprint, version 2.4.0",
     "publisher": "Preprint, Zenodo",
     "title": "Odd Zeta Values from Pentagonal 𝔽₁-Descent",
     "container-title": "Zenodo"
@@ -103,7 +103,7 @@
         ]
       ]
     },
-    "note": "Preprint",
+    "note": "Preprint. Registry check: DataCite, 2026-12-20; fields match.",
     "publisher": "Preprint, Zenodo",
     "title": "The Crystalline Worldsheet: A String Theoretical Framework based on 𝔽₁ for the de Sitter observer problem",
     "container-title": "Zenodo"
@@ -138,7 +138,7 @@
         ]
       ]
     },
-    "note": "Preprint",
+    "note": "Preprint. Registry check: DataCite, 2026-12-20; discrepancy reported (CIT-004).",
     "publisher": "Preprint, Zenodo",
     "title": "Simultaneous Identities of the Golden Ratio and Euler's Identity, Formally Verified in Lean 4 over the Known Mersenne Prime Exponents",
     "container-title": "Zenodo"
@@ -160,7 +160,7 @@
         ]
       ]
     },
-    "note": "Trabajo de grado, Facultad de Ciencias, Programa de Matemáticas con Énfasis en Estadística, Ibagué; directed by Arnold Oostra van Noppen; defended (acta, grade 4.3); repository category 'Tesis y Trabajos de Grado' (English: undergraduate thesis). The later Zenodo deposit 'Golden Prime Symmetry Theory' (2025-09-11, doi:10.5281/zenodo.17100303, typed 'journal article' by Zenodo) is a separate version.",
+    "note": "Trabajo de grado, Facultad de Ciencias, Programa de Matemáticas con Énfasis en Estadística, Ibagué; directed by Arnold Oostra van Noppen; defended (acta, grade 4.3); repository category 'Tesis y Trabajos de Grado' (English: undergraduate thesis). The later Zenodo deposit 'Golden Prime Symmetry Theory' (2025-09-11, doi:10.5281/zenodo.17100303, typed 'journal article' by Zenodo) is a separate version. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "publisher": "Universidad del Tolima",
     "title": "Simetría Áurea Prima",
     "type": "thesis",
@@ -188,7 +188,8 @@
     },
     "page": "111-119",
     "title": "A complete classification of the Mersenne's primes and its implications for computing",
-    "volume": "16"
+    "volume": "16",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "JP Journal of Algebra, Number Theory and Applications",
@@ -212,7 +213,8 @@
     },
     "page": "127-161",
     "title": "Prime numbers: an alternative study using ova-angular rotations",
-    "volume": "52"
+    "volume": "52",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Revista Politécnica",
@@ -240,7 +242,8 @@
     },
     "page": "102-110",
     "title": "Identificación de candidatos a primos de Mersenne mediante clasificación ova-angular utilizando aprendizaje automático con regresión SVM y kernel gaussiano",
-    "volume": "19"
+    "volume": "19",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin",
@@ -261,7 +264,8 @@
       ]
     },
     "page": "671-680",
-    "title": "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"
+    "title": "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -280,7 +284,7 @@
         ]
       ]
     },
-    "note": "Correspondence",
+    "note": "Correspondence. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "Letter to Andrew Odlyzko, 3 January 1982"
   },
   {
@@ -305,7 +309,8 @@
     },
     "page": "273-308",
     "title": "On the distribution of spacings between zeros of the zeta function",
-    "volume": "48"
+    "volume": "48",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -330,7 +335,8 @@
     "publisher": "Amer. Math. Soc.",
     "title": "The 10²²-nd zero of the Riemann zeta function",
     "volume": "290",
-    "DOI": "10.1090/conm/290/04578"
+    "DOI": "10.1090/conm/290/04578",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -355,7 +361,8 @@
     "publisher": "Amer. Math. Soc.",
     "title": "The pair correlation of zeros of the zeta function",
     "volume": "24",
-    "DOI": "10.1090/pspum/024/9944"
+    "DOI": "10.1090/pspum/024/9944",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal of Mathematical Physics",
@@ -378,7 +385,8 @@
     },
     "page": "140-156",
     "title": "Statistical theory of the energy levels of complex systems. I",
-    "volume": "3"
+    "volume": "3",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Communications in Mathematical Physics",
@@ -405,7 +413,8 @@
     },
     "page": "57-89",
     "title": "Random matrix theory and ζ(1/2+it)",
-    "volume": "214"
+    "volume": "214",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -431,7 +440,8 @@
     },
     "publisher": "Amer. Math. Soc.",
     "title": "Random Matrices, Frobenius Eigenvalues, and Monodromy",
-    "volume": "45"
+    "volume": "45",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -451,7 +461,7 @@
         ]
       ]
     },
-    "note": "Revised by D. R. Heath-Brown",
+    "note": "Revised by D. R. Heath-Brown. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "publisher": "Oxford University Press",
     "title": "The Theory of the Riemann Zeta-Function"
   },
@@ -475,7 +485,8 @@
     },
     "page": "1012-1014",
     "title": "Sur les zéros de la fonction ζ(s) de Riemann",
-    "volume": "158"
+    "volume": "158",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "publisher-place": "Moscow",
@@ -496,7 +507,7 @@
         ]
       ]
     },
-    "note": "English translation: Interscience, London, 1954",
+    "note": "English translation: Interscience, London, 1954. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "publisher": "Izdat. Akad. Nauk SSSR",
     "title": "The Method of Trigonometrical Sums in the Theory of Numbers",
     "volume": "23"
@@ -527,7 +538,8 @@
     },
     "page": "236-266",
     "title": "The Riemann zeros and eigenvalue asymptotics",
-    "volume": "41"
+    "volume": "41",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Physical Review Letters",
@@ -558,7 +570,8 @@
     },
     "page": "130201",
     "title": "Hamiltonian for the zeros of the Riemann zeta function",
-    "volume": "118"
+    "volume": "118",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal of Physics A: Mathematical and Theoretical",
@@ -582,7 +595,8 @@
     },
     "page": "235204",
     "title": "Hamiltonian for the Hilbert–Pólya conjecture",
-    "volume": "57"
+    "volume": "57",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "publisher-place": "Providence, Rhode Island",
@@ -605,7 +619,8 @@
     },
     "page": "35-54",
     "publisher": "American Mathematical Society",
-    "title": "Noncommutative geometry and the Riemann zeta function"
+    "title": "Noncommutative geometry and the Riemann zeta function",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Selecta Mathematica",
@@ -628,7 +643,8 @@
     },
     "page": "29-106",
     "title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
-    "volume": "5"
+    "volume": "5",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal of Number Theory",
@@ -660,7 +676,8 @@
     },
     "page": "1532-1561",
     "title": "Fun with 𝔽₁",
-    "volume": "129"
+    "volume": "129",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "C. R. Acad. Sci. Paris",
@@ -688,7 +705,8 @@
     },
     "page": "971-975",
     "title": "The arithmetic site",
-    "volume": "352"
+    "volume": "352",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Advances in Mathematics",
@@ -715,7 +733,8 @@
     },
     "page": "274-329",
     "title": "Geometry of the arithmetic site",
-    "volume": "291"
+    "volume": "291",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -738,7 +757,8 @@
     },
     "page": "225-257",
     "publisher": "Springer",
-    "title": "An essay on the Riemann hypothesis"
+    "title": "An essay on the Riemann hypothesis",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal of High Energy Physics",
@@ -770,7 +790,8 @@
     },
     "page": "003",
     "title": "Noncommutative geometry and Matrix theory",
-    "volume": "1998"
+    "volume": "1998",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -789,7 +810,7 @@
         ]
       ]
     },
-    "note": "arXiv:0906.3146",
+    "note": "arXiv:0906.3146. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "Λ-rings and the field with one element",
     "container-title": "arXiv"
   },
@@ -815,7 +836,8 @@
     },
     "page": "231-285",
     "title": "The basic geometry of Witt vectors, I: The affine case",
-    "volume": "5"
+    "volume": "5",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "P-Adic Numbers, Ultrametric Analysis and Applications",
@@ -839,7 +861,8 @@
     },
     "page": "313-325",
     "title": "Numbers as functions",
-    "volume": "5"
+    "volume": "5",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -862,7 +885,8 @@
     "page": "685-727",
     "publisher": "Springer",
     "title": "Real multiplication and noncommutative geometry",
-    "DOI": "10.1007/978-3-642-18908-1_23"
+    "DOI": "10.1007/978-3-642-18908-1_23",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -885,7 +909,8 @@
     "publisher": "Amer. Math. Soc.",
     "title": "Arithmetic Differential Equations",
     "volume": "118",
-    "DOI": "10.1090/surv/118"
+    "DOI": "10.1090/surv/118",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -910,7 +935,7 @@
         ]
       ]
     },
-    "note": "arXiv:1806.10801",
+    "note": "arXiv:1806.10801. Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004).",
     "page": "27-56",
     "publisher": "American Mathematical Society",
     "title": "Homotopy types and geometries below Spec ℤ",
@@ -939,7 +964,8 @@
     "page": "217-244",
     "title": "Les variétés sur le corps à un élément",
     "volume": "4",
-    "DOI": "10.17323/1609-4514-2004-4-1-217-244"
+    "DOI": "10.17323/1609-4514-2004-4-1-217-244",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Colloque d'algèbre supérieure, Bruxelles",
@@ -960,7 +986,8 @@
       ]
     },
     "page": "261-289",
-    "title": "Sur les analogues algébriques des groupes semi-simples complexes"
+    "title": "Sur les analogues algébriques des groupes semi-simples complexes",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Compositio Mathematica",
@@ -984,7 +1011,8 @@
     },
     "page": "618-688",
     "title": "Non-additive geometry",
-    "volume": "143"
+    "volume": "143",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal of K-Theory",
@@ -1012,7 +1040,8 @@
     },
     "page": "437-500",
     "title": "Au-dessous de Spec ℤ",
-    "volume": "3"
+    "volume": "3",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal of Number Theory",
@@ -1035,7 +1064,8 @@
     },
     "page": "408-421",
     "title": "Blueprints—towards absolute arithmetic?",
-    "volume": "144"
+    "volume": "144",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Mathematische Zeitschrift",
@@ -1063,7 +1093,8 @@
     },
     "page": "605-643",
     "title": "Torified varieties and their geometries over 𝔽₁",
-    "volume": "267"
+    "volume": "267",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -1089,7 +1120,8 @@
     },
     "page": "241-265",
     "publisher": "Johns Hopkins Univ. Press",
-    "title": "Mapping 𝔽₁-land: An overview of geometries over the field with one element"
+    "title": "Mapping 𝔽₁-land: An overview of geometries over the field with one element",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Documenta Mathematica",
@@ -1120,7 +1152,8 @@
     "page": "565-584",
     "title": "Absolute derivations and zeta functions",
     "volume": "Extra Vol. Kato",
-    "DOI": "10.4171/dms/3/15"
+    "DOI": "10.4171/dms/3/15",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -1140,7 +1173,7 @@
         ]
       ]
     },
-    "note": "See also his book <i>The Riemann Hypothesis for Function Fields: Frobenius Flow and Shift Operators</i>, London Math. Soc. Student Texts 80, Cambridge University Press, 2014; arXiv:0806.0044",
+    "note": "See also his book <i>The Riemann Hypothesis for Function Fields: Frobenius Flow and Shift Operators</i>, London Math. Soc. Student Texts 80, Cambridge University Press, 2014; arXiv:0806.0044. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "The Riemann hypothesis for function fields over a finite field",
     "container-title": "arXiv"
   },
@@ -1165,7 +1198,8 @@
     "page": "325-348",
     "title": "Abstrakte Begründung der komplexen Multiplikation und Riemannsche Vermutung in Funktionenkörpern",
     "volume": "10",
-    "DOI": "10.1007/bf02940685"
+    "DOI": "10.1007/bf02940685",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -1185,7 +1219,8 @@
       ]
     },
     "publisher": "Hermann",
-    "title": "Sur les courbes algébriques et les variétés qui s'en déduisent"
+    "title": "Sur les courbes algébriques et les variétés qui s'en déduisent",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "C. R. Acad. Sci. Paris",
@@ -1207,7 +1242,8 @@
     },
     "page": "592-594",
     "title": "Sur les fonctions algébriques à corps de constantes fini",
-    "volume": "210"
+    "volume": "210",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "publisher-place": "New York",
@@ -1228,7 +1264,7 @@
         ]
       ]
     },
-    "note": "Letter of 1940",
+    "note": "Letter of 1940. Registry check: Crossref, 2026-12-20; fields match.",
     "page": "244-255",
     "publisher": "Springer",
     "title": "Une lettre et un extrait de lettre à Simone Weil",
@@ -1256,7 +1292,8 @@
     "page": "273-307",
     "title": "La conjecture de Weil. I",
     "volume": "43",
-    "DOI": "10.1007/bf02684373"
+    "DOI": "10.1007/bf02684373",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -1277,7 +1314,8 @@
     },
     "publisher": "arXiv:1509.00797",
     "title": "The Riemann hypothesis over finite fields: from Weil to the present day",
-    "container-title": "arXiv"
+    "container-title": "arXiv",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -1304,7 +1342,8 @@
     },
     "publisher": "International Press",
     "title": "Early history of the Riemann hypothesis in positive characteristic",
-    "volume": "35"
+    "volume": "35",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -1333,7 +1372,8 @@
       ]
     },
     "title": "Formalising perfectoid spaces",
-    "container-title": "Proc. CPP 2020"
+    "container-title": "Proc. CPP 2020",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Experimental Mathematics",
@@ -1357,7 +1397,8 @@
     },
     "page": "349-354",
     "title": "Liquid tensor experiment",
-    "volume": "31"
+    "volume": "31",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Mathematical Methods in the Applied Sciences",
@@ -1385,7 +1426,8 @@
     },
     "page": "5535-5550",
     "title": "On metallic ratio in ℤₛ",
-    "volume": "42"
+    "volume": "42",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Comm. Sém. Math. Univ. Lund",
@@ -1406,7 +1448,8 @@
       ]
     },
     "page": "252-265",
-    "title": "Sur les “formules explicites” de la théorie des nombres premiers"
+    "title": "Sur les “formules explicites” de la théorie des nombres premiers",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -1432,7 +1475,8 @@
     },
     "publisher": "Amer. Math. Soc.",
     "title": "Analytic Number Theory",
-    "volume": "53"
+    "volume": "53",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Selecta Mathematica",
@@ -1459,7 +1503,8 @@
     },
     "page": "77",
     "title": "Weil positivity and trace formula: the archimedean place",
-    "volume": "27"
+    "volume": "27",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "publisher-place": "Tokyo",
@@ -1485,7 +1530,8 @@
     "publisher": "Kinokuniya",
     "title": "On Hermitian forms attached to zeta functions",
     "volume": "21",
-    "DOI": "10.2969/aspm/02110281"
+    "DOI": "10.2969/aspm/02110281",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Atti Accad. Naz. Lincei Cl. Sci. Fis. Mat. Natur. Rend. Lincei (9) Mat. Appl.",
@@ -1507,7 +1553,8 @@
     },
     "page": "183-233",
     "title": "Remarks on Weil's quadratic functional in the theory of prime numbers, I",
-    "volume": "11"
+    "volume": "11",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -1528,7 +1575,8 @@
     },
     "publisher": "arXiv:2608.24827v2 [math.NT]",
     "title": "Weil positivity in compact windows: a finite reduction, certified two-sided bounds, and a Landau–Widom decay law",
-    "container-title": "arXiv"
+    "container-title": "arXiv",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Compositio Mathematica",
@@ -1556,7 +1604,8 @@
     },
     "page": "1383-1415",
     "title": "Schemes over 𝔽₁ and zeta functions",
-    "volume": "146"
+    "volume": "146",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal of Algebraic Geometry",
@@ -1584,7 +1633,8 @@
     },
     "page": "525-557",
     "title": "On the notion of geometry over 𝔽₁",
-    "volume": "20"
+    "volume": "20",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -1608,7 +1658,8 @@
     "page": "87-100",
     "publisher": "Birkhäuser",
     "title": "Schemes over 𝔽₁",
-    "volume": "239"
+    "volume": "239",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Inventiones Mathematicae",
@@ -1631,7 +1682,8 @@
     "page": "245-261",
     "title": "On the Γ-factors attached to motives",
     "volume": "104",
-    "DOI": "10.1007/bf01245075"
+    "DOI": "10.1007/bf01245075",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Inventiones Mathematicae",
@@ -1654,7 +1706,8 @@
     "page": "135-150",
     "title": "Local L-factors of motives and regularized determinants",
     "volume": "107",
-    "DOI": "10.1007/bf01231885"
+    "DOI": "10.1007/bf01231885",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -1675,7 +1728,8 @@
     },
     "publisher": "arXiv:0704.2030",
     "title": "New approach to Arakelov geometry",
-    "container-title": "arXiv"
+    "container-title": "arXiv",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Duke Mathematical Journal",
@@ -1703,7 +1757,8 @@
     "page": "3379-3433",
     "title": "Equations of tropical varieties",
     "volume": "165",
-    "DOI": "10.1215/00127094-3645544"
+    "DOI": "10.1215/00127094-3645544",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Mathematische Zeitschrift",
@@ -1726,7 +1781,8 @@
     },
     "page": "11-51",
     "title": "Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen (Zweite Mitteilung)",
-    "volume": "6"
+    "volume": "6",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -1749,7 +1805,7 @@
         ]
       ]
     },
-    "note": "Unpublished preprint",
+    "note": "Unpublished preprint. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "Cohomology determinants and reciprocity laws: number field case"
   },
   {
@@ -1773,7 +1829,8 @@
     "DOI": "10.1365/s13291-018-0177-x",
     "container-title": "Jahresbericht der DMV",
     "volume": "120",
-    "page": "83–116"
+    "page": "83–116",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -1797,7 +1854,8 @@
     "page": "121-163",
     "publisher": "Société Mathématique de France",
     "title": "Lectures on zeta functions and motives (according to Deninger and Kurokawa)",
-    "volume": "228"
+    "volume": "228",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -1818,7 +1876,8 @@
     },
     "publisher": "arXiv:0809.1564",
     "title": "Cyclotomy and analytic geometry over 𝔽₁",
-    "container-title": "arXiv"
+    "container-title": "arXiv",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -1838,7 +1897,8 @@
       ]
     },
     "publisher": "Springer",
-    "title": "Algebraic Number Theory"
+    "title": "Algebraic Number Theory",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -1858,7 +1918,8 @@
       ]
     },
     "publisher": "Springer-Verlag",
-    "title": "Introduction to Analytic Number Theory"
+    "title": "Introduction to Analytic Number Theory",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Journal of High Energy Physics",
@@ -1888,7 +1949,7 @@
         ]
       ]
     },
-    "note": "arXiv:2601.11705",
+    "note": "arXiv:2601.11705. Registry check: Crossref, 2026-12-20; fields match.",
     "page": "105",
     "title": "String theory from maximal supersymmetry",
     "volume": "2026"
@@ -1914,7 +1975,8 @@
     },
     "page": "190-197",
     "title": "Construction of a crossing-symmetric, Regge-behaved amplitude for linearly rising trajectories",
-    "volume": "57"
+    "volume": "57",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Physics Letters B",
@@ -1941,7 +2003,8 @@
     },
     "page": "283-291",
     "title": "The analytical value of the electron (g-2) at order α³ in QED",
-    "volume": "379"
+    "volume": "379",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal of High Energy Physics",
@@ -1965,7 +2028,7 @@
         ]
       ]
     },
-    "note": "arXiv:2502.02661",
+    "note": "arXiv:2502.02661. Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported (CIT-004).",
     "page": "281",
     "title": "The conformal primon gas at the end of time",
     "volume": "07"
@@ -1996,7 +2059,7 @@
         ]
       ]
     },
-    "note": "arXiv:2507.08788",
+    "note": "arXiv:2507.08788. Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported (CIT-004).",
     "page": "160",
     "title": "Wheeler–DeWitt wavefunctions for 5d BKL dynamics, automorphic L-functions and complex primon gases",
     "volume": "11"
@@ -2023,7 +2086,8 @@
     "page": "276-293",
     "publisher": "Springer",
     "title": "Statistical theory of numbers",
-    "DOI": "10.1007/978-3-642-75405-0_30"
+    "DOI": "10.1007/978-3-642-75405-0_30",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Communications in Mathematical Physics",
@@ -2050,7 +2114,8 @@
     },
     "page": "207-226",
     "title": "Central charges in the canonical realization of asymptotic symmetries: an example from three-dimensional gravity",
-    "volume": "104"
+    "volume": "104",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -2077,7 +2142,7 @@
         ]
       ]
     },
-    "note": "arXiv:1903.11115",
+    "note": "arXiv:1903.11115. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "JT gravity as a matrix integral",
     "container-title": "arXiv"
   },
@@ -2098,7 +2163,7 @@
         ]
       ]
     },
-    "note": "arXiv:2602.12265",
+    "note": "arXiv:2602.12265. Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported (CIT-004).",
     "title": "Holographic equidistribution",
     "container-title": "arXiv"
   },
@@ -2128,7 +2193,8 @@
     },
     "page": "411-457",
     "title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory",
-    "volume": "1"
+    "volume": "1",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Bulletin of the London Mathematical Society",
@@ -2157,7 +2223,8 @@
     },
     "page": "439-446",
     "title": "Galois theory and integral models of Λ-rings",
-    "volume": "40"
+    "volume": "40",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "publisher-place": "Venice",
@@ -2178,7 +2245,8 @@
       ]
     },
     "publisher": "Paganino Paganini",
-    "title": "De divina proportione"
+    "title": "De divina proportione",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -2189,7 +2257,7 @@
     "type": "book",
     "id": "vitruvius",
     "citation-key": "vitruvius",
-    "note": "Book III treats the proportions of the human figure",
+    "note": "Book III treats the proportions of the human figure. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "publisher": "Written c. 30–15 BC",
     "title": "De architectura"
   },
@@ -2216,7 +2284,7 @@
         ]
       ]
     },
-    "note": "arXiv:1905.08229",
+    "note": "arXiv:1905.08229. Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported (CIT-004).",
     "page": "1135-1275",
     "title": "Prisms and prismatic cohomology",
     "volume": "196"
@@ -2241,7 +2309,8 @@
     },
     "page": "245-313",
     "title": "Perfectoid spaces",
-    "volume": "116"
+    "volume": "116",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Duke Mathematical Journal",
@@ -2273,7 +2342,8 @@
     "page": "507-549",
     "title": "A hybrid Euler–Hadamard product for the Riemann zeta function",
     "volume": "136",
-    "DOI": "10.1215/s0012-7094-07-13634-2"
+    "DOI": "10.1215/s0012-7094-07-13634-2",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -2298,7 +2368,8 @@
     },
     "publisher": "arXiv:2606.06604",
     "title": "On the absolute geometry of Spec ℤ and the Fargues–Fontaine curve",
-    "container-title": "arXiv"
+    "container-title": "arXiv",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -2323,7 +2394,8 @@
     },
     "publisher": "arXiv:2608.13637",
     "title": "More than two thirds of the zeta zeros are simple and on the critical line",
-    "container-title": "arXiv"
+    "container-title": "arXiv",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "publisher-place": "Philadelphia",
@@ -2344,7 +2416,7 @@
         ]
       ]
     },
-    "note": "Thm. 10.3",
+    "note": "Thm. 10.3. Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004).",
     "publisher": "SIAM",
     "title": "Accuracy and Stability of Numerical Algorithms",
     "DOI": "10.1137/1.9780898718027"
@@ -2376,7 +2448,8 @@
     "page": "625-635",
     "publisher": "Springer",
     "title": "The Lean 4 Theorem Prover and Programming Language",
-    "volume": "12699"
+    "volume": "12699",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -2397,7 +2470,8 @@
     },
     "page": "367-381",
     "title": "The Lean Mathematical Library",
-    "DOI": "10.1145/3372885.3373824"
+    "DOI": "10.1145/3372885.3373824",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Astérisque",
@@ -2419,7 +2493,8 @@
     },
     "page": "11-13",
     "title": "Irrationalité de ζ(2) et ζ(3)",
-    "volume": "61"
+    "volume": "61",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Inventiones Mathematicae",
@@ -2447,7 +2522,8 @@
     "page": "193-207",
     "title": "Irrationalité d'une infinité de valeurs de la fonction zêta aux entiers impairs",
     "volume": "146",
-    "DOI": "10.1007/s002220100168"
+    "DOI": "10.1007/s002220100168",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Russian Mathematical Surveys",
@@ -2470,7 +2546,8 @@
     },
     "page": "774-776",
     "title": "One of the numbers ζ(5), ζ(7), ζ(9), ζ(11) is irrational",
-    "volume": "56"
+    "volume": "56",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -2493,7 +2570,8 @@
     },
     "publisher": "Springer",
     "title": "Introduction to Cyclotomic Fields",
-    "volume": "83"
+    "volume": "83",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "American Journal of Mathematics",
@@ -2515,7 +2593,8 @@
     },
     "page": "184-240, 289–321",
     "title": "Théorie des fonctions numériques simplement périodiques",
-    "volume": "1"
+    "volume": "1",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Annals of Mathematics (2)",
@@ -2539,7 +2618,8 @@
     "page": "419-448",
     "title": "An extended theory of Lucas' functions",
     "volume": "31",
-    "DOI": "10.2307/1968235"
+    "DOI": "10.2307/1968235",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -2557,7 +2637,7 @@
         ]
       ]
     },
-    "note": "Consulted October 2026",
+    "note": "Consulted October 2026. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "The Great Internet Mersenne Prime Search: list of known Mersenne prime exponents",
     "URL": "https://www.mersenne.org/primes/"
   },
@@ -2582,7 +2662,8 @@
     },
     "page": "623-634",
     "title": "Sur le septième problème de Hilbert",
-    "volume": "7"
+    "volume": "7",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Journal für die reine und angewandte Mathematik",
@@ -2605,7 +2686,8 @@
     "page": "65-69",
     "title": "Transzendenzuntersuchungen periodischer Funktionen. I",
     "volume": "172",
-    "DOI": "10.1515/crll.1935.172.65"
+    "DOI": "10.1515/crll.1935.172.65",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "American Mathematical Monthly",
@@ -2628,7 +2710,8 @@
     },
     "page": "525-532",
     "title": "Fibonacci series modulo m",
-    "volume": "67"
+    "volume": "67",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -2646,7 +2729,7 @@
         ]
       ]
     },
-    "note": "§5.4(iii), eq. 5.4.19 (Gauss's digamma theorem)",
+    "note": "§5.4(iii), eq. 5.4.19 (Gauss's digamma theorem). Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "Digital Library of Mathematical Functions",
     "URL": "https://dlmf.nist.gov/5.4"
   },
@@ -2673,7 +2756,8 @@
     "publisher": "Springer",
     "title": "Diagonal arguments and cartesian closed categories",
     "volume": "92",
-    "DOI": "10.1007/bfb0080769"
+    "DOI": "10.1007/bfb0080769",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Bulletin of Symbolic Logic",
@@ -2697,7 +2781,8 @@
     "page": "362-386",
     "title": "A universal approach to self-referential paradoxes, incompleteness and fixed points",
     "volume": "9",
-    "DOI": "10.2178/bsl/1058448677"
+    "DOI": "10.2178/bsl/1058448677",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "publisher-place": "Berkeley; Los Angeles",
@@ -2719,7 +2804,8 @@
       ]
     },
     "publisher": "University of California Press",
-    "title": "A Decision Method for Elementary Algebra and Geometry"
+    "title": "A Decision Method for Elementary Algebra and Geometry",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -2744,7 +2830,8 @@
     "publisher": "Birkhäuser",
     "title": "Evidence for a cohomological approach to analytic number theory",
     "volume": "119",
-    "DOI": "10.1007/978-3-0348-9110-3_16"
+    "DOI": "10.1007/978-3-0348-9110-3_16",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Documenta Mathematica",
@@ -2767,7 +2854,8 @@
     "page": "163-186",
     "title": "Some analogies between number theory and dynamical systems on foliated spaces",
     "volume": "Extra Vol. ICM 1998, I",
-    "DOI": "10.4171/dms/1-1/2"
+    "DOI": "10.4171/dms/1-1/2",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal für die reine und angewandte Mathematik",
@@ -2789,7 +2877,8 @@
     },
     "page": "1-63",
     "title": "Über lineare Substitutionen und bilineare Formen",
-    "volume": "84"
+    "volume": "84",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse",
@@ -2810,7 +2899,8 @@
       ]
     },
     "page": "309-316",
-    "title": "Über die Composition der quadratischen Formen von beliebig vielen Variablen"
+    "title": "Über die Composition der quadratischen Formen von beliebig vielen Variablen",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Bulletin of the American Mathematical Society",
@@ -2838,7 +2928,8 @@
     "page": "87-89",
     "title": "On the parallelizability of the spheres",
     "volume": "64",
-    "DOI": "10.1090/s0002-9904-1958-10166-4"
+    "DOI": "10.1090/s0002-9904-1958-10166-4",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Proceedings of the National Academy of Sciences of the USA",
@@ -2862,7 +2953,8 @@
     "page": "280-283",
     "title": "Non-parallelizability of the n-sphere for n>7",
     "volume": "44",
-    "DOI": "10.1073/pnas.44.3.280"
+    "DOI": "10.1073/pnas.44.3.280",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Bulletin of the American Mathematical Society",
@@ -2886,7 +2978,8 @@
     "page": "145-205",
     "title": "The octonions",
     "volume": "39",
-    "DOI": "10.1090/s0273-0979-01-00934-x"
+    "DOI": "10.1090/s0273-0979-01-00934-x",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal of Mathematical Physics",
@@ -2910,7 +3003,8 @@
     "page": "1199-1215",
     "title": "The threefold way. Algebraic structure of symmetry groups and ensembles in quantum mechanics",
     "volume": "3",
-    "DOI": "10.1063/1.1703863"
+    "DOI": "10.1063/1.1703863",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Advances in Theoretical and Mathematical Physics",
@@ -2933,7 +3027,8 @@
     "page": "231-252",
     "title": "The large N limit of superconformal field theories and supergravity",
     "volume": "2",
-    "DOI": "10.4310/atmp.1998.v2.n2.a1"
+    "DOI": "10.4310/atmp.1998.v2.n2.a1",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal of High Energy Physics",
@@ -2965,7 +3060,8 @@
     "page": "163",
     "title": "Bulk locality and quantum error correction in AdS/CFT",
     "volume": "2015",
-    "DOI": "10.1007/jhep04(2015)163"
+    "DOI": "10.1007/jhep04(2015)163",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal of High Energy Physics",
@@ -3001,7 +3097,8 @@
     "page": "149",
     "title": "Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence",
     "volume": "2015",
-    "DOI": "10.1007/jhep06(2015)149"
+    "DOI": "10.1007/jhep06(2015)149",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Commentarii Academiae Scientiarum Petropolitanae",
@@ -3021,7 +3118,7 @@
         ]
       ]
     },
-    "note": "Presented 1737 (E72)",
+    "note": "Presented 1737 (E72). Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "page": "160-188",
     "title": "Variae observationes circa series infinitas",
     "volume": "9"
@@ -3047,7 +3144,8 @@
     },
     "page": "3-24",
     "title": "Normierte Ringe",
-    "volume": "9(51)"
+    "volume": "9(51)",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "publisher-place": "New York",
@@ -3072,7 +3170,8 @@
       ]
     },
     "publisher": "Interscience",
-    "title": "Linear Operators, Part I: General Theory"
+    "title": "Linear Operators, Part I: General Theory",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Mathematische Annalen",
@@ -3095,7 +3194,8 @@
     "page": "213-225",
     "title": "Über die Zahl π",
     "volume": "20",
-    "DOI": "10.1007/bf01446522"
+    "DOI": "10.1007/bf01446522",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
@@ -3119,7 +3219,8 @@
     "page": "790-798",
     "title": "On the statistical distribution of the widths and spacings of nuclear resonance levels",
     "volume": "47",
-    "DOI": "10.1017/s0305004100027237"
+    "DOI": "10.1017/s0305004100027237",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Physical Review Letters",
@@ -3151,7 +3252,8 @@
     "page": "1-4",
     "title": "Characterization of chaotic quantum spectra and universality of level fluctuation laws",
     "volume": "52",
-    "DOI": "10.1103/physrevlett.52.1"
+    "DOI": "10.1103/physrevlett.52.1",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Bulletin of the American Mathematical Society",
@@ -3174,7 +3276,8 @@
     "page": "497-508",
     "title": "Numbers of solutions of equations in finite fields",
     "volume": "55",
-    "DOI": "10.1090/s0002-9904-1949-09219-4"
+    "DOI": "10.1090/s0002-9904-1949-09219-4",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Annals of Mathematics (2)",
@@ -3202,7 +3305,8 @@
     "page": "569-581",
     "title": "Gauss sums and the p-adic Γ-function",
     "volume": "109",
-    "DOI": "10.2307/1971226"
+    "DOI": "10.2307/1971226",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal für die reine und angewandte Mathematik",
@@ -3225,7 +3329,8 @@
     "page": "341-359",
     "title": "De residuis cubicis disquisitiones nonnullae analyticae",
     "volume": "32",
-    "DOI": "10.1515/crll.1846.32.341"
+    "DOI": "10.1515/crll.1846.32.341",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal für die reine und angewandte Mathematik",
@@ -3248,7 +3353,8 @@
     "page": "126-143",
     "title": "On the distribution of Kummer sums",
     "volume": "303/304",
-    "DOI": "10.1515/crll.1978.303-304.126"
+    "DOI": "10.1515/crll.1978.303-304.126",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Journal für die reine und angewandte Mathematik",
@@ -3275,7 +3381,8 @@
     },
     "page": "111-130",
     "title": "The distribution of Kummer sums at prime arguments",
-    "volume": "310"
+    "volume": "310",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Annals of Mathematics",
@@ -3303,7 +3410,8 @@
     },
     "page": "967-1057",
     "title": "Bias in cubic Gauss sums: Patterson's conjecture",
-    "volume": "200"
+    "volume": "200",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "publisher-place": "Tokyo",
@@ -3326,7 +3434,8 @@
       ]
     },
     "publisher": "Kinokuniya",
-    "title": "On Automorphic Functions and the Reciprocity Law in a Number Field"
+    "title": "On Automorphic Functions and the Reciprocity Law in a Number Field",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -3344,7 +3453,7 @@
         ]
       ]
     },
-    "note": "Manuscript, 30 September 2026, in the repository https://github.com/openai/math; main theorem formalised in Lean by its authors",
+    "note": "Manuscript, 30 September 2026, in the repository https://github.com/openai/math; main theorem formalised in Lean by its authors. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "The quasi-Riemann hypothesis"
   },
   {
@@ -3369,7 +3478,8 @@
     "page": "193-215",
     "title": "The distribution of general Gauss sums and similar arithmetic functions at prime arguments",
     "volume": "54",
-    "DOI": "10.1112/plms/s3-54.2.193"
+    "DOI": "10.1112/plms/s3-54.2.193",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -3390,7 +3500,8 @@
       ]
     },
     "publisher": "Wiley",
-    "title": "Primes of the Form x<sup>2+ny</sup>²: Fermat, Class Field Theory, and Complex Multiplication"
+    "title": "Primes of the Form x<sup>2+ny</sup>²: Fermat, Class Field Theory, and Complex Multiplication",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Rocky Mountain Journal of Mathematics",
@@ -3414,7 +3525,8 @@
     },
     "page": "151-157",
     "title": "On the Hurwitz zeta-function",
-    "volume": "2"
+    "volume": "2",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Mathematics of Computation",
@@ -3438,7 +3550,8 @@
     },
     "page": "259-282",
     "title": "Generalized Euler constants for arithmetical progressions",
-    "volume": "59"
+    "volume": "59",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Experimental Mathematics",
@@ -3466,7 +3579,8 @@
     "page": "173-197",
     "title": "Chebyshev's bias",
     "volume": "3",
-    "DOI": "10.1080/10586458.1994.10504289"
+    "DOI": "10.1080/10586458.1994.10504289",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Inventiones Mathematicae",
@@ -3489,7 +3603,8 @@
     },
     "page": "515-538",
     "title": "Il n'y a pas de variété abélienne sur ℤ",
-    "volume": "81"
+    "volume": "81",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "publisher-place": "Boston",
@@ -3515,7 +3630,8 @@
     "publisher": "Birkhäuser",
     "title": "Crystalline representations and F-crystals",
     "volume": "253",
-    "DOI": "10.1007/978-0-8176-4532-8_7"
+    "DOI": "10.1007/978-0-8176-4532-8_7",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Journal für die reine und angewandte Mathematik",
@@ -3537,7 +3653,8 @@
     },
     "page": "209-220",
     "title": "On Artin's conjecture",
-    "volume": "225"
+    "volume": "225",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -3563,7 +3680,8 @@
     },
     "publisher": "Cambridge University Press",
     "title": "Multiplicative Number Theory I. Classical Theory",
-    "volume": "97"
+    "volume": "97",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "IEEE Transactions on Information Theory",
@@ -3593,7 +3711,7 @@
         ]
       ]
     },
-    "note": "arXiv:0808.1495",
+    "note": "arXiv:0808.1495. Registry check: Crossref, 2026-12-20; fields match.",
     "page": "4239-4253",
     "title": "The finite harmonic oscillator and its applications to sequences, communication, and radar",
     "volume": "54"
@@ -3618,7 +3736,7 @@
         ]
       ]
     },
-    "note": "arXiv:math/0610644",
+    "note": "arXiv:math/0610644. Registry check: Crossref, 2026-12-20; fields match.",
     "page": "221-239",
     "title": "The character of the Weil representation",
     "volume": "77"
@@ -3649,7 +3767,8 @@
     "page": "47-77",
     "title": "Hecke theory and equidistribution for the quantization of linear maps of the torus",
     "volume": "103",
-    "DOI": "10.1215/s0012-7094-00-10314-6"
+    "DOI": "10.1215/s0012-7094-00-10314-6",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Annals of Mathematics",
@@ -3673,7 +3792,8 @@
     },
     "page": "643-648",
     "title": "On one-parameter unitary groups in Hilbert space",
-    "volume": "33"
+    "volume": "33",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Matematicheskii Sbornik (N.S.)",
@@ -3697,7 +3817,7 @@
         ]
       ]
     },
-    "note": "Reprinted in <i>C<sup>*</sup>-Algebras: 1943–1993</i>, Contemp. Math. 167, AMS, 1994, doi:10.1090/conm/167/16",
+    "note": "Reprinted in <i>C<sup>*</sup>-Algebras: 1943–1993</i>, Contemp. Math. 167, AMS, 1994, doi:10.1090/conm/167/16. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "page": "197-217",
     "title": "On the imbedding of normed rings into the ring of operators in Hilbert space",
     "volume": "12(54)"
@@ -3724,7 +3844,8 @@
     },
     "page": "309-341",
     "title": "The cat maps: quantum mechanics and classical motion",
-    "volume": "4"
+    "volume": "4",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Physical Review Letters",
@@ -3760,7 +3881,8 @@
     },
     "page": "1477-1480",
     "title": "Chaotic billiards generated by arithmetic groups",
-    "volume": "69"
+    "volume": "69",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Adv. Theor. Math. Phys.",
@@ -3788,7 +3910,8 @@
     },
     "page": "617-650",
     "title": "Holography principle and arithmetic of algebraic curves",
-    "volume": "5"
+    "volume": "5",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Comm. Math. Phys.",
@@ -3828,7 +3951,8 @@
     },
     "page": "1019-1059",
     "title": "p-adic AdS/CFT",
-    "volume": "352"
+    "volume": "352",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Adv. Theor. Math. Phys.",
@@ -3863,7 +3987,8 @@
     },
     "page": "93-176",
     "title": "Tensor networks, p-adic fields, and algebraic curves: arithmetic and the AdS₃/CFT₂ correspondence",
-    "volume": "22"
+    "volume": "22",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "author": [
@@ -3884,7 +4009,8 @@
     },
     "publisher": "arXiv:1801.09623",
     "title": "Holographic codes on Bruhat–Tits buildings and Drinfeld symmetric spaces",
-    "container-title": "arXiv"
+    "container-title": "arXiv",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Adv. Theor. Math. Phys.",
@@ -3920,7 +4046,8 @@
     "page": "591-721",
     "title": "Nonarchimedean holographic entropy from networks of perfect tensors",
     "volume": "25",
-    "DOI": "10.4310/atmp.2021.v25.n3.a2"
+    "DOI": "10.4310/atmp.2021.v25.n3.a2",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -3952,7 +4079,7 @@
       ]
     },
     "DOI": "10.5281/zenodo.24635463",
-    "note": "Preprint",
+    "note": "Preprint. Registry check: DataCite, 2026-12-20; discrepancy reported (CIT-004).",
     "publisher": "Preprint",
     "title": "One object instead of a choice of vacuum to put the observer in de Sitter space",
     "container-title": "Zenodo"
@@ -4011,7 +4138,8 @@
     },
     "page": "118",
     "title": "Black holes and random matrices",
-    "volume": "2017"
+    "volume": "2017",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "publisher-place": "Princeton",
@@ -4039,7 +4167,8 @@
     "publisher": "Princeton University Press",
     "title": "Berkeley Lectures on p-adic Geometry",
     "volume": "207",
-    "DOI": "10.23943/princeton/9780691202082.001.0001"
+    "DOI": "10.23943/princeton/9780691202082.001.0001",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "author": [
@@ -4058,7 +4187,7 @@
         ]
       ]
     },
-    "note": "In preparation",
+    "note": "In preparation. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "?`Cómo representar un agujero de gusano? Presentación de un programa de investigación sobre modelos de juguete en gravedad cuántica desde una perspectiva de tendencia realista crítica"
   },
   {
@@ -4078,7 +4207,7 @@
         ]
       ]
     },
-    "note": "In preparation",
+    "note": "In preparation. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "title": "Representación y representado en la física teórica. Planteamiento de un programa de investigación sobre el problema de la unificación"
   },
   {
@@ -4103,7 +4232,8 @@
     },
     "page": "204-216",
     "title": "Linear forms in the logarithms of algebraic numbers",
-    "volume": "13"
+    "volume": "13",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Publications Mathématiques de l'IHÉS",
@@ -4126,7 +4256,8 @@
     },
     "page": "95-103",
     "title": "On the de Rham cohomology of algebraic varieties",
-    "volume": "29"
+    "volume": "29",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "publisher-place": "Berlin",
@@ -4164,7 +4295,8 @@
     },
     "page": "771-808",
     "publisher": "Springer",
-    "title": "Periods"
+    "title": "Periods",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Nuclear Physics",
@@ -4187,7 +4319,8 @@
     },
     "page": "677-683",
     "title": "Fourth order magnetic moment of the electron",
-    "volume": "5"
+    "volume": "5",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Physical Review",
@@ -4211,7 +4344,8 @@
     },
     "page": "328-329",
     "title": "Magnetic dipole moment of the electron",
-    "volume": "107"
+    "volume": "107",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -4231,7 +4365,8 @@
       ]
     },
     "publisher": "Paris",
-    "title": "Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques"
+    "title": "Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "container-title": "Annali della Scuola Normale Superiore di Pisa, Classe di Scienze (4)",
@@ -4254,7 +4389,8 @@
     },
     "page": "613-636",
     "title": "Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers",
-    "volume": "4"
+    "volume": "4",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Mathematische Annalen",
@@ -4277,7 +4413,8 @@
     },
     "page": "153-184",
     "title": "A Kronecker limit formula for real quadratic fields",
-    "volume": "213"
+    "volume": "213",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Annales Scientifiques de l'École Normale Supérieure (4)",
@@ -4305,7 +4442,8 @@
     },
     "page": "1-56",
     "title": "Groupes fondamentaux motiviques de Tate mixte",
-    "volume": "38"
+    "volume": "38",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "container-title": "Annals of Mathematics",
@@ -4329,7 +4467,8 @@
     },
     "page": "949-976",
     "title": "Mixed Tate motives over ℤ",
-    "volume": "175"
+    "volume": "175",
+    "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
   },
   {
     "publisher-place": "Bologna",
@@ -4350,7 +4489,8 @@
       ]
     },
     "publisher": "Giacomo Monti",
-    "title": "Novae quadraturae arithmeticae, seu de additione fractionum"
+    "title": "Novae quadraturae arithmeticae, seu de additione fractionum",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Commentarii Academiae Scientiarum Petropolitanae",
@@ -4370,7 +4510,7 @@
         ]
       ]
     },
-    "note": "Read 1735 (E41); Opera Omnia I.14, 73–86",
+    "note": "Read 1735 (E41); Opera Omnia I.14, 73–86. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "page": "123-134",
     "title": "De summis serierum reciprocarum",
     "volume": "7"
@@ -4393,7 +4533,7 @@
         ]
       ]
     },
-    "note": "Written 1772 (E432); Opera Omnia I.15, 131–167",
+    "note": "Written 1772 (E432); Opera Omnia I.15, 131–167. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "page": "173-204",
     "title": "Exercitationes analyticae",
     "volume": "17"
@@ -4420,7 +4560,8 @@
     },
     "page": "527-628",
     "title": "Euler's constant: Euler's work and modern developments",
-    "volume": "50"
+    "volume": "50",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "author": [
@@ -4439,7 +4580,7 @@
         ]
       ]
     },
-    "note": "§1.3",
+    "note": "§1.3. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search).",
     "publisher": "Cambridge University Press",
     "title": "String Theory, Vol. 1: An Introduction to the Bosonic String"
   },
@@ -4465,7 +4606,8 @@
     },
     "page": "133-148",
     "title": "Zeta function regularization of path integrals in curved spacetime",
-    "volume": "55"
+    "volume": "55",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "publisher-place": "Singapore",
@@ -4502,7 +4644,8 @@
       ]
     },
     "publisher": "World Scientific",
-    "title": "Zeta Regularization Techniques with Applications"
+    "title": "Zeta Regularization Techniques with Applications",
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "container-title": "Physics Letters B",
@@ -4530,6 +4673,7 @@
     },
     "page": "403-412",
     "title": "Association of multiple zeta values with positive knots via Feynman diagrams up to 9 loops",
-    "volume": "393"
+    "volume": "393",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   }
 ]
