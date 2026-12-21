@@ -1,0 +1,5519 @@
+{
+ "counts": {
+  "equations": 14,
+  "imported": 0,
+  "nodes": 187,
+  "own": 173,
+  "per_state": {
+   "abierto": 0,
+   "lean": 73,
+   "literatura": 0,
+   "numerico": 8,
+   "sin_declarar": 106
+  },
+  "sin_declarar": 106,
+  "sin_etiqueta": 1,
+  "statements": 173
+ },
+ "header": {
+  "generated_by": "scripts/generate/claims.py@1.0.0",
+  "inputs": {
+   "main.tex": "4574e0a9e7f68b042a6a99a8d7d511083d3c416b98625d80a0edb48e3d77a993",
+   "package.json": "7fd20ebffcd504d6705e22c6e88f73d329c9eea51b6d646b76ba5d56a3227483",
+   "src/chapters/01-introduction.tex": "f598096594fab869c3864b6f4b0f178fb5f8757991afd49f7461615c60bcb325",
+   "src/chapters/02-foundations.tex": "6502959cb6053b6410ac318ae19b3d8fbf8aaa35fc614e4b5060b27a2f8f43cf",
+   "src/chapters/03-mechanisms.tex": "e3b25d62dfd1cafe06ed82fd66b9f36d411bb1c891008715c3e1cf71abd730b7",
+   "src/chapters/04-bridges.tex": "5c34f010583075825b7f0e99a970a35ee35850a2a5a61db1418c19b7d961f17f",
+   "src/chapters/05-categorical.tex": "f9080b11b4393d9eb794f2ba77bda993ba610c48b83f0074973b1cc497913788",
+   "src/chapters/06-discussion.tex": "d72520b5232cd88aff75b2b9b66b1240d7447a3b512808468d5aa0b8a092f978",
+   "src/chapters/abstract.tex": "a552d7bacaa1dae8106977b5efeab5d57deb9f9f50ea8e228edd1139dc6974e5",
+   "src/chapters/acknowledgments.tex": "a9138ce8a9e26e3ad95896a99b290e412155cc9493d69ade41f2e90ad6cf9bb5",
+   "src/chapters/appendix.tex": "0984915e84fed8cd3c7c3337c01dd49020a8c2fb35bc8df3345c8b242442778d",
+   "src/chapters/disclosure.tex": "71dfb6353ae3149481e970185df99ccef89157d1815ec30ae5315692180005b8"
+  },
+  "schema": "omega-pcf/claims@1"
+ },
+ "nodes": [
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:main-factorization",
+   "extracto": "\\zeta(s) = \\frac{\\zeta_{\\mathbb{Q}(\\sqrt{5})}(s)}{L(s,\\chi_5)},",
+   "id": "02-odd-zeta:eq:main-factorization",
+   "localizacion": {
+    "archivo": "src/chapters/01-introduction.tex",
+    "lineas": [
+     19,
+     21
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:chi5-pentagon",
+   "extracto": "\\chi_5(a) = \\frac{\\log|2\\cos(\\pi a/5)|}{\\log\\golden}\\in\\{+1,-1\\}.",
+   "id": "02-odd-zeta:eq:chi5-pentagon",
+   "localizacion": {
+    "archivo": "src/chapters/01-introduction.tex",
+    "lineas": [
+     23,
+     25
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:objective",
+   "extracto": "\\begin{tikzcd}[column sep=3.4em, row sep=2.6em] & & & {\\textstyle\\prod f_p} \\ar[r, \"{\\text{\\tiny colimit}}\"', \"{\\text{\\tiny(\\ref{prop:euler-colimit})}}\"] & \\zeta_{\\mathbb{Q}(\\sqrt{5})} \\ar[r, \"{\\text{",
+   "id": "02-odd-zeta:eq:objective",
+   "localizacion": {
+    "archivo": "src/chapters/01-introduction.tex",
+    "lineas": [
+     50,
+     70
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:explicit-formula",
+   "extracto": "\\psi(x) = x - \\sum_\\rho \\frac{x^\\rho}{\\rho} - \\log(2\\pi) - \\tfrac12\\log(1-x^{-2}),",
+   "id": "02-odd-zeta:eq:explicit-formula",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     82,
+     85
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:lambda-monoid",
+   "extracto": "A commutative monoid $M$ with commuting endomorphisms $\\Frob_p$, one for each prime, satisfying $\\Frob_p\\circ\\Frob_q=\\Frob_{pq}$; the basic example is $\\Frob_p(u)=u^p$.",
+   "id": "02-odd-zeta:def:lambda-monoid",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     261,
+     265
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:lambda-ring",
+   "extracto": "A torsion-free commutative ring $A$ with commuting \\emph{ring} endomorphisms $\\Frob_p$, one for each prime $p$, such that $\\Frob_p(a)\\equiv a^p\\pmod{pA}$ for all $a\\in A$.",
+   "id": "02-odd-zeta:def:lambda-ring",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     271,
+     275
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:soule-counting",
+   "extracto": "\\#X(\\mathbb{F}_{p^n}) \\;=\\; N_X(p^n) \\qquad\\text{for all primes } p \\text{ and all } n\\ge 1.",
+   "id": "02-odd-zeta:eq:soule-counting",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     375,
+     378
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:soule-zeta-2",
+   "extracto": "\\zeta_X(s) \\;:=\\; \\lim_{q\\to 1}\\,Z(X,q^{-s})\\,(q-1)^{N_X(1)}",
+   "id": "02-odd-zeta:eq:soule-zeta-2",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     385,
+     387
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:F1n",
+   "extracto": "\\mathbb{F}_{1^n}\\otimes_{\\mathbb{F}_1}\\mathbb{Z} \\;:=\\; \\mathbb{Z}[T]/(T^n - 1).",
+   "id": "02-odd-zeta:eq:F1n",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     405,
+     408
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:weil-shape",
+   "extracto": "\\#C(\\mathbb{F}_{q^n}) \\;=\\; q^n \\;-\\; \\sum_{i=1}^{2g}\\alpha_i^n \\;+\\; 1,",
+   "id": "02-odd-zeta:eq:weil-shape",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     441,
+     445
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:buium",
+   "extracto": "\\delta_p(a) = \\frac{\\Frob_p(a) - a^p}{p}",
+   "id": "02-odd-zeta:eq:buium",
+   "localizacion": {
+    "archivo": "src/chapters/02-foundations.tex",
+    "lineas": [
+     548,
+     550
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "phi_eq_two_cos_pi_fifth"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 33
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "eq:pentagon-id",
+   "extracto": "\\golden=2\\cos(\\pi/5)\\qquad(\\witness[phi\\_eq\\_two\\_cos\\_pi\\_fifth]{P}).",
+   "id": "02-odd-zeta:eq:pentagon-id",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     32,
+     34
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "phi_cyclotomic_inscription"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 39
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "eq:cyclotomic-inscription",
+   "extracto": "\\golden=1+\\zeta_5+\\zeta_5^{4} \\qquad(\\witness[phi\\_cyclotomic\\_inscription]{P}),",
+   "id": "02-odd-zeta:eq:cyclotomic-inscription",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     37,
+     40
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:conductor",
+   "extracto": "$20=\\operatorname{lcm}(4,5)$ with $\\gcd(4,5)=1$ and $i^4=1\\ne i^2$. The factor $4$ of the conductor, the period of the binary register $2^m\\bmod 20$, and the order of $(\\Z/5)^\\times$ are the same four",
+   "id": "02-odd-zeta:prop:conductor",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     54,
+     60
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:crystallographic",
+   "extracto": "$2\\cos(2\\pi/n)\\in\\Z$ exactly for $n\\in\\{1,2,3,4,6\\}$: for $n\\ge7$ the trace of $\\zeta_n$ lies strictly between $1$ and $2$, and the pentagonal cases $n=5,10$ give $\\golden^{-1}$ and $\\golden$. Accordi",
+   "id": "02-odd-zeta:prop:crystallographic",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     77,
+     86
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:unit-ranks",
+   "extracto": "In the biquadratic field $\\Q(i,\\sqrt5)$ of the conductor, whose three quadratic subfields (its branches) are $\\Q(i)$, $\\Q(\\sqrt{-5})$ and $\\Q(\\sqrt5)$, the two imaginary branches have unit rank $0$ --",
+   "id": "02-odd-zeta:prop:unit-ranks",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     97,
+     102
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:domain",
+   "extracto": "$\\Zphi$ is an integral domain.",
+   "id": "02-odd-zeta:prop:domain",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     151,
+     153
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:endo",
+   "extracto": "Every ring endomorphism $f$ of $\\Zphi$ satisfies $f(\\omega)=\\omega$ or $f(\\omega)=1-\\omega$.",
+   "id": "02-odd-zeta:prop:endo",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     163,
+     166
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:selfdual",
+   "extracto": "A monic quadratic $q(x)=x^2+ax+b$ with real coefficients satisfies $q(-1/x)=-q(x)/x^2$ for every $x\\ne0$ if and only if $b=-1$, whatever $a$ is. For $a\\in\\Z\\setminus\\{0\\}$ the discriminant $a^2+4$ of ",
+   "id": "02-odd-zeta:prop:selfdual",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     183,
+     189
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:binet",
+   "extracto": "In any commutative ring containing $\\alpha$ with $\\alpha^2=\\alpha+1$, \\begin{equation}\\label{eq:binet-integral} \\alpha^{n+1}=F_{n+1}\\,\\alpha+F_n\\qquad(n\\ge0), \\end{equation} where $F$ is the Fibonacci",
+   "id": "02-odd-zeta:prop:binet",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     199,
+     205
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:factor-parity",
+   "extracto": "The two quadratics of the pentagon factor through $\\golden$: $x^2-x-1=(x-\\golden)(x+\\golden^{-1})$ and $x^2+x-1=(x-\\golden^{-1})(x+\\golden)$. The Lucas and Fibonacci numbers have the same parity, $L_k",
+   "id": "02-odd-zeta:prop:factor-parity",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     214,
+     219
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:OK",
+   "extracto": "$\\OK=\\Zphi$: an element $(a+b\\sqrt5)/2$ with $a\\equiv b\\pmod2$ is $c+b\\golden$ with $c=(a-b)/2\\in\\Z$, and conversely $c+b\\golden$ has $a=2c+b\\equiv b\\pmod2$.",
+   "id": "02-odd-zeta:prop:OK",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     264,
+     268
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:units",
+   "extracto": "There is no unit in the interval $(1,\\golden)$; consequently every unit $u>0$ is $u=\\golden^{k}$ for some $k\\in\\Z$.",
+   "id": "02-odd-zeta:thm:units",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     271,
+     274
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:fib-PCF-labels",
+   "extracto": "The Fibonacci sequence $F\\colon\\mathbb{N}\\to\\mathbb{N}$ is defined by \\begin{equation}\\label{eq:fib-recurrence} F_0 = 0,\\qquad F_1 = 1,\\qquad F_{n+2} = F_{n+1} + F_n. \\end{equation} At each index $n\\g",
+   "id": "02-odd-zeta:def:fib-PCF-labels",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     305,
+     324
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "lem:phi-cf",
+   "extracto": "\\begin{equation}\\label{eq:phi-cf} \\golden \\;=\\; 1 + \\frac{1}{\\golden}. \\end{equation} The continued fraction $1+1/(1+1/(1+\\cdots))$ converges to $\\golden$.",
+   "id": "02-odd-zeta:lem:phi-cf",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     340,
+     345
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "lema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "lem:phi-nr",
+   "extracto": "\\begin{equation}\\label{eq:phi-nr} \\golden \\;=\\; \\sqrt{1+\\golden}. \\end{equation} The nested radical $\\sqrt{1+\\sqrt{1+\\cdots}}$ converges to $\\golden$.",
+   "id": "02-odd-zeta:lem:phi-nr",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     356,
+     361
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "lema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:golden-unique",
+   "extracto": "For $x>0$, the equation $x^2 = x+1$ has the unique solution $x = \\golden$.",
+   "id": "02-odd-zeta:prop:golden-unique",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     371,
+     374
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:tripartite-omega",
+   "extracto": "Let $\\zeta_3=e^{2\\pi i/3}$ and $\\lambda_k=|2|_2\\,\\zeta_3^{\\,k}=\\tfrac12\\zeta_3^{\\,k}$, $k=0,1,2$: the triad of the prime $2$. It inscribes an equilateral triangle in the circle $|z|=R=\\tfrac12$. The t",
+   "id": "02-odd-zeta:def:tripartite-omega",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     384,
+     397
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:norm-Omega-half",
+   "extracto": "\\begin{equation}\\label{eq:PCF-component-norms} \\norm{P}=\\frac1{\\sqrt3}=\\tan\\frac\\pi6,\\qquad \\norm{C}=1,\\qquad \\norm{F}=\\frac{\\sqrt3}2=\\sin\\frac\\pi3, \\end{equation} \\begin{equation}\\label{eq:norm-Omega",
+   "id": "02-odd-zeta:thm:norm-Omega-half",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     399,
+     407
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:lambda-monoid",
+   "extracto": "Let $\\langle\\golden\\rangle=\\{\\golden^n:n\\in\\Z\\}$ and let $X_{\\PCF}=(\\Z,+)$ be its exponent monoid, with $\\mathrm{realise}(n)=\\golden^n$. The maps $\\Frob_p(n)=pn$ satisfy \\[ \\mathrm{realise}(\\Frob_pn)=",
+   "id": "02-odd-zeta:thm:lambda-monoid",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     445,
+     457
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "FrobeniusUnique.fib_eq_sign",
+     "FrobeniusUnique.fib_pred_eq_sign",
+     "FrobeniusUnique.omega_pow_mod",
+     "binary_register_has_period_four",
+     "fib_inert_case",
+     "fib_split_case"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 490
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:two-spectra",
+   "extracto": "\\leavevmode \\begin{enumerate} \\item \\emph{Multiplicative register.} The binary register $2^m\\bmod20$ is periodic of period $4$ from $m=2$ on. \\witness[binary\\_register\\_has\\_period\\_four]{P} \\item \\em",
+   "id": "02-odd-zeta:thm:two-spectra",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     484,
+     502
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:golden-tower",
+   "extracto": "The \\emph{golden tower} is the multiplicative group \\[ T_\\golden \\;=\\; \\{\\golden^x : x\\in\\mathbb{R}\\} \\;=\\; \\mathbb{R}_{>0} \\] read in the exponent coordinate $x$, with its distinguished sublattice $T",
+   "id": "02-odd-zeta:def:golden-tower",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     545,
+     562
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:two-coords",
+   "extracto": "The logarithm $\\log_\\golden\\colon T_\\golden\\xrightarrow{\\sim}\\mathbb{R}$, $\\golden^x\\mapsto x$, identifies the golden tower with the additive real line and induces two distinguished embeddings: \\begin",
+   "id": "02-odd-zeta:prop:two-coords",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     564,
+     590
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:tower-compat",
+   "extracto": "Under the metric coordinate, the Frobenius lift $\\Frob_p$ acts as multiplication by~$p$ on the exponent: \\begin{equation}\\label{eq:psi-as-multiplication} \\Frob_p(\\golden^\\sigma) \\;=\\; (\\golden^\\sigma)",
+   "id": "02-odd-zeta:thm:tower-compat",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     605,
+     622
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:tower-image",
+   "extracto": "The map $n\\mapsto\\golden^n$ from $\\Z$ is injective and strictly increasing; the lift $\\golden^{pn}=(\\golden^n)^p$ is multiplicative, $\\golden^{p(m+n)}=\\golden^{pm}\\golden^{pn}$, and respects inverses,",
+   "id": "02-odd-zeta:prop:tower-image",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     734,
+     739
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:sigma",
+   "extracto": "Let $\\sigma\\colon\\Zphi\\to\\Zphi$ be the ring homomorphism with $\\sigma(\\omega)=1-\\omega$; it exists because $1-\\omega$ is a root of $f_\\golden$, and $\\sigma\\circ\\sigma=\\mathrm{id}$ since $\\sigma^2(\\ome",
+   "id": "02-odd-zeta:def:sigma",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     832,
+     836
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:frobenius-congruence",
+   "extracto": "Let $p\\ne5$ be prime. There is exactly one ring endomorphism $\\Frob_p$ of $\\Zphi$ with \\[ \\Frob_p(a)\\equiv a^p\\pmod{p\\Zphi}\\qquad\\text{for every }a\\in\\Zphi . \\] It is the identity if $x^2-x-1$ has a r",
+   "id": "02-odd-zeta:thm:frobenius-congruence",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     842,
+     848
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:artin-frob",
+   "extracto": "For a prime $p\\ne5$ let $\\varepsilon(p)=+1$ if $\\Frob_p=\\mathrm{id}$ and $\\varepsilon(p)=-1$ if $\\Frob_p=\\sigma$; we call $p$ \\emph{split} in the first case and \\emph{inert} in the second (\\cref{sec:d",
+   "id": "02-odd-zeta:def:artin-frob",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     868,
+     874
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:frob-compose",
+   "extracto": "$\\Frob_m\\circ\\Frob_n=\\Frob_{mn}$ and $\\varepsilon(mn)=\\varepsilon(m)\\varepsilon(n)$ for $m,n$ prime to $5$; in particular the $\\Frob_p$ commute.",
+   "id": "02-odd-zeta:prop:frob-compose",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     882,
+     885
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:obstruction-five",
+   "extracto": "No ring endomorphism $f$ of $\\Zphi$ satisfies $f(\\omega)\\equiv\\omega^5\\pmod5$.",
+   "id": "02-odd-zeta:thm:obstruction-five",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     902,
+     904
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "cor:localisation",
+   "extracto": "$\\Z[\\golden,\\golden^{-1},\\tfrac12]$ admits no $\\Lambda$-ring structure, since the condition at $5$ is part of the definition and fails. Inverting $5$ instead makes the condition at $5$ vacuous, and \\c",
+   "id": "02-odd-zeta:cor:localisation",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     927,
+     932
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:descent-datum",
+   "extracto": "Let $E$ be the set of primes other than $5$. The ring $\\Zphi$ carries exactly one $\\Lambda_{\\Z,E}$-structure in the sense of Borger~\\cite[\\S1]{borger11}: the family $(\\Frob_p)_{p\\in E}$ of \\cref{thm:f",
+   "id": "02-odd-zeta:thm:descent-datum",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     942,
+     949
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:monoid-ring-bridge",
+   "extracto": "For every prime $p\\ne5$ and every $n\\in\\N$, \\[ \\omega^{pn}\\equiv\\Frob_p(\\omega^{n})\\pmod{p\\Zphi},\\qquad \\iota(\\omega^{pn})=\\mathrm{realise}(\\Frob_p\\,n), \\] so the lift between levels of \\cref{thm:lamb",
+   "id": "02-odd-zeta:thm:monoid-ring-bridge",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     963,
+     971
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:artin-machinery",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item A ring homomorphism out of $\\Zphi$ is determined by the image of $\\omega$. In the dual numbers over $\\mathbb F_5$, $5=0$ while $\\varepsilon\\ne0$; the ",
+   "id": "02-odd-zeta:prop:artin-machinery",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     980,
+     996
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:delta-ring",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For every prime $p\\neq5$ and every $a\\in\\Zphi$ there is $\\delta_p(a)\\in\\Zphi$ with $\\Frob_p(a)=a^p+p\\,\\delta_p(a)$. \\item For $a=\\golden$, with $\\gold",
+   "id": "02-odd-zeta:prop:delta-ring",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1014,
+     1021
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:polar",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item At $2$ the angular part of $\\golden$ is a primitive cube root of unity $\\zeta_3$: $\\mathbb{Q}_2(\\sqrt5)=\\mathbb{Q}_2(\\sqrt{-3})$, since $-15\\equiv1\\pm",
+   "id": "02-odd-zeta:prop:polar",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1033,
+     1051
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:sign-is-chi5",
+   "extracto": "For every prime $p\\ne5$, $\\varepsilon(p)=\\chiv(p)$; hence $\\varepsilon(n)=\\chiv(n)$ for every $n$ prime to $5$, and $\\Frob_n=\\mathrm{id}$ or $\\sigma$ according as $\\chiv(n)=+1$ or $-1$.",
+   "id": "02-odd-zeta:thm:sign-is-chi5",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1067,
+     1070
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:s1",
+   "extracto": "For every prime $p\\ne5$, $\\chiv(p)\\equiv F_p\\pmod p$.",
+   "id": "02-odd-zeta:thm:s1",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1084,
+     1086
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:chi5-from-frobenius",
+   "extracto": "For every prime $p\\ne5$, the congruence $\\Frob_p(\\omega)\\equiv\\omega^p\\pmod p$, read in the basis $1,\\omega$, gives $F_p\\equiv\\varepsilon(p)=\\chiv(p)$ and $F_{p-1}\\equiv\\tfrac12(1-\\chiv(p))\\pmod p$.",
+   "id": "02-odd-zeta:thm:chi5-from-frobenius",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1099,
+     1102
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:pisano",
+   "extracto": "The Fibonacci sequence modulo $5$ has period $20$, the conductor of \\cref{sec:choice}.",
+   "id": "02-odd-zeta:prop:pisano",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1151,
+     1153
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:two-periods",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item Gauss's sequence (the values of $\\chi_4$) has period $4$, the Fibonacci numbers modulo $5$ have period $20$, and both periods divide the conductor $20",
+   "id": "02-odd-zeta:prop:two-periods",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1161,
+     1169
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:G",
+   "extracto": "There is a surjective group homomorphism $G\\colon\\Zst\\to\\Z_2\\times\\Z_2$ whose first component is the character $\\chi_4$ of conductor $4$, trivial exactly on $\\{1,9,13,17\\}$, and whose second component",
+   "id": "02-odd-zeta:prop:G",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1181,
+     1187
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:two-registers-G",
+   "extracto": "\\leavevmode \\begin{enumerate} \\item \\emph{Separation.} Two classes with the same reduction modulo $4$ can differ in $\\chiv$, and two with the same reduction modulo $5$ can differ in $\\chi_4$; together",
+   "id": "02-odd-zeta:prop:two-registers-G",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1191,
+     1200
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:pentagonal-values",
+   "extracto": "$|2\\cos(\\pi a/5)|=\\golden^{\\chiv(a)}$ for $a=1,2,3,4$; explicitly the four values are $\\golden,\\golden^{-1},\\golden^{-1},\\golden$.",
+   "id": "02-odd-zeta:thm:pentagonal-values",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1238,
+     1241
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:base-twenty",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item The decoration of a unit by its digit in base $20$ is exactly $G$, and base $20$ reaches the four fibres. In base $10$ the decoration of the four unit",
+   "id": "02-odd-zeta:prop:base-twenty",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1280,
+     1290
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:clock-cyclotomic",
+   "extracto": "Let $n\\geq1$, and let $\\Phi_n$ be the $n$-th cyclotomic polynomial. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item $\\golden^n-1=\\prod_{d\\mid n}\\Phi_d(\\golden)$. \\item Let $\\mathfrak p$ be a prime o",
+   "id": "02-odd-zeta:prop:clock-cyclotomic",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1317,
+     1354
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:class-angular",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item In the inert classes $3,7,13,17$, $\\bar\\golden^{\\,p+1}=-1$, so the $2$-adic valuation of $e_p$ is that of $2(p+1)$; in $13$ and $17$, where $p\\equiv1\\",
+   "id": "02-odd-zeta:prop:class-angular",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1436,
+     1450
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:fibres-levels",
+   "extracto": "Let $n\\geq3$ and let $\\mathfrak p$ be a prime of $\\Zphi$ of clock $n$ over $p\\neq2,5$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item If $n$ is odd or $n\\equiv2\\pmod4$, $p$ splits and lies in $\\{1,",
+   "id": "02-odd-zeta:prop:fibres-levels",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1475,
+     1489
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:phi-residue",
+   "extracto": "Let $p$ split in $\\Zphi$, let $\\mathfrak p$ be a prime above $p$, so that $\\golden_{\\mathfrak p}\\in\\mathbb{F}_p$ is a root of $x^2-x-1$, and let $n\\mid p-1$. Then $\\golden$ is an $n$-th power modulo $",
+   "id": "02-odd-zeta:prop:phi-residue",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1523,
+     1530
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:phi-layers",
+   "extracto": "Let $p\\ne2,5$ and $r$ a root of $x^2-x-1$ modulo $p$ (in $\\mathbb{F}_p$ if $p$ splits, in $\\mathbb{F}_{p^2}$ if it is inert). \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For $p$ split, $d\\mid p-",
+   "id": "02-odd-zeta:prop:phi-layers",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1538,
+     1564
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:phi-names-mu5",
+   "extracto": "Let $p\\equiv1\\pmod5$ and let $\\mathfrak p=(p,\\golden-r)$ be a prime of $\\Zphi$ above $p$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item In $\\Zphi$, $\\zeta_5+\\zeta_5^{-1}=\\golden-1$ and $\\zeta_5^2+",
+   "id": "02-odd-zeta:prop:phi-names-mu5",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1567,
+     1582
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "W4Isometry.HyperbolaClockSize.large_index_clock",
+     "W4Isometry.HyperbolaClockSize.sum_log_le_log_phi",
+     "W4Isometry.HyperbolaClockSize.tail_bound_phi_explicit",
+     "W4Isometry.PolygonGeometry.card_large_index",
+     "W4Isometry.PolygonGeometry.card_large_index_le",
+     "W4Isometry.PolygonLayers.card_layer",
+     "W4Isometry.PolygonLayers.layer_iff",
+     "W4Isometry.ReductionToTheClock.level80_coeff_in",
+     "W4Isometry.ReductionToTheClock.level80_coeff_out",
+     "W4Isometry.ReductionToTheClock.phi_pow_one_split"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 1608
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:index-ngon",
+   "extracto": "Let $p\\neq2,3,5$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{The columns.} For $m\\geq1$ the primes $p$ with $\\golden^{m+1}\\equiv1\\pmod p$ satisfy $\\sum\\log p\\leq(m+1)\\log\\golden+4\\golden^",
+   "id": "02-odd-zeta:prop:index-ngon",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1601,
+     1625
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:local-K",
+   "extracto": "\\prod_{\\mathfrak{p}\\mid p}\\bigl(1-u^{f(\\mathfrak{p})}\\bigr)^{-1} =\\begin{cases}(1-u)^{-2},&\\text{split},\\\\ (1-u^2)^{-1},&\\text{inert},\\\\ (1-u)^{-1},&\\text{ramified},\\end{cases}",
+   "id": "02-odd-zeta:eq:local-K",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1663,
+     1666
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:frob-eigen",
+   "extracto": "In $\\Zphi$, $\\sqrt5=2\\omega-1$ satisfies $\\sqrt5^{\\,2}=5$ and $\\sigma(\\sqrt5)=-\\sqrt5$; for $n$ prime to $5$, $\\Frob_n(\\sqrt5)=\\chiv(n)\\sqrt5$ and $\\Frob_n^{k}(\\sqrt5)=\\chiv(n)^k\\sqrt5$. For $p\\neq5$,",
+   "id": "02-odd-zeta:thm:frob-eigen",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1681,
+     1688
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:DirSer",
+   "extracto": "\\leavevmode \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item A \\emph{coefficient system} is a pair $(X,c)$ of a set $X$ of positive integers and a function $c\\colon X\\to\\C$. With $(X,c)\\le(Y,d)$ when",
+   "id": "02-odd-zeta:def:DirSer",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1719,
+     1734
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:SpecOmega",
+   "extracto": "A \\emph{spectral datum} is a triple $(\\sigma,\\mu,(\\lambda_k)_{k=0,1,2})$ with $\\sigma,\\mu$ real and \\[ \\sigma+\\mu=\\frac{|\\operatorname{im}G|}{|\\ker G|}=2,\\qquad \\sigma\\mu=\\frac{|\\operatorname{im}G|-1}",
+   "id": "02-odd-zeta:def:SpecOmega",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1736,
+     1748
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:spectral-data",
+   "extracto": "The spectral data are $(\\tfrac32,\\tfrac12)$ and $(\\tfrac12,\\tfrac32)$, each with its triad, and exactly one has $\\mu<1$. So $\\mathrm{Spec}(\\OmH)$ has one object and one morphism, it is the terminal ca",
+   "id": "02-odd-zeta:prop:spectral-data",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1750,
+     1755
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "lem:diagonal-contraction",
+   "extracto": "For $0<t\\le\\mu_3=\\tfrac12$ the inequality $t\\le t^2$ fails.",
+   "id": "02-odd-zeta:lem:diagonal-contraction",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1762,
+     1764
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "lema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:normed-monoidal",
+   "extracto": "A \\emph{norm} on a monoidal category $(\\mathcal C,\\otimes)$ is a function $X\\mapsto\\norm{X}$ from its objects to the positive reals with $\\norm{X\\otimes Y}=\\norm{X}\\,\\norm{Y}$. A morphism $f\\colon X\\t",
+   "id": "02-odd-zeta:def:normed-monoidal",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1772,
+     1776
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:no-diagonal",
+   "extracto": "Let $\\Omega$ be an object of a normed monoidal category, with $t=\\norm{\\Omega}>0$. A contractive morphism $\\Omega\\otimes\\Omega\\to\\Omega$ requires $t\\le t^2$, which holds exactly when $t\\ge1$. So if $0",
+   "id": "02-odd-zeta:thm:no-diagonal",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1778,
+     1784
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "cor:no-diagonal-spectral",
+   "extracto": "Take the modulus $\\mu$ of a spectral datum as the norm of $\\Omega$. The condition $\\mu<1$ of $\\mathrm{Spec}(\\OmH)$ \\textup{(\\cref{def:SpecOmega})} is exactly the condition under which \\cref{thm:no-dia",
+   "id": "02-odd-zeta:cor:no-diagonal-spectral",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1792,
+     1798
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:frobenius-functor",
+   "extracto": "The \\emph{Frobenius functor} of $\\langle\\golden\\rangle$ is the monoid homomorphism \\begin{equation}\\label{eq:Psi-functor} \\Psi\\colon (\\mathbb{N}_{>0},\\times) \\longrightarrow \\mathrm{End}_{\\mathrm{Mon}",
+   "id": "02-odd-zeta:def:frobenius-functor",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1808,
+     1820
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:Psi-functorial",
+   "extracto": "$\\Psi$ preserves composition and identity: $\\Psi(mn) = \\Psi(m)\\circ\\Psi(n)$ and $\\Psi(1) = \\mathrm{id}_{\\langle\\golden\\rangle}$. The restriction to primes generates $\\Psi$ through $\\Psi(p_1^{a_1}\\cdot",
+   "id": "02-odd-zeta:prop:Psi-functorial",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1822,
+     1828
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:local-factors",
+   "extracto": "The local Euler factor of $\\zeta_{\\mathbb{Q}(\\sqrt{5})}(s)$ at a prime~$p$ is \\[ f_p(s) = \\begin{cases} (1-p^{-s})^{-1} & \\chi_5(p) = 0 \\text{ (ramified; only }p=5\\text{)},\\\\ (1-p^{-s})^{-2} & \\chi_5(",
+   "id": "02-odd-zeta:prop:local-factors",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1843,
+     1853
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:partial-euler",
+   "extracto": "Let $\\mathcal{P}$ be the category whose objects are the finite sets~$S$ of primes and whose morphisms are the inclusions $S\\hookrightarrow S'$, and let $N_S$ be the set of positive integers whose prim",
+   "id": "02-odd-zeta:def:partial-euler",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1855,
+     1866
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "lem:psi-to-euler",
+   "extracto": "Let $p\\neq5$. The coordinates of $\\Psi(p)(\\golden)=\\golden^p=F_p\\golden+F_{p-1}$, read modulo $p$, decide the local factor: $(F_p,F_{p-1})\\equiv(1,0)\\pmod p$ exactly when $p$ splits, and $f_p$ is the ",
+   "id": "02-odd-zeta:lem:psi-to-euler",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1868,
+     1874
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "lema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:euler-colimit",
+   "extracto": "Let $a_n$ be the coefficients of $\\zeta_{\\Q(\\sqrt5)}(s)$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For $S\\subseteq S'$ the coefficient of $n\\in N_S$ in $E(S')$ is its coefficient in $E(S)$, a",
+   "id": "02-odd-zeta:prop:euler-colimit",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1884,
+     1898
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:QuadExt",
+   "extracto": "Let $\\mathbf{QuadExt}_{20}$ be the category whose objects are the fields $\\mathbb{Q}$, $\\mathbb{Q}(\\sqrt{-1})$, $\\mathbb{Q}(\\sqrt{5})$ and $\\mathbb{Q}(\\sqrt{-5})$ --- $\\Q$ and the quadratic fields wit",
+   "id": "02-odd-zeta:def:QuadExt",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1919,
+     1925
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:dedekind-natural",
+   "extracto": "\\label{thm:dedekind-natural} \\leavevmode \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For each $K$ of $\\mathbf{QuadExt}_{20}$, $\\zeta_K(s)=\\zeta(s)\\cdot L(s,\\chi_K)$ \\textup{(\\cite{neukirch99}, C",
+   "id": "02-odd-zeta:thm:dedekind-natural",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1931,
+     1965
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "cor:factorisation-universal",
+   "extracto": "\\label{cor:factorisation-universal} The identity $\\zeta(s) = \\zeta_{\\mathbb{Q}(\\sqrt{5})}(s)/L(s,\\chi_5)$ is the $K = \\mathbb{Q}(\\sqrt{5})$ component of a natural isomorphism~$\\eta$ defined on all of ",
+   "id": "02-odd-zeta:cor:factorisation-universal",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     1984,
+     1992
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:L1",
+   "extracto": "\\begin{equation}\\label{eq:L1} L(1,\\chi_5) \\;=\\; \\frac{2\\log\\golden}{\\sqrt{5}} \\;=\\; \\frac{T_K}{\\pi\\sqrt{5}}, \\end{equation} where $T_K = 2\\pi\\log\\golden$ is the period of $T^2_{\\mathrm{PCF}}$.",
+   "id": "02-odd-zeta:thm:L1",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2003,
+     2009
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "dedekind_factorisation"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 2103
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "eq:dedekind",
+   "extracto": "\\zeta_{\\Q(\\sqrt5)}(s)=\\zeta(s)\\,L(s,\\chiv) \\qquad(\\witness[dedekind\\_factorisation]{P}).",
+   "id": "02-odd-zeta:eq:dedekind",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2101,
+     2104
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:odd-zeta",
+   "extracto": "For every $k\\ge1$, \\[ \\zeta(2k+1)=\\frac{\\zeta_K(2k+1)}{L(2k+1,\\chiv)},\\qquad \\zeta_K(s)=\\prod_p f_K(p,s), \\] and the denominator is a combination of Hurwitz zeta functions at the four pentagonal point",
+   "id": "02-odd-zeta:thm:odd-zeta",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2115,
+     2127
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:hurwitz",
+   "extracto": "\\label{thm:hurwitz} For all $s$ with $\\mathrm{Re}(s)>1$, and by analytic continuation for $s\\ne 1$: \\begin{equation}\\label{eq:hurwitz-rep} L(s,\\chi_5) = \\frac{1}{5^s}\\sum_{a=1}^{4}\\chi_5(a)\\,\\zeta\\!\\l",
+   "id": "02-odd-zeta:thm:hurwitz",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2253,
+     2281
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:zeta-hurwitz",
+   "extracto": "For $\\Re s>1$, \\[ \\zeta(s)=\\frac1{5^s}\\sum_{a=1}^{5}\\zeta\\!\\left(s,\\tfrac a5\\right),\\qquad \\zeta_{\\Q(\\sqrt5)}(s)=\\frac1{5^{2s}}\\Bigl(\\sum_{a=1}^{5}\\zeta\\!\\left(s,\\tfrac a5\\right)\\Bigr) \\Bigl(\\sum_{b=1",
+   "id": "02-odd-zeta:prop:zeta-hurwitz",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2315,
+     2325
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "zeta_odd_pentagonal_determination"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 2358
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:pentagon-odd",
+   "extracto": "\\label{thm:pentagon-odd} For $k\\geq 1$, the factorisation of \\cref{thm:odd-zeta} \\begin{equation}\\label{eq:zeta-odd-factorisation} \\zeta(2k+1) = \\frac{\\zeta_{\\mathbb{Q}(\\sqrt{5})}(2k+1)}{L(2k+1,\\chi_5",
+   "id": "02-odd-zeta:thm:pentagon-odd",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2333,
+     2359
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:soule-condition",
+   "extracto": "A scheme $X$ of finite type over~$\\mathbb{Z}$ is said to satisfy \\emph{Soul\\'e's condition} if there exists a polynomial $N_X\\in\\mathbb{Z}[x]$ such that \\begin{equation}\\label{eq:soule-condition} \\#X(",
+   "id": "02-odd-zeta:def:soule-condition",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2509,
+     2524
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:not-soule",
+   "extracto": "\\label{prop:not-soule} The number of prime ideals of residue degree one of $\\mathcal O_K$ above a prime $p\\ne5$ is $1+\\chi_5(p)$, and no polynomial $N\\in\\Z[x]$ satisfies $N(p)=1+\\chi_5(p)$ for every p",
+   "id": "02-odd-zeta:prop:not-soule",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2526,
+     2533
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "lem:cc-integral",
+   "extracto": "\\label{lem:cc-integral} Let $N\\colon[1,\\infty)\\to\\mathbb{R}$ be continuous with polynomial bound $|N(u)|\\le Cu^k$, and write $d^*u=du/u$. Define $\\zeta_N(s) := \\exp\\!\\left(\\int_1^\\infty \\frac{N(u)}{\\l",
+   "id": "02-odd-zeta:lem:cc-integral",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2561,
+     2575
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "lema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:cc-zeta-Q",
+   "extracto": "The complete Riemann zeta $\\zeta_\\mathbb{Q}^*(s) = \\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ satisfies \\eqref{eq:cc-integral} with \\begin{equation}\\label{eq:N-Q} N_\\mathbb{Q}(u) \\;=\\; u \\;-\\; \\frac{d}{du}\\!\\left",
+   "id": "02-odd-zeta:thm:cc-zeta-Q",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2582,
+     2598
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:chebyshev-K",
+   "extracto": "For $u>1$ define \\begin{equation}\\label{eq:chebyshev-K} \\psi_K(u) \\;=\\; \\sum_{\\substack{\\mathfrak{a}\\;\\text{integral ideal}\\\\ N(\\mathfrak{a})\\le u}} \\Lambda_K(\\mathfrak{a}). \\end{equation} Equivalentl",
+   "id": "02-odd-zeta:def:chebyshev-K",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2618,
+     2626
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:dlog-zetaK",
+   "extracto": "For $\\mathrm{Re}(s)>1$, \\begin{equation}\\label{eq:dlog-zetaK} -\\frac{\\partial_s\\zeta_K(s)}{\\zeta_K(s)} \\;=\\; \\sum_{\\mathfrak{a}}\\Lambda_K(\\mathfrak{a})\\,N(\\mathfrak{a})^{-s} \\;=\\; \\int_1^\\infty u^{-s}",
+   "id": "02-odd-zeta:prop:dlog-zetaK",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2628,
+     2636
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:pcf-counting",
+   "extracto": "The Dedekind zeta $\\zeta_K(s)$ with $K=\\mathbb{Q}(\\sqrt{5})$ admits the distributional counting function \\begin{equation}\\label{eq:N-K} N_K(u) \\;=\\; u\\,\\frac{d\\psi_K}{du}(u)\\;+\\;\\kappa_K(u) \\;=\\;\\frac",
+   "id": "02-odd-zeta:thm:pcf-counting",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2648,
+     2678
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "cor:residue",
+   "extracto": "\\eqref{eq:N-K} fixes the logarithmic derivative of $\\zeta_K$ on $\\Re s>1$, so it determines $\\zeta_K$ there up to a constant factor, and the normalisation $\\zeta_K(\\sigma)\\to1$ as $\\sigma\\to+\\infty$ f",
+   "id": "02-odd-zeta:cor:residue",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2713,
+     2722
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_mersenne_bridge_phi_lambda_log_two"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 2815
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:mersenne-bridge",
+   "extracto": "With $\\lng=\\log2/\\log\\golden$ one has $\\golden^{\\lng}=2$ \\witness[\\testref{test\\_mersenne\\_bridge\\_phi\\_lambda\\_log\\_two}]{N}, so the binary tower $\\{2^n\\}$ sits inside the golden one; and $2$ is not ",
+   "id": "02-odd-zeta:prop:mersenne-bridge",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2814,
+     2818
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:log-two",
+   "extracto": "\\lng\\cdot\\frac{\\sqrt5}2\\,L(1,\\chiv)=\\lng\\cdot R_K=\\log2",
+   "id": "02-odd-zeta:eq:log-two",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2844,
+     2846
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:mersenne-exponent",
+   "extracto": "Let $M=2^e-1$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item If $e\\equiv1\\pmod4$ then $M\\equiv1\\pmod5$, split, and $M\\equiv11\\pmod{20}$, $M\\equiv31\\pmod{60}$ for $e\\geq5$; if $e\\equiv3\\pmod4$ then",
+   "id": "02-odd-zeta:prop:mersenne-exponent",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2863,
+     2878
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:base-phi",
+   "extracto": "Let $\\Lambda(s,\\chiv)=(5/\\pi)^{s/2}\\,\\Gamma(s/2)\\,L(s,\\chiv)$ be the completed $L$-function. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{The anchor.} $\\Lambda(0,\\chiv)=\\Lambda(1,\\chiv)=2\\l",
+   "id": "02-odd-zeta:thm:base-phi",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2906,
+     2933
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:signature",
+   "extracto": "For $n\\in\\Z$ let \\[ s(n)=\\bigl(M^n\\bmod 2,\\ \\det M^n\\bigr)\\in GL_2(\\F_2)\\times\\{\\pm1\\}. \\] $M^n$ is multiplication by $\\golden^n$ on $\\Zphi$, so the first component is the class of $\\golden^n$ in $(\\Z",
+   "id": "02-odd-zeta:def:signature",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2983,
+     2990
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "AllInLean.dstep_gam6",
+     "AllInLean.dstep_iter_shift",
+     "AllInLean.gam6_dstep6",
+     "AllInLean.gam_dstep",
+     "PCFGranularity.M_six_sub_one",
+     "PCFGranularity.colour_factor_has_order_three",
+     "PCFGranularity.cover_degree_six",
+     "PCFGranularity.orientation_factor_has_order_two",
+     "PCFGranularity.phiSig_period_six",
+     "PCFGranularity.phiSig_six_are_distinct",
+     "f4phi_order_three",
+     "generator_to_generator",
+     "toMu6_bijective"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3007
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:fibre-mu6",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item $s$ is a homomorphism from $\\Z$ onto $\\F_4^\\times\\times\\{\\pm1\\}$, a cyclic group of order six, with kernel $6\\Z$. Its two components have orders three",
+   "id": "02-odd-zeta:thm:fibre-mu6",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     2992,
+     3013
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:joint-index",
+   "extracto": "$\\mathcal J=\\N\\times\\Z/3\\times\\Z/2$. A point $(\\sigma,k,\\epsilon)$ is a level $\\sigma$ of the tower together with a point $(k,\\epsilon)$ of the fibre of $X_6\\to X$, identified with $\\Z/3\\times\\Z/2$ by",
+   "id": "02-odd-zeta:def:joint-index",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3033,
+     3039
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "def:operators-J",
+   "extracto": "Let $m_0>0$ be a scale and $\\zeta_3=e^{2\\pi i/3}$. On $\\ell^2(\\mathcal J)$ the following operators are diagonal in the basis $e_{\\sigma,k,\\epsilon}$: \\[ H\\,e_{\\sigma,k,\\epsilon}=m_0\\golden^{\\sigma}\\,e",
+   "id": "02-odd-zeta:def:operators-J",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3043,
+     3060
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "definicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "AllInLean.commute_diag_is_function",
+     "AllInLean.commute_diag_offdiag",
+     "AllInLean.diagonal_normal",
+     "AllInLean.function_commutes_with_deck_iff",
+     "AllInLean.modulus_deck_invariant",
+     "AllInLean.polar_unique",
+     "AllInLean.spec_deck",
+     "AllInLean.y_diag_order_six",
+     "FibreAndClock.deck_weyl",
+     "FibreAndClock.y_diag_injective",
+     "FibreAndClock.y_diag_pow_four",
+     "FibreAndClock.y_diag_pow_three",
+     "OneOperator.forms_from_spec",
+     "OneOperator.norm_spec",
+     "OneOperator.norm_y_diag",
+     "OneOperator.spec_injective",
+     "OneOperator.spec_polar"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3082
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:one-operator",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{Normal, with simple spectrum.} $\\Oone$ is normal, and its eigenvalues $m_0\\golden^{\\sigma}\\zeta_3^{\\,k}(-1)^{\\epsilon}$ are pairwise distinct. S",
+   "id": "02-odd-zeta:thm:one-operator",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3062,
+     3087
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1CW.dirichlet_is_euler",
+     "F1CW.hinge_central_charge",
+     "F1CW.periodK",
+     "F1V2.E3_closed_under_ratios",
+     "F1V2.dimensional_chain",
+     "F1V2.euler_product_from_the_line",
+     "F1V2.frobenius_on_the_line",
+     "F1V2.line_is_the_tower",
+     "F1V2.plane_from_the_line",
+     "F1V2.ratio_folds_back",
+     "F1V2.ratio_norm",
+     "F1V2.self_measurement_E3",
+     "isometry_with_common_modulus₅",
+     "self_measurement"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3159
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:one-two-three",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\arabic*)}] \\item \\emph{The line, $d=1$.} $\\sigma\\mapsto\\golden^\\sigma$ is an isomorphism $(\\R,+)\\cong(\\R_{>0},\\times)$, with the exponent lattice $\\Z$ mapping onto th",
+   "id": "02-odd-zeta:thm:one-two-three",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3133,
+     3160
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1V2.S3_E3_c3_from_the_euler_product",
+     "G_kernel",
+     "contraction_is_kernel",
+     "mu_ternary_param",
+     "norm_Omega_is_half",
+     "sigma_mu_is_d_times_cos_product",
+     "sigma_ternary",
+     "spectral_uniqueness"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3196
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:S3-from-euler",
+   "extracto": "The following hold, each separately. The Euler product converges for $\\Re s>1$, its local factors are classified by the classes of $\\Zst$, and the image of $G$ is the Klein group with $|\\ker G|=2$. Th",
+   "id": "02-odd-zeta:thm:S3-from-euler",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3185,
+     3198
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1V2.discQ_signature",
+     "F1V2.norm_form_disc_and_reversed",
+     "F1V2.null_boost_minus",
+     "F1V2.null_boost_plus",
+     "F1V2.null_forms_and_rapidity",
+     "F1V2.ratio_boost",
+     "F1V2.symF_preserves_disc"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3219
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:binary-forms",
+   "extracto": "On the forms $ax^2+bxy+cy^2$ the discriminant $b^2-4ac=b^2+(a-c)^2-(a+c)^2$ has signature $(2,1)$, so its isometry group is $SO(2,1)\\cong PSL_2(\\R)$. Multiplication by $\\golden$ acts by $(a,b,c)\\mapst",
+   "id": "02-odd-zeta:prop:binary-forms",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3211,
+     3220
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1CW.triad_real_parts",
+     "eigenvalue_half",
+     "positive_spectral_half",
+     "spectral_positions_values"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3237
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:omega-spectrum",
+   "extracto": "On the colour factor, $\\OmH=\\tfrac12\\operatorname{diag}(1,\\zeta_3,\\zeta_3^2)$ (\\cref{def:operators-J}) has eigenvalues of modulus $\\tfrac12$ with real parts $\\tfrac12,-\\tfrac14,-\\tfrac14$; the product",
+   "id": "02-odd-zeta:prop:omega-spectrum",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3232,
+     3238
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperPadic.half_is_two_adic_norm_of_two",
+     "F1PaperPadic.minus_fifteen_is_a_two_adic_square",
+     "F1PaperPadic.polar_at_two",
+     "mu_from_tower"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3250
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:omega-two-adic",
+   "extracto": "The eigenvalues of $\\OmH$ are $\\tfrac12\\zeta_3^{\\,k}$. The modulus $\\tfrac12$ is $|2|_2$, the $2$-adic norm of the prime $2$, and by the product formula $|2|_2=1/|2|_\\infty=\\golden^{-\\lambda_{\\log}}$;",
+   "id": "02-odd-zeta:prop:omega-two-adic",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3245,
+     3251
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "ComponentsInvolutions.components_are_the_involutions",
+     "F1CW.tower_ham_is_hermitian",
+     "F1PCFUnified.V_unitary",
+     "F1PCFUnified.operator_is_made_of_the_group",
+     "F1PCFUnified.operator_is_tied_to_the_cocone",
+     "F1PCFUnified.spectrum_is_anchor_times_orbit",
+     "F1PaperCorrected.triad_isometry",
+     "PCFGranularity.H_not_complete",
+     "PCFGranularity.blindness_is_irrationality",
+     "PCFGranularity.chaotic_to_fourier_periodic_in_arithmetic",
+     "PCFGranularity.deck_invariant_is_level_function",
+     "PCFGranularity.dual_and_fibre_have_the_same_size",
+     "PCFGranularity.the_deck_group_is_the_eisenstein_unit_group",
+     "Tstar_carries_both_faces",
+     "Tstar_in_connector_clauses",
+     "Tstar_rewritten_in_phi",
+     "both_actions_from_one_character",
+     "diagonal_gives_one",
+     "eigenvalue_half",
+     "eleven_components_anchored",
+     "four_parameters_in_phi",
+     "hpps_parameters_are_the_cocone",
+     "inversion_gives_sigma",
+     "negation_gives_tau",
+     "test_tstar_agrees_with_the_zeta_zero_ordinates"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3275
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:operator-forms",
+   "extracto": "Let $\\Oone=HY$ be the operator of \\cref{def:operators-J}. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{Spectral.} $\\OmH=\\tfrac12Y^4$ is $\\tfrac12\\operatorname{diag}(1,\\zeta_3,\\zeta_3^2)$ on",
+   "id": "02-odd-zeta:thm:operator-forms",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3264,
+     3320
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "deck_order_six",
+     "det_M_sq",
+     "one_identity_three_readings",
+     "orientation_order_two"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3344
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:eisenstein-deck",
+   "extracto": "In the Eisenstein integers the cube root of unity $\\zeta_3$ has order exactly three, and the primitive sixth root is $-\\zeta_3^2$. The deck step of the fibre has order exactly six, the orientation fli",
+   "id": "02-odd-zeta:prop:eisenstein-deck",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3337,
+     3345
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "alpha_from_arity_and_conductor",
+     "alpha_in_phi",
+     "beta_is_inverse_conductor_units",
+     "beta_is_phi_to_minus_three_lambda",
+     "c_above_two",
+     "c_excess",
+     "det_fixes_mu",
+     "fiftynine_is_M2_times_conductor_minus_one",
+     "mu_is_phi_to_minus_lambda",
+     "omegaZ_kernel_three",
+     "omega_order_is_exactly_three",
+     "sigma_is_d_times_apex",
+     "sigma_over_mu_is_the_ternary",
+     "sigma_plus_mu_is_the_diagonal_trace",
+     "spectrum_is_anchor_times_orbit"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3360
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:spectrum-free-torsion",
+   "extracto": "\\sloppy\\label{prop:spectrum-free-torsion} \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item $\\OmH_k=\\golden^{-\\lng}\\,\\zeta_3^{\\,k}$ (the factorisation already stated in \\cref{thm:operator-forms}): the",
+   "id": "02-odd-zeta:prop:spectrum-free-torsion",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3347,
+     3361
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperCorrected.clauseFour_holds",
+     "F1PaperCorrected.gCardinals_of_G",
+     "alpha_from_clauses",
+     "cos_product_is_image_reciprocal",
+     "forty_is_clause_four_times_conductor",
+     "isomorphism_theorem",
+     "mu_is_kernel_reciprocal",
+     "sigma_is_M2_over_two",
+     "three_readings_are_G_invariants"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3372
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:pair-from-G",
+   "extracto": "With $|\\operatorname{im}G|=4$ and $|\\ker G|=2$, computed from $G$ itself: the ratio of the pair is $\\sigma/\\mu=|\\operatorname{im}G|-1=3$, its sum is $\\sigma+\\mu=|\\operatorname{im}G|/|\\ker G|=2$, its p",
+   "id": "02-odd-zeta:prop:pair-from-G",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3363,
+     3374
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "M_cube_sub_one",
+     "colour_factor_has_order_three",
+     "completeness",
+     "conj_analysis",
+     "convergents_are_the_entries_of_M_pow",
+     "convolution_on_the_basis",
+     "deck_transitive",
+     "det_npow_sub_one",
+     "det_npow_sub_one_ne_zero",
+     "generator_to_generator",
+     "inversion",
+     "isotypic_invariant_under_dynamics",
+     "mu3_embeds_nontrivially",
+     "mu6gen_order_six",
+     "no_periodic_frequency",
+     "orientation_factor_has_order_two",
+     "orthogonality",
+     "parseval_sesquilinear",
+     "toMu6_additive",
+     "toMu6_bijective",
+     "type_zero_is_a_level_function"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3395
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:mu6-fourier",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item The deck of the fibre is the cyclic group $\\mu_6$: the identification is a bijective homomorphism sending generator to generator, the deck acts transi",
+   "id": "02-odd-zeta:prop:mu6-fourier",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3379,
+     3396
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_retro109_wall_law_holds_for_every_prime_below_the_stated_bound"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3420
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:two-faces",
+   "extracto": "Let $M$ act on the torus $\\mathbb T=\\R^2/\\Z^2$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{The periodic points.} The points fixed by $M^n$ are finite in number, and their number is $|\\det",
+   "id": "02-odd-zeta:prop:two-faces",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3401,
+     3421
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_retro104_the_deck_step_conjugates_colour_and_orientation"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3471
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:level-operators",
+   "extracto": "Let $\\mathcal J$ and the deck step $D$ be those of \\cref{def:joint-index}, and let $H$ be any self-adjoint operator on $\\ell^2(\\mathcal J)$ that depends on the level alone, as the tower operator $|\\Oo",
+   "id": "02-odd-zeta:prop:level-operators",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3450,
+     3472
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_retro105_commutants_have_the_dimensions_the_manuscript_states"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3517
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:symmetry-spectrum",
+   "extracto": "Let $H$ be a self-adjoint operator on a finite-dimensional complex Hilbert space. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item If a unitary $D$ commutes with $H$, then $H$ preserves every eigensp",
+   "id": "02-odd-zeta:prop:symmetry-spectrum",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3504,
+     3518
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "U_commute",
+     "U_comp",
+     "covariance",
+     "twist_is_frobenius",
+     "twisted_trace"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3543
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:primon-space",
+   "extracto": "On the algebraic core $\\mathcal{D}_0\\subset\\ell^2(\\mathbb{N})$ of the operator $\\tilde H_{\\mathrm{PCF}}$ \\cite{gonzalez25hp} --- the finite linear combinations of the basis vectors $e_n$ --- the multi",
+   "id": "02-odd-zeta:prop:primon-space",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3535,
+     3544
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "stau_fixed_iff_critical"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3613
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:stau",
+   "extracto": "$1-\\bar s=s$ if and only if $\\Re s=\\tfrac12$. \\witness[stau\\_fixed\\_iff\\_critical]{P}",
+   "id": "02-odd-zeta:prop:stau",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3611,
+     3614
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "E_iff_no_free_orbit",
+     "orbit_off_line_free",
+     "orbit_on_line_degenerate"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3632
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:orbits",
+   "extracto": "On the line, the orbit of a zero degenerates to the pair $\\{\\rho,\\bar\\rho\\}$; off it, the orbit is free of size four. Consequently \\[ \\Ecore\\iff\\text{the Klein action on the zero set has no free orbit",
+   "id": "02-odd-zeta:prop:orbits",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3626,
+     3633
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "E_iff_no_shared_ordinate",
+     "E_iff_no_shared_ordinate_chi5"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3643
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:shared-ordinate",
+   "extracto": "For a set $Z\\subset\\C$ closed under the mate, every point of $Z$ lies on the line if and only if no two distinct points of $Z$ share an ordinate. For the zeros of $L(s,\\chiv)$ the hypothesis is discha",
+   "id": "02-odd-zeta:thm:shared-ordinate",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3638,
+     3644
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "chi5_values_are_conj_invariant",
+     "closed_under_mate_of_fe_rc",
+     "companion_cannot_replace_kmate",
+     "klein_acts_on_the_zeros_by_two_involutions",
+     "kmate_fixed_iff",
+     "kmate_is_conj_of_companion",
+     "kmate_keeps_the_ordinate",
+     "mem_target_iff_spectral_poly_zero",
+     "min_spacing_on_the_spectrum",
+     "sigma_fixes_iff_real",
+     "tau_fixes_iff_half",
+     "the_cardinal_is_the_spectral_position",
+     "the_centre_is_the_same_for_all_zeros",
+     "the_series_terms_are_conj_stable"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3678
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:klein-detail",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item Conjugation and $\\rho\\mapsto1-\\rho$ are involutions, and the mate $\\rho\\mapsto1-\\bar\\rho$ is their composite: $1-\\bar\\rho=\\overline{1-\\rho}$. \\item Th",
+   "id": "02-odd-zeta:prop:klein-detail",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3661,
+     3679
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "both_actions_from_one_character",
+     "free_orbit_is_inert",
+     "inversion_gives_sigma",
+     "klein_orbits_on_Z20_are_two_and_four",
+     "negation_gives_tau",
+     "stau_fixed_iff_critical"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3712
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:descent",
+   "extracto": "The Klein group $V=\\{\\pm1\\}\\times\\{a\\mapsto a^{-1}\\}$ acts on $\\Zst$ with the degenerate orbits $\\{1,19\\},\\{9,11\\}$ --- the classes with $a^2=1$, all split, $\\chiv=+1$ --- and the free orbit $\\{3,7,13",
+   "id": "02-odd-zeta:prop:descent",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3695,
+     3713
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "the_orbit_embedding_is_unconditional"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3730
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:orbit-embedding",
+   "extracto": "For every $\\rho\\in\\C$, the centre of the pair $\\{\\rho,1-\\rho\\}$ is $\\tfrac12$, which is the positive eigenvalue of $\\OmH$: $\\Re\\,\\mathrm{ctr}(\\rho,1-\\rho)=\\Re\\OmH_0=\\tfrac12$. \\witness[the\\_orbit\\_emb",
+   "id": "02-odd-zeta:prop:orbit-embedding",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3726,
+     3731
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "apex_colimit_universal",
+     "functional_equation_fixed_line",
+     "modulus_cocone_six_routes"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3753
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:cocone",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item Six routes from distinct domains reach $\\mu_3=\\tfrac12$: the half-factorial $\\Gamma(\\tfrac32)/\\Gamma(\\tfrac12)$, the norm $\\|\\OmH_0\\|$, $\\cos(\\pi/3)$,",
+   "id": "02-odd-zeta:prop:cocone",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3742,
+     3754
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "rSq_le_in_strip"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3783
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:rbound",
+   "extracto": "For $0<\\beta<1$ and $\\gamma\\ne0$, $r(\\rho)^2\\le1+1/\\gamma^2$. With $|\\gamma|\\ge2$ this gives $t(\\rho)\\le2.0125$; with $|\\gamma|\\ge6.6485$, the height of the first zero, it gives $t(\\rho)\\le2.00013$. \\",
+   "id": "02-odd-zeta:prop:rbound",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3779,
+     3785
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "the_two_labels_are_one_gap"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3792
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:integrality-is-E",
+   "extracto": "For a zero in the strip with $|\\gamma|\\ge2$, \\[ \\bigl(\\exists n\\in\\N,\\ t(\\rho)=n\\bigr)\\iff\\Re\\rho=\\tfrac12 . \\] \\leavevmode\\witness[the\\_two\\_labels\\_are\\_one\\_gap]{P}",
+   "id": "02-odd-zeta:prop:integrality-is-E",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3787,
+     3793
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "confinement_is_the_strip",
+     "e_two_from_the_centre",
+     "embedding_is_centre_plus_radius",
+     "im_zero_iff_product_zero",
+     "orbit_radius_vanishes_iff_E",
+     "radius_is_rho_minus_half",
+     "radius_re_bounded_by_the_apex",
+     "the_radius_carries_the_whole_ordinate",
+     "the_second_radius_does_not_fit"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3819
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:centre-radius",
+   "extracto": "For every $\\rho\\in\\C$, $\\rho=\\mathrm{ctr}(\\rho,1-\\rho)+\\mathrm{rad}(\\rho,1-\\rho)$ with centre $\\tfrac12$ and radius $\\rho-\\tfrac12$: the real part of the radius is $\\beta-\\tfrac12$ and its imaginary p",
+   "id": "02-odd-zeta:prop:centre-radius",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3811,
+     3820
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "alpha_form_eq_recentred",
+     "coord_gt_one_iff_re_lt_half",
+     "coord_le_one_add_inv_im",
+     "defect_lt_inv_gamma_sq",
+     "disc_bound_of_high_gamma",
+     "disc_closed_form",
+     "disc_decays_with_height",
+     "disc_invariant_under_kmate",
+     "disc_square_196",
+     "disc_zero_iff_half",
+     "equator_is_the_critical_line",
+     "height_bounded_by_the_defect",
+     "li_map_sq_defect",
+     "no_low_zeros_forces_a_small_defect",
+     "numerator_minimal_on_the_line",
+     "real_coord_closed_form",
+     "the_apollonius_circle_is_the_level_set",
+     "the_klein_action_on_the_coordinate",
+     "zeroCoord_is_a_distance_ratio"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3841
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:apollonius-coordinate",
+   "extracto": "For $\\rho\\ne0$ the coordinate $r(\\rho)=|1-1/\\rho|$ is the ratio of distances $|\\rho-1|/|\\rho|$, and its level sets are the Apollonius circles of the foci $0$ and $1$. \\begin{enumerate}[label=\\textup{(",
+   "id": "02-odd-zeta:prop:apollonius-coordinate",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3822,
+     3842
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "disc_family_is_norm_form",
+     "disc_lt_one_iff_phi_window",
+     "family_disc_ge_one_of_ne_zero",
+     "lucas_sq_sub_five_fib_sq",
+     "monomial_iff_val_phi_int",
+     "the_spectrum_has_one_valuation",
+     "the_zero_pair_in_val_phi_has_opposite_signs",
+     "trace_integral_iff_even",
+     "unconditional_val_phi_bound",
+     "valPhi_inversion_is_negation",
+     "valPhi_is_the_bridge_to_psi",
+     "valPhi_phi_pow"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3860
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:tower-disc-val",
+   "extracto": "Let $v(x)=\\log x/\\log\\golden$ be the golden valuation. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item On the tower: $v(\\golden^n)=n$, $v(x^p)=p\\,v(x)$ (the Frobenius lift is multiplication by $p$ o",
+   "id": "02-odd-zeta:prop:tower-disc-val",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3844,
+     3861
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "liFix_re_is_half",
+     "liFix_root",
+     "li_coordinate_reads_E",
+     "li_fix_abs_one",
+     "li_fixed_point_has_order_six",
+     "li_map_pair_reciprocal",
+     "li_map_sq",
+     "li_one_is_reciprocal_sum",
+     "li_zero_vanishes",
+     "off_the_line_powers_escape",
+     "term_nonneg_on_circle",
+     "term_on_circle",
+     "two_minus_two_cos_is_square"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3873
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:li-map",
+   "extracto": "The map $\\ell(\\rho)=1-1/\\rho$ whose modulus is the coordinate has order three: $\\ell(\\ell(\\ell(\\rho)))=\\rho$ for $\\rho\\ne0,1$, with $\\ell(\\ell(\\rho))=1/(1-\\rho)$ and $\\ell(\\rho)\\,\\ell(1-\\rho)=1$. Its ",
+   "id": "02-odd-zeta:prop:li-map",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3863,
+     3874
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperCorrected.even_lucas_below_three_iff",
+     "bound_selects_one",
+     "even_index_gives_integer_trace",
+     "spectrum_jumps",
+     "target_set_is_derived"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3901
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:lucas-spectrum",
+   "extracto": "For even index the trace of the $k$-th power of the Fibonacci matrix is the Lucas number $L_k$: the structural spectrum is $\\{L_{2m}\\}=\\{2,3,7,18,47,\\dots\\}$, the first jump is $L_2-L_0=1$, and the on",
+   "id": "02-odd-zeta:prop:lucas-spectrum",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3897,
+     3903
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "every_fibre_has_the_kernel_size",
+     "the_apex_is_the_inverse_fibre_size",
+     "the_surviving_value_is_the_kernel"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3909
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "cor:value-is-kernel",
+   "extracto": "The surviving value $t=2$ is the value at which $r=1$ and $\\Re\\rho=\\tfrac12$, and $\\tfrac12=1/|\\ker G|$: the eight classes of $\\Zst$ fall into the four fibres of $G$ two by two, so every fibre has the",
+   "id": "02-odd-zeta:cor:value-is-kernel",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3905,
+     3913
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "jouk_circle_to_segment",
+     "line_is_the_unit_circle",
+     "pentagon_is_joukowski",
+     "the_locus_is_the_circle"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3941
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:joukowski",
+   "extracto": "For $|z|=1$, $z+1/z=2\\Re z\\in[-2,2]$: the Joukowski map sends the unit circle to the segment between the foci. With $\\zeta_{10}=e^{2\\pi i/10}$ one has $\\Re\\zeta_{10}=\\cos(\\pi/5)$, so $\\zeta_{10}\\mapst",
+   "id": "02-odd-zeta:prop:joukowski",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3933,
+     3942
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "confocal_always",
+     "degenerates_iff_one"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3949
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:confocal",
+   "extracto": "With $a=r+1/r$ and $b=r-1/r$ one has $a^2-b^2=4$ for every $r\\ne0$: the images of the circles $|z|=r$ form a confocal family with foci $\\pm2$, independent of $r$. The ellipse degenerates exactly at $r",
+   "id": "02-odd-zeta:prop:confocal",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3944,
+     3950
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "apollonius_circle_equation",
+     "apollonius_degenerates_to_the_line",
+     "denominator_is_a_cassini_oval",
+     "hyperbolas_share_the_foci",
+     "numerator_is_a_circle",
+     "one_confocal_system",
+     "orthogonal_pencil_maps_to_hyperbola",
+     "two_pencils_one_system"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 3962
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:pencils",
+   "extracto": "In the $\\rho$-plane, the level sets of $r$ are the Apollonius circles of the pair $\\{0,1\\}$, degenerating to the critical line at $r=1$ (\\witness[apollonius\\_circle\\_equation, apollonius\\_degenerates\\",
+   "id": "02-odd-zeta:prop:pencils",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     3959,
+     3970
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1V2.arrowB",
+     "F1V2.arrowB_Q",
+     "F1V2.arrowB_full",
+     "F1V2.arrow_needs_the_field",
+     "trace_integer_plus_bound"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4049
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:arrow",
+   "extracto": "Let $r>0$ and $t=r+1/r$. \\begin{enumerate}[label=\\textup{(\\alph*)}] \\item If $t\\in\\Z$ and $t<3$, then $t=2$ and $r=1$. \\witness[trace\\_integer\\_plus\\_bound]{P} \\item If $r\\in\\Q(\\sqrt5)$ and $t\\in\\Z$, ",
+   "id": "02-odd-zeta:thm:arrow",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4045,
+     4060
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperCorrected.zIsAVSet_chi5",
+     "closedUnderMate_chi5",
+     "functionalEquation_chi5_discharged",
+     "liMap_on_unit_circle_iff",
+     "orbit_card_upstairs",
+     "rSq_le_in_strip",
+     "realCoefficients_chi5",
+     "the_orbit_embedding_is_unconditional",
+     "trace_ge_two_by_triangle",
+     "where_the_chain_breaks"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4119
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:each-zero",
+   "extracto": "Let $\\rho=\\beta+i\\gamma$ be a zero of $L(s,\\chiv)$ with $0<\\beta<1$, and $r(\\rho)=|1-1/\\rho|$ its coordinate. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item The zero set is closed under $\\rho\\mapst",
+   "id": "02-odd-zeta:prop:each-zero",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4101,
+     4120
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "rh_squeeze",
+     "rh_squeeze_derived",
+     "rigidity_forces_sign"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4142
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:squeeze",
+   "extracto": "Every ternary $L$-zero has $\\beta=\\tfrac12$ (\\witness[rh\\_squeeze]{P}), and a $\\chiv$-zero becomes one as soon as the upper bound holds for all zeros, the companion bound being then automatic (\\witnes",
+   "id": "02-odd-zeta:prop:squeeze",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4140,
+     4145
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "premise_A_iff_GRH_chi5"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4152
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:premiseA",
+   "extracto": "$(\\forall z,\\ \\Re z.\\rho\\le\\mu_3)\\iff(\\forall z,\\ \\Re z.\\rho=\\tfrac12)$. \\witness[premise\\_A\\_iff\\_GRH\\_chi5]{P}",
+   "id": "02-odd-zeta:prop:premiseA",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4150,
+     4153
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "the_membership_derived"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4177
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:membership",
+   "extracto": "Assume \\code{BridgeAxiom} for $\\beta$, the strip, and the companion. Then $\\beta=\\tfrac12$; equivalently $|\\rho-1|=|\\rho|$; equivalently $r=1=\\golden^0$ lies in the golden tower. \\witness[the\\_members",
+   "id": "02-odd-zeta:thm:membership",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4173,
+     4178
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "G_kernel",
+     "G_pi2_is_chi5",
+     "branches_meet_at_log_two",
+     "the_span_is_the_identification"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4197
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:span",
+   "extracto": "Both branches have source $G$: the arithmetic branch through the character $\\chiv=(-1)^{\\pi_2\\circ G}$, the Euler factors and $L(1,\\chiv)$; the spectral branch through $|\\ker G|=2$ and the modulus $\\m",
+   "id": "02-odd-zeta:prop:span",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4192,
+     4199
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "G_hom",
+     "G_pi2_is_chi5",
+     "branches_meet_at_log_two",
+     "the_bridge_pieces_formalized"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4205
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:bridge-pieces",
+   "extracto": "The corpus assembles three pieces that the earlier manuscript called on to discharge \\code{BridgeAxiom}. What is proved of them is: the identity $\\lng\\cdot\\tfrac{\\sqrt5}2\\cdot L(1,\\chiv)=\\log2$ given ",
+   "id": "02-odd-zeta:prop:bridge-pieces",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4201,
+     4210
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "bridge_assembled",
+     "bridge_components"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4235
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:bridge-links",
+   "extracto": "The bridge of \\cite{gonzalez25hp} is a chain whose links are theorems: \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item the Frobenius lifts realise multiplicatively, $\\mathrm{realise}(\\Frob_p n)=\\mat",
+   "id": "02-odd-zeta:prop:bridge-links",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4224,
+     4236
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "E_iff_no_shared_ordinate_chi5",
+     "eight_links_none_from_E",
+     "position_is_interval_meets_discreteness",
+     "radius_one_is_E",
+     "rh_squeeze_derived",
+     "the_chain_is_now_all_P",
+     "the_two_labels_are_one_gap"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/03-mechanisms.tex",
+     "linea": 4418
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:topological-proof",
+   "extracto": "Starting from $\\golden^2=\\golden+1$ alone, Stages~1--7 produce, by proved steps, the classes of the primes, the rings with their additive and multiplicative spectra, the Euler products and the Dedekin",
+   "id": "02-odd-zeta:thm:topological-proof",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4410,
+     4432
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:three-regimes",
+   "extracto": "For the zeros of $L(s,\\chiv)$: no zero lies off the line below $\\gamma=7.3241$; below $\\gamma=70$ there are exactly $33$ zeros, all on the line; and at all heights $0\\le\\sum_\\rho(r_\\rho-1)^2/r_\\rho\\le",
+   "id": "02-odd-zeta:prop:three-regimes",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     11,
+     16
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "envelope_splits",
+     "field_part_distinguishes",
+     "scale_injective_in_conductor"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 93
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:envelope-exact",
+   "extracto": "The local spacing scale $2\\pi/\\log(qT/2\\pi)$ is injective in the conductor $q$ at every height (\\witness[scale\\_injective\\_in\\_conductor]{P}), and only the arithmetic part $\\log q$ of the envelope dis",
+   "id": "02-odd-zeta:prop:envelope-exact",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     91,
+     108
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:error-partition",
+   "extracto": "Let $N$ be the zero-counting function, $N=\\mathrm{env}+S$ its splitting into the envelope and the fluctuation, $E=\\mathrm{env}$ and $E^{-1}$ its exact inverse, and $t_n$ the height of the $n$-th zero.",
+   "id": "02-odd-zeta:prop:error-partition",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     110,
+     125
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "deviation_bounded",
+     "doubled_ordinate_reflects",
+     "free_orbit_doubles_ordinate",
+     "off_line_L_env",
+     "off_line_grows",
+     "on_line_L_env_constant",
+     "on_line_no_growth",
+     "separations_are_complementary",
+     "the_line_is_the_edge"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 159
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:envelope-edge",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item The envelope splits into a conductor part and a universal part, and the conductor part separates conductors (\\cref{prop:envelope-exact}). \\item The se",
+   "id": "02-odd-zeta:prop:envelope-edge",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     142,
+     160
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "G_hom",
+     "G_pi2_is_chi5",
+     "G_surj",
+     "test_sigma_mu_polynomial_root_one_half",
+     "test_sigma_mu_polynomial_root_three_halves",
+     "the_span_is_the_identification"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 226
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "thm:G-source",
+   "extracto": "The homomorphism $G\\colon\\Zst\\to\\mathbb{Z}_2\\times\\mathbb{Z}_2$ is surjective with $|\\ker G|=2$, and produces simultaneously: \\begin{enumerate}[label=\\textup{(\\alph*)}] \\item The local Euler factors o",
+   "id": "02-odd-zeta:thm:G-source",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     217,
+     236
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "G_diagonal_characterisation",
+     "G_diagonal_unique"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 261
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:G-characterisation",
+   "extracto": "\\label{prop:G-characterisation} The homomorphism $G\\colon\\Zst\\to\\mathbb{Z}_2\\times\\mathbb{Z}_2$ is uniquely characterised on $\\Zst$ by its projection structure: for every $a\\in\\Zst$, \\begin{align*} (G",
+   "id": "02-odd-zeta:prop:G-characterisation",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     247,
+     262
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "chi5_trivial_on_squares",
+     "fixed_points_are_two_torsion",
+     "free_orbit_eq_order_four",
+     "inert_is_the_free_orbit",
+     "klein_acts_on_Z20_by_two_involutions",
+     "split_is_the_degenerate_orbits"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 338
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:split-inert-orbits",
+   "extracto": "On $\\Zst$ the Klein group acts by the two commuting involutions $a\\mapsto a^{-1}$ and $a\\mapsto-a$. The fixed points of inversion are the $2$-torsion $\\{1,9,11,19\\}$, which are the split classes; the ",
+   "id": "02-odd-zeta:prop:split-inert-orbits",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     333,
+     339
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "prime_side_is_frobenius_trace",
+     "test_verify_weil_chi5_normalisation_agrees_to_ten_minus_18"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 373
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:explicit",
+   "extracto": "For $g$ even, smooth, of compact support, with $h(r)=\\int g(u)e^{iru}\\,du$, \\[ \\sum_{\\gamma}h(\\gamma)=\\frac1{2\\pi}\\int h(r)\\Bigl[\\log\\frac5\\pi +\\mathrm{Re}\\,\\psi\\bigl(\\tfrac14+\\tfrac{ir}2\\bigr)\\Bigr]d",
+   "id": "02-odd-zeta:thm:explicit",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     359,
+     377
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "positivity_is_a_prime_side_bound"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 386
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:core-positivity",
+   "extracto": "For $f\\in L^2(\\R)$ with compact support let $\\tilde f(x)=\\overline{f(-x)}$, so that $g=f*\\tilde f$ is even with $h(r)=|\\hat f(r)|^2\\ge0$ on $\\R$, and let the \\emph{Weil form} be the zero side $Q(f)=\\s",
+   "id": "02-odd-zeta:thm:core-positivity",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     379,
+     388
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_weil_window_chi5_threshold_and_floor"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 420
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:semilocal",
+   "extracto": "Restrict the Weil form of \\cref{thm:core-positivity} to test functions supported in $[-L/2,L/2]$ and let $\\lambda_{\\min}(L)$ be its smallest eigenvalue. The evidence is the window test \\witness[\\testr",
+   "id": "02-odd-zeta:prop:semilocal",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     416,
+     432
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1V2.absorption",
+     "F1V2.dirichlet_localisation",
+     "F1V2.first_window_integral",
+     "F1V2.midpoint_bound",
+     "F1V2.potential_integral_bound",
+     "digamma_half_is_negative",
+     "test_weil_window_rigorous_check_constants"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 446
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:first-window",
+   "extracto": "Let $\\kappa=\\log\\frac5\\pi-\\gamma_E-\\frac\\pi2-3\\log2=-3.76274\\ldots$ $(=\\log\\frac5\\pi+\\psi(\\tfrac14))$ and $K(d)=2\\bigl(\\operatorname{artanh}e^{-d/2}+\\arctan e^{-d/2}\\bigr)$. Let $L^*=0.744725\\ldots$ b",
+   "id": "02-odd-zeta:thm:first-window",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     434,
+     450
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_verify_iv_replays_the_certificate_in_interval_arithmetic"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 488
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "thm:second-window",
+   "extracto": "For every $f\\in L^2(\\mathbb{R})$ supported in an interval of length $L\\le1$, the Weil form of $L(s,\\chiv)$ satisfies $Q(f)\\ge0.0445\\,\\|f\\|^2$\\witness[\\testref{test\\_verify\\_iv\\_replays\\_the\\_certifica",
+   "id": "02-odd-zeta:thm:second-window",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     486,
+     489
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_operator_replay_validates_the_three_window_margins"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 516
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "thm:third-window",
+   "extracto": "For every $f\\in L^2(\\mathbb{R})$ supported in an interval of length $L\\le1.3$, $Q(f)\\ge0.0027\\,\\|f\\|^2$ \\witness[\\testref{test\\_operator\\_replay\\_validates\\_the\\_three\\_window\\_margins}]{N}; at $L\\le1",
+   "id": "02-odd-zeta:thm:third-window",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     514,
+     518
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "apex_pair_is_unique",
+     "degenerate_iff_valuation_zero",
+     "gds_gives_premise_a",
+     "integrality_iff_E",
+     "is_monomial_inv",
+     "monomial_iff_one_under_confinement",
+     "step_six_membership_would_give_the_power",
+     "trace_integral_iff_E"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 678
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:step-coordinate",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For a zero in the strip, the golden valuation of its coordinate is $0$ exactly when the zero is on the line. \\item For $r>0$ with $\\mathrm{disc}(r)\\le",
+   "id": "02-odd-zeta:prop:step-coordinate",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     664,
+     679
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "both_sides_on_norm_one_locus",
+     "cosh_is_the_mechanism",
+     "family_membership",
+     "integer_trace_gives_SL2_eigenvalue",
+     "lattice_meets_small_ball_only_at_zero",
+     "phi_is_the_fundamental_unit",
+     "phi_sq",
+     "phi_unit",
+     "sum_zero_forces_each",
+     "the_quadratic_form_condition_gives_the_trace",
+     "the_trace_closes_the_quadrants",
+     "trace_integral_and_bound_give_E",
+     "trace_integral_gives_integrality",
+     "trace_not_integral_at_phi",
+     "trace_of_integer_matrix",
+     "zero_modulus_unit"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 701
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:phi-side",
+   "extracto": "Let $r>0$ and $t=r+1/r=2\\cosh(\\log r)$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item $t$ is an integer exactly when $r$ is an eigenvalue of an integer matrix of determinant $1$: if $r^2-mr+1=0$ f",
+   "id": "02-odd-zeta:prop:phi-side",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     681,
+     703
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "B_iff_E_one_hypothesis",
+     "route_c_needs_only_no_low_zeros_and_the_action"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 730
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "thm:reduction",
+   "extracto": "Assume \\code{NoLowZeros}. Then \\Ecore\\ holds if and only if the zero coordinates carry the power action of the golden monoid --- for every prime $p$ and every zero $\\rho$ there is a zero $\\rho'$ with ",
+   "id": "02-odd-zeta:thm:reduction",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     723,
+     731
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "the_condition_is_exactly_E",
+     "the_ladder_is_complete",
+     "what_remains_of_the_gap"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 778
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:two-halves",
+   "extracto": "Let $\\rho$ be a zero of $L(s,\\chiv)$ in the strip, $r=r(\\rho)$ and $r'=r(1-\\rho)$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{The multiplicative half holds on every zero.} The coordinate ",
+   "id": "02-odd-zeta:prop:two-halves",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     757,
+     780
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperTorus.fluc_torus_on_line",
+     "F1PaperTorus.kronecker_two_primes",
+     "F1PaperTorus.log_primes_independent",
+     "F1PaperTorus.term_modulus_is_height_free",
+     "F1PaperTorus.torusFactor_on_line",
+     "F1PaperTorus.typical_line_gives_the_line"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 841
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:torus-line",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item On the line, the factor of the torus is the local factor of the corpus: at $\\theta_p=T\\log p$ it equals $f_L(p,\\sigma+iT)$. \\item The modulus of the t",
+   "id": "02-odd-zeta:prop:torus-line",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     828,
+     842
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:additive-side",
+   "extracto": "The partial sums of $\\chiv$ depend only on $N\\bmod5$ (they are $0,0,1,0,-1$) and are bounded by $1$. Hence, by Abel summation, $|\\sum_{n<N}f(n)\\chiv(n)|\\le f(0)$ for every decreasing $f\\ge0$ and every",
+   "id": "02-odd-zeta:prop:additive-side",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     857,
+     864
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperTorus.chi5_mul",
+     "F1PaperTorus.circle_positivity",
+     "F1PaperTorus.inverse_gives_the_line",
+     "F1PaperTorus.inverse_of_the_structure",
+     "F1PaperTorus.three_four_one_signed"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 878
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:multiplicative-side",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item $\\chiv$ is completely multiplicative; hence the coefficients of $1/L(s,\\chiv)$ are $\\mu(n)\\chiv(n)$, that is, \\[\\textstyle\\sum_{d\\mid n}\\mu(d)\\chiv(d)",
+   "id": "02-odd-zeta:prop:multiplicative-side",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     866,
+     879
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperTorus.each_decays_of_field_decays",
+     "F1PaperTorus.four_fibre_indicators",
+     "F1PaperTorus.squares_in_kernel_fibre"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 935
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:four-fibres",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item Let $\\chi_{20}=\\chi_4\\chiv$. For $n$ odd and prime to $5$, each combination $1\\pm\\chi_4\\pm\\chiv\\pm\\chi_{20}$ with the signs of a character of $\\Z_2\\ti",
+   "id": "02-odd-zeta:prop:four-fibres",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     923,
+     936
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperTorus.gram_form_nonneg",
+     "F1PaperTorus.primitive_positivity"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 999
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:intersection-form",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item If the heights of the zeros are real, the Weil form is the Gram matrix of the vectors $(\\hat g_j(\\gamma_\\rho))_\\rho$, hence nonnegative: $\\sum_{j,k}x_",
+   "id": "02-odd-zeta:prop:intersection-form",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     989,
+     1000
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperTorus.golden_boost",
+     "F1PaperTorus.hyperbolic_plane_is_indefinite",
+     "F1PaperTorus.offline_contribution_is_hyperbolic",
+     "F1PaperTorus.translation_factor",
+     "F1PaperTorus.translation_is_boost_off_the_line",
+     "F1PaperTorus.translation_is_rotation_on_the_line"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1037
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:bridge-boosts",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item $|e^{ia\\gamma}|=e^{-a\\,\\Im\\gamma}$. On the line ($\\gamma$ real) the translation is a rotation, of modulus $1$; off the line ($\\gamma=t+is$) the factor",
+   "id": "02-odd-zeta:prop:bridge-boosts",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1026,
+     1038
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "FreeOrbit.even_part",
+     "FreeOrbit.odd_part",
+     "FreeOrbit.on_line_nonneg",
+     "FreeOrbit.quadruple_form"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1062
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:free-orbit-index",
+   "extracto": "For real test functions $f$ the zero side of the Weil form (\\cref{thm:core-positivity}) is $Q(f)=\\sum_\\rho\\hat f(\\gamma_\\rho)\\hat f(-\\gamma_\\rho)$ with $\\gamma_\\rho=(\\rho-\\tfrac12)/i$, since $h(\\gamma",
+   "id": "02-odd-zeta:prop:free-orbit-index",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1047,
+     1063
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:positions",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item With the counting law $N=\\mathrm{env}+S$ and the exact inverse $E^{-1}$ of the envelope, the height of the $n$-th zero is $t_n=E^{-1}(n-S(t_n))$, and ",
+   "id": "02-odd-zeta:prop:positions",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1206,
+     1222
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:membership-proved",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{The primes.} Every prime $p>5$ lies in one of the eight classes of $(\\Z/20)^\\times$, on which $G$ is a homomorphism; $\\chiv$ separates the inert",
+   "id": "02-odd-zeta:prop:membership-proved",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1230,
+     1248
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "W4Isometry.geom_sum_root_of_unity",
+     "W4Isometry.spec_lam_on_circle_iff",
+     "W4Isometry.split_layer_indicator",
+     "W4Isometry.sqrt_law_of_pythagoras",
+     "W4Isometry.sym_energy_le",
+     "test_pythagoras_inequality_holds_at_every_measured_scale",
+     "test_residual_scales_are_pinned"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1283
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:sqrt-x",
+   "extracto": "Let $a_p$ be the trace of Frobenius at $p$ of the representation of one of the layers $d=2,3,5$ of \\cref{prop:phi-layers} --- the forms of levels $80$ and $135$ and the representation of the quintic l",
+   "id": "02-odd-zeta:prop:sqrt-x",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1260,
+     1291
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "W4Isometry.CramerCounting.cramer_k_bounded",
+     "W4Isometry.ExplicitFormula.energy_bounded_of_explicit_formula",
+     "W4Isometry.LandauPlancherel.cramer_uniform",
+     "W4Isometry.LandauPlancherel.mean_tendsto_on_line",
+     "W4Isometry.LandauPlancherel.offline_energy_unbounded",
+     "W4Isometry.off_line_excess_pos"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1336
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:energy-scale",
+   "extracto": "Let $Z(u)=\\sum_jc_je^{i\\gamma_ju}$, $u=\\log X$, with finitely many distinct real $\\gamma_j$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item In every window $[u_0,u_1]$ of length $L\\geq1$, $\\bigl|\\t",
+   "id": "02-odd-zeta:prop:energy-scale",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1317,
+     1352
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "conj:closure",
+   "extracto": "There is a law of the primes by classes, derived from the structure --- the tower, the eight classes of $(\\Z/20)^\\times$ and the operator --- without taking the primes one by one. It is obtained in tw",
+   "id": "02-odd-zeta:conj:closure",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1354,
+     1390
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "conjetura",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "W4Isometry.amplitude_defect",
+     "W4Isometry.amplitude_eq_iff_line",
+     "W4Isometry.class_parseval",
+     "test_residual_scales_are_pinned"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1526
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:closure-amplitude",
+   "extracto": "For a character $\\chi$ modulo $20$ let $\\chi^*$ be the primitive character inducing it, of conductor $q$ and parity $\\mathfrak e\\in\\{0,1\\}$ ($\\chi^*(-1)=(-1)^{\\mathfrak e}$), let $\\xi(s,\\chi^*)=(q/\\pi",
+   "id": "02-odd-zeta:prop:closure-amplitude",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1493,
+     1534
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "cor:closure",
+   "extracto": "\\Cref{conj:closure} gives the line by (ii), through the classical equivalence between residuals at scale $\\tfrac12$ and zeros on the line. By (iii) it gives the heights exactly; and since the landing ",
+   "id": "02-odd-zeta:cor:closure",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1562,
+     1573
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperClosure.eigenvalue_of_isometry_norm_one",
+     "F1PaperClosure.no_shared_ordinate_of_injective_heights",
+     "F1PaperClosure.the_line_from_injective_heights",
+     "F1PaperClosure.the_line_from_isometric_modes"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1589
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:phase-modulus",
+   "extracto": "Under the Frobenius of $p$, translation by $\\log p$, the mode of a zero $\\rho=\\beta+i\\gamma$ is multiplied by $p^{-(\\beta-1/2)}e^{i\\gamma\\log p}$: the height gives the phase and the distance to the li",
+   "id": "02-odd-zeta:prop:phase-modulus",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1577,
+     1590
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:what-fluctuation-takes",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item At $s=\\sigma+it$ the logarithm of the Euler factor at $p$ is $-\\log(1-z)$ with $z=u\\,e^{-i\\theta}$, $u=\\chi(p)\\,p^{-\\sigma}$, $\\theta=t\\log p$, and it",
+   "id": "02-odd-zeta:prop:what-fluctuation-takes",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1620,
+     1639
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:index-degeneracy",
+   "extracto": "Let $M=\\bigl(\\begin{smallmatrix}0&1\\\\1&1\\end{smallmatrix}\\bigr)$ be multiplication by $\\golden$ on $\\Zphi$, let $N\\ge3$ be odd, let $W_N$ be the Weil representation of $\\mathrm{SL}_2(\\Z/N)$ on $\\C^N$,",
+   "id": "02-odd-zeta:prop:index-degeneracy",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1653,
+     1667
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "prop:euler-tower",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For $\\mathrm{Re}\\,s>1$, $\\prod_p(1-p^{-s})^{-1}=\\zeta(s)$ (\\cref{prop:euler-colimit,thm:odd-zeta}), and the logarithm of each local factor is $\\sum_k ",
+   "id": "02-odd-zeta:prop:euler-tower",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1735,
+     1750
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1PaperTorus.bounded_both_ways_forces_one",
+     "F1PaperTorus.cesaro_cross_term",
+     "F1PaperTorus.eight_classes_orthogonality",
+     "F1PaperTorus.frobenius_on_classes_has_order_dividing_four",
+     "F1PaperTorus.frobenius_orbit_is_periodic",
+     "F1PaperTorus.offline_orbit_unbounded",
+     "F1PaperTorus.toeplitz_bound",
+     "F1PaperTorus.weil_route_assembly"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1813
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:eight-classes",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item The eight characters $\\chi_4^a\\psi_5^b$ of $(\\Z/20)^\\times$, with $\\psi_5$ the character of order four modulo $5$ with $\\psi_5(2)=i$ (the $\\omega$ of ",
+   "id": "02-odd-zeta:prop:eight-classes",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1800,
+     1814
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1V2.absorption",
+     "F1V2.dirichlet_localisation",
+     "F1V2.first_window_integral",
+     "F1V2.midpoint_bound",
+     "F1V2.potential_integral_bound",
+     "HalfPeriod.half_period_closes",
+     "HalfPeriod.line_factor",
+     "HalfPeriod.orbit_factor",
+     "ParitiesTogether.other_parity_value",
+     "W4OverW3.W3_on_plane_of_W4",
+     "W4OverW3.W4_of_W3_on_plane",
+     "W4OverW3.plane_values"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/04-bridges.tex",
+     "linea": 1876
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:W4-from-W3",
+   "extracto": "Let $W$ be the bilinear Weil form of $L(s,\\chiv)$ of \\cref{prop:eight-classes}\\textup{(iii)}, with $W(f)=W(f,f)$, $g$ a real test function and $t(u)=W(g,\\tau_ug)$, so that $t_k(a)=t(k\\log p)$ for $g=g",
+   "id": "02-odd-zeta:prop:W4-from-W3",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1856,
+     1880
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "thm:weil-closure",
+   "extracto": "Fix one prime $p$. For the triangles $g_a(x)=(1-|x|/a)^+$ of every width $a>0$, let $t_k(a)=W_{\\chiv}(g_a,\\tau_{k\\log p}g_a)$, the archimedean side minus the prime side of the Weil form of $L(s,\\chiv)",
+   "id": "02-odd-zeta:thm:weil-closure",
+   "localizacion": {
+    "archivo": "src/chapters/04-bridges.tex",
+    "lineas": [
+     1898,
+     1906
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "teorema",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "conj:prismatic-route",
+   "extracto": "There is a cohomology $H$ attached to $\\Zphi$, assembled from the prisms $(\\Z_p[\\golden],(p))$ at the primes $p\\neq5$, where $\\Zphi$ is a $\\delta$-ring (\\cref{prop:delta-ring}), and from the Breuil--K",
+   "id": "02-odd-zeta:conj:prismatic-route",
+   "localizacion": {
+    "archivo": "src/chapters/05-categorical.tex",
+    "lineas": [
+     519,
+     554
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "conjetura",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "E_iff_no_shared_ordinate",
+     "F1CW.sineKernel_at_nonzero_integer",
+     "extreme_case_is_binary",
+     "repulsion_excludes_zero_spacing",
+     "scale_injective_in_conductor"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/05-categorical.tex",
+     "linea": 796
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:individual-ensemble",
+   "extracto": "\\begin{enumerate}[label=\\textup{(\\roman*)}] \\item The envelope of the zeros is determined by the structure, conductor included: the zeros return $q=5$ (\\cref{prop:envelope-exact}). \\item The fluctuati",
+   "id": "02-odd-zeta:prop:individual-ensemble",
+   "localizacion": {
+    "archivo": "src/chapters/05-categorical.tex",
+    "lineas": [
+     780,
+     798
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1CW.hinge_central_charge",
+     "F1CW.s_duality_fixes_i",
+     "F1V2.S3_E3_c3_from_the_euler_product",
+     "selfdual_fixed_point"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/05-categorical.tex",
+     "linea": 890
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:chain-physics",
+   "extracto": "$S$-duality $\\tau\\mapsto-1/\\tau$ fixes $\\tau=i$, and $\\ell=1/\\ell$ forces $\\ell=1$; and the Brown--Henneaux charge $3\\ell/(2G_N)$ equals $3$ exactly when $G_N=\\tfrac12=\\mu_3$. These and the identities",
+   "id": "02-odd-zeta:prop:chain-physics",
+   "localizacion": {
+    "archivo": "src/chapters/05-categorical.tex",
+    "lineas": [
+     878,
+     892
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1CW.lambda_log_mul_regulator",
+     "F1CW.period_eq_two_pi_regulator",
+     "F1V2.regulator_measures_the_chain",
+     "anchor_is_a_crossed_identity"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/05-categorical.tex",
+     "linea": 919
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:regulator-chain",
+   "extracto": "$R_K=\\log\\golden$ is the same invariant at every step: the circumference of the second dimension, $T_K=2\\pi R_K$; the size of the plane over the line, $L(1,\\chiv)=2R_K/\\sqrt5$; the information of the ",
+   "id": "02-odd-zeta:prop:regulator-chain",
+   "localizacion": {
+    "archivo": "src/chapters/05-categorical.tex",
+    "lineas": [
+     913,
+     920
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "F1V2.hp_operator_carries_three_dimensions",
+     "F1V2.hp_operator_in_phi_alone",
+     "Tstar_carries_both_faces",
+     "Tstar_rewritten_in_phi",
+     "eleven_components_anchored",
+     "mu_n_plus_sigma_factors"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "src/chapters/05-categorical.tex",
+     "linea": 955
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:hp-three-dimensions",
+   "extracto": "Written in $\\golden$ alone, \\[ T^*(n)=\\Bigl(2+\\frac{\\golden^{-\\lng}\\,(3-\\tfrac1{20})}{1+\\golden^{-3\\lng}\\log n}\\Bigr) \\,\\frac{5\\arccos(\\golden/2)\\;n}{\\log\\bigl(\\golden^{-\\lng}(n+3)\\bigr)} , \\] and its",
+   "id": "02-odd-zeta:prop:hp-three-dimensions",
+   "localizacion": {
+    "archivo": "src/chapters/05-categorical.tex",
+    "lineas": [
+     943,
+     957
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  }
+ ],
+ "repository": "02-odd-zeta",
+ "root": "main.tex",
+ "sin_etiqueta": [
+  {
+   "env": "definition",
+   "localizacion": {
+    "archivo": "src/chapters/03-mechanisms.tex",
+    "lineas": [
+     4134,
+     4138
+    ]
+   }
+  }
+ ]
+}
