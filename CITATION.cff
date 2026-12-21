@@ -135,8 +135,8 @@ references:
     identifiers:
       - type: doi
         value: 10.5281/zenodo.21681394
-    title: Simultaneous Identities of the Golden Ratio and Euler's Identity,
-      Formally Verified in Lean 4 over the Known Mersenne Prime Exponents
+    title: Simultaneous identities of the golden ratio and Euler's identity over the
+      known Mersenne prime exponents
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
@@ -219,7 +219,7 @@ references:
     issue: "37"
     journal: Revista Politécnica
     notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
-    start: "102"
+    start: "103"
     end: "110"
     type: article
     volume: "19"
@@ -957,6 +957,8 @@ references:
   - authors:
       - family-names: Yamaç Akbıyık
         given-names: Seda
+      - family-names: Akbiyik
+        given-names: Mücahit
       - family-names: Yüce
         given-names: Salim
     doi: 10.1002/mma.5490
@@ -2274,7 +2276,7 @@ references:
     journal: Rocky Mountain Journal of Mathematics
     notes: "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
     start: "151"
-    end: "157"
+    end: "158"
     type: article
     volume: "2"
   - authors:

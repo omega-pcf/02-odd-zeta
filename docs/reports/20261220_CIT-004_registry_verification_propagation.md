@@ -125,3 +125,35 @@ author rules on one — is a separate, explicit act.
   family-wide.
 - `08-sp-clock` `docs/reports/20261220_CIT-002_61_record_registry_verification.md`
   — the first application of the process.
+
+
+---
+
+## Addendum (2026-12-21) — MATERIAL fixes applied
+
+Applied on branch `wave/cit-material` under the operator's ruling on the
+triage `CIT_TRIAGE_20261221`: every MATERIAL row of that triage is applied,
+the `type` rows included at the triage's medium confidence, one rejection
+noted below. The rows of this report stay untouched as the snapshot of the
+pass; this section records the settlement.
+
+| key | field | before | after | authority |
+|---|---|---|---|---|
+| `gonzalez26mersenne` | title | `Simultaneous Identities of the Golden Ratio and Euler's Identity, Formally Verified in Lean 4 over the Known Mersenne Prime Exponents` | `Simultaneous identities of the golden ratio and Euler's identity over the known Mersenne prime exponents` | DataCite 10.5281/zenodo.21681394 + `04-mersenne-cr` `package.json` description |
+| `acevedo23` | page | `102-110` | `103-110` | Crossref 10.33571/rpolitec.v19n37a7 |
+| `akbiyik19` | author | 2 authors: Yamaç Akbıyık, Seda; Yüce, Salim | 3 authors: Yamaç Akbıyık, Seda; **Akbiyik, Mücahit** (added, in register order); Yüce, Salim | Crossref 10.1002/mma.5490 (creators Seda Yamaç Akbiyik, Mücahit Akbiyik, Salim Yüce) |
+| `berndt72` | page | `151-157` | `151-158` | Crossref 10.1216/RMJ-1972-2-1-151 (medium; operator approved) |
+| `julia90` | DOI | `10.1007/978-3-642-75405-0_30` | — | **no edit**: the record already carried the triage's proposed value at apply time (this report's own row reports only the container-title difference); the `…_3` defect lives in `06-law-instrument` `julia1990` and was fixed there |
+
+The added creator keeps the register's family spelling `Akbiyik` while the
+first author's family keeps the record's existing `Yamaç Akbıyık`; no other
+field of `akbiyik19` changed.
+
+Derived artifacts were regenerated with `pnpm run metadata`
+(`src/bibliography.bib` and `CITATION.cff` follow the records; `.zenodo.json`
+moves only in the reference and related-identifier lines these records drive
+and is byte-identical across regeneration runs). Gates after the edit:
+`csl:check`, `csl:verify`, `selfcitations:check`, `preprint-notes:check`
+(where the repository carries it), `type-check`, `test:build` and the full
+`validate`. Nothing was pushed; the work is a local `--no-ff` merge of
+`wave/cit-material`.

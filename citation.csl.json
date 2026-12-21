@@ -140,7 +140,7 @@
     },
     "note": "Preprint. Registry check: DataCite, 2026-12-20; discrepancy reported (CIT-004).",
     "publisher": "Preprint, Zenodo",
-    "title": "Simultaneous Identities of the Golden Ratio and Euler's Identity, Formally Verified in Lean 4 over the Known Mersenne Prime Exponents",
+    "title": "Simultaneous identities of the golden ratio and Euler's identity over the known Mersenne prime exponents",
     "container-title": "Zenodo"
   },
   {
@@ -240,7 +240,7 @@
         ]
       ]
     },
-    "page": "102-110",
+    "page": "103-110",
     "title": "Identificación de candidatos a primos de Mersenne mediante clasificación ova-angular utilizando aprendizaje automático con regresión SVM y kernel gaussiano",
     "volume": "19",
     "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
@@ -1404,12 +1404,16 @@
     "container-title": "Mathematical Methods in the Applied Sciences",
     "author": [
       {
-        "given": "Seda",
-        "family": "Yamaç Akbıyık"
+        "family": "Yamaç Akbıyık",
+        "given": "Seda"
       },
       {
-        "given": "Salim",
-        "family": "Yüce"
+        "family": "Akbiyik",
+        "given": "Mücahit"
+      },
+      {
+        "family": "Yüce",
+        "given": "Salim"
       }
     ],
     "DOI": "10.1002/mma.5490",
@@ -3523,7 +3527,7 @@
         ]
       ]
     },
-    "page": "151-157",
+    "page": "151-158",
     "title": "On the Hurwitz zeta-function",
     "volume": "2",
     "note": "Registry check: Crossref, 2026-12-20; discrepancy reported (CIT-004)."
