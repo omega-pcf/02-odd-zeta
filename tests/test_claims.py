@@ -103,7 +103,9 @@ def test_ids_are_stable_across_double_runs() -> None:
 TOKEN = re.compile(r"\\(begin|end|input|label)\{([^{}]*)\}")
 COMMENT = re.compile(r"(?<!\\)%[^\n]*")
 STMT = frozenset({"definition", "lemma", "proposition", "theorem", "corollary",
-                  "conjecture", "imported", "assumption"})
+                  "conjecture", "imported", "assumption", "definicion", "lema",
+                  "proposicion", "teorema", "corolario", "conjetura",
+                  "importado", "supuesto"})
 EQ = frozenset({"equation", "align", "gather", "eqnarray", "multline"})
 
 # SPEC-001 §8's table, restated here so the test never imports the
@@ -207,7 +209,8 @@ def _recount(claims: dict) -> dict:
 
     equations = sum(1 for kind, *_ in nodes if kind == "eq")
     statements = len(nodes) - equations
-    imported = sum(1 for kind, env, *_ in nodes if kind == "stmt" and env == "imported")
+    imported = sum(1 for kind, env, *_ in nodes
+                   if kind == "stmt" and env in ("imported", "importado"))
     per_state = {state: 0 for state in ("abierto", "lean", "literatura",
                                         "numerico", "sin_declarar")}
     for _, _, _, (archivo, start, end) in nodes:

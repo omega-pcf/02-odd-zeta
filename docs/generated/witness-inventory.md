@@ -26,14 +26,14 @@ Ids carried by `N` marks: **116 ids over 84 distinct**.
 
 | macro | occurrences in the manuscript |
 |---|--:|
-| `\LeanInline` | 3 |
+| `\LeanInline` | 0 |
 | `\LeanStar` | 0 |
 | `\LeanTally` | 0 |
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 163 |
 | `\testref` | 120 |
-| `\witness` | 501 |
+| `\witness` | 500 |
 | `\witnessblock` | 34 |
 
 ## Gates measured here
